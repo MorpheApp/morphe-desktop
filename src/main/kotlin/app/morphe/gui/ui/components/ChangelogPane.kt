@@ -116,7 +116,7 @@ fun ChangelogPane(
             trailing = {
                 MorpheButton(
                     label = stringResource(Res.string.changelog_view_on_github_button),
-                    icon = MorpheIcons.Github,
+                    icon = MorpheIcons.GitHub,
                     onClick = {
                         val clean = tagVersion.normalizeVersion()
                         uriHandler.openUri("https://github.com/MorpheApp/morphe-desktop/releases/tag/v$clean")
@@ -339,10 +339,10 @@ private fun ChangelogTimelineRow(
                                 ChangelogBadge.PRERELEASE -> MorpheBadgeTone.Warning
                             }
                             val badgeLabel = when (it) {
-                                ChangelogBadge.INSTALLED -> stringResource(Res.string.changelog_badge_installed)
+                                ChangelogBadge.INSTALLED -> stringResource(Res.string.installed)
                                 ChangelogBadge.LATEST -> stringResource(Res.string.changelog_badge_latest)
                                 ChangelogBadge.PRERELEASE -> stringResource(Res.string.changelog_badge_prerelease)
-                                ChangelogBadge.DOWNLOADED -> stringResource(Res.string.changelog_badge_installed)
+                                ChangelogBadge.DOWNLOADED -> stringResource(Res.string.installed)
                             }
                             MorpheBadge(tone = badgeTone, variant = MorpheBadgeVariant.FILLED) {
                                 Text(text = badgeLabel, style = MorpheTheme.typography.labelSmall)
