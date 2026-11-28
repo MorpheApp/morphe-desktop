@@ -6,10 +6,7 @@
 package app.morphe.engine.apk
 
 import app.morphe.engine.util.Logger
-import com.reandroid.arsc.chunk.TableBlock
-import com.reandroid.arsc.chunk.xml.AndroidManifestBlock
-import com.reandroid.arsc.value.DataType
-import java.io.ByteArrayInputStream
+import app.morphe.patcher.apk.ApkManifest
 import java.io.File
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
@@ -34,11 +31,19 @@ object ApkInspector {
         if (!file.exists() || !file.isFile) return null
 
         return try {
-            if (BundleFormats.isBundle(file)) {
-                inspectBundle(file)
-            } else {
-                inspectApk(file)
-            }
+            val isBundle = BundleFormats.isBundle(file)
+            val manifest = ApkManifest.of(file, resolveLabel = true)
+            ApkInspectionResult(
+                file = file,
+                packageName = manifest.packageName,
+                versionName = manifest.versionName,
+                // The patches name builds by the version code alone, without its major version
+                versionCode = manifest.versionCode.toInt(),
+                minSdkVersion = manifest.minSdkVersion,
+                applicationLabel = manifest.label,
+                architectures = if (isBundle) bundleArchitectures(file) else apkArchitectures(file),
+                isBundle = isBundle,
+            )
         } catch (e: Exception) {
             Logger.warn("Failed to inspect ${file.name}: ${e.message ?: e::class.simpleName}")
             null
@@ -49,152 +54,42 @@ object ApkInspector {
         return inspect(file)?.architectures ?: emptySet()
     }
 
-    private fun inspectApk(file: File): ApkInspectionResult? {
+    private fun apkArchitectures(file: File): Set<String> =
         ZipFile(file).use { zip ->
-            val manifestEntry = zip.getEntry("AndroidManifest.xml") ?: run {
-                Logger.warn("No AndroidManifest.xml found in APK ${file.name}")
-                return null
-            }
+            zip.entries().asSequence().mapNotNull { libraryArchitecture(it.name) }.toSet()
+        }.ifEmpty { setOf(AndroidArchitectures.UNIVERSAL) }
 
-            val block = zip.getInputStream(manifestEntry).use { input ->
-                AndroidManifestBlock.load(input)
-            }
+    private fun bundleArchitectures(file: File): Set<String> = ZipFile(file).use { zip ->
+        val architectures = mutableSetOf<String>()
 
-            val packageName = block.packageName ?: run {
-                Logger.warn("No package name in manifest of ${file.name}")
-                return null
-            }
-
-            val archDirs = mutableSetOf<String>()
-            zip.entries().asSequence()
-                .map { it.name }
-                .filter { it.startsWith("lib/") }
-                .forEach { path ->
-                    val parts = path.split("/")
-                    if (parts.size >= 2 && parts[1].isNotBlank()) {
-                        archDirs.add(parts[1])
-                    }
-                }
-
-            val architectures = if (archDirs.isEmpty()) {
-                setOf(AndroidArchitectures.UNIVERSAL)
-            } else {
-                archDirs
-            }
-
-            return ApkInspectionResult(
-                file = file,
-                packageName = packageName,
-                versionName = block.versionName,
-                versionCode = block.versionCode,
-                minSdkVersion = block.minSdkVersion,
-                applicationLabel = resolveApplicationLabel(block, file) {
-                    zip.getEntry(TableBlock.FILE_NAME)?.let { entry -> zip.getInputStream(entry).use { TableBlock.load(it) } }
-                },
-                architectures = architectures,
-                isBundle = false,
-            )
-        }
-    }
-
-    private fun inspectBundle(file: File): ApkInspectionResult? {
-        ZipFile(file).use { zip ->
-            val baseEntry = findBaseApkEntry(zip) ?: run {
-                Logger.warn("Could not find base APK inside bundle ${file.name}")
-                return null
-            }
-
-            var manifestBlock: AndroidManifestBlock? = null
-            var resourcesBytes: ByteArray? = null
-            val baseEmbeddedArchs = mutableSetOf<String>()
-
-            // Stream base.apk directly in memory without writing to disk
+        // Stream base.apk directly in memory without writing to disk
+        findBaseApkEntry(zip)?.let { baseEntry ->
             zip.getInputStream(baseEntry).use { baseIn ->
                 ZipInputStream(baseIn).use { innerZip ->
-                    var innerEntry = innerZip.nextEntry
-                    while (innerEntry != null) {
-                        if (innerEntry.name == "AndroidManifest.xml") {
-                            val manifestBytes = innerZip.readBytes()
-                            manifestBlock = AndroidManifestBlock.load(ByteArrayInputStream(manifestBytes))
-                        } else if (innerEntry.name == TableBlock.FILE_NAME) {
-                            resourcesBytes = innerZip.readBytes()
-                        } else if (innerEntry.name.startsWith("lib/")) {
-                            val parts = innerEntry.name.split("/")
-                            if (parts.size >= 2 && parts[1].isNotBlank()) {
-                                baseEmbeddedArchs.add(parts[1])
-                            }
-                        }
-                        innerZip.closeEntry()
-                        innerEntry = innerZip.nextEntry
-                    }
+                    generateSequence { innerZip.nextEntry }
+                        .mapNotNullTo(architectures) { libraryArchitecture(it.name) }
                 }
             }
-
-            val block = manifestBlock ?: run {
-                Logger.warn("No AndroidManifest.xml found inside base APK of bundle ${file.name}")
-                return null
-            }
-
-            val packageName = block.packageName ?: run {
-                Logger.warn("No package name in manifest of bundle ${file.name}")
-                return null
-            }
-
-            val architectures = mutableSetOf<String>()
-            architectures.addAll(baseEmbeddedArchs)
-
-            // Detect architectures from split package names in bundle (e.g. split_config.arm64_v8a.apk)
-            zip.entries().asSequence()
-                .map { it.name }
-                .filter { it.endsWith(".apk", ignoreCase = true) }
-                .forEach { name ->
-                    val normalized = name.replace("-", "_")
-                    AndroidArchitectures.ALL
-                        .filter { arch -> Regex("(?<![a-z0-9])${arch.replace("-", "_")}(?![a-z0-9_])").containsMatchIn(normalized) }
-                        .forEach { architectures.add(it) }
-                }
-
-            val finalArchitectures = if (architectures.isEmpty()) {
-                setOf(AndroidArchitectures.UNIVERSAL)
-            } else {
-                architectures
-            }
-
-            return ApkInspectionResult(
-                file = file,
-                packageName = packageName,
-                versionName = block.versionName,
-                versionCode = block.versionCode,
-                minSdkVersion = block.minSdkVersion,
-                applicationLabel = resolveApplicationLabel(block, file) {
-                    resourcesBytes?.let { TableBlock.load(ByteArrayInputStream(it)) }
-                },
-                architectures = finalArchitectures,
-                isBundle = true,
-            )
         }
+
+        // Detect architectures from split package names in bundle (e.g. split_config.arm64_v8a.apk)
+        zip.entries().asSequence()
+            .map { it.name }
+            .filter { it.endsWith(".apk", ignoreCase = true) }
+            .forEach { name ->
+                val normalized = name.replace("-", "_")
+                AndroidArchitectures.ALL
+                    .filter { arch -> Regex("(?<![a-z0-9])${arch.replace("-", "_")}(?![a-z0-9_])").containsMatchIn(normalized) }
+                    .forEach { architectures.add(it) }
+            }
+
+        architectures.ifEmpty { setOf(AndroidArchitectures.UNIVERSAL) }
     }
 
-    /**
-     * Returns the app label, following a `@string/...` reference into the resources table from
-     * [loadResources] when the manifest has one.
-     */
-    private fun resolveApplicationLabel(
-        manifest: AndroidManifestBlock,
-        file: File,
-        loadResources: () -> TableBlock?,
-    ): String? {
-        manifest.applicationLabelString?.let { return it }
-        val labelId = manifest.applicationLabelReference ?: return null
-
-        // A broken resources table must not fail the whole inspection, the label is optional.
-        return try {
-            val value = loadResources()?.getResource(labelId)?.resolveReference()?.get()?.resValue
-            value?.takeIf { it.dataType == DataType.STRING }?.dataAsPoolString?.get()
-        } catch (e: Exception) {
-            Logger.warn("Failed to resolve app label of ${file.name}: ${e.message ?: e::class.simpleName}")
-            null
-        }
+    /** The architecture a native library at [path] is built for, or null for any other file. */
+    private fun libraryArchitecture(path: String): String? {
+        if (!path.startsWith("lib/")) return null
+        return path.split("/").getOrNull(1)?.takeIf { it.isNotBlank() }
     }
 
     internal fun findBaseApkEntry(zip: ZipFile): ZipEntry? {
