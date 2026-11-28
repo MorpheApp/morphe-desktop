@@ -8,7 +8,6 @@ package app.morphe.gui.util
 import androidx.compose.runtime.Composable
 import app.morphe.engine.MultiSourceLoader
 import app.morphe.engine.model.PatchMetadata
-import app.morphe.engine.patches.PatchBundleLoader
 import app.morphe.engine.patches.PatchBundleSignerChangedException
 import app.morphe.engine.patches.PatchRepository
 import app.morphe.engine.patches.PatchResolver
@@ -19,6 +18,7 @@ import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.model.PatchSourceType
 import app.morphe.gui.data.model.SourceVersionPref
 import app.morphe.morphe_desktop.generated.resources.*
+import app.morphe.patcher.patch.PatchBundleManifest
 import java.awt.Desktop
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
@@ -128,7 +128,7 @@ object EnabledSourcesLoader {
                         forceRefresh = forceRefresh,
                     )
                     val file = resolvedSource.patchFile
-                    val manifestName = file?.let { PatchBundleLoader.extractName(it) }
+                    val manifestName = file?.let { PatchBundleManifest.of(it)?.name }
                     val effectiveName = manifestName?.takeUnless { it.isBlank() || PatchSourceNaming.isRawOrCorruptedName(it) }
                         ?: PatchSourceNaming.suggestNameFromUrl(source.url)
                         ?: source.name
@@ -162,7 +162,7 @@ object EnabledSourcesLoader {
 
         val inputs = resolved.mapNotNull { res ->
             val file = res.patchFile ?: return@mapNotNull null
-            val manifestName = PatchBundleLoader.extractName(file)
+            val manifestName = PatchBundleManifest.of(file)?.name
             val effectiveName = manifestName?.takeUnless { it.isBlank() }
                 ?: res.source.name.takeUnless { PatchSourceNaming.isRawOrCorruptedName(it) }
                 ?: PatchSourceNaming.resolveSourceName(file = file, candidateName = res.source.name)

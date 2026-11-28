@@ -18,7 +18,6 @@ import app.morphe.engine.apk.ApkOutputNaming
 import app.morphe.engine.apk.BundleFormats
 import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.model.PatchedAppRecord
-import app.morphe.engine.patches.PatchBundleLoader
 import app.morphe.engine.patches.PatchCache
 import app.morphe.engine.patches.PatchRepository
 import app.morphe.engine.patches.PatchResolver
@@ -66,6 +65,7 @@ import app.morphe.gui.util.humanizePatchLoadError
 import app.morphe.gui.util.patchSourceHeaders
 import app.morphe.morphe_desktop.generated.resources.*
 import app.morphe.patcher.patch.FormFactor
+import app.morphe.patcher.patch.PatchBundleManifest
 import java.io.File
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
@@ -624,7 +624,7 @@ class HomeViewModel(
                 val effectiveNames = withContext(Dispatchers.IO) {
                     result.resolved.mapNotNull { (source, file) ->
                         if (file == null) return@mapNotNull null
-                        val manifestName = PatchBundleLoader.extractName(file)
+                        val manifestName = PatchBundleManifest.of(file)?.name
                         val effectiveName = manifestName?.takeUnless { it.isBlank() || PatchSourceNaming.isRawOrCorruptedName(it) }
                             ?: PatchSourceNaming.suggestNameFromUrl(source.url)
                             ?: source.name

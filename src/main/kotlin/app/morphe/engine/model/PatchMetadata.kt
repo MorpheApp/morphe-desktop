@@ -6,7 +6,7 @@
 package app.morphe.engine.model
 
 import app.morphe.engine.options.PatchOption
-import app.morphe.engine.patches.narrowingFormFactor
+import app.morphe.patcher.apk.ApkFormFactor
 import app.morphe.patcher.patch.ApkArchitecture
 import app.morphe.patcher.patch.AvailabilityResolver
 import app.morphe.patcher.patch.FormFactor
@@ -70,15 +70,15 @@ fun PatchMetadata.forBuild(packageName: String, formFactor: FormFactor): PatchMe
     }
 }
 
-/** The form factors these patches tell builds of [packageName] apart by, see [narrowingFormFactor]. */
+/** The form factors these patches tell builds of [packageName] apart by, see [ApkFormFactor.narrowing]. */
 fun Iterable<PatchMetadata>.formFactorsOf(packageName: String): Set<FormFactor> =
     flatMap { it.compatiblePackages }
         .filter { it.name == packageName }
         .mapNotNullTo(mutableSetOf()) { it.formFactor }
 
-/** These patches for the build of [packageName] in [apk], see [forBuild] and [narrowingFormFactor]. */
+/** These patches for the build of [packageName] in [apk], see [forBuild] and [ApkFormFactor.narrowing]. */
 fun List<PatchMetadata>.forBuildIn(packageName: String, apk: File): List<PatchMetadata> {
-    val formFactor = narrowingFormFactor(formFactorsOf(packageName), apk) ?: return this
+    val formFactor = ApkFormFactor.narrowing(formFactorsOf(packageName), apk) ?: return this
     return mapNotNull { it.forBuild(packageName, formFactor) }
 }
 

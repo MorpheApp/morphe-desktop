@@ -28,7 +28,6 @@ import app.morphe.engine.model.PatchMetadata
 import app.morphe.engine.model.forBuild
 import app.morphe.engine.model.formFactorsOf
 import app.morphe.engine.model.lockState
-import app.morphe.engine.patches.narrowingFormFactor
 import app.morphe.engine.util.Logger
 import app.morphe.gui.batch.BatchSelectionEditResult
 import app.morphe.gui.data.model.PatchSource
@@ -37,6 +36,7 @@ import app.morphe.gui.data.repository.SeenPatchesRepository
 import app.morphe.gui.util.AvatarLoader
 import app.morphe.gui.util.PatchSourceNaming
 import app.morphe.morphe_desktop.generated.resources.*
+import app.morphe.patcher.apk.ApkFormFactor
 import app.morphe.patcher.patch.InstallerType
 import app.morphe.patcher.resource.CpuArchitecture
 import kotlinx.coroutines.runBlocking
@@ -170,7 +170,7 @@ class PatchSelectionViewModel(
                     // Narrowed across every source, as a TV patch in one and the phone patches of
                     // another split the app just the same
                     val formFactor = withContext(Dispatchers.IO) {
-                        narrowingFormFactor(loadedBundles.flatMap { it.patches }.formFactorsOf(packageName), File(apkPath))
+                        ApkFormFactor.narrowing(loadedBundles.flatMap { it.patches }.formFactorsOf(packageName), File(apkPath))
                     }
                     val rawBundles = formFactor?.let { build ->
                         loadedBundles.map { bundle ->

@@ -14,7 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.options.PatchOption
-import app.morphe.engine.options.coerceOptionValue
 import app.morphe.gui.icon.IconExporter
 import app.morphe.gui.icon.IconStudioDialog
 import app.morphe.gui.ui.components.*
@@ -22,6 +21,7 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.morphe_desktop.generated.resources.*
+import app.morphe.patcher.patch.coerceOptionValue
 import kotlin.math.roundToInt
 import kotlin.reflect.KType
 import kotlinx.coroutines.Dispatchers

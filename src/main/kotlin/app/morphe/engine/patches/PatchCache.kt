@@ -12,6 +12,7 @@ import app.morphe.engine.util.Logger
 import app.morphe.engine.util.compareVersions
 import app.morphe.engine.util.isDevTag
 import app.morphe.engine.util.normalizeVersion
+import app.morphe.patcher.patch.PatchBundleManifest
 import java.io.File
 import java.time.Instant
 
@@ -99,14 +100,14 @@ object PatchCache {
         return files.filter { file ->
             file.name.contains(version, ignoreCase = true) ||
                 file.name.contains(cleanTarget, ignoreCase = true) ||
-                PatchBundleLoader.extractVersion(file)?.normalizeVersion()?.equals(cleanTarget, ignoreCase = true) == true
+                PatchBundleManifest.of(file)?.version?.normalizeVersion()?.equals(cleanTarget, ignoreCase = true) == true
         }.maxByOrNull { it.lastModified() }
     }
 
     /** Extracts version label from a cached or local `.mpp` [file]. */
     fun extractVersionLabel(file: File, isPrSource: Boolean = false): String {
         if (isPrSource) {
-            PatchBundleLoader.extractVersion(file)?.let { return it }
+            PatchBundleManifest.of(file)?.version?.let { return it }
         }
         val prefix = file.nameWithoutExtension.substringBefore("__")
         if (file.name.contains("__") && prefix.isNotBlank()) {
@@ -114,7 +115,7 @@ object PatchCache {
         }
         val match = versionRegex.find(prefix)
         if (match != null) return match.value
-        return PatchBundleLoader.extractVersion(file) ?: file.nameWithoutExtension
+        return PatchBundleManifest.of(file)?.version ?: file.nameWithoutExtension
     }
 
     /** Builds offline [Release] list from cached bundles, sorted by version descending. */
@@ -130,7 +131,7 @@ object PatchCache {
             file.name.substringBefore("__").takeIf { it.isNotBlank() }
         } else {
             versionRegex.find(file.nameWithoutExtension)?.groupValues?.get(1)
-                ?: PatchBundleLoader.extractVersion(file)
+                ?: PatchBundleManifest.of(file)?.version
         } ?: return null
 
         val tagName = if (rawVersion.firstOrNull()?.isDigit() == true) "v$rawVersion" else rawVersion

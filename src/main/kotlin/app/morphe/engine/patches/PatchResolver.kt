@@ -11,6 +11,7 @@ import app.morphe.engine.model.publishedMillis
 import app.morphe.engine.network.sharedHttpClient
 import app.morphe.engine.util.Logger
 import app.morphe.engine.util.normalizeVersion
+import app.morphe.patcher.patch.PatchBundleManifest
 import io.ktor.client.HttpClient
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -67,7 +68,7 @@ object PatchResolver {
         } else {
             target
         }
-        val manifestVersion = PatchBundleLoader.extractVersion(file)
+        val manifestVersion = PatchBundleManifest.of(file)?.version
         return ResolutionResult(
             patchFile = file,
             resolvedVersion = manifestVersion ?: file.nameWithoutExtension,
@@ -156,7 +157,7 @@ object PatchResolver {
             )
         }
 
-        val manifestVersion = PatchBundleLoader.extractVersion(patchFile)
+        val manifestVersion = PatchBundleManifest.of(patchFile)?.version
         val resolvedVersion = if (isPrSource) {
             manifestVersion ?: release.tagName
         } else {

@@ -8,7 +8,6 @@ package app.morphe.engine.options
 import kotlin.reflect.typeOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
@@ -80,22 +79,6 @@ class OptionValueConverterTest {
         "[\"\\\"\"]" convertsTo listOf("\"") because "Escaped quotes in strings should be converted to quotes"
         "[[\"\\\"\"]]" convertsTo listOf(listOf("\"")) because "Escaped quotes in strings nested in lists should be converted to quotes"
         "[.1,.2f,,true,FALSE]" convertsTo listOf(.1, .2f, "", true, false) because "Values in lists should be converted to the correct type"
-    }
-
-    @Test
-    fun `coerceOptionValue coerces scalars and lists`() {
-        assertEquals(true, coerceOptionValue(typeOf<Boolean>(), "true"))
-        assertEquals(false, coerceOptionValue(typeOf<Boolean>(), "FALSE"))
-        assertNull(coerceOptionValue(typeOf<Boolean>(), "not-a-bool"))
-
-        assertEquals(42, coerceOptionValue(typeOf<Int>(), "42"))
-        assertEquals(42, coerceOptionValue(typeOf<Int>(), 42.0))
-        assertNull(coerceOptionValue(typeOf<Int>(), "42.5"))
-
-        assertEquals(1.5f, coerceOptionValue(typeOf<Float>(), "1.5"))
-        assertEquals(listOf("a", "b", "c"), coerceOptionValue(typeOf<List<String>>(), "a, b, c"))
-        assertEquals(listOf(1, 2, 3), coerceOptionValue(typeOf<List<Int>>(), "1, 2, 3"))
-        assertNull(coerceOptionValue(typeOf<List<Int>>(), "1, nope, 3"))
     }
 
     @Test

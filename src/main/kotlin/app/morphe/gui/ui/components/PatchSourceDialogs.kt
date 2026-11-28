@@ -12,7 +12,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.config.EngineConfigRepository
-import app.morphe.engine.patches.PatchBundleLoader
 import app.morphe.engine.patches.PatchProvider
 import app.morphe.engine.patches.RemotePatchSourceFactory
 import app.morphe.gui.data.model.PatchSource
@@ -22,6 +21,7 @@ import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.gui.util.PatchSourceNaming
 import app.morphe.morphe_desktop.generated.resources.*
+import app.morphe.patcher.patch.PatchBundleManifest
 import java.io.File
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
@@ -142,7 +142,7 @@ internal fun AddPatchSourceDialog(
                             val localFile = File(form.filePath)
                             scope.launch {
                                 val resolvedName = form.name.trim().ifBlank {
-                                    withContext(Dispatchers.IO) { PatchBundleLoader.extractName(localFile) }
+                                    withContext(Dispatchers.IO) { PatchBundleManifest.of(localFile)?.name }
                                         ?: localFile.nameWithoutExtension
                                 }
                                 onAdd(PatchSource(
@@ -404,7 +404,7 @@ private fun LocalSourceRow(
                                 extensions = listOf("mpp"),
                             )
                             if (picked != null) {
-                                val manifestName = withContext(Dispatchers.IO) { PatchBundleLoader.extractName(picked) }
+                                val manifestName = withContext(Dispatchers.IO) { PatchBundleManifest.of(picked)?.name }
                                 onPicked(picked.absolutePath, manifestName ?: picked.name.removeSuffix(".mpp"))
                             }
                         }

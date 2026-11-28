@@ -7,7 +7,6 @@ package app.morphe.gui.util
 
 import app.morphe.engine.patches.DEFAULT_BUNDLE_FILE
 import app.morphe.engine.patches.JSON_EXTENSION
-import app.morphe.engine.patches.PatchBundleLoader
 import app.morphe.engine.patches.PatchCache
 import app.morphe.engine.patches.PatchProvider
 import app.morphe.engine.patches.RemotePatchSourceFactory
@@ -15,6 +14,7 @@ import app.morphe.engine.patches.SourceUrl
 import app.morphe.gui.data.model.DEFAULT_PATCH_SOURCE
 import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.model.PatchSourceType
+import app.morphe.patcher.patch.PatchBundleManifest
 import java.io.File
 import java.util.Locale
 
@@ -89,7 +89,7 @@ object PatchSourceNaming {
         }
 
         if (file != null && file.exists()) {
-            val manifestName = PatchBundleLoader.extractName(file)
+            val manifestName = PatchBundleManifest.of(file)?.name
             if (!manifestName.isNullOrBlank() && !isRawOrCorruptedName(manifestName)) {
                 return manifestName
             }
