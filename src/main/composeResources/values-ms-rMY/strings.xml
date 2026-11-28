@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Pakej tampalan</string>
     <string name="patch_selection_run_info_no_bundles">Tiada pakej diselesaikan</string>
     <string name="patch_selection_run_info_dev_group">Pilihan pembangun</string>
-    <string name="patch_selection_run_info_bytecode_mode">Mod bytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">Pengesahan cap jari: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Pengesahan Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Universal</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Lupaskan lib</string>
     <string name="settings_toggle_developer_options_label">Pilihan pembangun</string>
     <string name="settings_toggle_developer_options_desc">Untuk pembangun patch. Membuka kunci set pilihan aliran kerja untuk membina dan menguji patch (lihat dokumentasi untuk senarai penuh). Buat masa ini, itu menghalakan sumber tempatan ke folder supaya Morphe sentiasa memuatkan .mpp terbaharunya</string>
-    <string name="settings_dev_bytecode_mode_label">Mod bytecode</string>
-    <string name="settings_dev_bytecode_mode_desc">Mod transformasi yang diterapkan pada bytecode DEX semasa penambalan</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Pantas</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Selamat</string>
     <string name="settings_dev_validate_label">Pengesahan cap jari</string>
     <string name="settings_dev_validate_desc">Sahkan bahawa setiap match() hanya sepadan dengan satu kaedah (penambalan lebih lambat, untuk ujian tambalan)</string>
     <string name="settings_dev_verify_sdk_label">Pengesahan Android SDK</string>

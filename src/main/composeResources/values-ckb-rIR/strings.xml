@@ -379,7 +379,6 @@
     <string name="patch_selection_run_info_bundles_group">باندڵەکانی پاتچ</string>
     <string name="patch_selection_run_info_no_bundles">هیچ باندڵێک چارەسەر نەکرا</string>
     <string name="patch_selection_run_info_dev_group">بژاردەکانی گەشەپێدەر</string>
-    <string name="patch_selection_run_info_bytecode_mode">مۆدی Bytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">سەلماندنی پەنجەمۆر: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">پشکنینی Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">گشتی</string>
@@ -870,10 +869,6 @@
     <string name="settings_section_strip_libs">لادانی کتێبخانەکان</string>
     <string name="settings_toggle_developer_options_label">بژاردەکانی گەشەپێدەر</string>
     <string name="settings_toggle_developer_options_desc">بۆ گەشەپێدەرانی پاتچ. کۆمەڵێک بژاردەی ڕێڕەوی کارکردن دەکاتەوە بۆ دروستکردن و تاقیکردنەوەی پاتچەکان (بۆ لیستی تەواو سەیری دۆکیومێنتەکان بکە). بۆ ئێستا، ئەوە ئاماژەیەکە بۆ سەرچاوەیەکی ناوخۆیی لە فۆڵدەرێکدا بۆ ئەوەی Morphe هەمیشە نوێترین .mpp لۆد بکات</string>
-    <string name="settings_dev_bytecode_mode_label">مۆدی Bytecode</string>
-    <string name="settings_dev_bytecode_mode_desc">مۆدی گۆڕانکاری کە لەسەر DEX bytecode جێبەجێ دەکرێت لە کاتی پاتچکردندا</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">بەلەز</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">سەلامەت</string>
     <string name="settings_dev_validate_label">سەلماندنی پەنجەمۆر</string>
     <string name="settings_dev_validate_desc">سەلماندنی ئەوەی کە هەر match() تەنها لەگەڵ یەک میتۆد بگونجێت (پاتچکردنەکە خاوتر دەبێت، بۆ تاقیکردنەوەی پاتچ)</string>
     <string name="settings_dev_verify_sdk_label">پشکنینی Android SDK</string>

@@ -376,7 +376,6 @@
     <string name="patch_selection_run_info_bundles_group">Yama bundle'ları</string>
     <string name="patch_selection_run_info_no_bundles">Paket çözümlenemedi</string>
     <string name="patch_selection_run_info_dev_group">Geliştirici seçenekleri</string>
-    <string name="patch_selection_run_info_bytecode_mode">Bytecode modu: %1$s</string>
     <string name="patch_selection_run_info_validate">Parmak izi doğrulama: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK doğrulaması: %1$s</string>
     <string name="patch_selection_group_universal">Evrensel</string>
@@ -867,10 +866,6 @@
     <string name="settings_section_strip_libs">Kitaplıkları kırp</string>
     <string name="settings_toggle_developer_options_label">Geliştirici seçenekleri</string>
     <string name="settings_toggle_developer_options_desc">Yama geliştiricileri için. Yamaları derleme ve test etme için bir dizi iş akışı seçeneğinin kilidini açar (tam liste için belgelere bakın). Şimdilik bu, yerel bir kaynağı bir klasöre yönlendirerek Morphe'nin her zaman en yeni .mpp dosyasını yüklemesini sağlar</string>
-    <string name="settings_dev_bytecode_mode_label">Bytecode modu</string>
-    <string name="settings_dev_bytecode_mode_desc">Yamalama sırasında DEX bytecode'una uygulanan dönüştürme modu</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Hızlı</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Güvenli</string>
     <string name="settings_dev_validate_label">Parmak izi doğrulama</string>
     <string name="settings_dev_validate_desc">Her match() ifadesinin yalnızca bir metotla eşleştiğini doğrula (daha yavaş yamalar, yama testleri içindir)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK doğrulaması</string>

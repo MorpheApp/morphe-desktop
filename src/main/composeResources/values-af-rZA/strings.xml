@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Patch-bundels</string>
     <string name="patch_selection_run_info_no_bundles">Geen bundels opgelos nie</string>
     <string name="patch_selection_run_info_dev_group">Ontwikkelaaropsies</string>
-    <string name="patch_selection_run_info_bytecode_mode">Bytekode-modus: %1$s</string>
     <string name="patch_selection_run_info_validate">Vingerafdruk-validering: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK-verifikasie: %1$s</string>
     <string name="patch_selection_group_universal">Universeel</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Stroop libs</string>
     <string name="settings_toggle_developer_options_label">Ontwikkelaaropsies</string>
     <string name="settings_toggle_developer_options_desc">Vir patch-ontwikkelaars. Ontsluit 'n stel werkvloei-opsies vir die bou en toets van patches (sien die dokumentasie vir die volledige lys). Vir nou is dit om 'n lokale bron na 'n vouer te wys sodat Morphe altyd sy nuutste .mpp laai</string>
-    <string name="settings_dev_bytecode_mode_label">Bytekode-modus</string>
-    <string name="settings_dev_bytecode_mode_desc">Transformasie-modus toegepas op DEX-bytekode tydens pleistering</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Vinnig</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Veilig</string>
     <string name="settings_dev_validate_label">Vingerafdruk-validering</string>
     <string name="settings_dev_validate_desc">Valideer dat elke match() slegs een metode pas (stadiger pleistering, vir patch-toetsing)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK-verifikasie</string>

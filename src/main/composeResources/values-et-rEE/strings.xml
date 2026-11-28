@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Paiganduskogumid</string>
     <string name="patch_selection_run_info_no_bundles">Pakette ei leitud</string>
     <string name="patch_selection_run_info_dev_group">Arendaja valikud</string>
-    <string name="patch_selection_run_info_bytecode_mode">Bytekoodi režiim: %1$s</string>
     <string name="patch_selection_run_info_validate">Sõrmejälgede valideerimine: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK verifitseerimine: %1$s</string>
     <string name="patch_selection_group_universal">Universaalne</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Raamatukogude eemaldamine</string>
     <string name="settings_toggle_developer_options_label">Arendaja valikud</string>
     <string name="settings_toggle_developer_options_desc">Plaastrite arendajatele. Avab töövoolude valiku plaastrite ehitamiseks ja testimiseks (täieliku loendi jaoks vaadake dokumentatsiooni). Hetkel võimaldab see suunata kohaliku allika kataloogi, et Morphe laeks alati kõige uuema .mpp faili</string>
-    <string name="settings_dev_bytecode_mode_label">Bytekoodi režiim</string>
-    <string name="settings_dev_bytecode_mode_desc">Patchimise ajal DEX bytekoodile rakendatav teisendamise režiim</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Kiire</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Ohutu</string>
     <string name="settings_dev_validate_label">Sõrmejälgede valideerimine</string>
     <string name="settings_dev_validate_desc">Valideeri, et iga match() vastaks ainult ühe meetodiga (aeglasem patchimine, mõeldud patchide testimiseks)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK verifitseerimine</string>

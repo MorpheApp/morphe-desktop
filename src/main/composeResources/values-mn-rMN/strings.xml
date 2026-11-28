@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Патчийн багцууд</string>
     <string name="patch_selection_run_info_no_bundles">Багц олдсонгүй</string>
     <string name="patch_selection_run_info_dev_group">Хөгжүүлэгчийн сонголтууд</string>
-    <string name="patch_selection_run_info_bytecode_mode">Байткод горим: %1$s</string>
     <string name="patch_selection_run_info_validate">Хурууны хээний баталгаажуулалт: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK шалгалт: %1$s</string>
     <string name="patch_selection_group_universal">Түгээмэл</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Сангуудыг цэвэрлэх</string>
     <string name="settings_toggle_developer_options_label">Хөгжүүлэгчийн сонголтууд</string>
     <string name="settings_toggle_developer_options_desc">Патч хөгжүүлэгчдэд зориулсан. Патч угсрах, турших ажлын урсгалын сонголтуудыг нээнэ (бүтэн жагсаалтыг баримт бичгээс үзнэ үү). Одоогоор энэ нь локал эх сурвалжийг хавтсанд зааж, Morphe үргэлж хамгийн сүүлийн .mpp файлыг ачаалах боломжийг олгоно</string>
-    <string name="settings_dev_bytecode_mode_label">Байткод горим</string>
-    <string name="settings_dev_bytecode_mode_desc">Патчлах явцад DEX байткодод хэрэглэх хувиргалтын горим</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Хурдан</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Аюулгүй</string>
     <string name="settings_dev_validate_label">Хурууны хээний баталгаажуулалт</string>
     <string name="settings_dev_validate_desc">match() бүр зөвхөн нэг функцтэй тохирч байгааг шалгах (патчлах хугацаа удааширна, патчыг туршихад зориулагдсан)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK шалгалт</string>

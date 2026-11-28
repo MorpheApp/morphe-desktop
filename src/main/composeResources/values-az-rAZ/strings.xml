@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Yamaq paketləri</string>
     <string name="patch_selection_run_info_no_bundles">Heç bir paket təyin edilməyib</string>
     <string name="patch_selection_run_info_dev_group">Tərtibatçı seçimləri</string>
-    <string name="patch_selection_run_info_bytecode_mode">Bayt kod rejimi: %1$s</string>
     <string name="patch_selection_run_info_validate">Barmaq izi təsdiqlənməsi: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK təsdiqlənməsi: %1$s</string>
     <string name="patch_selection_group_universal">Universal</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Kitabxanaları təmizlə</string>
     <string name="settings_toggle_developer_options_label">Tərtibatçı seçimləri</string>
     <string name="settings_toggle_developer_options_desc">Yamaq tərtibatçıları üçün. Yamaqların qurulması və sınaqdan keçirilməsi üçün iş axını seçimlərini açır (tam siyahı üçün sənədlərə baxın). Hal-hazırda, bu, yerli mənbəni bir qovluğa yönəldir ki, Morphe həmişə ən yeni .mpp faylını yükləsin</string>
-    <string name="settings_dev_bytecode_mode_label">Bayt kod rejimi</string>
-    <string name="settings_dev_bytecode_mode_desc">Yamaqlama zamanı DEX bayt koduna tətbiq olunan çevrilmə rejimi</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Sürətli</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Təhlükəsiz</string>
     <string name="settings_dev_validate_label">Barmaq izi təsdiqlənməsi</string>
     <string name="settings_dev_validate_desc">Hər bir match() şablonunun yalnız bir metoda uyğun gəldiyini təsdiqlə (daha yavaş yamaqlama, yamaq sınağı üçün)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK təsdiqlənməsi</string>

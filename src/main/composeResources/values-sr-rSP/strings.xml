@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Пакети закрпа</string>
     <string name="patch_selection_run_info_no_bundles">Нема разрешених пакета</string>
     <string name="patch_selection_run_info_dev_group">Опције за програмере</string>
-    <string name="patch_selection_run_info_bytecode_mode">Режим бајткода: %1$s</string>
     <string name="patch_selection_run_info_validate">Валидација отиска прста: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Верификација Android SDK-а: %1$s</string>
     <string name="patch_selection_group_universal">Универзално</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Уклони библиотеке</string>
     <string name="settings_toggle_developer_options_label">Опције за програмере</string>
     <string name="settings_toggle_developer_options_desc">За програмере закрпа. Откључава низ опција радног процеса за прављење и тестирање закрпа (погледајте документацију за пун списак). За сада, то усмерава локални извор на фасциклу тако да Morphe увек учитава њен најновији .mpp</string>
-    <string name="settings_dev_bytecode_mode_label">Режим бајткода</string>
-    <string name="settings_dev_bytecode_mode_desc">Режим трансформације примењен на DEX бајткод током патчинга</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Брз</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Безбедан</string>
     <string name="settings_dev_validate_label">Валидација отиска прста</string>
     <string name="settings_dev_validate_desc">Валидирај да сваки match() одговара само једној методи (спорији патчинг, за тестирање патчева)</string>
     <string name="settings_dev_verify_sdk_label">Верификација Android SDK-а</string>

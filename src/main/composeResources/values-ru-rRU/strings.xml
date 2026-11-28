@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Пакеты патчей</string>
     <string name="patch_selection_run_info_no_bundles">Пакеты не найдены</string>
     <string name="patch_selection_run_info_dev_group">Для разработчиков</string>
-    <string name="patch_selection_run_info_bytecode_mode">Режим байт-кода: %1$s</string>
     <string name="patch_selection_run_info_validate">Валидация отпечатков: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Верификация Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Универсальные</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Удаление библиотек</string>
     <string name="settings_toggle_developer_options_label">Параметры разработчика</string>
     <string name="settings_toggle_developer_options_desc">Для разработчиков патчей. Открывает набор параметров рабочего процесса для создания и тестирования патчей (см. документацию для полного списка). Сейчас это позволяет указать локальный источник на папку, чтобы Morphe всегда загружал его новейший .mpp</string>
-    <string name="settings_dev_bytecode_mode_label">Режим байт-кода</string>
-    <string name="settings_dev_bytecode_mode_desc">Режим трансформации, применяемый к DEX-байт-коду во время патчинга</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Быстро</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Безопасный</string>
     <string name="settings_dev_validate_label">Валидация отпечатков</string>
     <string name="settings_dev_validate_desc">Проверка того, что каждый match() соответствует только одному методу (более медленный патчинг, для тестирования патчей)</string>
     <string name="settings_dev_verify_sdk_label">Верификация Android SDK</string>

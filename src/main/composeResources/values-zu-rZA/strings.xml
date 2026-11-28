@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Ama-Patch bundles</string>
     <string name="patch_selection_run_info_no_bundles">Ayikho ama-bundles axazululiwe</string>
     <string name="patch_selection_run_info_dev_group">Izinketho zomthuthukisi</string>
-    <string name="patch_selection_run_info_bytecode_mode">Imode yebytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">Ukuqinisekisa iminwe: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Ukuqinisekisa i-Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Universal</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Susa ama-libs</string>
     <string name="settings_toggle_developer_options_label">Izinketho zomthuthukisi</string>
     <string name="settings_toggle_developer_options_desc">Kubalulekile kubathuthukisi be-patch. Kuvula iqembu lezinketho zokusebenza zokwakha nokuhlola ama-patches (bona imibhalo ukuze uthole uhlu olugcwele). Okwamanje, lokhu kusho ukuqondisa isimo sendawo efolder ukuze iMorphe ihleze ilanda i-.mpp yakhe entsha</string>
-    <string name="settings_dev_bytecode_mode_label">Imode yebytecode</string>
-    <string name="settings_dev_bytecode_mode_desc">Imode yokushintsha esetshenziswa ku-DEX bytecode ngesikhathi sokupatcha</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Esheshayo</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Ephephile</string>
     <string name="settings_dev_validate_label">Ukuqinisekisa iminwe</string>
     <string name="settings_dev_validate_desc">Qinisekisa ukuthi i-match() ngayinye ihambisana nendlela eyodwa kuphela (ukupatcha kuthatha isikhathi eside, ukuhlolwa kwe-patch)</string>
     <string name="settings_dev_verify_sdk_label">Ukuqinisekisa i-Android SDK</string>

@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">修補包</string>
     <string name="patch_selection_run_info_no_bundles">未解析任何套件</string>
     <string name="patch_selection_run_info_dev_group">開發者選項</string>
-    <string name="patch_selection_run_info_bytecode_mode">字節碼模式：%1$s</string>
     <string name="patch_selection_run_info_validate">指紋驗證：%1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK 驗證：%1$s</string>
     <string name="patch_selection_group_universal">通用</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">剝離程式庫</string>
     <string name="settings_toggle_developer_options_label">開發人員選項</string>
     <string name="settings_toggle_developer_options_desc">供修補檔開發者使用。解鎖一系列用於建置和測試修補檔的工作流程選項（完整清單請參閱文件）。目前，這可讓本機來源指向資料夾，使 Morphe 一律載入其中最新的 .mpp</string>
-    <string name="settings_dev_bytecode_mode_label">字節碼模式</string>
-    <string name="settings_dev_bytecode_mode_desc">修補期間應用於 DEX 字節碼的轉換模式</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">快速</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">安全</string>
     <string name="settings_dev_validate_label">指紋驗證</string>
     <string name="settings_dev_validate_desc">驗證每個 match() 僅匹配一個方法（修補速度較慢，用於修補測試）</string>
     <string name="settings_dev_verify_sdk_label">Android SDK 驗證</string>

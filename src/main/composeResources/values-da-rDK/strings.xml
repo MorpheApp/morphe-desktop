@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Patch-bundter</string>
     <string name="patch_selection_run_info_no_bundles">Ingen bundter fundet</string>
     <string name="patch_selection_run_info_dev_group">Udviklerindstillinger</string>
-    <string name="patch_selection_run_info_bytecode_mode">Bytecode-tilstand: %1$s</string>
     <string name="patch_selection_run_info_validate">Fingeraftryksvalidering: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK-verifikation: %1$s</string>
     <string name="patch_selection_group_universal">Universel</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Strip biblioteker</string>
     <string name="settings_toggle_developer_options_label">Udviklerindstillinger</string>
     <string name="settings_toggle_developer_options_desc">Til patch-udviklere. Låser op for en række workflow-indstillinger til at bygge og teste patches (se dokumentationen for den fulde liste). Indtil videre betyder det at pege en lokal kilde på en mappe, så Morphe altid indlæser dens nyeste .mpp</string>
-    <string name="settings_dev_bytecode_mode_label">Bytecode-tilstand</string>
-    <string name="settings_dev_bytecode_mode_desc">Transformationsmetode anvendt på DEX-bytecode under patching</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Hurtig</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Sikker</string>
     <string name="settings_dev_validate_label">Fingeraftryksvalidering</string>
     <string name="settings_dev_validate_desc">Valider at hvert match() kun matcher én metode (langsommere patching, til patch-testning)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK-verifikation</string>

@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Patch paketlari</string>
     <string name="patch_selection_run_info_no_bundles">Hech qanday paketlar aniqlanmadi</string>
     <string name="patch_selection_run_info_dev_group">Dasturchi variantlari</string>
-    <string name="patch_selection_run_info_bytecode_mode">Bytekod rejimi: %1$s</string>
     <string name="patch_selection_run_info_validate">Fingerprint tekshiruvi: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK tekshiruvi: %1$s</string>
     <string name="patch_selection_group_universal">Universal</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Kutubxonalarni tozalash</string>
     <string name="settings_toggle_developer_options_label">Dasturchi variantlari</string>
     <string name="settings_toggle_developer_options_desc">Patch dasturchilari uchun. Patchlarni yaratish va test qilish uchun ish oqimi variantlari to'plamini ochadi (to'liq ro'yxat uchun hujjatlarni ko'ring). Hozirda bu Morphe har doim eng yangi .mpp faylini yuklashi uchun mahalliy manbani papkaga yo'naltirishni anglatadi</string>
-    <string name="settings_dev_bytecode_mode_label">Bytekod rejimi</string>
-    <string name="settings_dev_bytecode_mode_desc">Patchlash paytida DEX bytekodiga qo'llaniladigan transformatsiya rejimi</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Tezkor</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Xavfsiz</string>
     <string name="settings_dev_validate_label">Fingerprint tekshiruvi</string>
     <string name="settings_dev_validate_desc">Har bir match() faqat bitta metodga mos kelishini tekshirish (patchlash sekinroq kechadi, patchlarni test qilish uchun)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK tekshiruvi</string>

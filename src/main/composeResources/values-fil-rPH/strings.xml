@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Mga patch bundle</string>
     <string name="patch_selection_run_info_no_bundles">Walang niresolve na bundle</string>
     <string name="patch_selection_run_info_dev_group">Mga opsyon ng developer</string>
-    <string name="patch_selection_run_info_bytecode_mode">Bytecode mode: %1$s</string>
     <string name="patch_selection_run_info_validate">Pagpapatunay ng fingerprint: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Pagpapatunay ng Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Pangkalahatan</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">I-strip ang mga lib</string>
     <string name="settings_toggle_developer_options_label">Mga developer option</string>
     <string name="settings_toggle_developer_options_desc">Para sa mga patch developer. Binubuksan ang isang suite ng workflow options para sa pagbuo at pag-test ng mga patch (tingnan ang dokumentasyon para sa buong listahan). Sa ngayon, itinuturo nito ang isang lokal na source sa isang folder upang palaging i-load ng Morphe ang pinakabagong .mpp nito</string>
-    <string name="settings_dev_bytecode_mode_label">Bytecode mode</string>
-    <string name="settings_dev_bytecode_mode_desc">Transformation mode na inilapat sa DEX bytecode habang nagpa-patch</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Mabilis</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Ligtas</string>
     <string name="settings_dev_validate_label">Pagpapatunay ng fingerprint</string>
     <string name="settings_dev_validate_desc">I-validate na ang bawat match() ay tumutugma lamang sa isang method (mas mabagal na patching, para sa pag-test ng patch)</string>
     <string name="settings_dev_verify_sdk_label">Pagpapatunay ng Android SDK</string>

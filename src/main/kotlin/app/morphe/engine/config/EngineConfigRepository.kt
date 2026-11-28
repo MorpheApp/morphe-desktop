@@ -127,9 +127,6 @@ open class EngineConfigRepository(
     suspend fun setDeveloperOptions(enabled: Boolean) =
         saveConfig { it.copy(developerOptions = enabled) }
 
-    suspend fun setBytecodeMode(mode: String) =
-        saveConfig { it.copy(bytecodeMode = mode) }
-
     suspend fun setValidateFingerprints(enabled: Boolean) =
         saveConfig { it.copy(validateFingerprints = enabled) }
 

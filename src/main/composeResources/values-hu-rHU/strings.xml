@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Javítócsomagok</string>
     <string name="patch_selection_run_info_no_bundles">Nincs feloldott csomag</string>
     <string name="patch_selection_run_info_dev_group">Fejlesztői lehetőségek</string>
-    <string name="patch_selection_run_info_bytecode_mode">Bytecode mód: %1$s</string>
     <string name="patch_selection_run_info_validate">Ujjlenyomat ellenőrzése: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK ellenőrzése: %1$s</string>
     <string name="patch_selection_group_universal">Univerzális</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Könyvtárak eltávolítása</string>
     <string name="settings_toggle_developer_options_label">Fejlesztői beállítások</string>
     <string name="settings_toggle_developer_options_desc">Javításfejlesztőknek. Munkafolyamat-beállítások sorát nyitja meg a javítások építéséhez és teszteléséhez (a teljes listát lásd a dokumentációban). Egyelőre ez azt jelenti, hogy egy helyi forrást mappára állíthatsz, így a Morphe mindig a legújabb .mpp-t tölti be</string>
-    <string name="settings_dev_bytecode_mode_label">Bytecode mód</string>
-    <string name="settings_dev_bytecode_mode_desc">A patching során a DEX bytecode-ra alkalmazott átalakítási mód</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Gyors</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Biztonságos</string>
     <string name="settings_dev_validate_label">Ujjlenyomat ellenőrzése</string>
     <string name="settings_dev_validate_desc">Ellenőrzi, hogy minden match() csak egyetlen metódához tartozik (lassabb patching, patch teszteléshez)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK ellenőrzése</string>

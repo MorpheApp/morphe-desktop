@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Патч пакеттери</string>
     <string name="patch_selection_run_info_no_bundles">Эч кандай пакеттер табылган жок</string>
     <string name="patch_selection_run_info_dev_group">Иштеп чыгаруучунун параметрлери</string>
-    <string name="patch_selection_run_info_bytecode_mode">Байткод режими: %1$s</string>
     <string name="patch_selection_run_info_validate">Мандап изин берүүнү текшерүү: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK текшерүүсү: %1$s</string>
     <string name="patch_selection_group_universal">Универсалдуу</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Китапканаларды кесүү</string>
     <string name="settings_toggle_developer_options_label">Иштеп чыгуучулар үчүн опциялар</string>
     <string name="settings_toggle_developer_options_desc">Патч иштеп чыгуучулары үчүн. Патчтарды түзүү жана тестирлөө үчүн жумушчу опциялардын топтомун ачат (толук тизмеси үчүн документацияны караңыз). Азыркы учурда бул Morphe ар дайым эң жаңы .mpp файлын жүктөөсү үчүн жергиликтүү булакты папкага багыттоо болуп саналат</string>
-    <string name="settings_dev_bytecode_mode_label">Байткод режими</string>
-    <string name="settings_dev_bytecode_mode_desc">Патчтоо учурунда DEX байткодуна колдонулган трансформация режими</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Тез</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Коопсуз</string>
     <string name="settings_dev_validate_label">Мандап изин берүүнү текшерүү</string>
     <string name="settings_dev_validate_desc">Ар бир match() бир гана методго дал келерин текшерүү (патчтоону жайлатат, патчти сыноо үчүн)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK текшерүүсү</string>

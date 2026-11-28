@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">पैच बंडल</string>
     <string name="patch_selection_run_info_no_bundles">कोई बंडल हल नहीं हुआ</string>
     <string name="patch_selection_run_info_dev_group">डेवलपर विकल्प</string>
-    <string name="patch_selection_run_info_bytecode_mode">बाइटकोड मोड: %1$s</string>
     <string name="patch_selection_run_info_validate">फिंगरप्रिंट सत्यापन: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK सत्यापन: %1$s</string>
     <string name="patch_selection_group_universal">यूनिवर्सल</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">स्ट्रिप लिब्स</string>
     <string name="settings_toggle_developer_options_label">डेवलपर विकल्प</string>
     <string name="settings_toggle_developer_options_desc">पैच डेवलपर्स के लिए। पैच बनाने और परीक्षण के लिए वर्कफ़्लो विकल्पों का एक सेट अनलॉक करता है (पूरी सूची के लिए दस्तावेज़ देखें)। अभी के लिए, यह एक स्थानीय स्रोत को एक फ़ोल्डर पर इंगित करता है ताकि Morphe हमेशा उसका नवीनतम .mpp लोड करे</string>
-    <string name="settings_dev_bytecode_mode_label">बाइटकोड मोड</string>
-    <string name="settings_dev_bytecode_mode_desc">पैचिंग के दौरान DEX बाइटकोड पर लागू ट्रांसफॉर्मेशन मोड</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">तेज़</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">सुरक्षित</string>
     <string name="settings_dev_validate_label">फिंगरप्रिंट सत्यापन</string>
     <string name="settings_dev_validate_desc">सत्यापित करें कि प्रत्येक match() केवल एक मेथड से मेल खाता है (धीमी पैचिंग, पैच टेस्टिंग के लिए)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK सत्यापन</string>

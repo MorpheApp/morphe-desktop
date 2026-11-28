@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Paikkausniput</string>
     <string name="patch_selection_run_info_no_bundles">Ei nippuja selvitetty</string>
     <string name="patch_selection_run_info_dev_group">Kehittäjäasetukset</string>
-    <string name="patch_selection_run_info_bytecode_mode">Tavukooditila: %1$s</string>
     <string name="patch_selection_run_info_validate">Sormenjäljen vahvistus: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK -varmentaminen: %1$s</string>
     <string name="patch_selection_group_universal">Universaali</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Poista kirjastot</string>
     <string name="settings_toggle_developer_options_label">Kehittäjäasetukset</string>
     <string name="settings_toggle_developer_options_desc">Paikkauskehittäjille. Avaa joukon työnkulkuvaihtoehtoja paikkausten rakentamiseen ja testaamiseen (katso täysi lista dokumentaatiosta). Toistaiseksi se tarkoittaa paikallisen lähteen osoittamista kansioon, jotta Morphe lataa aina sen uusimman .mpp-tiedoston</string>
-    <string name="settings_dev_bytecode_mode_label">Tavukooditila</string>
-    <string name="settings_dev_bytecode_mode_desc">Paikkauksen aikana DEX-tavukoodiin sovellettava muunnostila</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Nopea</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Turvallinen</string>
     <string name="settings_dev_validate_label">Sormenjäljen vahvistus</string>
     <string name="settings_dev_validate_desc">Varmista, että jokainen match() vastaa vain yhtä metodia (hidastaa paikkausta, tarkoitettu paikkaustestaukseen)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK -varmentaminen</string>

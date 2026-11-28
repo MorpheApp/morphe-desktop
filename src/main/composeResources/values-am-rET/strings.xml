@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">የፓች ጥቅሎች</string>
     <string name="patch_selection_run_info_no_bundles">የተፈቱ ጥቅሎች የሉም</string>
     <string name="patch_selection_run_info_dev_group">የልማት አማራጮች</string>
-    <string name="patch_selection_run_info_bytecode_mode">የባይትኮድ ሁነታ: %1$s</string>
     <string name="patch_selection_run_info_validate">የጣት አሻራ ማረጋገጫ: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">የAndroid SDK ማረጋገጫ: %1$s</string>
     <string name="patch_selection_group_universal">ዩኒቨርሳል</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">ላይብረሪዎችን አስወግድ</string>
     <string name="settings_toggle_developer_options_label">የልማት አማራጮች</string>
     <string name="settings_toggle_developer_options_desc">ለፓች አልሚዎች። ፓቾችን ለመገንባት እና ለመሞከር የሚያስችሉ የሥራ ፍሰት አማራጮችን ይከፍታል (ሙሉ ዝርዝሩን ለማየት ሰነዱን ይመልከቱ)። ለጊዜው፣ ይህ Morphe ሁልጊዜ አዲሱን .mpp እንዲጭን የአካባቢ ምንጭን ወደ ፎልደር መጠቆም ነው</string>
-    <string name="settings_dev_bytecode_mode_label">የባይትኮድ ሁነታ</string>
-    <string name="settings_dev_bytecode_mode_desc">በፓቺንግ ወቅት በDEX ባይትኮድ ላይ የሚተገበር የትራንስፎርሜሽን ሁነታ</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">ፈጣን</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">አስተማማኝ</string>
     <string name="settings_dev_validate_label">የጣት አሻራ ማረጋገጫ</string>
     <string name="settings_dev_validate_desc">እያንዳንዱ match() አንድ ዘዴ ብቻ እንደሚዛመድ ያረጋግጡ (ፓቺንግን ያዘገያል፣ ለፓች ሙከራ)</string>
     <string name="settings_dev_verify_sdk_label">የAndroid SDK ማረጋገጫ</string>

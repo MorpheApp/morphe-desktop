@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">பேட்ச் தொகுப்புகள்</string>
     <string name="patch_selection_run_info_no_bundles">தொகுப்புகள் எதுவும் தீர்மானிக்கப்படவில்லை</string>
     <string name="patch_selection_run_info_dev_group">டெவலப்பர் விருப்பங்கள்</string>
-    <string name="patch_selection_run_info_bytecode_mode">பைட் கோட் பயன்முறை: %1$s</string>
     <string name="patch_selection_run_info_validate">கைரேகை சரிபார்ப்பு: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK சரிபார்ப்பு: %1$s</string>
     <string name="patch_selection_group_universal">யுனிவர்சல்</string>
@@ -865,10 +864,6 @@
     <string name="settings_section_strip_libs">லைப்ஸை நீக்குதல்</string>
     <string name="settings_toggle_developer_options_label">டெவலப்பர் விருப்பங்கள்</string>
     <string name="settings_toggle_developer_options_desc">பேட்ச் டெவலப்பர்களுக்காக. பேட்ச்களை உருவாக்குவதற்கும் மற்றும் சோதனை செய்வதற்கும் தேவையான பணிப்பாய்வு விருப்பங்களின் தொகுப்பை இது திறக்கிறது (முழு பட்டியலுக்கு ஆவணங்களைப் பார்க்கவும்). தற்போது, Morphe எப்போதும் அதன் புதிய .mpp கோப்பை ஏற்றும் வகையில் ஒரு லோக்கல் சோர்ஸை ஃபோல்டரில் குறிப்பிடுவது இதில் அடங்கும்</string>
-    <string name="settings_dev_bytecode_mode_label">பைட் கோட் பயன்முறை</string>
-    <string name="settings_dev_bytecode_mode_desc">பேட்ச் செய்யும்போது DEX பைட் கோடில் பயன்படுத்தப்படும் உருமாற்ற பயன்முறை</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">வேகமானது</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">பாதுகாப்பானது</string>
     <string name="settings_dev_validate_label">கைரேகை சரிபார்ப்பு</string>
     <string name="settings_dev_validate_desc">ஒவ்வொரு match()-உம் ஒரு மெத்தடை மட்டுமே பொருத்துகிறது என்பதை சரிபார்க்கவும் (மெதுவான பேட்ச்சிங், பேட்ச் சோதனைக்காக)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK சரிபார்ப்பு</string>

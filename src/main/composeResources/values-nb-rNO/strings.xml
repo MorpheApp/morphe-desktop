@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Patch-pakker</string>
     <string name="patch_selection_run_info_no_bundles">Ingen pakker funnet</string>
     <string name="patch_selection_run_info_dev_group">Utvikleralternativer</string>
-    <string name="patch_selection_run_info_bytecode_mode">Bytekodemodus: %1$s</string>
     <string name="patch_selection_run_info_validate">Validering av fingeravtrykk: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Verifisering av Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Universell</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Stripp biblioteker</string>
     <string name="settings_toggle_developer_options_label">Utvikleralternativer</string>
     <string name="settings_toggle_developer_options_desc">For patch-utviklere. Låser opp en rekke arbeidsflytalternativer for å bygge og teste patcher (se dokumentasjonen for full liste). Foreløpig handler det om å peke en lokal kilde til en mappe slik at Morphe alltid laster dens nyeste .mpp</string>
-    <string name="settings_dev_bytecode_mode_label">Bytekodemodus</string>
-    <string name="settings_dev_bytecode_mode_desc">Transformasjonsmodus anvendt på DEX-bytekode under patching</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Rask</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Sikker</string>
     <string name="settings_dev_validate_label">Validering av fingeravtrykk</string>
     <string name="settings_dev_validate_desc">Valider at hver match() kun samsvarer med én metode (tregere patching, for testing av patcher)</string>
     <string name="settings_dev_verify_sdk_label">Verifisering av Android SDK</string>

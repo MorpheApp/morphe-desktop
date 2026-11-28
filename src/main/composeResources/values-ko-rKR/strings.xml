@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">패치 번들</string>
     <string name="patch_selection_run_info_no_bundles">확인된 번들 없음</string>
     <string name="patch_selection_run_info_dev_group">개발자 옵션</string>
-    <string name="patch_selection_run_info_bytecode_mode">바이트코드 모드: %1$s</string>
     <string name="patch_selection_run_info_validate">지문 검증: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK 확인: %1$s</string>
     <string name="patch_selection_group_universal">유니버설</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">라이브러리 제거</string>
     <string name="settings_toggle_developer_options_label">개발자 옵션</string>
     <string name="settings_toggle_developer_options_desc">패치 개발자용입니다. 패치를 빌드하고 테스트하기 위한 일련의 워크플로 옵션을 잠금 해제합니다(전체 목록은 문서 참조). 현재로서는 로컬 소스를 폴더로 지정하여 Morphe가 항상 최신 .mpp를 불러오도록 하는 것입니다</string>
-    <string name="settings_dev_bytecode_mode_label">바이트코드 모드</string>
-    <string name="settings_dev_bytecode_mode_desc">패치 중 DEX 바이트코드에 적용되는 변환 모드</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">빠름</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">안전</string>
     <string name="settings_dev_validate_label">지문 검증</string>
     <string name="settings_dev_validate_desc">각 match()가 단 하나의 메서드와만 일치하는지 검증합니다 (패치 속도가 느려지며, 패치 테스트용으로 사용됩니다)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK 확인</string>

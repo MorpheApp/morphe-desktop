@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Pakiety modyfikacji</string>
     <string name="patch_selection_run_info_no_bundles">Nie odnaleziono pakietów</string>
     <string name="patch_selection_run_info_dev_group">Opcje programisty</string>
-    <string name="patch_selection_run_info_bytecode_mode">Tryb kodu bajtowego: %1$s</string>
     <string name="patch_selection_run_info_validate">Walidacja sygnatur: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Weryfikacja Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Uniwersalne</string>
@@ -867,10 +866,6 @@
     <string name="settings_section_strip_libs">Usuwanie bibliotek</string>
     <string name="settings_toggle_developer_options_label">Opcje programisty</string>
     <string name="settings_toggle_developer_options_desc">Dla twórców modyfikacji. Odblokowuje zestaw opcji ułatwiających budowanie i testowanie modyfikacji (pełna lista w dokumentacji). Na ten moment pozwala wskazać folder jako źródło lokalne, aby Morphe zawsze wczytywało z niego najnowszy plik .mpp</string>
-    <string name="settings_dev_bytecode_mode_label">Tryb kodu bajtowego</string>
-    <string name="settings_dev_bytecode_mode_desc">Tryb przekształcania stosowany do kodu bajtowego DEX podczas modyfikowania</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Szybki</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Bezpieczny</string>
     <string name="settings_dev_validate_label">Walidacja sygnatur</string>
     <string name="settings_dev_validate_desc">Sprawdzaj, czy każde wywołanie match() pasuje tylko do jednej metody (wolniejsze modyfikowanie, przeznaczone do testowania modyfikacji)</string>
     <string name="settings_dev_verify_sdk_label">Weryfikacja Android SDK</string>

@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">პატჩის პაკეტები</string>
     <string name="patch_selection_run_info_no_bundles">პაკეტები ვერ მოიძებნა</string>
     <string name="patch_selection_run_info_dev_group">დეველოპერის პარამეტრები</string>
-    <string name="patch_selection_run_info_bytecode_mode">ბაიტკოდის რეჟიმი: %1$s</string>
     <string name="patch_selection_run_info_validate">თითის ანაბეჭდის ვალიდაცია: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK-ის ვერიფიკაცია: %1$s</string>
     <string name="patch_selection_group_universal">უნივერსალური</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">ბიბლიოთეკების გასუფთავება</string>
     <string name="settings_toggle_developer_options_label">დეველოპერის პარამეტრები</string>
     <string name="settings_toggle_developer_options_desc">პატჩების დეველოპერებისთვის. განბლოკავს სამუშაო პროცესის ოფციების ნაკრებს პატჩების შესაქმნელად და გამოსაცდელად (იხილეთ სრული სია დოკუმენტაციაში). ამჟამად, ეს ნიშნავს ლოკალური წყაროს მიბმას საქაღალდესთან, რათა Morphe-მა ყოველთვის ჩატვირთოს უახლესი .mpp ფაილი</string>
-    <string name="settings_dev_bytecode_mode_label">ბაიტკოდის რეჟიმი</string>
-    <string name="settings_dev_bytecode_mode_desc">ტრანსფორმაციის რეჟიმი, რომელიც გამოიყენება DEX ბაიტკოდისთვის პატჩინგის დროს</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">სწრაფი</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">უსაფრთხო</string>
     <string name="settings_dev_validate_label">თითის ანაბეჭდის ვალიდაცია</string>
     <string name="settings_dev_validate_desc">შეამოწმეთ, რომ თითოეული match() შეესაბამება მხოლოდ ერთ მეთოდს (უფრო ნელი პატჩინგი, პატჩის ტესტირებისთვის)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK-ის ვერიფიკაცია</string>

@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Paketi zakrpa</string>
     <string name="patch_selection_run_info_no_bundles">Nema razrešenih paketa</string>
     <string name="patch_selection_run_info_dev_group">Opcije za programere</string>
-    <string name="patch_selection_run_info_bytecode_mode">Režim bajtkoda: %1$s</string>
     <string name="patch_selection_run_info_validate">Validacija otiska: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Verifikacija Android SDK-a: %1$s</string>
     <string name="patch_selection_group_universal">Univerzalno</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Ukloni biblioteke</string>
     <string name="settings_toggle_developer_options_label">Opcije za programere</string>
     <string name="settings_toggle_developer_options_desc">Za programere zakrpa. Otključava niz opcija radnog toka za pravljenje i testiranje zakrpa (pogledaj dokumentaciju za punu listu). Za sada, to je usmeravanje lokalnog izvora na fasciklu tako da Morphe uvek učitava njen najnoviji .mpp</string>
-    <string name="settings_dev_bytecode_mode_label">Režim bajtkoda</string>
-    <string name="settings_dev_bytecode_mode_desc">Režim transformacije primenjen na DEX bajtkod tokom zakrpljivanja</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Brzo</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Sigurno</string>
     <string name="settings_dev_validate_label">Validacija otiska</string>
     <string name="settings_dev_validate_desc">Validirajte da svaki match() odgovara samo jednoj metodi (sporije zakrpljivanje, za testiranje zakrpa)</string>
     <string name="settings_dev_verify_sdk_label">Verifikacija Android SDK-a</string>

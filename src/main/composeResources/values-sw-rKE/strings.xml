@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Vifurushi vya patch</string>
     <string name="patch_selection_run_info_no_bundles">Hakuna vifurushi vilivyotatuliwa</string>
     <string name="patch_selection_run_info_dev_group">Chaguzi za msanidi programu</string>
-    <string name="patch_selection_run_info_bytecode_mode">Hali ya Bytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">Uthibitisho wa fingerprint: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Uhakiki wa Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Universal</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Ondoa libs</string>
     <string name="settings_toggle_developer_options_label">Chaguo za msanidi programu</string>
     <string name="settings_toggle_developer_options_desc">Kwa wasanidi wa patch. Inafungua seti ya chaguo za mtiririko wa kazi kwa ajili ya kujenga na kupima patch (angalia nyaraka kwa orodha kamili). Kwa sasa, hiyo ni kuelekeza chanzo cha ndani kwenye folda ili Morphe kila wakati ipakie .mpp yake mpya zaidi</string>
-    <string name="settings_dev_bytecode_mode_label">Hali ya Bytecode</string>
-    <string name="settings_dev_bytecode_mode_desc">Hali ya mabadiliko inayotumika kwenye DEX bytecode wakati wa patching</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Haraka</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Salama</string>
     <string name="settings_dev_validate_label">Uthibitisho wa fingerprint</string>
     <string name="settings_dev_validate_desc">Thibitisha kwamba kila match() inalingana na njia moja tu (patching ya polepole, kwa ajili ya upimaji wa patch)</string>
     <string name="settings_dev_verify_sdk_label">Uhakiki wa Android SDK</string>

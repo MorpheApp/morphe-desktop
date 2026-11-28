@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">بسته‌های پچ</string>
     <string name="patch_selection_run_info_no_bundles">هیچ باندلی شناسایی نشد</string>
     <string name="patch_selection_run_info_dev_group">گزینه‌های توسعه‌دهنده</string>
-    <string name="patch_selection_run_info_bytecode_mode">حالت بایت‌کد: %1$s</string>
     <string name="patch_selection_run_info_validate">اعتبارسنجی اثر انگشت: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">تأیید SDK اندروید: %1$s</string>
     <string name="patch_selection_group_universal">یونیورسال</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">حذف کتابخانه‌ها</string>
     <string name="settings_toggle_developer_options_label">گزینه‌های توسعه‌دهنده</string>
     <string name="settings_toggle_developer_options_desc">برای توسعه‌دهندگان پچ. مجموعه‌ای از گزینه‌های گردش کار برای ساخت و آزمایش پچ‌ها را باز می‌کند (برای فهرست کامل به مستندات مراجعه کنید). در حال حاضر، یعنی اشاره کردن یک منبع محلی به یک پوشه تا Morphe همیشه جدیدترین فایل .mpp را بارگذاری کند</string>
-    <string name="settings_dev_bytecode_mode_label">حالت بایت‌کد</string>
-    <string name="settings_dev_bytecode_mode_desc">حالت تبدیل اعمال شده بر بایت‌کد DEX در هنگام پچ کردن</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">سریع</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">ایمن</string>
     <string name="settings_dev_validate_label">اعتبارسنجی اثر انگشت</string>
     <string name="settings_dev_validate_desc">تأیید اینکه هر match() تنها با یک متد مطابقت دارد (پچ کردن کندتر، برای تست پچ)</string>
     <string name="settings_dev_verify_sdk_label">تأیید SDK اندروید</string>

@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Patch-Bundles</string>
     <string name="patch_selection_run_info_no_bundles">Keine Bundles aufgelöst</string>
     <string name="patch_selection_run_info_dev_group">Entwickleroptionen</string>
-    <string name="patch_selection_run_info_bytecode_mode">Bytecode-Modus: %1$s</string>
     <string name="patch_selection_run_info_validate">Fingerabdruck-Validierung: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android-SDK-Verifizierung: %1$s</string>
     <string name="patch_selection_group_universal">Universell</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Native Bibliotheken entfernen</string>
     <string name="settings_toggle_developer_options_label">Entwickleroptionen</string>
     <string name="settings_toggle_developer_options_desc">Für Patch-Entwickler. Schaltet eine Reihe von Workflow-Optionen zum Erstellen und Testen von Patches frei (siehe Dokumentation für die vollständige Liste). Derzeit bedeutet das, eine lokale Quelle auf einen Ordner zu zeigen, damit Morphe immer dessen neueste .mpp-Datei lädt</string>
-    <string name="settings_dev_bytecode_mode_label">Bytecode-Modus</string>
-    <string name="settings_dev_bytecode_mode_desc">Transformationsmodus, der während des Patchens auf den DEX-Bytecode angewendet wird</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Schnell</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Sicher</string>
     <string name="settings_dev_validate_label">Fingerabdruck-Validierung</string>
     <string name="settings_dev_validate_desc">Überprüfen, ob jedes match() nur einer Methode entspricht (langsameres Patchen, für Patch-Tests)</string>
     <string name="settings_dev_verify_sdk_label">Android-SDK-Verifizierung</string>

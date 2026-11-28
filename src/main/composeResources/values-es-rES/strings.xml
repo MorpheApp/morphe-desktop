@@ -381,7 +381,6 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="patch_selection_run_info_bundles_group">Paquetes de parches</string>
     <string name="patch_selection_run_info_no_bundles">No se resolvió ningún paquete</string>
     <string name="patch_selection_run_info_dev_group">Opciones de desarrollador</string>
-    <string name="patch_selection_run_info_bytecode_mode">Modo de bytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">Validación de huella digital: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Verificación del SDK de Android: %1$s</string>
     <string name="patch_selection_group_universal">Universal</string>
@@ -872,10 +871,6 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_section_strip_libs">Eliminar bibliotecas</string>
     <string name="settings_toggle_developer_options_label">Opciones de desarrollador</string>
     <string name="settings_toggle_developer_options_desc">Para desarrolladores de parches. Desbloquea un conjunto de opciones de flujo de trabajo para crear y probar parches (consulta la documentación para ver la lista completa). Por ahora, consiste en apuntar una fuente local a una carpeta para que Morphe cargue siempre su .mpp más reciente</string>
-    <string name="settings_dev_bytecode_mode_label">Modo de bytecode</string>
-    <string name="settings_dev_bytecode_mode_desc">Modo de transformación aplicado al bytecode DEX durante el parcheo</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Rápido</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Seguro</string>
     <string name="settings_dev_validate_label">Validación de huella digital</string>
     <string name="settings_dev_validate_desc">Valida que cada match() coincida con un solo método (parcheo más lento, para pruebas de parches)</string>
     <string name="settings_dev_verify_sdk_label">Verificación del SDK de Android</string>

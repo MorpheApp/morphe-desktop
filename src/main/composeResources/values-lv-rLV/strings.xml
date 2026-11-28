@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Lāpstu pakaujes</string>
     <string name="patch_selection_run_info_no_bundles">Neviena pakete nav atrasta</string>
     <string name="patch_selection_run_info_dev_group">Izstrādātāja iespējas</string>
-    <string name="patch_selection_run_info_bytecode_mode">Baitkoda režīms: %1$s</string>
     <string name="patch_selection_run_info_validate">Fingerprint validēšana: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK verificēšana: %1$s</string>
     <string name="patch_selection_group_universal">Universāls</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Noņemt bibliotēkas</string>
     <string name="settings_toggle_developer_options_label">Izstrādātāja iespējas</string>
     <string name="settings_toggle_developer_options_desc">Lāpījumu izstrādātājiem. Atver darbplūsmas opciju kopumu lāpījumu veidošanai un testēšanai (pilnu sarakstu skatīt dokumentācijā). Pašlaik tas nozīmē lokāla avota norādīšanu uz mapi, lai Morphe vienmēr ielādētu jaunāko .mpp failu</string>
-    <string name="settings_dev_bytecode_mode_label">Baitkoda režīms</string>
-    <string name="settings_dev_bytecode_mode_desc">Transformācijas režīms, kas tiek pielietots DEX baitkodam lāpīšanas laikā</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Ātrs</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Drošs</string>
     <string name="settings_dev_validate_label">Fingerprint validēšana</string>
     <string name="settings_dev_validate_desc">Validēt, ka katrs match() atbilst tikai vienai metodei (lēnāka lāpīšana, lāpījumu testēšanai)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK verificēšana</string>

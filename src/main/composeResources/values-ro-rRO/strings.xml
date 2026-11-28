@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Pachete de patch-uri</string>
     <string name="patch_selection_run_info_no_bundles">Niciun pachet rezolvat</string>
     <string name="patch_selection_run_info_dev_group">Opțiuni pentru dezvoltatori</string>
-    <string name="patch_selection_run_info_bytecode_mode">Mod bytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">Validarea amprentei: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Verificarea Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Universal</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Strip libs</string>
     <string name="settings_toggle_developer_options_label">Opțiuni dezvoltator</string>
     <string name="settings_toggle_developer_options_desc">Pentru dezvoltatorii de patch-uri. Deblochează un set de opțiuni de workflow pentru construirea și testarea patch-urilor (consultați documentația pentru lista completă). Deocamdată, aceasta înseamnă direcționarea unei surse locale către un dosar, astfel încât Morphe să încarce întotdeauna cel mai nou .mpp</string>
-    <string name="settings_dev_bytecode_mode_label">Mod bytecode</string>
-    <string name="settings_dev_bytecode_mode_desc">Modul de transformare aplicat bytecode-ului DEX în timpul patch-ării</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Rapid</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Sigur</string>
     <string name="settings_dev_validate_label">Validarea amprentei</string>
     <string name="settings_dev_validate_desc">Validează că fiecare match() corespunde unei singure metode (patch-uire mai lentă, pentru testarea patch-urilor)</string>
     <string name="settings_dev_verify_sdk_label">Verificarea Android SDK</string>

@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Պատչերի փաթեթներ</string>
     <string name="patch_selection_run_info_no_bundles">Ոչ մի փաթեթ չի գտնվել</string>
     <string name="patch_selection_run_info_dev_group">Մշակողի տարբերակներ</string>
-    <string name="patch_selection_run_info_bytecode_mode">Բայթկոդի ռեժիմ. %1$s</string>
     <string name="patch_selection_run_info_validate">Մատնահետքի վալիդացիա. %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK-ի վերիֆիկացիա. %1$s</string>
     <string name="patch_selection_group_universal">Ունիվերսալ</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Հեռացնել գրադարանները</string>
     <string name="settings_toggle_developer_options_label">Մշակողի տարբերակներ</string>
     <string name="settings_toggle_developer_options_desc">Փաթեթների մշակողների համար: Բացում է աշխատանքային գործիքների մի շարք հնարավորություններ փաթեթների ստեղծման և թեստավորման համար (տես ամբողջական ցանկը փաստաթղթերում): Այս պահին դա տեղական աղբյուրը թղթապանակին ուղղելն է, որպեսզի Morphe-ը միշտ բեռնի իր ամենաթարմ .mpp-ն</string>
-    <string name="settings_dev_bytecode_mode_label">Բայթկոդի ռեժիմ</string>
-    <string name="settings_dev_bytecode_mode_desc">Փոփոխման ռեժիմ, որը կիրառվում է DEX բայթկոդի վրա փաթեթավորման ժամանակ</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Արագ</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Անվտանգ</string>
     <string name="settings_dev_validate_label">Մատնահետքի վալիդացիա</string>
     <string name="settings_dev_validate_desc">Վալիդացնել, որ յուրաքանչյուր match() համապատասխանում է միայն մեկ մեթոդի (ավելի դանդաղ փաթեթավորում, փաթեթների թեստավորման համար)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK-ի վերիֆիկացիա</string>

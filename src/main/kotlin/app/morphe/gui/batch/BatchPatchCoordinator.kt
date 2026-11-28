@@ -44,7 +44,6 @@ import app.morphe.gui.util.TaskStatus
 import app.morphe.gui.util.getUserMessage
 import app.morphe.gui.util.runProgress
 import app.morphe.morphe_desktop.generated.resources.*
-import app.morphe.patcher.dex.BytecodeMode
 import com.sun.management.OperatingSystemMXBean
 import java.io.File
 import java.lang.management.ManagementFactory
@@ -723,7 +722,6 @@ class BatchPatchCoordinator(
             failOnError = true,
             disablePurge = !engineCfg.autoCleanupTempFiles,
             keystoreDetails = engineCfg.toKeyStoreDetails(),
-            bytecodeMode = if (engineCfg.developerOptions) engineCfg.resolvedBytecodeMode() else BytecodeMode.STRIP_FAST,
             validate = engineCfg.developerOptions && engineCfg.validateFingerprints,
             sdkToolsPath = if (engineCfg.developerOptions) engineCfg.resolvedAndroidSdkPath() else null,
             recordHistory = true,

@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Gói bản vá</string>
     <string name="patch_selection_run_info_no_bundles">Không có gói nào được phân giải</string>
     <string name="patch_selection_run_info_dev_group">Tùy chọn nhà phát triển</string>
-    <string name="patch_selection_run_info_bytecode_mode">Chế độ Bytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">Xác thực dấu vân tay: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Xác minh Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Phổ quát</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Tách thư viện</string>
     <string name="settings_toggle_developer_options_label">Tùy chọn nhà phát triển</string>
     <string name="settings_toggle_developer_options_desc">Dành cho nhà phát triển bản vá. Mở khóa bộ tùy chọn quy trình làm việc để xây dựng và kiểm thử bản vá (xem tài liệu để biết danh sách đầy đủ). Hiện tại, đó là trỏ nguồn cục bộ vào một thư mục để Morphe luôn tải tệp .mpp mới nhất của nó</string>
-    <string name="settings_dev_bytecode_mode_label">Chế độ Bytecode</string>
-    <string name="settings_dev_bytecode_mode_desc">Chế độ chuyển đổi được áp dụng cho bytecode DEX trong quá trình vá</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Nhanh</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">An toàn</string>
     <string name="settings_dev_validate_label">Xác thực dấu vân tay</string>
     <string name="settings_dev_validate_desc">Xác thực rằng mỗi match() chỉ khớp với một phương thức (vá chậm hơn, dùng để kiểm tra bản vá)</string>
     <string name="settings_dev_verify_sdk_label">Xác minh Android SDK</string>

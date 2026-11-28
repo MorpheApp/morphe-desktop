@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Balíčky záplat</string>
     <string name="patch_selection_run_info_no_bundles">Žádné balíčky nebyly vyřešeny</string>
     <string name="patch_selection_run_info_dev_group">Možnosti pro vývojáře</string>
-    <string name="patch_selection_run_info_bytecode_mode">Režim bytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">Validace otisku: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Ověření Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Univerzální</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Odstranit knihovny</string>
     <string name="settings_toggle_developer_options_label">Možnosti pro vývojáře</string>
     <string name="settings_toggle_developer_options_desc">Pro vývojáře záplat. Odemyká sadu možností workflow pro sestavování a testování záplat (viz dokumentace pro úplný seznam). V současnosti to znamená nasměrování lokálního zdroje na složku, aby Morphe vždy načetl nejnovější .mpp</string>
-    <string name="settings_dev_bytecode_mode_label">Režim bytecode</string>
-    <string name="settings_dev_bytecode_mode_desc">Režim transformace aplikovaný na DEX bytecode během záplatování</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Rychlý</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Bezpečný</string>
     <string name="settings_dev_validate_label">Validace otisku</string>
     <string name="settings_dev_validate_desc">Ověřuje, zda každý match() odpovídá pouze jedné metodě (pomalejší záplatování, pro testování záplat)</string>
     <string name="settings_dev_verify_sdk_label">Ověření Android SDK</string>

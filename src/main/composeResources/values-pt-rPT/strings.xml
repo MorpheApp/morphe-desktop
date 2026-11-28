@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Pacotes de patches</string>
     <string name="patch_selection_run_info_no_bundles">Nenhum pacote resolvido</string>
     <string name="patch_selection_run_info_dev_group">Opções de programador</string>
-    <string name="patch_selection_run_info_bytecode_mode">Modo de bytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">Validação de impressão digital: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Verificação do Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Universal</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Remover libs</string>
     <string name="settings_toggle_developer_options_label">Opções de programador</string>
     <string name="settings_toggle_developer_options_desc">Para programadores de patches. Desbloqueia um conjunto de opções de fluxo de trabalho para criar e testar patches (consulte a documentação para a lista completa). Por agora, isto aponta uma fonte local para uma pasta, para que o Morphe carregue sempre o .mpp mais recente</string>
-    <string name="settings_dev_bytecode_mode_label">Modo de bytecode</string>
-    <string name="settings_dev_bytecode_mode_desc">Modo de transformação aplicado ao bytecode DEX durante a aplicação do patch</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Rápido</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Seguro</string>
     <string name="settings_dev_validate_label">Validação de impressão digital</string>
     <string name="settings_dev_validate_desc">Valida se cada match() corresponde a apenas um método (patch mais lento, para teste de patch)</string>
     <string name="settings_dev_verify_sdk_label">Verificação do Android SDK</string>

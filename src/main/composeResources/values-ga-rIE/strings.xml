@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Bearta paiste</string>
     <string name="patch_selection_run_info_no_bundles">Níor réitíodh aon bheart</string>
     <string name="patch_selection_run_info_dev_group">Roghanna forbróra</string>
-    <string name="patch_selection_run_info_bytecode_mode">Mód beartchóid: %1$s</string>
     <string name="patch_selection_run_info_validate">Fíorú méarloirg: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Fíorú Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Uilíoch</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Stiall leabharlanna</string>
     <string name="settings_toggle_developer_options_label">Roghanna forbróra</string>
     <string name="settings_toggle_developer_options_desc">Do fhorbróirí paistí. Díghlasálann sé tacar roghanna sreafa oibre chun paistí a thógáil agus a thástáil (féach an doiciméadú don liosta iomlán). Faoi láthair, is é sin foinse áitiúil a dhíriú ar fhillteán ionas go lódálann Morphe an .mpp is déanaí i gcónaí</string>
-    <string name="settings_dev_bytecode_mode_label">Mód beartchóid</string>
-    <string name="settings_dev_bytecode_mode_desc">Cuirtear mód claochlaithe i bhfeidhm ar bheartchód DEX le linn paisteála</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Tapa</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Sábháilte</string>
     <string name="settings_dev_validate_label">Bailíochtú méarloirg</string>
     <string name="settings_dev_validate_desc">Deimhnigh nach meaitseálann gach match() ach modh amháin (paiteáil níos moille, le haghaidh tástáil paiste)</string>
     <string name="settings_dev_verify_sdk_label">Fíorú Android SDK</string>

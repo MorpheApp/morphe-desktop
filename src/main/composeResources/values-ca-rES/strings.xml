@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Conjunts de pedaços</string>
     <string name="patch_selection_run_info_no_bundles">No s'han resolt conjunts</string>
     <string name="patch_selection_run_info_dev_group">Opcions per a desenvolupadors</string>
-    <string name="patch_selection_run_info_bytecode_mode">Mode de bytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">Validació de l'empremta: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Verificació de l'SDK d'Android: %1$s</string>
     <string name="patch_selection_group_universal">Universal</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Eliminar libs</string>
     <string name="settings_toggle_developer_options_label">Opcions per a desenvolupadors</string>
     <string name="settings_toggle_developer_options_desc">Per a desenvolupadors de patches. Desbloqueja un conjunt d'opcions de flux de treball per a la creació i prova de patches (consulta la documentació per a obtenir la llista completa). Per ara, això consisteix a apuntar una font local a una carpeta perquè Morphe sempre carregui el seu .mpp més recent</string>
-    <string name="settings_dev_bytecode_mode_label">Mode de bytecode</string>
-    <string name="settings_dev_bytecode_mode_desc">Mode de transformació aplicat al bytecode DEX durant el patxat</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Ràpid</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Segur</string>
     <string name="settings_dev_validate_label">Validació de l'empremta</string>
     <string name="settings_dev_validate_desc">Valida que cada match() coincideixi amb un sol mètode (patxat més lent, per a proves de patxes)</string>
     <string name="settings_dev_verify_sdk_label">Verificació de l'SDK d'Android</string>

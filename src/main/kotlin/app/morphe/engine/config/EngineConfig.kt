@@ -12,7 +12,6 @@ import app.morphe.engine.apk.AndroidArchitectures
 import app.morphe.engine.util.AndroidSdkLocator
 import app.morphe.engine.util.PortablePaths
 import app.morphe.patcher.apk.ApkUtils
-import app.morphe.patcher.dex.BytecodeMode
 import java.io.File
 import kotlinx.serialization.Serializable
 
@@ -35,7 +34,6 @@ data class EngineConfig(
     val developerOptions: Boolean = false,
     val excludedMppPatterns: List<String> = emptyList(),
     val lastLocalPatchDir: String? = null,
-    val bytecodeMode: String = "STRIP_FAST",
     val validateFingerprints: Boolean = false,
     val verifyWithSdk: Boolean = false,
     val customAndroidSdkPath: String? = null,
@@ -59,9 +57,6 @@ data class EngineConfig(
         moveOriginalApks -> SaveOriginalApk.MOVE
         else -> SaveOriginalApk.COPY
     }
-
-    fun resolvedBytecodeMode(): BytecodeMode =
-        runCatching { BytecodeMode.valueOf(bytecodeMode) }.getOrDefault(BytecodeMode.STRIP_FAST)
 
     fun toKeyStoreDetails(): ApkUtils.KeyStoreDetails? {
         val ks = resolvedKeystorePath() ?: return null

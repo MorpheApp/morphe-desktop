@@ -379,7 +379,6 @@
     <string name="patch_selection_run_info_bundles_group">Пакети с кръпки</string>
     <string name="patch_selection_run_info_no_bundles">Няма разрешени пакети</string>
     <string name="patch_selection_run_info_dev_group">Опции за разработчици</string>
-    <string name="patch_selection_run_info_bytecode_mode">Режим на байткод: %1$s</string>
     <string name="patch_selection_run_info_validate">Валидиране на отпечатъка: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Проверка на Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Универсални</string>
@@ -870,10 +869,6 @@
     <string name="settings_section_strip_libs">Премахване на библиотеки</string>
     <string name="settings_toggle_developer_options_label">Опции за разработчици</string>
     <string name="settings_toggle_developer_options_desc">За разработчици на кръпки. Отключва набор от опции за работния процес за изграждане и тестване на кръпки (вижте документацията за пълния списък). Засега това насочва локален източник към папка, така че Morphe винаги зарежда най-новия си .mpp</string>
-    <string name="settings_dev_bytecode_mode_label">Режим на байткод</string>
-    <string name="settings_dev_bytecode_mode_desc">Режим на трансформация, приложен към DEX байткода по време на пачването</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Бърз</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Безопасен</string>
     <string name="settings_dev_validate_label">Валидиране на отпечатъка</string>
     <string name="settings_dev_validate_desc">Валидирайте, че всяко match() съвпада само с един метод (по-бавно пачване, за тестване на пачове)</string>
     <string name="settings_dev_verify_sdk_label">Проверка на Android SDK</string>

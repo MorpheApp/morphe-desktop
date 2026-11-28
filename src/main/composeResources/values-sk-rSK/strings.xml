@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Balíky záplat</string>
     <string name="patch_selection_run_info_no_bundles">Neboli získané žiadne balíky</string>
     <string name="patch_selection_run_info_dev_group">Vývojárske možnosti</string>
-    <string name="patch_selection_run_info_bytecode_mode">Režim bytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">Overenie odtlačku: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Overenie Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Univerzálne</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Odstrániť knižnice</string>
     <string name="settings_toggle_developer_options_label">Možnosti pre vývojárov</string>
     <string name="settings_toggle_developer_options_desc">Pre vývojárov záplat. Odomyká sadu možností pracovného postupu na zostavovanie a testovanie záplat (úplný zoznam nájdete v dokumentácii). Zatiaľ ide o nasmerovanie lokálneho zdroja na priečinok, aby Morphe vždy načítaval jeho najnovší .mpp</string>
-    <string name="settings_dev_bytecode_mode_label">Režim bajtkódu</string>
-    <string name="settings_dev_bytecode_mode_desc">Režim transformácie aplikovaný na DEX bajtkód počas patchovania</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Rýchly</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Bezpečný</string>
     <string name="settings_dev_validate_label">Overenie odtlačku</string>
     <string name="settings_dev_validate_desc">Overiť, či každé match() zodpovedá iba jednej metóde (pomalejšie patchovanie, pre testovanie patchov)</string>
     <string name="settings_dev_verify_sdk_label">Overenie Android SDK</string>

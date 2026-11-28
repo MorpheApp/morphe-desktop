@@ -34,7 +34,6 @@ import app.morphe.patcher.Patcher
 import app.morphe.patcher.PatcherConfig
 import app.morphe.patcher.apk.ApkMerger
 import app.morphe.patcher.apk.ApkUtils
-import app.morphe.patcher.dex.BytecodeMode
 import app.morphe.patcher.dex.NoOpDexVerifier
 import app.morphe.patcher.dex.SdkDexVerifier
 import app.morphe.patcher.logging.toMorpheLogger
@@ -129,7 +128,6 @@ object PatchEngine {
         val architecturesToKeep: Set<CpuArchitecture> = emptySet(),
         val tempDir: File? = null,
         val failOnError: Boolean = true,
-        val bytecodeMode: BytecodeMode = BytecodeMode.STRIP_FAST,
         val sdkToolsPath: File? = null,
         val validate: Boolean = false,
         val disablePurge: Boolean = false,
@@ -349,7 +347,6 @@ object PatchEngine {
                 apkFile = actualInputApk,
                 temporaryFilesPath = patcherTempDir,
                 keepArchitectures = config.architecturesToKeep,
-                useBytecodeMode = config.bytecodeMode,
                 fileWorkspacePath = File(tempDir, "workspace").also { it.mkdirs() },
                 verifier = verifier,
                 validate = config.validate,

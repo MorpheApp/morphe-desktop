@@ -180,11 +180,6 @@ class SettingsStateHolder(
         scope.launch { engineConfigRepository.setDeveloperOptions(enabled) }
     }
 
-    fun setBytecodeMode(mode: String) {
-        engineConfig = engineConfig.copy(bytecodeMode = mode)
-        scope.launch { engineConfigRepository.setBytecodeMode(mode) }
-    }
-
     fun setValidateFingerprints(enabled: Boolean) {
         engineConfig = engineConfig.copy(validateFingerprints = enabled)
         scope.launch { engineConfigRepository.setValidateFingerprints(enabled) }

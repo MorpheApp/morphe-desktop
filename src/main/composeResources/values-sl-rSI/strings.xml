@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Svežnji popravkov</string>
     <string name="patch_selection_run_info_no_bundles">Ni razrešenih svežnjev</string>
     <string name="patch_selection_run_info_dev_group">Razvojne možnosti</string>
-    <string name="patch_selection_run_info_bytecode_mode">Način bytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">Kvalifikacija odtiska: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Preverjanje Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Univerzalno</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Odstrani knjižnice</string>
     <string name="settings_toggle_developer_options_label">Možnosti za razvijalce</string>
     <string name="settings_toggle_developer_options_desc">Za razvijalce popravkov. Odkleni nabor možnosti dela za ustvarjanje in testiranje popravkov (celoten seznam je v dokumentaciji). Za zdaj to pomeni usmerjanje lokalnega vira na mapo, tako da Morphe vedno naloži njegov najnovejši .mpp</string>
-    <string name="settings_dev_bytecode_mode_label">Način bytecode</string>
-    <string name="settings_dev_bytecode_mode_desc">Način transformacije, uporabljen za DEX bytecode med zakrpanjem</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Hitro</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Varno</string>
     <string name="settings_dev_validate_label">Kvalifikacija odtiska</string>
     <string name="settings_dev_validate_desc">Preveri, da vsak match() ustreza samo eni metodi (počasnejše zakrpanje, za testiranje zakrp)</string>
     <string name="settings_dev_verify_sdk_label">Preverjanje Android SDK</string>

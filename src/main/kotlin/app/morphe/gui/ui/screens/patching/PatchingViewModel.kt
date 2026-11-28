@@ -290,7 +290,6 @@ class PatchingViewModel(
             val userKeystoreDetails = appConfig.toKeyStoreDetails()
             val engineConfig = config.copy(
                 keystoreDetails = config.keystoreDetails ?: userKeystoreDetails,
-                bytecodeMode = if (appConfig.developerOptions) appConfig.resolvedBytecodeMode() else config.bytecodeMode,
                 validate = if (appConfig.developerOptions) appConfig.validateFingerprints else config.validate,
                 sdkToolsPath = if (appConfig.developerOptions) appConfig.resolvedAndroidSdkPath() else config.sdkToolsPath,
             )

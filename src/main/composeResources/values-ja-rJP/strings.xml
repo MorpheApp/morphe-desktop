@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">パッチバンドル</string>
     <string name="patch_selection_run_info_no_bundles">解決されたバンドルがありません</string>
     <string name="patch_selection_run_info_dev_group">開発者向け設定</string>
-    <string name="patch_selection_run_info_bytecode_mode">バイトコード モード: %1$s</string>
     <string name="patch_selection_run_info_validate">フィンガープリント検証: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK 検証: %1$s</string>
     <string name="patch_selection_group_universal">ユニバーサル</string>
@@ -867,10 +866,6 @@
     <string name="settings_section_strip_libs">ライブラリをストリップ</string>
     <string name="settings_toggle_developer_options_label">開発者向け設定</string>
     <string name="settings_toggle_developer_options_desc">パッチ開発者向け。パッチのビルドとテストのための一連のワークフローオプションを提供します（完全なリストはドキュメントを参照）。現時点では、ローカルソースをフォルダに指定して、Morphe が常にその最新の .mpp を読み込むようにします</string>
-    <string name="settings_dev_bytecode_mode_label">バイトコード モード</string>
-    <string name="settings_dev_bytecode_mode_desc">パッチ適用時に DEX バイトコードに適用される変換モード</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">高速</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">安全</string>
     <string name="settings_dev_validate_label">フィンガープリント検証</string>
     <string name="settings_dev_validate_desc">各 match() が 1 つのメソッドのみに一致することを検証します（パッチテストのため、パッチ適用が遅くなります）</string>
     <string name="settings_dev_verify_sdk_label">Android SDK 検証</string>

@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">ชุดแพตช์</string>
     <string name="patch_selection_run_info_no_bundles">ไม่พบชุดแพตช์</string>
     <string name="patch_selection_run_info_dev_group">ตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์</string>
-    <string name="patch_selection_run_info_bytecode_mode">โหมด Bytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">การตรวจสอบลายนิ้วมือ: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">การตรวจสอบ Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">สากล</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">ตัดไลบรารี</string>
     <string name="settings_toggle_developer_options_label">ตัวเลือกนักพัฒนา</string>
     <string name="settings_toggle_developer_options_desc">สำหรับนักพัฒนาแพตช์ ปลดล็อกตัวเลือกเวิร์กโฟลว์สำหรับสร้างและทดสอบแพตช์ (ดูเอกสารสำหรับรายการทั้งหมด) ตอนนี้คือการชี้แหล่งในเครื่องไปที่โฟลเดอร์เพื่อให้ Morphe โหลด .mpp ใหม่สุดเสมอ</string>
-    <string name="settings_dev_bytecode_mode_label">โหมด Bytecode</string>
-    <string name="settings_dev_bytecode_mode_desc">โหมดการแปลงที่นำมาใช้กับ DEX bytecode ระหว่างการแพตช์</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">เร็ว</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">ปลอดภัย</string>
     <string name="settings_dev_validate_label">การตรวจสอบลายนิ้วมือ</string>
     <string name="settings_dev_validate_desc">ตรวจสอบว่าแต่ละ match() ตรงกับเมธอดเพียงเมธอดเดียวเท่านั้น (การแพตช์จะช้าลง ใช้สำหรับการทดสอบแพตช์)</string>
     <string name="settings_dev_verify_sdk_label">การตรวจสอบ Android SDK</string>

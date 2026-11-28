@@ -562,7 +562,6 @@ class PatchSelectionViewModel(
     fun runInfo(engineConfig: EngineConfig? = currentEngineConfig): RunInfo {
         val devInfo = if (engineConfig?.developerOptions == true) {
             RunInfo.DeveloperOptionsInfo(
-                bytecodeMode = engineConfig.bytecodeMode,
                 validateFingerprints = engineConfig.validateFingerprints,
                 verifyWithSdk = engineConfig.verifyWithSdk,
                 sdkPath = if (engineConfig.verifyWithSdk) engineConfig.resolvedAndroidSdkPath()?.absolutePath else null,
@@ -881,9 +880,6 @@ class PatchSelectionViewModel(
                 if (useExclusive) appendLine("  --exclusive \\")
                 striplibsArg?.let { appendLine("  --striplibs $it \\") }
                 if (engineConfig?.developerOptions == true) {
-                    if (engineConfig.bytecodeMode != "STRIP_FAST") {
-                        appendLine("  --bytecode-mode ${engineConfig.bytecodeMode} \\")
-                    }
                     if (engineConfig.validateFingerprints) {
                         appendLine("  --validate \\")
                     }
@@ -924,9 +920,6 @@ class PatchSelectionViewModel(
             if (useExclusive) parts.add("--exclusive")
             striplibsArg?.let { parts.add("--striplibs $it") }
             if (engineConfig?.developerOptions == true) {
-                if (engineConfig.bytecodeMode != "STRIP_FAST") {
-                    parts.add("--bytecode-mode ${engineConfig.bytecodeMode}")
-                }
                 if (engineConfig.validateFingerprints) {
                     parts.add("--validate")
                 }
@@ -996,7 +989,6 @@ data class RunInfo(
     )
 
     data class DeveloperOptionsInfo(
-        val bytecodeMode: String,
         val validateFingerprints: Boolean,
         val verifyWithSdk: Boolean,
         val sdkPath: String?,

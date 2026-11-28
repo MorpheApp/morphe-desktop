@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">חבילות טלאים</string>
     <string name="patch_selection_run_info_no_bundles">לא נפתרו חבילות</string>
     <string name="patch_selection_run_info_dev_group">אפשרויות מפתח</string>
-    <string name="patch_selection_run_info_bytecode_mode">מצב Bytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">אימות טביעת אצבע: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">אימות Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">אוניברסלי</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">הסרת ספריות</string>
     <string name="settings_toggle_developer_options_label">אפשרויות מפתח</string>
     <string name="settings_toggle_developer_options_desc">למפתחי טלאים. פותח חבילת אפשרויות עבודה לבנייה ובדיקה של טלאים (ראה תיעוד לרשימה המלאה). כרגע זה כולל הפניית מקור מקומי לתיקייה כך ש-Morphe תמיד יטען את קובץ ה-.mpp החדש ביותר שלה</string>
-    <string name="settings_dev_bytecode_mode_label">מצב Bytecode</string>
-    <string name="settings_dev_bytecode_mode_desc">מצב התמרה המיושם על DEX bytecode במהלך תיקון</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">מהיר</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">בטוח</string>
     <string name="settings_dev_validate_label">אימות טביעת אצבע</string>
     <string name="settings_dev_validate_desc">אימות שכל match() תואם למתודה אחת בלבד (תיקון איטי יותר, לבדיקת תיקונים)</string>
     <string name="settings_dev_verify_sdk_label">אימות Android SDK</string>

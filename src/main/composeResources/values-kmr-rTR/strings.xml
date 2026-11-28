@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Bundleyên patchê</string>
     <string name="patch_selection_run_info_no_bundles">Tu bundle nehatin çareserkirin</string>
     <string name="patch_selection_run_info_dev_group">Veçîkên pêşdevekîner</string>
-    <string name="patch_selection_run_info_bytecode_mode">Moda bytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">Valîdasyona fingerprints: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Verîfikasyona Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Yekgir</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Libên zêde rake</string>
     <string name="settings_toggle_developer_options_label">Opsiyonên pêşdeveloperan</string>
     <string name="settings_toggle_developer_options_desc">Ji bo pêşdeveloperên patchan. Conjûmeyek ji opsiyonên workflowê ji bo avakirin û testkirina patchan vedike (ji bo lîsteya tam li dokumantasyonê binêre). Niha, ev tê wateya nîşandana çavkaniyek lokal li foldeyekê da ku Morphe her tim .mpp ya xwe ya herî nû barkirîne</string>
-    <string name="settings_dev_bytecode_mode_label">Moda bytecode</string>
-    <string name="settings_dev_bytecode_mode_desc">Moda veguhastina ku li ser bytecode'a DEX di dema patchingê de tê sepandin</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Bilaş</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Bi ewlehî</string>
     <string name="settings_dev_validate_label">Valîdasyona fingerprints</string>
     <string name="settings_dev_validate_desc">Valîde bike ku her match() tenê bi yek metodê re diheve (patchingê hêdîtir dike, ji bo testkirina patchan)</string>
     <string name="settings_dev_verify_sdk_label">Verîfikasyona Android SDK</string>

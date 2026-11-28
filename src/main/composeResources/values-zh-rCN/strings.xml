@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">补丁包</string>
     <string name="patch_selection_run_info_no_bundles">未解析到补丁包</string>
     <string name="patch_selection_run_info_dev_group">开发者选项</string>
-    <string name="patch_selection_run_info_bytecode_mode">字节码模式：%1$s</string>
     <string name="patch_selection_run_info_validate">指纹验证：%1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK 验证：%1$s</string>
     <string name="patch_selection_group_universal">通用</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">剥离库</string>
     <string name="settings_toggle_developer_options_label">开发者选项</string>
     <string name="settings_toggle_developer_options_desc">供补丁开发者使用。解锁一系列用于构建和测试补丁的工作流选项（完整列表请参阅文档）。目前，这是将本地来源指向一个文件夹，以便 Morphe 始终加载其中最新的 .mpp</string>
-    <string name="settings_dev_bytecode_mode_label">字节码模式</string>
-    <string name="settings_dev_bytecode_mode_desc">补丁过程中应用于 DEX 字节码的转换模式</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">快速</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">安全</string>
     <string name="settings_dev_validate_label">指纹验证</string>
     <string name="settings_dev_validate_desc">验证每个 match() 仅匹配一个方法（补丁速度较慢，用于补丁测试）</string>
     <string name="settings_dev_verify_sdk_label">Android SDK 验证</string>

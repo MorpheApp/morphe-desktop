@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">ຊຸດ Patch</string>
     <string name="patch_selection_run_info_no_bundles">ບໍ່ມີຊຸດທີ່ຖືກກຳນົດ</string>
     <string name="patch_selection_run_info_dev_group">ຕົວເລືອກນັກພັດທະນາ</string>
-    <string name="patch_selection_run_info_bytecode_mode">ໂໝດ Bytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">ການກວດສອບລາຍນິ້ວມື: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">ການຢືນຢັນ Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">ທົ່ວໄປ</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">ຕັດ libs ອອກ</string>
     <string name="settings_toggle_developer_options_label">ຕົວເລືອກສຳລັບນັກພັດທະນາ</string>
     <string name="settings_toggle_developer_options_desc">ສຳລັບນັກພັດທະນາ patch. ປົດລັອກຊຸດຕົວເລືອກຂັ້ນຕອນການເຮັດວຽກສຳລັບການສ້າງ ແລະ ທົດສອບ patch (ເບິ່ງລາຍການທັງໝົດໃນເອກະສານ). ໃນປັດຈຸບັນ, ແມ່ນການຊີ້ແຫຼ່ງຂໍ້ມູນທ້ອງຖິ່ນໄປທີ່ໂຟນເດີ ເພື່ອໃຫ້ Morphe ໂຫຼດໄຟລ໌ .mpp ຫຼ້າສຸດສະເໝີ</string>
-    <string name="settings_dev_bytecode_mode_label">ໂໝດ Bytecode</string>
-    <string name="settings_dev_bytecode_mode_desc">ໂໝດການປ່ຽນແປງທີ່ນຳໃຊ້ກັບ DEX bytecode ໃນລະຫວ່າງການ patch</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">ໄວ</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">ປອດໄພ</string>
     <string name="settings_dev_validate_label">ການກວດສອບລາຍນິ້ວມື</string>
     <string name="settings_dev_validate_desc">ກວດສອບວ່າແຕ່ລະ match() ກົງກັບພຽງ method ດຽວເທົ່ານັ້ນ (ການ patch ຈະຊ້າລົງ, ສຳລັບການທົດສອບ patch)</string>
     <string name="settings_dev_verify_sdk_label">ການຢືນຢັນ Android SDK</string>

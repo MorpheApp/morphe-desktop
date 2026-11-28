@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Pataisų paketai</string>
     <string name="patch_selection_run_info_no_bundles">Nerasta pataisų paketų</string>
     <string name="patch_selection_run_info_dev_group">Kūrėjo parinktys</string>
-    <string name="patch_selection_run_info_bytecode_mode">Baitcode režimas: %1$s</string>
     <string name="patch_selection_run_info_validate">Pirštų atspaudų validavimas: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK tikrinimas: %1$s</string>
     <string name="patch_selection_group_universal">Universali</string>
@@ -864,10 +863,6 @@
     <string name="settings_section_strip_libs">Pašalinti bibliotekas</string>
     <string name="settings_toggle_developer_options_label">Kūrėjo parinktys</string>
     <string name="settings_toggle_developer_options_desc">Pataisų kūrėjams. Atveria darbo eigos parinkčių rinkinį, skirtą kurti ir testuoti pataisas (visą sąrašą rasite dokumentacijoje). Kol kas tai reiškia vietinio šaltinio nukreipimą į aplanką, kad Morphe visada įkeltų naujausią .mpp failą</string>
-    <string name="settings_dev_bytecode_mode_label">Baitcode režimas</string>
-    <string name="settings_dev_bytecode_mode_desc">Transformacijos režimas, taikomas DEX baitkodui pataisymo metu</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Greitai</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Saugus</string>
     <string name="settings_dev_validate_label">Pirštų atspaudų validavimas</string>
     <string name="settings_dev_validate_desc">Tikrinti, ar kiekvienas match() atitinka tik vieną metodą (lėtesnis pataisymas, skirtas pataisų testavimui)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK tikrinimas</string>

@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Plástrasöfn</string>
     <string name="patch_selection_run_info_no_bundles">Engin söfn fundust</string>
     <string name="patch_selection_run_info_dev_group">Þróunarvalkostir</string>
-    <string name="patch_selection_run_info_bytecode_mode">Bytecode-hamur: %1$s</string>
     <string name="patch_selection_run_info_validate">Staðfesting á fingrafori: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Staðfesting á Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Alhliða</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Fjarlægja bókasöfn</string>
     <string name="settings_toggle_developer_options_label">Þróunarvalkostir</string>
     <string name="settings_toggle_developer_options_desc">Fyrir plásturhönnuði. Opnar sett af verkflæðisvalkostum til að byggja og prófa plástra (sjá skjölin fyrir fullan lista). Sem stendur er það að benda staðværri heimild á möppu svo Morphe hleður alltaf nýjustu .mpp hennar</string>
-    <string name="settings_dev_bytecode_mode_label">Bytecode-hamur</string>
-    <string name="settings_dev_bytecode_mode_desc">Umbreytingarhamur beitt á DEX bytecode við plástrun</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Hraður</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Öruggur</string>
     <string name="settings_dev_validate_label">Staðfesting á fingrafori</string>
     <string name="settings_dev_validate_desc">Staðfestir að hvert match() passi við eina aðferð (hægari plástrun, fyrir prófanir á breytistillingum)</string>
     <string name="settings_dev_verify_sdk_label">Staðfesting á Android SDK</string>

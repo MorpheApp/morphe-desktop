@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Πακέτα patch</string>
     <string name="patch_selection_run_info_no_bundles">Δεν βρέθηκαν πακέτα</string>
     <string name="patch_selection_run_info_dev_group">Επιλογές προγραμματιστή</string>
-    <string name="patch_selection_run_info_bytecode_mode">Λειτουργία Bytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">Επαλήθευση αποτυπώματος: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Επαλήθευση Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Καθολικό</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Αφαίρεση βιβλιοθηκών</string>
     <string name="settings_toggle_developer_options_label">Επιλογές προγραμματιστή</string>
     <string name="settings_toggle_developer_options_desc">Για προγραμματιστές patches. Ξεκλειδώνει μια σειρά επιλογών ροής εργασίας για τη δημιουργία και δοκιμή patches (δείτε την τεκμηρίωση για την πλήρη λίστα). Προς το παρόν, αυτό σημαίνει να ορίσετε μια τοπική πηγή σε έναν φάκελο ώστε το Morphe να φορτώνει πάντα το νεότερο .mpp</string>
-    <string name="settings_dev_bytecode_mode_label">Λειτουργία Bytecode</string>
-    <string name="settings_dev_bytecode_mode_desc">Λειτουργία μετασχηματισμού που εφαρμόζεται στον bytecode DEX κατά το patching</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Γρήγορη</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Ασφαλής</string>
     <string name="settings_dev_validate_label">Επαλήθευση αποτυπώματος</string>
     <string name="settings_dev_validate_desc">Επαλήθευση ότι κάθε match() αντιστοιχεί σε μόνο μία μέθοδο (πιο αργό patching, για δοκιμή patch)</string>
     <string name="settings_dev_verify_sdk_label">Επαλήθευση Android SDK</string>

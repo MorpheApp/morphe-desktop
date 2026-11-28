@@ -26,7 +26,6 @@ import app.morphe.engine.util.AndroidSdkLocator
 import app.morphe.engine.util.KeystoreService
 import app.morphe.engine.util.Logger
 import app.morphe.patcher.apk.ApkUtils
-import app.morphe.patcher.dex.BytecodeMode
 import app.morphe.patcher.resource.CpuArchitecture
 import java.io.File
 import java.util.Locale
@@ -302,24 +301,6 @@ internal object PatchCommand : Callable<Int> {
         }.toSet()
     }
 
-    private var bytecodeMode: BytecodeMode = BytecodeMode.STRIP_FAST
-    @CommandLine.Option(
-        names = ["--bytecode-mode"],
-        description = ["Set bytecode mode. Valid options are STRIP_SAFE and STRIP_FAST (the default)."],
-        showDefaultValue = ALWAYS,
-    )
-    @Suppress("unused")
-    private fun setBytecodeMode(desiredBytecodeMode: String) {
-        this.bytecodeMode = try {
-            BytecodeMode.valueOf(desiredBytecodeMode)
-        } catch (e: IllegalArgumentException) {
-            throw CommandLine.ParameterException(
-                spec.commandLine(),
-                "Invalid bytecode mode \"$desiredBytecodeMode\" in --bytecode-mode. Valid values are: STRIP_SAFE, STRIP_FAST",
-            )
-        }
-    }
-
     @CommandLine.Option(
         names = ["--verify-with-sdk"],
         description = ["Verify the patched DEX and APK files using the provided Android SDK. If not specified, the patched files will not be verified. Verification may throw false positives and is for patch developer use only."],
@@ -495,7 +476,6 @@ internal object PatchCommand : Callable<Int> {
             architecturesToKeep = effectiveArchitectures,
             tempDir = temporaryFilesPath,
             failOnError = !continueOnError,
-            bytecodeMode = bytecodeMode,
             sdkToolsPath = sdkToolsPath,
             validate = validate,
             disablePurge = disablePurge,

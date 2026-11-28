@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">पॅच बंडल</string>
     <string name="patch_selection_run_info_no_bundles">कोणतेही बंडल मिळाले नाहीत</string>
     <string name="patch_selection_run_info_dev_group">डेव्हलपर पर्याय</string>
-    <string name="patch_selection_run_info_bytecode_mode">बाइटकोड मोड: %1$s</string>
     <string name="patch_selection_run_info_validate">फिंगरप्रिंट व्हॅलिडेशन: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK पडताळणी: %1$s</string>
     <string name="patch_selection_group_universal">युनिव्हर्सल</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">लाइब्ररीज स्ट्रिप करा</string>
     <string name="settings_toggle_developer_options_label">डेव्हलपर पर्याय</string>
     <string name="settings_toggle_developer_options_desc">पॅच डेव्हलपर्ससाठी. पॅचेस तयार करण्यासाठी आणि टेस्ट करण्यासाठी वर्कफ्लो पर्यायांचा संच अनलॉक करा (पूर्ण यादीसाठी डॉक्युमेंटेशन पहा). सध्या, हे स्थानिक सोर्सला फोल्डरकडे निर्देशित करत आहे जेणेकरून Morphe नेहमी त्याचे नवीन .mpp लोड करेल</string>
-    <string name="settings_dev_bytecode_mode_label">बाइटकोड मोड</string>
-    <string name="settings_dev_bytecode_mode_desc">पॅचिंग दरम्यान DEX बाइटकोडला लागू केलेला ट्रान्सफॉर्मेशन मोड</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">फास्ट</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">सेफ</string>
     <string name="settings_dev_validate_label">फिंगरप्रिंट व्हॅलिडेशन</string>
     <string name="settings_dev_validate_desc">प्रत्येक match() फक्त एकाच पद्धतीशी जुळते याची पडताळणी करा (पॅच टेस्टिंगसाठी संथ पॅचिंग)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK पडताळणी</string>

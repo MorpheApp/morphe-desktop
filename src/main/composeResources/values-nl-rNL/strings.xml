@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Patchbundels</string>
     <string name="patch_selection_run_info_no_bundles">Geen bundels opgelost</string>
     <string name="patch_selection_run_info_dev_group">Ontwikkelaarsopties</string>
-    <string name="patch_selection_run_info_bytecode_mode">Bytecode-modus: %1$s</string>
     <string name="patch_selection_run_info_validate">Vingerafdrukvalidatie: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK-verificatie: %1$s</string>
     <string name="patch_selection_group_universal">Universeel</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Libs strippen</string>
     <string name="settings_toggle_developer_options_label">Opties voor ontwikkelaars</string>
     <string name="settings_toggle_developer_options_desc">Voor patchontwikkelaars. Ontgrendelt een reeks workflowopties voor het bouwen en testen van patches (zie de documentatie voor de volledige lijst). Voor nu is dat een lokale bron naar een map wijzen zodat Morphe altijd de nieuwste .mpp laadt</string>
-    <string name="settings_dev_bytecode_mode_label">Bytecode-modus</string>
-    <string name="settings_dev_bytecode_mode_desc">Transformatiemodus toegepast op DEX-bytecode tijdens het patchen</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Snel</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Veilig</string>
     <string name="settings_dev_validate_label">Vingerafdrukvalidatie</string>
     <string name="settings_dev_validate_desc">Valideer dat elke match() slechts één methode overeenkomt (trager patchen, voor patch-testen)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK-verificatie</string>

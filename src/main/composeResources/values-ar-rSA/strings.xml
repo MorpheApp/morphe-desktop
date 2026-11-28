@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">حُزم التعديل</string>
     <string name="patch_selection_run_info_no_bundles">لا توجد حزم محلولة</string>
     <string name="patch_selection_run_info_dev_group">خيارات المطور</string>
-    <string name="patch_selection_run_info_bytecode_mode">وضع Bytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">التحقق من البصمة: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">التحقق من Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">عام</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">إزالة المكتبات</string>
     <string name="settings_toggle_developer_options_label">خيارات المطور</string>
     <string name="settings_toggle_developer_options_desc">لمطوّري التصحيحات. يفتح مجموعة من خيارات سير العمل لبناء واختبار التصحيحات (راجع الوثائق للقائمة الكاملة). حاليًا، يعني توجيه مصدر محلي إلى مجلد بحيث يقوم Morphe دائمًا بتحميل أحدث ملف .mpp فيه</string>
-    <string name="settings_dev_bytecode_mode_label">وضع Bytecode</string>
-    <string name="settings_dev_bytecode_mode_desc">وضع التحويل المطبق على DEX bytecode أثناء عملية التعديل</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Fast</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">آمن</string>
     <string name="settings_dev_validate_label">تحقق البصمة</string>
     <string name="settings_dev_validate_desc">التحقق من أن كل match() يطابق طريقة واحدة فقط (تعديل أبطأ، لاختبار التعديل)</string>
     <string name="settings_dev_verify_sdk_label">تحقق Android SDK</string>

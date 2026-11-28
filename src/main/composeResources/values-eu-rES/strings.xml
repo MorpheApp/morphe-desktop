@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Patch-bundleak</string>
     <string name="patch_selection_run_info_no_bundles">Ez da bundlerik ebatzi</string>
     <string name="patch_selection_run_info_dev_group">Garatzaileen aukerak</string>
-    <string name="patch_selection_run_info_bytecode_mode">Bytecode modua: %1$s</string>
     <string name="patch_selection_run_info_validate">Hatz-marken balidazioa: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK egiaztapena: %1$s</string>
     <string name="patch_selection_group_universal">Unibertsala</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">Libs stripatu</string>
     <string name="settings_toggle_developer_options_label">Garapideko aukerak</string>
     <string name="settings_toggle_developer_options_desc">Patch garapideentzat. Patch-ak buildatzeko eta testatzeko workflow aukera batzuk aktibatzen ditu (ikusi dokumentazioa zerrenda osoa lortzeko). Une honetan, iturri lokal bat karpetara zuzenduta dago Morphe-k beti bere .mpp berriena kargatu dezan</string>
-    <string name="settings_dev_bytecode_mode_label">Bytecode modua</string>
-    <string name="settings_dev_bytecode_mode_desc">Patching prozesuan DEX bytecode-ri aplikatzen zaion transformazio modua</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Azkarra</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Segurua</string>
     <string name="settings_dev_validate_label">Hatz-marken balidazioa</string>
     <string name="settings_dev_validate_desc">Balidatu match() bakoitzak metodo bakarra soilik aurkitzen duela (patching motelagoa, patch probetarako)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK egiaztapena</string>

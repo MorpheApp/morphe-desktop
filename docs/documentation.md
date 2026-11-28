@@ -489,7 +489,7 @@ Open Settings from the **Settings** tab in the Home navigation pill, or via the 
 | **Route links to patched app** | After an ADB install, auto-route the app's web links to it (with an optional "disable stock app's links") | Off                                                                                  | [`utility install --route-links`](#utility-install)                                        |
 | **Signing**                    | Keystore + credentials used to sign, certificate viewer, and export                                       | Shared `morphe.keystore`, alias `Morphe`, key password `Morphe`, store password empty | `--keystore`, `--keystore-password`, `--keystore-entry-alias`, `--keystore-entry-password` |
 | **Strip libs**                 | Native-lib architectures to keep                                                                          | Keep all                                                                             | `--striplibs`                                                                              |
-| **Developer options**          | Unlock patch-developer workflows (folder local sources, bytecode mode, fingerprint validation, SDK verify) | Off                                                                                  | –                                                                                          |
+| **Developer options**          | Unlock patch-developer workflows (folder local sources, fingerprint validation, SDK verify) | Off                                                                                  | –                                                                                          |
 | **Patched app runtime logs**   | Capture logcat from a device after a patched app misbehaves                                               | –                                                                                    | –                                                                                          |
 | **GitHub PAT**                 | Personal Access Token (`public_repo` scope) for downloading GitHub PR artifact bundles                    | –                                                                                    | `GITHUB_TOKEN` / `GH_TOKEN`                                                                |
 | **Auto-cleanup temp files**    | Delete scratch files after patching                                                                       | On                                                                                   | On by default; `--disable-purge` to turn off                                               |
@@ -573,7 +573,6 @@ A debugging aid: capture logcat from a connected device after a patched app cras
 
 This section is for people **building** patches and other developers. Off by default. Toggling it on unlocks patch-development tools under **Settings → Advanced → Developer options** as well as folder source workflows. Please feel free to make a request in the issues tab if you feel a feature could be added here.
 
-- **Bytecode mode** – choose the DEX bytecode transformation mode applied during patching (*Fast* or *Safe*).
 - **Fingerprint validation** – validate that each `match()` matches only one method (slower patching, useful when testing patches).
 - **Android SDK verification** – verify patched DEX and APK files using Android SDK tools (`d8`, `zipalign`), with an **Android SDK directory** picker (**Auto-detected** / **Browse** / **Reset**).
 - **Folder sources** – normally a local source points at a single `.mpp` file. With Developer options on, the add/edit source dialog gains a **Folder** button next to **File**. Pick a folder and Morphe always loads the **newest `.mpp`** inside it. Point it at your patch build-output directory once and you never re-pick the file: each rebuild is used on the next load. Clicking **Reload patches** (top-right of the [Sources page](#gui-expert-sources)) re-scans on demand, so a patch you just built shows up without leaving the screen. Build outputs like `*-sources.mpp` and `*-javadoc.mpp` are always ignored, and with Developer options enabled you can add your own **Ignored .mpp patterns** at the bottom of the Sources page.
@@ -690,7 +689,6 @@ Here is a quick lookup for all the flags under this subcommand:
 | `--disable-purge`              | Keep this run's scratch files (deleted after patching by default)                  |
 | `--save-original`              | Keep the input APK in `morphe-data/original-apks/`: `COPY`, `MOVE`, or `OFF`        |
 | `--striplibs`                  | Architectures to keep, comma-separated (e.g.`arm64-v8a,x86`)                       |
-| `--bytecode-mode`              | Bytecode mode: `STRIP_SAFE` or `STRIP_FAST`                                        |
 | `--verify-with-sdk`            | Verify the patched DEX/APK using an Android SDK                                    |
 | `--validate`                   | Verify each fingerprint `match()` matches only one method    |
 | `--continue-on-error`          | Continue patching if a patch fails                                                 |
@@ -1092,27 +1090,6 @@ Comma-separated list of native library architectures to **keep**. All other arch
 ```
 java -jar morphe-desktop-*-all.jar patch -p patches.mpp --striplibs arm64-v8a,armeabi-v7a your_app.apk
 ```
-
-#### `--bytecode-mode`:
-
-Required: No
-
-Default: `STRIP_FAST`
-
-Controls how Morphe processes the APK's bytecode (DEX) during patching. Trade-off between speed, output size, and safety.
-
-
-| Value        | Description                                                                                                                  |
-|--------------|------------------------------------------------------------------------------------------------------------------------------|
-| `STRIP_SAFE` | Strips bytecode that is provably unused, while keeping anything reachable via reflection or dynamic loading.                 |
-| `STRIP_FAST` | Default. Aggressively strips unused bytecode for the smallest, fastest build. May break apps that rely on reflection.        |
-
-```
-java -jar morphe-desktop-*-all.jar patch -p patches.mpp --bytecode-mode STRIP_SAFE your_app.apk
-```
-
-> [!TIP]
-> If a patched app crashes at startup or has odd missing-class errors, switch to `STRIP_SAFE` and see if it fixes things.
 
 #### `--verify-with-sdk`:
 

@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">প্যাচ বান্ডেল</string>
     <string name="patch_selection_run_info_no_bundles">কোনো বান্ডেল সমাধান করা হয়নি</string>
     <string name="patch_selection_run_info_dev_group">ডেভেলপার অপশন</string>
-    <string name="patch_selection_run_info_bytecode_mode">বাইটকোড মোড: %1$s</string>
     <string name="patch_selection_run_info_validate">ফিঙ্গারপ্রিন্ট যাচাইকরণ: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">অ্যান্ড্রয়েড SDK যাচাইকরণ: %1$s</string>
     <string name="patch_selection_group_universal">ইউনিভার্সাল</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">স্ট্রিপ লাইব্রেরি</string>
     <string name="settings_toggle_developer_options_label">ডেভেলপার অপশন</string>
     <string name="settings_toggle_developer_options_desc">প্যাচ ডেভেলপারদের জন্য। প্যাচ তৈরি এবং পরীক্ষার জন্য ওয়ার্কফ্লো বিকল্পগুলির একটি স্যুট আনলক করে (সম্পূর্ণ তালিকার জন্য ডকুমেন্টেশন দেখুন)। এখন, এটি একটি ফোল্ডারে একটি লোকাল সোর্স নির্দেশ করছে যাতে Morphe সর্বদা এর সর্বশেষ .mpp লোড করে</string>
-    <string name="settings_dev_bytecode_mode_label">বাইটকোড মোড</string>
-    <string name="settings_dev_bytecode_mode_desc">প্যাচিংয়ের সময় DEX বাইটকোডে প্রয়োগ করা ট্রান্সফরমেশন মোড</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">দ্রুত</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">নিরাপদ</string>
     <string name="settings_dev_validate_label">ফিঙ্গারপ্রিন্ট যাচাইকরণ</string>
     <string name="settings_dev_validate_desc">যাচাই করুন যে প্রতিটি match() শুধুমাত্র একটি মেথডের সাথে মেলে (প্যাচিং ধীর হবে, প্যাচ পরীক্ষার জন্য)</string>
     <string name="settings_dev_verify_sdk_label">অ্যান্ড্রয়েড SDK যাচাইকরণ</string>

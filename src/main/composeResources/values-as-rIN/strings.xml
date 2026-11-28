@@ -375,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">প্যাচ বান্ডেলসমূহ</string>
     <string name="patch_selection_run_info_no_bundles">কোনো বান্ডেল সমাধান কৰা হোৱা নাই</string>
     <string name="patch_selection_run_info_dev_group">ডেভেলপাৰ বিকল্পসমূহ</string>
-    <string name="patch_selection_run_info_bytecode_mode">Bytecode মোড: %1$s</string>
     <string name="patch_selection_run_info_validate">ফিঙ্গারপ্ৰিন্ট বৈধকৰণ: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDKৰ সত্যতা পৰীক্ষা: %1$s</string>
     <string name="patch_selection_group_universal">ইউনিভাৰ্সেল</string>
@@ -866,10 +865,6 @@
     <string name="settings_section_strip_libs">লাইব্ৰেৰীসমূহ ষ্ট্ৰিপ কৰক</string>
     <string name="settings_toggle_developer_options_label">ডেভেলপাৰ বিকল্পসমূহ</string>
     <string name="settings_toggle_developer_options_desc">পেচ ডেভেলপাৰৰ বাবে। পেচসমূহ গঠন আৰু পৰীক্ষা কৰাৰ বাবে এক ধৰণৰ কৰ্মপ্ৰবাহৰ বিকল্পসমূহ আনলক কৰে (সম্পূৰ্ণ তালিকাৰ বাবে ডকুমেন্টেশ্যন চাওক)। বৰ্তমানৰ বাবে, ই এটা লোকাল উৎসক এটা ফোল্ডাৰৰ সৈতে সংযোগ কৰিছে যাতে Morphe-এ সদায় ইয়াৰ শেহতীয়া .mpp লোড কৰে</string>
-    <string name="settings_dev_bytecode_mode_label">Bytecode মোড</string>
-    <string name="settings_dev_bytecode_mode_desc">পেচিং কৰাৰ সময়ত DEX bytecode-ৰ প্ৰয়োগ কৰা ৰূপান্তৰণ মোড</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">দ্ৰুত</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">সুৰক্ষিত</string>
     <string name="settings_dev_validate_label">ফিঙ্গারপ্ৰিন্ট বৈধকৰণ</string>
     <string name="settings_dev_validate_desc">পৰীক্ষা কৰক যে প্ৰতিটো match() ৰ কেৱল এটা পদ্ধতিৰ সৈতে মিল আছে (পেচিং ধীৰ হ'ব, পেচ টেষ্টিংৰ বাবে)</string>
     <string name="settings_dev_verify_sdk_label">Android SDKৰ সত্যতা পৰীক্ষা</string>
