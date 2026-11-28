@@ -94,6 +94,10 @@ class PatchSelectionViewModel(
     private var autoCleanupTempFiles: Boolean = true
     private var currentEngineConfig: EngineConfig? = null
 
+    // Per bundle, the patches only another build of the app gets. Builds share saved preferences,
+    // so a save for this build keeps what was chosen for them
+    private var otherBuildPatchesByBundle: Map<String, Set<String>> = emptyMap()
+
     private val _uiState = MutableStateFlow(
         PatchSelectionUiState(
             apkArchitectures = apkArchitectures,
@@ -169,6 +173,10 @@ class PatchSelectionViewModel(
                             bundle.copy(patches = bundle.patches.mapNotNull { it.forBuild(packageName, build) })
                         }
                     } ?: loadedBundles
+                    otherBuildPatchesByBundle = loadedBundles.zip(rawBundles).associate { (loaded, narrowed) ->
+                        loaded.bundleId to loaded.patches.mapTo(mutableSetOf()) { it.name } -
+                            narrowed.patches.mapTo(mutableSetOf()) { it.name }
+                    }
                     Logger.info(
                         "Loaded ${rawBundles.size} bundle(s), " +
                             "${rawBundles.sumOf { it.patches.size }} total patches for $packageName"
@@ -603,13 +611,15 @@ class PatchSelectionViewModel(
                 val patchNamesInBundle = patches.mapTo(mutableSetOf()) { it.name }
                 val scopedOptions = groupedOptions.filterKeys { it in patchNamesInBundle }
 
-                seenPatchesRepository.save(packageName, bundleName, patchNamesInBundle)
+                val otherBuildPatches = otherBuildPatchesByBundle[bundleId].orEmpty()
+                seenPatchesRepository.save(packageName, bundleName, patchNamesInBundle, keeping = otherBuildPatches)
                 preferencesRepository.save(
                     sourceName = bundleName,
                     packageName = packageName,
                     enabledPatchNames = enabledNames,
                     disabledPatchNames = disabledNames,
                     options = scopedOptions,
+                    keeping = otherBuildPatches,
                 )
             }
 

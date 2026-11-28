@@ -60,20 +60,26 @@ class PatchPreferencesRepository(
         }
     }
 
-    /** Saves patch selections and option values for a package. */
+    /**
+     * Saves patch selections and option values for a package.
+     *
+     * @param keeping Patches whose saved entries stay as they are, such as those of another build
+     *   of the app that the selection being saved never offered.
+     */
     suspend fun save(
         sourceName: String,
         packageName: String,
         enabledPatchNames: Set<String>,
         disabledPatchNames: Set<String>,
         options: Map<String, Map<String, JsonElement>> = emptyMap(),
+        keeping: Set<String> = emptySet(),
     ) = withContext(Dispatchers.IO) {
         mutex.withLock {
             val all = load()
             val byPkg = all.getOrPut(sourceName) { mutableMapOf() }
             val existing = byPkg[packageName]
 
-            val patches = mutableMapOf<String, PatchEntry>()
+            val patches = existing?.patches.orEmpty().filterKeys { it in keeping }.toMutableMap()
             for (name in enabledPatchNames) {
                 patches[name] = PatchEntry(
                     enabled = true,
