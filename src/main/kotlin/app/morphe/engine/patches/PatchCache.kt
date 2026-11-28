@@ -9,10 +9,10 @@ import app.morphe.engine.MorpheData
 import app.morphe.engine.model.Release
 import app.morphe.engine.model.ReleaseAsset
 import app.morphe.engine.util.Logger
-import app.morphe.engine.util.compareVersions
 import app.morphe.engine.util.isDevTag
 import app.morphe.engine.util.normalizeVersion
 import app.morphe.patcher.patch.PatchBundleManifest
+import app.morphe.patcher.patch.compareVersions
 import java.io.File
 import java.time.Instant
 

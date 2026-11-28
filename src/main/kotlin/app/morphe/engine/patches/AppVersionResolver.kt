@@ -8,7 +8,7 @@ package app.morphe.engine.patches
 import app.morphe.engine.model.SupportedApp
 import app.morphe.engine.model.VersionResolution
 import app.morphe.engine.model.VersionStatus
-import app.morphe.engine.util.compareVersions
+import app.morphe.patcher.patch.compareVersions
 
 /** Resolves compatibility of [currentVersion] against supported versions of [app]. */
 fun resolveVersionStatus(

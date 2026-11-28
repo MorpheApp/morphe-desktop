@@ -10,9 +10,9 @@ import app.morphe.engine.model.Release
 import app.morphe.engine.model.ReleaseAsset
 import app.morphe.engine.network.HttpService
 import app.morphe.engine.util.Logger
-import app.morphe.engine.util.compareVersions
 import app.morphe.engine.util.isDevTag
 import app.morphe.engine.util.newerRelease
+import app.morphe.patcher.patch.compareVersions
 import io.ktor.client.request.headers
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
