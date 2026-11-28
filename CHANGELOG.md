@@ -1,3 +1,15 @@
+# [2.5.0-dev.2](https://github.com/MorpheApp/morphe-desktop/compare/v2.5.0-dev.1...v2.5.0-dev.2) (2026-11-28)
+
+
+### Bug Fixes
+
+* Remove the bytecode mode setting ([c8fbe36](https://github.com/MorpheApp/morphe-desktop/commit/c8fbe369160c3ac962fbf8bb2ccad95292924804))
+
+
+### Features
+
+* Offer only the patches of the build an APK is for ([#470](https://github.com/MorpheApp/morphe-desktop/issues/470)) ([4ac71be](https://github.com/MorpheApp/morphe-desktop/commit/4ac71be897e47d8cb31dcdfd9039a47d38533273))
+
 # [2.5.0-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.4.0...v2.5.0-dev.1) (2026-11-28)
 
 
