@@ -6,14 +6,12 @@
 package app.morphe.engine
 
 import app.morphe.engine.util.Logger
+import app.morphe.patcher.currentPatcherVersion
 import app.morphe.patcher.patch.PatchBundleManifest
 import java.io.File
 
 /** Checks patch bundle compatibility against the bundled morphe-patcher version. */
 object PatcherCompatibility {
-
-    /** Version of morphe-patcher on the classpath. */
-    val currentPatcherVersion: String? get() = MorpheComponents.patcherVersion
 
     /** Reads the required patcher version from [mpp]'s manifest, or null if missing. */
     fun requiredPatcherVersion(mpp: File): String? = PatchBundleManifest.of(mpp)?.patcherVersion

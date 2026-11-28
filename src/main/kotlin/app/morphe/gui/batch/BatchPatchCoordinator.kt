@@ -5,7 +5,6 @@
 
 package app.morphe.gui.batch
 
-import app.morphe.engine.MorpheComponents
 import app.morphe.engine.OriginalApkStore
 import app.morphe.engine.PatchEngine
 import app.morphe.engine.PatchEvent
@@ -44,6 +43,7 @@ import app.morphe.gui.util.TaskStatus
 import app.morphe.gui.util.getUserMessage
 import app.morphe.gui.util.runProgress
 import app.morphe.morphe_desktop.generated.resources.*
+import app.morphe.patcher.currentPatcherVersion
 import com.sun.management.OperatingSystemMXBean
 import java.io.File
 import java.lang.management.ManagementFactory
@@ -875,7 +875,7 @@ class BatchPatchCoordinator(
                 storageFreeInfo = storageFreeInfo,
                 ramFreeInfo = ramFreeInfo,
                 desktopVersion = UpdateChecker.currentVersion() ?: "?",
-                patcherVersion = MorpheComponents.patcherVersion ?: "?",
+                patcherVersion = currentPatcherVersion ?: "?",
                 nativeLibs = nativeLibs,
                 logicalCoreCount = cpu.logicalProcessorCount,
             ),

@@ -9,11 +9,11 @@ import androidx.compose.runtime.Composable
 import app.morphe.engine.GitHubPatMissingException
 import app.morphe.engine.PatchBundleIncompatibleException
 import app.morphe.engine.PatchSourceLoadException
-import app.morphe.engine.PatcherCompatibility
 import app.morphe.engine.UpdateChecker
 import app.morphe.engine.patches.PatchBundleSignerChangedException
 import app.morphe.engine.readableMessage
 import app.morphe.morphe_desktop.generated.resources.*
+import app.morphe.patcher.currentPatcherVersion
 import io.ktor.client.network.sockets.ConnectTimeoutException
 import io.ktor.client.network.sockets.SocketTimeoutException
 import io.ktor.client.plugins.HttpRequestTimeoutException
@@ -26,13 +26,13 @@ import org.jetbrains.compose.resources.stringResource
 private fun formatIncompatiblePatcherArgs(e: PatchBundleIncompatibleException): Array<out Any> {
     val req = e.requiredPatcherVersion ?: "?"
     val app = e.appVersion ?: UpdateChecker.currentVersion() ?: "?"
-    val cur = e.currentPatcherVersion ?: PatcherCompatibility.currentPatcherVersion ?: "?"
+    val cur = e.currentPatcherVersion ?: currentPatcherVersion ?: "?"
     return arrayOf(req, app, cur)
 }
 
 private fun formatLinkageErrorArgs(): Array<out Any> {
     val app = UpdateChecker.currentVersion() ?: "?"
-    val cur = PatcherCompatibility.currentPatcherVersion ?: "?"
+    val cur = currentPatcherVersion ?: "?"
     return arrayOf("?", app, cur)
 }
 

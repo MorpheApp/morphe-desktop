@@ -5,9 +5,9 @@
 
 package app.morphe.engine.util
 
-import app.morphe.engine.MorpheComponents
 import app.morphe.engine.MorpheData
 import app.morphe.engine.UpdateChecker
+import app.morphe.patcher.currentPatcherVersion
 import java.io.File
 import java.io.PrintWriter
 import java.io.StringWriter
@@ -47,7 +47,7 @@ object Logger {
                 appendLine("=".repeat(60))
                 appendLine("Morphe-GUI Started")
                 appendLine("Version: ${UpdateChecker.currentVersion() ?: "dev"}")
-                appendLine("morphe-patcher: ${MorpheComponents.patcherVersion ?: "unknown"}")
+                appendLine("morphe-patcher: ${currentPatcherVersion ?: "unknown"}")
                 appendLine("OS: ${System.getProperty("os.name")} ${System.getProperty("os.version")} (${System.getProperty("os.arch")})")
                 appendLine("Java: ${System.getProperty("java.version")} (${System.getProperty("java.vendor")}) ${System.getProperty("sun.arch.data.model")}-bit")
                 appendLine("Memory: ${Runtime.getRuntime().maxMemory() / 1024 / 1024} MB max")

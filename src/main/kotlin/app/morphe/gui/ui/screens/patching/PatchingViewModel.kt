@@ -7,7 +7,6 @@ package app.morphe.gui.ui.screens.patching
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import app.morphe.engine.MorpheComponents
 import app.morphe.engine.PatchEngine
 import app.morphe.engine.PatchEvent
 import app.morphe.engine.UpdateChecker
@@ -25,6 +24,7 @@ import app.morphe.gui.util.TaskStatus
 import app.morphe.gui.util.runProgress
 import app.morphe.morphe_desktop.generated.resources.*
 import app.morphe.patcher.PatcherTask
+import app.morphe.patcher.currentPatcherVersion
 import com.sun.management.OperatingSystemMXBean
 import java.io.File
 import java.lang.management.ManagementFactory
@@ -220,7 +220,7 @@ class PatchingViewModel(
                 val storageFreeInfo = "${formatFileSize(parentFile.usableSpace, loc)} / ${formatFileSize(parentFile.totalSpace, loc)}"
 
                 val desktopVersion = UpdateChecker.currentVersion() ?: "?"
-                val patcherVersion = MorpheComponents.patcherVersion ?: "?"
+                val patcherVersion = currentPatcherVersion ?: "?"
                 val nativeLibs = if (config.architecturesToKeep.isNotEmpty()) getString(Res.string.patching_banner_native_libs_kept) else getString(Res.string.patching_banner_native_libs_stripped)
 
                 val osBean = ManagementFactory.getOperatingSystemMXBean() as OperatingSystemMXBean

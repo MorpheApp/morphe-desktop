@@ -9,6 +9,7 @@ import app.morphe.engine.model.PatchMetadata
 import app.morphe.engine.patches.SupportedAppCatalog.toMetadata
 import app.morphe.engine.util.Logger
 import app.morphe.engine.workspace.WorkspaceManager
+import app.morphe.patcher.currentPatcherVersion
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.loadPatchesFromJar
 import kotlinx.coroutines.Dispatchers
@@ -40,7 +41,7 @@ object MultiSourceLoader {
         parsedCache[source.sourceId]?.takeIf { it.patches === source.patches }?.metadata
             ?: source.patches.map { it.toMetadata() }
 
-    /** Metadata of [file] if a source has it parsed and it is unchanged since, so screens skip loading it again. */
+    /** Metadata of [file] if a source has it parsed, and it is unchanged since, so screens skip loading it again. */
     fun cachedMetadata(file: File): List<PatchMetadata>? {
         val stamp = stampOf(file)
         return parsedCache.values.firstOrNull { it.stamp == stamp }?.metadata
@@ -111,7 +112,7 @@ object MultiSourceLoader {
         } catch (e: Throwable) {
             // Catch LinkageErrors and exceptions from incompatible patcher bundles without failing other sources.
             val req = PatcherCompatibility.requiredPatcherVersion(input.patchFile)
-            val cur = PatcherCompatibility.currentPatcherVersion
+            val cur = currentPatcherVersion
             val appVer = UpdateChecker.currentVersion()
             val versionMsg = PatcherCompatibility.incompatibilityMessage(input.patchFile)
             val error: Throwable = when {
