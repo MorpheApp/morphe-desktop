@@ -1,3 +1,11 @@
+# [2.5.0-dev.3](https://github.com/MorpheApp/morphe-desktop/compare/v2.5.0-dev.2...v2.5.0-dev.3) (2026-11-29)
+
+
+### Bug Fixes
+
+* Match patches to the version code of the APK through the patcher ([e456cfb](https://github.com/MorpheApp/morphe-desktop/commit/e456cfbf343e46f0ba760d6827f0cde618cd6521))
+* Read and merge bundles the way the manager does ([25c6dcf](https://github.com/MorpheApp/morphe-desktop/commit/25c6dcf2c55109be14b9aa77225c4861b9158e93))
+
 # [2.5.0-dev.2](https://github.com/MorpheApp/morphe-desktop/compare/v2.5.0-dev.1...v2.5.0-dev.2) (2026-11-28)
 
 
