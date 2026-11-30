@@ -64,7 +64,7 @@ data class EngineConfig(
             keyStore = ks,
             keyStorePassword = keystorePassword,
             alias = keystoreAlias.ifEmpty { DEFAULT_KEYSTORE_ALIAS },
-            password = keystoreEntryPassword.ifEmpty { DEFAULT_KEYSTORE_PASSWORD },
+            password = keystoreEntryPassword,
         )
     }
 }

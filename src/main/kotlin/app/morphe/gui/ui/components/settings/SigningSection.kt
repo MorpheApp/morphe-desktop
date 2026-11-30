@@ -259,7 +259,7 @@ internal fun SigningSection(
                                     file,
                                     localPassword.ifEmpty { null },
                                     localAlias.ifEmpty { DEFAULT_KEYSTORE_ALIAS },
-                                    localEntryPassword.ifEmpty { DEFAULT_KEYSTORE_PASSWORD }
+                                    localEntryPassword
                                 )
                             }
                             if (result == null) {
@@ -447,7 +447,7 @@ internal fun SigningSection(
                                 sourceFile,
                                 localPassword.ifEmpty { null },
                                 localAlias.ifEmpty { DEFAULT_KEYSTORE_ALIAS },
-                                localEntryPassword.ifEmpty { DEFAULT_KEYSTORE_PASSWORD },
+                                localEntryPassword,
                             )
                             withContext(Dispatchers.IO) {
                                 KeystoreService.shared.exportKeystore(details, dest)
