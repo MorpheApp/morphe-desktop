@@ -16,6 +16,7 @@ import io.ktor.client.HttpClient
 import java.io.File
 import kotlin.system.exitProcess
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -81,7 +82,7 @@ class AppUpdateManager(
     private val applier: (StagedUpdate, List<Long>, Boolean) -> Unit = { staged, pids, relaunch ->
         SelfUpdater.spawnApplyProcess(staged, pids, relaunch)
     },
-    private val mainDispatcher: kotlinx.coroutines.CoroutineDispatcher = Dispatchers.Main,
+    private val mainDispatcher: CoroutineDispatcher = Dispatchers.Main,
     private val exitFallback: () -> Unit = ::scheduleHardExitFallback,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
