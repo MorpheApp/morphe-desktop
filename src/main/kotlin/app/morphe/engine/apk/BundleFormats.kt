@@ -5,11 +5,12 @@
 
 package app.morphe.engine.apk
 
+import app.morphe.patcher.apk.SplitArchive
 import java.io.File
 
 /** Supported split-APK bundle formats (.apkm, .xapk, .apks). */
 object BundleFormats {
-    val EXTENSIONS = setOf("apkm", "xapk", "apks")
+    val EXTENSIONS = SplitArchive.EXTENSIONS
 
     val SUPPORTED_EXTENSIONS = listOf("apk") + EXTENSIONS.toList()
 

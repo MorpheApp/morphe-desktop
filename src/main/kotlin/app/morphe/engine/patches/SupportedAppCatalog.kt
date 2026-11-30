@@ -10,10 +10,10 @@ import app.morphe.engine.model.CompatiblePackage
 import app.morphe.engine.model.PatchMetadata
 import app.morphe.engine.model.SupportedApp
 import app.morphe.engine.options.toPatchOption
-import app.morphe.engine.util.compareVersions
 import app.morphe.patcher.patch.FormFactor
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.SupportedAbi
+import app.morphe.patcher.patch.compareVersions
 import java.io.File
 import java.io.FileNotFoundException
 

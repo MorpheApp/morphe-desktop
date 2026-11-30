@@ -59,7 +59,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.morphe.engine.AppUpdateCheck
-import app.morphe.engine.MorpheComponents
 import app.morphe.gui.data.constants.AppConstants
 import app.morphe.gui.data.repository.UpdateCheckRepository
 import app.morphe.gui.ui.components.settings.SettingsSegmentCard
@@ -72,6 +71,7 @@ import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.morphe_desktop.generated.resources.*
+import app.morphe.patcher.currentPatcherVersion
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -322,7 +322,7 @@ private fun VersionCard(
                 Text(
                     text = stringResource(
                         Res.string.about_version_patcher,
-                        MorpheComponents.patcherVersion ?: unknownVer,
+                        currentPatcherVersion ?: unknownVer,
                     ),
                     style = MorpheTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

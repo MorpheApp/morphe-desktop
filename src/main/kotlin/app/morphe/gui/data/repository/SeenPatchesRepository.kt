@@ -39,11 +39,14 @@ class SeenPatchesRepository {
             mutex.withLock { load()[packageName]?.get(sourceName)?.toSet() }
         }
 
-    suspend fun save(packageName: String, sourceName: String, patchNames: Set<String>) =
+    /** Records [patchNames] as seen, along with those of [keeping] that already were. */
+    suspend fun save(packageName: String, sourceName: String, patchNames: Set<String>, keeping: Set<String> = emptySet()) =
         withContext(Dispatchers.IO) {
             mutex.withLock {
                 val all = load()
-                all.getOrPut(packageName) { mutableMapOf() }[sourceName] = patchNames.sorted()
+                val byPackage = all.getOrPut(packageName) { mutableMapOf() }
+                val seenBefore = byPackage[sourceName].orEmpty().filter { it in keeping }
+                byPackage[sourceName] = (patchNames + seenBefore).sorted()
                 runCatching { file().writeText(json.encodeToString(all)) }
                     .onFailure { Logger.error("Could not write seen-patches.json", it) }
                 Unit

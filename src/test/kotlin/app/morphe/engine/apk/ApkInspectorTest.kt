@@ -77,7 +77,7 @@ class ApkInspectorTest {
         )
         assertEquals(
             setOf("armeabi-v7a", "x86_64"),
-            ApkInspector.inspect(bundle("apks.apks", "splits/base-armeabi_v7a.apk", "splits/base-x86_64.apk"))?.architectures,
+            ApkInspector.inspect(bundle("apks.apks", "base-armeabi_v7a.apk", "base-x86_64.apk"))?.architectures,
         )
     }
 

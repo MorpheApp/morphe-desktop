@@ -13,12 +13,12 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import app.morphe.engine.MorpheConstants
 import app.morphe.engine.MorpheData
-import app.morphe.engine.apk.ApkInspector
 import app.morphe.engine.apk.BundleFormats
 import app.morphe.engine.network.sharedHttpClient
 import app.morphe.engine.util.AdbManager
 import app.morphe.engine.util.Logger
 import app.morphe.gui.LocalShowAppIcons
+import app.morphe.patcher.apk.SplitArchive
 import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.statement.bodyAsBytes
@@ -306,7 +306,7 @@ object AppIconLoader {
         try {
             val apks = mutableListOf<File>()
             ZipFile(bundle).use { zip ->
-                val baseApk = ApkInspector.findBaseApkEntry(zip) ?: return@withContext null
+                val baseApk = SplitArchive.baseModule(zip) ?: return@withContext null
                 val densityApks = zip.entries().toList().filter { it != baseApk && isDensitySplit(it.name) }
                 for (entry in listOf(baseApk) + densityApks) {
                     val apk = File(tempDir, "${apks.size}.apk")

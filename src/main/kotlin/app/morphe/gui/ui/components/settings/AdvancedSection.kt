@@ -49,7 +49,6 @@ internal data class AdvancedSearchVisibility(
     val signing: Boolean,
     val stripLibs: Boolean,
     val developerOptions: Boolean,
-    val bytecodeMode: Boolean,
     val validateFingerprints: Boolean,
     val verifyWithSdk: Boolean,
     val androidSdkPath: Boolean,
@@ -58,7 +57,7 @@ internal data class AdvancedSearchVisibility(
 ) {
     val hasLinkRoutingGroup: Boolean get() = routeLinks || disableStockLinks
     val hasDeveloperGroup: Boolean
-        get() = developerOptions || bytecodeMode || validateFingerprints || verifyWithSdk || androidSdkPath
+        get() = developerOptions || validateFingerprints || verifyWithSdk || androidSdkPath
     val any: Boolean
         get() = expertMode ||
             hasLinkRoutingGroup ||
@@ -79,7 +78,6 @@ internal fun rememberAdvancedSearchVisibility(query: String): AdvancedSearchVisi
             signing = true,
             stripLibs = true,
             developerOptions = true,
-            bytecodeMode = true,
             validateFingerprints = true,
             verifyWithSdk = true,
             androidSdkPath = true,
@@ -102,8 +100,6 @@ internal fun rememberAdvancedSearchVisibility(query: String): AdvancedSearchVisi
     val stripDesc = stringResource(Res.string.settings_strip_libs_desc)
     val devTitle = stringResource(Res.string.settings_toggle_developer_options_label)
     val devDesc = stringResource(Res.string.settings_toggle_developer_options_desc)
-    val bytecodeTitle = stringResource(Res.string.settings_dev_bytecode_mode_label)
-    val bytecodeDesc = stringResource(Res.string.settings_dev_bytecode_mode_desc)
     val validateTitle = stringResource(Res.string.settings_dev_validate_label)
     val validateDesc = stringResource(Res.string.settings_dev_validate_desc)
     val verifyTitle = stringResource(Res.string.settings_dev_verify_sdk_label)
@@ -146,7 +142,6 @@ internal fun rememberAdvancedSearchVisibility(query: String): AdvancedSearchVisi
             "abi",
         ),
         developerOptions = matchesSettingQuery(query, devTitle, devDesc, "developer", "local", "mpp"),
-        bytecodeMode = matchesSettingQuery(query, bytecodeTitle, bytecodeDesc, "bytecode", "dex", "strip_fast", "strip_safe", "full"),
         validateFingerprints = matchesSettingQuery(query, validateTitle, validateDesc, "fingerprint", "validate"),
         verifyWithSdk = matchesSettingQuery(query, verifyTitle, verifyDesc, "sdk", "d8", "zipalign", "verify"),
         androidSdkPath = matchesSettingQuery(query, sdkPathTitle, "sdk", "android_home", "directory"),
@@ -267,38 +262,13 @@ internal fun AdvancedSection(
                 toggleItem(
                     key = "developer_options",
                     visible = visibility.developerOptions ||
-                        (isSearching && (visibility.bytecodeMode || visibility.validateFingerprints || visibility.verifyWithSdk || visibility.androidSdkPath)),
+                        (isSearching && (visibility.validateFingerprints || visibility.verifyWithSdk || visibility.androidSdkPath)),
                     icon = MorpheIcons.CodeXml,
                     title = stringResource(Res.string.settings_toggle_developer_options_label),
                     description = stringResource(Res.string.settings_toggle_developer_options_desc),
                     checked = engineConfig.developerOptions,
                     enabled = !isPatching,
                     onCheckedChange = settings::setDeveloperOptions,
-                )
-
-                val currentMode = engineConfig.bytecodeMode
-                val modes = listOf(
-                    "STRIP_FAST" to stringResource(Res.string.settings_dev_bytecode_mode_strip_fast),
-                    "STRIP_SAFE" to stringResource(Res.string.settings_dev_bytecode_mode_strip_safe),
-                    "FULL" to stringResource(Res.string.settings_dev_bytecode_mode_full),
-                )
-                val currentModeLabel = modes.firstOrNull { it.first == currentMode }?.second ?: currentMode
-
-                dropdownItem(
-                    key = "bytecode_mode",
-                    visible = showDevChildren && visibility.bytecodeMode,
-                    icon = MorpheIcons.Code,
-                    title = stringResource(Res.string.settings_dev_bytecode_mode_label),
-                    description = stringResource(Res.string.settings_dev_bytecode_mode_desc),
-                    enabled = !isPatching,
-                    selectedLabel = currentModeLabel,
-                    items = modes.map { (modeKey, modeLabel) ->
-                        MorpheDropdownItem(
-                            label = modeLabel,
-                            selected = currentMode == modeKey,
-                            onClick = { settings.setBytecodeMode(modeKey) },
-                        )
-                    },
                 )
 
                 toggleItem(

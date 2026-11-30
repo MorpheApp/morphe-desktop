@@ -60,18 +60,6 @@ fun Patch.isCompatibleWith(
     }
 }
 
-fun Patch.supportedVersionsFor(packageName: String): List<String>? {
-    val compat = compatibility ?: return null
-
-    val matching = compat.filter { it.packageName == packageName }
-    if (matching.isEmpty()) {
-        val hasUniversalEntry = compat.any { it.packageName == null }
-        return if (hasUniversalEntry) null else emptyList()
-    }
-    val versions = matching.flatMap { entry -> entry.targets.mapNotNull { it.version } }
-    return versions.ifEmpty { null }
-}
-
 fun Patch.compatibleVersionsForDisplay(
     includeExperimental: Boolean,
 ): List<CompatiblePackageDisplay> {

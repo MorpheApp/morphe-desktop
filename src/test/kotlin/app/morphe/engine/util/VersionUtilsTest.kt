@@ -15,35 +15,15 @@ import kotlin.test.assertTrue
 class VersionUtilsTest {
 
     @Test
-    fun `plain dotted app versions compare numerically`() {
-        assertTrue(compareVersions("20.40.45", "21.01.23") < 0)
-        assertTrue(compareVersions("21.01.23", "20.40.45") > 0)
-        assertEquals(0, compareVersions("19.47.53", "19.47.53"))
-        assertTrue(compareVersions("1.2", "1.2.1") < 0)
-        assertEquals(0, compareVersions("1.2", "1.2.0"))
-    }
-
-    @Test
-    fun `leading v prefix is ignored`() {
-        assertEquals(0, compareVersions("v1.38.0", "1.38.0"))
-        assertEquals(0, compareVersions("V1.38.0", "v1.38.0"))
-        assertTrue(compareVersions("v1.39.0", "v1.38.0") > 0)
-    }
-
-    @Test
     fun `stable outranks a pre-release of the same base`() {
-        assertTrue(compareVersions("1.39.0", "1.39.0-dev.4") > 0)
-        assertTrue(compareVersions("1.39.0-dev.4", "1.39.0") < 0)
         assertFalse(isNewerVersion("1.39.0-dev.5", "1.39.0"))
         assertTrue(isNewerVersion("1.39.0", "1.39.0-dev.5"))
-        assertTrue(compareVersions("2.0.0", "2.0.0-dev.22") > 0)
         assertTrue(isNewerVersion("2.0.0", "2.0.0-dev.22"))
         assertFalse(isNewerVersion("2.0.0-dev.22", "2.0.0"))
     }
 
     @Test
     fun `pre-release ordinals compare numerically not lexically`() {
-        assertTrue(compareVersions("1.39.0-dev.4", "1.39.0-dev.10") < 0)
         assertTrue(isNewerVersion("1.39.0-dev.10", "1.39.0-dev.4"))
         assertFalse(isNewerVersion("1.39.0-dev.4", "1.39.0-dev.10"))
         assertTrue(isNewerVersion("v1.39.0-dev.9", "v1.39.0-dev.2"))
@@ -71,13 +51,6 @@ class VersionUtilsTest {
         assertFalse(isNewerVersion("1.38.0", "1.38.0"))
         assertFalse(isNewerVersion("v1.38.0", "1.38.0"))
         assertFalse(isNewerVersion("1.39.0-dev.4", "1.39.0-dev.4"))
-    }
-
-    @Test
-    fun `other pre-release keywords are recognised`() {
-        assertTrue(compareVersions("2.0.0", "2.0.0-beta.1") > 0)
-        assertTrue(compareVersions("2.0.0", "2.0.0-rc.1") > 0)
-        assertTrue(compareVersions("2.0.0-alpha.1", "2.0.0-alpha.2") < 0)
     }
 
     private fun release(tag: String) = Release(tagName = tag, isPrerelease = tag.isDevTag())

@@ -5,7 +5,7 @@
 
 package app.morphe.engine.apk
 
-import app.morphe.engine.patches.PatchBundleLoader
+import app.morphe.patcher.patch.PatchBundleManifest
 import java.io.File
 
 /** Output path and filename helpers for patched APKs. */
@@ -99,7 +99,7 @@ object ApkOutputNaming {
                 ?: extractApkVersionFromFilename(inputApk.name)
                 ?: "patched"
         )
-        val patchesVersion = patchesFile?.let { PatchBundleLoader.extractVersion(it) }
+        val patchesVersion = patchesFile?.let { PatchBundleManifest.of(it)?.version }
             ?: patchesFile?.name?.let { extractPatchesVersion(it) }
         val patchesSuffix = if (patchesVersion != null) "-patches-$patchesVersion" else ""
         return File(outputDir, "${appFolderName}-${version}${patchesSuffix}.apk")

@@ -6,9 +6,9 @@
 package app.morphe.engine.model
 
 import app.morphe.engine.util.DownloadUrlResolver
-import app.morphe.engine.util.compareVersions
 import app.morphe.patcher.patch.FormFactor
 import app.morphe.patcher.patch.SupportedAbi
+import app.morphe.patcher.patch.compareVersions
 
 /** App target aggregated from patch bundle compatibility metadata. */
 data class SupportedApp(

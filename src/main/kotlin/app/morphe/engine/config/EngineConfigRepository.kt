@@ -115,6 +115,9 @@ open class EngineConfigRepository(
     suspend fun setAutoStartAdb(enabled: Boolean) =
         saveConfig { it.copy(autoStartAdb = enabled) }
 
+    suspend fun setAutoInstallAfterPatching(enabled: Boolean) =
+        saveConfig { it.copy(autoInstallAfterPatching = enabled) }
+
     suspend fun setAutoRouteLinksAfterInstall(enabled: Boolean) =
         saveConfig { it.copy(autoRouteLinksAfterInstall = enabled) }
 
@@ -123,9 +126,6 @@ open class EngineConfigRepository(
 
     suspend fun setDeveloperOptions(enabled: Boolean) =
         saveConfig { it.copy(developerOptions = enabled) }
-
-    suspend fun setBytecodeMode(mode: String) =
-        saveConfig { it.copy(bytecodeMode = mode) }
 
     suspend fun setValidateFingerprints(enabled: Boolean) =
         saveConfig { it.copy(validateFingerprints = enabled) }

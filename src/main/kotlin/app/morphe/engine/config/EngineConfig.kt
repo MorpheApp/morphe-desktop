@@ -12,7 +12,6 @@ import app.morphe.engine.apk.AndroidArchitectures
 import app.morphe.engine.util.AndroidSdkLocator
 import app.morphe.engine.util.PortablePaths
 import app.morphe.patcher.apk.ApkUtils
-import app.morphe.patcher.dex.BytecodeMode
 import java.io.File
 import kotlinx.serialization.Serializable
 
@@ -26,6 +25,7 @@ data class EngineConfig(
     val keepArchitectures: Set<String> = AndroidArchitectures.ALL,
     val gitHubPat: String = "",
     val autoStartAdb: Boolean = false,
+    val autoInstallAfterPatching: Boolean = false,
     val autoRouteLinksAfterInstall: Boolean = false,
     val disableStockLinksAfterInstall: Boolean = false,
     val autoCleanupTempFiles: Boolean = true,
@@ -34,7 +34,6 @@ data class EngineConfig(
     val developerOptions: Boolean = false,
     val excludedMppPatterns: List<String> = emptyList(),
     val lastLocalPatchDir: String? = null,
-    val bytecodeMode: String = "STRIP_FAST",
     val validateFingerprints: Boolean = false,
     val verifyWithSdk: Boolean = false,
     val customAndroidSdkPath: String? = null,
@@ -59,16 +58,13 @@ data class EngineConfig(
         else -> SaveOriginalApk.COPY
     }
 
-    fun resolvedBytecodeMode(): BytecodeMode =
-        runCatching { BytecodeMode.valueOf(bytecodeMode) }.getOrDefault(BytecodeMode.STRIP_FAST)
-
     fun toKeyStoreDetails(): ApkUtils.KeyStoreDetails? {
         val ks = resolvedKeystorePath() ?: return null
         return ApkUtils.KeyStoreDetails(
             keyStore = ks,
             keyStorePassword = keystorePassword,
             alias = keystoreAlias.ifEmpty { DEFAULT_KEYSTORE_ALIAS },
-            password = keystoreEntryPassword.ifEmpty { DEFAULT_KEYSTORE_PASSWORD },
+            password = keystoreEntryPassword,
         )
     }
 }

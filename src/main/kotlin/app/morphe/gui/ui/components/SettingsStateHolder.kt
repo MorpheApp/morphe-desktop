@@ -136,6 +136,11 @@ class SettingsStateHolder(
         scope.launch { engineConfigRepository.setAutoStartAdb(enabled) }
     }
 
+    fun setAutoInstallAfterPatching(enabled: Boolean) {
+        engineConfig = engineConfig.copy(autoInstallAfterPatching = enabled)
+        scope.launch { engineConfigRepository.setAutoInstallAfterPatching(enabled) }
+    }
+
     fun setAutoCleanupTempFiles(enabled: Boolean) {
         engineConfig = engineConfig.copy(autoCleanupTempFiles = enabled)
         scope.launch { engineConfigRepository.setAutoCleanupTempFiles(enabled) }
@@ -173,11 +178,6 @@ class SettingsStateHolder(
     fun setDeveloperOptions(enabled: Boolean) {
         engineConfig = engineConfig.copy(developerOptions = enabled)
         scope.launch { engineConfigRepository.setDeveloperOptions(enabled) }
-    }
-
-    fun setBytecodeMode(mode: String) {
-        engineConfig = engineConfig.copy(bytecodeMode = mode)
-        scope.launch { engineConfigRepository.setBytecodeMode(mode) }
     }
 
     fun setValidateFingerprints(enabled: Boolean) {
