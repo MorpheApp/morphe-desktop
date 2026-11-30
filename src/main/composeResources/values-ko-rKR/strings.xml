@@ -1005,7 +1005,7 @@
     <string name="contributors_6_months">최근 6개월</string>
     <string name="contributors_3_months">최근 3개월</string>
     <string name="credits_prior_development">이전 개발</string>
-    <string name="supporters">후원자</string>
+    <string name="supporters">후원해 주신 분들</string>
     <string name="supporters_description">Open Collective 후원자</string>
     <string name="supporters_become">후원자가 되어보세요</string>
     <string name="people_more">그 외 %1$s명 더</string>
