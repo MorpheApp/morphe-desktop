@@ -9,8 +9,10 @@ import app.morphe.patcher.patch.FormFactor
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertSame
+import kotlin.test.assertTrue
 
 /**
  * A phone app and its TV or watch app can share one package name, and only the patches declared
@@ -54,7 +56,22 @@ class FormFactorNarrowingTest {
     fun `patches of a package with one form factor are not narrowed and the APK is not read`() {
         val patches = listOf(phoneOnly, anyBuild)
 
-        assertSame(patches, patches.forBuildIn(APP, File("missing.apk")))
+        assertSame(patches, listOf(patches).forBuildIn(APP, File("missing.apk")).single())
+    }
+
+    @Test
+    fun `a source splits the app only by its own form factors`() {
+        // A TV source that left the form factor out declares the phone build all the same
+        val tvSourceWithoutFormFactor = listOf(phoneOnly)
+        val tvSource = listOf(tvOnly)
+
+        assertFalse(tvSourceWithoutFormFactor.splitsBuildsOf(APP))
+        assertFalse(tvSource.splitsBuildsOf(APP))
+        assertTrue(listOf(both).splitsBuildsOf(APP))
+        assertEquals(
+            listOf(tvSourceWithoutFormFactor, tvSource),
+            listOf(tvSourceWithoutFormFactor, tvSource).forBuildIn(APP, File("missing.apk"))
+        )
     }
 
     private companion object {

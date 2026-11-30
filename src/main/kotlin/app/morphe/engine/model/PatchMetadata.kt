@@ -76,10 +76,24 @@ fun Iterable<PatchMetadata>.formFactorsOf(packageName: String): Set<FormFactor> 
         .filter { it.name == packageName }
         .mapNotNullTo(mutableSetOf()) { it.formFactor }
 
-/** These patches for the build of [packageName] in [apk], see [forBuild] and [ApkFormFactor.narrowing]. */
-fun List<PatchMetadata>.forBuildIn(packageName: String, apk: File): List<PatchMetadata> {
-    val formFactor = ApkFormFactor.narrowing(formFactorsOf(packageName), apk) ?: return this
-    return mapNotNull { it.forBuild(packageName, formFactor) }
+/**
+ * Whether one source's patches split [packageName] into builds. Each source is asked on its own:
+ * one that never names a form factor still declares [FormFactor.MOBILE], so counting the sources
+ * together would let a TV patch of one strip every patch of a TV-only source that left it out.
+ */
+fun List<PatchMetadata>.splitsBuildsOf(packageName: String): Boolean = formFactorsOf(packageName).size > 1
+
+/**
+ * The patches of each source for the build of [packageName] in [apk], see [forBuild]. Only a source
+ * that splits the app is narrowed, see [splitsBuildsOf], and [apk] is read only when one does.
+ */
+fun Collection<List<PatchMetadata>>.forBuildIn(packageName: String, apk: File): List<List<PatchMetadata>> {
+    val splitting = firstOrNull { it.splitsBuildsOf(packageName) } ?: return toList()
+    val formFactor = ApkFormFactor.narrowing(splitting.formFactorsOf(packageName), apk) ?: return toList()
+    return map { patches ->
+        if (!patches.splitsBuildsOf(packageName)) patches
+        else patches.mapNotNull { it.forBuild(packageName, formFactor) }
+    }
 }
 
 @Serializable
