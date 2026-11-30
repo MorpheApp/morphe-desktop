@@ -26,6 +26,7 @@
     <!-- Device Indicator -->
     <!-- Error Dialog -->
     <!-- Banners -->
+    <string name="update_banner_failed">અપડેટ નિષ્ફળ થયું</string>
     <!-- Licenses Dialog -->
     <!-- Settings -->
     <!-- Settings - Appearance -->

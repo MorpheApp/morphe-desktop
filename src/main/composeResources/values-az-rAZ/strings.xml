@@ -777,6 +777,7 @@
     <string name="update_banner_from_version">v%1$s versiyasından</string>
     <string name="update_banner_later_button">Sonra</string>
     <string name="update_banner_skip_button">v%1$s versiyasını ötür</string>
+    <string name="update_banner_failed">Yenilənmə uğursuz oldu</string>
     <string name="home_updating_sources">Mənbələri yeniləyir…</string>
     <string name="home_update_success">Mənbələri yeniləmə tamamlandı</string>
     <string name="home_update_success_subtitle">Mənbələriniz yenilənib</string>
