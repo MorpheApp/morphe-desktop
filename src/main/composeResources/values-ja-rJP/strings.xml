@@ -782,14 +782,14 @@
     <string name="update_banner_verifying">アップデートを検証中 · v%1$s</string>
     <string name="update_banner_verifying_subtitle">ダウンロードしたパッケージを確認しています…</string>
     <string name="update_banner_ready">アップデート準備完了 · v%1$s</string>
-    <string name="update_banner_ready_subtitle">アップデートを完了するにはMorphe Desktopを再起動してください</string>
+    <string name="update_banner_ready_subtitle">更新を完了するには、Morphe Desktop を再起動してください</string>
     <string name="update_banner_ready_patching_subtitle">再起動する前にパッチ適用を完了してください</string>
     <string name="update_banner_applying">アップデートをインストール中 · v%1$s</string>
-    <string name="update_banner_applying_subtitle">Morphe Desktopを再起動しています…</string>
+    <string name="update_banner_applying_subtitle">Morphe Desktop を再起動しています…</string>
     <string name="update_banner_failed">更新に失敗しました</string>
     <string name="update_banner_restart_button">今すぐ再起動</string>
     <string name="update_banner_open_releases">リリースを表示</string>
-    <string name="update_banner_homebrew_hint">Homebrewで管理されています · brew upgrade morphe を実行してください</string>
+    <string name="update_banner_homebrew_hint">Homebrew で管理されています · brew upgrade morphe を実行してください</string>
     <string name="update_banner_progress_size">%1$s / %2$s</string>
     <string name="home_updating_sources">ソースを更新中…</string>
     <string name="home_update_success">ソースの更新が完了しました</string>

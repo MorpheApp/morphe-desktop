@@ -782,7 +782,7 @@
     <string name="update_banner_verifying_subtitle">Allalaaditud paketi kontrollimine…</string>
     <string name="update_banner_ready">Uuendus on valmis · v%1$s</string>
     <string name="update_banner_ready_subtitle">Uuendamise lõpetamiseks taaskäivitage Morphe Desktop</string>
-    <string name="update_banner_ready_patching_subtitle">Lõpetage paigutamine enne taaskäivitamist</string>
+    <string name="update_banner_ready_patching_subtitle">Lõpetage parandamine enne taaskäivitamist</string>
     <string name="update_banner_applying">Paigaldatakse uuendust · v%1$s</string>
     <string name="update_banner_applying_subtitle">Taaskäivitatakse Morphe Desktop…</string>
     <string name="update_banner_failed">Uuendamine nurjus</string>

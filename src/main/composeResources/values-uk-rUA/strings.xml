@@ -761,7 +761,7 @@
     <string name="device_indicator_enable_debugging_subtitle">Налаштування → Параметри розробника → Налагодження по USB</string>
     <string name="device_indicator_status_connected">Підключено</string>
     <string name="device_indicator_status_unauthorized">Не авторизовано</string>
-    <string name="device_indicator_not_listed_title">Пристрій не відображається?</string>
+    <string name="device_indicator_not_listed_title">Пристрою немає у списку?</string>
     <string name="device_indicator_not_listed_subtitle">Увімкніть налагодження по USB у параметрах розробника</string>
     <!-- Error Dialog -->
     <string name="error_dialog_timeout">Час очікування з'єднання минув. Перевірте інтернет-з'єднання та спробуйте знову</string>
