@@ -225,7 +225,7 @@
     <!-- Home Screen - SupportedAppsListPane -->
     <string name="home_list_load_failed">लोड अयशस्वी झाले</string>
     <string name="home_list_no_supported_apps">कोणतेही समर्थित ॲप्स नाहीत</string>
-    <string name="home_list_no_apps_match">\"%1$s\" शी जुळणारे कोणतेही ॲप्स नाहीत</string>
+    <string name="home_list_no_apps_match">"%1$s" शी जुळणारे कोणतेही ॲप्स नाहीत</string>
     <string name="home_sort_recommended">सुचवलेले</string>
     <string name="home_sort_recommended_desc">आधी पॅच केलेले ॲप्स, त्यानंतर इंस्टॉल केलेले, आणि त्यानंतर नावाप्रमाणे</string>
     <string name="home_sort_name_asc">नाव (A ते Z)</string>
@@ -293,7 +293,7 @@
     <string name="home_date_days_ago">%1$d दिवसांपूर्वी</string>
     <string name="home_your_apps_empty_title">अद्याप कोणतेही पॅच केलेले ॲप्स नाहीत</string>
     <string name="home_your_apps_empty_subtitle">ॲप पॅच करा आणि ते येथे दिसेल</string>
-    <string name="home_your_apps_no_matches_subtitle">\"%1$s\" शी जुळणारे काहीही आढळले नाही</string>
+    <string name="home_your_apps_no_matches_subtitle">"%1$s" शी जुळणारे काहीही आढळले नाही</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">त्रुटी</string>
     <string name="patches_title_select_bundle_version">बंडल आवृत्ती निवडा</string>
@@ -986,8 +986,8 @@
     <string name="settings_cert_info_sha256">SHA-256 फिंगरप्रिंट</string>
     <string name="settings_cert_info_sha1">SHA-1 फिंगरप्रिंट</string>
     <string name="settings_cert_info_could_not_read">कीस्टोअर वाचता आले नाही. पासवर्ड आणि एलियास तपासा</string>
-    <string name="settings_cert_warning_alias_not_found">कीस्टोअरमध्ये \"%1$s\" हा एलियास सापडला नाही</string>
-    <string name="settings_cert_warning_key_password_incorrect">एलियास \"%1$s\" साठी की पासवर्ड चुकीचा आहे</string>
+    <string name="settings_cert_warning_alias_not_found">कीस्टोअरमध्ये "%1$s" हा एलियास सापडला नाही</string>
+    <string name="settings_cert_warning_key_password_incorrect">एलियास "%1$s" साठी की पासवर्ड चुकीचा आहे</string>
     <!-- Settings - Runtime Logs -->
     <string name="settings_runtime_logs_title">पॅच केलेल्या ॲपचे रनटाइम लॉग्स</string>
     <string name="settings_runtime_logs_desc">पॅच केलेले ॲप क्रॅश झाल्यावर किंवा चुकीचे वर्तन केल्यावर तुमच्या फोनमधून लॉग्स कॅप्चर करा. बग पुन्हा निर्माण करण्यापूर्वी लॉग्स क्लिअर करा, त्यानंतर बग रिपोर्टला जोडण्यासाठी फिल्टर केलेले आउटपुट सेव्ह करा</string>

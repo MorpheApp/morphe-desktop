@@ -293,7 +293,7 @@
     <string name="home_date_days_ago">לפני %1$d ימים</string>
     <string name="home_your_apps_empty_title">אין עדיין אפליקציות מתוקנות</string>
     <string name="home_your_apps_empty_subtitle">תקן אפליקציה והיא תופיע כאן</string>
-    <string name="home_your_apps_no_matches_subtitle">אין התאמה ל\"%1$s\"</string>
+    <string name="home_your_apps_no_matches_subtitle">אין התאמה ל"%1$s"</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">שגיאה</string>
     <string name="patches_title_select_bundle_version">בחר גרסת חבילה</string>
@@ -1046,7 +1046,7 @@
     <!-- Settings - Search & Inline Views -->
     <string name="settings_search_placeholder">חפש בהגדרות</string>
     <string name="settings_search_no_results">לא נמצאו הגדרות תואמות</string>
-    <string name="settings_back_to_about">חזרה ל\"אודות\"</string>
+    <string name="settings_back_to_about">חזרה ל"אודות"</string>
     <string name="licenses_back_to_list">חזרה לרישיונות</string>
     <!-- More apps card & community patches -->
     <string name="home_more_apps_title">אפליקציות נוספות</string>

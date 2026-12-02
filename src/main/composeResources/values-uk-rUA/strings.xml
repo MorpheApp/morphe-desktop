@@ -225,7 +225,7 @@
     <!-- Home Screen - SupportedAppsListPane -->
     <string name="home_list_load_failed">Не вдалося завантажити</string>
     <string name="home_list_no_supported_apps">Немає підтримуваних застосунків</string>
-    <string name="home_list_no_apps_match">Не знайдено застосунків за запитом \"%1$s\"</string>
+    <string name="home_list_no_apps_match">Не знайдено застосунків за запитом "%1$s"</string>
     <string name="home_sort_recommended">Рекомендована</string>
     <string name="home_sort_recommended_desc">Спершу пропатчені застосунки, потім встановлені, далі за назвою</string>
     <string name="home_sort_name_asc">Назва (від A до Z)</string>
@@ -283,8 +283,8 @@
     <string name="home_detail_ready_no_repatch">v%1$s готова, повторний патчинг не потрібен</string>
     <string name="home_detail_source_disabled">Вимкнено</string>
     <string name="home_detail_source_removed">Видалено</string>
-    <string name="home_detail_source_disabled_sub">Джерело вимкнено в розділі \"Джерела\". Увімкніть його, щоб пропатчити повторно</string>
-    <string name="home_detail_source_disabled_alternatives_sub">Початкове джерело вимкнено. Виберіть інше джерело або знову увімкніть його в розділі \"Джерела\"</string>
+    <string name="home_detail_source_disabled_sub">Джерело вимкнено в розділі "Джерела". Увімкніть його, щоб пропатчити повторно</string>
+    <string name="home_detail_source_disabled_alternatives_sub">Початкове джерело вимкнено. Виберіть інше джерело або знову увімкніть його в розділі "Джерела"</string>
     <string name="home_detail_no_compatible_source">Немає увімкненого сумісного джерела</string>
     <string name="home_detail_choose_source">Виберіть джерело патчів</string>
     <string name="home_advice_unsupported_by_patches">v%1$s більше не підтримується останніми патчами</string>
@@ -293,7 +293,7 @@
     <string name="home_date_days_ago">%1$d днів тому</string>
     <string name="home_your_apps_empty_title">Поки немає пропатчених застосунків</string>
     <string name="home_your_apps_empty_subtitle">Застосуйте патч до застосунку, і він з’явиться тут</string>
-    <string name="home_your_apps_no_matches_subtitle">Нічого не відповідає \"%1$s\"</string>
+    <string name="home_your_apps_no_matches_subtitle">Нічого не відповідає "%1$s"</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Помилка</string>
     <string name="patches_title_select_bundle_version">Виберіть версію набору</string>
@@ -597,7 +597,7 @@
     <string name="icon_studio_background_solid">Суцільний</string>
     <string name="icon_studio_background_image">Зображення</string>
     <string name="icon_studio_background_hint">Заповнює всю плитку позаду переднього плану</string>
-    <string name="icon_studio_background_image_set_hint">Фонове зображення встановлено. Натисніть \"Зображення\", щоб замінити</string>
+    <string name="icon_studio_background_image_set_hint">Фонове зображення встановлено. Натисніть "Зображення", щоб замінити</string>
     <string name="icon_studio_shape_triangle">Трикутник</string>
     <string name="icon_studio_shape_diamond">Ромб</string>
     <string name="icon_studio_shape_pentagon">П'ятикутник</string>
@@ -714,7 +714,7 @@
     <string name="patch_source_dialog_valid_pr">Pull-запит #%1$s у %2$s. Завжди використовує останню збірку з цього PR</string>
     <string name="patch_source_dialog_builtin_note">Це вбудоване джерело патчів. Його назву та розташування змінити неможливо. Перемикайтеся між стабільною та попередньою версіями на його картці</string>
     <!-- Signing Key Trust Dialog -->
-    <string name="sources_signing_key_changed_named">\"%1$s\" не оновлено, оскільки його останній реліз не підписано ключем, який він використовував раніше</string>
+    <string name="sources_signing_key_changed_named">"%1$s" не оновлено, оскільки його останній реліз не підписано ключем, який він використовував раніше</string>
     <string name="sources_signing_key_new">Новий ключ</string>
     <string name="sources_signing_key_trust_message">Останній реліз підписано іншим ключем. Або розробник замінив свій ключ, або цей реліз опублікував хтось інший. Довіряйте йому лише якщо розробник оголосив про новий ключ</string>
     <string name="sources_signing_key_trust_message_unsigned">Останній реліз не підписано. Або розробник припинив підписувати релізи, або цей реліз опублікував хтось інший. Довіряйте йому лише якщо розробник оголосив про це</string>
@@ -849,7 +849,7 @@
     <string name="settings_app_cards_color_all_desc">Картки, які ви налаштували окремо, зберігають власний колір</string>
     <string name="settings_toggle_app_icons_label">Значки застосунків</string>
     <string name="settings_toggle_app_icons_desc">Показує значок кожного застосунку, вилучений із локальних файлів APK або підключеного пристрою</string>
-    <string name="settings_appearance_more_apps_card">Картка \"Більше застосунків\"</string>
+    <string name="settings_appearance_more_apps_card">Картка "Більше застосунків"</string>
     <string name="settings_appearance_more_apps_card_description">Показує картку під застосунками, що веде до патчів спільноти</string>
     <string name="settings_section_effects">Ефекти</string>
     <string name="settings_appearance_background_animation">Анімація фону</string>
@@ -1046,7 +1046,7 @@
     <!-- Settings - Search & Inline Views -->
     <string name="settings_search_placeholder">Пошук налаштувань</string>
     <string name="settings_search_no_results">Немає відповідних налаштувань</string>
-    <string name="settings_back_to_about">Назад до розділу \"Про Morphe\"</string>
+    <string name="settings_back_to_about">Назад до розділу "Про Morphe"</string>
     <string name="licenses_back_to_list">Назад до ліцензій</string>
     <!-- More apps card & community patches -->
     <string name="home_more_apps_title">Більше застосунків</string>

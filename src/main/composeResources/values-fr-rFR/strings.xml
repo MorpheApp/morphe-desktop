@@ -225,7 +225,7 @@
     <!-- Home Screen - SupportedAppsListPane -->
     <string name="home_list_load_failed">Échec du chargement</string>
     <string name="home_list_no_supported_apps">Aucune application prise en charge</string>
-    <string name="home_list_no_apps_match">Aucune application ne correspond à \"%1$s\"</string>
+    <string name="home_list_no_apps_match">Aucune application ne correspond à "%1$s"</string>
     <string name="home_sort_recommended">Recommandé</string>
     <string name="home_sort_recommended_desc">Applications patchées en premier, puis installées, puis par nom</string>
     <string name="home_sort_name_asc">Nom (A à Z)</string>
@@ -294,7 +294,7 @@
     <string name="home_date_days_ago">Il y a %1$dj</string>
     <string name="home_your_apps_empty_title">Aucune application patchée pour le moment</string>
     <string name="home_your_apps_empty_subtitle">Patchez une application et elle apparaîtra ici</string>
-    <string name="home_your_apps_no_matches_subtitle">Rien ne correspond à \"%1$s\"</string>
+    <string name="home_your_apps_no_matches_subtitle">Rien ne correspond à "%1$s"</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Erreur</string>
     <string name="patches_title_select_bundle_version">Sélectionner la version du bundle</string>
@@ -988,8 +988,8 @@
     <string name="settings_cert_info_sha256">Empreinte SHA-256</string>
     <string name="settings_cert_info_sha1">Empreinte SHA-1</string>
     <string name="settings_cert_info_could_not_read">Impossible de lire le keystore. Vérifiez le mot de passe et l'alias</string>
-    <string name="settings_cert_warning_alias_not_found">L'alias \"%1$s\"est introuvable dans le keystore</string>
-    <string name="settings_cert_warning_key_password_incorrect">Le mot de passe de la clé est incorrect pour l'alias \"%1$s\"</string>
+    <string name="settings_cert_warning_alias_not_found">L'alias "%1$s"est introuvable dans le keystore</string>
+    <string name="settings_cert_warning_key_password_incorrect">Le mot de passe de la clé est incorrect pour l'alias "%1$s"</string>
     <!-- Settings - Runtime Logs -->
     <string name="settings_runtime_logs_title">Journaux d'exécution de l'application patchée</string>
     <string name="settings_runtime_logs_desc">Capturez les journaux de votre téléphone après le plantage ou le dysfonctionnement d'une application patchée. Effacez-les avant de reproduire le problème, puis enregistrez la sortie filtrée pour la joindre à un rapport de bug</string>

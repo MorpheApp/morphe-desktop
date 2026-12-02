@@ -225,7 +225,7 @@
     <!-- Home Screen - SupportedAppsListPane -->
     <string name="home_list_load_failed">Laadimine ebaõnnestus</string>
     <string name="home_list_no_supported_apps">Toetatud rakendusi pole</string>
-    <string name="home_list_no_apps_match">Rakendusi, mis vastavad tingimusele \"%1$s\", ei leitud</string>
+    <string name="home_list_no_apps_match">Rakendusi, mis vastavad tingimusele "%1$s", ei leitud</string>
     <string name="home_sort_recommended">Soovitatav</string>
     <string name="home_sort_recommended_desc">Esmalt paigatud rakendused, seejärel installitud ja lõpuks nime järgi</string>
     <string name="home_sort_name_asc">Nimi (A-est Z-ni)</string>
@@ -293,7 +293,7 @@
     <string name="home_date_days_ago">%1$d päeva tagasi</string>
     <string name="home_your_apps_empty_title">Parandatud rakendusi pole veel</string>
     <string name="home_your_apps_empty_subtitle">Paranda rakendus ja see ilmub siia</string>
-    <string name="home_your_apps_no_matches_subtitle">Otsingule \"%1$s\" ei vasta midagi</string>
+    <string name="home_your_apps_no_matches_subtitle">Otsingule "%1$s" ei vasta midagi</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Viga</string>
     <string name="patches_title_select_bundle_version">Valige pakendi versioon</string>
@@ -986,8 +986,8 @@
     <string name="settings_cert_info_sha256">SHA-256 sõrmejälgi</string>
     <string name="settings_cert_info_sha1">SHA-1 sõrmejälgi</string>
     <string name="settings_cert_info_could_not_read">Võtmetükast ei õnnestunud lugeda. Kontrollige parooli ja aliase</string>
-    <string name="settings_cert_warning_alias_not_found">Aliast \"%1$s\" ei leitud võtmetükastest</string>
-    <string name="settings_cert_warning_key_password_incorrect">Võtme parool on aliase \"%1$s\" puhul vale</string>
+    <string name="settings_cert_warning_alias_not_found">Aliast "%1$s" ei leitud võtmetükastest</string>
+    <string name="settings_cert_warning_key_password_incorrect">Võtme parool on aliase "%1$s" puhul vale</string>
     <!-- Settings - Runtime Logs -->
     <string name="settings_runtime_logs_title">Paigutatud rakenduse käitusaja logid</string>
     <string name="settings_runtime_logs_desc">Püüge logisid oma telefonist pärast paigutatud rakenduse kokkujooksmist või ebakorrektset käitumist. Puhasta logid enne vea taasesitamist ja salvesta seejärel filtreeritud väljund, et lisada see veateatele</string>
@@ -1002,7 +1002,7 @@
     <string name="settings_runtime_logs_nothing_captured">Midagi ei ole veel salvestatud. Käivitage oma telefonis muudetud rakendus ja proovige uuesti salvestada</string>
     <!-- Settings - GitHub PAT -->
     <string name="settings_section_github_pat">GitHubi PAT</string>
-    <string name="settings_github_pat_desc">Pull requesti artefaktide allalaadimiseks on vaja GitHubi isiklikku juurdepääsu tokenit (PAT) ulatusega \"public_repo\". Looge PAT token ulatusega public_repo aadressil %1$s</string>
+    <string name="settings_github_pat_desc">Pull requesti artefaktide allalaadimiseks on vaja GitHubi isiklikku juurdepääsu tokenit (PAT) ulatusega "public_repo". Looge PAT token ulatusega public_repo aadressil %1$s</string>
     <string name="settings_github_pat_label">Isiklik juurdepääsu token</string>
     <!-- App Info Dialog -->
     <string name="about_component">Töölaud</string>
@@ -1046,7 +1046,7 @@
     <!-- Settings - Search & Inline Views -->
     <string name="settings_search_placeholder">Otsi seadetest</string>
     <string name="settings_search_no_results">Sobivaid seadeid ei leitud</string>
-    <string name="settings_back_to_about">Tagasi jaotusse \"Teave\"</string>
+    <string name="settings_back_to_about">Tagasi jaotusse "Teave"</string>
     <string name="licenses_back_to_list">Tagasi litsentsidele</string>
     <!-- More apps card & community patches -->
     <string name="home_more_apps_title">Rohkem rakendusi</string>

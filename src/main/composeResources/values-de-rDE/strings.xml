@@ -225,7 +225,7 @@
     <!-- Home Screen - SupportedAppsListPane -->
     <string name="home_list_load_failed">Laden fehlgeschlagen</string>
     <string name="home_list_no_supported_apps">Keine unterstützten Apps</string>
-    <string name="home_list_no_apps_match">Keine Apps passen zu \"%1$s\"</string>
+    <string name="home_list_no_apps_match">Keine Apps passen zu "%1$s"</string>
     <string name="home_sort_recommended">Empfohlen</string>
     <string name="home_sort_recommended_desc">Zuerst gepatchte Apps, dann installierte, dann nach Name</string>
     <string name="home_sort_name_asc">Name (A bis Z)</string>
@@ -293,7 +293,7 @@
     <string name="home_date_days_ago">vor %1$d Tagen</string>
     <string name="home_your_apps_empty_title">Noch keine gepatchten Apps</string>
     <string name="home_your_apps_empty_subtitle">Patche eine App, und sie erscheint hier</string>
-    <string name="home_your_apps_no_matches_subtitle">Nichts passt zu \"%1$s\"</string>
+    <string name="home_your_apps_no_matches_subtitle">Nichts passt zu "%1$s"</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Fehler</string>
     <string name="patches_title_select_bundle_version">Bundle-Version auswählen</string>
@@ -849,7 +849,7 @@
     <string name="settings_app_cards_color_all_desc">Karten, die du einzeln angepasst hast, behalten ihre eigene Farbe</string>
     <string name="settings_toggle_app_icons_label">App-Symbole</string>
     <string name="settings_toggle_app_icons_desc">Zeigt das Symbol jeder App an, das aus lokalen APKs oder dem verbundenen Gerät extrahiert wurde</string>
-    <string name="settings_appearance_more_apps_card">Karte \"Weitere Apps\"</string>
+    <string name="settings_appearance_more_apps_card">Karte "Weitere Apps"</string>
     <string name="settings_appearance_more_apps_card_description">Zeigt unter den Apps eine Karte an, die zu Community-Patches führt</string>
     <string name="settings_section_effects">Effekte</string>
     <string name="settings_appearance_background_animation">Hintergrundanimation</string>

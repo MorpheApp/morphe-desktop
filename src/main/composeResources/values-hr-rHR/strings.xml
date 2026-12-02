@@ -231,7 +231,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <!-- Home Screen - SupportedAppsListPane -->
     <string name="home_list_load_failed">Učitavanje nije uspjelo</string>
     <string name="home_list_no_supported_apps">Nema podržanih aplikacija</string>
-    <string name="home_list_no_apps_match">Nijedna aplikacija ne odgovara \"%1$s\"</string>
+    <string name="home_list_no_apps_match">Nijedna aplikacija ne odgovara "%1$s"</string>
     <string name="home_sort_recommended">Preporučeno</string>
     <string name="home_sort_recommended_desc">Prvo zakrpane aplikacije, zatim instalirane, zatim po imenu</string>
     <string name="home_sort_name_asc">Ime (A do Z)</string>
@@ -299,7 +299,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="home_date_days_ago">prije %1$dd</string>
     <string name="home_your_apps_empty_title">Još nema zakrpanih aplikacija</string>
     <string name="home_your_apps_empty_subtitle">Zakrpi aplikaciju i pojavit će se ovdje</string>
-    <string name="home_your_apps_no_matches_subtitle">Ništa ne odgovara \"%1$s\"</string>
+    <string name="home_your_apps_no_matches_subtitle">Ništa ne odgovara "%1$s"</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Pogreška</string>
     <string name="patches_title_select_bundle_version">Odaberi verziju paketa</string>
@@ -992,8 +992,8 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="settings_cert_info_sha256">SHA-256 otisak</string>
     <string name="settings_cert_info_sha1">SHA-1 otisak</string>
     <string name="settings_cert_info_could_not_read">Nije moguće pročitati spremište ključeva. Provjeri lozinku i alias</string>
-    <string name="settings_cert_warning_alias_not_found">Alias \"%1$s\" nije pronađen u spremištu ključeva</string>
-    <string name="settings_cert_warning_key_password_incorrect">Lozinka ključa nije ispravna za alias \"%1$s\"</string>
+    <string name="settings_cert_warning_alias_not_found">Alias "%1$s" nije pronađen u spremištu ključeva</string>
+    <string name="settings_cert_warning_key_password_incorrect">Lozinka ključa nije ispravna za alias "%1$s"</string>
     <!-- Settings - Runtime Logs -->
     <string name="settings_runtime_logs_title">Zapisnici izvođenja zakrpane aplikacije</string>
     <string name="settings_runtime_logs_desc">Snimi zapisnike sa svog telefona nakon što se zakrpana aplikacija sruši ili počne neispravno raditi. Očisti ih prije ponavljanja greške, a zatim spremi filtrirani izlaz za prilaganje izvješću o grešci</string>

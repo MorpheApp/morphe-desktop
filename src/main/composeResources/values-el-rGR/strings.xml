@@ -225,7 +225,7 @@
     <!-- Home Screen - SupportedAppsListPane -->
     <string name="home_list_load_failed">Η φόρτωση απέτυχε</string>
     <string name="home_list_no_supported_apps">Δεν υπάρχουν υποστηριζόμενες εφαρμογές</string>
-    <string name="home_list_no_apps_match">Καμία εφαρμογή δεν ταιριάζει με το \"%1$s\"</string>
+    <string name="home_list_no_apps_match">Καμία εφαρμογή δεν ταιριάζει με το "%1$s"</string>
     <string name="home_sort_recommended">Συνιστάται</string>
     <string name="home_sort_recommended_desc">Πρώτα εφαρμογές με patch, μετά εγκατεστημένες, μετά κατά όνομα</string>
     <string name="home_sort_name_asc">Όνομα (A ως Z)</string>
@@ -293,7 +293,7 @@
     <string name="home_date_days_ago">πριν %1$d ημέρες</string>
     <string name="home_your_apps_empty_title">Δεν υπάρχουν ακόμη εφαρμογές με patch</string>
     <string name="home_your_apps_empty_subtitle">Κάντε patch σε μια εφαρμογή και θα εμφανιστεί εδώ</string>
-    <string name="home_your_apps_no_matches_subtitle">Τίποτα δεν ταιριάζει με \"%1$s\"</string>
+    <string name="home_your_apps_no_matches_subtitle">Τίποτα δεν ταιριάζει με "%1$s"</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Σφάλμα</string>
     <string name="patches_title_select_bundle_version">Επιλογή έκδοσης πακέτου</string>
@@ -986,8 +986,8 @@
     <string name="settings_cert_info_sha256">Αποτύπωμα SHA-256</string>
     <string name="settings_cert_info_sha1">Αποτύπωμα SHA-1</string>
     <string name="settings_cert_info_could_not_read">Δεν ήταν δυνατή η ανάγνωση του keystore. Ελέγξτε τον κωδικό πρόσβασης και το ψευδώνυμο</string>
-    <string name="settings_cert_warning_alias_not_found">Το ψευδώνυμο \"%1$s\" δεν βρέθηκε στο keystore</string>
-    <string name="settings_cert_warning_key_password_incorrect">Ο κωδικός πρόσβασης κλειδιού είναι λανθασμένος για το ψευδώνυμο \"%1$s\"</string>
+    <string name="settings_cert_warning_alias_not_found">Το ψευδώνυμο "%1$s" δεν βρέθηκε στο keystore</string>
+    <string name="settings_cert_warning_key_password_incorrect">Ο κωδικός πρόσβασης κλειδιού είναι λανθασμένος για το ψευδώνυμο "%1$s"</string>
     <!-- Settings - Runtime Logs -->
     <string name="settings_runtime_logs_title">Αρχεία καταγραφής χρόνου εκτέλεσης εφαρμογής με patch</string>
     <string name="settings_runtime_logs_desc">Καταγράψτε αρχεία από το τηλέφωνό σας αφού μια εφαρμογή με patch καταρρεύσει ή συμπεριφερθεί περίεργα. Καθαρίστε πριν αναπαραγάγετε το σφάλμα και, στη συνέχεια, αποθηκεύστε το φιλτραρισμένο αποτέλεσμα για να το επισυνάψετε σε μια αναφορά σφάλματος</string>
@@ -1046,7 +1046,7 @@
     <!-- Settings - Search & Inline Views -->
     <string name="settings_search_placeholder">Ρυθμίσεις αναζήτησης</string>
     <string name="settings_search_no_results">Δεν βρέθηκαν αντίστοιχες ρυθμίσεις</string>
-    <string name="settings_back_to_about">Επιστροφή στο \"Πληροφορίες\"</string>
+    <string name="settings_back_to_about">Επιστροφή στο "Πληροφορίες"</string>
     <string name="licenses_back_to_list">Επιστροφή στις άδειες χρήσης</string>
     <!-- More apps card & community patches -->
     <string name="home_more_apps_title">Περισσότερες εφαρμογές</string>
