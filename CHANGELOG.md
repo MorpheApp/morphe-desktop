@@ -1,3 +1,15 @@
+# [2.6.0-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.5.0...v2.6.0-dev.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* Narrow patches to a build only by their own source's form factors ([d3f421e](https://github.com/MorpheApp/morphe-desktop/commit/d3f421e4f0db37251540d0450c2980c299369ae2))
+
+
+### Features
+
+* Add signed in-app and CLI self-updater ([#463](https://github.com/MorpheApp/morphe-desktop/issues/463)) ([0810a4c](https://github.com/MorpheApp/morphe-desktop/commit/0810a4c4781a8cb84c7a32ae59642bd3bfdc2ce8))
+
 # [2.5.0](https://github.com/MorpheApp/morphe-desktop/compare/v2.4.0...v2.5.0) (2026-11-30)
 
 

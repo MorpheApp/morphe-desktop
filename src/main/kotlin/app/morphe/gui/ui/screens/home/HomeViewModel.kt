@@ -213,14 +213,17 @@ class HomeViewModel(
             }
         }
 
-        val availablePatches = if (!relevantSourceIds.isNullOrEmpty()) {
-            cachedSourcesResult?.patchesBySource?.filterKeys { it in relevantSourceIds }?.values?.flatten()
-                ?: cachedPatches
-        } else {
-            cachedPatches
+        // Kept apart by source, as each source is narrowed to the build by its own form factors
+        val patchesBySource = cachedSourcesResult?.patchesBySource
+        val availableSources = when {
+            patchesBySource == null -> listOf(cachedPatches)
+            relevantSourceIds.isNullOrEmpty() -> patchesBySource.values
+            else -> patchesBySource.filterKeys { it in relevantSourceIds }.values
         }
 
-        val buildPatches = withContext(Dispatchers.IO) { availablePatches.forBuildIn(apkInfo.packageName, inputFile) }
+        val buildPatches = withContext(Dispatchers.IO) {
+            availableSources.forBuildIn(apkInfo.packageName, inputFile).flatten()
+        }
         val candidatePatches = if (allowIncompatible) {
             buildPatches.filter { it.isUniversal || it.isCompatibleWith(apkInfo.packageName) }
         } else {
@@ -313,12 +316,16 @@ class HomeViewModel(
             val targetSourceId = chosenSourceName?.let { name ->
                 allSources.firstOrNull { it.name.equals(name, ignoreCase = true) }?.id
             }
-            val candidatePatches = if (targetSourceId != null) {
-                cachedSourcesResult?.patchesBySource?.get(targetSourceId) ?: cachedPatches
-            } else {
-                cachedPatches
+            val patchesBySource = cachedSourcesResult?.patchesBySource
+            val candidateSources = when {
+                patchesBySource == null -> listOf(cachedPatches)
+                targetSourceId != null ->
+                    listOfNotNull(patchesBySource[targetSourceId]).ifEmpty { patchesBySource.values }
+                else -> patchesBySource.values
             }
-            val buildPatches = withContext(Dispatchers.IO) { candidatePatches.forBuildIn(record.packageName, inputFile) }
+            val buildPatches = withContext(Dispatchers.IO) {
+                candidateSources.forBuildIn(record.packageName, inputFile).flatten()
+            }
             val compatibleWithVersion = buildPatches.filter { patch ->
                 patch.isCompatibleWith(record.packageName, record.apkVersion) && patch.isEnabled
             }

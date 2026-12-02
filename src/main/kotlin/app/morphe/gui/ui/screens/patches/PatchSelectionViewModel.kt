@@ -25,8 +25,7 @@ import app.morphe.engine.patches.PatchResolver
 import app.morphe.engine.patches.SupportedAppCatalog
 import app.morphe.engine.model.PatchLockState
 import app.morphe.engine.model.PatchMetadata
-import app.morphe.engine.model.forBuild
-import app.morphe.engine.model.formFactorsOf
+import app.morphe.engine.model.forBuildIn
 import app.morphe.engine.model.lockState
 import app.morphe.engine.util.Logger
 import app.morphe.gui.batch.BatchSelectionEditResult
@@ -36,7 +35,6 @@ import app.morphe.gui.data.repository.SeenPatchesRepository
 import app.morphe.gui.util.AvatarLoader
 import app.morphe.gui.util.PatchSourceNaming
 import app.morphe.morphe_desktop.generated.resources.*
-import app.morphe.patcher.apk.ApkFormFactor
 import app.morphe.patcher.patch.InstallerType
 import app.morphe.patcher.resource.CpuArchitecture
 import kotlinx.coroutines.runBlocking
@@ -167,16 +165,12 @@ class PatchSelectionViewModel(
 
             patchesResult.fold(
                 onSuccess = { loadedBundles ->
-                    // Narrowed across every source, as a TV patch in one and the phone patches of
-                    // another split the app just the same
-                    val formFactor = withContext(Dispatchers.IO) {
-                        ApkFormFactor.narrowing(loadedBundles.flatMap { it.patches }.formFactorsOf(packageName), File(apkPath))
+                    val buildPatches = withContext(Dispatchers.IO) {
+                        loadedBundles.map { it.patches }.forBuildIn(packageName, File(apkPath))
                     }
-                    val rawBundles = formFactor?.let { build ->
-                        loadedBundles.map { bundle ->
-                            bundle.copy(patches = bundle.patches.mapNotNull { it.forBuild(packageName, build) })
-                        }
-                    } ?: loadedBundles
+                    val rawBundles = loadedBundles.zip(buildPatches) { bundle, patches ->
+                        if (patches === bundle.patches) bundle else bundle.copy(patches = patches)
+                    }
                     otherBuildPatchesByBundle = loadedBundles.zip(rawBundles).associate { (loaded, narrowed) ->
                         loaded.bundleId to loaded.patches.mapTo(mutableSetOf()) { it.name } -
                             narrowed.patches.mapTo(mutableSetOf()) { it.name }

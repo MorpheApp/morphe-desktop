@@ -37,6 +37,7 @@ Now that you've done your first run, let's dig deeper into how the magic happens
     - [install](#utility-install)
     - [uninstall](#utility-uninstall)
     - [clear-cache](#utility-clear-cache)
+    - [update](#utility-update)
   - [Value Types Reference](#value-types-reference)
 - [Building](#building)
 
@@ -66,6 +67,7 @@ morphe-data/
   tmp/             # per-run patching scratch (the default --temporary-files-path location)
   original-apks/   # kept original APKs, the latest version of each patched app (see Keep original APKs)
   libs/            # GUI runtime (Skiko, JNA) downloaded on the first GUI launch
+  updates/         # temporary staging for self-updates (cleaned up on startup)
   morphe.keystore  # shared default signing key (see --keystore)
   config.json      # preferences + configured sources
 ```
@@ -493,7 +495,7 @@ Open Settings from the **Settings** tab in the Home navigation pill, or via the 
 | **Patched app runtime logs**   | Capture logcat from a device after a patched app misbehaves                                               | –                                                                                    | –                                                                                          |
 | **GitHub PAT**                 | Personal Access Token (`public_repo` scope) for downloading GitHub PR artifact bundles                    | –                                                                                    | `GITHUB_TOKEN` / `GH_TOKEN`                                                                |
 | **Auto-cleanup temp files**    | Delete scratch files after patching                                                                       | On                                                                                   | On by default; `--disable-purge` to turn off                                               |
-| **Check for updates**          | Stable, Prerelease, or Off app update checks (dropdown menu)                                              | Smart (Prerelease on dev builds, else Stable)                                        | `--prerelease` (loosely)                                                                   |
+| **Check for updates**          | Stable, Prerelease, or Off app update checks (dropdown menu)                                              | Smart (Prerelease on dev builds, else Stable)                                        | [`utility update --channel`](#utility-update)                                              |
 | **Output folder**              | Default location for patched APKs                                                                         | The input APK's folder                                                               | `-o` / `--out`                                                                             |
 | **Keep original APKs**         | Copy, Move, or Off: keep each app's original APK in `morphe-data/original-apks/`                         | Copy                                                                                 | `--save-original` (`OFF` unless set here)                                                |
 | **Auto-start ADB**             | Start the ADB daemon on launch so devices are monitored                                                   | Off                                                                                  | enables `-i` / install features                                                            |
@@ -512,7 +514,7 @@ A couple of items worth expanding on:
 - **Storage & cache** - Found under **Settings → System**, this section displays live disk usage and file counts broken down by category (**Patches**, **Logs**, **Temporary files**, **Avatar cache**, and **App icon cache**). Each category can be cleared individually or all at once via **Clear all cache**, plus direct buttons to open Morphe's application data folder (`morphe-data/`) and logs folder (`morphe-data/logs/`) in your desktop file manager.
 - **Keep original APKs** - after a successful patch, Morphe keeps a copy of the APK you patched in `morphe-data/original-apks/`, named `<package>-<version>.<ext>`, and the app's repatch dialog uses that copy from then on, so you can tidy up your Downloads folder without losing it. The dropdown chooses **Copy** (the default), **Move**, which also removes the APK from where you picked it, or **Off**. When you **Forget** or **Uninstall** an app that has a kept APK, the dialog offers to delete that APK as well. When no **Output folder** is set, repatching from a kept APK saves the patched APK where the app's previous one was saved.
 - **Auto-start ADB** & **Auto-install after patching** *(Settings → System → ADB & Installation)* - when **Auto-start ADB** is off, Morphe never starts the ADB server and all install/push features are disabled. Turn it on to install patched APKs to your phone from Morphe. Enabling **Auto-install after patching** automatically installs (or root-mounts) finished APKs onto the selected connected device on the Result screen and turns on **Install / Mount when finished** by default in batch patching (respecting **Route links to patched app**, without ever auto-uninstalling on signature conflicts).
-- **Check for updates** - *Prerelease* surfaces pre-releases; *Stable* only stable ones; *Off* disables update checks. If you've never chosen, Morphe defaults smartly (Prerelease when you're running a dev build).
+- **Check for updates** - *Prerelease* surfaces pre-releases; *Stable* only stable ones; *Off* disables update checks. If you've never chosen, Morphe defaults smartly (Prerelease when you're running a dev build). When a newer release is found and you're running a signed release JAR in a writable folder, you can update in-app from the Home update banner, **Settings → System → About**, or **Changelog**: Morphe downloads the new JAR into `morphe-data/updates/`, verifies its cryptographic signature against the running JAR's signing certificate, swaps the JAR (renaming versioned `morphe-desktop-*-all.jar` files or updating symlinks and custom filenames in place), and restarts automatically (pausing at **Restart now** if a patch or batch run is active). Homebrew installs prompt `brew upgrade morphe`, and unsigned or read-only installs fall back to opening the release page.
 - **Route links to patched app** - when on, every ADB install is followed by routing the app's supported web links to the patched app (the [Link handling](#gui-expert-links) step, run automatically). A nested **Disable stock app's links** option also stops the original app from opening those links – only relevant when a rename patch was used and the stock app is still installed. Both are reversible and need a connected device.
 
 <h4 id="gui-settings-signing">Signing</h4>
@@ -1575,7 +1577,7 @@ When you update your .mpp file to a newer version, patches may be added or remov
 
 <h3 id="subcommand-5-utility">Subcommand 5: <code>utility</code></h3>
 
-Parent command for utility operations. It allows for things like manually installing or uninstalling apps via ADB, clearing the cache directory, etc. Has three sub-subcommands: `install`, `uninstall`, and `clear-cache`.
+Parent command for utility operations. It allows for things like manually installing or uninstalling apps via ADB, clearing the cache directory, or self-updating Morphe Desktop. Has four sub-subcommands: `install`, `uninstall`, `clear-cache`, and `update`.
 
 <h4 id="utility-install"><code>utility install</code></h4>
 
@@ -1736,6 +1738,47 @@ Inspect disk usage and file counts across cache categories without deleting any 
 ```
 java -jar morphe-desktop-*-all.jar utility clear-cache --info
 ```
+
+<h4 id="utility-update"><code>utility update</code></h4>
+
+Check for newer Morphe Desktop releases and install signed updates directly from the terminal.
+
+```
+java -jar morphe-desktop-*-all.jar utility update [flag/s]
+```
+
+
+| Flag          | Description                                                        |
+|---------------|--------------------------------------------------------------------|
+| `-c`, `--check` | Check for updates without downloading or installing                |
+| `--channel`   | Release channel to check (`STABLE` or `DEV`)                       |
+
+##### `-c`, `--check`:
+
+Required: No
+
+Default: `false`
+
+Check whether a newer release is available and print its download link without downloading or modifying the installed JAR:
+
+```
+java -jar morphe-desktop-*-all.jar utility update --check
+```
+
+##### `--channel`:
+
+Required: No
+
+Default: Current build's channel (`DEV` on dev builds, `STABLE` otherwise)
+
+Choose which release channel to check (`STABLE` or `DEV`):
+
+```
+java -jar morphe-desktop-*-all.jar utility update --channel DEV
+```
+
+> [!NOTE]
+> Self-updating verifies that the downloaded JAR's cryptographic signature matches the running JAR's certificate before replacing it. Versioned `morphe-desktop-*-all.jar` files are renamed to the new version and the previous JAR is removed, while symlinks and custom filenames are updated in place. Homebrew installations refuse self-updating and direct you to run `brew upgrade morphe`.
 
 ---
 

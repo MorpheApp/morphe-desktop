@@ -3,7 +3,7 @@
     <!-- Common Components -->
     <string name="morphe_logo_content_description">Λογότυπο Morphe</string>
     <string name="dismiss">Παράλειψη</string>
-    <string name="ok">ΟΚ</string>
+    <string name="ok">OK</string>
     <string name="retry">Επανάληψη</string>
     <string name="clear">Εκκαθάριση</string>
     <string name="search">Αναζήτηση</string>
@@ -212,7 +212,7 @@
     <!-- Home Screen - SupportedAppListRow -->
     <string name="home_app_row_latest_experimental">Τελευταία Πειραματική</string>
     <string name="home_app_row_any">Οποιαδήποτε</string>
-    <string name="home_app_row_na">N/A</string>
+    <string name="home_app_row_na">Μ/Δ</string>
     <string name="home_app_row_not_on_device">Όχι σε αυτή τη συσκευή</string>
     <string name="home_app_row_on_device">Στη συσκευή</string>
     <string name="home_app_row_on_device_with_version">Στη συσκευή · v%1$s</string>
@@ -407,7 +407,7 @@
     <string name="patching_banner_no">Όχι</string>
     <string name="patching_banner_desktop">Επιφάνεια εργασίας</string>
     <string name="patching_banner_patcher">Patcher</string>
-    <string name="patching_banner_runtime">Χρόνος εκτέλεσης</string>
+    <string name="patching_banner_runtime">Περιβάλλον εκτέλεσης</string>
     <string name="patching_banner_native_libs">Εγγενείς βιβλιοθήκες</string>
     <string name="patching_banner_os">ΛΣ</string>
     <string name="patching_banner_arch">Αρχιτεκτονική</string>
@@ -672,7 +672,7 @@
     <string name="versions_go_to_in_use">Μετάβαση στην έκδοση σε χρήση</string>
     <string name="versions_auto_update">Αυτόματη ενημέρωση</string>
     <string name="versions_auto_update_tip_stable">Ενημερώνεται αυτόματα σε νέες σταθερές εκδόσεις</string>
-    <string name="versions_auto_update_tip_prerelease">Ενημερώνεται αυτόματα σε νέες προ-έκδοση builds</string>
+    <string name="versions_auto_update_tip_prerelease">Ενημερώνεται αυτόματα σε νέες πρώιμες εκδόσεις</string>
     <string name="versions_pin_tip">Παραμένει σε αυτήν την έκδοση μέχρι να αλλάξει</string>
     <string name="versions_use">Χρήση %1$s</string>
     <string name="versions_downloading_progress">Λήψη… %1$d%</string>
@@ -702,8 +702,8 @@
     <string name="versions_group_older">Παλαιότερες</string>
     <string name="source_remove_title">Αφαίρεση %1$s;</string>
     <string name="source_remove_body">Οι τροποποιήσεις του δεν θα είναι πλέον διαθέσιμες. Μπορείτε να προσθέσετε ξανά αυτή την πηγή αργότερα</string>
-    <string name="source_prerelease_title">Ενεργοποίηση προ-εκδόσεων τροποποιήσεων;</string>
-    <string name="source_prerelease_body">Οι προ-εκδόσεις builds βρίσκονται ακόμα σε ανάπτυξη. Οι τροποποιήσεις ενδέχεται να αποτύχουν ή να προκαλέσουν σφάλματα στην εφαρμογή, και οι λειτουργίες μπορεί να αλλάξουν χωρίς προειδοποίηση</string>
+    <string name="source_prerelease_title">Ενεργοποίηση πρώιμων τροποποιήσεων;</string>
+    <string name="source_prerelease_body">Οι πρώιμες εκδόσεις είναι ακόμη υπό ανάπτυξη. Οι τροποποιήσεις ενδέχεται να αποτύχουν ή να χαλάσουν την εφαρμογή, ενώ οι λειτουργίες μπορεί να αλλάζουν χωρίς προειδοποίηση</string>
     <string name="source_prerelease_confirm">Ενεργοποίηση</string>
     <string name="patch_source_dialog_kind_repository">Απομακρυσμένη</string>
     <string name="patch_source_dialog_kind_local">Τοπική</string>
@@ -777,6 +777,19 @@
     <string name="update_banner_from_version">από v%1$s</string>
     <string name="update_banner_later_button">Αργότερα</string>
     <string name="update_banner_skip_button">Παράβλεψη v%1$s</string>
+    <string name="update_banner_downloading">Λήψη ενημέρωσης · v%1$s</string>
+    <string name="update_banner_verifying">Επαλήθευση ενημέρωσης · v%1$s</string>
+    <string name="update_banner_verifying_subtitle">Έλεγχος ληφθέντος πακέτου…</string>
+    <string name="update_banner_ready">Η ενημέρωση είναι έτοιμη · v%1$s</string>
+    <string name="update_banner_ready_subtitle">Επανεκκινήστε το Morphe Desktop για να ολοκληρωθεί η ενημέρωση</string>
+    <string name="update_banner_ready_patching_subtitle">Ολοκληρώστε την εφαρμογή των διορθώσεων πριν από την επανεκκίνηση</string>
+    <string name="update_banner_applying">Εγκατάσταση ενημέρωσης · v%1$s</string>
+    <string name="update_banner_applying_subtitle">Επανεκκίνηση του Morphe Desktop…</string>
+    <string name="update_banner_failed">Η ενημέρωση απέτυχε</string>
+    <string name="update_banner_restart_button">Επανεκκίνηση τώρα</string>
+    <string name="update_banner_open_releases">Άνοιγμα εκδόσεων</string>
+    <string name="update_banner_homebrew_hint">Διαχειρίζεται το Homebrew · εκτελέστε brew upgrade morphe</string>
+    <string name="update_banner_progress_size">%1$s / %2$s</string>
     <string name="home_updating_sources">Ενημέρωση πηγών…</string>
     <string name="home_update_success">Η ενημέρωση πηγών ολοκληρώθηκε</string>
     <string name="home_update_success_subtitle">Οι πηγές σας είναι ενημερωμένες</string>
@@ -1012,7 +1025,7 @@
     <string name="people_unavailable">Δεν ήταν δυνατή η φόρτωση της λίστας</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Τελευταίο</string>
-    <string name="changelog_badge_prerelease">Προ-κυκλοφορία</string>
+    <string name="changelog_badge_prerelease">Πρώιμη έκδοση</string>
     <string name="changelog_date_today">Σήμερα</string>
     <string name="changelog_date_yesterday">Χθες</string>
     <string name="changelog_dialog_title">Προβολή αρχείου αλλαγών</string>
