@@ -1,3 +1,10 @@
+## [2.6.2](https://github.com/MorpheApp/morphe-desktop/compare/v2.6.1...v2.6.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* Strip escaped quotes from Crowdin translations ([9362696](https://github.com/MorpheApp/morphe-desktop/commit/9362696704667250459666fb2d4f076ad247a868))
+
 ## [2.6.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.6.0...v2.6.1) (2026-12-02)
 
 
