@@ -225,7 +225,7 @@
     <!-- Home Screen - SupportedAppsListPane -->
     <string name="home_list_load_failed">Falha ao carregar</string>
     <string name="home_list_no_supported_apps">Nenhum app compatível</string>
-    <string name="home_list_no_apps_match">Nenhum app corresponde a \"%1$s\"</string>
+    <string name="home_list_no_apps_match">Nenhum app corresponde a "%1$s"</string>
     <string name="home_sort_recommended">Recomendado</string>
     <string name="home_sort_recommended_desc">Apps com patch primeiro, depois instalados e depois por nome</string>
     <string name="home_sort_name_asc">Nome (A a Z)</string>
@@ -293,7 +293,7 @@
     <string name="home_date_days_ago">%1$dd atrás</string>
     <string name="home_your_apps_empty_title">Nenhum app com patch ainda</string>
     <string name="home_your_apps_empty_subtitle">Aplique patch em um app e ele aparecerá aqui</string>
-    <string name="home_your_apps_no_matches_subtitle">Nada corresponde a \"%1$s\"</string>
+    <string name="home_your_apps_no_matches_subtitle">Nada corresponde a "%1$s"</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Erro</string>
     <string name="patches_title_select_bundle_version">Selecionar versão do pacote</string>
@@ -986,8 +986,8 @@
     <string name="settings_cert_info_sha256">Impressão digital SHA-256</string>
     <string name="settings_cert_info_sha1">Impressão digital SHA-1</string>
     <string name="settings_cert_info_could_not_read">Não foi possível ler o keystore. Verifique a senha e o alias</string>
-    <string name="settings_cert_warning_alias_not_found">Alias \"%1$s\" não encontrado no keystore</string>
-    <string name="settings_cert_warning_key_password_incorrect">A senha da chave está incorreta para o alias \"%1$s\"</string>
+    <string name="settings_cert_warning_alias_not_found">Alias "%1$s" não encontrado no keystore</string>
+    <string name="settings_cert_warning_key_password_incorrect">A senha da chave está incorreta para o alias "%1$s"</string>
     <!-- Settings - Runtime Logs -->
     <string name="settings_runtime_logs_title">Logs de execução do app com patch</string>
     <string name="settings_runtime_logs_desc">Capture logs do seu celular depois que um app com patch travar ou se comportar mal. Limpe antes de reproduzir o bug e salve a saída filtrada para anexar a um relatório de bug</string>

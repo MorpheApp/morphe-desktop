@@ -225,7 +225,7 @@
     <!-- Home Screen - SupportedAppsListPane -->
     <string name="home_list_load_failed">Загрузка не ўдалася</string>
     <string name="home_list_no_supported_apps">Няма падтрымліваемых праграм</string>
-    <string name="home_list_no_apps_match">Ніводная праграма не адпавядае \"%1$s\"</string>
+    <string name="home_list_no_apps_match">Ніводная праграма не адпавядае "%1$s"</string>
     <string name="home_sort_recommended">Рэкамендаваны</string>
     <string name="home_sort_recommended_desc">Спачатку патчаныя праграмы, затым усталяваныя, затым па назве</string>
     <string name="home_sort_name_asc">Назва (ад А да Я)</string>
@@ -274,7 +274,7 @@
     <string name="home_detail_loading_versions">Загрузка версій…</string>
     <string name="home_detail_no_other_versions">Іншых даступных версій няма</string>
     <string name="home_detail_app_version_label">Версія праграмы</string>
-    <string name="home_detail_newer_patch_available_note">Даступны больш новы патч, які можа падтрымліваць больш новую версію праграмы. Націсніце \"Абнавіць\", каб праверыць</string>
+    <string name="home_detail_newer_patch_available_note">Даступны больш новы патч, які можа падтрымліваць больш новую версію праграмы. Націсніце "Абнавіць", каб праверыць</string>
     <string name="home_detail_section_patches_applied">Прыменяныя патчы</string>
     <string name="home_detail_section_options">Опцыі</string>
     <string name="home_detail_output_size_label">Памер вываду</string>
@@ -283,8 +283,8 @@
     <string name="home_detail_ready_no_repatch">v%1$s гатовы, перапатч не патрэбны</string>
     <string name="home_detail_source_disabled">Адключана</string>
     <string name="home_detail_source_removed">Выдалена</string>
-    <string name="home_detail_source_disabled_sub">Крыніца адключана ў раздзеле \"Крыніцы\". Уключыце яе, каб паўторна патчыць</string>
-    <string name="home_detail_source_disabled_alternatives_sub">Арыгінальная крыніца адключана. Выберыце альтернатыўную крыніцу або ўключыце яе зноў у раздзеле \"Крыніцы\"</string>
+    <string name="home_detail_source_disabled_sub">Крыніца адключана ў раздзеле "Крыніцы". Уключыце яе, каб паўторна патчыць</string>
+    <string name="home_detail_source_disabled_alternatives_sub">Арыгінальная крыніца адключана. Выберыце альтернатыўную крыніцу або ўключыце яе зноў у раздзеле "Крыніцы"</string>
     <string name="home_detail_no_compatible_source">Ні адна сумяшчальная крыніца не ўключана</string>
     <string name="home_detail_choose_source">Выберыце крыніцу патча</string>
     <string name="home_advice_unsupported_by_patches">v%1$s больш не падтрымліваецца апошнімі патчамі</string>
@@ -293,7 +293,7 @@
     <string name="home_date_days_ago">%1$d дзён таму</string>
     <string name="home_your_apps_empty_title">Яшчэ няма прапатчаных праграм</string>
     <string name="home_your_apps_empty_subtitle">Патчыце праграму, і яна з'явіцца тут</string>
-    <string name="home_your_apps_no_matches_subtitle">Нічога не адпавядае \"%1$s\"</string>
+    <string name="home_your_apps_no_matches_subtitle">Нічога не адпавядае "%1$s"</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Памылка</string>
     <string name="patches_title_select_bundle_version">Выберыце версію пакета</string>
@@ -328,7 +328,7 @@
     <string name="patch_selection_icon_none">Уласны значок не ўсталяваны</string>
     <string name="patch_selection_icon_dialog_delete_title">Выдаліць уласную іконку?</string>
     <string name="patch_selection_icon_dialog_delete_message">Гэта ачысціць іконку і выдаліць яе захаваны праект і згенераваныя файлы. Гэта немагчыма адмяніць</string>
-    <string name="patch_selection_custom_icon_hint">Вам не трэба ствараць гэтую папку самастойна! Націсніце на іконку \"Дызайн/Рэдагаванне\", каб стварыць яе ў Icon Studio або імпартаваць з Менеджара</string>
+    <string name="patch_selection_custom_icon_hint">Вам не трэба ствараць гэтую папку самастойна! Націсніце на іконку "Дызайн/Рэдагаванне", каб стварыць яе ў Icon Studio або імпартаваць з Менеджара</string>
     <string name="patch_selection_option_enabled">Уключана</string>
     <string name="patch_selection_option_disabled">Адключана</string>
     <string name="patch_selection_mode_your_defaults">Вашы значэнні па змаўчанні</string>
@@ -597,7 +597,7 @@
     <string name="icon_studio_background_solid">Аднастайны</string>
     <string name="icon_studio_background_image">Выява</string>
     <string name="icon_studio_background_hint">Запаўняе ўсю плітку, за пярэднімі элементамі</string>
-    <string name="icon_studio_background_image_set_hint">Фон з выявай усталяваны, націсніце \"Выява\", каб замяніць яе</string>
+    <string name="icon_studio_background_image_set_hint">Фон з выявай усталяваны, націсніце "Выява", каб замяніць яе</string>
     <string name="icon_studio_shape_triangle">Трыкутнік</string>
     <string name="icon_studio_shape_diamond">Ромб</string>
     <string name="icon_studio_shape_pentagon">Пяцікутнік</string>
@@ -714,7 +714,7 @@
     <string name="patch_source_dialog_valid_pr">Pull-запыт #%1$s на %2$s. Заўсёды выкарыстоўваюцца найсвежае зборкі з гэтага PR</string>
     <string name="patch_source_dialog_builtin_note">Гэта ўбудаванае крыніца патчаў. Яе назву і месцазнаходжанне нельга змяніць. Пераключайцеся паміж стабільнай і падгатовочнай версіямі на яе картцы</string>
     <!-- Signing Key Trust Dialog -->
-    <string name="sources_signing_key_changed_named">\"%1$s\" не была абноўлена, бо яе апошні выпуск не падпісаны ключом, якім яна выкарыстоўвалася раней</string>
+    <string name="sources_signing_key_changed_named">"%1$s" не была абноўлена, бо яе апошні выпуск не падпісаны ключом, якім яна выкарыстоўвалася раней</string>
     <string name="sources_signing_key_new">Новы ключ</string>
     <string name="sources_signing_key_trust_message">Апошні выпуск падпісаны іншым ключом. Верагодна, распрацоўшчык замяніў ключ альбо гэты выпуск быў апублікаваны кімсьці іншым. Давярайцеся яму толькі ў выпадку, калі распрацоўшчык абявіў пра новы ключ</string>
     <string name="sources_signing_key_trust_message_unsigned">Апошні выпуск не падпісаны. Верагодна, распрацоўшчык перастаў падпісваць выпускі альбо гэты выпуск быў апублікаваны кімсьці іншым. Давярайцеся яму толькі ў выпадку, калі распрацоўшчык абявіў пра гэта</string>
@@ -986,8 +986,8 @@
     <string name="settings_cert_info_sha256">Адбітак SHA-256</string>
     <string name="settings_cert_info_sha1">Адбітак SHA-1</string>
     <string name="settings_cert_info_could_not_read">Не ўдалося прачытаць сховішча ключоў. Праверце пароль і псеўдонім</string>
-    <string name="settings_cert_warning_alias_not_found">Псеўдонім \"%1$s\" не знойдзены ў сховішчы ключоў</string>
-    <string name="settings_cert_warning_key_password_incorrect">Пароль ключа для псеўдоніма \"%1$s\" няправільны</string>
+    <string name="settings_cert_warning_alias_not_found">Псеўдонім "%1$s" не знойдзены ў сховішчы ключоў</string>
+    <string name="settings_cert_warning_key_password_incorrect">Пароль ключа для псеўдоніма "%1$s" няправільны</string>
     <!-- Settings - Runtime Logs -->
     <string name="settings_runtime_logs_title">Логі працы патчанай праграмы</string>
     <string name="settings_runtime_logs_desc">Запісвайце логі з вашага тэлефона пасля збою або няправільнай працы патчанай праграмы. Ачысціце іх перад адтварэннем памылкі, затым захавайце адфільтраваны вынік, каб дадаць яго да справаздачы аб памылцы</string>
@@ -1046,7 +1046,7 @@
     <!-- Settings - Search & Inline Views -->
     <string name="settings_search_placeholder">Пошук па наладах</string>
     <string name="settings_search_no_results">Падарозных налад не знойдзена</string>
-    <string name="settings_back_to_about">Назад да раздзела \"Пра праграму\"</string>
+    <string name="settings_back_to_about">Назад да раздзела "Пра праграму"</string>
     <string name="licenses_back_to_list">Назад да спіса ліцэнзій</string>
     <!-- More apps card & community patches -->
     <string name="home_more_apps_title">Больш праграм</string>

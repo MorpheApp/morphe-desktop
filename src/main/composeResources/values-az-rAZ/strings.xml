@@ -205,7 +205,7 @@
     <string name="home_dialog_also_delete_original">Saxlanılan orijinal APK-nı da sil</string>
     <string name="home_dialog_uninstall_title">%1$s tətbiqi silinsin?</string>
     <string name="home_dialog_uninstall_message">Bu, %1$s tətbiqini qoşulmuş cihazdan silir. Aşağıda başqa cür seçmədiyiniz halda, diskdəki yamaqlanmış APK və tarixçəniz saxlanılır</string>
-    <string name="home_dialog_uninstall_also_forget">Həmçinin \"Tətbiqləriniz\" bölməsindən silinsin</string>
+    <string name="home_dialog_uninstall_also_forget">Həmçinin "Tətbiqləriniz" bölməsindən silinsin</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Mənbələri idarə et</string>
     <string name="home_header_multi_source_hint">Aktivləşdirilmiş hər bir mənbədən olan yamaqlar birləşdirilir. Yuxarıdakı mənbələr düyməsindən idarə edin</string>
@@ -225,7 +225,7 @@
     <!-- Home Screen - SupportedAppsListPane -->
     <string name="home_list_load_failed">Yüklənmə alınmadı</string>
     <string name="home_list_no_supported_apps">Dəstəklənən tətbiq yoxdur</string>
-    <string name="home_list_no_apps_match">\"%1$s\" sorğusuna uyğun tətbiq tapılmadı</string>
+    <string name="home_list_no_apps_match">"%1$s" sorğusuna uyğun tətbiq tapılmadı</string>
     <string name="home_sort_recommended">Tövsiyə olunan</string>
     <string name="home_sort_recommended_desc">Əvvəlcə yamaqlanmış tətbiqlər, sonra quraşdırılmışlar, daha sonra ad üzrə</string>
     <string name="home_sort_name_asc">Ad (A-dan Z-yə)</string>
@@ -293,7 +293,7 @@
     <string name="home_date_days_ago">%1$d gün əvvəl</string>
     <string name="home_your_apps_empty_title">Hələ ki, yamaqlanmış tətbiq yoxdur</string>
     <string name="home_your_apps_empty_subtitle">Tətbiqi yamaqlayın və o burada görünəcək</string>
-    <string name="home_your_apps_no_matches_subtitle">\"%1$s\" sorğusuna uyğun heç nə tapılmadı</string>
+    <string name="home_your_apps_no_matches_subtitle">"%1$s" sorğusuna uyğun heç nə tapılmadı</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Xəta</string>
     <string name="patches_title_select_bundle_version">Paket versiyasını seçin</string>
@@ -986,8 +986,8 @@
     <string name="settings_cert_info_sha256">SHA-256 barmaq izi</string>
     <string name="settings_cert_info_sha1">SHA-1 barmaq izi</string>
     <string name="settings_cert_info_could_not_read">Keystore oxuna bilmədi. Şifrəni və ləqəbi yoxlayın</string>
-    <string name="settings_cert_warning_alias_not_found">\"%1$s\" ləqəbi keystore-da tapılmadı</string>
-    <string name="settings_cert_warning_key_password_incorrect">\"%1$s\" ləqəbi üçün açar şifrəsi yanlışdır</string>
+    <string name="settings_cert_warning_alias_not_found">"%1$s" ləqəbi keystore-da tapılmadı</string>
+    <string name="settings_cert_warning_key_password_incorrect">"%1$s" ləqəbi üçün açar şifrəsi yanlışdır</string>
     <!-- Settings - Runtime Logs -->
     <string name="settings_runtime_logs_title">Yamaqlanmış tətbiqin icra jurnalları</string>
     <string name="settings_runtime_logs_desc">Yamaqlanmış tətbiq çökdükdə və ya yanlış işlədikdə telefonunuzdan jurnalları əldə edin. Xətanı təkrar etməzdən əvvəl təmizləyin, sonra xəta hesabatına əlavə etmək üçün filtrlənmiş çıxışı saxlayın</string>

@@ -41,8 +41,8 @@
         <item quantity="other">%1$d yadro</item>
     </plurals>
     <plurals name="changelog_change_count">
-        <item quantity="one">%1$d o\"zgarish</item>
-        <item quantity="other">%1$d ta o\"zgarish</item>
+        <item quantity="one">%1$d o"zgarish</item>
+        <item quantity="other">%1$d ta o"zgarish</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d kun oldin</item>

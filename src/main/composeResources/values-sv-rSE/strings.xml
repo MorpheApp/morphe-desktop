@@ -225,7 +225,7 @@
     <!-- Home Screen - SupportedAppsListPane -->
     <string name="home_list_load_failed">Inläsningen misslyckades</string>
     <string name="home_list_no_supported_apps">Inga appar som stöds</string>
-    <string name="home_list_no_apps_match">Inga appar matchar \"%1$s\"</string>
+    <string name="home_list_no_apps_match">Inga appar matchar "%1$s"</string>
     <string name="home_sort_recommended">Rekommenderas</string>
     <string name="home_sort_recommended_desc">Patchade appar först, sedan installerade, sedan efter namn</string>
     <string name="home_sort_name_asc">Namn (A till Ö)</string>
@@ -293,7 +293,7 @@
     <string name="home_date_days_ago">För %1$d d sedan</string>
     <string name="home_your_apps_empty_title">Inga patchade appar ännu</string>
     <string name="home_your_apps_empty_subtitle">Patcha en app så visas den här</string>
-    <string name="home_your_apps_no_matches_subtitle">Inget matchar \"%1$s\"</string>
+    <string name="home_your_apps_no_matches_subtitle">Inget matchar "%1$s"</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Fel</string>
     <string name="patches_title_select_bundle_version">Välj paketversion</string>
@@ -986,8 +986,8 @@
     <string name="settings_cert_info_sha256">SHA-256-fingeravtryck</string>
     <string name="settings_cert_info_sha1">SHA-1-fingeravtryck</string>
     <string name="settings_cert_info_could_not_read">Det gick inte att läsa keystore. Kontrollera lösenordet och aliaset</string>
-    <string name="settings_cert_warning_alias_not_found">Aliaset \"%1$s\" hittades inte i keystore</string>
-    <string name="settings_cert_warning_key_password_incorrect">Nyckel-lösenordet är felaktigt för alias \"%1$s\"</string>
+    <string name="settings_cert_warning_alias_not_found">Aliaset "%1$s" hittades inte i keystore</string>
+    <string name="settings_cert_warning_key_password_incorrect">Nyckel-lösenordet är felaktigt för alias "%1$s"</string>
     <!-- Settings - Runtime Logs -->
     <string name="settings_runtime_logs_title">Körtidsloggar för patchade appar</string>
     <string name="settings_runtime_logs_desc">Fånga loggar från telefonen när en patchad app kraschar eller beter sig märkligt. Rensa innan du återskapar buggen, spara sedan det filtrerade resultatet för att bifoga till en buggrapport</string>

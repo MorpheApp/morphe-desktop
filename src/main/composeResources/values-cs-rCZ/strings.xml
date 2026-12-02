@@ -986,8 +986,8 @@
     <string name="settings_cert_info_sha256">Otisk SHA-256</string>
     <string name="settings_cert_info_sha1">Otisk SHA-1</string>
     <string name="settings_cert_info_could_not_read">Nelze přečíst úložiště klíčů. Zkontrolujte heslo a alias.</string>
-    <string name="settings_cert_warning_alias_not_found">Alias \"%1$s\" nebyl v úložišti klíčů nalezen.</string>
-    <string name="settings_cert_warning_key_password_incorrect">Heslo klíče je pro alias \"%1$s\" nesprávné.</string>
+    <string name="settings_cert_warning_alias_not_found">Alias "%1$s" nebyl v úložišti klíčů nalezen.</string>
+    <string name="settings_cert_warning_key_password_incorrect">Heslo klíče je pro alias "%1$s" nesprávné.</string>
     <!-- Settings - Runtime Logs -->
     <string name="settings_runtime_logs_title">Protokoly běhu záplatované aplikace</string>
     <string name="settings_runtime_logs_desc">Zachyťte protokoly ze svého telefonu poté, co záplatovaná aplikace spadne nebo se nechová správně. Před reprodukováním chyby protokoly vymažte, poté uložte filtrovaný výstup a přiložte jej k hlášení chyby.</string>
