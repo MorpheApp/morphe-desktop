@@ -85,6 +85,7 @@ object EnabledSourcesLoader {
         excludedMppPatterns: List<String> = emptyList(),
         onDownloadProgress: ((String, Float) -> Unit)? = null,
         forceRefresh: Boolean = false,
+        forceRefreshIds: Set<String> = emptySet(),
         onSourceProgress: ((SourceLoadProgress) -> Unit)? = null,
     ): Result = withContext(Dispatchers.IO) { supervisorScope {
         val total = enabled.size
@@ -125,7 +126,7 @@ object EnabledSourcesLoader {
                                 )
                             )
                         },
-                        forceRefresh = forceRefresh,
+                        forceRefresh = forceRefresh || source.id in forceRefreshIds,
                     )
                     val file = resolvedSource.patchFile
                     val manifestName = file?.let { PatchBundleManifest.of(it)?.name }
