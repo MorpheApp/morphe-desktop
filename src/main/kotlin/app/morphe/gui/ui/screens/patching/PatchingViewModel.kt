@@ -5,6 +5,7 @@
 
 package app.morphe.gui.ui.screens.patching
 
+import app.morphe.gui.util.AppNotifier
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.morphe.engine.PatchEngine
@@ -51,6 +52,8 @@ data class PatchingSessionSnapshot(
     val outputPath: String? = null,
     val isMount: Boolean = false,
     val hasAutoNavigated: Boolean = false,
+    val appName: String? = null,
+    val progress: Float = 0f,
 ) {
     val isInProgress: Boolean
         get() = status == PatchingStatus.PREPARING || status == PatchingStatus.PATCHING
@@ -67,6 +70,8 @@ class PatchingSessionTracker {
         outputPath: String? = null,
         isMount: Boolean = false,
         hasAutoNavigated: Boolean = false,
+        appName: String? = null,
+        progress: Float = 0f,
     ) {
         _state.update { (val currentRunId = runId, val currentHasAutoNavigated = hasAutoNavigated) ->
             val settled = hasAutoNavigated || (currentRunId == runId && currentHasAutoNavigated)
@@ -76,6 +81,8 @@ class PatchingSessionTracker {
                 outputPath = outputPath,
                 isMount = isMount,
                 hasAutoNavigated = settled,
+                appName = appName,
+                progress = progress,
             )
         }
     }
@@ -132,13 +139,15 @@ class PatchingViewModel(
 
     init {
         viewModelScope.launch {
-            uiState.collect { (val status, val outputPath, val hasAutoNavigated) ->
+            uiState.collect { (val status, val outputPath, val hasAutoNavigated, val progress) ->
                 sessionTracker.update(
                     runId = runId,
                     status = status,
                     outputPath = outputPath,
                     isMount = config.mount,
                     hasAutoNavigated = hasAutoNavigated,
+                    appName = appName(),
+                    progress = progress,
                 )
             }
         }
@@ -331,6 +340,7 @@ class PatchingViewModel(
                     elapsedSec = formatElapsed(elapsedMs)
                 )
                 Logger.info("Patching completed: ${engineResult.outputPath}")
+                AppNotifier.patchingFinished(appName(), success = true)
             } else {
                 val reason = engineResult.failureDetail
                     ?: resolveStepFailureMessage(engineResult)
@@ -342,9 +352,13 @@ class PatchingViewModel(
                     status = PatchingStatus.FAILED,
                     error = reason,
                 )
+                AppNotifier.patchingFinished(appName(), success = false)
             }
         }
     }
+
+    private fun appName(): String =
+        config.appDisplayName ?: config.historyMetadata?.displayName ?: config.inputApk.nameWithoutExtension
 
     fun cancelPatching() {
         isCancelledByUser = true

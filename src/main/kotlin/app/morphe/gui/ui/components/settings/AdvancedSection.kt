@@ -6,438 +6,432 @@
 package app.morphe.gui.ui.components.settings
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import app.morphe.engine.apk.AndroidArchitectures
+import app.morphe.engine.apk.ApkOutputNaming
 import app.morphe.engine.util.AndroidSdkLocator
 import app.morphe.engine.util.PortablePaths
 import app.morphe.gui.ui.components.MorpheButton
 import app.morphe.gui.ui.components.MorpheButtonSize
 import app.morphe.gui.ui.components.MorpheButtonVariant
+import app.morphe.gui.ui.components.MorpheChoiceChip
+import app.morphe.gui.ui.components.MorpheSegment
 import app.morphe.gui.ui.components.SettingsStateHolder
-import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.components.SlimTextField
 import app.morphe.gui.ui.theme.MorpheTheme
-import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.morphe_desktop.generated.resources.*
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
+import java.time.LocalDate
 
-@Immutable
-internal data class AdvancedSearchVisibility(
-    val expertMode: Boolean,
-    val routeLinks: Boolean,
-    val disableStockLinks: Boolean,
-    val signing: Boolean,
-    val stripLibs: Boolean,
-    val developerOptions: Boolean,
-    val validateFingerprints: Boolean,
-    val verifyWithSdk: Boolean,
-    val androidSdkPath: Boolean,
-    val runtimeLogs: Boolean,
-    val accessTokens: Boolean,
-) {
-    val hasLinkRoutingGroup: Boolean get() = routeLinks || disableStockLinks
-    val hasDeveloperGroup: Boolean
-        get() = developerOptions || validateFingerprints || verifyWithSdk || androidSdkPath
-    val any: Boolean
-        get() = expertMode ||
-            hasLinkRoutingGroup ||
-            signing ||
-            stripLibs ||
-            hasDeveloperGroup ||
-            runtimeLogs ||
-            accessTokens
-}
+private const val PATTERN_SAVE_DEBOUNCE_MS = 400L
 
+/** Supported target architectures for library stripping, with what runs them. */
+internal val STRIP_LIBS_ARCHS = listOf(
+    "arm64-v8a" to Res.string.settings_strip_libs_arm64,
+    "armeabi-v7a" to Res.string.settings_strip_libs_armeabi,
+    "x86_64" to Res.string.settings_strip_libs_x86_64,
+    "x86" to Res.string.settings_strip_libs_x86,
+)
+
+private val TokenLabels: Map<ApkOutputNaming.Token, StringResource> = mapOf(
+    ApkOutputNaming.Token.APP to Res.string.settings_file_name_token_app,
+    ApkOutputNaming.Token.VERSION to Res.string.settings_file_name_token_version,
+    ApkOutputNaming.Token.PATCHES to Res.string.settings_file_name_token_patches,
+    ApkOutputNaming.Token.PACKAGE to Res.string.settings_file_name_token_package,
+    ApkOutputNaming.Token.ARCH to Res.string.settings_file_name_token_arch,
+    ApkOutputNaming.Token.DATE to Res.string.settings_file_name_token_date,
+)
+
+/** Example values the file name preview fills the pattern with. */
+internal fun sampleOutputValues(architectures: Set<String>) = ApkOutputNaming.Values(
+    app = "YouTube",
+    version = "20.44.38",
+    patches = "1.13.0",
+    packageName = "com.google.android.youtube",
+    architectures = architectures,
+    date = LocalDate.now(),
+)
+
+/** Advanced: how apps get patched, saved, signed and installed, plus developer tools. */
 @Composable
-internal fun rememberAdvancedSearchVisibility(query: String): AdvancedSearchVisibility {
-    if (query.isBlank()) {
-        return AdvancedSearchVisibility(
-            expertMode = true,
-            routeLinks = true,
-            disableStockLinks = true,
-            signing = true,
-            stripLibs = true,
-            developerOptions = true,
-            validateFingerprints = true,
-            verifyWithSdk = true,
-            androidSdkPath = true,
-            runtimeLogs = true,
-            accessTokens = true,
-        )
-    }
-
-    val expertTitle = stringResource(Res.string.settings_toggle_expert_mode_label)
-    val expertDesc = stringResource(Res.string.settings_toggle_expert_mode_desc)
-    val routeTitle = stringResource(Res.string.settings_toggle_route_links_label)
-    val routeDesc = stringResource(Res.string.settings_toggle_route_links_desc)
-    val disableStockTitle = stringResource(Res.string.settings_toggle_disable_stock_links_label)
-    val disableStockDesc = stringResource(Res.string.settings_toggle_disable_stock_links_desc)
-    val signingTitle = stringResource(Res.string.settings_section_signing)
-    val signingDesc = stringResource(Res.string.settings_signing_desc)
-    val keystorePasswordLabel = stringResource(Res.string.settings_signing_keystore_password_label)
-    val keyAliasLabel = stringResource(Res.string.settings_signing_key_alias_label)
-    val stripSection = stringResource(Res.string.settings_section_strip_libs)
-    val stripDesc = stringResource(Res.string.settings_strip_libs_desc)
-    val devTitle = stringResource(Res.string.settings_toggle_developer_options_label)
-    val devDesc = stringResource(Res.string.settings_toggle_developer_options_desc)
-    val validateTitle = stringResource(Res.string.settings_dev_validate_label)
-    val validateDesc = stringResource(Res.string.settings_dev_validate_desc)
-    val verifyTitle = stringResource(Res.string.settings_dev_verify_sdk_label)
-    val verifyDesc = stringResource(Res.string.settings_dev_verify_sdk_desc)
-    val sdkPathTitle = stringResource(Res.string.settings_dev_sdk_path_label)
-    val logsTitle = stringResource(Res.string.settings_runtime_logs_title)
-    val logsDesc = stringResource(Res.string.settings_runtime_logs_desc)
-    val tokensTitle = stringResource(Res.string.settings_section_access_tokens)
-    val githubDesc = stringResource(Res.string.settings_access_tokens_github_description)
-    val gitlabDesc = stringResource(Res.string.settings_access_tokens_gitlab_description)
-
-    return AdvancedSearchVisibility(
-        expertMode = matchesSettingQuery(query, expertTitle, expertDesc, "expert", "simple", "mode"),
-        routeLinks = matchesSettingQuery(query, routeTitle, routeDesc, "route", "links", "default", "adb"),
-        disableStockLinks = matchesSettingQuery(query, disableStockTitle, disableStockDesc, "stock", "links", "disable", "adb"),
-        signing = matchesSettingQuery(
-            query,
-            signingTitle,
-            signingDesc,
-            keystorePasswordLabel,
-            keyAliasLabel,
-            "signing",
-            "keystore",
-            "certificate",
-            "password",
-            "alias",
-            "export",
-        ),
-        stripLibs = matchesSettingQuery(
-            query,
-            stripSection,
-            stripDesc,
-            "strip",
-            "libs",
-            "arm64",
-            "armeabi",
-            "x86",
-            "x86_64",
-            "architecture",
-            "abi",
-        ),
-        developerOptions = matchesSettingQuery(query, devTitle, devDesc, "developer", "local", "mpp"),
-        validateFingerprints = matchesSettingQuery(query, validateTitle, validateDesc, "fingerprint", "validate"),
-        verifyWithSdk = matchesSettingQuery(query, verifyTitle, verifyDesc, "sdk", "d8", "zipalign", "verify"),
-        androidSdkPath = matchesSettingQuery(query, sdkPathTitle, "sdk", "android_home", "directory"),
-        runtimeLogs = matchesSettingQuery(query, logsTitle, logsDesc, "runtime", "logs", "logcat", "crash", "device"),
-        accessTokens = matchesSettingQuery(
-            query,
-            tokensTitle,
-            githubDesc,
-            gitlabDesc,
-            "access",
-            "tokens",
-            "github",
-            "gitlab",
-            "pat",
-            "token",
-            "private",
-            "pr",
-            "pull request",
-        ),
-    )
-}
-
-@Composable
-internal fun AdvancedSection(
+internal fun AdvancedSettings(
     settings: SettingsStateHolder,
-    isPatching: Boolean,
-    lockExpertMode: Boolean = false,
-    searchQuery: String = "",
-    visibility: AdvancedSearchVisibility = rememberAdvancedSearchVisibility(searchQuery),
+    lockExpertMode: Boolean,
 ) {
-    if (!visibility.any) return
-
-    val engineConfig = settings.engineConfig
-    val isSearching = searchQuery.isNotBlank()
-    val borderColor = rememberSettingsCardBorderColor()
-    val autoDetectedSdk = remember { AndroidSdkLocator.detectSdkPath() }
+    val config = settings.engineConfig
+    val health = LocalSettingsHealth.current
     val scope = rememberCoroutineScope()
 
-    Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
-        if (visibility.expertMode) {
-            SettingsGroup {
+    SettingsSection(id = SettingsSectionId.PATCHING) {
+        SettingsGroup {
+            toggleItem(
+                key = "expert_mode",
+                title = stringResource(Res.string.settings_toggle_expert_mode_label),
+                description = stringResource(Res.string.settings_toggle_expert_mode_desc),
+                disabledDescription = stringResource(Res.string.settings_expert_mode_disabled_in_flow),
+                keywords = listOf("simple mode", "advanced"),
+                checked = settings.useExpertMode,
+                defaultChecked = false,
+                enabled = !lockExpertMode,
+                onCheckedChange = settings::setExpertMode,
+            )
+        }
+    }
+
+    SettingsSection(
+        id = SettingsSectionId.OUTPUT_FILE,
+        subtitle = stringResource(Res.string.settings_output_file_subtitle),
+    ) {
+        val customDir = config.defaultOutputDirectory
+        val folderMissing = SettingsProblem.OUTPUT_FOLDER_MISSING in health
+        val pickOutputFolder: () -> Unit = {
+            scope.launch {
+                val picked = MorpheFilePicker.pickDirectory(
+                    title = getString(Res.string.settings_output_folder_picker_title),
+                    startDir = config.resolvedDefaultOutputDirectory(),
+                )
+                if (picked != null) settings.setDefaultOutputDirectory(picked.absolutePath)
+            }
+        }
+        SettingsGroup {
+            choiceItem(
+                key = "save_to",
+                title = stringResource(Res.string.settings_output_save_to_title),
+                description = stringResource(Res.string.settings_output_save_to_desc),
+                keywords = listOf("output", "folder", "directory", "location"),
+                segments = listOf(
+                    MorpheSegment(false, stringResource(Res.string.settings_output_save_to_apk_folder)),
+                    MorpheSegment(true, stringResource(Res.string.settings_output_save_to_custom)),
+                ),
+                selected = customDir != null,
+                default = false,
+                problem = if (folderMissing) stringResource(SettingsProblem.OUTPUT_FOLDER_MISSING.messageRes) else null,
+                detail = {
+                    SettingsPathText(
+                        path = customDir?.let { config.resolvedDefaultOutputDirectory()?.absolutePath ?: it }
+                            ?: stringResource(Res.string.settings_output_save_to_apk_folder_path),
+                        problem = folderMissing,
+                    )
+                    if (customDir != null) {
+                        StoredPathResolutionText(customDir)
+                        MorpheButton(
+                            label = stringResource(Res.string.settings_output_choose_another),
+                            variant = MorpheButtonVariant.GHOST,
+                            size = MorpheButtonSize.COMPACT,
+                            enabled = !LocalSettingsLocked.current,
+                            onClick = pickOutputFolder,
+                        )
+                    }
+                },
+                onSelect = { custom -> if (custom) pickOutputFolder() else settings.setDefaultOutputDirectory(null) },
+            )
+            toggleItem(
+                key = "folder_per_app",
+                title = stringResource(Res.string.settings_output_folder_per_app_title),
+                description = stringResource(Res.string.settings_output_folder_per_app_desc),
+                keywords = listOf("subfolder"),
+                checked = config.outputFolderPerApp,
+                defaultChecked = true,
+                onCheckedChange = settings::setOutputFolderPerApp,
+            )
+            blockItem(
+                key = "file_name",
+                title = stringResource(Res.string.settings_file_name_title),
+                keywords = listOf("pattern", "rename", "template") + ApkOutputNaming.Token.entries.map { it.key },
+                changed = config.outputFileNamePattern != ApkOutputNaming.DEFAULT_PATTERN,
+                onReset = { settings.setOutputFileNamePattern(ApkOutputNaming.DEFAULT_PATTERN) },
+            ) {
+                FileNamePatternEditor(
+                    pattern = config.outputFileNamePattern,
+                    architectures = config.keepArchitectures,
+                    onChange = settings::setOutputFileNamePattern,
+                )
+            }
+        }
+    }
+
+    SettingsSection(
+        id = SettingsSectionId.AFTER_INSTALL,
+        subtitle = stringResource(Res.string.settings_after_install_subtitle),
+    ) {
+        SettingsGroup {
+            toggleItem(
+                key = "route_links",
+                title = stringResource(Res.string.settings_toggle_route_links_label),
+                description = stringResource(Res.string.settings_toggle_route_links_desc),
+                keywords = listOf("links", "browser", "open by default"),
+                checked = config.autoRouteLinksAfterInstall,
+                defaultChecked = false,
+                onCheckedChange = settings::setAutoRouteLinks,
+            )
+            toggleItem(
+                key = "disable_stock_links",
+                visible = config.autoRouteLinksAfterInstall,
+                child = true,
+                title = stringResource(Res.string.settings_toggle_disable_stock_links_label),
+                description = stringResource(Res.string.settings_toggle_disable_stock_links_desc),
+                checked = config.disableStockLinksAfterInstall,
+                defaultChecked = false,
+                onCheckedChange = settings::setDisableStockLinks,
+            )
+        }
+    }
+
+    SettingsSection(
+        id = SettingsSectionId.SIGNING,
+        subtitle = stringResource(Res.string.settings_signing_subtitle),
+    ) {
+        SettingsGroup {
+            blockItem(
+                key = "keystore",
+                title = stringResource(Res.string.settings_signing_keystore_title),
+                keywords = listOf("keystore", "certificate", "alias", "password", "key"),
+                changed = config.keystorePath != null,
+                onReset = settings::resetKeystore,
+                problem = if (SettingsProblem.KEYSTORE_LOCKED in health) stringResource(SettingsProblem.KEYSTORE_LOCKED.messageRes) else null,
+            ) {
+                SettingsRowText(
+                    title = stringResource(Res.string.settings_signing_keystore_title),
+                    description = stringResource(Res.string.settings_signing_same_key_note),
+                )
+                Column(Modifier.padding(top = 12.dp).widthIn(max = 620.dp)) {
+                    SigningSection(
+                        keystorePath = config.keystorePath,
+                        keystorePassword = config.keystorePassword,
+                        keystoreAlias = config.keystoreAlias,
+                        keystoreEntryPassword = config.keystoreEntryPassword,
+                        onKeystorePathChange = settings::setKeystorePath,
+                        onReset = settings::resetKeystore,
+                        onKeystoreCreated = settings::setKeystoreDetails,
+                        onCredentialsChange = { password, alias, entryPassword ->
+                            settings.setKeystoreDetails(settings.engineConfig.keystorePath, password, alias, entryPassword)
+                        },
+                        borderColor = rememberSettingsCardBorderColor(),
+                        enabled = !LocalSettingsLocked.current,
+                    )
+                }
+            }
+        }
+    }
+
+    SettingsSection(
+        id = SettingsSectionId.STRIP_LIBS,
+        subtitle = stringResource(Res.string.settings_strip_libs_subtitle),
+    ) {
+        SettingsGroup {
+            STRIP_LIBS_ARCHS.forEach { (arch, descriptionRes) ->
+                val keep = arch in config.keepArchitectures
                 toggleItem(
-                    key = "expert_mode",
-                    icon = MorpheIcons.Psychology,
-                    title = stringResource(Res.string.settings_toggle_expert_mode_label),
-                    description = stringResource(Res.string.settings_toggle_expert_mode_desc),
-                    disabledDescription = if (lockExpertMode && !isPatching) {
-                        stringResource(Res.string.settings_expert_mode_disabled_in_flow)
-                    } else {
-                        null
+                    key = arch,
+                    title = arch,
+                    description = stringResource(descriptionRes),
+                    keywords = listOf("abi", "architecture", "native libraries"),
+                    checked = keep,
+                    defaultChecked = arch in AndroidArchitectures.ALL,
+                    onCheckedChange = { checked ->
+                        settings.setKeepArchitectures(if (checked) config.keepArchitectures + arch else config.keepArchitectures - arch)
                     },
-                    checked = settings.useExpertMode,
-                    enabled = !isPatching && !lockExpertMode,
-                    onCheckedChange = settings::setExpertMode,
                 )
             }
         }
+    }
 
-        if (visibility.hasLinkRoutingGroup) {
-            SettingsGroup {
-                toggleItem(
-                    key = "route_links",
-                    visible = visibility.routeLinks || (isSearching && visibility.disableStockLinks),
-                    icon = MorpheIcons.Route,
-                    title = stringResource(Res.string.settings_toggle_route_links_label),
-                    description = stringResource(Res.string.settings_toggle_route_links_desc),
-                    checked = engineConfig.autoRouteLinksAfterInstall,
-                    enabled = !isPatching,
-                    onCheckedChange = settings::setAutoRouteLinks,
-                )
-                toggleItem(
-                    key = "disable_stock_links",
-                    visible = engineConfig.autoRouteLinksAfterInstall && visibility.disableStockLinks,
-                    icon = MorpheIcons.LinkOff,
-                    title = stringResource(Res.string.settings_toggle_disable_stock_links_label),
-                    description = stringResource(Res.string.settings_toggle_disable_stock_links_desc),
-                    checked = engineConfig.disableStockLinksAfterInstall,
-                    enabled = !isPatching,
-                    onCheckedChange = settings::setDisableStockLinks,
-                )
-            }
-        }
-
-        if (visibility.signing) {
-            SettingsSection(
-                title = stringResource(Res.string.settings_section_signing),
-                icon = MorpheIcons.Key,
-            ) {
-                SettingsGroup {
-                    blockItem(key = "signing") {
-                        SigningSection(
-                            keystorePath = engineConfig.keystorePath,
-                            keystorePassword = engineConfig.keystorePassword,
-                            keystoreAlias = engineConfig.keystoreAlias,
-                            keystoreEntryPassword = engineConfig.keystoreEntryPassword,
-                            onKeystorePathChange = settings::setKeystorePath,
-                            onCredentialsChange = { password, alias, entryPassword ->
-                                settings.setKeystoreDetails(
-                                    path = engineConfig.keystorePath,
-                                    password = password,
-                                    alias = alias,
-                                    entryPassword = entryPassword,
+    val autoDetectedSdk = remember { AndroidSdkLocator.detectSdkPath() }
+    SettingsSection(
+        id = SettingsSectionId.DEVELOPER,
+        subtitle = stringResource(Res.string.settings_developer_subtitle),
+    ) {
+        SettingsGroup {
+            toggleItem(
+                key = "developer_options",
+                title = stringResource(Res.string.settings_toggle_developer_options_label),
+                description = stringResource(Res.string.settings_toggle_developer_options_desc),
+                checked = config.developerOptions,
+                defaultChecked = false,
+                onCheckedChange = settings::setDeveloperOptions,
+            )
+            toggleItem(
+                key = "validate_fingerprints",
+                visible = config.developerOptions,
+                child = true,
+                title = stringResource(Res.string.settings_dev_validate_label),
+                description = stringResource(Res.string.settings_dev_validate_desc),
+                keywords = listOf("fingerprint", "match"),
+                checked = config.validateFingerprints,
+                defaultChecked = false,
+                onCheckedChange = settings::setValidateFingerprints,
+            )
+            toggleItem(
+                key = "verify_sdk",
+                visible = config.developerOptions,
+                child = true,
+                title = stringResource(Res.string.settings_dev_verify_sdk_label),
+                description = stringResource(Res.string.settings_dev_verify_sdk_desc),
+                keywords = listOf("d8", "zipalign"),
+                checked = config.verifyWithSdk,
+                defaultChecked = false,
+                onCheckedChange = settings::setVerifyWithSdk,
+            )
+            val customSdk = config.customAndroidSdkPath
+            val resolvedSdk = config.resolvedCustomAndroidSdkPath()
+            val effectiveSdk = resolvedSdk ?: if (customSdk == null) autoDetectedSdk else null
+            actionItem(
+                key = "sdk_path",
+                visible = config.developerOptions && config.verifyWithSdk,
+                child = true,
+                title = stringResource(Res.string.settings_dev_sdk_path_label),
+                keywords = listOf("android sdk", "build tools"),
+                changed = customSdk != null,
+                onReset = { settings.setCustomAndroidSdkPath(null) },
+                detail = {
+                    SettingsPathText(
+                        path = when {
+                            customSdk != null -> resolvedSdk?.let { PortablePaths.storableForm(it.absolutePath) } ?: customSdk
+                            autoDetectedSdk != null -> autoDetectedSdk.absolutePath
+                            else -> stringResource(Res.string.settings_dev_sdk_not_found)
+                        },
+                        note = if (customSdk == null && autoDetectedSdk != null) stringResource(Res.string.settings_dev_sdk_path_auto) else null,
+                        problem = effectiveSdk?.isDirectory != true,
+                    )
+                },
+                trailing = {
+                    MorpheButton(
+                        label = stringResource(Res.string.browse),
+                        variant = MorpheButtonVariant.OUTLINED,
+                        size = MorpheButtonSize.COMPACT,
+                        enabled = !LocalSettingsLocked.current,
+                        onClick = {
+                            scope.launch {
+                                val picked = MorpheFilePicker.pickDirectory(
+                                    title = getString(Res.string.settings_dev_sdk_picker_title),
+                                    startDir = resolvedSdk ?: autoDetectedSdk,
                                 )
-                            },
-                            borderColor = borderColor,
-                            enabled = !isPatching,
-                        )
-                    }
-                }
-            }
-        }
-
-        if (visibility.stripLibs) {
-            val stripSectionTitle = stringResource(Res.string.settings_section_strip_libs)
-            SettingsSection(
-                title = stripSectionTitle,
-                icon = MorpheIcons.LayersClear,
-            ) {
-                StripLibsSection(
-                    keepArchitectures = engineConfig.keepArchitectures,
-                    onChange = settings::setKeepArchitectures,
-                    enabled = !isPatching,
-                    searchQuery = searchQuery,
-                    forceShowAll = visibility.stripLibs && matchesSettingQuery(searchQuery, stripSectionTitle),
-                )
-            }
-        }
-
-        if (visibility.hasDeveloperGroup) {
-            val showDevChildren = engineConfig.developerOptions
-            SettingsGroup {
-                toggleItem(
-                    key = "developer_options",
-                    visible = visibility.developerOptions ||
-                        (isSearching && (visibility.validateFingerprints || visibility.verifyWithSdk || visibility.androidSdkPath)),
-                    icon = MorpheIcons.CodeXml,
-                    title = stringResource(Res.string.settings_toggle_developer_options_label),
-                    description = stringResource(Res.string.settings_toggle_developer_options_desc),
-                    checked = engineConfig.developerOptions,
-                    enabled = !isPatching,
-                    onCheckedChange = settings::setDeveloperOptions,
-                )
-
-                toggleItem(
-                    key = "validate_fingerprints",
-                    visible = showDevChildren && visibility.validateFingerprints,
-                    icon = MorpheIcons.CheckCircle,
-                    title = stringResource(Res.string.settings_dev_validate_label),
-                    description = stringResource(Res.string.settings_dev_validate_desc),
-                    checked = engineConfig.validateFingerprints,
-                    enabled = !isPatching,
-                    onCheckedChange = settings::setValidateFingerprints,
-                )
-
-                toggleItem(
-                    key = "verify_sdk",
-                    visible = showDevChildren && visibility.verifyWithSdk,
-                    icon = MorpheIcons.ADB,
-                    title = stringResource(Res.string.settings_dev_verify_sdk_label),
-                    description = stringResource(Res.string.settings_dev_verify_sdk_desc),
-                    checked = engineConfig.verifyWithSdk,
-                    enabled = !isPatching,
-                    onCheckedChange = settings::setVerifyWithSdk,
-                )
-
-                blockItem(
-                    key = "sdk_path",
-                    visible = showDevChildren && engineConfig.verifyWithSdk && visibility.androidSdkPath,
-                ) {
-                    val sdkAlpha = if (!isPatching) 1f else 0.4f
-                    val customPath = engineConfig.customAndroidSdkPath
-                    val resolvedCustom = engineConfig.resolvedCustomAndroidSdkPath()
-                    val effectiveSdk = resolvedCustom ?: if (customPath == null) autoDetectedSdk else null
-                    val sdkValid = effectiveSdk?.isDirectory == true
-                    val displayText = when {
-                        customPath != null -> resolvedCustom?.let { PortablePaths.storableForm(it.absolutePath) } ?: customPath
-                        autoDetectedSdk != null -> "${autoDetectedSdk.absolutePath} (${stringResource(Res.string.settings_dev_sdk_path_auto)})"
-                        else -> stringResource(Res.string.settings_dev_sdk_not_found)
-                    }
-
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(
-                                text = stringResource(Res.string.settings_dev_sdk_path_label),
-                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = sdkAlpha),
-                            )
-                            if (isPatching) {
-                                Text(
-                                    text = stringResource(Res.string.disabled_while_patching),
-                                    style = MorpheTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = sdkAlpha),
-                                )
+                                if (picked != null) settings.setCustomAndroidSdkPath(picked.absolutePath)
                             }
-                        }
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth().height(MorpheTheme.dimens.controlHeight),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .fillMaxHeight()
-                                    .clip(MorpheTheme.shapes.small)
-                                    .outlineBorder(borderColor, MorpheTheme.shapes.small)
-                                    .padding(horizontal = 10.dp),
-                                contentAlignment = Alignment.CenterStart,
-                            ) {
-                                Text(
-                                    text = displayText,
-                                    style = MorpheTheme.typography.labelSmall,
-                                    color = (if (sdkValid) MaterialTheme.colorScheme.onSurfaceVariant else MorpheTheme.colors.warning).copy(alpha = sdkAlpha),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
-
-                            MorpheButton(
-                                label = stringResource(Res.string.browse),
-                                variant = MorpheButtonVariant.OUTLINED,
-                                size = MorpheButtonSize.DEFAULT,
-                                enabled = !isPatching,
-                                modifier = Modifier.fillMaxHeight(),
-                                onClick = {
-                                    scope.launch {
-                                        val title = getString(Res.string.settings_dev_sdk_picker_title)
-                                        val picked = MorpheFilePicker.pickDirectory(
-                                            title = title,
-                                            startDir = resolvedCustom ?: autoDetectedSdk,
-                                        )
-                                        if (picked != null) {
-                                            settings.setCustomAndroidSdkPath(picked.absolutePath)
-                                        }
-                                    }
-                                },
-                            )
-                            if (customPath != null) {
-                                MorpheButton(
-                                    label = stringResource(Res.string.settings_dialog_reset_button),
-                                    variant = MorpheButtonVariant.OUTLINED,
-                                    size = MorpheButtonSize.DEFAULT,
-                                    enabled = !isPatching,
-                                    modifier = Modifier.fillMaxHeight(),
-                                    onClick = { settings.setCustomAndroidSdkPath(null) },
-                                )
-                            }
-                        }
-
-                        if (customPath != null && !sdkValid) {
-                            Text(
-                                text = stringResource(Res.string.settings_dev_sdk_not_found),
-                                style = MorpheTheme.typography.labelSmall,
-                                color = MorpheTheme.colors.warning,
-                            )
-                        }
-                        if (resolvedCustom != null) {
-                            val abs = resolvedCustom.absolutePath
-                            if (PortablePaths.storableForm(abs) != abs) {
-                                Text(
-                                    text = stringResource(Res.string.settings_dialog_resolves_to_message, abs),
-                                    style = MorpheTheme.typography.labelExtraSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
-                        }
-                    }
-                }
-            }
+                        },
+                    )
+                },
+            )
         }
+    }
 
-        if (visibility.runtimeLogs) {
-            SettingsSection(
+    SettingsSection(id = SettingsSectionId.DIAGNOSTICS) {
+        SettingsGroup {
+            blockItem(
+                key = "runtime_logs",
                 title = stringResource(Res.string.settings_runtime_logs_title),
-                icon = MorpheIcons.DeployedCode,
+                keywords = listOf("logcat", "logs", "bug", "crash"),
             ) {
-                SettingsGroup {
-                    blockItem(key = "runtime_logs") {
-                        PatchedAppRuntimeLogsSection(
-                            borderColor = borderColor,
-                            enabled = !isPatching,
-                        )
-                    }
-                }
+                PatchedAppRuntimeLogsSection(
+                    borderColor = rememberSettingsCardBorderColor(),
+                    enabled = !LocalSettingsLocked.current,
+                )
             }
         }
+    }
 
-        if (visibility.accessTokens) {
-            SettingsSection(
-                title = stringResource(Res.string.settings_section_access_tokens),
-                icon = MorpheIcons.Key,
-            ) {
-                AccessTokensSection(enabled = !isPatching)
+    SettingsSection(id = SettingsSectionId.ACCESS_TOKENS) {
+        AccessTokensSection(
+            enabled = !LocalSettingsLocked.current,
+            problem = if (SettingsProblem.GITHUB_TOKEN_REJECTED in health) {
+                stringResource(SettingsProblem.GITHUB_TOKEN_REJECTED.messageRes)
+            } else {
+                null
+            },
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FileNamePatternEditor(
+    pattern: String,
+    architectures: Set<String>,
+    onChange: (String) -> Unit,
+) {
+    var draft by remember(pattern) { mutableStateOf(pattern) }
+    LaunchedEffect(draft) {
+        if (draft == pattern) return@LaunchedEffect
+        delay(PATTERN_SAVE_DEBOUNCE_MS)
+        onChange(draft)
+    }
+    val locked = LocalSettingsLocked.current
+    val example = ApkOutputNaming.fileName(draft.ifBlank { ApkOutputNaming.DEFAULT_PATTERN }, sampleOutputValues(architectures))
+    val unknown = Regex("""\{[a-z]+}""").findAll(draft).map { it.value }
+        .filter { token -> ApkOutputNaming.Token.entries.none { it.key == token } }
+        .toList()
+
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        SettingsRowText(
+            title = stringResource(Res.string.settings_file_name_title),
+            description = stringResource(Res.string.settings_file_name_desc),
+        )
+        SlimTextField(
+            value = draft,
+            onValueChange = { draft = it },
+            placeholder = ApkOutputNaming.DEFAULT_PATTERN,
+            enabled = !locked,
+            isError = unknown.isNotEmpty(),
+            modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth(),
+            trailing = {
+                Text(
+                    text = ".${ApkOutputNaming.EXTENSION}",
+                    style = MorpheTheme.typography.codeSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(end = 4.dp),
+                )
+            },
+        )
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            ApkOutputNaming.Token.entries.forEach { token ->
+                MorpheChoiceChip(
+                    text = token.key,
+                    active = token.key in draft,
+                    dense = true,
+                    enabled = !locked,
+                    onClick = { draft += token.key },
+                    trailingContent = {
+                        Text(
+                            text = stringResource(TokenLabels.getValue(token)),
+                            style = MorpheTheme.typography.labelExtraSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText),
+                        )
+                    },
+                )
             }
         }
+        Text(
+            text = if (unknown.isEmpty()) {
+                stringResource(Res.string.settings_file_name_example, "$example.${ApkOutputNaming.EXTENSION}")
+            } else {
+                stringResource(Res.string.settings_file_name_unknown_token, unknown.joinToString(" "))
+            },
+            style = MorpheTheme.typography.codeSmall,
+            color = if (unknown.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else MorpheTheme.colors.danger,
+        )
     }
 }

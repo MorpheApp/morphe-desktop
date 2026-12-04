@@ -28,6 +28,14 @@
         <item quantity="one">%1$d patch</item>
         <item quantity="other">%1$d patches</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d problem needs attention</item>
+        <item quantity="other">%1$d problems need attention</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d setting matches “%2$s”</item>
+        <item quantity="other">%1$d settings match “%2$s”</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d card overrides this</item>
         <item quantity="other">%1$d cards override this</item>
@@ -99,6 +107,10 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d selected</item>
         <item quantity="other">%1$d selected</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d phone</item>
+        <item quantity="other">%1$d phones</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

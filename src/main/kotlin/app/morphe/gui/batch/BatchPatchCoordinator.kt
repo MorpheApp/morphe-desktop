@@ -5,6 +5,9 @@
 
 package app.morphe.gui.batch
 
+import app.morphe.engine.util.installPatchedApk
+import app.morphe.engine.util.linkTargets
+import app.morphe.engine.util.LinkTargets
 import app.morphe.engine.OriginalApkStore
 import app.morphe.engine.PatchEngine
 import app.morphe.engine.PatchEvent
@@ -695,6 +698,7 @@ class BatchPatchCoordinator(
                     ?: originalApkStore.outputBaseFor(apkSource.file),
                 appDisplayName = item.appName,
                 appVersion = apkSource.version,
+                format = engineCfg.outputNameFormat(),
             )
         }
 
@@ -1043,28 +1047,17 @@ class BatchPatchCoordinator(
                             deviceId = device.id,
                         )
                     } else {
-                        adbManager.installApk(
+                        adbManager.installPatchedApk(
                             apkPath = apkPath,
                             deviceId = device.id,
+                            config = engineCfg,
+                            links = item.historyRecord?.linkTargets
+                                ?: LinkTargets(patchedPackage = item.outputPackageName ?: item.packageName, stockPackage = item.packageName),
                         )
                     }
 
                     installResult.fold(
                         onSuccess = {
-                            if (engineCfg.autoRouteLinksAfterInstall) {
-                                val record = item.historyRecord
-                                if (record != null) {
-                                    adbManager.routeLinksAfterInstall(device.id, record, engineCfg)
-                                } else {
-                                    val installedPkg = item.outputPackageName ?: item.packageName
-                                    adbManager.setLinkHandling(
-                                        deviceId = device.id,
-                                        patchedPackage = installedPkg,
-                                        stockPackage = if (engineCfg.disableStockLinksAfterInstall && installedPkg != item.packageName) item.packageName else null,
-                                        enable = true,
-                                    )
-                                }
-                            }
                             updateItemById(pkgId) {
                                 it.copy(installOutcome = BatchInstallOutcome.INSTALLED, installMessage = null)
                             }

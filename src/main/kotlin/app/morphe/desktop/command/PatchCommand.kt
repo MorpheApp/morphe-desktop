@@ -452,6 +452,7 @@ internal object PatchCommand : Callable<Int> {
                 inputApk = apk,
                 patchesFile = bundleScopes.firstOrNull()?.bundleFile,
                 baseOutputDir = defaultDir,
+                format = savedConfig.outputNameFormat(),
             )
         }
 
@@ -467,6 +468,7 @@ internal object PatchCommand : Callable<Int> {
         val engineConfig = PatchEngine.Config(
             inputApk = apk,
             outputApk = effectiveOutputFile,
+            outputNameFormat = savedConfig.outputNameFormat(),
             bundleScopes = bundleScopes,
             exclusiveMode = exclusive,
             forceCompatibility = force,
