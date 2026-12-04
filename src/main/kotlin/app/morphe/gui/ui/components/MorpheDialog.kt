@@ -203,6 +203,7 @@ fun MorpheDialogActions(
     dismissLabel: String = stringResource(Res.string.cancel),
     confirmVariant: MorpheButtonVariant = MorpheButtonVariant.PRIMARY,
     customConfirmColor: Color? = null,
+    confirmEnabled: Boolean = true,
 ) {
     MorpheButton(
         label = dismissLabel,
@@ -215,6 +216,7 @@ fun MorpheDialogActions(
         variant = confirmVariant,
         size = MorpheButtonSize.COMPACT,
         customColor = customConfirmColor,
+        enabled = confirmEnabled,
         onClick = onConfirm,
     )
 }

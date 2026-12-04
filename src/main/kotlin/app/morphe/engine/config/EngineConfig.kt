@@ -5,10 +5,12 @@
 
 package app.morphe.engine.config
 
+import app.morphe.engine.MorpheData
 import app.morphe.engine.PatchEngine.Config.Companion.DEFAULT_KEYSTORE_ALIAS
 import app.morphe.engine.PatchEngine.Config.Companion.DEFAULT_KEYSTORE_PASSWORD
 import app.morphe.engine.SaveOriginalApk
 import app.morphe.engine.apk.AndroidArchitectures
+import app.morphe.engine.apk.ApkOutputNaming
 import app.morphe.engine.util.AndroidSdkLocator
 import app.morphe.engine.util.PortablePaths
 import app.morphe.patcher.apk.ApkUtils
@@ -37,7 +39,17 @@ data class EngineConfig(
     val validateFingerprints: Boolean = false,
     val verifyWithSdk: Boolean = false,
     val customAndroidSdkPath: String? = null,
+    val outputFileNamePattern: String = ApkOutputNaming.DEFAULT_PATTERN,
+    val outputFolderPerApp: Boolean = true,
+    val deleteApkAfterInstall: DeleteApkAfterInstall = DeleteApkAfterInstall.KEEP,
+    val foreignKeyAction: ForeignKeyAction = ForeignKeyAction.ASK,
 ) {
+    fun outputNameFormat(): ApkOutputNaming.Format = ApkOutputNaming.Format(
+        pattern = outputFileNamePattern.ifBlank { ApkOutputNaming.DEFAULT_PATTERN },
+        folderPerApp = outputFolderPerApp,
+        architectures = keepArchitectures,
+    )
+
     fun resolvedDefaultOutputDirectory(): File? =
         defaultOutputDirectory?.let(PortablePaths::resolve)
 
@@ -58,6 +70,14 @@ data class EngineConfig(
         else -> SaveOriginalApk.COPY
     }
 
+    /** The keystore patched APKs get signed with: the configured one, or Morphe's default with its fixed credentials. */
+    fun signingKeyStoreDetails(): ApkUtils.KeyStoreDetails = toKeyStoreDetails() ?: ApkUtils.KeyStoreDetails(
+        keyStore = MorpheData.defaultKeystoreFile,
+        keyStorePassword = null,
+        alias = DEFAULT_KEYSTORE_ALIAS,
+        password = DEFAULT_KEYSTORE_PASSWORD,
+    )
+
     fun toKeyStoreDetails(): ApkUtils.KeyStoreDetails? {
         val ks = resolvedKeystorePath() ?: return null
         return ApkUtils.KeyStoreDetails(
@@ -68,3 +88,11 @@ data class EngineConfig(
         )
     }
 }
+
+/** What happens to a patched APK on this computer once it's been installed on a device. */
+@Serializable
+enum class DeleteApkAfterInstall { KEEP, AFTER_SUCCESS, ALWAYS }
+
+/** What to do when the device already has the app signed with a different key. */
+@Serializable
+enum class ForeignKeyAction { ASK, REPLACE }

@@ -5,6 +5,12 @@
 
 package app.morphe.gui
 
+import app.morphe.gui.ui.components.settings.SettingsSectionId
+import app.morphe.gui.ui.theme.LocalReducedMotion
+import app.morphe.gui.util.AppNotifier
+import app.morphe.gui.util.SystemMotion
+import app.morphe.gui.data.model.NotificationPreferences
+import app.morphe.gui.data.model.MotionPreference
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.window.WindowDraggableArea
@@ -89,10 +95,12 @@ data object PatchingScreenRoute
 data class ResultScreenRoute(
     val outputPath: String,
     val isMount: Boolean = false,
+    val patchDuration: String? = null,
 )
 
+/** Settings, opened at [section] (a [SettingsSectionId] name) when given. */
 @Serializable
-data object SettingsScreenRoute
+data class SettingsScreenRoute(val section: String? = null)
 
 @Serializable
 data object BatchPatcherScreenRoute
@@ -179,8 +187,8 @@ val LocalSharpCorners = compositionLocalOf<MutableState<Boolean>> {
     error("No LocalSharpCorners provided")
 }
 
-val LocalShowAppIcons = compositionLocalOf<MutableState<Boolean>> {
-    error("No LocalShowAppIcons provided")
+val LocalDownloadMissingAppIcons = compositionLocalOf<MutableState<Boolean>> {
+    error("No LocalDownloadMissingAppIcons provided")
 }
 
 val LocalShowMoreAppsCard = compositionLocalOf<MutableState<Boolean>> {
@@ -257,7 +265,10 @@ private fun appContent(
     var globalCardFill by remember { mutableStateOf<MorpheFill?>(null) }
     val sharpCornersState = remember { mutableStateOf(false) }
     val outlinesState = remember { mutableStateOf(true) }
-    val showAppIconsState = remember { mutableStateOf(true) }
+    val downloadMissingAppIconsState = remember { mutableStateOf(true) }
+    val motionPreferenceState = remember { mutableStateOf(MotionPreference.SYSTEM) }
+    val notificationPreferencesState = remember { mutableStateOf(NotificationPreferences()) }
+    val systemReducedMotion by produceState(false) { value = SystemMotion.prefersReducedMotion() }
     val showMoreAppsCardState = remember { mutableStateOf(true) }
     val backgroundSpeedState = remember { mutableFloatStateOf(1f) }
     val patchingCompletedState = remember { mutableStateOf(false) }
@@ -278,7 +289,9 @@ private fun appContent(
         globalCardFill = config.globalCardFill
         sharpCornersState.value = config.useSharpCorners
         outlinesState.value = config.useOutlines
-        showAppIconsState.value = config.showAppIcons
+        downloadMissingAppIconsState.value = config.downloadMissingAppIcons
+        motionPreferenceState.value = config.motionPreference
+        notificationPreferencesState.value = config.notifications
         showMoreAppsCardState.value = config.showMoreAppsCard
 
         appLanguage = config.language
@@ -396,9 +409,14 @@ private fun appContent(
         customAccentColorState = customAccentColorState,
         backgroundTypeState = backgroundTypeState,
         enableParallaxState = enableParallaxState,
-        showAppIconsState = showAppIconsState,
+        downloadMissingAppIconsState = downloadMissingAppIconsState,
+        motionPreferenceState = motionPreferenceState,
+        notificationPreferencesState = notificationPreferencesState,
         showMoreAppsCardState = showMoreAppsCardState,
     )
+    LaunchedEffect(notificationPreferencesState.value) {
+        AppNotifier.preferences = notificationPreferencesState.value
+    }
     val isPatchingState = rememberUpdatedState(
         patchingSession.isInProgress || batchState?.isActive == true
     )
@@ -426,7 +444,12 @@ private fun appContent(
                 LocalParallaxState provides parallaxState,
                 LocalCustomAccentColor provides customAccentColorState,
                 LocalSharpCorners provides sharpCornersState,
-                LocalShowAppIcons provides showAppIconsState,
+                LocalDownloadMissingAppIcons provides downloadMissingAppIconsState,
+                LocalReducedMotion provides when (motionPreferenceState.value) {
+                    MotionPreference.SYSTEM -> systemReducedMotion
+                    MotionPreference.FULL -> false
+                    MotionPreference.REDUCED -> true
+                },
                 LocalShowMoreAppsCard provides showMoreAppsCardState,
                 LocalBackgroundSpeed provides backgroundSpeedState,
                 LocalPatchingCompleted provides patchingCompletedState
@@ -516,7 +539,7 @@ private fun appContent(
                                             }
                                             composable<ResultScreenRoute> { backStackEntry ->
                                                 val route = backStackEntry.toRoute<ResultScreenRoute>()
-                                                ResultScreen(outputPath = route.outputPath, isMount = route.isMount)
+                                                ResultScreen(outputPath = route.outputPath, isMount = route.isMount, patchDuration = route.patchDuration)
                                             }
                                             composable<BatchPatcherScreenRoute> {
                                                 BatchPatcherScreen()
@@ -526,8 +549,10 @@ private fun appContent(
                                                 exitTransition = { Animations.pushExit },
                                                 popEnterTransition = { Animations.pushEnter },
                                                 popExitTransition = { Animations.pushExit }
-                                            ) {
+                                            ) { backStackEntry ->
+                                                val route = backStackEntry.toRoute<SettingsScreenRoute>()
                                                 SettingsPage(
+                                                    initialSection = route.section?.let { name -> SettingsSectionId.entries.firstOrNull { it.name == name } },
                                                     showBackHeader = true,
                                                     onBack = {
                                                         val cameFromPatching = navController.previousBackStackEntry

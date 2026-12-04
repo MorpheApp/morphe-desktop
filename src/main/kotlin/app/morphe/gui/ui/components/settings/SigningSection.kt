@@ -39,7 +39,6 @@ import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.morphe_desktop.generated.resources.*
 import app.morphe.patcher.apk.ApkUtils
-import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -54,7 +53,9 @@ internal fun SigningSection(
     keystorePassword: String?,
     keystoreAlias: String,
     keystoreEntryPassword: String,
-    onKeystorePathChange: (String?) -> Unit,
+    onKeystorePathChange: (String) -> Unit,
+    onReset: () -> Unit,
+    onKeystoreCreated: (path: String, password: String?, alias: String, entryPassword: String) -> Unit,
     onCredentialsChange: (password: String?, alias: String, entryPassword: String) -> Unit,
     borderColor: Color,
     enabled: Boolean = true,
@@ -63,16 +64,24 @@ internal fun SigningSection(
     val alpha = if (enabled) 1f else 0.4f
     val scope = rememberCoroutineScope()
 
-    var localPassword by remember(keystorePassword) { mutableStateOf(keystorePassword ?: "") }
-    var localAlias by remember(keystoreAlias) { mutableStateOf(keystoreAlias) }
-    var localEntryPassword by remember(keystoreEntryPassword) { mutableStateOf(keystoreEntryPassword) }
+    val usingDefault = keystorePath == null
+    val credentialsEditable = enabled && !usingDefault
+    var localPassword by remember(keystorePassword, usingDefault) {
+        mutableStateOf(if (usingDefault) "" else keystorePassword ?: "")
+    }
+    var localAlias by remember(keystoreAlias, usingDefault) {
+        mutableStateOf(if (usingDefault) DEFAULT_KEYSTORE_ALIAS else keystoreAlias)
+    }
+    var localEntryPassword by remember(keystoreEntryPassword, usingDefault) {
+        mutableStateOf(if (usingDefault) DEFAULT_KEYSTORE_PASSWORD else keystoreEntryPassword)
+    }
     var showKeystoreInfo by remember { mutableStateOf(false) }
     var keystoreError by remember { mutableStateOf<String?>(null) }
 
     var keystoreExistsTrigger by remember { mutableStateOf(0) }
-    val keystoreFile = keystorePath?.let { File(it) }
+    val keystoreFile = keystorePath?.let(PortablePaths::resolve) ?: MorpheData.defaultKeystoreFile
     val keystoreExists = remember(keystorePath, keystoreExistsTrigger) {
-        keystoreFile?.exists() == true
+        keystoreFile.isFile
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -101,7 +110,7 @@ internal fun SigningSection(
             ) {
                 Text(
                     text = if (keystorePath != null) {
-                        keystoreFile?.name ?: keystorePath
+                        keystoreFile.name
                     } else stringResource(Res.string.settings_signing_default_keystore),
                     style = MorpheTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha),
@@ -144,7 +153,7 @@ internal fun SigningSection(
             if (keystorePath != null) {
                 MorpheButton(
                     label = stringResource(Res.string.settings_dialog_reset_button),
-                    onClick = { onKeystorePathChange(null) },
+                    onClick = onReset,
                     enabled = enabled,
                     variant = MorpheButtonVariant.OUTLINED,
                     size = MorpheButtonSize.DEFAULT,
@@ -208,7 +217,7 @@ internal fun SigningSection(
                         localPassword = it
                         onCredentialsChange(it.ifEmpty { null }, localAlias, localEntryPassword)
                     },
-                    enabled = enabled,
+                    enabled = credentialsEditable,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -221,7 +230,7 @@ internal fun SigningSection(
                         onCredentialsChange(localPassword.ifEmpty { null }, it, localEntryPassword)
                     },
                     placeholder = "",
-                    enabled = enabled,
+                    enabled = credentialsEditable,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -233,7 +242,7 @@ internal fun SigningSection(
                         localEntryPassword = it
                         onCredentialsChange(localPassword.ifEmpty { null }, localAlias, it)
                     },
-                    enabled = enabled,
+                    enabled = credentialsEditable,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -248,7 +257,7 @@ internal fun SigningSection(
             Spacer(Modifier.height(6.dp))
             MorpheButton(
                 onClick = {
-                    val file = keystoreFile ?: return@MorpheButton
+                    val file = keystoreFile
                     verifyResult = null
                     verifySuccess = false
                     isVerifying = true
@@ -322,52 +331,60 @@ internal fun SigningSection(
         var generateError by remember { mutableStateOf<String?>(null) }
         var generateSuccess by remember { mutableStateOf(false) }
         var isGenerating by remember { mutableStateOf(false) }
+        var showGenerateDialog by remember { mutableStateOf(false) }
 
-        if (!keystoreExists) {
-            MorpheButton(
-                onClick = {
-                    generateError = null
-                    generateSuccess = false
-                    isGenerating = true
-                    scope.launch {
-                        try {
-                            val path = keystorePath ?: run {
-                                val chosen = MorpheFilePicker.saveFile(
-                                    title = getString(Res.string.settings_signing_picker_save_keystore),
-                                    baseName = "morphe",
-                                    extension = "p12",
-                                ) ?: return@launch
-                                val chosenPath = chosen.absolutePath
-                                onKeystorePathChange(chosenPath)
-                                chosenPath
-                            }
-
-                            val file = File(path)
-                            withContext(Dispatchers.IO) {
-                                KeystoreService.shared.generateKeystore(
-                                    destination = file,
-                                    alias = localAlias.ifEmpty { DEFAULT_KEYSTORE_ALIAS },
-                                    storePassword = localPassword.ifEmpty { null },
-                                    entryPassword = localEntryPassword.ifEmpty { DEFAULT_KEYSTORE_PASSWORD },
-                                )
-                            }
-                            onCredentialsChange(
-                                localPassword.ifEmpty { null },
-                                localAlias.ifEmpty { DEFAULT_KEYSTORE_ALIAS },
-                                localEntryPassword.ifEmpty { DEFAULT_KEYSTORE_PASSWORD }
-                            )
-                            generateSuccess = true
-                            keystoreExistsTrigger++
-                        } catch (e: CancellationException) {
-                            throw e
-                        } catch (e: Exception) {
-                            generateError = getString(Res.string.settings_signing_failed_to_generate, e.message ?: "")
-                            Logger.error("Failed to generate keystore", e)
-                        } finally {
-                            isGenerating = false
-                        }
+        fun generate(credentials: NewKeystoreCredentials) {
+            generateError = null
+            generateSuccess = false
+            isGenerating = true
+            scope.launch {
+                try {
+                    val file = keystorePath?.let(PortablePaths::resolve) ?: MorpheFilePicker.saveFile(
+                        title = getString(Res.string.settings_signing_picker_save_keystore),
+                        baseName = "morphe",
+                        extension = "p12",
+                    ) ?: return@launch
+                    withContext(Dispatchers.IO) {
+                        KeystoreService.shared.generateKeystore(
+                            destination = file,
+                            alias = credentials.alias,
+                            storePassword = credentials.password,
+                            entryPassword = credentials.entryPassword,
+                        )
                     }
+                    onKeystoreCreated(file.absolutePath, credentials.password, credentials.alias, credentials.entryPassword)
+                    generateSuccess = true
+                    keystoreExistsTrigger++
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    generateError = getString(Res.string.settings_signing_failed_to_generate, e.message ?: "")
+                    Logger.error("Failed to generate keystore", e)
+                } finally {
+                    isGenerating = false
+                }
+            }
+        }
+
+        if (showGenerateDialog) {
+            GenerateKeystoreDialog(
+                initial = NewKeystoreCredentials(
+                    password = localPassword.ifEmpty { null },
+                    alias = localAlias.ifEmpty { DEFAULT_KEYSTORE_ALIAS },
+                    entryPassword = localEntryPassword.ifEmpty { DEFAULT_KEYSTORE_PASSWORD },
+                ),
+                asksForLocation = keystorePath == null,
+                onDismiss = { showGenerateDialog = false },
+                onConfirm = { credentials ->
+                    showGenerateDialog = false
+                    generate(credentials)
                 },
+            )
+        }
+
+        if (usingDefault || !keystoreExists) {
+            MorpheButton(
+                onClick = { showGenerateDialog = true },
                 enabled = enabled && !isGenerating,
                 modifier = Modifier.fillMaxWidth().height(dimens.controlHeight),
                 variant = MorpheButtonVariant.OUTLINED,
@@ -405,7 +422,7 @@ internal fun SigningSection(
 
             if (!generateSuccess) {
                 Text(
-                    text = stringResource(Res.string.settings_signing_uses_credentials_hint),
+                    text = stringResource(Res.string.settings_signing_generate_new_hint),
                     style = MorpheTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.fillMaxWidth(),
@@ -434,7 +451,7 @@ internal fun SigningSection(
                 label = stringResource(Res.string.settings_signing_export_button),
                 icon = MorpheIcons.Share,
                 onClick = {
-                    val sourceFile = keystoreFile ?: return@MorpheButton
+                    val sourceFile = keystoreFile
                     if (!sourceFile.exists()) return@MorpheButton
                     scope.launch {
                         val dest = MorpheFilePicker.saveFile(
@@ -467,12 +484,12 @@ internal fun SigningSection(
         }
     }
 
-    if (showKeystoreInfo && keystorePath != null) {
+    if (showKeystoreInfo && keystoreExists) {
         KeystoreInfoDialog(
-            keystorePath = keystorePath,
-            password = keystorePassword,
-            alias = keystoreAlias,
-            entryPassword = keystoreEntryPassword,
+            keystorePath = keystoreFile.absolutePath,
+            password = localPassword.ifEmpty { null },
+            alias = localAlias.ifEmpty { DEFAULT_KEYSTORE_ALIAS },
+            entryPassword = localEntryPassword,
             onDismiss = { showKeystoreInfo = false }
         )
     }
