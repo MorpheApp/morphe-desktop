@@ -474,7 +474,7 @@
     <string name="batch_patch_policy_install_desc">Installa automaticamente le app patchate sul dispositivo ADB selezionato al completamento della procedura di patching</string>
     <string name="batch_patch_policy_mount_title">Monta al termine</string>
     <string name="batch_patch_policy_mount_desc">Esegui automaticamente il root-mount delle app patchate sul dispositivo ADB selezionato al completamento della procedura di patching</string>
-    <string name="batch_patch_policy_mixed_title">Installa &amp; monta al termine</string>
+    <string name="batch_patch_policy_mixed_title">Installa e monta al termine</string>
     <string name="batch_patch_policy_mixed_desc">Installa o esegui il root-mount automaticamente delle app patchate sul dispositivo ADB selezionato al completamento della procedura di patching</string>
     <string name="batch_patch_policy_target_device">Dispositivo di destinazione: %1$s</string>
     <string name="batch_patch_multi_source_warning_title">Molteplici fonti delle patch combinate</string>
@@ -547,7 +547,7 @@
     <string name="icon_studio_background_gradient">Gradiente</string>
     <string name="icon_studio_tab_shape">Forma</string>
     <string name="icon_studio_mask_squircle">Squircle</string>
-    <string name="icon_studio_warn_opaque">Questa immagine non ha trasparenza, quindi le icone a tema &amp; di notifica saranno un blocco pieno. Usa una PNG ritagliata (trasparente) per quelle, così mostrerai la forma del tuo logo</string>
+    <string name="icon_studio_warn_opaque">Questa immagine non ha trasparenza, quindi le icone a tema e di notifica saranno un blocco pieno. Usa una PNG ritagliata (trasparente) per quelle, così mostrerai la forma del tuo logo</string>
     <string name="icon_studio_warn_unreadable">Impossibile leggere questa immagine per verificarne la trasparenza</string>
     <string name="icon_studio_picker_select_font">Seleziona font</string>
     <string name="icon_studio_undo_button">Annulla</string>
@@ -582,8 +582,8 @@
     <string name="icon_studio_add_image_button">Immagine</string>
     <string name="icon_studio_add_text_button">Testo</string>
     <string name="icon_studio_add_shape_button">Forma</string>
-    <string name="icon_studio_foreground_hint">Il tuo logo, a livelli nella zona sicura. Gestisce le icone a tema &amp; di notifica</string>
-    <string name="icon_studio_no_foreground_hint">Nessun primo piano ancora: aggiungi un livello (Immagine / Testo / Forma). Le icone a tema &amp; di notifica derivano dal primo piano, quindi un'icona solo sfondo non mostra nulla lì (si ripiega sull'intera icona)</string>
+    <string name="icon_studio_foreground_hint">Il tuo logo, a livelli nella zona sicura. Gestisce le icone a tema e di notifica</string>
+    <string name="icon_studio_no_foreground_hint">Nessun primo piano ancora: aggiungi un livello (Immagine / Testo / Forma). Le icone a tema e di notifica derivano dal primo piano, quindi un'icona solo sfondo non mostra nulla lì (si ripiega sull'intera icona)</string>
     <string name="icon_studio_replace_icon_button">Sostituisci icona</string>
     <string name="icon_studio_text_label">Testo</string>
     <string name="icon_studio_toggle_bold">Grassetto</string>
@@ -806,7 +806,7 @@
     <string name="licenses_row_link_source">Sorgente</string>
     <string name="licenses_notice_button">Avviso</string>
     <string name="licenses_notice_title">Avviso Morphe</string>
-    <string name="licenses_notice_subtitle">Attribuzione richiesta &amp; dichiarazione di garanzia (GPLv3 §7)</string>
+    <string name="licenses_notice_subtitle">Attribuzione richiesta e dichiarazione di garanzia (GPLv3 §7)</string>
     <string name="licenses_text_not_bundled">// testo completo della licenza non incluso</string>
     <string name="licenses_text_open_canonical">Apri il testo canonico della licenza:</string>
     <string name="licenses_text_open_license_button">Apri licenza</string>
@@ -909,12 +909,12 @@
     <string name="settings_original_apks_open_button">Apri cartella</string>
     <string name="settings_original_apks_confirm_title">Eliminare gli APK originali conservati?</string>
     <string name="settings_original_apks_confirm_message">Questo eliminerà ogni APK originale che Morphe ha conservato. Per patchare nuovamente un'app sarà necessario il suo APK</string>
-    <string name="settings_section_adb_install">ADB &amp; Installazione</string>
+    <string name="settings_section_adb_install">ADB e Installazione</string>
     <string name="settings_toggle_auto_start_adb_label">Avvio automatico ADB</string>
     <string name="settings_toggle_auto_start_adb_desc">Avvia il demone ADB all'avvio così i dispositivi connessi vengono monitorati. Quando è disattivato, Morphe non avvia mai il server e le funzioni di installazione/invio sono disabilitate</string>
     <string name="settings_toggle_auto_install_label">Auto-installazione dopo il patching</string>
     <string name="settings_toggle_auto_install_desc">Installa o monta automaticamente le app patchate sul dispositivo ADB selezionato al termine del patching</string>
-    <string name="settings_section_storage">Archiviazione &amp; cache</string>
+    <string name="settings_section_storage">Archiviazione e cache</string>
     <string name="settings_cache_clear_all_title">Svuota tutta la cache</string>
     <string name="settings_cache_category_patches">Modifiche</string>
     <string name="settings_cache_category_logs">Tracciati</string>
