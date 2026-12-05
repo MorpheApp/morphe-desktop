@@ -88,7 +88,8 @@ fun PatchingScreenContent(viewModel: PatchingViewModel) {
             navController.navigate(
                 ResultScreenRoute(
                     outputPath = uiState.outputPath!!,
-                    isMount = viewModel.getConfig().mount
+                    isMount = viewModel.getConfig().mount,
+                    patchDuration = uiState.elapsedSec,
                 )
             )
         } else if ((uiState.status == PatchingStatus.FAILED || uiState.status == PatchingStatus.CANCELLED) && !uiState.hasAutoNavigated) {

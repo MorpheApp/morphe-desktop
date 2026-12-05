@@ -5,6 +5,7 @@
 
 package app.morphe.gui.ui.theme
 
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 
@@ -17,6 +18,9 @@ object Defaults {
     const val DIALOG_SCALE = 0.92f
 }
 
+/** True when the bigger animations should be cut back, from the Motion setting or the OS. */
+val LocalReducedMotion = compositionLocalOf { false }
+
 /** Canonical motion tokens and animation specs. */
 object MorpheMotion {
     const val DURATION_FAST = 120
@@ -27,6 +31,16 @@ object MorpheMotion {
 
     fun <T> mediumTween(easing: Easing = FastOutSlowInEasing): TweenSpec<T> =
         tween(durationMillis = DURATION_MEDIUM, easing = easing)
+
+    const val DURATION_REVEAL = 420
+    const val DURATION_REVEAL_SHORT = 350
+    const val REVEAL_STAGGER = 30
+
+    /** A long, decelerating ease for content that unfolds, like a list opening under its header. */
+    val RevealEasing: Easing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)
+
+    fun <T> revealTween(durationMillis: Int = DURATION_REVEAL, delayMillis: Int = 0): TweenSpec<T> =
+        tween(durationMillis = durationMillis, delayMillis = delayMillis, easing = RevealEasing)
 }
 
 /** Screen transition animations for navigation and content. */

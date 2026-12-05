@@ -48,15 +48,15 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -318,7 +318,14 @@ fun PeoplePane(
                                     SettingsGroup {
                                         actionItem(
                                             key = "more_supporters",
-                                            icon = MorpheIcons.VolunteerActivism,
+                                            leading = {
+                                                Icon(
+                                                    imageVector = MorpheIcons.VolunteerActivism,
+                                                    contentDescription = null,
+                                                    tint = MorpheTheme.colors.primary,
+                                                    modifier = Modifier.size(18.dp),
+                                                )
+                                            },
                                             title = stringResource(Res.string.people_more, unlisted.toString()),
                                             onClick = { uriHandler.openUri(AppConstants.SUPPORTERS_URL) },
                                             trailing = { ExternalLinkIcon() },
@@ -613,7 +620,6 @@ private fun PriorDevelopment(
         }
         SettingsSection(
             title = stringResource(Res.string.credits_prior_development),
-            icon = MorpheIcons.History,
         ) {
             SettingsGroup {
                 priorProjects.forEachIndexed { index, project ->
@@ -631,7 +637,7 @@ private fun SettingsGroupBuilder.projectItem(
 ) {
     actionItem(
         key = project.name,
-        leadingContent = {
+        leading = {
             PersonAvatar(
                 person = project.person,
                 entranceOrder = entranceOrder,

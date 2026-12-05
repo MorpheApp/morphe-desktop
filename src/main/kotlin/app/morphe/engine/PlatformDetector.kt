@@ -7,6 +7,12 @@ package app.morphe.engine
 
 /** Detects host operating system and architecture for dependency resolution. */
 object PlatformDetector {
+    private val osName: String by lazy { System.getProperty("os.name").orEmpty().lowercase() }
+
+    val isMac: Boolean get() = osName.contains("mac")
+    val isWindows: Boolean get() = osName.contains("windows")
+    val isLinux: Boolean get() = osName.contains("linux")
+
     /** Skiko runtime target identifier for the current platform and architecture. */
     val skikoTargetName: String by lazy {
         val osName = System.getProperty("os.name").lowercase()

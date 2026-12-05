@@ -7,8 +7,6 @@ package app.morphe.engine.util
 
 import app.morphe.engine.apk.AndroidArchitectures
 import app.morphe.engine.apk.ApkInspector
-import app.morphe.engine.config.EngineConfig
-import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.patcher.profile.DexMetadata
 import java.io.File
 import java.net.InetSocketAddress
@@ -1074,22 +1072,21 @@ class AdbManager {
         Result.success(LinkHandlingResult(patchedChanged = true, stockChanged = stockChanged))
     }
 
-    /**
-     * After [record]'s patched app was installed on [deviceId], routes its web links to it when
-     * [config] turns that on, also taking them from the stock app when [config] says to.
-     */
-    suspend fun routeLinksAfterInstall(
-        deviceId: String,
-        record: PatchedAppRecord,
-        config: EngineConfig,
-    ) {
-        if (!config.autoRouteLinksAfterInstall) return
-        setLinkHandling(
-            deviceId = deviceId,
-            patchedPackage = record.installedPackageName,
-            stockPackage = if (config.disableStockLinksAfterInstall) record.packageName else null,
-            enable = true,
-        )
+    /** Opens [packageName]'s launcher activity on [deviceId]. */
+    suspend fun launchApp(deviceId: String, packageName: String): Result<Unit> {
+        val output = shellOutput(deviceId, "monkey -p ${shellQuote(packageName)} -c android.intent.category.LAUNCHER 1")
+            ?.decodeToString()
+        return if (output != null && !output.contains("No activities found", ignoreCase = true)) {
+            Result.success(Unit)
+        } else {
+            Result.failure(
+                AdbException(
+                    "Could not open $packageName on $deviceId",
+                    AdbErrorCode.RUN_COMMAND_FAILED,
+                    listOf(output?.trim().orEmpty().ifEmpty { packageName }),
+                )
+            )
+        }
     }
 
     /** Runs a sequence of ADB shell commands, stopping on first failure. */

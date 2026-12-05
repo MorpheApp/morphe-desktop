@@ -5,6 +5,8 @@
 
 package app.morphe.engine.config
 
+import app.morphe.engine.PatchEngine.Config.Companion.DEFAULT_KEYSTORE_PASSWORD
+import app.morphe.engine.PatchEngine.Config.Companion.DEFAULT_KEYSTORE_ALIAS
 import app.morphe.engine.MorpheData
 import app.morphe.engine.SaveOriginalApk
 import app.morphe.engine.util.Logger
@@ -97,6 +99,16 @@ open class EngineConfigRepository(
             )
         }
 
+    suspend fun resetKeystore() =
+        saveConfig {
+            it.copy(
+                keystorePath = null,
+                keystorePassword = null,
+                keystoreAlias = DEFAULT_KEYSTORE_ALIAS,
+                keystoreEntryPassword = DEFAULT_KEYSTORE_PASSWORD,
+            )
+        }
+
     suspend fun setKeystorePath(path: String?) =
         saveConfig { it.copy(keystorePath = path?.let(PortablePaths::storableForm)) }
 
@@ -135,6 +147,18 @@ open class EngineConfigRepository(
 
     suspend fun setCustomAndroidSdkPath(path: String?) =
         saveConfig { it.copy(customAndroidSdkPath = path?.let(PortablePaths::storableForm)) }
+
+    suspend fun setOutputFileNamePattern(pattern: String) =
+        saveConfig { it.copy(outputFileNamePattern = pattern) }
+
+    suspend fun setOutputFolderPerApp(enabled: Boolean) =
+        saveConfig { it.copy(outputFolderPerApp = enabled) }
+
+    suspend fun setDeleteApkAfterInstall(mode: DeleteApkAfterInstall) =
+        saveConfig { it.copy(deleteApkAfterInstall = mode) }
+
+    suspend fun setForeignKeyAction(action: ForeignKeyAction) =
+        saveConfig { it.copy(foreignKeyAction = action) }
 
     suspend fun setLastLocalPatchDir(path: String?) =
         saveConfig { it.copy(lastLocalPatchDir = path) }

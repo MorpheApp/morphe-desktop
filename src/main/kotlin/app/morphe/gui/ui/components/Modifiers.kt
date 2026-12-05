@@ -5,10 +5,21 @@
 
 package app.morphe.gui.ui.components
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.ui.unit.dp
+import app.morphe.gui.ui.theme.LocalReducedMotion
+import app.morphe.gui.ui.theme.MorpheMotion
 import java.awt.Cursor
+import kotlinx.coroutines.delay
 
 private val dragPointerIcon: PointerIcon by lazy {
     PointerIcon(Cursor.getPredefinedCursor(Cursor.MOVE_CURSOR))
@@ -23,3 +34,27 @@ fun Modifier.dragCursor(active: Boolean): Modifier =
         icon = if (active) dragPointerIcon else PointerIcon.Default,
         overrideDescendants = active,
     )
+
+/** Fades and lifts the element in when first shown, [index] steps after the first one. Only fades with reduced motion. */
+fun Modifier.staggeredEntrance(index: Int, stepMillis: Long = 40L, startMillis: Long = 80L): Modifier = composed {
+    val reducedMotion = LocalReducedMotion.current
+    val progress = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        delay(startMillis + index * stepMillis)
+        if (reducedMotion) {
+            progress.animateTo(1f, MorpheMotion.mediumTween())
+        } else {
+            progress.animateTo(1f, spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow))
+        }
+    }
+    graphicsLayer {
+        val p = progress.value
+        alpha = p.coerceIn(0f, 1f)
+        if (!reducedMotion) {
+            translationY = (1f - p) * 10.dp.toPx()
+            val scale = 0.98f + 0.02f * p
+            scaleX = scale
+            scaleY = scale
+        }
+    }
+}

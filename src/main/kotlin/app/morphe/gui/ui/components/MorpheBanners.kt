@@ -9,7 +9,6 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -27,19 +26,16 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.WavyProgressIndicatorDefaults
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -48,12 +44,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -273,43 +266,7 @@ fun MorpheBannerProgressRing(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    val animated by animateFloatAsState(
-        targetValue = progress ?: 0f,
-        animationSpec = tween(Defaults.ANIMATION_DURATION),
-        label = "bannerRingProgress",
-    )
-    val stroke = with(LocalDensity.current) {
-        Stroke(width = 3.5.dp.toPx(), cap = StrokeCap.Round)
-    }
-
-    Box(
-        modifier = modifier.size(MorpheBannerDefaults.LeadingSize),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (progress != null) {
-            CircularWavyProgressIndicator(
-                progress = { animated },
-                modifier = Modifier.fillMaxSize(),
-                color = MaterialTheme.colorScheme.primary,
-                trackColor = MaterialTheme.colorScheme.surfaceVariant,
-                stroke = stroke,
-                trackStroke = stroke,
-                wavelength = 10.dp,
-                amplitude = { WavyProgressIndicatorDefaults.indicatorAmplitude(it) },
-            )
-        } else {
-            CircularWavyProgressIndicator(
-                modifier = Modifier.fillMaxSize(),
-                color = MaterialTheme.colorScheme.primary,
-                trackColor = MaterialTheme.colorScheme.surfaceVariant,
-                stroke = stroke,
-                trackStroke = stroke,
-                wavelength = 10.dp,
-                amplitude = 1f,
-            )
-        }
-        content()
-    }
+    MorpheProgressRing(progress = progress, modifier = modifier, content = content)
 }
 
 /** Fallback icon sized to sit inside a [MorpheBannerProgressRing]. */

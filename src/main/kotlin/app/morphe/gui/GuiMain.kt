@@ -5,6 +5,7 @@
 
 package app.morphe.gui
 
+import app.morphe.gui.util.AppNotifier
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -101,6 +102,8 @@ fun launchGui(args: Array<String>) {
         state = windowState,
         icon = appIcon
     ) {
+        remember { AppNotifier.attach(window) }
+
         // Minimum dimensions to preserve side-by-side layout readability.
         window.minimumSize = Dimension((900 * uiScale).roundToInt(), (500 * uiScale).roundToInt())
 
