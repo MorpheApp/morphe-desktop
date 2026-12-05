@@ -10,7 +10,7 @@ arsclib = "e016e76dcc"
 morphe-patcher = "2.9.0-dev.1"
 
 # Compose Desktop
-compose = "1.12.2"
+compose = "1.13.0"
 material3 = "1.12.0-alpha03"
 
 # Networking
