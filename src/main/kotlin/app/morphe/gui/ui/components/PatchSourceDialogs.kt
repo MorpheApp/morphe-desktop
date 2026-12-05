@@ -5,439 +5,1315 @@
 
 package app.morphe.gui.ui.components
 
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.draganddrop.dragAndDropTarget
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draganddrop.DragAndDropEvent
+import androidx.compose.ui.draganddrop.DragAndDropTarget
+import androidx.compose.ui.draganddrop.awtTransferable
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isAltPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.morphe.engine.config.EngineConfigRepository
+import app.morphe.engine.model.Release
+import app.morphe.engine.patches.BRANCH_DEV
+import app.morphe.engine.patches.BRANCH_STABLE
+import app.morphe.engine.patches.PatchCache
 import app.morphe.engine.patches.PatchProvider
 import app.morphe.engine.patches.RemotePatchSourceFactory
+import app.morphe.engine.patches.SourceUrl
 import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.model.PatchSourceType
+import app.morphe.gui.ui.components.sources.SourceAvatar
+import app.morphe.gui.ui.components.sources.SourceLogo
+import app.morphe.gui.ui.components.sources.rememberSourceAvatar
+import app.morphe.gui.ui.components.sources.sourceAccent
 import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.icons.sourceIcon
+import app.morphe.gui.ui.screens.home.components.relativeOrShortDate
+import app.morphe.gui.ui.theme.MorpheMonoFamily
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.gui.util.PatchSourceNaming
 import app.morphe.morphe_desktop.generated.resources.*
 import app.morphe.patcher.patch.PatchBundleManifest
+import io.ktor.client.HttpClient
+import java.awt.datatransfer.DataFlavor
 import java.io.File
+import java.time.Instant
 import java.util.UUID
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
+private val SourceDialogWidth = 500.dp
+private const val LINEUP_WINDOW = 7
+
+@OptIn(ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class)
 @Composable
-internal fun AddPatchSourceDialog(
+internal fun PatchSourceDialog(
+    sources: List<PatchSource>,
     onDismiss: () -> Unit,
-    onAdd: (PatchSource) -> Unit
+    onSubmit: (source: PatchSource, position: Int) -> Unit,
+    onShowExisting: (PatchSource) -> Unit,
+    onSwitchExisting: (source: PatchSource, preRelease: Boolean) -> Unit,
+    editing: PatchSource? = null,
+    onRemove: ((PatchSource) -> Unit)? = null,
+    sourceVersions: Map<String, String?> = emptyMap(),
 ) {
-    val form = remember { PatchSourceFormState() }
-    var sourceType by remember { mutableStateOf(PatchSourceType.GITHUB) }
-    val engineConfigRepository: EngineConfigRepository = koinInject()
     val scope = rememberCoroutineScope()
-    val localConfig = rememberLocalSourceConfig(engineConfigRepository)
-    val developerOptions = localConfig.developerOptions
-    val lastLocalPatchDir = localConfig.lastLocalPatchDir
-
-    MorpheDialog(
-        maxWidth = MorpheDialogMaxWidth,
-        onDismiss = onDismiss,
-        title = stringResource(Res.string.add_source),
-        content = {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.widthIn(min = 300.dp)
-            ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf(PatchSourceType.GITHUB, PatchSourceType.LOCAL).forEach { type ->
-                        val isSelected = sourceType == type
-                        val label = when (type) {
-                            PatchSourceType.GITHUB -> stringResource(Res.string.patch_source_dialog_kind_repository)
-                            PatchSourceType.LOCAL -> stringResource(Res.string.patch_source_dialog_kind_local)
-                            else -> ""
-                        }
-                        MorpheChoiceChip(
-                            text = label,
-                            active = isSelected,
-                            onClick = { sourceType = type },
-                        )
-                    }
-                }
-
-                when (sourceType) {
-                    PatchSourceType.GITHUB -> {
-                        LabeledField(label = stringResource(Res.string.patch_source_dialog_repo_url_label)) {
-                            SlimTextField(
-                                value = form.url,
-                                onValueChange = { newUrl ->
-                                    form.url = newUrl
-                                    form.error = null
-                                },
-                                placeholder = stringResource(Res.string.patch_source_dialog_repo_placeholder),
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                            RemoteUrlHint(form.url)
-                        }
-                    }
-                    PatchSourceType.LOCAL -> {
-                        LocalSourceRow(
-                            filePath = form.filePath,
-                            developerOptions = developerOptions,
-                            lastLocalPatchDir = lastLocalPatchDir,
-                            onPicked = { path, suggested ->
-                                form.filePath = path
-                                if (form.name.isBlank()) form.name = suggested
-                                form.error = null
-                                scope.launch { engineConfigRepository.setLastLocalPatchDir(dirToRemember(path)) }
-                            },
-                        )
-                    }
-                    else -> {}
-                }
-
-                form.error?.let {
-                    Text(
-                        text = it,
-                        style = MorpheTheme.typography.labelSmall,
-                        color = MorpheTheme.colors.danger
-                    )
-                }
-            }
-        },
-        actions = {
-            val errInvalidUrl = stringResource(Res.string.patch_source_dialog_error_invalid_url)
-            val errInvalidFile = stringResource(Res.string.patch_source_dialog_error_invalid_file)
-            MorpheDialogActions(
-                confirmLabel = stringResource(Res.string.patch_source_dialog_add_button),
-                onDismiss = onDismiss,
-                onConfirm = {
-                    when (sourceType) {
-                        PatchSourceType.GITHUB -> {
-                            // Resolve actual provider (GitHub, GitLab, Codeberg, or JSON) from the entered URL.
-                            val resolved = resolveRemoteSourceUrl(form.url.trim())
-                            if (resolved == null) {
-                                form.error = errInvalidUrl; return@MorpheDialogActions
-                            }
-                            val resolvedName = form.name.trim().ifBlank {
-                                PatchSourceNaming.suggestNameFromUrl(form.url.trim()) ?: "Unnamed"
-                            }
-                            onAdd(PatchSource(
-                                id = UUID.randomUUID().toString(),
-                                name = resolvedName,
-                                type = resolved.provider,
-                                url = resolved.canonicalUrl,
-                                deletable = true,
-                                usePreRelease = form.usePreRelease || resolved.defaultPreRelease
-                            ))
-                            return@MorpheDialogActions
-                        }
-                        PatchSourceType.LOCAL -> {
-                            if (form.filePath.isBlank() || !File(form.filePath).exists()) {
-                                form.error = errInvalidFile; return@MorpheDialogActions
-                            }
-                            val localFile = File(form.filePath)
-                            scope.launch {
-                                val resolvedName = form.name.trim().ifBlank {
-                                    withContext(Dispatchers.IO) { PatchBundleManifest.of(localFile)?.name }
-                                        ?: localFile.nameWithoutExtension
-                                }
-                                onAdd(PatchSource(
-                                    id = UUID.randomUUID().toString(),
-                                    name = resolvedName,
-                                    type = sourceType,
-                                    url = null,
-                                    filePath = form.filePath.trim(),
-                                    deletable = true,
-                                    usePreRelease = form.usePreRelease
-                                ))
-                            }
-                        }
-                        else -> {}
-                    }
-                },
-            )
-        },
-    )
-}
-
-@Composable
-internal fun EditPatchSourceDialog(
-    source: PatchSource,
-    onDismiss: () -> Unit,
-    onSave: (PatchSource) -> Unit,
-) {
-    val form = remember(source) {
-        PatchSourceFormState(
-            initialName = source.name,
-            initialUrl = source.url ?: "",
-            initialFilePath = source.filePath ?: "",
-            initialPreRelease = source.usePreRelease,
-        )
-    }
     val engineConfigRepository: EngineConfigRepository = koinInject()
-    val scope = rememberCoroutineScope()
+    val httpClient: HttpClient = koinInject()
     val localConfig = rememberLocalSourceConfig(engineConfigRepository)
-    val developerOptions = localConfig.developerOptions
-    val lastLocalPatchDir = localConfig.lastLocalPatchDir
-
-    MorpheDialog(
-        maxWidth = MorpheDialogMaxWidth,
-        onDismiss = onDismiss,
-        title = stringResource(Res.string.patch_source_dialog_edit_title),
-        content = {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.widthIn(min = 300.dp)
-            ) {
-                val isPullRequest = RemotePatchSourceFactory.parse(form.url)?.provider == PatchProvider.GITHUB_PR
-                if (source.deletable) {
-                    Text(
-                        text = when {
-                            isPullRequest -> stringResource(Res.string.patch_source_dialog_type_github_pr)
-                            source.type == PatchSourceType.GITHUB -> stringResource(Res.string.patch_source_dialog_type_github_repo)
-                            source.type == PatchSourceType.GITLAB -> stringResource(Res.string.patch_source_dialog_type_gitlab_repo)
-                            source.type == PatchSourceType.CODEBERG -> stringResource(Res.string.patch_source_dialog_type_codeberg_repo)
-                            source.type == PatchSourceType.JSON -> stringResource(Res.string.patch_source_dialog_type_json_bundle)
-                            source.type == PatchSourceType.LOCAL -> stringResource(Res.string.patch_source_dialog_local_file_label)
-                            else -> ""
-                        },
-                        style = MorpheTheme.typography.labelSmall,
-                        color = MorpheTheme.colors.primary
-                    )
-
-                    LabeledField(label = stringResource(Res.string.patch_source_dialog_name_label)) {
-                        SlimTextField(
-                            value = form.name,
-                            onValueChange = { form.name = it; form.error = null },
-                            placeholder = stringResource(Res.string.patch_source_dialog_name_placeholder),
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                    }
-
-                    when (source.type) {
-                        PatchSourceType.GITHUB, PatchSourceType.GITLAB, PatchSourceType.CODEBERG, PatchSourceType.JSON -> {
-                            LabeledField(label = stringResource(Res.string.patch_source_dialog_repo_url_label)) {
-                                SlimTextField(
-                                    value = form.url,
-                                    onValueChange = { form.url = it; form.error = null },
-                                    placeholder = stringResource(Res.string.patch_source_dialog_repo_placeholder),
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
-                                RemoteUrlHint(form.url)
-                            }
-                        }
-                        PatchSourceType.LOCAL -> {
-                            LocalSourceRow(
-                                filePath = form.filePath,
-                                developerOptions = developerOptions,
-                                lastLocalPatchDir = lastLocalPatchDir,
-                                onPicked = { path, _ ->
-                                    form.filePath = path
-                                    form.error = null
-                                    scope.launch { engineConfigRepository.setLastLocalPatchDir(dirToRemember(path)) }
-                                },
-                            )
-                        }
-                        else -> {}
-                    }
-                }
-
-                if (!source.deletable) {
-                    MorpheDialogText(stringResource(Res.string.patch_source_dialog_builtin_note))
-                }
-
-                form.error?.let {
-                    Text(
-                        text = it,
-                        style = MorpheTheme.typography.labelSmall,
-                        color = MorpheTheme.colors.danger
-                    )
-                }
-            }
-        },
-        actions = {
-            val errNameRequired = stringResource(Res.string.patch_source_dialog_error_name_required)
-            val errInvalidUrl = stringResource(Res.string.patch_source_dialog_error_invalid_url)
-            val errInvalidFile = stringResource(Res.string.patch_source_dialog_error_invalid_file)
-            MorpheDialogActions(
-                confirmLabel = stringResource(Res.string.save),
-                onDismiss = onDismiss,
-                onConfirm = {
-                    if (form.name.isBlank()) { form.error = errNameRequired; return@MorpheDialogActions }
-                    when (source.type) {
-                        PatchSourceType.GITHUB, PatchSourceType.GITLAB, PatchSourceType.CODEBERG, PatchSourceType.JSON -> {
-                            // Re-resolve provider from URL in case the host was edited.
-                            val resolved = resolveRemoteSourceUrl(form.url.trim())
-                            if (resolved == null) {
-                                form.error = errInvalidUrl; return@MorpheDialogActions
-                            }
-                            onSave(source.copy(
-                                name = form.name.trim(),
-                                type = resolved.provider,
-                                url = resolved.canonicalUrl,
-                                usePreRelease = if (resolved.canonicalUrl != source.url && resolved.defaultPreRelease) {
-                                    true
-                                } else {
-                                    form.usePreRelease
-                                }
-                            ))
-                            return@MorpheDialogActions
-                        }
-                        PatchSourceType.LOCAL -> {
-                            if (form.filePath.isBlank() || !File(form.filePath).exists()) {
-                                form.error = errInvalidFile; return@MorpheDialogActions
-                            }
-                        }
-                        else -> {}
-                    }
-                    onSave(source.copy(
-                        name = form.name.trim(),
-                        filePath = if (source.type == PatchSourceType.LOCAL) form.filePath.trim() else source.filePath,
-                        usePreRelease = form.usePreRelease
-                    ))
-                },
-            )
-        },
-    )
-}
-
-@Composable
-private fun RemoteUrlHint(url: String) {
+    val clipboard = LocalClipboardManager.current
     val colors = MorpheTheme.colors
-    val trimmed = url.trim()
-    val parsed = trimmed.takeIf { it.isNotEmpty() }?.let(RemotePatchSourceFactory::parse)
-    val (text, color, icon) = when {
-        trimmed.isEmpty() -> Triple(stringResource(Res.string.patch_source_dialog_repo_hint), MaterialTheme.colorScheme.onSurfaceVariant, null)
-        parsed == null -> Triple(stringResource(Res.string.patch_source_dialog_error_invalid_url), colors.danger, MorpheIcons.Error)
-        parsed.provider == PatchProvider.GITHUB_PR -> Triple(
-            stringResource(Res.string.patch_source_dialog_valid_pr, parsed.prNumber.orEmpty(), parsed.repoPath.substringBefore("/pull/")),
-            colors.secondary,
-            MorpheIcons.Check,
-        )
-        parsed.provider == PatchProvider.GITLAB -> Triple(stringResource(Res.string.patch_source_dialog_valid_gitlab), colors.secondary, MorpheIcons.Check)
-        parsed.provider == PatchProvider.CODEBERG -> Triple(stringResource(Res.string.patch_source_dialog_valid_codeberg), colors.secondary, MorpheIcons.Check)
-        parsed.provider == PatchProvider.JSON -> Triple(stringResource(Res.string.patch_source_dialog_valid_json), colors.secondary, MorpheIcons.Check)
-        else -> Triple(stringResource(Res.string.patch_source_dialog_valid_github), colors.secondary, MorpheIcons.Check)
+    val scheme = MaterialTheme.colorScheme
+
+    val isEdit = editing != null
+    val builtIn = editing != null && !editing.deletable
+    val others = remember(sources, editing) { sources.filter { it.id != editing?.id } }
+    val total = if (isEdit) sources.size else sources.size + 1
+
+    var input by remember { mutableStateOf(editing?.url.orEmpty()) }
+    var filePath by remember { mutableStateOf(editing?.filePath?.takeIf { editing.type == PatchSourceType.LOCAL }) }
+    var name by remember { mutableStateOf(editing?.name.orEmpty()) }
+    var nameTouched by remember { mutableStateOf(isEdit) }
+    var preRelease by remember { mutableStateOf(editing?.usePreRelease ?: false) }
+    var preTouched by remember { mutableStateOf(isEdit) }
+    var position by remember {
+        mutableStateOf(editing?.let { e -> sources.indexOfFirst { it.id == e.id } + 1 }?.takeIf { it > 0 } ?: total)
     }
+    var lookup by remember { mutableStateOf<Lookup>(Lookup.Idle) }
+    var local by remember { mutableStateOf<LocalInfo?>(null) }
+    var dropHover by remember { mutableStateOf(false) }
+    var positionFocused by remember { mutableStateOf(false) }
+
+    val candidate = remember(input, filePath) { classify(input, filePath) }
+    val duplicate = remember(candidate, others, preRelease) { candidate?.let { findDuplicate(others, it, preRelease) } }
+    val related = remember(candidate, others) { candidate?.let { relatedOf(others, it) } }
+
+    LaunchedEffect(candidate?.key) {
+        val c = candidate ?: return@LaunchedEffect
+        if (!preTouched && c.kind.remote) preRelease = c.defaultPreRelease
+        if (!nameTouched && c.kind.remote) name = PatchSourceNaming.suggestNameFromUrl(c.canonicalUrl.orEmpty()) ?: name
+    }
+
+    LaunchedEffect(filePath, localConfig.excludedMppPatterns) {
+        val path = filePath ?: run { local = null; return@LaunchedEffect }
+        local = withContext(Dispatchers.IO) { readLocal(File(path), localConfig.excludedMppPatterns) }
+        local?.let { info -> if (!nameTouched) name = info.suggestedName }
+    }
+
+    val lookupKey = candidate?.takeIf { it.kind.remote && duplicate == null }?.canonicalUrl?.let { it to preRelease }
+    LaunchedEffect(lookupKey) {
+        val (url, pre) = lookupKey ?: run { lookup = Lookup.Idle; return@LaunchedEffect }
+        lookup = Lookup.Loading
+        delay(350)
+        lookup = withContext(Dispatchers.IO) { lookUpLatest(url, pre, httpClient) }
+    }
+
+    fun pickFile() {
+        scope.launch {
+            val picked = MorpheFilePicker.pickFile(
+                title = null,
+                startDir = localConfig.lastLocalPatchDir?.let(::File)?.takeIf { it.isDirectory },
+                extensions = listOf("mpp"),
+            ) ?: return@launch
+            filePath = picked.absolutePath
+            if (!isEdit) nameTouched = false
+            engineConfigRepository.setLastLocalPatchDir(picked.parent)
+        }
+    }
+
+    fun pickFolder() {
+        scope.launch {
+            val dir = MorpheFilePicker.pickDirectory(
+                title = null,
+                startDir = localConfig.lastLocalPatchDir?.let(::File)?.takeIf { it.isDirectory },
+            ) ?: return@launch
+            filePath = dir.absolutePath
+            if (!isEdit) nameTouched = false
+            engineConfigRepository.setLastLocalPatchDir(dir.absolutePath)
+        }
+    }
+
+    fun submit() {
+        val c = candidate ?: return
+        if (duplicate != null) return
+        if (c.kind.local && local?.file == null) return
+        val trimmedName = name.trim().ifBlank { PatchSourceNaming.suggestNameFromUrl(c.canonicalUrl) ?: "Unnamed" }
+        val base = editing ?: PatchSource(id = UUID.randomUUID().toString(), name = trimmedName, type = c.sourceType, deletable = true)
+        val result = if (c.kind.local) {
+            base.copy(name = trimmedName, type = PatchSourceType.LOCAL, url = null, filePath = c.filePath, usePreRelease = false)
+        } else if (builtIn) {
+            base.copy(usePreRelease = preRelease)
+        } else {
+            base.copy(
+                name = trimmedName,
+                type = c.sourceType,
+                url = c.canonicalUrl,
+                filePath = null,
+                usePreRelease = c.supportsPrerelease && preRelease,
+            )
+        }
+        onSubmit(result, position.coerceIn(1, total))
+    }
+
+    val canSubmit = candidate != null && duplicate == null && (candidate.kind.remote || local?.file != null)
+    val dropTarget = remember(localConfig.developerOptions) {
+        fileDropTarget(
+            allowFolders = localConfig.developerOptions,
+            onHover = { dropHover = it },
+            onDrop = { f -> filePath = f.absolutePath; nameTouched = isEdit && nameTouched },
+        )
+    }
+
+    MorpheDialog(
+        onDismiss = onDismiss,
+        minWidth = SourceDialogWidth,
+        maxWidth = SourceDialogWidth,
+        modifier = Modifier.onPreviewKeyEvent { event ->
+            if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+            when {
+                event.isAltPressed && event.key == Key.DirectionLeft && duplicate == null -> {
+                    position = (position - 1).coerceAtLeast(1); true
+                }
+                event.isAltPressed && event.key == Key.DirectionRight && duplicate == null -> {
+                    position = (position + 1).coerceAtMost(total); true
+                }
+                (event.key == Key.Enter || event.key == Key.NumPadEnter) && !positionFocused -> {
+                    when {
+                        duplicate != null && duplicate.channelDiffers -> onSwitchExisting(duplicate.source, preRelease)
+                        duplicate != null -> onShowExisting(duplicate.source)
+                        canSubmit -> submit()
+                    }
+                    true
+                }
+                else -> false
+            }
+        },
+        actions = {
+            if (isEdit && editing.deletable && onRemove != null && duplicate == null) {
+                MorpheButton(
+                    label = stringResource(Res.string.remove),
+                    icon = MorpheIcons.Delete,
+                    variant = MorpheButtonVariant.GHOST,
+                    size = MorpheButtonSize.COMPACT,
+                    customColor = colors.danger,
+                    onClick = { onRemove(editing) },
+                )
+                Spacer(Modifier.weight(1f))
+            }
+            when {
+                duplicate != null && duplicate.channelDiffers -> {
+                    MorpheButton(
+                        label = stringResource(Res.string.patch_source_dialog_show, duplicate.position),
+                        variant = MorpheButtonVariant.GHOST,
+                        size = MorpheButtonSize.COMPACT,
+                        onClick = { onShowExisting(duplicate.source) },
+                    )
+                    MorpheButton(
+                        label = stringResource(
+                            Res.string.patch_source_dialog_switch,
+                            duplicate.position,
+                            stringResource(if (preRelease) Res.string.version_label_prerelease else Res.string.version_label_stable),
+                        ),
+                        variant = MorpheButtonVariant.PRIMARY,
+                        size = MorpheButtonSize.COMPACT,
+                        customColor = colors.warning,
+                        onClick = { onSwitchExisting(duplicate.source, preRelease) },
+                    )
+                }
+                duplicate != null -> {
+                    MorpheDialogActions(
+                        confirmLabel = stringResource(Res.string.patch_source_dialog_show, duplicate.position),
+                        customConfirmColor = colors.warning,
+                        onDismiss = onDismiss,
+                        onConfirm = { onShowExisting(duplicate.source) },
+                    )
+                }
+                else -> {
+                    MorpheButton(
+                        label = stringResource(Res.string.cancel),
+                        variant = MorpheButtonVariant.GHOST,
+                        size = MorpheButtonSize.COMPACT,
+                        onClick = onDismiss,
+                    )
+                    MorpheButton(
+                        label = stringResource(if (isEdit) Res.string.save else Res.string.add_source),
+                        icon = if (isEdit) null else MorpheIcons.Add,
+                        variant = MorpheButtonVariant.PRIMARY,
+                        size = MorpheButtonSize.COMPACT,
+                        enabled = canSubmit,
+                        onClick = ::submit,
+                    )
+                }
+            }
+        },
+    ) {
+        Header(
+            isEdit = isEdit,
+            editingName = editing?.name,
+            warn = duplicate != null,
+            onClose = onDismiss,
+        ) {
+            if (duplicate == null) {
+                PriorityLineup(
+                    others = others,
+                    position = position,
+                    total = total,
+                    candidate = candidate?.let { previewSource(it, name, editing) },
+                    onPosition = { position = it.coerceIn(1, total) },
+                    onFocusChange = { positionFocused = it },
+                )
+            }
+        }
+
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            SourceField(
+                input = input,
+                filePath = filePath,
+                candidate = candidate,
+                invalid = candidate == null && filePath == null && input.isNotBlank(),
+                duplicate = duplicate != null,
+                readOnly = builtIn,
+                developerOptions = localConfig.developerOptions,
+                dropHover = dropHover,
+                preRelease = preRelease,
+                modifier = Modifier.dragAndDropTarget(shouldStartDragAndDrop = { !builtIn }, target = dropTarget),
+                onInput = {
+                    input = it
+                    filePath = null
+                    if (!isEdit) nameTouched = false
+                    if (!isEdit) preTouched = false
+                },
+                onClear = {
+                    input = ""
+                    filePath = null
+                    if (!isEdit) { nameTouched = false; preTouched = false }
+                },
+                onPaste = { clipboard.getText()?.text?.trim()?.let { input = it; filePath = null } },
+                onBrowse = ::pickFile,
+                onFolder = ::pickFolder,
+            )
+            SubLine(
+                candidate = candidate,
+                invalid = candidate == null && filePath == null && input.isNotBlank(),
+                developerOptions = localConfig.developerOptions,
+                builtIn = builtIn,
+            )
+        }
+
+        when {
+            duplicate != null -> DuplicateCard(duplicate, others.size + if (isEdit) 1 else 0, sourceVersions[duplicate.source.id])
+            candidate != null -> PreviewCard(
+                candidate = candidate,
+                source = previewSource(candidate, name, editing),
+                position = position,
+                name = name,
+                nameEditable = !builtIn,
+                onName = { name = it; nameTouched = true },
+                preRelease = preRelease,
+                onPreRelease = { preRelease = it; preTouched = true },
+                lookup = lookup,
+                local = local,
+                isNew = !isEdit,
+            )
+            else -> GhostCard(position)
+        }
+
+        if (duplicate != null) {
+            Note(
+                icon = MorpheIcons.ContentCopy,
+                tint = colors.warning,
+                text = if (duplicate.channelDiffers) {
+                    stringResource(
+                        Res.string.patch_source_dialog_duplicate_channel,
+                        stringResource(if (duplicate.source.usePreRelease) Res.string.version_label_prerelease else Res.string.version_label_stable),
+                    )
+                } else {
+                    stringResource(Res.string.patch_source_dialog_duplicate_body)
+                },
+            )
+        } else if (related != null) {
+            Note(
+                icon = MorpheIcons.Info,
+                tint = colors.primary,
+                text = stringResource(Res.string.patch_source_dialog_pr_of, related.second.name, related.first),
+            )
+        }
+    }
+}
+
+@Composable
+private fun Header(
+    isEdit: Boolean,
+    editingName: String?,
+    warn: Boolean,
+    onClose: () -> Unit,
+    trailing: @Composable RowScope.() -> Unit,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val colors = MorpheTheme.colors
+    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.weight(1f)) {
+            val slug = editingName?.lowercase()?.replace(Regex("\\s+"), "-") ?: stringResource(Res.string.patch_source_dialog_crumb_new)
+            Text(
+                text = "${stringResource(Res.string.patch_source_dialog_crumb)} / $slug".uppercase(),
+                style = TextStyle(fontFamily = MorpheMonoFamily, fontSize = 10.sp, fontWeight = FontWeight.Medium, letterSpacing = 1.4.sp),
+                color = if (warn) colors.warning else scheme.onSurfaceVariant.copy(alpha = 0.6f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = stringResource(if (isEdit) Res.string.patch_source_dialog_edit_title else Res.string.add_source),
+                style = MorpheTheme.typography.titleMedium.copy(fontSize = 18.sp),
+                color = scheme.onSurface,
+                modifier = Modifier.padding(top = 3.dp),
+            )
+        }
+        trailing()
+        Box(Modifier.align(Alignment.Top)) {
+            MorpheIconButton(
+                icon = MorpheIcons.Close,
+                contentDescription = stringResource(Res.string.close),
+                size = MorpheIconButtonSize.COMPACT,
+                variant = MorpheIconButtonVariant.GHOST,
+                onClick = onClose,
+            )
+        }
+    }
+}
+
+@Composable
+private fun PriorityLineup(
+    others: List<PatchSource>,
+    position: Int,
+    total: Int,
+    candidate: PatchSource?,
+    onPosition: (Int) -> Unit,
+    onFocusChange: (Boolean) -> Unit,
+) {
+    val colors = MorpheTheme.colors
+    val scheme = MaterialTheme.colorScheme
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        PositionField(position, total, onPosition, onFocusChange)
+        Spacer(Modifier.width(2.dp))
+        LineupArrow(left = true, enabled = position > 1) { onPosition(position - 1) }
+        val start = (position - 1 - LINEUP_WINDOW / 2).coerceIn(0, (total - LINEUP_WINDOW).coerceAtLeast(0))
+        val end = (start + LINEUP_WINDOW).coerceAtMost(total)
+        for (slot in start until end) {
+            val number = slot + 1
+            if (number == position) {
+                Box(
+                    modifier = Modifier
+                        .size(26.dp)
+                        .border(1.5.dp, colors.primary, RoundedCornerShape(9.dp))
+                        .padding(2.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (candidate != null) {
+                        SourceLogo(candidate, 22.dp)
+                    } else {
+                        Box(
+                            Modifier.size(22.dp).clip(RoundedCornerShape(7.dp)).background(colors.primary.copy(alpha = 0.12f)),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(MorpheIcons.Add, contentDescription = null, tint = colors.primary, modifier = Modifier.size(14.dp))
+                        }
+                    }
+                }
+            } else {
+                val other = others.getOrNull(if (number < position) slot else slot - 1) ?: continue
+                val hover = remember { MutableInteractionSource() }
+                val hovered by hover.collectIsHoveredAsState()
+                MorpheTooltip(text = stringResource(Res.string.patch_source_dialog_move_to, number, other.name)) {
+                    Box(
+                        modifier = Modifier
+                            .alpha(if (hovered) 0.95f else 0.45f)
+                            .hoverable(hover)
+                            .handCursor()
+                            .clickable(interactionSource = hover, indication = null, role = Role.Button) { onPosition(number) },
+                    ) {
+                        SourceLogo(other, 22.dp)
+                    }
+                }
+            }
+        }
+        LineupArrow(left = false, enabled = position < total) { onPosition(position + 1) }
+        if (total > LINEUP_WINDOW) {
+            Text("…", color = scheme.onSurfaceVariant.copy(alpha = 0.5f), style = MorpheTheme.typography.labelSmall)
+        }
+    }
+}
+
+@Composable
+private fun PositionField(position: Int, total: Int, onPosition: (Int) -> Unit, onFocusChange: (Boolean) -> Unit) {
+    val colors = MorpheTheme.colors
+    val scheme = MaterialTheme.colorScheme
+    var text by remember { mutableStateOf(TextFieldValue(position.toString())) }
+    var focused by remember { mutableStateOf(false) }
+    val focusManager = LocalFocusManager.current
+    LaunchedEffect(position, focused) {
+        if (!focused || text.text.toIntOrNull() != null) {
+            val s = position.toString()
+            if (text.text != s) text = TextFieldValue(s, TextRange(s.length))
+        }
+    }
+    val border by animateColorAsState(if (focused) colors.primary else colors.primary.copy(alpha = 0.35f))
+    val shape = RoundedCornerShape(7.dp)
+    val style = TextStyle(fontFamily = MorpheMonoFamily, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
+    MorpheTooltip(text = stringResource(Res.string.patch_source_dialog_priority_tooltip)) {
+        Row(
+            modifier = Modifier
+                .height(26.dp)
+                .clip(shape)
+                .background(if (focused) colors.primary.copy(alpha = 0.08f) else Color.Transparent)
+                .border(1.dp, border, shape)
+                .padding(horizontal = 7.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("#", style = style)
+            BasicTextField(
+                value = text,
+                onValueChange = { v ->
+                    val digits = v.text.filter(Char::isDigit).take(3)
+                    text = v.copy(text = digits)
+                    digits.toIntOrNull()?.takeIf { it > 0 }?.let { onPosition(it.coerceAtMost(total)) }
+                },
+                singleLine = true,
+                textStyle = style,
+                cursorBrush = SolidColor(colors.primary),
+                modifier = Modifier
+                    .width(IntrinsicSize.Min)
+                    .widthIn(min = 8.dp)
+                    .onFocusChanged {
+                        focused = it.isFocused
+                        onFocusChange(it.isFocused)
+                        if (it.isFocused) text = text.copy(selection = TextRange(0, text.text.length))
+                    }
+                    .onPreviewKeyEvent { e ->
+                        if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                        when (e.key) {
+                            Key.DirectionUp -> { onPosition((position - 1).coerceAtLeast(1)); true }
+                            Key.DirectionDown -> { onPosition((position + 1).coerceAtMost(total)); true }
+                            Key.Enter, Key.NumPadEnter, Key.Escape -> { focusManager.clearFocus(); true }
+                            else -> false
+                        }
+                    },
+            )
+            Text("/$total", style = style.copy(color = scheme.onSurfaceVariant.copy(alpha = 0.45f), fontWeight = FontWeight.Medium))
+        }
+    }
+}
+
+@Composable
+private fun LineupArrow(left: Boolean, enabled: Boolean, onClick: () -> Unit) {
+    MorpheIconButton(
+        icon = MorpheIcons.KeyboardArrowRight,
+        contentDescription = stringResource(if (left) Res.string.patch_source_dialog_priority_up else Res.string.patch_source_dialog_priority_down),
+        size = MorpheIconButtonSize.COMPACT,
+        variant = MorpheIconButtonVariant.GHOST,
+        enabled = enabled,
+        iconModifier = if (left) Modifier.rotate(180f) else Modifier,
+        modifier = Modifier.width(22.dp),
+        onClick = onClick,
+    )
+}
+
+@Composable
+private fun SourceField(
+    input: String,
+    filePath: String?,
+    candidate: Candidate?,
+    invalid: Boolean,
+    duplicate: Boolean,
+    readOnly: Boolean,
+    developerOptions: Boolean,
+    dropHover: Boolean,
+    preRelease: Boolean,
+    modifier: Modifier,
+    onInput: (String) -> Unit,
+    onClear: () -> Unit,
+    onPaste: () -> Unit,
+    onBrowse: () -> Unit,
+    onFolder: () -> Unit,
+) {
+    val colors = MorpheTheme.colors
+    val scheme = MaterialTheme.colorScheme
+    val focus = remember { MutableInteractionSource() }
+    val focused by focus.collectIsFocusedAsState()
+    val focusRequester = remember { FocusRequester() }
+    val border by animateColorAsState(
+        when {
+            dropHover -> colors.primary
+            duplicate -> colors.warning.copy(alpha = 0.7f)
+            invalid -> colors.danger.copy(alpha = 0.7f)
+            focused -> colors.primary
+            else -> scheme.outlineVariant
+        }
+    )
+    val shape = MorpheTheme.shapes.medium
+    LaunchedEffect(Unit) { if (!readOnly && filePath == null) runCatching { focusRequester.requestFocus() } }
     Row(
-        modifier = Modifier.padding(top = 6.dp),
+        modifier = modifier
+            .fillMaxWidth()
+            .height(42.dp)
+            .clip(shape)
+            .background(if (dropHover) colors.primary.copy(alpha = 0.06f) else scheme.surfaceContainerLowest)
+            .border(if (focused || dropHover) 1.5.dp else 1.dp, border, shape)
+            .padding(start = 6.dp, end = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (candidate != null) {
+            KindPill(candidate, preRelease && candidate.supportsPrerelease)
+        } else {
+            Icon(
+                MorpheIcons.Link,
+                contentDescription = null,
+                tint = scheme.onSurfaceVariant.copy(alpha = 0.6f),
+                modifier = Modifier.padding(start = 6.dp).size(18.dp),
+            )
+        }
+        val textStyle = TextStyle(fontFamily = MorpheMonoFamily, fontSize = 13.sp, color = scheme.onSurface)
+        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+            if (filePath != null) {
+                Text(
+                    text = File(filePath).name,
+                    style = textStyle,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            } else {
+                if (input.isEmpty()) {
+                    Text(
+                        stringResource(Res.string.patch_source_dialog_field_placeholder),
+                        style = MorpheTheme.typography.bodyMedium,
+                        color = scheme.onSurfaceVariant.copy(alpha = 0.5f),
+                        maxLines = 1,
+                    )
+                }
+                BasicTextField(
+                    value = input,
+                    onValueChange = onInput,
+                    singleLine = true,
+                    readOnly = readOnly,
+                    textStyle = textStyle,
+                    cursorBrush = SolidColor(colors.primary),
+                    interactionSource = focus,
+                    modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
+                )
+            }
+        }
+        if (readOnly) return@Row
+        if (input.isNotEmpty() || filePath != null) {
+            MorpheIconButton(
+                icon = MorpheIcons.Close,
+                contentDescription = stringResource(Res.string.clear),
+                size = MorpheIconButtonSize.COMPACT,
+                variant = MorpheIconButtonVariant.GHOST,
+                onClick = onClear,
+            )
+        } else {
+            FieldAction(stringResource(Res.string.patch_source_dialog_paste), null, onPaste)
+            Box(Modifier.width(1.dp).height(18.dp).background(scheme.outlineVariant))
+            FieldAction(".mpp", MorpheIcons.Description, onBrowse)
+            if (developerOptions) {
+                MorpheTooltip(text = stringResource(Res.string.patch_source_dialog_picker_select_folder)) {
+                    MorpheIconButton(
+                        icon = MorpheIcons.FolderOpen,
+                        contentDescription = stringResource(Res.string.folder),
+                        size = MorpheIconButtonSize.COMPACT,
+                        variant = MorpheIconButtonVariant.GHOST,
+                        onClick = onFolder,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FieldAction(label: String, icon: ImageVector?, onClick: () -> Unit) {
+    MorpheButton(
+        label = label,
+        icon = icon,
+        variant = MorpheButtonVariant.GHOST,
+        size = MorpheButtonSize.COMPACT,
+        onClick = onClick,
+    )
+}
+
+@Composable
+private fun KindPill(candidate: Candidate, preRelease: Boolean) {
+    val colors = MorpheTheme.colors
+    val tint = if (preRelease) colors.warning else colors.primary
+    Row(
+        modifier = Modifier
+            .height(28.dp)
+            .clip(MorpheTheme.shapes.small)
+            .background(tint.copy(alpha = 0.13f))
+            .padding(start = 8.dp, end = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        if (icon != null) Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(13.dp))
-        Text(text = text, style = MorpheTheme.typography.labelSmall, color = color)
+        Icon(candidate.icon(), contentDescription = null, tint = tint, modifier = Modifier.size(14.dp))
+        Text(
+            stringResource(candidate.kind.label),
+            style = MorpheTheme.typography.labelSmall.copy(fontSize = 11.5.sp, fontWeight = FontWeight.Medium),
+            color = tint,
+            maxLines = 1,
+        )
     }
 }
 
-/** Parsed remote source details with canonical URL and provider type. */
-internal data class ResolvedRemoteSource(
-    val canonicalUrl: String,
-    val provider: PatchSourceType,
-    val defaultPreRelease: Boolean = false,
-)
-
-/** Parses and maps a remote source URL to a [ResolvedRemoteSource]. */
-internal fun resolveRemoteSourceUrl(input: String): ResolvedRemoteSource? {
-    val parsed = RemotePatchSourceFactory.parse(input) ?: return null
-    val type = when (parsed.provider) {
-        PatchProvider.GITHUB, PatchProvider.GITHUB_PR -> PatchSourceType.GITHUB
-        PatchProvider.GITLAB -> PatchSourceType.GITLAB
-        PatchProvider.CODEBERG -> PatchSourceType.CODEBERG
-        PatchProvider.JSON -> PatchSourceType.JSON
-    }
-    return ResolvedRemoteSource(
-        canonicalUrl = parsed.canonicalUrl,
-        provider = type,
-        defaultPreRelease = parsed.defaultPreRelease,
-    )
-}
-
-/** Returns the directory path to remember for subsequent file picker invocations. */
-private fun dirToRemember(path: String): String? =
-    File(path).let { if (it.isDirectory) it.absolutePath else it.parent }
-
-/** Local patch source picker row supporting file selection and developer folder sources. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun LocalSourceRow(
-    filePath: String,
-    developerOptions: Boolean,
-    lastLocalPatchDir: String?,
-    onPicked: (path: String, suggestedName: String) -> Unit,
-) {
-    val scope = rememberCoroutineScope()
-    fun startDir(): String? {
-        val fromCurrent = filePath.takeIf { it.isNotBlank() }?.let { File(it) }
-            ?.let { if (it.isDirectory) it else it.parentFile }
-            ?.takeIf { it.isDirectory }?.absolutePath
-        return fromCurrent ?: lastLocalPatchDir?.takeIf { File(it).isDirectory }
-    }
-
-    val pickerSelectFileTitle = stringResource(Res.string.patch_source_dialog_picker_select_file)
-    val pickerSelectFolderTitle = stringResource(Res.string.patch_source_dialog_picker_select_folder)
-    LabeledField(label = if (developerOptions) stringResource(Res.string.patch_source_dialog_mpp_or_folder_label) else stringResource(Res.string.patch_source_dialog_mpp_label)) {
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                SlimTextField(
-                    value = filePath,
-                    onValueChange = {},
-                    placeholder = if (developerOptions) stringResource(Res.string.patch_source_dialog_path_placeholder_dev) else stringResource(Res.string.patch_source_dialog_path_placeholder),
-                    modifier = Modifier.weight(1f),
-                    readOnly = true,
-                )
-                MorpheButton(
-                    label = if (developerOptions) stringResource(Res.string.patch_source_dialog_file_button) else stringResource(Res.string.browse),
-                    variant = MorpheButtonVariant.OUTLINED,
-                    size = MorpheButtonSize.COMPACT,
-                    onClick = {
-                        scope.launch {
-                            val picked = MorpheFilePicker.pickFile(
-                                title = pickerSelectFileTitle,
-                                startDir = startDir()?.let { File(it) },
-                                extensions = listOf("mpp"),
-                            )
-                            if (picked != null) {
-                                val manifestName = withContext(Dispatchers.IO) { PatchBundleManifest.of(picked)?.name }
-                                onPicked(picked.absolutePath, manifestName ?: picked.name.removeSuffix(".mpp"))
-                            }
-                        }
-                    },
-                )
-                if (developerOptions) {
-                    MorpheButton(
-                        label = stringResource(Res.string.folder),
-                        variant = MorpheButtonVariant.OUTLINED,
-                        size = MorpheButtonSize.COMPACT,
-                        onClick = {
-                            scope.launch {
-                                MorpheFilePicker.pickDirectory(
-                                    title = pickerSelectFolderTitle,
-                                    startDir = startDir()?.let { File(it) },
-                                )?.let { dir -> onPicked(dir.absolutePath, dir.name) }
-                            }
-                        },
+private fun SubLine(candidate: Candidate?, invalid: Boolean, developerOptions: Boolean, builtIn: Boolean) {
+    val colors = MorpheTheme.colors
+    val scheme = MaterialTheme.colorScheme
+    when {
+        builtIn -> Note(MorpheIcons.Info, scheme.onSurfaceVariant, stringResource(Res.string.patch_source_dialog_builtin_note))
+        invalid -> Note(MorpheIcons.Error, colors.danger, stringResource(Res.string.patch_source_dialog_error_invalid_url), textColor = colors.danger)
+        candidate != null -> candidate.via?.let { via ->
+            val pre = via == Via.DEV_BRANCH || via == Via.DEV_BUNDLE
+            Note(
+                icon = if (pre) MorpheIcons.Warning else MorpheIcons.Info,
+                tint = if (pre) colors.warning else scheme.onSurfaceVariant,
+                text = viaText(via, candidate),
+                textColor = if (pre) colors.warning else null,
+            )
+        }
+        else -> FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Kind.entries.filter { it != Kind.FOLDER || developerOptions }.forEach { kind ->
+                Row(
+                    modifier = Modifier
+                        .height(20.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .outlineBorder(scheme.outlineVariant.copy(alpha = 0.6f), RoundedCornerShape(6.dp))
+                        .padding(horizontal = 7.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Icon(kind.icon, contentDescription = null, tint = scheme.onSurfaceVariant.copy(alpha = 0.55f), modifier = Modifier.size(11.dp))
+                    Text(
+                        stringResource(kind.label),
+                        style = MorpheTheme.typography.labelSmall.copy(fontSize = 10.5.sp),
+                        color = scheme.onSurfaceVariant.copy(alpha = 0.6f),
                     )
                 }
             }
-            if (developerOptions) {
+        }
+    }
+}
+
+@Composable
+private fun viaText(via: Via, candidate: Candidate): String = when (via) {
+    Via.DEEP_LINK -> stringResource(Res.string.patch_source_dialog_via_deep_link)
+    Via.BARE -> stringResource(Res.string.patch_source_dialog_via_bare)
+    Via.DEV_BRANCH -> stringResource(Res.string.patch_source_dialog_via_dev_branch)
+    Via.MAIN_BRANCH -> stringResource(Res.string.patch_source_dialog_via_main_branch)
+    Via.RELEASE -> stringResource(Res.string.patch_source_dialog_via_release, candidate.viaDetail.orEmpty())
+    Via.DEV_BUNDLE -> stringResource(Res.string.patch_source_dialog_via_dev_bundle)
+    Via.MAIN_BUNDLE -> stringResource(Res.string.patch_source_dialog_via_main_bundle)
+    Via.OTHER_BUNDLE -> stringResource(Res.string.patch_source_dialog_via_other_bundle, candidate.viaDetail.orEmpty())
+}
+
+@Composable
+private fun Note(icon: ImageVector, tint: Color, text: String, textColor: Color? = null) {
+    Row(
+        modifier = Modifier.padding(horizontal = 2.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.padding(top = 1.dp).size(14.dp))
+        Text(
+            text,
+            style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.5.sp, lineHeight = 16.sp),
+            color = textColor ?: MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun cardShell(border: Color, background: Color? = null): Modifier {
+    val shape = MorpheTheme.shapes.large
+    return Modifier
+        .fillMaxWidth()
+        .clip(shape)
+        .background(background ?: MaterialTheme.colorScheme.surfaceContainerLow)
+        .border(1.dp, border, shape)
+}
+
+@Composable
+private fun PreviewCard(
+    candidate: Candidate,
+    source: PatchSource,
+    position: Int,
+    name: String,
+    nameEditable: Boolean,
+    onName: (String) -> Unit,
+    preRelease: Boolean,
+    onPreRelease: (Boolean) -> Unit,
+    lookup: Lookup,
+    local: LocalInfo?,
+    isNew: Boolean,
+) {
+    val colors = MorpheTheme.colors
+    val scheme = MaterialTheme.colorScheme
+    val avatar = rememberSourceAvatar(source)
+    val accent = sourceAccent(source, avatar)
+    val ring = scheme.surfaceContainerLow
+    Column(cardShell(colors.primary.copy(alpha = 0.3f)).padding(horizontal = 14.dp, vertical = 12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            SourceAvatar(source = source, avatar = avatar, tint = accent, position = position, round = false, muted = false, ringColor = ring)
+            Column(Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    NameField(name, nameEditable, onName, Modifier.weight(1f, fill = false))
+                    if (nameEditable) {
+                        Icon(MorpheIcons.Edit, contentDescription = null, tint = scheme.onSurfaceVariant.copy(alpha = 0.5f), modifier = Modifier.size(13.dp))
+                    }
+                    if (isNew) NewTag()
+                }
                 Text(
-                    text = stringResource(Res.string.patch_source_dialog_folder_hint),
-                    style = MorpheTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    candidate.displayPath,
+                    style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                    color = scheme.onSurfaceVariant.copy(alpha = 0.8f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
+            VersionSide(candidate, lookup, local)
+        }
+        Spacer(Modifier.height(12.dp))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.heightIn(min = 28.dp)) {
+            val fixed = fixedNote(candidate, local)
+            Text(
+                stringResource(if (fixed != null) Res.string.source_card_updates else Res.string.source_card_channel),
+                style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
+                color = scheme.onSurfaceVariant,
+            )
+            if (fixed != null) {
+                Spacer(Modifier.weight(1f))
+                Text(fixed, style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.5.sp), color = scheme.onSurfaceVariant.copy(alpha = 0.8f), maxLines = 1)
+            } else {
+                MorpheChannelSwitch(preRelease = preRelease, onChange = onPreRelease, modifier = Modifier.weight(1f))
+            }
+        }
+        if (preRelease && candidate.supportsPrerelease) {
+            Row(Modifier.padding(top = 7.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Icon(MorpheIcons.Warning, contentDescription = null, tint = colors.warning, modifier = Modifier.padding(top = 1.dp).size(13.dp))
+                Text(
+                    stringResource(Res.string.patch_source_dialog_prerelease_warning),
+                    style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                    color = colors.warning,
                 )
             }
         }
     }
 }
 
-private data class LocalSourceConfig(val developerOptions: Boolean, val lastLocalPatchDir: String?)
+@Composable
+private fun NameField(name: String, editable: Boolean, onName: (String) -> Unit, modifier: Modifier) {
+    val colors = MorpheTheme.colors
+    val scheme = MaterialTheme.colorScheme
+    val style = MorpheTheme.typography.bodyMedium.copy(fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = scheme.onSurface)
+    if (!editable) {
+        Text(name, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = modifier)
+        return
+    }
+    val focus = remember { MutableInteractionSource() }
+    val focused by focus.collectIsFocusedAsState()
+    BasicTextField(
+        value = name,
+        onValueChange = onName,
+        singleLine = true,
+        textStyle = style,
+        cursorBrush = SolidColor(colors.primary),
+        interactionSource = focus,
+        modifier = modifier.width(IntrinsicSize.Min).widthIn(min = 40.dp),
+        decorationBox = { inner ->
+            Column {
+                inner()
+                Box(
+                    Modifier
+                        .padding(top = 1.dp)
+                        .fillMaxWidth()
+                        .height(1.dp)
+                        .background(if (focused) colors.primary else Color.Transparent),
+                )
+            }
+        },
+    )
+}
+
+@Composable
+private fun NewTag() {
+    val colors = MorpheTheme.colors
+    Box(
+        modifier = Modifier
+            .height(18.dp)
+            .clip(RoundedCornerShape(50))
+            .background(colors.primary.copy(alpha = 0.1f))
+            .border(1.dp, colors.primary.copy(alpha = 0.4f), RoundedCornerShape(50))
+            .padding(horizontal = 7.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(stringResource(Res.string.patch_source_dialog_new_tag), style = MorpheTheme.typography.labelSmall.copy(fontSize = 10.sp), color = colors.primary)
+    }
+}
+
+@Composable
+private fun VersionSide(candidate: Candidate, lookup: Lookup, local: LocalInfo?) {
+    val colors = MorpheTheme.colors
+    val scheme = MaterialTheme.colorScheme
+    val versionStyle = TextStyle(fontFamily = MorpheMonoFamily, fontSize = 14.sp, fontWeight = FontWeight.Medium, letterSpacing = (-0.2).sp, color = scheme.onSurface)
+    val metaStyle = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp)
+    Column(horizontalAlignment = Alignment.End, modifier = Modifier.widthIn(max = 180.dp)) {
+        if (candidate.kind.local) {
+            when {
+                local == null -> Shimmer(64.dp)
+                local.file == null -> StatusText(MorpheIcons.Error, stringResource(Res.string.patch_source_dialog_no_mpp), colors.danger)
+                else -> {
+                    Text(local.version, style = versionStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (local.isFolder) {
+                        Text(local.file.name, style = metaStyle, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 3.dp))
+                    }
+                }
+            }
+            return@Column
+        }
+        when (lookup) {
+            Lookup.Idle, Lookup.Loading -> {
+                Shimmer(72.dp)
+                Shimmer(52.dp, Modifier.padding(top = 7.dp).height(8.dp))
+            }
+            Lookup.Missing -> StatusText(MorpheIcons.Error, stringResource(Res.string.patch_source_dialog_no_releases), colors.danger)
+            Lookup.Unreachable -> StatusText(MorpheIcons.CloudOff, stringResource(Res.string.patch_source_dialog_unreachable), colors.warning)
+            is Lookup.Found -> {
+                Text(lookup.version, style = versionStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                lookup.publishedAtMillis?.let {
+                    Text(relativeOrShortDate(it), style = metaStyle, color = scheme.onSurfaceVariant, modifier = Modifier.padding(top = 3.dp))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StatusText(icon: ImageVector, text: String, color: Color) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+        Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(14.dp))
+        Text(text, style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.5.sp), color = color, maxLines = 1)
+    }
+}
+
+@Composable
+private fun fixedNote(candidate: Candidate, local: LocalInfo?): String? = when {
+    candidate.kind == Kind.FOLDER || local?.isFolder == true -> stringResource(Res.string.source_card_loads_newest)
+    candidate.kind == Kind.FILE -> stringResource(Res.string.source_card_updates_manual)
+    candidate.kind == Kind.PR -> stringResource(Res.string.source_card_loads_pr)
+    !candidate.supportsPrerelease -> stringResource(Res.string.source_card_loads_json)
+    else -> null
+}
+
+@Composable
+private fun DuplicateCard(duplicate: Duplicate, total: Int, version: String?) {
+    val colors = MorpheTheme.colors
+    val scheme = MaterialTheme.colorScheme
+    val source = duplicate.source
+    val avatar = rememberSourceAvatar(source)
+    val accent = sourceAccent(source, avatar)
+    val bg = colors.warning.copy(alpha = 0.06f).compositeOverSurface(scheme.surfaceContainerLow)
+    Column(cardShell(colors.warning.copy(alpha = 0.7f), bg)) {
+        Row(
+            modifier = Modifier.fillMaxWidth().background(colors.warning.copy(alpha = 0.1f)).padding(horizontal = 14.dp, vertical = 7.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Icon(MorpheIcons.ContentCopy, contentDescription = null, tint = colors.warning, modifier = Modifier.size(13.dp))
+            val label = TextStyle(fontFamily = MorpheMonoFamily, fontSize = 10.sp, fontWeight = FontWeight.Medium, letterSpacing = 1.2.sp)
+            Text(stringResource(Res.string.patch_source_dialog_already_added).uppercase(), style = label, color = colors.warning, modifier = Modifier.weight(1f))
+            Text(stringResource(Res.string.patch_source_dialog_position_of, duplicate.position, total), style = label.copy(letterSpacing = 0.3.sp), color = colors.warning.copy(alpha = 0.7f))
+        }
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            SourceAvatar(source = source, avatar = avatar, tint = accent, position = duplicate.position, round = false, muted = false, ringColor = bg)
+            Column(Modifier.weight(1f)) {
+                Text(source.name, style = MorpheTheme.typography.bodyMedium.copy(fontSize = 14.sp, fontWeight = FontWeight.SemiBold), color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    source.filePath ?: source.url?.substringAfter("://").orEmpty(),
+                    style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                    color = scheme.onSurfaceVariant.copy(alpha = 0.8f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
+            Column(horizontalAlignment = Alignment.End) {
+                version?.let {
+                    Text(it, style = TextStyle(fontFamily = MorpheMonoFamily, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = scheme.onSurface), maxLines = 1)
+                }
+                val channel = when {
+                    source.type == PatchSourceType.LOCAL -> stringResource(Res.string.patch_source_dialog_kind_local)
+                    source.usePreRelease -> stringResource(Res.string.version_label_prerelease)
+                    else -> stringResource(Res.string.version_label_stable)
+                }
+                Text(
+                    channel,
+                    style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                    color = if (source.usePreRelease) colors.warning else scheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 3.dp),
+                )
+            }
+        }
+    }
+}
+
+private fun Color.compositeOverSurface(surface: Color): Color {
+    val a = alpha
+    return Color(
+        red = red * a + surface.red * (1 - a),
+        green = green * a + surface.green * (1 - a),
+        blue = blue * a + surface.blue * (1 - a),
+        alpha = 1f,
+    )
+}
+
+@Composable
+private fun GhostCard(position: Int) {
+    val colors = MorpheTheme.colors
+    val scheme = MaterialTheme.colorScheme
+    val shape = MorpheTheme.shapes.large
+    val dashed = scheme.outlineVariant
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(62.dp)
+            .drawBehind {
+                drawOutline(
+                    outline = shape.createOutline(size, layoutDirection, this),
+                    color = dashed,
+                    style = Stroke(width = 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx()))),
+                )
+            }
+            .padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box {
+            Box(
+                Modifier.size(36.dp).clip(RoundedCornerShape(11.dp)).border(1.dp, dashed, RoundedCornerShape(11.dp)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(MorpheIcons.Link, contentDescription = null, tint = dashed, modifier = Modifier.size(16.dp))
+            }
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .offset(5.dp, 5.dp)
+                    .defaultMinSize(minWidth = 17.dp)
+                    .height(17.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(colors.primary)
+                    .padding(horizontal = 4.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(position.toString(), style = MorpheTheme.typography.labelSmall.copy(fontSize = 9.5.sp, fontWeight = FontWeight.SemiBold), color = scheme.onPrimary)
+            }
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+            Box(Modifier.fillMaxWidth(0.46f).height(9.dp).clip(RoundedCornerShape(5.dp)).background(scheme.onSurface.copy(alpha = 0.06f)))
+            Box(Modifier.fillMaxWidth(0.7f).height(7.dp).clip(RoundedCornerShape(5.dp)).background(scheme.onSurface.copy(alpha = 0.06f)))
+        }
+        Text(
+            stringResource(Res.string.patch_source_dialog_ghost_hint),
+            style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp, lineHeight = 15.sp),
+            color = scheme.onSurfaceVariant.copy(alpha = 0.5f),
+            modifier = Modifier.widthIn(max = 130.dp),
+        )
+    }
+}
+
+@Composable
+private fun Shimmer(width: Dp, modifier: Modifier = Modifier) {
+    app.morphe.gui.ui.components.sources.Shimmer(width = width, modifier = modifier)
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+private fun fileDropTarget(
+    allowFolders: Boolean,
+    onHover: (Boolean) -> Unit,
+    onDrop: (File) -> Unit,
+): DragAndDropTarget = object : DragAndDropTarget {
+    override fun onEntered(event: DragAndDropEvent) = onHover(true)
+    override fun onExited(event: DragAndDropEvent) = onHover(false)
+    override fun onEnded(event: DragAndDropEvent) = onHover(false)
+    override fun onDrop(event: DragAndDropEvent): Boolean {
+        onHover(false)
+        return try {
+            val transferable = event.awtTransferable
+            if (!transferable.isDataFlavorSupported(DataFlavor.javaFileListFlavor)) return false
+            @Suppress("UNCHECKED_CAST")
+            val file = (transferable.getTransferData(DataFlavor.javaFileListFlavor) as List<File>).firstOrNull() ?: return false
+            val ok = file.isFile && file.extension.equals("mpp", ignoreCase = true) || allowFolders && file.isDirectory
+            if (ok) onDrop(file)
+            ok
+        } catch (_: Exception) {
+            false
+        }
+    }
+}
+
+private enum class Kind(val label: org.jetbrains.compose.resources.StringResource, val icon: ImageVector) {
+    GITHUB(Res.string.patch_source_dialog_kind_github, MorpheIcons.GitHub),
+    GITLAB(Res.string.patch_source_dialog_kind_gitlab, MorpheIcons.GitLab),
+    CODEBERG(Res.string.patch_source_dialog_kind_codeberg, MorpheIcons.Codeberg),
+    PR(Res.string.patch_source_dialog_kind_pr, MorpheIcons.Route),
+    JSON(Res.string.patch_source_dialog_kind_json, MorpheIcons.Link),
+    FILE(Res.string.patch_source_dialog_kind_file, MorpheIcons.Description),
+    FOLDER(Res.string.folder, MorpheIcons.Folder);
+
+    val local: Boolean get() = this == FILE || this == FOLDER
+    val remote: Boolean get() = !local
+}
+
+private enum class Via { DEEP_LINK, BARE, DEV_BRANCH, MAIN_BRANCH, RELEASE, DEV_BUNDLE, MAIN_BUNDLE, OTHER_BUNDLE }
+
+private data class Candidate(
+    val kind: Kind,
+    val key: String,
+    val canonicalUrl: String?,
+    val filePath: String?,
+    val displayPath: String,
+    val sourceType: PatchSourceType,
+    val supportsPrerelease: Boolean,
+    val defaultPreRelease: Boolean,
+    val repoKey: String?,
+    val via: Via?,
+    val viaDetail: String? = null,
+) {
+    fun icon(): ImageVector = when (kind) {
+        Kind.PR, Kind.FILE, Kind.FOLDER -> kind.icon
+        else -> sourceIcon(sourceType, canonicalUrl)
+    }
+}
+
+private data class Duplicate(val source: PatchSource, val position: Int, val channelDiffers: Boolean)
+
+private sealed interface Lookup {
+    data object Idle : Lookup
+    data object Loading : Lookup
+    data object Missing : Lookup
+    data object Unreachable : Lookup
+    data class Found(val version: String, val publishedAtMillis: Long?) : Lookup
+}
+
+private class LocalInfo(val file: File?, val version: String, val suggestedName: String, val isFolder: Boolean)
+
+private fun classify(input: String, filePath: String?): Candidate? {
+    if (filePath != null) {
+        val f = File(filePath)
+        val folder = f.isDirectory
+        return Candidate(
+            kind = if (folder) Kind.FOLDER else Kind.FILE,
+            key = "local:${f.absoluteFile.normalize().path.lowercase()}",
+            canonicalUrl = null,
+            filePath = f.absolutePath,
+            displayPath = shortenHome(f.absolutePath),
+            sourceType = PatchSourceType.LOCAL,
+            supportsPrerelease = false,
+            defaultPreRelease = false,
+            repoKey = null,
+            via = null,
+        )
+    }
+    val trimmed = input.trim()
+    if (trimmed.isEmpty()) return null
+    val parsed = RemotePatchSourceFactory.parse(trimmed) ?: return null
+    val canonical = parsed.canonicalUrl
+    val (kind, type) = when (parsed.provider) {
+        PatchProvider.GITHUB -> Kind.GITHUB to PatchSourceType.GITHUB
+        PatchProvider.GITLAB -> Kind.GITLAB to PatchSourceType.GITLAB
+        PatchProvider.CODEBERG -> Kind.CODEBERG to PatchSourceType.CODEBERG
+        PatchProvider.GITHUB_PR -> Kind.PR to PatchSourceType.GITHUB
+        PatchProvider.JSON -> Kind.JSON to PatchSourceType.JSON
+    }
+    val normalized = RemotePatchSourceFactory.normalizeInput(trimmed)
+    val inputUrl = SourceUrl.parse(if ("://" in normalized) normalized else "https://$normalized")
+    var detail: String? = null
+    val via = when {
+        normalized.contains("morphe.software/add-source") -> Via.DEEP_LINK
+        parsed.provider == PatchProvider.JSON -> {
+            val branch = SourceUrl.parse(canonical)?.branch
+            when (branch) {
+                null -> null
+                BRANCH_DEV -> Via.DEV_BUNDLE
+                BRANCH_STABLE -> Via.MAIN_BUNDLE
+                else -> { detail = branch; Via.OTHER_BUNDLE }
+            }
+        }
+        parsed.provider == PatchProvider.GITHUB_PR -> null
+        inputUrl?.codeHost == null -> Via.BARE
+        inputUrl.branch == BRANCH_DEV -> Via.DEV_BRANCH
+        inputUrl.branch == BRANCH_STABLE -> Via.MAIN_BRANCH
+        parsed.pinnedTag != null -> { detail = parsed.pinnedTag; Via.RELEASE }
+        else -> null
+    }
+    val display = when (parsed.provider) {
+        PatchProvider.GITHUB_PR -> "${parsed.repoPath}/pull/${parsed.prNumber}"
+        PatchProvider.JSON -> canonical.substringAfter("://")
+        else -> parsed.repoPath
+    }
+    return Candidate(
+        kind = kind,
+        key = sourceKey(parsed),
+        canonicalUrl = canonical,
+        filePath = null,
+        displayPath = display,
+        sourceType = type,
+        supportsPrerelease = parsed.supportsPrerelease,
+        defaultPreRelease = parsed.defaultPreRelease,
+        repoKey = if (parsed.provider == PatchProvider.GITHUB_PR) "${PatchProvider.GITHUB}:${parsed.repoPath.lowercase()}" else null,
+        via = via,
+        viaDetail = detail,
+    )
+}
+
+private fun sourceKey(parsed: RemotePatchSourceFactory.Parsed): String = when (parsed.provider) {
+    PatchProvider.JSON -> "${parsed.provider}:${parsed.canonicalUrl.lowercase()}"
+    PatchProvider.GITHUB_PR -> "${parsed.provider}:${parsed.repoPath.lowercase()}#${parsed.prNumber}"
+    else -> "${parsed.provider}:${parsed.repoPath.lowercase()}"
+}
+
+private fun keyOf(source: PatchSource): String? {
+    if (source.type == PatchSourceType.LOCAL) {
+        return source.filePath?.let { "local:${File(it).absoluteFile.normalize().path.lowercase()}" }
+    }
+    return source.url?.let(RemotePatchSourceFactory::parse)?.let(::sourceKey)
+}
+
+private fun findDuplicate(others: List<PatchSource>, candidate: Candidate, preRelease: Boolean): Duplicate? {
+    val index = others.indexOfFirst { keyOf(it) == candidate.key }
+    if (index < 0) return null
+    val existing = others[index]
+    val differs = candidate.supportsPrerelease && existing.type != PatchSourceType.LOCAL && existing.usePreRelease != preRelease
+    return Duplicate(existing, index + 1, differs)
+}
+
+private fun relatedOf(others: List<PatchSource>, candidate: Candidate): Pair<Int, PatchSource>? {
+    val repoKey = candidate.repoKey ?: return null
+    val index = others.indexOfFirst { keyOf(it) == repoKey }
+    return if (index < 0) null else (index + 1) to others[index]
+}
+
+private fun previewSource(candidate: Candidate, name: String, editing: PatchSource?): PatchSource = PatchSource(
+    id = editing?.id ?: "preview",
+    name = name.ifBlank { "?" },
+    type = candidate.sourceType,
+    url = candidate.canonicalUrl,
+    filePath = candidate.filePath,
+)
+
+private fun readLocal(target: File, excluded: List<String>): LocalInfo {
+    val folder = target.isDirectory
+    val file = if (folder) PatchCache.newestMppIn(target, excluded) else target.takeIf { it.isFile }
+    val manifest = file?.let { runCatching { PatchBundleManifest.of(it) }.getOrNull() }
+    return LocalInfo(
+        file = file,
+        version = manifest?.version ?: file?.nameWithoutExtension.orEmpty(),
+        suggestedName = manifest?.name?.takeIf { it.isNotBlank() } ?: if (folder) target.name else target.nameWithoutExtension,
+        isFolder = folder,
+    )
+}
+
+private suspend fun lookUpLatest(url: String, preRelease: Boolean, httpClient: HttpClient): Lookup {
+    val remote = RemotePatchSourceFactory.from(url, httpClient) ?: return Lookup.Unreachable
+    return try {
+        val fromManifest = if (remote.provider != PatchProvider.GITHUB_PR) {
+            remote.fetchLatestFromManifest(preRelease).getOrNull()
+        } else {
+            null
+        }
+        val release = fromManifest ?: remote.listReleases().getOrElse { return Lookup.Unreachable }
+            .filter { !it.draft }
+            .let { all -> all.firstOrNull { preRelease || !it.isPrerelease } ?: all.firstOrNull() }
+        release?.toFound() ?: Lookup.Missing
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        Lookup.Unreachable
+    }
+}
+
+private fun Release.toFound(): Lookup.Found = Lookup.Found(
+    version = tagName,
+    publishedAtMillis = (publishedAt ?: createdAt)?.let { runCatching { Instant.parse(it).toEpochMilli() }.getOrNull() },
+)
+
+private fun shortenHome(path: String): String {
+    val home = System.getProperty("user.home") ?: return path
+    return if (path.startsWith(home)) "~" + path.removePrefix(home) else path
+}
+
+private data class LocalSourceConfig(
+    val developerOptions: Boolean,
+    val lastLocalPatchDir: String?,
+    val excludedMppPatterns: List<String>,
+)
 
 @Composable
 private fun rememberLocalSourceConfig(engineConfigRepository: EngineConfigRepository): LocalSourceConfig {
@@ -448,20 +1324,6 @@ private fun rememberLocalSourceConfig(engineConfigRepository: EngineConfigReposi
     return LocalSourceConfig(
         developerOptions = config?.developerOptions ?: false,
         lastLocalPatchDir = config?.lastLocalPatchDir,
+        excludedMppPatterns = config?.excludedMppPatterns ?: emptyList(),
     )
 }
-
-private class PatchSourceFormState(
-    initialName: String = "",
-    initialUrl: String = "",
-    initialFilePath: String = "",
-    initialPreRelease: Boolean = false,
-) {
-    var name by mutableStateOf(initialName)
-    var url by mutableStateOf(initialUrl)
-    var filePath by mutableStateOf(initialFilePath)
-    var error by mutableStateOf<String?>(null)
-    var usePreRelease by mutableStateOf(initialPreRelease)
-}
-
-

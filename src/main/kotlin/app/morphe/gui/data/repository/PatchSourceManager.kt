@@ -184,9 +184,19 @@ class PatchSourceManager(
         Logger.info("Source '$id' enabled=$enabled. Enabled now: ${cachedEnabledSources.joinToString { it.name }}")
     }
 
-    /** Adds a new patch source and refreshes enabled sources. */
-    suspend fun addSource(source: PatchSource) {
-        configRepository.addPatchSource(source)
+    /** Adds a new patch source at [index] (end when null), skipping exact duplicates. */
+    suspend fun addSource(source: PatchSource, index: Int? = null) {
+        val existing = configRepository.loadConfig().patchSource
+        val duplicate = existing.any { other ->
+            other.id == source.id ||
+                (source.url != null && other.url.equals(source.url, ignoreCase = true)) ||
+                (source.filePath != null && other.filePath == source.filePath)
+        }
+        if (duplicate) {
+            Logger.info("Skipping duplicate patch source '${source.name}'")
+            return
+        }
+        configRepository.addPatchSource(source, index)
         refreshEnabledSources()
         _sourceVersion.value++
     }

@@ -77,6 +77,8 @@ internal fun SupportedAppsListPane(
     onShowDetail: (PatchedAppRecord) -> Unit = {},
     filter: AppListFilter = AppListFilter.ALL,
     onFilterChange: (AppListFilter) -> Unit = {},
+    pinnedFilter: AppListFilter = AppListFilter.ALL,
+    onPinFilter: (AppListFilter) -> Unit = {},
     sourceNamesByPackage: Map<String, List<String>>,
     isLoading: Boolean,
     loadError: String?,
@@ -184,6 +186,8 @@ internal fun SupportedAppsListPane(
             AppListFilterChips(
                 filter = filter,
                 onSelect = onFilterChange,
+                pinned = pinnedFilter,
+                onPin = onPinFilter,
                 allCount = supportedApps.size,
                 yourCount = patchedRecords.size,
                 modifier = Modifier.weight(1f),
