@@ -51,13 +51,7 @@ public abstract class GenerateBootstrapConstantsTask extends DefaultTask {
         String skikoAwtHash = sha256(files, "skiko-awt", skikoVer);
         String oshiCoreHash = sha256(files, "oshi-core", oshiVer);
         String oshiCommonHash = sha256(files, "oshi-common", oshiVer);
-
-        String macosX64 = sha256(files, "skiko-awt-runtime-macos-x64", skikoVer);
-        String macosArm64 = sha256(files, "skiko-awt-runtime-macos-arm64", skikoVer);
-        String linuxX64 = sha256(files, "skiko-awt-runtime-linux-x64", skikoVer);
-        String linuxArm64 = sha256(files, "skiko-awt-runtime-linux-arm64", skikoVer);
-        String windowsX64 = sha256(files, "skiko-awt-runtime-windows-x64", skikoVer);
-        String windowsArm64 = sha256(files, "skiko-awt-runtime-windows-arm64", skikoVer);
+        String skikoRuntimeHash = sha256(files, "skiko-awt-runtime-all", skikoVer);
 
         File outFile = getOutputDir().get().file("BootstrapConstants.kt").getAsFile();
         Files.createDirectories(outFile.getParentFile().toPath());
@@ -75,20 +69,12 @@ public abstract class GenerateBootstrapConstantsTask extends DefaultTask {
                 const val SKIKO_AWT_HASH = "%s"
                 const val OSHI_CORE_HASH = "%s"
                 const val OSHI_COMMON_HASH = "%s"
-
-                val SKIKO_HASHES = mapOf(
-                    "macos-x64" to "%s",
-                    "macos-arm64" to "%s",
-                    "linux-x64" to "%s",
-                    "linux-arm64" to "%s",
-                    "windows-x64" to "%s",
-                    "windows-arm64" to "%s"
-                )
+                const val SKIKO_RUNTIME_HASH = "%s"
             }
             """.formatted(
                 skikoVer, jnaVer, oshiVer,
                 jnaHash, jnaPlatformHash, skikoAwtHash, oshiCoreHash, oshiCommonHash,
-                macosX64, macosArm64, linuxX64, linuxArm64, windowsX64, windowsArm64
+                skikoRuntimeHash
             );
 
         Files.writeString(outFile.toPath(), content);

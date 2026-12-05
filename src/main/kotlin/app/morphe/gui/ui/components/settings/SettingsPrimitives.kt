@@ -127,7 +127,6 @@ internal fun rememberSegmentShape(position: SegmentPosition): Shape {
     )
 }
 
-@PublishedApi
 internal data class SegmentEntry(
     val key: Any?,
     val visible: Boolean,
@@ -135,7 +134,6 @@ internal data class SegmentEntry(
 )
 
 class SettingsGroupBuilder {
-    @PublishedApi
     internal val entries = mutableListOf<SegmentEntry>()
 
     fun item(
@@ -299,7 +297,7 @@ fun SettingsSection(
 
 /** Stacks visible items into a grouped card column, rounding corners based on each item's position. */
 @Composable
-inline fun SettingsGroup(
+fun SettingsGroup(
     modifier: Modifier = Modifier,
     builder: @Composable SettingsGroupBuilder.() -> Unit,
 ) {
@@ -308,7 +306,6 @@ inline fun SettingsGroup(
     SettingsGroupContent(entries = scope.entries, modifier = modifier)
 }
 
-@PublishedApi
 @Composable
 internal fun SettingsGroupContent(
     entries: List<SegmentEntry>,
