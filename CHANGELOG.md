@@ -1,3 +1,10 @@
+## [2.6.4-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.6.3...v2.6.4-dev.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* Update Patcher dependency ([7ba1d05](https://github.com/MorpheApp/morphe-desktop/commit/7ba1d05a068fd6c31ea8f6124938ec74f48fab43))
+
 ## [2.6.3](https://github.com/MorpheApp/morphe-desktop/compare/v2.6.2...v2.6.3) (2026-12-03)
 
 
