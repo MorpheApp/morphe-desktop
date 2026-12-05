@@ -37,6 +37,15 @@ fun main(args: Array<String>) {
                 launchGuiReflectively(args)
                 return
             } else {
+                val osName = System.getProperty("os.name")
+                val osArch = System.getProperty("os.arch")
+                val isSupportedOs = listOf("mac", "linux", "windows").any { osName.lowercase().contains(it) }
+                val isSupportedArch = osArch.lowercase() in setOf("amd64", "x86_64", "aarch64", "arm64")
+                if (!isSupportedOs || !isSupportedArch) {
+                    Logger.error("Unsupported platform for the GUI: $osName / $osArch")
+                    exitProcess(1)
+                }
+
                 // Suppress dock icon for launcher parent process on macOS.
                 if (System.getProperty("os.name").startsWith("Mac")) {
                     System.setProperty("apple.awt.UIElement", "true")
