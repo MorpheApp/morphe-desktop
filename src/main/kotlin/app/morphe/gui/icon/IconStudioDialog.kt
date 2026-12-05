@@ -24,6 +24,9 @@ import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -70,6 +73,7 @@ import java.io.File
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.StringResource
@@ -750,8 +754,17 @@ private fun BackgroundControls(
 
 @Composable
 private fun TextInput(value: String, placeholder: String = "", onValue: (String) -> Unit) {
-    var text by remember { mutableStateOf(value) }
-    LaunchedEffect(value) { if (text != value) text = value }
+    val textState = rememberTextFieldState(value)
+    val currentValue by rememberUpdatedState(value)
+    val currentOnValue by rememberUpdatedState(onValue)
+    LaunchedEffect(value) {
+        if (textState.text.toString() != value) textState.setTextAndPlaceCursorAtEnd(value)
+    }
+    LaunchedEffect(textState) {
+        snapshotFlow { textState.text.toString() }
+            .drop(1)
+            .collect { if (it != currentValue) currentOnValue(it) }
+    }
     val colors = MorpheTheme.colors
     val shapes = MorpheTheme.shapes
     Row(
@@ -760,7 +773,7 @@ private fun TextInput(value: String, placeholder: String = "", onValue: (String)
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
-            if (text.isEmpty() && placeholder.isNotEmpty()) {
+            if (textState.text.isEmpty() && placeholder.isNotEmpty()) {
                 Text(
                     text = placeholder,
                     style = MorpheTheme.typography.labelSmall,
@@ -768,9 +781,8 @@ private fun TextInput(value: String, placeholder: String = "", onValue: (String)
                 )
             }
             BasicTextField(
-                value = text,
-                onValueChange = { text = it; onValue(it) },
-                singleLine = true,
+                state = textState,
+                lineLimits = TextFieldLineLimits.SingleLine,
                 textStyle = MorpheTheme.typography.labelSmall.copy(
                     color = MaterialTheme.colorScheme.onSurface
                 ),

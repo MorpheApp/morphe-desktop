@@ -18,22 +18,28 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.BasicSecureTextField
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.icons.MorpheIcons
@@ -41,6 +47,7 @@ import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.morphe_desktop.generated.resources.*
+import kotlinx.coroutines.flow.drop
 import org.jetbrains.compose.resources.stringResource
 
 /** Group container that pairs an input component with a top label. */
@@ -69,13 +76,26 @@ internal fun SlimTextField(
     readOnly: Boolean = false,
     enabled: Boolean = true,
     isError: Boolean = false,
-    visualTransformation: VisualTransformation = VisualTransformation.None,
     trailing: (@Composable () -> Unit)? = null,
 ) {
     val dimens = MorpheTheme.dimens
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsFocusedAsState()
+    val state = rememberTextFieldState(value)
+    val currentValue by rememberUpdatedState(value)
+    val currentOnValueChange by rememberUpdatedState(onValueChange)
+    LaunchedEffect(value) {
+        if (state.text.toString() != value) state.setTextAndPlaceCursorAtEnd(value)
+    }
+    LaunchedEffect(state) {
+        snapshotFlow { state.text.toString() }
+            .drop(1)
+            .collect { newText ->
+                if (newText != currentValue) currentOnValueChange(newText)
+            }
+    }
+
     val borderWidth by animateDpAsState(
         if (isFocused) 1.5.dp else 1.dp,
         animationSpec = spring(dampingRatio = 0.7f, stiffness = 400f),
@@ -97,12 +117,10 @@ internal fun SlimTextField(
     )
 
     BasicTextField(
-        value = value,
-        onValueChange = onValueChange,
-        singleLine = true,
+        state = state,
+        lineLimits = TextFieldLineLimits.SingleLine,
         readOnly = readOnly,
         enabled = enabled,
-        visualTransformation = visualTransformation,
         interactionSource = interactionSource,
         textStyle = MorpheTheme.typography.bodySmall.copy(
             color = MaterialTheme.colorScheme.onSurface,
@@ -113,7 +131,7 @@ internal fun SlimTextField(
             .clip(MorpheTheme.shapes.small)
             .background(containerColor)
             .border(borderWidth, borderColor, MorpheTheme.shapes.small),
-        decorationBox = { innerTextField ->
+        decorator = { innerTextField ->
             Row(
                 modifier = Modifier
                     .fillMaxSize()
@@ -121,7 +139,7 @@ internal fun SlimTextField(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                    if (value.isEmpty() && placeholder.isNotEmpty()) {
+                    if (state.text.isEmpty() && placeholder.isNotEmpty()) {
                         Text(
                             text = placeholder,
                             style = MorpheTheme.typography.bodySmall,
@@ -150,6 +168,20 @@ internal fun SlimSearchField(
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsFocusedAsState()
+    val state = rememberTextFieldState(value)
+    val currentValue by rememberUpdatedState(value)
+    val currentOnValueChange by rememberUpdatedState(onValueChange)
+    LaunchedEffect(value) {
+        if (state.text.toString() != value) state.setTextAndPlaceCursorAtEnd(value)
+    }
+    LaunchedEffect(state) {
+        snapshotFlow { state.text.toString() }
+            .drop(1)
+            .collect { newText ->
+                if (newText != currentValue) currentOnValueChange(newText)
+            }
+    }
+
     val borderWidth by animateDpAsState(
         if (isFocused) 1.5.dp else 1.dp,
         animationSpec = spring(dampingRatio = 0.7f, stiffness = 400f),
@@ -169,9 +201,8 @@ internal fun SlimSearchField(
     )
 
     BasicTextField(
-        value = value,
-        onValueChange = onValueChange,
-        singleLine = true,
+        state = state,
+        lineLimits = TextFieldLineLimits.SingleLine,
         interactionSource = interactionSource,
         textStyle = MorpheTheme.typography.bodySmall.copy(
             color = MaterialTheme.colorScheme.onSurface,
@@ -189,7 +220,7 @@ internal fun SlimSearchField(
                 width = borderWidth,
                 enabled = isFocused || MorpheTheme.outlines,
             ),
-        decorationBox = { innerTextField ->
+        decorator = { innerTextField ->
             Row(
                 modifier = Modifier
                     .fillMaxSize()
@@ -204,7 +235,7 @@ internal fun SlimSearchField(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                    if (value.isEmpty() && placeholder.isNotEmpty()) {
+                    if (state.text.isEmpty() && placeholder.isNotEmpty()) {
                         Text(
                             text = placeholder,
                             style = MorpheTheme.typography.bodySmall,
@@ -214,7 +245,7 @@ internal fun SlimSearchField(
                     innerTextField()
                 }
                 AnimatedVisibility(
-                    visible = value.isNotEmpty(),
+                    visible = state.text.isNotEmpty(),
                     enter = fadeIn(MorpheMotion.fastTween()) + scaleIn(MorpheMotion.fastTween()),
                     exit = fadeOut(MorpheMotion.fastTween()) + scaleOut(MorpheMotion.fastTween()),
                 ) {
@@ -247,26 +278,84 @@ internal fun SlimPasswordField(
     enabled: Boolean = true,
 ) {
     var passwordVisible by remember { mutableStateOf(false) }
-    SlimTextField(
-        value = value,
-        onValueChange = onValueChange,
-        placeholder = placeholder,
+    val dimens = MorpheTheme.dimens
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val interactionSource = remember { MutableInteractionSource() }
+    val isFocused by interactionSource.collectIsFocusedAsState()
+    val state = rememberTextFieldState(value)
+    val currentValue by rememberUpdatedState(value)
+    val currentOnValueChange by rememberUpdatedState(onValueChange)
+    LaunchedEffect(value) {
+        if (state.text.toString() != value) state.setTextAndPlaceCursorAtEnd(value)
+    }
+    LaunchedEffect(state) {
+        snapshotFlow { state.text.toString() }
+            .drop(1)
+            .collect { newText ->
+                if (newText != currentValue) currentOnValueChange(newText)
+            }
+    }
+
+    val borderWidth by animateDpAsState(
+        if (isFocused) 1.5.dp else 1.dp,
+        animationSpec = spring(dampingRatio = 0.7f, stiffness = 400f),
+        label = "slimPasswordBorderWidth",
+    )
+    val containerColor by animateColorAsState(
+        if (isFocused) MorpheTheme.colors.primary.copy(alpha = 0.04f) else Color.Transparent,
+        animationSpec = MorpheMotion.fastTween(),
+        label = "slimPasswordBg",
+    )
+    val borderColor by animateColorAsState(
+        if (isFocused) MorpheTheme.colors.primary.copy(alpha = MorpheTheme.alphas.borderFocus)
+        else MaterialTheme.colorScheme.outline.copy(alpha = MorpheTheme.alphas.borderMuted),
+        animationSpec = MorpheMotion.fastTween(),
+        label = "slimPasswordBorder",
+    )
+
+    BasicSecureTextField(
+        state = state,
         enabled = enabled,
-        visualTransformation = if (passwordVisible) VisualTransformation.None
-                               else PasswordVisualTransformation(),
-        modifier = modifier,
-        trailing = {
-            MorpheIconButton(
-                icon = if (passwordVisible) MorpheIcons.VisibilityOff else MorpheIcons.Visibility,
-                contentDescription = stringResource(
-                    if (passwordVisible) Res.string.settings_signing_password_hide
-                    else Res.string.settings_signing_password_show
-                ),
-                size = MorpheIconButtonSize.COMPACT,
-                variant = MorpheIconButtonVariant.GHOST,
-                enabled = enabled,
-                onClick = { passwordVisible = !passwordVisible },
-            )
+        interactionSource = interactionSource,
+        textObfuscationMode = if (passwordVisible) TextObfuscationMode.Visible else TextObfuscationMode.Hidden,
+        textStyle = MorpheTheme.typography.bodySmall.copy(
+            color = MaterialTheme.colorScheme.onSurface,
+        ),
+        cursorBrush = SolidColor(MorpheTheme.colors.primary),
+        modifier = modifier
+            .height(dimens.controlHeight)
+            .clip(MorpheTheme.shapes.small)
+            .background(containerColor)
+            .border(borderWidth, borderColor, MorpheTheme.shapes.small),
+        decorator = { innerTextField ->
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(start = 10.dp, end = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                    if (state.text.isEmpty() && placeholder.isNotEmpty()) {
+                        Text(
+                            text = placeholder,
+                            style = MorpheTheme.typography.bodySmall,
+                            color = muted.copy(alpha = 0.5f),
+                        )
+                    }
+                    innerTextField()
+                }
+                MorpheIconButton(
+                    icon = if (passwordVisible) MorpheIcons.VisibilityOff else MorpheIcons.Visibility,
+                    contentDescription = stringResource(
+                        if (passwordVisible) Res.string.settings_signing_password_hide
+                        else Res.string.settings_signing_password_show
+                    ),
+                    size = MorpheIconButtonSize.COMPACT,
+                    variant = MorpheIconButtonVariant.GHOST,
+                    enabled = enabled,
+                    onClick = { passwordVisible = !passwordVisible },
+                )
+            }
         },
     )
 }

@@ -14,17 +14,11 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.components.LabeledField
-import app.morphe.gui.ui.components.MorpheIconButton
-import app.morphe.gui.ui.components.MorpheIconButtonSize
-import app.morphe.gui.ui.components.MorpheIconButtonVariant
-import app.morphe.gui.ui.components.SlimTextField
-import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.components.SlimPasswordField
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
@@ -38,7 +32,6 @@ internal fun GitHubPatSection(
     val alpha = if (enabled) 1f else 0.4f
 
     var localPat by remember(gitHubPat) { mutableStateOf(gitHubPat) }
-    var showPat by remember { mutableStateOf(false) }
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (!enabled) {
@@ -83,7 +76,7 @@ internal fun GitHubPatSection(
         }
 
         LabeledField(label = stringResource(Res.string.settings_github_pat_label)) {
-            SlimTextField(
+            SlimPasswordField(
                 value = localPat,
                 onValueChange = {
                     localPat = it
@@ -91,19 +84,7 @@ internal fun GitHubPatSection(
                 },
                 placeholder = "ghp_xxxxxxxxxxxxxxx",
                 enabled = enabled,
-                visualTransformation = if (showPat) VisualTransformation.None
-                else PasswordVisualTransformation(),
                 modifier = Modifier.fillMaxWidth(),
-                trailing = {
-                    MorpheIconButton(
-                        icon = if (showPat) MorpheIcons.VisibilityOff else MorpheIcons.Visibility,
-                        contentDescription = null,
-                        size = MorpheIconButtonSize.COMPACT,
-                        variant = MorpheIconButtonVariant.GHOST,
-                        enabled = enabled,
-                        onClick = { showPat = !showPat },
-                    )
-                }
             )
         }
     }

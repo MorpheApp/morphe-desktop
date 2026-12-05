@@ -12,6 +12,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
@@ -30,6 +33,7 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.morphe_desktop.generated.resources.*
+import kotlinx.coroutines.flow.drop
 import org.jetbrains.compose.resources.stringResource
 
 /** Parses a color string (#RRGGBB, #AARRGGBB, or Android color literal) to Compose [Color]. */
@@ -84,7 +88,21 @@ fun MorpheColorOptionItem(
     val controlHeight = 28.dp
 
     var showPickerModal by remember { mutableStateOf(false) }
-    var textInput by remember(value) { mutableStateOf(value) }
+    val textState = rememberTextFieldState(value)
+    val currentValue by rememberUpdatedState(value)
+    val currentOnValueChange by rememberUpdatedState(onValueChange)
+    LaunchedEffect(value) {
+        if (textState.text.toString() != value) textState.setTextAndPlaceCursorAtEnd(value)
+    }
+    LaunchedEffect(textState) {
+        snapshotFlow { textState.text.toString() }
+            .drop(1)
+            .collect { newText ->
+                if (newText.isNotBlank() && newText != currentValue) {
+                    currentOnValueChange(newText)
+                }
+            }
+    }
     var isFocused by remember { mutableStateOf(false) }
 
     val isMaterialYou = remember(value) { isMaterialYouColor(value) }
@@ -180,14 +198,8 @@ fun MorpheColorOptionItem(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 BasicTextField(
-                    value = textInput,
-                    onValueChange = { newText ->
-                        textInput = newText
-                        if (newText.isNotBlank()) {
-                            onValueChange(newText)
-                        }
-                    },
-                    singleLine = true,
+                    state = textState,
+                    lineLimits = TextFieldLineLimits.SingleLine,
                     enabled = enabled,
                     textStyle = MorpheTheme.typography.labelSmall.copy(
                         color = MaterialTheme.colorScheme.onSurface,
@@ -255,7 +267,7 @@ fun MorpheColorOptionItem(
                 showAlpha = true,
                 onPick = { newArgb ->
                     val hexStr = "#%08X".format(newArgb)
-                    textInput = hexStr
+                    textState.setTextAndPlaceCursorAtEnd(hexStr)
                     onValueChange(hexStr)
                 },
             )
