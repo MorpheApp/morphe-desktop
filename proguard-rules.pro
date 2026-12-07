@@ -7,7 +7,7 @@
 
 -keep class kotlin.** { *; }
 -keep class kotlinx.** { *; }
--keep class org.slf4j.nop.** { *; }
+-keep class org.slf4j.** { *; }
 
 # Bouncy Castle
 -keep class org.bouncycastle.jcajce.provider.** { *; }

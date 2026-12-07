@@ -123,11 +123,9 @@ object MultiSourceLoader {
                     appVersion = appVer,
                     cause = e,
                 )
-                e is LinkageError -> PatchBundleIncompatibleException(
-                    message = "This patch bundle is incompatible with current Morphe patcher: ${e.readableMessage()}",
-                    requiredPatcherVersion = req ?: "?",
-                    currentPatcherVersion = cur ?: "?",
-                    appVersion = appVer ?: "?",
+                e is LinkageError -> PatchBundleLinkageException(
+                    message = "This patch bundle doesn't work with this Morphe build: ${e.readableMessage()}",
+                    failedClass = e.failedClass,
                     cause = e,
                 )
                 else -> PatchSourceLoadException(e.readableMessage(), e)

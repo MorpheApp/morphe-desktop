@@ -40,6 +40,7 @@ class PatchRepository(
     companion object {
         private const val CACHE_TTL_MS = 5 * 60 * 1000L // 5 minutes
         private const val FAILURE_TTL_MS = 10 * 1000L // 10 seconds to coalesce concurrent callers on failure
+        private const val MANIFEST_FAILURE_TTL_MS = 5 * 60 * 1000L
         private const val SIGNING_KEY_FILE = "signing.key"
         private const val REFUSED_RELEASE_FILE = "refused-release"
     }
@@ -53,6 +54,7 @@ class PatchRepository(
 
     // patches-bundle.json result per channel (true = dev), kept for CACHE_TTL_MS like releases.
     private val cachedManifests = ConcurrentHashMap<Boolean, Pair<Long, Release>>()
+    private val failedManifests = ConcurrentHashMap<Boolean, Long>()
 
     /** Fetches releases, returning cached results unless expired or [forceRefresh] is true. */
     suspend fun fetchReleases(forceRefresh: Boolean = false): Result<List<Release>> =
@@ -128,19 +130,28 @@ class PatchRepository(
             val cached = cachedManifests[prerelease]
                 ?.takeIf { (fetchedAt, _) -> !forceRefresh && System.currentTimeMillis() - fetchedAt < CACHE_TTL_MS }
                 ?.second
-            val manifestResult = if (cached != null) {
-                Result.success(cached)
-            } else {
-                remoteSource.fetchLatestFromManifest(prerelease).onSuccess { manifest ->
-                    cachedManifests[prerelease] = System.currentTimeMillis() to manifest
+            val failedAt = failedManifests[prerelease]
+                ?.takeIf { !forceRefresh && remoteSource !is JsonPatchSource && System.currentTimeMillis() - it < MANIFEST_FAILURE_TTL_MS }
+            val manifestResult = when {
+                cached != null -> Result.success(cached)
+                failedAt != null -> {
+                    val ago = (System.currentTimeMillis() - failedAt) / 1000
+                    Logger.info("Skipping $DEFAULT_BUNDLE_FILE for $repoPath, it failed ${ago}s ago; using releases API")
+                    null
                 }
+                else -> remoteSource.fetchLatestFromManifest(prerelease)
+                    .onSuccess { manifest ->
+                        cachedManifests[prerelease] = System.currentTimeMillis() to manifest
+                        failedManifests.remove(prerelease)
+                    }
+                    .onFailure { failedManifests[prerelease] = System.currentTimeMillis() }
             }
-            manifestResult.getOrNull()?.let { manifest ->
+            manifestResult?.getOrNull()?.let { manifest ->
                 Logger.info("Latest ${if (prerelease) "dev" else "stable"} via $DEFAULT_BUNDLE_FILE: ${manifest.tagName}")
                 return@withContext Result.success(manifest.withDefaultSigningKey())
             }
 
-            if (remoteSource is JsonPatchSource) {
+            if (remoteSource is JsonPatchSource && manifestResult != null) {
                 return@withContext manifestResult.map { it }
             }
 
@@ -252,6 +263,7 @@ class PatchRepository(
         cacheTimestamp = 0L
         lastCacheHitLogTimestamp = 0L
         cachedManifests.clear()
+        failedManifests.clear()
         return PatchCache.clearSource(repoPath)
     }
 }

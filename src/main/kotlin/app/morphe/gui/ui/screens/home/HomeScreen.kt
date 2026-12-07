@@ -591,10 +591,7 @@ fun HomeScreenContent(
                                             coroutineScope.launch { patchSourceManager.addSource(source) }
                                         },
                                         onEdit = { updated ->
-                                            coroutineScope.launch {
-                                                patchSourceManager.updateSource(updated)
-                                                viewModel.retryLoadPatches(forceRefresh = true)
-                                            }
+                                            coroutineScope.launch { patchSourceManager.updateSource(updated) }
                                         },
                                         onRemove = { id ->
                                             coroutineScope.launch { patchSourceManager.removeSource(id) }

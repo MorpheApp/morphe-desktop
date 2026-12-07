@@ -634,6 +634,7 @@
     <string name="source_error_github_pat_required">A GitHub PAT is required to download pull request sources</string>
     <string name="source_error_pr_no_artifact">No artifacts found for pull request</string>
     <string name="source_error_patcher_incompatible">This source is built for patcher %1$s, but Morphe %2$s includes patcher %3$s. Update Morphe to use it</string>
+    <string name="source_error_bundle_linkage">This source doesn't work with Morphe %1$s: it couldn't load %2$s. Its author may need to update it</string>
     <string name="version_label_local">Local</string>
     <string name="add_source">Add source</string>
     <string name="source_sheet_title">Patch sources</string>

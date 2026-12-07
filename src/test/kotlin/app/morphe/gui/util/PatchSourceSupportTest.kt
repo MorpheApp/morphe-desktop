@@ -59,11 +59,15 @@ class PatchSourceSupportTest {
         assertEquals(listOf("https://github.com/MorpheApp.png"), AvatarLoader.resolveAvatarUrls(sources[0]))
         assertEquals(listOf("https://github.com/Owner.png"), AvatarLoader.resolveAvatarUrls(sources[1]))
         assertEquals(listOf("https://unavatar.io/gitlab/Owner"), AvatarLoader.resolveAvatarUrls(sources[2]))
-        assertEquals(listOf("https://codeberg.org/Owner.png"), AvatarLoader.resolveAvatarUrls(sources[3]))
+        assertEquals(
+            listOf("https://codeberg.org/Owner.png", "https://codeberg.org/api/v1/users/Owner"),
+            AvatarLoader.resolveAvatarUrls(sources[3]),
+        )
         assertEquals(
             listOf(
                 "https://codeberg.org/Owner/CbJson/raw/branch/main/patches-bundle.png",
                 "https://codeberg.org/Owner.png",
+                "https://codeberg.org/api/v1/users/Owner",
             ),
             AvatarLoader.resolveAvatarUrls(sources[4]),
         )
