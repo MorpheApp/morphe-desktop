@@ -22,8 +22,12 @@ import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.ScrollableDefaults
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -46,6 +50,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
@@ -58,6 +63,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
@@ -68,6 +74,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -110,6 +117,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.coerceAtLeast
@@ -142,6 +150,9 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 import kotlin.math.max
+import kotlin.math.min
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -275,7 +286,10 @@ fun PeoplePane(
     // The contributor whose card is open. Changing the period or resizing the window closes it.
     val windowSize = LocalWindowInfo.current.containerSize
     var selectedName by remember(period, windowSize) { mutableStateOf<String?>(null) }
-    val contributorCells = remember { ContributorCells() }
+    val listState = rememberLazyListState()
+    val contributorCells = remember(listState) { ContributorCells(listState) }
+    // Where the list shows on the window, which the card keeps under the top of
+    val listPlace = remember { CellPlace() }
     val contributionOf: (Person) -> Contribution? = { person ->
         people?.takeIf { list == PeopleList.CONTRIBUTORS }?.contribution(period.key, person)
     }
@@ -362,13 +376,14 @@ fun PeoplePane(
                     )
                 }
             } else {
-                val listState = rememberLazyListState()
                 val availableWidth = (maxWidth - startPad - endPad).coerceAtLeast(0.dp)
                 val columns = (availableWidth / PersonCellWidth).toInt().coerceAtLeast(MIN_PERSON_COLUMNS)
 
                 LazyColumn(
                     state = listState,
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .onGloballyPositioned { listPlace.coordinates = it },
                     verticalArrangement = Arrangement.spacedBy(PersonRowGap),
                     contentPadding = PaddingValues(start = startPad, end = endPad, top = 4.dp, bottom = 24.dp),
                 ) {
@@ -434,13 +449,15 @@ fun PeoplePane(
 
     val selectedPerson = selectedName?.let { name -> persons?.firstOrNull { it.name == name } }
     val selectedContribution = selectedPerson?.let(contributionOf)
-    val anchor = selectedName?.let(contributorCells::boundsOf)
-    if (selectedPerson != null && selectedContribution != null && anchor != null) {
+    if (selectedPerson != null && selectedContribution != null) {
         key(selectedPerson.name) {
             ContributionCard(
                 person = selectedPerson,
                 contribution = selectedContribution,
-                anchor = anchor,
+                // Read as the card is placed, so it moves with the person as the list scrolls
+                anchor = { contributorCells.boundsOf(selectedPerson.name) },
+                listState = listState,
+                listBounds = { listPlace.coordinates?.takeIf { it.isAttached }?.boundsInWindow() },
                 onPressOutside = { position ->
                     // Someone else with a card switches to theirs, the same person or anything else closes it.
                     val hit = contributorCells.nameAt(position)
@@ -465,22 +482,33 @@ fun PeoplePane(
 private class CellPlace {
     var name: String? = null
     var coordinates: LayoutCoordinates? = null
+
+    /** Key of the row of the list the cell is in. */
+    var rowKey: Any? = null
 }
 
-/** The cells of contributors who have a card, to anchor the card and to tell who a click beside it is on. */
-private class ContributorCells {
+/**
+ * The cells of contributors who have a card, to anchor the card and to tell who a click beside it is on.
+ *
+ * @param listState The list the cells are in.
+ */
+private class ContributorCells(private val listState: LazyListState) {
     private val places = mutableMapOf<String, CellPlace>()
 
     fun register(name: String, place: CellPlace) {
         places[name] = place
     }
 
-    /** @return Where the cell of [name] is in the window, or null if it is not shown. */
-    fun boundsOf(name: String): Rect? = places[name]
-        ?.takeIf { it.name == name }
-        ?.coordinates
-        ?.takeIf { it.isAttached }
-        ?.boundsInWindow()
+    /**
+     * @return Where the cell of [name] is in the window, or null if it is not shown. A row scrolled away
+     *         can be kept laid out, unplaced, for the list to reuse, so only the rows the list shows count.
+     */
+    fun boundsOf(name: String): Rect? {
+        val place = places[name]?.takeIf { it.name == name } ?: return null
+        if (listState.layoutInfo.visibleItemsInfo.none { it.key == place.rowKey }) return null
+        // Not clipped to the list, which leaves nothing of a cell scrolled out of it to point at.
+        return place.coordinates?.takeIf { it.isAttached }?.let { Rect(it.positionInWindow(), it.size.toSize()) }
+    }
 
     /** @return Name of whoever is shown at [position] in the window, if anyone with a card is. */
     fun nameAt(position: Offset): String? = places.keys.firstOrNull { boundsOf(it)?.contains(position) == true }
@@ -536,7 +564,17 @@ private fun LazyListScope.peopleGrid(
                 val place = remember { CellPlace() }
                 SideEffect {
                     place.name = person.name
+                    place.rowKey = "row_$index"
                     if (contribution != null) cells?.register(person.name, place)
+                }
+                // A cell scrolled away is reused for another row, so where it stood no longer says
+                // where this person is.
+                DisposableEffect(person.name) {
+                    onDispose {
+                        place.name = null
+                        place.coordinates = null
+                        place.rowKey = null
+                    }
                 }
                 PersonCell(
                     person = person,
@@ -878,7 +916,65 @@ private class CardPlacement {
 
     /** Where the card is in the popup. */
     var bounds: Rect = Rect.Zero
+
+    /** Whether the side of the person the card stands on has been picked, once, as it opened. */
+    var placed = false
+
+    /** How tall the card can be, worked out once as it opened, so it keeps its size as the list scrolls. */
+    var maxHeight = 0
+
+    /** How far the list is to scroll to bring the whole card into view, once it has been placed. */
+    var scrollBy by mutableStateOf<Float?>(null)
 }
+
+/** How far a list can scroll back to its start and on to its end, in pixels. */
+private class ScrollRoom(val before: Float, val after: Float)
+
+/**
+ * How far the list can scroll either way, guessed for the rows not laid out from the size of the
+ * ones that are.
+ */
+private fun LazyListState.scrollRoom(): ScrollRoom {
+    val info = layoutInfo
+    val items = info.visibleItemsInfo
+    if (items.isEmpty()) return ScrollRoom(0f, 0f)
+    val rowSize = items.sumOf { it.size }.toFloat() / items.size + info.mainAxisItemSpacing
+    val first = items.first()
+    val last = items.last()
+    val before = if (canScrollBackward) (-first.offset).coerceAtLeast(0) + first.index * rowSize else 0f
+    val after = if (canScrollForward) {
+        (last.offset + last.size + info.afterContentPadding - info.viewportEndOffset).coerceAtLeast(0) +
+            (info.totalItemsCount - 1 - last.index) * rowSize
+    } else {
+        0f
+    }
+    return ScrollRoom(before, after)
+}
+
+/**
+ * Whether the card stands under the person rather than over them: under them if it fits there, over
+ * them if it fits there instead. A card fitting neither side goes where scrolling the list can bring
+ * all of it into view, the side with more room if both can, and under the person if neither can, where
+ * its top stays in view. A list near its start cannot scroll far enough to show a tall card over someone.
+ */
+private fun cardGoesBelow(spaceBelow: Float, spaceAbove: Float, height: Float, roomBelow: Float, roomAbove: Float): Boolean {
+    if (spaceBelow >= height) return true
+    if (spaceAbove >= height) return false
+    val fitsBelow = spaceBelow + roomBelow >= height
+    val fitsAbove = spaceAbove + roomAbove >= height
+    return if (fitsBelow && fitsAbove) spaceBelow >= spaceAbove else fitsBelow || !fitsAbove
+}
+
+/**
+ * How far to scroll the list to bring a card at [top] all into the room from [keptTop] to [keptBottom],
+ * or for one taller than that, until its top is at [keptTop]. Zero for a card in view.
+ */
+private fun cardScroll(below: Boolean, top: Float, height: Float, keptTop: Float, keptBottom: Float): Float =
+    if (below) {
+        minOf(top + height - keptBottom, top - keptTop).coerceAtLeast(0f)
+    } else {
+        -(keptTop - top).coerceAtLeast(0f)
+    }
 
 /** A rounded card with an arrow on its top or bottom edge, [arrowX] pixels from its left. */
 private data class ArrowCardShape(
@@ -922,22 +1018,33 @@ private data class ArrowCardShape(
  * Floating card of what [person] committed in the period shown: how many commits, the months of their
  * first and latest commit, a summary of the work and a link to their profile.
  *
- * It sits under the cell of the person at [anchor], in window coordinates, or over their picture if there
- * is more room there, kept [CardWindowMargin] from the window edges. It is shown in a popup over the whole
- * window, so a press beside the card goes to [onPressOutside], with where it was in the window, and never
- * reaches what is under it. Escape calls [onDismiss].
+ * It sits under the cell of the person at [anchor], in window coordinates, or over their picture, see
+ * [cardGoesBelow], kept [CardWindowMargin] from the window edges and under the top of the list at
+ * [listBounds]. The list scrolls to bring all of it into view, and the summary scrolls in a card taller
+ * than the list can make room for. It is shown in a popup over the whole window, so a press beside the
+ * card goes to [onPressOutside], with where it was in the window, and never reaches what is under it,
+ * while the mouse wheel still scrolls [listState], and the card moves with the person. Escape calls
+ * [onDismiss].
+ *
+ * @param anchor Where the cell of the person is, or null while it is scrolled away.
  */
 @Composable
 private fun ContributionCard(
     person: Person,
     contribution: Contribution,
-    anchor: Rect,
+    anchor: () -> Rect?,
+    listState: LazyListState,
+    listBounds: () -> Rect?,
     onPressOutside: (Offset) -> Unit,
     onDismiss: () -> Unit,
     onOpenProfile: () -> Unit,
     onOpenCommits: () -> Unit,
 ) {
     val placement = remember { CardPlacement() }
+    LaunchedEffect(placement) {
+        val distance = snapshotFlow { placement.scrollBy }.filterNotNull().first()
+        listState.animateScrollBy(distance)
+    }
     val currentOnPressOutside by rememberUpdatedState(onPressOutside)
     val opening = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
@@ -958,6 +1065,16 @@ private fun ContributionCard(
         },
     ) {
         var origin by remember { mutableStateOf(Offset.Zero) }
+        val currentOnDismiss by rememberUpdatedState(onDismiss)
+        // Closed once the list scrolls it out of view, or the person it points at with it.
+        LaunchedEffect(Unit) {
+            snapshotFlow { listState.layoutInfo }.collect {
+                val list = listBounds() ?: return@collect
+                val cell = anchor()
+                val card = placement.bounds
+                if (cell == null || (card != Rect.Zero && !card.translate(origin).overlaps(list))) currentOnDismiss()
+            }
+        }
         val cornerRadius = MorpheTheme.shapes.largeDp
         val shape = ArrowCardShape(
             cornerRadius = cornerRadius,
@@ -972,6 +1089,16 @@ private fun ContributionCard(
             modifier = Modifier
                 .fillMaxSize()
                 .onPlaced { origin = it.positionInWindow() }
+                // The list under the popup scrolls as it would without the card
+                .scrollable(
+                    state = listState,
+                    orientation = Orientation.Vertical,
+                    reverseDirection = ScrollableDefaults.reverseDirection(
+                        LocalLayoutDirection.current,
+                        Orientation.Vertical,
+                        reverseScrolling = false,
+                    ),
+                )
                 .pointerInput(Unit) {
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)
@@ -1043,30 +1170,61 @@ private fun ContributionCard(
             val windowWidth = constraints.maxWidth
             val windowHeight = constraints.maxHeight
 
-            val cell = anchor.translate(-origin)
+            // Placed again as the list scrolls, to move with the person
+            listState.firstVisibleItemIndex
+            listState.firstVisibleItemScrollOffset
+            val shownAt = anchor()
+            if (shownAt == null) {
+                placement.bounds = Rect.Zero
+                return@Layout layout(windowWidth, windowHeight) {}
+            }
+            val cell = shownAt.translate(-origin)
             val pictureTop = cell.top + PersonCellVerticalPadding.toPx()
-            val spaceBelow = windowHeight - margin - cell.bottom - gap
-            val spaceAbove = pictureTop - gap - margin
+            val keptTop = max(margin.toFloat(), (listBounds()?.top ?: 0f) - origin.y)
+            val keptBottom = (windowHeight - margin).toFloat()
+            val spaceBelow = keptBottom - cell.bottom - gap
+            val spaceAbove = pictureTop - gap - keptTop
 
-            // No taller than the room on the roomier side, where the summary scrolls instead, so that
-            // the card never has to be pushed over the person it points at.
             val width = minOf(CardMaxWidth.roundToPx(), windowWidth - 2 * margin).coerceAtLeast(0)
-            val card = measurables.single().measure(
-                Constraints(
-                    minWidth = width,
-                    maxWidth = width,
-                    maxHeight = (max(spaceBelow, spaceAbove) - arrowDepth).toInt().coerceAtLeast(0),
-                ),
+            val measurable = measurables.single()
+            if (!placement.placed) {
+                val room = listState.scrollRoom()
+                val below = cardGoesBelow(
+                    spaceBelow = spaceBelow,
+                    spaceAbove = spaceAbove,
+                    height = (measurable.maxIntrinsicHeight(width) + arrowDepth).toFloat(),
+                    roomBelow = room.after,
+                    roomAbove = room.before,
+                )
+                // No taller than scrolling the list can make room for, where the summary scrolls instead.
+                val reach = if (below) {
+                    spaceBelow + min(room.after, cell.bottom + gap - keptTop)
+                } else {
+                    spaceAbove + min(room.before, keptBottom - pictureTop + gap)
+                }
+                placement.below = below
+                placement.maxHeight = (min(reach, keptBottom - keptTop) - arrowDepth).toInt().coerceAtLeast(0)
+            }
+            val below = placement.below
+            val card = measurable.measure(
+                Constraints(minWidth = width, maxWidth = width, maxHeight = placement.maxHeight),
             )
-
-            val below = spaceBelow >= card.height + arrowDepth || spaceBelow >= spaceAbove
 
             val center = cell.center.x
             val left = (center - card.width / 2f).toInt()
                 .coerceIn(margin, max(margin, windowWidth - margin - card.width))
             val top = (if (below) cell.bottom + gap + arrowDepth else pictureTop - gap - arrowDepth - card.height)
                 .toInt()
-                .coerceIn(margin, max(margin, windowHeight - margin - card.height))
+            if (!placement.placed) {
+                placement.placed = true
+                placement.scrollBy = cardScroll(
+                    below = below,
+                    top = (top - if (below) arrowDepth else 0).toFloat(),
+                    height = (card.height + arrowDepth).toFloat(),
+                    keptTop = keptTop,
+                    keptBottom = keptBottom,
+                )
+            }
             val arrowX = (center - left).coerceIn(arrowInset.toFloat(), max(arrowInset, card.width - arrowInset).toFloat())
 
             if (placement.below != below) placement.below = below
