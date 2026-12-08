@@ -1062,6 +1062,9 @@
     <string name="supporters_become">Become a supporter</string>
     <string name="people_more">And %1$s more</string>
     <string name="people_unavailable">Could not load the list</string>
+    <string name="contributor_profile">GitHub profile</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
 
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Latest</string>
