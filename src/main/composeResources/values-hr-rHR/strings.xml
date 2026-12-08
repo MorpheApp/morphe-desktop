@@ -1029,6 +1029,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="supporters_become">Postani podržavatelj</string>
     <string name="people_more">I još %1$s</string>
     <string name="people_unavailable">Popis nije mogao biti učitan</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Najnovije</string>
     <string name="changelog_badge_prerelease">Pred-izdanje</string>

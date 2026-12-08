@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Homiylikka qo'shiling</string>
     <string name="people_more">Va yana %1$s kishi</string>
     <string name="people_unavailable">Ro'yxatni yuklab bo'lmadi</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Oxirgisi</string>
     <string name="changelog_badge_prerelease">Pre-reliz</string>

@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Dəstəkçi ol</string>
     <string name="people_more">Və daha %1$s</string>
     <string name="people_unavailable">Siyahını yükləmək olmadı</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Ən son</string>
     <string name="changelog_badge_prerelease">İlkin buraxılış</string>

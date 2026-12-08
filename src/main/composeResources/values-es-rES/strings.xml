@@ -1029,6 +1029,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="supporters_become">Convertirse en patrocinador</string>
     <string name="people_more">Y %1$s más</string>
     <string name="people_unavailable">No se ha podido cargar la lista</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Última</string>
     <string name="changelog_badge_prerelease">Prelanzamiento</string>

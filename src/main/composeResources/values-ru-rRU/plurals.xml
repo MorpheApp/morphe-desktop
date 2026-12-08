@@ -38,9 +38,9 @@
     </plurals>
     <plurals name="patch_selection_group_patch_count">
         <item quantity="one">%1$d патч</item>
-        <item quantity="few">%1$d патчей</item>
-        <item quantity="many">%1$d патчи</item>
-        <item quantity="other">%1$d патчи</item>
+        <item quantity="few">%1$d патча</item>
+        <item quantity="many">%1$d патчей</item>
+        <item quantity="other">%1$d патча</item>
     </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d карточка переопределяет это</item>
@@ -63,7 +63,7 @@
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d изменение</item>
         <item quantity="few">%1$d изменения</item>
-        <item quantity="many">%1$d изменения</item>
+        <item quantity="many">%1$d изменений</item>
         <item quantity="other">%1$d изменения</item>
     </plurals>
     <plurals name="changelog_days_ago">
@@ -82,13 +82,13 @@
         <item quantity="one">%1$d исправление</item>
         <item quantity="few">%1$d исправления</item>
         <item quantity="many">%1$d исправлений</item>
-        <item quantity="other">%1$d исправлений</item>
+        <item quantity="other">%1$d исправления</item>
     </plurals>
     <plurals name="changelog_performance_count">
         <item quantity="one">%1$d оптимизация</item>
         <item quantity="few">%1$d оптимизации</item>
         <item quantity="many">%1$d оптимизаций</item>
-        <item quantity="other">%1$d оптимизаций</item>
+        <item quantity="other">%1$d оптимизации</item>
     </plurals>
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d файл)</item>
@@ -103,22 +103,22 @@
         <item quantity="other">Всего: %1$s (%2$d файла)</item>
     </plurals>
     <plurals name="versions_newer_than">
-        <item quantity="one">%1$d релиз новее чем</item>
-        <item quantity="few">%1$d релиза новее чем</item>
-        <item quantity="many">%1$d релизов новее чем</item>
-        <item quantity="other">%1$d релизов новее чем</item>
+        <item quantity="one">%1$d релиз новее, чем</item>
+        <item quantity="few">%1$d релиза новее, чем</item>
+        <item quantity="many">%1$d релизов новее, чем</item>
+        <item quantity="other">%1$d релиза новее, чем</item>
     </plurals>
     <plurals name="versions_older_than">
-        <item quantity="one">%1$d релиз старее чем</item>
-        <item quantity="few">%1$d релиза старее чем</item>
-        <item quantity="many">%1$d релизов старее чем</item>
-        <item quantity="other">%1$d релизов старее чем</item>
+        <item quantity="one">%1$d релиз старее, чем</item>
+        <item quantity="few">%1$d релиза старее, чем</item>
+        <item quantity="many">%1$d релизов старее, чем</item>
+        <item quantity="other">%1$d релиза старее, чем</item>
     </plurals>
     <plurals name="versions_patch_count">
         <item quantity="one">%1$d патч</item>
-        <item quantity="few">%1$d патчей</item>
-        <item quantity="many">%1$d патчи</item>
-        <item quantity="other">%1$d патчи</item>
+        <item quantity="few">%1$d патча</item>
+        <item quantity="many">%1$d патчей</item>
+        <item quantity="other">%1$d патча</item>
     </plurals>
     <plurals name="versions_app_count">
         <item quantity="one">%1$d приложение</item>
@@ -127,10 +127,10 @@
         <item quantity="other">%1$d приложения</item>
     </plurals>
     <plurals name="versions_option_count">
-        <item quantity="one">%1$d опция</item>
-        <item quantity="few">%1$d опции</item>
-        <item quantity="many">%1$d опций</item>
-        <item quantity="other">%1$d опций</item>
+        <item quantity="one">%1$d параметр</item>
+        <item quantity="few">%1$d параметра</item>
+        <item quantity="many">%1$d параметров</item>
+        <item quantity="other">%1$d параметра</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">Готово %1$d из %2$d приложения</item>
@@ -140,9 +140,9 @@
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%1$d приложение в очереди</item>
-        <item quantity="few">%1$d прил. в очереди</item>
-        <item quantity="many">%1$d прил. в очереди</item>
-        <item quantity="other">%1$d прил. в очереди</item>
+        <item quantity="few">%1$d приложения в очереди</item>
+        <item quantity="many">%1$d приложений в очереди</item>
+        <item quantity="other">%1$d приложения в очереди</item>
     </plurals>
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d выбрано</item>
@@ -150,4 +150,5 @@
         <item quantity="many">%1$d выбрано</item>
         <item quantity="other">%1$d выбрано</item>
     </plurals>
+    <!-- Commits of a contributor in the period shown, the number already formatted -->
 </resources>

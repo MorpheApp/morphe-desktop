@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Bí i do thacadóir</string>
     <string name="people_more">Agus %1$s eile</string>
     <string name="people_unavailable">Níorbh fhéidir an liosta a luchtú</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Is déanaí</string>
     <string name="changelog_badge_prerelease">Réamh-eisiúint</string>

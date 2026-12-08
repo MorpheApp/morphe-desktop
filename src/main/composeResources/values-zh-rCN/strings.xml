@@ -1023,6 +1023,7 @@
     <string name="supporters_become">成为支持者</string>
     <string name="people_more">以及另外 %1$s 人</string>
     <string name="people_unavailable">无法加载列表</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">最新</string>
     <string name="changelog_badge_prerelease">预发布版本</string>

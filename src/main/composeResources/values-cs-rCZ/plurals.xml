@@ -150,4 +150,5 @@
         <item quantity="many">%1$d vybraných</item>
         <item quantity="other">%1$d vybraných</item>
     </plurals>
+    <!-- Commits of a contributor in the period shown, the number already formatted -->
 </resources>

@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Tule tukijaksi</string>
     <string name="people_more">Ja %1$s muuta</string>
     <string name="people_unavailable">Luetteloa ei voitu ladata</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Uusin</string>
     <string name="changelog_badge_prerelease">Esijulkaisu</string>

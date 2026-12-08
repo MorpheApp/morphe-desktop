@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Bli en supporter</string>
     <string name="people_more">Och %1$s till</string>
     <string name="people_unavailable">Kunde inte ladda listan</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Senaste</string>
     <string name="changelog_badge_prerelease">Förhandsversion</string>

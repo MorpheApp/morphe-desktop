@@ -1027,6 +1027,7 @@
     <string name="supporters_become">ببە بە پشتگیر</string>
     <string name="people_more">و %1$s کەسی تریش</string>
     <string name="people_unavailable">نەتوانرا لیستەکە باربکرێت</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">نوێترین</string>
     <string name="changelog_badge_prerelease">پێش بڵاوکردنەوە</string>

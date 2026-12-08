@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Word 'n ondersteuner</string>
     <string name="people_more">En %1$s meer</string>
     <string name="people_unavailable">Kon nie die lys laai nie</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Nuutste</string>
     <string name="changelog_badge_prerelease">Voor-vrystelling</string>

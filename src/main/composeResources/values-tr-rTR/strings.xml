@@ -1024,6 +1024,7 @@
     <string name="supporters_become">Destekçi olun</string>
     <string name="people_more">Ve %1$s daha</string>
     <string name="people_unavailable">Liste yüklenemedi</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">En son</string>
     <string name="changelog_badge_prerelease">Ön sürüm</string>

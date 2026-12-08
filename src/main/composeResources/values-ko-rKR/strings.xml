@@ -1023,6 +1023,7 @@
     <string name="supporters_become">후원자가 되어보세요</string>
     <string name="people_more">그 외 %1$s명 더</string>
     <string name="people_unavailable">목록을 불러올 수 없습니다</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">최신</string>
     <string name="changelog_badge_prerelease">Pre-release</string>

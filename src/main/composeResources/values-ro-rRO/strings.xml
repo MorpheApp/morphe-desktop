@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Devino un susținător</string>
     <string name="people_more">Și încă %1$s</string>
     <string name="people_unavailable">Lista nu a putut fi încărcată</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Ultima versiune</string>
     <string name="changelog_badge_prerelease">Pre-lansare</string>

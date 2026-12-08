@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Converteuse nun apoiador</string>
     <string name="people_more">E %1$s máis</string>
     <string name="people_unavailable">Non foi posible cargar a lista</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Última</string>
     <string name="changelog_badge_prerelease">Pre-lanzamento</string>
