@@ -384,7 +384,9 @@ class PeopleRepositoryTest {
         assertEquals("pt-BR", file("pt-BR"))
         assertEquals("pt-PT", file("pt-PT"))
         assertEquals("ne-NP", file("ne"))
-        assertEquals("ne-IN", file("ne-IN"))
+        assertEquals("ne-NP", file("ne-IN"))
+        // Not translated, as the model too often wrote another language.
+        assertNull(file("pa-IN"))
 
         // Current and obsolete codes.
         assertEquals("iw-IL", file("he-IL"))
