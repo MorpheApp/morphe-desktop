@@ -1023,6 +1023,7 @@
     <string name="supporters_become">समर्थक बना</string>
     <string name="people_more">आणि आणखी %1$s</string>
     <string name="people_unavailable">यादी लोड होऊ शकली नाही</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">नवीनतम</string>
     <string name="changelog_badge_prerelease">प्री-रिलीझ</string>

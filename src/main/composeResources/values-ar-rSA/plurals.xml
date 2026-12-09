@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <plurals name="home_header_sources_failed">
-        <item quantity="zero">%1$d مصدرًا فشل في التحميل. باستخدام المصادر التي تم تحميلها بنجاح</item>
-        <item quantity="one">%1$d مصدر تصحيح فشل في التحميل. باستخدام المصادر التي تم تحميلها بنجاح</item>
-        <item quantity="two">%1$d مصدري تصحيح فشلا في التحميل. باستخدام المصادر التي تم تحميلها بنجاح</item>
-        <item quantity="few">%1$d مصادر تصحيح فشلت في التحميل. باستخدام المصادر التي تم تحميلها بنجاح</item>
-        <item quantity="many">%1$d مصدرًا فشل في التحميل. باستخدام المصادر التي تم تحميلها بنجاح</item>
-        <item quantity="other">%1$d مصدرًا فشل في التحميل. باستخدام المصادر التي تم تحميلها بنجاح</item>
+        <item quantity="zero">%1$d مصدر تعديل فشل في التحميل. باستخدام المصادر التي تم تحميلها بنجاح</item>
+        <item quantity="one">%1$d مصدر تعديل فشل في التحميل. باستخدام المصادر التي تم تحميلها بنجاح</item>
+        <item quantity="two">%1$d مصدر تعديل فشل في التحميل. باستخدام المصادر التي تم تحميلها بنجاح</item>
+        <item quantity="few">%1$d مصدر تعديل فشل في التحميل. باستخدام المصادر التي تم تحميلها بنجاح</item>
+        <item quantity="many">%1$d مصدر تعديل فشل في التحميل. باستخدام المصادر التي تم تحميلها بنجاح</item>
+        <item quantity="other">%1$d مصدر تعديل فشل في التحميل. باستخدام المصادر التي تم تحميلها بنجاح</item>
     </plurals>
     <plurals name="home_banner_update_available">
-        <item quantity="zero">%1$d تطبيقًا مصححًا لديه تحديثات متاحة</item>
-        <item quantity="one">%1$d تطبيق مصحح لديه تحديث متاح</item>
-        <item quantity="two">%1$d تطبيقين مصححين لديهما تحديثات متاحة</item>
-        <item quantity="few">%1$d تطبيقات مصححة لديها تحديثات متاحة</item>
-        <item quantity="many">%1$d تطبيقًا مصححًا لديه تحديثات متاحة</item>
-        <item quantity="other">%1$d تطبيقًا مصححًا لديه تحديثات متاحة</item>
+        <item quantity="zero">%1$d تطبيقًا معدلًا لديه تحديثات متاحة</item>
+        <item quantity="one">%1$d تطبيق معدل لديه تحديث متاح</item>
+        <item quantity="two">%1$d تطبيقين معدلين لديهما تحديثات متاحة</item>
+        <item quantity="few">%1$d تطبيقات معدلة لديها تحديثات متاحة</item>
+        <item quantity="many">%1$d تطبيقًا معدلًا لديه تحديثات متاحة</item>
+        <item quantity="other">%1$d تطبيقًا معدلًا لديه تحديثات متاحة</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="zero">تم حفظ %1$d سطرًا إلى %2$s</item>
@@ -177,7 +177,7 @@
         <item quantity="other">%1$d خيار</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
-        <item quantity="zero">%1$d من %2$d تطبيقات جاهزة</item>
+        <item quantity="zero">%1$d من %2$d التطبيقات جاهزة</item>
         <item quantity="one">%1$d من %2$d تطبيق جاهز</item>
         <item quantity="two">%1$d من %2$d تطبيقين جاهزين</item>
         <item quantity="few">%1$d من %2$d تطبيقات جاهزة</item>
@@ -200,4 +200,5 @@
         <item quantity="many">تم تحديد %1$d</item>
         <item quantity="other">تم تحديد %1$d</item>
     </plurals>
+    <!-- Commits of a contributor in the period shown, the number already formatted -->
 </resources>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <plurals name="home_header_sources_failed">
-        <item quantity="one">Ekki tókst að hlaða %1$d plásturuppsprettu. Nota þær sem tókst að hlaða</item>
-        <item quantity="other">Ekki tókst að hlaða %1$d plásturuppsprettur. Nota þær sem tókst að hlaða</item>
+        <item quantity="one">Tókst ekki að hlaða %1$d plásturuppsprettu. Nota þær sem tókst að hlaða</item>
+        <item quantity="other">Hlaðjun á %1$d plásturuppsprettum mistókst. Nota þær sem tókst að hlaða</item>
     </plurals>
     <plurals name="home_banner_update_available">
         <item quantity="one">%1$d plástrað forrit er með uppfærslu í boði</item>
@@ -77,8 +77,8 @@
         <item quantity="other">%1$d útgáfur eldri en</item>
     </plurals>
     <plurals name="versions_patch_count">
-        <item quantity="one">%1$d plástur</item>
-        <item quantity="other">%1$d plástrar</item>
+        <item quantity="one">%1$d leiðrétting</item>
+        <item quantity="other">%1$d leiðréttingar</item>
     </plurals>
     <plurals name="versions_app_count">
         <item quantity="one">%1$d forrit</item>
@@ -89,15 +89,16 @@
         <item quantity="other">%1$d valkostir</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
-        <item quantity="one">%1$d af %2$d app tilbúin</item>
-        <item quantity="other">%1$d af %2$d apps tilbúin</item>
+        <item quantity="one">%1$d af %2$d forrit tilbúið</item>
+        <item quantity="other">%1$d af %2$d forrit tilbúin</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%1$d app í rað</item>
-        <item quantity="other">%1$d apps í rað</item>
+        <item quantity="one">%1$d forrit í rað</item>
+        <item quantity="other">%1$d forrit í rað</item>
     </plurals>
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d valin</item>
         <item quantity="other">%1$d valin</item>
     </plurals>
+    <!-- Commits of a contributor in the period shown, the number already formatted -->
 </resources>

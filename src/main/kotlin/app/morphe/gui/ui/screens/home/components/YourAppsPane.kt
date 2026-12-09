@@ -5,6 +5,20 @@
 
 package app.morphe.gui.ui.screens.home.components
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.semantics.Role
+import app.morphe.gui.ui.components.MorpheTooltip
+import app.morphe.gui.ui.components.handCursor
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -54,6 +68,8 @@ fun AppListFilterChips(
     allCount: Int,
     yourCount: Int,
     modifier: Modifier = Modifier,
+    pinned: AppListFilter = AppListFilter.ALL,
+    onPin: (AppListFilter) -> Unit = {},
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -62,17 +78,82 @@ fun AppListFilterChips(
     ) {
         val allLabel = stringResource(Res.string.home_filter_all_apps)
         val yourLabel = stringResource(Res.string.home_filter_your_apps)
-        MorpheChoiceChip(
+        PinnableFilterChip(
             text = if (allCount > 0) "$allLabel $allCount" else allLabel,
             active = filter == AppListFilter.ALL,
+            pinned = pinned == AppListFilter.ALL,
             onClick = { onSelect(AppListFilter.ALL) },
+            onPin = { onPin(AppListFilter.ALL) },
         )
-        MorpheChoiceChip(
+        PinnableFilterChip(
             text = if (yourCount > 0) "$yourLabel $yourCount" else yourLabel,
             active = filter == AppListFilter.YOURS,
+            pinned = pinned == AppListFilter.YOURS,
             onClick = { onSelect(AppListFilter.YOURS) },
+            onPin = { onPin(AppListFilter.YOURS) },
         )
     }
+}
+
+@Composable
+private fun PinnableFilterChip(
+    text: String,
+    active: Boolean,
+    pinned: Boolean,
+    onClick: () -> Unit,
+    onPin: () -> Unit,
+) {
+    val hover = remember { MutableInteractionSource() }
+    val hovered by hover.collectIsHoveredAsState()
+    val pinHover = remember { MutableInteractionSource() }
+    val pinHovered by pinHover.collectIsHoveredAsState()
+    val colors = MorpheTheme.colors
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val pinAlpha by animateFloatAsState(
+        when {
+            pinned -> 1f
+            pinHovered -> 0.9f
+            hovered -> 0.45f
+            else -> 0f
+        }
+    )
+    val pinTint = when {
+        pinned -> if (active) colors.primary else muted
+        pinHovered -> colors.primary
+        else -> muted
+    }
+    MorpheChoiceChip(
+        text = text,
+        active = active,
+        onClick = onClick,
+        modifier = Modifier.hoverable(hover),
+        trailingContent = {
+            MorpheTooltip(
+                text = stringResource(if (pinned) Res.string.home_filter_pinned_tooltip else Res.string.home_filter_pin_tooltip),
+                enabled = pinned || hovered,
+            ) {
+                Icon(
+                    MorpheIcons.PushPin,
+                    contentDescription = stringResource(Res.string.home_filter_pin_description, text),
+                    tint = pinTint,
+                    modifier = Modifier
+                        .size(14.dp)
+                        .alpha(pinAlpha)
+                        .rotate(if (pinned) 0f else 30f)
+                        .hoverable(pinHover)
+                        .then(
+                            if (pinned) Modifier
+                            else Modifier.handCursor().clickable(
+                                interactionSource = pinHover,
+                                indication = null,
+                                role = Role.Button,
+                                onClick = onPin,
+                            )
+                        ),
+                )
+            }
+        },
+    )
 }
 
 /** Banner notifying the user when updates are available for previously patched apps. */

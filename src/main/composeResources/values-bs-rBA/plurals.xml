@@ -125,4 +125,5 @@
         <item quantity="few">%1$d odabrano</item>
         <item quantity="other">%1$d odabrano</item>
     </plurals>
+    <!-- Commits of a contributor in the period shown, the number already formatted -->
 </resources>

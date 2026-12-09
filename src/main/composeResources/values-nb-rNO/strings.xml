@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Bli en støttespiller</string>
     <string name="people_more">Og %1$s til</string>
     <string name="people_unavailable">Kunne ikke laste listen</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Siste</string>
     <string name="changelog_badge_prerelease">Forhåndsversjon</string>

@@ -1,3 +1,10 @@
+# [2.7.0-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.6.4-dev.1...v2.7.0-dev.1) (2026-12-08)
+
+
+### Features
+
+* **Settings - Credits:** Add contributor popout menu summarizing their contributions to Morphe ([#487](https://github.com/MorpheApp/morphe-desktop/issues/487)) ([e50dd88](https://github.com/MorpheApp/morphe-desktop/commit/e50dd8880d174ba29b39d33d0fa4b7970782a4b4))
+
 ## [2.6.4-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.6.3...v2.6.4-dev.1) (2026-12-05)
 
 

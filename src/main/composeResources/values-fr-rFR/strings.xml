@@ -489,7 +489,7 @@
     <string name="batch_patch_action_retry_unfinished">Réessayer les non terminés</string>
     <string name="batch_patch_action_install_all">Tout installer (%1$d)</string>
     <string name="batch_patch_action_installing_progress">Installation %1$d sur %2$d…</string>
-    <string name="batch_patch_action_attach_apk">Joindre l’APK</string>
+    <string name="batch_patch_action_attach_apk">Joindre l'APK</string>
     <string name="batch_patch_action_download_apk">Télécharger l'APK</string>
     <string name="batch_patch_action_edit_patches">Modifier les patchs</string>
     <string name="batch_patch_action_choose_source">Source</string>
@@ -1025,6 +1025,7 @@
     <string name="supporters_become">Devenir un donateur</string>
     <string name="people_more">Et %1$s autres</string>
     <string name="people_unavailable">Impossible de charger la liste</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Dernière</string>
     <string name="changelog_badge_prerelease">Préversion</string>

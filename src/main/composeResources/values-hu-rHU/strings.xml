@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Legyen Ön is támogató</string>
     <string name="people_more">És további %1$s</string>
     <string name="people_unavailable">A lista nem tölthető be</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Legfrissebb</string>
     <string name="changelog_badge_prerelease">Előzetes kiadás</string>

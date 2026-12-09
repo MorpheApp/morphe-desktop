@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <plurals name="home_header_sources_failed">
-        <item quantity="other">%1$d 個修補程式來源載入失敗。使用已成功載入的來源</item>
+        <item quantity="other">%1$d 個修補來源無法載入，已改用成功載入的來源</item>
     </plurals>
     <plurals name="home_banner_update_available">
         <item quantity="other">%1$d 個已修補應用程式有可用的更新</item>
@@ -22,13 +22,13 @@
         <item quantity="other">%1$d 個修補程式</item>
     </plurals>
     <plurals name="settings_app_cards_override_count">
-        <item quantity="other">%1$d 張卡片覆寫此設定</item>
+        <item quantity="other">%1$d 張卡片已個別自訂</item>
     </plurals>
     <plurals name="home_detail_download_bundles">
-        <item quantity="other">下載 %1$d 個套件</item>
+        <item quantity="other">下載 %1$d 個修補程式集</item>
     </plurals>
     <plurals name="patching_graph_cpu_cores_detail">
-        <item quantity="other">%1$d個核心</item>
+        <item quantity="other">%1$d 個核心</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="other">%1$d 個變更</item>
@@ -37,25 +37,25 @@
         <item quantity="other">%1$d 天前</item>
     </plurals>
     <plurals name="changelog_feature_count">
-        <item quantity="other">%1$d 項功能</item>
+        <item quantity="other">%1$d 項新功能</item>
     </plurals>
     <plurals name="changelog_fix_count">
-        <item quantity="other">%1$d 項修復</item>
+        <item quantity="other">%1$d 項修正</item>
     </plurals>
     <plurals name="changelog_performance_count">
         <item quantity="other">%1$d 項最佳化</item>
     </plurals>
     <plurals name="settings_cache_category_summary">
-        <item quantity="other">%1$s (%2$d 個檔案)</item>
+        <item quantity="other">%1$s（%2$d 個檔案）</item>
     </plurals>
     <plurals name="settings_cache_clear_all_summary">
-        <item quantity="other">總計：%1$s (%2$d 個檔案)</item>
+        <item quantity="other">總計：%1$s（%2$d 個檔案）</item>
     </plurals>
     <plurals name="versions_newer_than">
-        <item quantity="other">比...更新的 %1$d 個版本</item>
+        <item quantity="other">%1$d 個發行版本晚於</item>
     </plurals>
     <plurals name="versions_older_than">
-        <item quantity="other">比...更舊的 %1$d 個版本</item>
+        <item quantity="other">%1$d 個發行版本早於</item>
     </plurals>
     <plurals name="versions_patch_count">
         <item quantity="other">%1$d 個修補程式</item>
@@ -67,7 +67,7 @@
         <item quantity="other">%1$d 個選項</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
-        <item quantity="other">%2$d 個應用程式中已有 %1$d 個準備就緒</item>
+        <item quantity="other">已就緒 %1$d 個，共 %2$d 個</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="other">%1$d 個應用程式已在佇列中</item>
@@ -75,4 +75,5 @@
     <plurals name="batch_selected_count">
         <item quantity="other">已選取 %1$d</item>
     </plurals>
+    <!-- Commits of a contributor in the period shown, the number already formatted -->
 </resources>

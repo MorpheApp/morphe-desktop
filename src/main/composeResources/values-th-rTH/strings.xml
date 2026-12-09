@@ -312,7 +312,7 @@
     <string name="patch_selection_title">เลือกแพตช์</string>
     <string name="patch_selection_cmd_preview">ตัวอย่างคำสั่ง</string>
     <string name="patch_selection_root_mode_description">โหมดการเมานต์รูท</string>
-    <string name="patch_selection_lock_unavailable">ไม่พร้อมใช้งานสำหรับการ mount root</string>
+    <string name="patch_selection_lock_unavailable">ไม่พร้อมใช้งานสำหรับการเมานต์แบบรูท</string>
     <string name="patch_selection_continue_on_error_tooltip">แพตช์ต่อไปแม้ว่าแพตช์หนึ่งจะล้มเหลว</string>
     <string name="patch_selection_continue_on_error_description">ดำเนินการต่อเมื่อมีข้อผิดพลาด</string>
     <string name="patch_selection_no_patches_found">ไม่พบแพตช์</string>
@@ -440,8 +440,8 @@
     <string name="result_adb_unmounting_on_device">กำลังยกเลิกการเมานต์จาก %1$s…</string>
     <string name="result_adb_root_not_detected">ไม่พบการเข้าถึง Root บน %1$s โปรดตรวจสอบให้แน่ใจว่าได้ติดตั้ง Magisk/KernelSU/APatch และอนุญาตสิทธิ์ su แล้ว</string>
     <string name="result_adb_stock_app_not_installed">ไม่ได้ติดตั้งแอปมาตรฐาน %1$s บน %2$s โปรดติดตั้งแอปอย่างเป็นทางการก่อนเมานต์</string>
-    <string name="result_adb_mount_version_mismatch">แอป Stock บน %3$s คือ v%1$s แต่ patched APK คือ v%2$s การทำ Root mount จำเป็นต้องมีเวอร์ชันที่ตรงกัน</string>
-    <string name="result_adb_mount_abi_mismatch">อุปกรณ์ %3$s คือ %1$s แต่ APK มีเพียง [%2$s] ไลบรารี Native จะไม่สามารถโหลดได้</string>
+    <string name="result_adb_mount_version_mismatch">แอป Stock บน %3$s คือ v%1$s แต่ patched APK คือ v%2$s การเมานต์แบบรูทจำเป็นต้องมีเวอร์ชันที่ตรงกัน</string>
+    <string name="result_adb_mount_abi_mismatch">อุปกรณ์ %3$s คือ %1$s แต่ APK มีเพียง [%2$s] ไลบรารีแบบเนทีฟจะไม่สามารถโหลดได้</string>
     <string name="result_link_default_restored">คืนค่าการจัดการลิงก์เริ่มต้นแล้ว</string>
     <string name="result_link_routed_stock_disabled">ลิงก์ถูกส่งไปยังแอปที่แพตช์แล้ว ปิดแอปเดิม</string>
     <string name="result_adb_not_found_hint">ไม่พบ ADB ติดตั้ง Android SDK Platform Tools เพื่อเปิดใช้การติดตั้งโดยตรง</string>
@@ -473,9 +473,9 @@
     <string name="batch_patch_policy_install_title">ติดตั้งเมื่อเสร็จสิ้น</string>
     <string name="batch_patch_policy_install_desc">ติดตั้งแอปที่ถูกแพตช์ลงในอุปกรณ์ ADB ที่เลือกโดยอัตโนมัติเมื่อการแพตช์เสร็จสมบูรณ์</string>
     <string name="batch_patch_policy_mount_title">เมานต์เมื่อเสร็จสิ้น</string>
-    <string name="batch_patch_policy_mount_desc">ทำการ root-mount แอปที่แพตช์แล้วบนอุปกรณ์ ADB ที่เลือกโดยอัตโนมัติเมื่อการแพตช์เสร็จสมบูรณ์</string>
-    <string name="batch_patch_policy_mixed_title">ติดตั้ง &amp; mount เมื่อเสร็จสิ้น</string>
-    <string name="batch_patch_policy_mixed_desc">ติดตั้งหรือ root-mount แอปที่แพตช์แล้วบนอุปกรณ์ ADB ที่เลือกโดยอัตโนมัติเมื่อการแพตช์เสร็จสมบูรณ์</string>
+    <string name="batch_patch_policy_mount_desc">ทำการเมานต์รูทแอปที่แพตช์แล้วบนอุปกรณ์ ADB ที่เลือกโดยอัตโนมัติเมื่อการแพตช์เสร็จสมบูรณ์</string>
+    <string name="batch_patch_policy_mixed_title">ติดตั้ง &amp; เมานต์เมื่อเสร็จสิ้น</string>
+    <string name="batch_patch_policy_mixed_desc">ติดตั้งหรือเมานต์รูทแอปที่แพตช์แล้วบนอุปกรณ์ ADB ที่เลือกโดยอัตโนมัติเมื่อการแพตช์เสร็จสมบูรณ์</string>
     <string name="batch_patch_policy_target_device">อุปกรณ์เป้าหมาย: %1$s</string>
     <string name="batch_patch_multi_source_warning_title">รวมแหล่งที่มาแพตช์หลายแหล่ง</string>
     <string name="batch_patch_multi_source_warning">บางแอปในคิวมีการรวมแพตช์จากแหล่งที่มาที่เปิดใช้งานหลายแหล่ง โปรดตรวจสอบการเลือกของแต่ละแอปหากเกิดข้อขัดแย้งที่ไม่คาดคิด</string>
@@ -1023,6 +1023,7 @@
     <string name="supporters_become">ร่วมเป็นผู้สนับสนุน</string>
     <string name="people_more">และอีก %1$s คน</string>
     <string name="people_unavailable">ไม่สามารถโหลดรายการได้</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">ล่าสุด</string>
     <string name="changelog_badge_prerelease">รุ่นก่อนปล่อยตัวจริง</string>

@@ -1023,6 +1023,7 @@
     <string name="supporters_become">ደጋፊ ይሁኑ</string>
     <string name="people_more">እና %1$s ተጨማሪ</string>
     <string name="people_unavailable">ዝርዝሩን መጫን አልተቻለም</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">የቅርብ ጊዜ</string>
     <string name="changelog_badge_prerelease">ቅድመ-ምርት</string>

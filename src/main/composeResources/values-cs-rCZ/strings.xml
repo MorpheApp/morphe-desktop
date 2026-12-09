@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Staňte se podporovatelem</string>
     <string name="people_more">A dalších %1$s</string>
     <string name="people_unavailable">Seznam se nepodařilo načíst</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Nejnovější</string>
     <string name="changelog_badge_prerelease">Předvydání</string>

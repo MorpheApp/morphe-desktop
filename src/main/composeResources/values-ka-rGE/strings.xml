@@ -1023,6 +1023,7 @@
     <string name="supporters_become">გახდით მხარდამჭერი</string>
     <string name="people_more">და კიდევ %1$s</string>
     <string name="people_unavailable">სია ვერ ჩაიტვირთა</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">უახლესი</string>
     <string name="changelog_badge_prerelease">წინასწარი ვერსია</string>

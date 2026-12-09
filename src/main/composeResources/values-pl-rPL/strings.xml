@@ -1024,6 +1024,7 @@
     <string name="supporters_become">Zostań wspierającym</string>
     <string name="people_more">Oraz %1$s więcej</string>
     <string name="people_unavailable">Nie udało się wczytać listy</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Najnowsza</string>
     <string name="changelog_badge_prerelease">Przedpremierowa</string>

@@ -270,9 +270,11 @@ open class ConfigRepository {
     }
 
     /** Adds a new patch source to the configuration. */
-    suspend fun addPatchSource(source: PatchSource) {
+    suspend fun addPatchSource(source: PatchSource, index: Int? = null) {
         val current = loadConfig()
-        val updated = current.copy(patchSource = current.patchSource + source)
+        val list = current.patchSource.toMutableList()
+        list.add((index ?: list.size).coerceIn(0, list.size), source)
+        val updated = current.copy(patchSource = list)
         saveConfig(updated)
     }
 

@@ -100,4 +100,5 @@
         <item quantity="one">%1$d сонгосон</item>
         <item quantity="other">%1$d сонгосон</item>
     </plurals>
+    <!-- Commits of a contributor in the period shown, the number already formatted -->
 </resources>

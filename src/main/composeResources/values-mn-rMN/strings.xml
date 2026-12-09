@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Дэмжигч болох</string>
     <string name="people_more">Бас %1$s хүн</string>
     <string name="people_unavailable">Жагсаалтыг ачаалж чадсангүй</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Хамгийн сүүлийн</string>
     <string name="changelog_badge_prerelease">Урьдчилсан хувилбар</string>

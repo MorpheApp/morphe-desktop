@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Постани подржаваоц</string>
     <string name="people_more">И још %1$s</string>
     <string name="people_unavailable">Листа није могућа за учитавање</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Најновије</string>
     <string name="changelog_badge_prerelease">Пре-релизација</string>

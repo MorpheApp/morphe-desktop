@@ -43,6 +43,7 @@
     <!-- Settings - Runtime Logs -->
     <!-- Settings - GitHub PAT -->
     <!-- App Info Dialog -->
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <!-- Navigation Pill -->
     <string name="nav_settings">ការកំណត់</string>
