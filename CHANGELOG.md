@@ -1,3 +1,15 @@
+# [2.7.0-dev.2](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.0-dev.1...v2.7.0-dev.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* Load codeberg and community patch sources reliably ([#486](https://github.com/MorpheApp/morphe-desktop/issues/486)) ([068ff9a](https://github.com/MorpheApp/morphe-desktop/commit/068ff9aaeeca1d6ae0e4cf404c4a805989a28198))
+
+
+### Features
+
+* Redesign add/edit source dialog + per source refresh + pinnable home tabs ([#477](https://github.com/MorpheApp/morphe-desktop/issues/477)) ([ae4703c](https://github.com/MorpheApp/morphe-desktop/commit/ae4703c4709d6da17f83cea9371b6f9ee79bd1ff))
+
 # [2.7.0-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.6.4-dev.1...v2.7.0-dev.1) (2026-12-08)
 
 
