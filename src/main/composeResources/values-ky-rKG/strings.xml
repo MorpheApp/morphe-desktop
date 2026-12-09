@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Бардык тиркемелер</string>
     <string name="home_filter_your_apps">Сиздин тиркемелер</string>
+    <string name="home_filter_pin_tooltip">Башкы бетти ушул вкладкада ачуу</string>
+    <string name="home_filter_pinned_tooltip">Башкы бет ушул вкладкада ачылат</string>
+    <string name="home_filter_pin_description">Башкы бетти %1$s жерден ачуу</string>
     <string name="home_banner_view">Көрүү</string>
     <string name="home_your_apps_install_ready">Орнотууга даяр</string>
     <string name="home_action_install_to_device">Түзмөктө орнотуу</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Pull request булактарын жүктөө үчүн GitHub PAT талап кылынат</string>
     <string name="source_error_pr_no_artifact">Pull request үчүн artefact-тер табылган жок</string>
     <string name="source_error_patcher_incompatible">Бул булак %1$s патчери үчүн жасалган, бирок Morphe %2$s версиясы %3$s патчерин камтыйт. Колдонуу үчүн Morphe программасын жаңылаңыз</string>
+    <string name="source_error_bundle_linkage">Бул булак Morphe %1$s менен иштебейт: %2$s жүктөлгөн жок. Авторго аны жаңыртуу керек болушу мүмкүн</string>
     <string name="version_label_local">Жергиликтүү</string>
     <string name="add_source">Булак кошуу</string>
     <string name="source_sheet_title">Патч булактары</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Артыкчылыкты белгилөө үчүн булактарды сүйрөңүз. Эки булак бир эле патчты камтыса, кичинекей сандар артыкчылыкка ээ болот</string>
     <string name="sources_page_reloading">Булактар кайра жүктөлүүдө…</string>
     <string name="source_card_version">Версия</string>
+    <string name="source_card_refresh_tooltip">Кайра текшерүү</string>
+    <string name="source_card_refresh_description">%1$s кайра текшерүү</string>
     <string name="source_card_pull_request">Pull-запрос</string>
     <string name="source_card_pinned">Бекитилген</string>
     <string name="source_card_pinned_tip">Бардык версияларда бекитилген</string>
@@ -745,6 +751,7 @@
     <string name="patch_source_dialog_picker_select_file">.mpp файлын тандаңыз</string>
     <string name="patch_source_dialog_picker_select_folder">Папканы тандаңыз (эң акыркы .mpp колдонулат)</string>
     <string name="patch_source_dialog_folder_hint">Ичиндеги эң жаңы .mpp файлын дайыма жүктөө үчүн папканы тандаңыз - бул патчтарды кайра түзүүдө ыңгайлуу</string>
+    <string name="patch_source_dialog_crumb">Булактар</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB өчүрүлгөн</string>
     <string name="device_indicator_checking">Текшерилүүдө…</string>
@@ -1023,7 +1030,9 @@
     <string name="supporters_become">Колдоочу болуңуз</string>
     <string name="people_more">Жана дагы %1$s адам</string>
     <string name="people_unavailable">Тизмени жүктөө мүмкүн болгон жок</string>
+    <string name="contributor_profile">GitHub профили</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Акыркы</string>
     <string name="changelog_badge_prerelease">Пре-релиз</string>

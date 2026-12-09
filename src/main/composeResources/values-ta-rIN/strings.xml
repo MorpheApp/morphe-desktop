@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">அனைத்து செயலிகள்</string>
     <string name="home_filter_your_apps">உங்கள் செயலிகள்</string>
+    <string name="home_filter_pin_tooltip">இந்த டேபில் முகப்புப் பக்கத்தைத் திறக்கவும்</string>
+    <string name="home_filter_pinned_tooltip">முகப்புப் பக்கம் இந்த டேபில் திறக்கும்</string>
+    <string name="home_filter_pin_description">%1$s-இல் முகப்புப் பக்கத்தைத் திறக்கவும்</string>
     <string name="home_banner_view">காண்</string>
     <string name="home_your_apps_install_ready">நிறுவத் தயார்</string>
     <string name="home_action_install_to_device">சாதனத்தில் நிறுவு</string>
@@ -612,6 +615,7 @@
     <string name="source_error_github_pat_required">புல் ரிக்வெஸ்ட் மூலங்களை பதிவிறக்க GitHub PAT தேவை</string>
     <string name="source_error_pr_no_artifact">புல் ரிக்வெஸ்ட்டிற்கு எந்த ஆர்டிஃபாக்ட்களும் கண்டறியப்படவில்லை</string>
     <string name="source_error_patcher_incompatible">இந்த மூல ஆதாரம் பேட்சர் %1$s க்காக உருவாக்கப்பட்டது, ஆனால் Morphe %2$s இல் பேட்சர் %3$s உள்ளது. இதைப் பயன்படுத்த Morphe-ஐப் புதுப்பிக்கவும்</string>
+    <string name="source_error_bundle_linkage">இந்த ஆதாரம் Morphe %1$s உடன் வேலை செய்யவில்லை: இதால் %2$s-ஐ ஏற்ற முடியவில்லை. இதன் ஆசிரியருக்கு இதை மேம்படுத்த வேண்டியிருக்கலாம்</string>
     <string name="version_label_local">உள்ளூர்</string>
     <string name="add_source">மூலத்தைச் சேர்க்கவும்</string>
     <string name="source_sheet_title">பேட்ச் மூலங்கள்</string>
@@ -629,6 +633,8 @@
     <string name="sources_page_priority_hint">முன்னுரிமையை நிர்ணயிக்க மூலங்களை இழுக்கவும். இரண்டு மூலங்களில் ஒரே பேட்ச் இருக்கும்போது குறைந்த எண்கள் முன்னுரிமை பெறும்</string>
     <string name="sources_page_reloading">மூலங்கள் மீண்டும் ஏற்றப்படுகின்றன…</string>
     <string name="source_card_version">பதிப்பு</string>
+    <string name="source_card_refresh_tooltip">மீண்டும் சரிபார்க்கவும்</string>
+    <string name="source_card_refresh_description">%1$s-ஐ மீண்டும் சரிபார்க்கவும்</string>
     <string name="source_card_pull_request">புல் ரிக்வெஸ்ட்</string>
     <string name="source_card_pinned">பின் செய்யப்பட்டவை</string>
     <string name="source_card_pinned_tip">அனைத்து பதிப்புகளிலும் பின் செய்யப்பட்டது</string>
@@ -744,6 +750,41 @@
     <string name="patch_source_dialog_picker_select_file">.mpp கோப்பினைத் தேர்ந்தெடுக்கவும்</string>
     <string name="patch_source_dialog_picker_select_folder">ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும் (புதிய .mpp பயன்படுத்தப்படுகிறது)</string>
     <string name="patch_source_dialog_folder_hint">அதனுள் இருக்கும் சமீபத்திய .mpp கோப்பை எப்போதும் ஏற்ற ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும் - பேட்ச்களை மீண்டும் உருவாக்கும் போது இது பயனுள்ளதாக இருக்கும்</string>
+    <string name="patch_source_dialog_crumb">மூலங்கள்</string>
+    <string name="patch_source_dialog_crumb_new">புதிய</string>
+    <string name="patch_source_dialog_field_placeholder">ஒரு இணைப்பை, அல்லது உரிமையாளர்/ரிப்போவை ஒட்டவும்</string>
+    <string name="patch_source_dialog_paste">ஒட்டவும்</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">புல் ரிக்வெஸ்ட்</string>
+    <string name="patch_source_dialog_kind_json">JSON பண்டில்</string>
+    <string name="patch_source_dialog_kind_file">.mpp கோப்பு</string>
+    <string name="patch_source_dialog_via_deep_link">Morphe இணைப்பிலிருந்து</string>
+    <string name="patch_source_dialog_via_bare">உரிமையாளர்/ரிப்போ, GitHub ஆகப் படிக்கப்படும்</string>
+    <string name="patch_source_dialog_via_dev_branch">dev கிளை, Pre-release-இல் தொடங்குகிறது</string>
+    <string name="patch_source_dialog_via_main_branch">main கிளை, Stable-இல் தொடங்குகிறது</string>
+    <string name="patch_source_dialog_via_release">Release %1$s இணைப்பு, முழு களஞ்சியத்தையும் சேர்த்து அதன் சமீபத்திய வெளியீட்டைப் பின்பற்றுகிறது</string>
+    <string name="patch_source_dialog_via_dev_bundle">dev-இல் உள்ள Bundle கோப்பு, Pre-release-இல் தொடங்குகிறது</string>
+    <string name="patch_source_dialog_via_main_bundle">main-இல் உள்ள Bundle கோப்பு</string>
+    <string name="patch_source_dialog_via_other_bundle">%1$s-இல் உள்ள Bundle கோப்பு, எப்போதும் இந்தக் கிளையை ஏற்றும்</string>
+    <string name="patch_source_dialog_priority_tooltip">முன்னுரிமை. எண்ணை உள்ளிடவும் அல்லது ⌥← / ⌥→ ஐப் பயன்படுத்தவும்</string>
+    <string name="patch_source_dialog_priority_up">மேலே நகர்த்து</string>
+    <string name="patch_source_dialog_priority_down">கீழே நகர்த்து</string>
+    <string name="patch_source_dialog_move_to">#%1$d-க்கு நகர்த்து, %2$s-க்கு முன்னதாக</string>
+    <string name="patch_source_dialog_new_tag">புதியது</string>
+    <string name="patch_source_dialog_prerelease_warning">Pre-release உருவாக்கங்கள் நிலையற்றதாக இருக்கலாம் அல்லது பேட்ச்சிங்கை பாதிக்கலாம்</string>
+    <string name="patch_source_dialog_no_mpp">.mpp எதுவும் காணப்படவில்லை</string>
+    <string name="patch_source_dialog_no_releases">இன்னும் வெளியீடுகள் எதுவும் இல்லை</string>
+    <string name="patch_source_dialog_unreachable">அதை தொடர்பு கொள்ள முடியவில்லை</string>
+    <string name="patch_source_dialog_ghost_hint">ஒரு இணைப்பை ஒட்டவும் அல்லது .mpp கோப்பை இழுத்து விடவும்</string>
+    <string name="patch_source_dialog_already_added">ஏற்கனவே உங்கள் ஆதாரங்களில் உள்ளது</string>
+    <string name="patch_source_dialog_position_of">%2$d இல் #%1$d</string>
+    <string name="patch_source_dialog_duplicate_body">இந்த ஆதாரத்தைப் போலவே அதே களஞ்சியமாகும், எனவே அதை மீண்டும் சேர்ப்பது எந்த மாற்றத்தையும் ஏற்படுத்தாது</string>
+    <string name="patch_source_dialog_duplicate_channel">ஒரே களஞ்சியம், தற்போது %1$s இல் உள்ளது. அதற்கு பதிலாக அதன் சேனலை நீங்கள் மாற்றலாம்</string>
+    <string name="patch_source_dialog_show">#%1$d ஐக் காட்டு</string>
+    <string name="patch_source_dialog_switch">#%1$d ஐ %2$s க்கு மாற்றவும்</string>
+    <string name="patch_source_dialog_pr_of">%1$s-ன் ஒரு புல் ரிக்வெஸ்ட் (#%2$d). இரண்டிலும் ஒரே பேட்ச் இருக்கும்போது, பட்டியலில் மேலே உள்ளதே வெற்றி பெறும்</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB ஆஃப்</string>
     <string name="device_indicator_checking">சரிபார்க்கப்படுகிறது…</string>
@@ -1022,7 +1063,9 @@
     <string name="supporters_become">ஆதரவாளராகுங்கள்</string>
     <string name="people_more">மற்றும் மேலும் %1$s பேர்</string>
     <string name="people_unavailable">பட்டியலை ஏற்ற முடியவில்லை</string>
+    <string name="contributor_profile">GitHub சுயவிவரம்</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">சமீபத்தியது</string>
     <string name="changelog_badge_prerelease">முன்-வெளியீடு</string>

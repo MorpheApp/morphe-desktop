@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">모든 앱</string>
     <string name="home_filter_your_apps">내 앱</string>
+    <string name="home_filter_pin_tooltip">이 탭에서 홈 열기</string>
+    <string name="home_filter_pinned_tooltip">홈이 이 탭에서 열립니다</string>
+    <string name="home_filter_pin_description">%1$s에서 홈 열기</string>
     <string name="home_banner_view">보기</string>
     <string name="home_your_apps_install_ready">설치 준비 완료</string>
     <string name="home_action_install_to_device">기기에 설치</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Pull requests 소스를 다운로드하려면 GitHub PAT가 필요합니다</string>
     <string name="source_error_pr_no_artifact">Pull request에 대한 아티팩트를 찾을 수 없습니다</string>
     <string name="source_error_patcher_incompatible">이 소스는 패처 %1$s용으로 빌드되었지만, Morphe %2$s에는 패처 %3$s가 포함되어 있습니다. 이를 사용하려면 Morphe를 업데이트하세요</string>
+    <string name="source_error_bundle_linkage">이 소스는 Morphe %1$s와 작동하지 않습니다: %2$s를 로드할 수 없었습니다. 작성자의 업데이트가 필요할 수 있습니다</string>
     <string name="version_label_local">로컬</string>
     <string name="add_source">소스 추가</string>
     <string name="source_sheet_title">패치 소스</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">소스를 드래그하여 우선순위를 설정하세요. 두 소스에 동일한 패치가 포함된 경우 숫자가 낮을수록 우선순위가 높습니다</string>
     <string name="sources_page_reloading">소스를 다시 불러오는 중…</string>
     <string name="source_card_version">버전</string>
+    <string name="source_card_refresh_tooltip">다시 확인</string>
+    <string name="source_card_refresh_description">%1$s 다시 확인</string>
     <string name="source_card_pull_request">풀 리퀘스트</string>
     <string name="source_card_pinned">고정됨</string>
     <string name="source_card_pinned_tip">모든 버전에서 고정됨</string>
@@ -745,6 +751,14 @@
     <string name="patch_source_dialog_picker_select_file">.mpp 파일 선택</string>
     <string name="patch_source_dialog_picker_select_folder">폴더 선택(최신 .mpp 사용)</string>
     <string name="patch_source_dialog_folder_hint">항상 해당 폴더 안의 최신 .mpp를 불러오도록 폴더를 선택하세요. 패치를 다시 빌드할 때 유용합니다</string>
+    <string name="patch_source_dialog_crumb">소스</string>
+    <string name="patch_source_dialog_crumb_new">신규</string>
+    <string name="patch_source_dialog_paste">붙여넣기</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_priority_up">위로 이동</string>
+    <string name="patch_source_dialog_priority_down">아래로 이동</string>
+    <string name="patch_source_dialog_new_tag">신규</string>
+    <string name="patch_source_dialog_position_of">#%2$d 중 %1$d</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB 꺼짐</string>
     <string name="device_indicator_checking">확인 중…</string>
@@ -1023,7 +1037,9 @@
     <string name="supporters_become">후원자가 되어보세요</string>
     <string name="people_more">그 외 %1$s명 더</string>
     <string name="people_unavailable">목록을 불러올 수 없습니다</string>
+    <string name="contributor_profile">GitHub 프로필</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">최신</string>
     <string name="changelog_badge_prerelease">Pre-release</string>

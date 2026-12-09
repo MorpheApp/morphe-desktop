@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Semua aplikasi</string>
     <string name="home_filter_your_apps">Aplikasi Anda</string>
+    <string name="home_filter_pin_tooltip">Buka Beranda di tab ini</string>
+    <string name="home_filter_pinned_tooltip">Beranda terbuka di tab ini</string>
+    <string name="home_filter_pin_description">Buka Beranda di %1$s</string>
     <string name="home_banner_view">Lihat</string>
     <string name="home_your_apps_install_ready">Siap dipasang</string>
     <string name="home_action_install_to_device">Pasang ke perangkat</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">PAT GitHub diperlukan untuk mengunduh sumber pull request</string>
     <string name="source_error_pr_no_artifact">Tidak ada artefak yang ditemukan untuk pull request</string>
     <string name="source_error_patcher_incompatible">Sumber ini dibuat untuk penambal %1$s, tetapi Morphe %2$s menyertakan penambal %3$s. Perbarui Morphe untuk menggunakannya</string>
+    <string name="source_error_bundle_linkage">Sumber ini tidak berfungsi dengan Morphe %1$s: tidak dapat memuat %2$s. Penulisnya mungkin perlu memperbaruinya</string>
     <string name="version_label_local">Lokal</string>
     <string name="add_source">Tambahkan sumber</string>
     <string name="source_sheet_title">Sumber tambalan</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Seret sumber untuk mengatur prioritas. Angka yang lebih rendah diprioritaskan jika dua sumber menyertakan tambalan yang sama</string>
     <string name="sources_page_reloading">Memuat ulang sumber…</string>
     <string name="source_card_version">Versi</string>
+    <string name="source_card_refresh_tooltip">Periksa lagi</string>
+    <string name="source_card_refresh_description">Periksa %1$s lagi</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Disematkan</string>
     <string name="source_card_pinned_tip">Disematkan di Semua versi</string>
@@ -745,6 +751,8 @@
     <string name="patch_source_dialog_picker_select_file">Pilih berkas .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Pilih folder (.mpp terbaru digunakan)</string>
     <string name="patch_source_dialog_folder_hint">Pilih folder untuk selalu memuat .mpp terbaru di dalamnya - berguna saat membangun ulang tambalan</string>
+    <string name="patch_source_dialog_crumb">Sumber</string>
+    <string name="patch_source_dialog_position_of">#%1$d dari %2$d</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB mati</string>
     <string name="device_indicator_checking">Memeriksa…</string>
@@ -1023,7 +1031,9 @@
     <string name="supporters_become">Jadi pendukung</string>
     <string name="people_more">Dan %1$s lainnya</string>
     <string name="people_unavailable">Tidak dapat memuat daftar</string>
+    <string name="contributor_profile">Profil GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Terbaru</string>
     <string name="changelog_badge_prerelease">Pra-rilis</string>

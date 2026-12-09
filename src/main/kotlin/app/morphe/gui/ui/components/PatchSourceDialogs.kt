@@ -302,8 +302,6 @@ internal fun PatchSourceDialog(
     ) {
         Header(
             isEdit = isEdit,
-            editingName = editing?.name,
-            warn = duplicate != null,
             onClose = onDismiss,
         ) {
             if (duplicate == null) {
@@ -397,28 +395,16 @@ internal fun PatchSourceDialog(
 @Composable
 private fun Header(
     isEdit: Boolean,
-    editingName: String?,
-    warn: Boolean,
     onClose: () -> Unit,
     trailing: @Composable RowScope.() -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
-    val colors = MorpheTheme.colors
     Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Column(Modifier.weight(1f)) {
-            val slug = editingName?.lowercase()?.replace(Regex("\\s+"), "-") ?: stringResource(Res.string.patch_source_dialog_crumb_new)
-            Text(
-                text = "${stringResource(Res.string.patch_source_dialog_crumb)} / $slug".uppercase(),
-                style = TextStyle(fontFamily = MorpheMonoFamily, fontSize = 10.sp, fontWeight = FontWeight.Medium, letterSpacing = 1.4.sp),
-                color = if (warn) colors.warning else scheme.onSurfaceVariant.copy(alpha = 0.6f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
             Text(
                 text = stringResource(if (isEdit) Res.string.patch_source_dialog_edit_title else Res.string.add_source),
                 style = MorpheTheme.typography.titleMedium.copy(fontSize = 18.sp),
                 color = scheme.onSurface,
-                modifier = Modifier.padding(top = 3.dp),
             )
         }
         trailing()

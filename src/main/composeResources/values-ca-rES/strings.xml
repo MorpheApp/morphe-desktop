@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Totes les aplicacions</string>
     <string name="home_filter_your_apps">Les teves aplicacions</string>
+    <string name="home_filter_pin_tooltip">Obre l'Inici en aquesta pestanya</string>
+    <string name="home_filter_pinned_tooltip">L'Inici s'obre en aquesta pestanya</string>
+    <string name="home_filter_pin_description">Obre l'Inici a %1$s</string>
     <string name="home_banner_view">Veure</string>
     <string name="home_your_apps_install_ready">Instal·lació llesta</string>
     <string name="home_action_install_to_device">Instal·la al dispositiu</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Cal un PAT de GitHub per descarregar les fonts de la sol·licitud d'extracció</string>
     <string name="source_error_pr_no_artifact">No s'han trobat artefactes per a la sol·licitud d'extracció</string>
     <string name="source_error_patcher_incompatible">Aquesta font s'ha construït per al patcher %1$s, però Morphe %2$s inclou el patcher %3$s. Actualitza Morphe per utilitzar-lo</string>
+    <string name="source_error_bundle_linkage">Aquesta font no funciona amb Morphe %1$s: no s'ha pogut carregar %2$s. Potser l'autor hauria d'actualitzar-la</string>
     <string name="version_label_local">Local</string>
     <string name="add_source">Afegir font</string>
     <string name="source_sheet_title">Fonts de pegats</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Arrossega les fonts per establir la prioritat. Els números més baixos tenen prioritat quan dues fonts inclouen el mateix pedaç</string>
     <string name="sources_page_reloading">Recarregant fonts…</string>
     <string name="source_card_version">Versió</string>
+    <string name="source_card_refresh_tooltip">Torna a comprovar</string>
+    <string name="source_card_refresh_description">Torna a comprovar %1$s</string>
     <string name="source_card_pull_request">Solicitud de pull</string>
     <string name="source_card_pinned">Fixat</string>
     <string name="source_card_pinned_tip">Fixat en totes les versions</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">Seleccioneu el fitxer .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Seleccioneu una carpeta (s'utilitza el .mpp més recent)</string>
     <string name="patch_source_dialog_folder_hint">Trieu una carpeta per carregar sempre el .mpp més recent que hi hagi; és útil per reconstruir els pegats</string>
+    <string name="patch_source_dialog_crumb">Fonts</string>
+    <string name="patch_source_dialog_crumb_new">nou</string>
+    <string name="patch_source_dialog_field_placeholder">Enganxa un enllaç, o propietari/repo</string>
+    <string name="patch_source_dialog_paste">Enganxa</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull request</string>
+    <string name="patch_source_dialog_kind_json">Paquet JSON</string>
+    <string name="patch_source_dialog_kind_file">fitxer .mpp</string>
+    <string name="patch_source_dialog_via_deep_link">Des d'un enllaç de Morphe</string>
+    <string name="patch_source_dialog_via_bare">propietari/repo, llegit com a GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">branca dev, comença a Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">branca main, comença a Stable</string>
+    <string name="patch_source_dialog_via_release">Enllaç de Release %1$s, afegeix tot el repo i segueix el seu últim llançament</string>
+    <string name="patch_source_dialog_via_dev_bundle">Fitxer de paquet a dev, comença a Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">Fitxer de paquet a main</string>
+    <string name="patch_source_dialog_via_other_bundle">Fitxer de paquet a %1$s, sempre carrega aquesta branca</string>
+    <string name="patch_source_dialog_priority_tooltip">Prioritat. Escriu un número o utilitza ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up"> Puja</string>
+    <string name="patch_source_dialog_priority_down"> Baixa</string>
+    <string name="patch_source_dialog_move_to">Moveu a #%1$d, abans de %2$s</string>
+    <string name="patch_source_dialog_new_tag">Nou</string>
+    <string name="patch_source_dialog_prerelease_warning">Les versions pre-llançament poden ser inestables o interrompre el pegat</string>
+    <string name="patch_source_dialog_no_mpp">No s'ha trobat cap .mpp</string>
+    <string name="patch_source_dialog_no_releases">Encara no hi ha versions</string>
+    <string name="patch_source_dialog_unreachable">No s'hi ha pogut accedir</string>
+    <string name="patch_source_dialog_ghost_hint">Enganxa un enllaç o arrossega un .mpp</string>
+    <string name="patch_source_dialog_already_added">Ja està a les teves fonts</string>
+    <string name="patch_source_dialog_position_of">#%1$d de %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">És el mateix repositori que aquesta font, així que afegir-lo novament no serviria de res</string>
+    <string name="patch_source_dialog_duplicate_channel">El mateix repositori, actualment en %1$s. Pots canviar el seu canal en el seu lloc</string>
+    <string name="patch_source_dialog_show">Mostra #%1$d</string>
+    <string name="patch_source_dialog_switch">Canvia #%1$d a %2$s</string>
+    <string name="patch_source_dialog_pr_of">Una sol·licitud de canvi de %1$s (#%2$d). Quan tots dos tenen el mateix patch, guanya el que estigui més amunt a la llista</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB desactivat</string>
     <string name="device_indicator_checking">Comprovant…</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">Convertiu-vos en patrocinador</string>
     <string name="people_more">I %1$s més</string>
     <string name="people_unavailable">No s'ha pogut carregar la llista</string>
+    <string name="contributor_profile">Perfil de GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Últim</string>
     <string name="changelog_badge_prerelease">Preestrena</string>

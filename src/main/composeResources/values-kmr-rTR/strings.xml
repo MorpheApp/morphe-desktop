@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Hemû sepan</string>
     <string name="home_filter_your_apps">Sepanên te</string>
+    <string name="home_filter_pin_tooltip">Malê li vê tabê veke</string>
+    <string name="home_filter_pinned_tooltip">Mal li vê tabê vebê</string>
+    <string name="home_filter_pin_description">Malê li %1$s veke</string>
     <string name="home_banner_view">Binêre</string>
     <string name="home_your_apps_install_ready">Amade ye ji bo sazkirinê</string>
     <string name="home_action_install_to_device">Li ser amûrê sazkirine</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Ji bo daxistina çavkaniyên pull request, PAT-a GitHub pêwîst e</string>
     <string name="source_error_pr_no_artifact">Ji bo pull request tu artifact nehatin dîtin</string>
     <string name="source_error_patcher_incompatible">Ev çavkanî ji bo patcher-ê %1$s hatiye çêkirin, lê Morphe %2$s patcher-ê %3$s dihewîne. Ji bo bikaranînê Morphe nû bike</string>
+    <string name="source_error_bundle_linkage">Ev çavkanî bi Morphe %1$s re naxebite: %2$s nekarî barkirîne. Dibêje ku nivîskarê wê pêdiviya bi nûkirinê heye</string>
     <string name="version_label_local">Lokal</string>
     <string name="add_source">Çavkaniyê zêde bike</string>
     <string name="source_sheet_title">Çavkanên patchê</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Çavkaniyan bikişîne da ku pêşînîya wan belge bikin. Gava du çavkanî heman patchi in, hejmarên piçûktir pêşînîya wan heye</string>
     <string name="sources_page_reloading">Çavkanî tên nûkirin…</string>
     <string name="source_card_version">Versiyon</string>
+    <string name="source_card_refresh_tooltip">Careke din kontrol bike</string>
+    <string name="source_card_refresh_description">%1$s careke din kontrol bike</string>
     <string name="source_card_pull_request">Daxwaza kişandinê</string>
     <string name="source_card_pinned">Hat pinningkirin</string>
     <string name="source_card_pinned_tip">Di hemû versiyonan de hat pinningkirin</string>
@@ -745,6 +751,9 @@
     <string name="patch_source_dialog_picker_select_file">Dosyaya .mpp hilbijêre</string>
     <string name="patch_source_dialog_picker_select_folder">Folderekî hilbijêre (.mpp ya herî nû tê bikaranîn)</string>
     <string name="patch_source_dialog_folder_hint">Foldereke hilbijêre ku her dem .mpp ya herî nû ya tê de bê barkirin, ji bo ava kirina dubare ya patchan bikêr e</string>
+    <string name="patch_source_dialog_crumb">Çavkanî</string>
+    <string name="patch_source_dialog_priority_up">Jor bibe</string>
+    <string name="patch_source_dialog_priority_down">Jêr bibe</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB girtî</string>
     <string name="device_indicator_checking">Kontrol dike…</string>
@@ -1023,7 +1032,9 @@
     <string name="supporters_become">Bibe piştgir</string>
     <string name="people_more">Û %1$s din</string>
     <string name="people_unavailable">Lîste nehat barkirin</string>
+    <string name="contributor_profile">Profilê GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Herî dawî</string>
     <string name="changelog_badge_prerelease">Berî berbelavkirinê</string>

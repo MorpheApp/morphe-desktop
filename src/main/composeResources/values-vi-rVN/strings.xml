@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Tất cả ứng dụng</string>
     <string name="home_filter_your_apps">Ứng dụng của bạn</string>
+    <string name="home_filter_pin_tooltip">Mở Trang chủ trên tab này</string>
+    <string name="home_filter_pinned_tooltip">Trang chủ mở trên tab này</string>
+    <string name="home_filter_pin_description">Mở Trang chủ trên %1$s</string>
     <string name="home_banner_view">Xem</string>
     <string name="home_your_apps_install_ready">Sẵn sàng cài đặt</string>
     <string name="home_action_install_to_device">Cài đặt vào thiết bị</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Cần có GitHub PAT để tải xuống mã nguồn của pull request</string>
     <string name="source_error_pr_no_artifact">Không tìm thấy artifacts nào cho pull request</string>
     <string name="source_error_patcher_incompatible">Nguồn vá này được xây dựng cho trình vá %1$s, nhưng Morphe %2$s chỉ có trình vá %3$s. Hãy cập nhật Morphe để sử dụng nguồn vá này</string>
+    <string name="source_error_bundle_linkage">Nguồn này không hoạt động với Morphe %1$s: không thể tải %2$s. Tác giả của nguồn này có thể cần cập nhật nó</string>
     <string name="version_label_local">Cục bộ</string>
     <string name="add_source">Thêm nguồn</string>
     <string name="source_sheet_title">Nguồn vá</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Kéo các mã nguồn để thiết lập ưu tiên. Số nhỏ hơn sẽ được ưu tiên khi hai mã nguồn có cùng một bản vá</string>
     <string name="sources_page_reloading">Đang tải lại mã nguồn…</string>
     <string name="source_card_version">Phiên bản</string>
+    <string name="source_card_refresh_tooltip">Kiểm tra lại</string>
+    <string name="source_card_refresh_description">Kiểm tra lại %1$s</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Đã ghim</string>
     <string name="source_card_pinned_tip">Đã ghim trong Tất cả phiên bản</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">Chọn tệp .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Chọn thư mục (tệp .mpp mới nhất sẽ được dùng)</string>
     <string name="patch_source_dialog_folder_hint">Chọn một thư mục để luôn tải tệp .mpp mới nhất trong đó - tiện khi dựng lại các bản vá</string>
+    <string name="patch_source_dialog_crumb">Nguồn</string>
+    <string name="patch_source_dialog_crumb_new">mới</string>
+    <string name="patch_source_dialog_field_placeholder">Dán một liên kết, hoặc chủ sở hữu/kho lưu trữ</string>
+    <string name="patch_source_dialog_paste">Dán</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Yêu cầu kéo (Pull request)</string>
+    <string name="patch_source_dialog_kind_json">Gói JSON</string>
+    <string name="patch_source_dialog_kind_file">.tệp mpp</string>
+    <string name="patch_source_dialog_via_deep_link">Từ một liên kết Morphe</string>
+    <string name="patch_source_dialog_via_bare">chủ sở hữu/kho lưu trữ, đọc là GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">nhánh dev, bắt đầu từ Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">nhánh main, bắt đầu từ Stable</string>
+    <string name="patch_source_dialog_via_release">Liên kết Release %1$s, thêm toàn bộ repo và theo dõi bản phát hành mới nhất của nó</string>
+    <string name="patch_source_dialog_via_dev_bundle">Tệp Bundle trên dev, bắt đầu từ Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">Tệp Bundle trên main</string>
+    <string name="patch_source_dialog_via_other_bundle">Tệp Bundle trên %1$s, luôn tải nhánh này</string>
+    <string name="patch_source_dialog_priority_tooltip">Ưu tiên. Nhập một số hoặc sử dụng ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Lên trên</string>
+    <string name="patch_source_dialog_priority_down">Xuống dưới</string>
+    <string name="patch_source_dialog_move_to">Di chuyển đến #%1$d, trước %2$s</string>
+    <string name="patch_source_dialog_new_tag">Mới</string>
+    <string name="patch_source_dialog_prerelease_warning">Các bản build Pre-release có thể không ổn định hoặc làm hỏng quá trình vá lỗi</string>
+    <string name="patch_source_dialog_no_mpp">Không tìm thấy .mpp</string>
+    <string name="patch_source_dialog_no_releases">Chưa có bản phát hành nào</string>
+    <string name="patch_source_dialog_unreachable">Không thể kết nối</string>
+    <string name="patch_source_dialog_ghost_hint">Dán liên kết hoặc kéo thả tệp .mpp</string>
+    <string name="patch_source_dialog_already_added">Đã có trong nguồn của bạn</string>
+    <string name="patch_source_dialog_position_of">#%1$d/%2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Cùng kho lưu trữ với nguồn này, vì vậy việc thêm lại sẽ không có tác dụng</string>
+    <string name="patch_source_dialog_duplicate_channel">Cùng kho lưu trữ, hiện đang ở %1$s. Thay vào đó, bạn có thể chuyển đổi kênh của nó</string>
+    <string name="patch_source_dialog_show">Hiển thị #%1$d</string>
+    <string name="patch_source_dialog_switch">Chuyển #%1$d sang %2$s</string>
+    <string name="patch_source_dialog_pr_of">Một pull request của %1$s (#%2$d). Khi cả hai có cùng một bản vá, bản vá nằm cao hơn trong danh sách sẽ được ưu tiên</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB tắt</string>
     <string name="device_indicator_checking">Đang kiểm tra…</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">Trở thành người ủng hộ</string>
     <string name="people_more">Và %1$s người khác</string>
     <string name="people_unavailable">Không thể tải danh sách</string>
+    <string name="contributor_profile">Hồ sơ GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Mới nhất</string>
     <string name="changelog_badge_prerelease">Bản phát hành trước</string>

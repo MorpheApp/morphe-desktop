@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Kaikki sovellukset</string>
     <string name="home_filter_your_apps">Omat sovellukset</string>
+    <string name="home_filter_pin_tooltip">Avaa Koti tässä välilehdessä</string>
+    <string name="home_filter_pinned_tooltip">Koti avautuu tässä välilehdessä</string>
+    <string name="home_filter_pin_description">Avaa Koti kohteessa %1$s</string>
     <string name="home_banner_view">Näytä</string>
     <string name="home_your_apps_install_ready">Asennusvalmis</string>
     <string name="home_action_install_to_device">Asenna laitteelle</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">GitHub PAT vaaditaan pull request -lähteiden lataamiseen</string>
     <string name="source_error_pr_no_artifact">Pull requestille ei löytynyt artefakteja</string>
     <string name="source_error_patcher_incompatible">Tämä lähde on rakennettu patcherille %1$s, mutta Morphe %2$s sisältää patcherin %3$s. Päivitä Morphe käyttääksesi sitä</string>
+    <string name="source_error_bundle_linkage">Tämä lähde ei toimi Morphe %1$s:n kanssa: se ei voinut ladata %2$s:ää. Sen tekijän on ehkä päivitettävä se</string>
     <string name="version_label_local">Paikallinen</string>
     <string name="add_source">Lisää lähde</string>
     <string name="source_sheet_title">Lisäosien lähteet</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Vedä lähteitä määrittääksesi ensisijaisuuden. Pienemmät numerot ovat ensisijaisia, jos kaksi lähdettä sisältää saman lisäosan</string>
     <string name="sources_page_reloading">Ladataan lähteitä uudelleen…</string>
     <string name="source_card_version">Versio</string>
+    <string name="source_card_refresh_tooltip">Tarkista uudelleen</string>
+    <string name="source_card_refresh_description">Tarkista %1$s uudelleen</string>
     <string name="source_card_pull_request">Pull-pyyntö</string>
     <string name="source_card_pinned">Kiinnitetty</string>
     <string name="source_card_pinned_tip">Kiinnitetty kaikkiin versioihin</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">Valitse .mpp-tiedosto</string>
     <string name="patch_source_dialog_picker_select_folder">Valitse kansio (uusin .mpp käytetään)</string>
     <string name="patch_source_dialog_folder_hint">Valitse kansio, josta aina ladataan uusin .mpp - kätevä kun rakennat paikkauksia uudelleen</string>
+    <string name="patch_source_dialog_crumb">Lähdettä</string>
+    <string name="patch_source_dialog_crumb_new">uusi</string>
+    <string name="patch_source_dialog_field_placeholder">Liitä linkki tai omistaja/repo</string>
+    <string name="patch_source_dialog_paste">Liitä</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull-pyyntö</string>
+    <string name="patch_source_dialog_kind_json">JSON-paketti</string>
+    <string name="patch_source_dialog_kind_file">.mpp-tiedosto</string>
+    <string name="patch_source_dialog_via_deep_link">Morphe-linkistä</string>
+    <string name="patch_source_dialog_via_bare">omistaja/repo, luetaan GitHubista</string>
+    <string name="patch_source_dialog_via_dev_branch">dev-haara, alkaa Pre-release-versiosta</string>
+    <string name="patch_source_dialog_via_main_branch">main-haara, alkaa Stable-versiosta</string>
+    <string name="patch_source_dialog_via_release">Release %1$s -linkki, lisää koko repon ja seuraa sen uusinta julkaisua</string>
+    <string name="patch_source_dialog_via_dev_bundle">Pakettitiedosto dev-haarassa, alkaa Pre-release-versiosta</string>
+    <string name="patch_source_dialog_via_main_bundle">Pakettitiedosto main-haarassa</string>
+    <string name="patch_source_dialog_via_other_bundle">Pakettitiedosto %1$s-haarassa, lataa aina tämän haaran</string>
+    <string name="patch_source_dialog_priority_tooltip">Prioriteetti. Kirjoita numero tai käytä ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Siirrä ylös</string>
+    <string name="patch_source_dialog_priority_down">Siirrä alas</string>
+    <string name="patch_source_dialog_move_to">Siirrä kohtaan #%1$d, ennen %2$s</string>
+    <string name="patch_source_dialog_new_tag">Uusi</string>
+    <string name="patch_source_dialog_prerelease_warning">Esijulkaisun versiot voivat olla epävakaita tai rikkoa päivityksen</string>
+    <string name="patch_source_dialog_no_mpp">.mpp-tiedostoa ei löytynyt</string>
+    <string name="patch_source_dialog_no_releases">Julkaisuja ei vielä ole</string>
+    <string name="patch_source_dialog_unreachable">Yhteyttä ei saatu</string>
+    <string name="patch_source_dialog_ghost_hint">Liitä linkki tai raahaa .mpp-tiedosto</string>
+    <string name="patch_source_dialog_already_added">Jo lähteissäsi</string>
+    <string name="patch_source_dialog_position_of">#%1$d / %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Sama arkisto kuin tässä lähteessä, joten sen lisääminen uudelleen ei vaikuta mihinkään</string>
+    <string name="patch_source_dialog_duplicate_channel">Sama arkisto, tällä hetkellä käytössä %1$s. Voit vaihtaa sen kanavan sijasta</string>
+    <string name="patch_source_dialog_show">Näytä #%1$d</string>
+    <string name="patch_source_dialog_switch">Vaihda #%1$d muotoon %2$s</string>
+    <string name="patch_source_dialog_pr_of">%1$s:n vetopyyntö (#%2$d). Jos molemmilla on sama korjaus, listalla ylempänä oleva voittaa</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB pois</string>
     <string name="device_indicator_checking">Tarkistetaan…</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">Tule tukijaksi</string>
     <string name="people_more">Ja %1$s muuta</string>
     <string name="people_unavailable">Luetteloa ei voitu ladata</string>
+    <string name="contributor_profile">GitHub-profiili</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Uusin</string>
     <string name="changelog_badge_prerelease">Esijulkaisu</string>

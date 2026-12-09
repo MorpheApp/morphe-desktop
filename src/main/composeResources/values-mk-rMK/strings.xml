@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Сите апликации</string>
     <string name="home_filter_your_apps">Вашите апликации</string>
+    <string name="home_filter_pin_tooltip">Отвори Почетна на оваа картичка</string>
+    <string name="home_filter_pinned_tooltip">Почетна се отвора на оваа картичка</string>
+    <string name="home_filter_pin_description">Отвори Почетна на %1$s</string>
     <string name="home_banner_view">Преглед</string>
     <string name="home_your_apps_install_ready">Подготвено за инсталација</string>
     <string name="home_action_install_to_device">Инсталирај на уредот</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Потребен е GitHub PAT за преземање на изворите на pull request</string>
     <string name="source_error_pr_no_artifact">Не се пронајдени артефакти за pull request</string>
     <string name="source_error_patcher_incompatible">Овој извор е изграден за поправувач %1$s, но Morphe %2$s вклучува поправувач %3$s. Ажурирајте го Morphe за да го користите</string>
+    <string name="source_error_bundle_linkage">Овој извор не работи со Morphe %1$s: не можеше да се вчита %2$s. Можеби авторот треба да го ажурира</string>
     <string name="version_label_local">Локално</string>
     <string name="add_source">Додај извор</string>
     <string name="source_sheet_title">Извори за закрпи</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Влечете ги изворите за да поставите приоритет. Помалите броеви имаат приоритет кога два извори вклучуваат иста поправка</string>
     <string name="sources_page_reloading">Превчитање на изворите…</string>
     <string name="source_card_version">Верзија</string>
+    <string name="source_card_refresh_tooltip">Провери повторно</string>
+    <string name="source_card_refresh_description">Провери го %1$s повторно</string>
     <string name="source_card_pull_request">Барање за спојување</string>
     <string name="source_card_pinned">Прикачен</string>
     <string name="source_card_pinned_tip">Зацвекано во Сите верзии</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">Изберете .mpp датотека</string>
     <string name="patch_source_dialog_picker_select_folder">Изберете папка (се користи најновата .mpp датотека)</string>
     <string name="patch_source_dialog_folder_hint">Изберете папка за секогаш да се вчитува најновиот .mpp во неа - корисно при повторно градење на закрпи</string>
+    <string name="patch_source_dialog_crumb">Извори</string>
+    <string name="patch_source_dialog_crumb_new">ново</string>
+    <string name="patch_source_dialog_field_placeholder">Залепете линк или сопственик/репозиториум</string>
+    <string name="patch_source_dialog_paste">Залепи</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull барајтеж</string>
+    <string name="patch_source_dialog_kind_json">JSON пакет</string>
+    <string name="patch_source_dialog_kind_file">.mpp датотека</string>
+    <string name="patch_source_dialog_via_deep_link">Од Morphe линк</string>
+    <string name="patch_source_dialog_via_bare">сопственик/репо, се чита како GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">dev гранка, започнува на Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">главна гранка, започнува на Stable</string>
+    <string name="patch_source_dialog_via_release">Линк за Release %1$s, го додава целото репо и го следи неговото најново издание</string>
+    <string name="patch_source_dialog_via_dev_bundle">Bundle датотека на dev, започнува на Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">Bundle датотека на главната гранка</string>
+    <string name="patch_source_dialog_via_other_bundle">Bundle датотека на %1$s, секогаш ја вчитува оваа гранка</string>
+    <string name="patch_source_dialog_priority_tooltip">Приоритет. Внесете број или користете ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Помести нагоре</string>
+    <string name="patch_source_dialog_priority_down">Помести надолу</string>
+    <string name="patch_source_dialog_move_to">Помести на #%1$d, пред %2$s</string>
+    <string name="patch_source_dialog_new_tag">Ново</string>
+    <string name="patch_source_dialog_prerelease_warning">Верзиите пред објавување можат да бидат нестабилни или да го нарушат закрпувањето</string>
+    <string name="patch_source_dialog_no_mpp">Не е пронајден .mpp</string>
+    <string name="patch_source_dialog_no_releases">Сè уште нема објавени верзии</string>
+    <string name="patch_source_dialog_unreachable">Не може да се пристапи до него</string>
+    <string name="patch_source_dialog_ghost_hint">Залепете линк или превлечете .mpp</string>
+    <string name="patch_source_dialog_already_added">Веќе е во вашите извори</string>
+    <string name="patch_source_dialog_position_of">#%1$d од %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Ист репозиториум како овој извор, па повторно додавањето нема да постигне ништо</string>
+    <string name="patch_source_dialog_duplicate_channel">Ист репозиториум, моментално е на %1$s. Наместо тоа, можете да го смените неговиот канал</string>
+    <string name="patch_source_dialog_show">Прикажи #%1$d</string>
+    <string name="patch_source_dialog_switch">Префрли го #%1$d на %2$s</string>
+    <string name="patch_source_dialog_pr_of">Забарушување од %1$s (#%2$d). Кога двата имаат иста крпа, победува она што е повисоко на листата</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB исклучено</string>
     <string name="device_indicator_checking">Проверување…</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">Станете поддржувач</string>
     <string name="people_more">И уште %1$s</string>
     <string name="people_unavailable">Не може да се вчита листата</string>
+    <string name="contributor_profile">GitHub профил</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Најнов</string>
     <string name="changelog_badge_prerelease">Пред-издание</string>

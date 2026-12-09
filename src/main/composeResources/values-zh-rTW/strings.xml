@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">所有應用程式</string>
     <string name="home_filter_your_apps">您的應用程式</string>
+    <string name="home_filter_pin_tooltip">在此分頁開啟首頁</string>
+    <string name="home_filter_pinned_tooltip">首頁在此分頁開啟</string>
+    <string name="home_filter_pin_description">在 %1$s 開啟首頁</string>
     <string name="home_banner_view">檢視</string>
     <string name="home_your_apps_install_ready">可安裝</string>
     <string name="home_action_install_to_device">安裝到裝置</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">需要 GitHub PAT 才能下載拉取請求來源</string>
     <string name="source_error_pr_no_artifact">找不到拉取請求的成品</string>
     <string name="source_error_patcher_incompatible">此來源專為修補工具 %1$s 建置，但 Morphe %2$s 內含修補工具 %3$s。請更新 Morphe 才能使用</string>
+    <string name="source_error_bundle_linkage">此來源無法與 Morphe %1$s 配合使用：無法載入 %2$s。其作者可能需要對其進行更新</string>
     <string name="version_label_local">本機</string>
     <string name="add_source">新增來源</string>
     <string name="source_sheet_title">修補來源</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">拖曳來源以設定優先順序。當兩個來源包含相同修補程式時，數字較小者優先</string>
     <string name="sources_page_reloading">正在重新載入來源…</string>
     <string name="source_card_version">版本</string>
+    <string name="source_card_refresh_tooltip">再次檢查</string>
+    <string name="source_card_refresh_description">再次檢查 %1$s</string>
     <string name="source_card_pull_request">拉取請求</string>
     <string name="source_card_pinned">已釘選</string>
     <string name="source_card_pinned_tip">已在「所有版本」中釘選</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">選取 .mpp 檔案</string>
     <string name="patch_source_dialog_picker_select_folder">選取資料夾（Morphe 會使用資料夾中最新的 .mpp）</string>
     <string name="patch_source_dialog_folder_hint">選擇資料夾後，Morphe 一律會載入其中最新的 .mpp，適合在重新建置修補程式時使用</string>
+    <string name="patch_source_dialog_crumb">來源</string>
+    <string name="patch_source_dialog_crumb_new">新支援</string>
+    <string name="patch_source_dialog_field_placeholder">貼上連結，或擁有者/儲存庫</string>
+    <string name="patch_source_dialog_paste">貼上</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">拉取請求</string>
+    <string name="patch_source_dialog_kind_json">JSON 修補程式集</string>
+    <string name="patch_source_dialog_kind_file">.mpp 檔案</string>
+    <string name="patch_source_dialog_via_deep_link">透過 Morphe 連結</string>
+    <string name="patch_source_dialog_via_bare">擁有者/儲存庫，視為 GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">開發分支，始於預發行版</string>
+    <string name="patch_source_dialog_via_main_branch">主分支，從 Stable 開始</string>
+    <string name="patch_source_dialog_via_release">Release %1$s 連結，新增整個儲存庫並追蹤其最新發行版本</string>
+    <string name="patch_source_dialog_via_dev_bundle">開發版 Bundle 檔案，從 Pre-release 開始</string>
+    <string name="patch_source_dialog_via_main_bundle">主分支 Bundle 檔案</string>
+    <string name="patch_source_dialog_via_other_bundle">%1$s 上的 Bundle 檔案，始終載入此分支</string>
+    <string name="patch_source_dialog_priority_tooltip">優先級。輸入數字或使用 ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">上移</string>
+    <string name="patch_source_dialog_priority_down">下移</string>
+    <string name="patch_source_dialog_move_to">移動到 #%1$d，在 %2$s 之前</string>
+    <string name="patch_source_dialog_new_tag">新支援</string>
+    <string name="patch_source_dialog_prerelease_warning">Pre-release 版本可能不穩定或導致補丁失效</string>
+    <string name="patch_source_dialog_no_mpp">找不到 .mpp</string>
+    <string name="patch_source_dialog_no_releases">尚無發行版本</string>
+    <string name="patch_source_dialog_unreachable">無法連線</string>
+    <string name="patch_source_dialog_ghost_hint">貼上連結或拖入 .mpp</string>
+    <string name="patch_source_dialog_already_added">已在您的來源中</string>
+    <string name="patch_source_dialog_position_of">#第 %1$d 步，共 %2$d 步</string>
+    <string name="patch_source_dialog_duplicate_body">與此來源相同之儲存庫，因此再次新增沒有作用</string>
+    <string name="patch_source_dialog_duplicate_channel">相同的儲存庫，目前位於 %1$s。您可以改為切換其通道</string>
+    <string name="patch_source_dialog_show">顯示 #%1$d</string>
+    <string name="patch_source_dialog_switch">將 #%1$d 切換至 %2$s</string>
+    <string name="patch_source_dialog_pr_of">%1$s 的拉取請求 (#%2$d)。若兩者具有相同的補丁，則以列表中較高者為準</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB 已關閉</string>
     <string name="device_indicator_checking">正在檢查…</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">成為贊助者</string>
     <string name="people_more">以及其他 %1$s 人</string>
     <string name="people_unavailable">無法載入清單</string>
+    <string name="contributor_profile">GitHub 個人檔案</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">最新</string>
     <string name="changelog_badge_prerelease">預先發行</string>

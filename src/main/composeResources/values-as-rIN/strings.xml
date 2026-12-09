@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">সকলো এপ</string>
     <string name="home_filter_your_apps">আপোনাৰ এপসমূহ</string>
+    <string name="home_filter_pin_tooltip">এই টেবত হোম খোলক</string>
+    <string name="home_filter_pinned_tooltip">হোম এই টেবত খোলিছে</string>
+    <string name="home_filter_pin_description">%1$s ত হোম খোলক</string>
     <string name="home_banner_view">দেখক</string>
     <string name="home_your_apps_install_ready">ইনষ্টলৰ বাবে সাজু</string>
     <string name="home_action_install_to_device">ডিভাইচত সংস্থাপন কৰক</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">পুল ৰিকুৱেষ্টৰ উৎসসমূহ ডাউনলোড কৰিবলৈ এটা GitHub PATৰ প্ৰয়োজন</string>
     <string name="source_error_pr_no_artifact">পুল ৰিকুৱেষ্টৰ বাবে কোনো আৰ্টিফেক্ট পোৱা নগ'ল</string>
     <string name="source_error_patcher_incompatible">এই উৎসটো patcher %1$s-ৰ বাবে নিৰ্মিত, কিন্তু Morphe %2$s-ত patcher %3$s অন্তৰ্ভুক্ত আছে। ইয়াক ব্যৱহাৰ কৰিবলৈ Morphe আপডেট কৰক</string>
+    <string name="source_error_bundle_linkage">এই উৎসটো Morphe %1$s ৰ সৈতে কাম নকৰে: ই %2$s লোড কৰিব নোৱাৰিলে। ইয়াৰ লেখকৰ ইয়াৰ আপডেট কৰাৰ প্ৰয়োজন হ'ব পাৰে</string>
     <string name="version_label_local">স্থানীয়</string>
     <string name="add_source">উত্‍স যোগ কৰক</string>
     <string name="source_sheet_title">প্যাচ উৎসসমূহ</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">প্ৰাধান্য নিৰ্ধাৰণ কৰিবলৈ উৎসসমূহ টানি লওক। যেতিয়া দুটা উৎসৰ একেটা প্যাচ থাকে, তেতিয়া কম নম্বৰৰ উৎসৰ প্ৰাধান্য থাকে</string>
     <string name="sources_page_reloading">উৎসসমূহ পুনৰ লোড কৰি থকা হৈছে…</string>
     <string name="source_card_version">সংস্কৰণ</string>
+    <string name="source_card_refresh_tooltip">পুনৰ পৰীক্ষা কৰক</string>
+    <string name="source_card_refresh_description">%1$s পুনৰ পৰীক্ষা কৰক</string>
     <string name="source_card_pull_request">পুল ৰিকুৱেষ্ট</string>
     <string name="source_card_pinned">পিন কৰা হৈছে</string>
     <string name="source_card_pinned_tip">সকলো সংস্কৰণত পিন কৰা হৈছে</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">.mpp ফাইল নিৰ্বাচন কৰক</string>
     <string name="patch_source_dialog_picker_select_folder">এটা ফোল্ডাৰ নিৰ্বাচন কৰক (নৱতম .mpp ব্যৱহাৰ কৰা হয়)</string>
     <string name="patch_source_dialog_folder_hint">সৰ্বদা ইয়াৰ ভিতৰৰ নৱতম .mpp লোড কৰিবলৈ এটা ফোল্ডাৰ নিৰ্বাচন কৰক - পেচবোৰ পুনৰ নিৰ্মাণ কৰোতে ই উপযোগী</string>
+    <string name="patch_source_dialog_crumb">উত্‍সসমূহ</string>
+    <string name="patch_source_dialog_crumb_new">নতুন</string>
+    <string name="patch_source_dialog_field_placeholder">এটা লিংক, অথবা owner/repo পেষ্ট কৰক</string>
+    <string name="patch_source_dialog_paste">পেষ্ট কৰক</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull request</string>
+    <string name="patch_source_dialog_kind_json">JSON bundle</string>
+    <string name="patch_source_dialog_kind_file">.mpp ফাইল</string>
+    <string name="patch_source_dialog_via_deep_link">Morphe লিংকৰ পৰা</string>
+    <string name="patch_source_dialog_via_bare">owner/repo, GitHub হিচাপে পঢ়া হয়</string>
+    <string name="patch_source_dialog_via_dev_branch">dev branch, Pre-release ৰ পৰা আৰম্ভ হয়</string>
+    <string name="patch_source_dialog_via_main_branch">main branch, Stable ৰ পৰা আৰম্ভ হয়</string>
+    <string name="patch_source_dialog_via_release">Release %1$s লিংক, সম্পূৰ্ণ repo টো যোগ কৰে আৰু ইয়াৰ শেহতীয়া মুক্তিৰ অনুসৰণ কৰে</string>
+    <string name="patch_source_dialog_via_dev_bundle">Dev-ত বান্ডেল ফাইল, Pre-release-ত আৰম্ভ হয়</string>
+    <string name="patch_source_dialog_via_main_bundle">Main-ত বান্ডেল ফাইল</string>
+    <string name="patch_source_dialog_via_other_bundle">%1$s ৰ ওপৰত Bundle ফাইল, সদায় এই branch টো লোড কৰে</string>
+    <string name="patch_source_dialog_priority_tooltip"> অগ্ৰাধিকাৰ। এটা নম্বৰ টাইপ কৰক বা ⌥← / ⌥→ ব্যৱহাৰ কৰক</string>
+    <string name="patch_source_dialog_priority_up">ওপৰলৈ নমুৱাওক</string>
+    <string name="patch_source_dialog_priority_down">তললৈ নমুৱাওক</string>
+    <string name="patch_source_dialog_move_to">#%1$d লৈ লৈ যাওক, %2$s ৰ আগত</string>
+    <string name="patch_source_dialog_new_tag">নতুন</string>
+    <string name="patch_source_dialog_prerelease_warning">প্ৰি-ৰিলিজ বিল্ডসমূহৰ স্থিৰতা কম হ'ব পাৰে বা পেচিংত সমস্যা কৰিব পাৰে</string>
+    <string name="patch_source_dialog_no_mpp">.mpp পোৱা নগ'ল</string>
+    <string name="patch_source_dialog_no_releases">এতিয়ালৈকে কোনো ৰিলিজ নাই</string>
+    <string name="patch_source_dialog_unreachable">ইয়াৰ সৈতে সংযোগ কৰিব নোৱাৰিল</string>
+    <string name="patch_source_dialog_ghost_hint">এটা লিংক পেষ্ট কৰক বা এটা .mpp ড্রপ কৰক</string>
+    <string name="patch_source_dialog_already_added">আপোনাৰ উৎসসমূহৰ ভিতৰত ইতিমধ্যে আছে</string>
+    <string name="patch_source_dialog_position_of">%2$d ৰ ভিতৰত #%1$d</string>
+    <string name="patch_source_dialog_duplicate_body">এই উৎসটোৰ দৰেই একে ৰিপজিটোৰী, সেয়েহে ইয়াক পুনৰ যোগ কৰিলে কোনো লাভ নহ'ব</string>
+    <string name="patch_source_dialog_duplicate_channel">একেconverse ৰিপজিটেৰী, বৰ্তমান %1$s ত আছে। ইয়াৰ পৰিৱৰ্তে আপুনি ইয়াৰ চেনেলটো সলনি কৰিব পাৰে</string>
+    <string name="patch_source_dialog_show">#%1$d দেখুওক</string>
+    <string name="patch_source_dialog_switch">#%1$d ক %2$s লৈ সলনি কৰক</string>
+    <string name="patch_source_dialog_pr_of">%1$s ৰ এটা পুল ৰিকুৱেষ্ট (#%2$d)। য’ত দুয়োটাৰ একেই পেচ থাকে, তালিকাৰ ওপৰত থকাটোৱে অগ্ৰাধিকাৰ পায়</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB বন্ধ</string>
     <string name="device_indicator_checking">চেক কৰা হৈছে…</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">এজন সমৰ্থক হওক</string>
     <string name="people_more">আৰু %1$s জন</string>
     <string name="people_unavailable">তালিকাত লোড কৰিব পৰা নগ'ল</string>
+    <string name="contributor_profile">GitHub প্ৰফাইল</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">নৱতম</string>
     <string name="changelog_badge_prerelease">প্ৰি-ৰিলিজ</string>

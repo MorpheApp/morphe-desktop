@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Усе праграмы</string>
     <string name="home_filter_your_apps">Вашы праграмы</string>
+    <string name="home_filter_pin_tooltip">Адкрыць Галоўную на гэтай ўкладцы</string>
+    <string name="home_filter_pinned_tooltip">Галоўная адкрываецца на гэтай ўкладцы</string>
+    <string name="home_filter_pin_description">Адкрыць Галоўную ў %1$s</string>
     <string name="home_banner_view">Прагляд</string>
     <string name="home_your_apps_install_ready">Гатова да ўстаноўкі</string>
     <string name="home_action_install_to_device">Усталяваць на прыладу</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Для загрузкі крыніц pull-запыту патрабуецца GitHub PAT</string>
     <string name="source_error_pr_no_artifact">Для pull-запыту артэфакты не знойдзены</string>
     <string name="source_error_patcher_incompatible">Гэтая крыніца створана для патчара %1$s, але Morphe %2$s уключае патчар %3$s. Абнавіце Morphe, каб выкарыстоўваць яе</string>
+    <string name="source_error_bundle_linkage">Гэты крыніца не працуе з Morphe %1$s: не удалось завантажыць %2$s. Магчыма, аўтару трэба яе абнавіць</string>
     <string name="version_label_local">Лакальны</string>
     <string name="add_source">Дадаць крыніцу</string>
     <string name="source_sheet_title">Крыніцы патчаў</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Перацягвайце крыніцы, каб усталяваць прыярытэт. Меншыя лікі маюць прыярытэт, калі дзве крыніцы ўключаюць адзін і той жа патч</string>
     <string name="sources_page_reloading">Перазагрузка крыніц…</string>
     <string name="source_card_version">Версія</string>
+    <string name="source_card_refresh_tooltip">Праверыць</string>
+    <string name="source_card_refresh_description">Праверыць %1$s яшчэ раз</string>
     <string name="source_card_pull_request">Запыт на зліянне</string>
     <string name="source_card_pinned">Закрэплена</string>
     <string name="source_card_pinned_tip">Закрэплена ва ўсіх версіях</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">Выбраць файл .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Выбраць папку (выкарыстоўваецца самы новы .mpp)</string>
     <string name="patch_source_dialog_folder_hint">Выберыце папку, каб заўсёды загружаць самы новы .mpp з яе - зручна пры перазборцы патчаў</string>
+    <string name="patch_source_dialog_crumb">Крыніцы</string>
+    <string name="patch_source_dialog_crumb_new">новы</string>
+    <string name="patch_source_dialog_field_placeholder">Устаўце спасылку або ўласнік/рэпазіторый</string>
+    <string name="patch_source_dialog_paste">Уставіць</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull-запыт</string>
+    <string name="patch_source_dialog_kind_json">JSON-пакет</string>
+    <string name="patch_source_dialog_kind_file">Файл .mpp</string>
+    <string name="patch_source_dialog_via_deep_link">З спасылкі Morphe</string>
+    <string name="patch_source_dialog_via_bare">ўласнік/рэпазіторый, чытаецца як GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">галіна dev, пачынаецца з Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">галіна main, пачынаецца зі Stable</string>
+    <string name="patch_source_dialog_via_release">Спасылка на рэліз %1$s, дадае ўвесь рэпазіторый і сачыць за яго апошнім рэлізум</string>
+    <string name="patch_source_dialog_via_dev_bundle">Bundle-файл у dev, пачынае з Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">Bundle-файл у main</string>
+    <string name="patch_source_dialog_via_other_bundle">Bundle-файл у %1$s, заўсёды загружае гэтую галку</string>
+    <string name="patch_source_dialog_priority_tooltip">Прыярытэт. Увядзіце лік або выкарыстайце ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Перамясціць вышэй</string>
+    <string name="patch_source_dialog_priority_down">Перамясціць ніжэй</string>
+    <string name="patch_source_dialog_move_to">Перамясціць на #%1$d, перад %2$s</string>
+    <string name="patch_source_dialog_new_tag">Новы</string>
+    <string name="patch_source_dialog_prerelease_warning">Pre-release зборкі могуць быць нестабільнымі або парушаць працэс патчынга</string>
+    <string name="patch_source_dialog_no_mpp">.mpp не знойдзены</string>
+    <string name="patch_source_dialog_no_releases">Рэлізуў пакуль няма</string>
+    <string name="patch_source_dialog_unreachable">Не удалося падключыцца</string>
+    <string name="patch_source_dialog_ghost_hint">Устаўце спасылку або перацягніце .mpp</string>
+    <string name="patch_source_dialog_already_added">Ужо ёсць у вашых крыніцах</string>
+    <string name="patch_source_dialog_position_of">#%1$d з %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Тое ж рэпазіторый, што і гэтая крыніца, таму паўторнае даданне нічога не змяніць</string>
+    <string name="patch_source_dialog_duplicate_channel">Той жа рэпазіторый, зараз на %1$s. Замест гэтага вы можаце змяніць яго канал</string>
+    <string name="patch_source_dialog_show">Паказаць #%1$d</string>
+    <string name="patch_source_dialog_switch">Пераключыць #%1$d на %2$s</string>
+    <string name="patch_source_dialog_pr_of">Pull-запыт %1$s (#%2$d). Калі ў абодвух ёсць адзін і той жа патч, пераважае той, што вышэй у спісе</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB выключаны</string>
     <string name="device_indicator_checking">Праверка…</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">Стаць падтрымліваючым</string>
     <string name="people_more">І яшчэ %1$s</string>
     <string name="people_unavailable">Не ўдалося загрузіць спіс</string>
+    <string name="contributor_profile">Профіль GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Апошняя</string>
     <string name="changelog_badge_prerelease">Прэрэліз</string>

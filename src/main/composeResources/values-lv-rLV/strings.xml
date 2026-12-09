@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Visas lietotnes</string>
     <string name="home_filter_your_apps">Jūsu lietotnes</string>
+    <string name="home_filter_pin_tooltip">Atvērt Sākumu šajā cilnē</string>
+    <string name="home_filter_pinned_tooltip">Sākums atveras šajā cilnē</string>
+    <string name="home_filter_pin_description">Atvērt Sākumu %1$s</string>
     <string name="home_banner_view">Skatīt</string>
     <string name="home_your_apps_install_ready">Gatavs uzstādīšanai</string>
     <string name="home_action_install_to_device">Uzstādīt ierīcē</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Lai lejupielādētu pull request avotus, ir nepieciešams GitHub PAT</string>
     <string name="source_error_pr_no_artifact">Pull request artefakti netika atrasti</string>
     <string name="source_error_patcher_incompatible">Šis avots ir izveidots lāpītājam %1$s, taču Morphe %2$s ietver lāpītāju %3$s. Atjauniniet Morphe, lai to izmantotu</string>
+    <string name="source_error_bundle_linkage">Šis avots nedarbojas ar Morphe %1$s: neizdevās ielādēt %2$s. Iespējams, ka tām autora ir nepieciešams to atjaunināt</string>
     <string name="version_label_local">Lokāls</string>
     <string name="add_source">Pievienot avotu</string>
     <string name="source_sheet_title">Lāpījumu avoti</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Velciet avotus, lai iestatītu prioritāti. Mazāki skaitļi prioritizē, ja divi avoti ietver vienu un to pašu lāpījumu</string>
     <string name="sources_page_reloading">Avoti tiek pārlādēti…</string>
     <string name="source_card_version">Versija</string>
+    <string name="source_card_refresh_tooltip">Pārbaudīt vēlreiz</string>
+    <string name="source_card_refresh_description">Pārbaudīt %1$s vēlreiz</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Fiksēts</string>
     <string name="source_card_pinned_tip">Fiksēts visās versijās</string>
@@ -745,6 +751,11 @@
     <string name="patch_source_dialog_picker_select_file">Atlasiet .mpp failu</string>
     <string name="patch_source_dialog_picker_select_folder">Atlasiet mapi (tiks izmantots jaunākais .mpp fails)</string>
     <string name="patch_source_dialog_folder_hint">Izvēlieties mapi, lai vienmēr ielādētu tajā esošo jaunāko .mpp failu - tas ir noderīgi, pārbūvējot lāpījumus</string>
+    <string name="patch_source_dialog_crumb">Avoti</string>
+    <string name="patch_source_dialog_crumb_new">jauni</string>
+    <string name="patch_source_dialog_priority_up">Pārvietot uz augšu</string>
+    <string name="patch_source_dialog_priority_down">Pārvietot uz leju</string>
+    <string name="patch_source_dialog_new_tag">Jauni</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB izslēgts</string>
     <string name="device_indicator_checking">Pārbaude…</string>
@@ -1023,7 +1034,9 @@
     <string name="supporters_become">Kļūvi par atbalstītāju</string>
     <string name="people_more">Un vēl %1$s</string>
     <string name="people_unavailable">Neizdevās ielādēt sarakstu</string>
+    <string name="contributor_profile">GitHub profils</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Jaunākā</string>
     <string name="changelog_badge_prerelease">Pirmsizlaide</string>

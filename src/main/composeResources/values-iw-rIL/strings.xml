@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">כל האפליקציות</string>
     <string name="home_filter_your_apps">האפליקציות שלך</string>
+    <string name="home_filter_pin_tooltip">פתח את דף הבית בלשונית זו</string>
+    <string name="home_filter_pinned_tooltip">דף הבית נפתח בלשונית זו</string>
+    <string name="home_filter_pin_description">פתח את דף הבית ב-%1$s</string>
     <string name="home_banner_view">הצג</string>
     <string name="home_your_apps_install_ready">מוכן להתקנה</string>
     <string name="home_action_install_to_device">התקן למכשיר</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">נדרש GitHub PAT כדי להוריד מקורות של בקשת משיכה</string>
     <string name="source_error_pr_no_artifact">לא נמצאו ארטיפקטים עבור בקשת המשיכה</string>
     <string name="source_error_patcher_incompatible">מקור זה נבנה עבור patcher %1$s, אך Morphe %2$s כולל את patcher %3$s. עדכן את Morphe כדי להשתמש בו</string>
+    <string name="source_error_bundle_linkage">מקור זה אינו עובד עם Morphe %1$s: לא ניתן היה לטעון את %2$s. ייתכן שהמחבר שלו צריך לעדכן אותו</string>
     <string name="version_label_local">מקומי</string>
     <string name="add_source">הוסף מקור</string>
     <string name="source_sheet_title">מקורות תיקונים</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">גררו מקורות כדי לקבוע עדיפות. מספרים נמוכים יותר מקבלים עדיפות כאשר שני מקורות כוללים את אותו תיקון</string>
     <string name="sources_page_reloading">טוען מחדש מקורות…</string>
     <string name="source_card_version">גרסה</string>
+    <string name="source_card_refresh_tooltip">בדוק שוב</string>
+    <string name="source_card_refresh_description">בדוק את %1$s שוב</string>
     <string name="source_card_pull_request">בקשת מיזוג</string>
     <string name="source_card_pinned">מעונן</string>
     <string name="source_card_pinned_tip">מעונן בכל הגרסאות</string>
@@ -745,6 +751,9 @@
     <string name="patch_source_dialog_picker_select_file">בחר קובץ .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">בחר תיקייה (נעשה שימוש בקובץ ה-.mpp החדש ביותר)</string>
     <string name="patch_source_dialog_folder_hint">בחר תיקייה כדי שתמיד ייטען קובץ ה-.mpp החדש ביותר שבתוכה - שימושי כשמבנים מחדש טלאים</string>
+    <string name="patch_source_dialog_crumb">מקורות</string>
+    <string name="patch_source_dialog_kind_file">קובץ .mpp</string>
+    <string name="patch_source_dialog_priority_down">הזז למטה</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB כבוי</string>
     <string name="device_indicator_checking">בודק…</string>
@@ -1023,7 +1032,9 @@
     <string name="supporters_become">הפוך לתומך</string>
     <string name="people_more">ועוד %1$s אנשים</string>
     <string name="people_unavailable">לא ניתן היה לטעון את הרשימה</string>
+    <string name="contributor_profile">פרופיל GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">העדכני ביותר</string>
     <string name="changelog_badge_prerelease">גרסת בטא</string>

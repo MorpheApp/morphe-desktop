@@ -24,6 +24,7 @@
     <string name="source_card_disabled_tag">నిలిపివే</string>
     <!-- Signing Key Trust Dialog -->
     <!-- Patch Source Dialogs -->
+    <string name="patch_source_dialog_crumb">మూలాలు</string>
     <!-- Device Indicator -->
     <!-- Error Dialog -->
     <!-- Banners -->

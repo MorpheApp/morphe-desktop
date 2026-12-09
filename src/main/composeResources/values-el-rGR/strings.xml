@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Όλες οι εφαρμογές</string>
     <string name="home_filter_your_apps">Οι εφαρμογές σας</string>
+    <string name="home_filter_pin_tooltip">Άνοιγμα της Αρχικής σε αυτή την καρτέλα</string>
+    <string name="home_filter_pinned_tooltip">Η Αρχική ανοίγει σε αυτή την καρτέλα</string>
+    <string name="home_filter_pin_description">Άνοιγμα της Αρχικής στο %1$s</string>
     <string name="home_banner_view">Προβολή</string>
     <string name="home_your_apps_install_ready">Έτοιμο για εγκατάσταση</string>
     <string name="home_action_install_to_device">Εγκατάσταση στη συσκευή</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Απαιτείται GitHub PAT για τη λήψη των πηγών του pull request</string>
     <string name="source_error_pr_no_artifact">Δεν βρέθηκαν artifacts για το pull request</string>
     <string name="source_error_patcher_incompatible">Αυτή η πηγή έχει δημιουργηθεί για τον patcher %1$s, αλλά το Morphe %2$s περιλαμβάνει τον patcher %3$s. Ενημερώστε το Morphe για να τη χρησιμοποιήσετε</string>
+    <string name="source_error_bundle_linkage">Αυτή η πηγή δεν λειτουργεί με το Morphe %1$s: δεν μπόρεσε να φορτώσει το %2$s. Ίσως χρειαστεί ο δημιουργός της να την ενημερώσει</string>
     <string name="version_label_local">Τοπική</string>
     <string name="add_source">Προσθήκη πηγής</string>
     <string name="source_sheet_title">Πηγές τροποποιήσεων</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Σύρετε τις πηγές για να ορίσετε την προτεραιότητα. Οι μικρότεροι αριθμοί έχουν προτεραιότητα όταν δύο πηγές περιλαμβάνουν την ίδια τροποποίηση</string>
     <string name="sources_page_reloading">Επαναφόρτωση πηγών…</string>
     <string name="source_card_version">Έκδοση</string>
+    <string name="source_card_refresh_tooltip">Έλεγχος ξανά</string>
+    <string name="source_card_refresh_description">Έλεγχος του %1$s ξανά</string>
     <string name="source_card_pull_request">Αίτημα ένταξης</string>
     <string name="source_card_pinned">Καρφιτσωμένο</string>
     <string name="source_card_pinned_tip">Καρφιτσωμένο σε Όλες τις εκδόσεις</string>
@@ -745,6 +751,9 @@
     <string name="patch_source_dialog_picker_select_file">Επιλογή αρχείου .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Επιλέξτε έναν φάκελο (χρησιμοποιείται το νεότερο .mpp)</string>
     <string name="patch_source_dialog_folder_hint">Επιλέξτε έναν φάκελο για να φορτώνεται πάντα το νεότερο .mpp μέσα σε αυτόν - βολικό όταν αναδημιουργείτε patches</string>
+    <string name="patch_source_dialog_crumb">Πηγές</string>
+    <string name="patch_source_dialog_crumb_new">νέο</string>
+    <string name="patch_source_dialog_new_tag">Νέο</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB ανενεργό</string>
     <string name="device_indicator_checking">Έλεγχος…</string>
@@ -1023,7 +1032,9 @@
     <string name="supporters_become">Γίνετε υποστηρικτής</string>
     <string name="people_more">Και %1$s ακόμα</string>
     <string name="people_unavailable">Δεν ήταν δυνατή η φόρτωση της λίστας</string>
+    <string name="contributor_profile">Προφίλ GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Τελευταίο</string>
     <string name="changelog_badge_prerelease">Πρώιμη έκδοση</string>

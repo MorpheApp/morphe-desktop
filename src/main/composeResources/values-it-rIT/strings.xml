@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Tutte le app</string>
     <string name="home_filter_your_apps">Le tue app</string>
+    <string name="home_filter_pin_tooltip">Apri Home in questa scheda</string>
+    <string name="home_filter_pinned_tooltip">Home si apre in questa scheda</string>
+    <string name="home_filter_pin_description">Apri Home su %1$s</string>
     <string name="home_banner_view">Visualizza</string>
     <string name="home_your_apps_install_ready">Pronto per l'installazione</string>
     <string name="home_action_install_to_device">Installa sul dispositivo</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">È richiesto un PAT GitHub per scaricare le sorgenti delle pull request</string>
     <string name="source_error_pr_no_artifact">Nessun artefatto trovato per la pull request</string>
     <string name="source_error_patcher_incompatible">Questa sorgente è stata creata per il patcher %1$s, ma Morphe %2$s include il patcher %3$s. Aggiorna Morphe per utilizzarla</string>
+    <string name="source_error_bundle_linkage">Questa sorgente non funziona con Morphe %1$s: non è stato possibile caricare %2$s. L'autore potrebbe doverla aggiornare</string>
     <string name="version_label_local">Locale</string>
     <string name="add_source">Aggiungi fonte</string>
     <string name="source_sheet_title">Fonti delle patch</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Trascina le sorgenti per impostare la priorità. I numeri più bassi hanno la priorità quando due sorgenti includono la stessa modifica</string>
     <string name="sources_page_reloading">Ricaricamento sorgenti…</string>
     <string name="source_card_version">Versione</string>
+    <string name="source_card_refresh_tooltip">Controlla di nuovo</string>
+    <string name="source_card_refresh_description">Controlla di nuovo %1$s</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Fissato</string>
     <string name="source_card_pinned_tip">Fissato in Tutte le versioni</string>
@@ -745,6 +751,7 @@
     <string name="patch_source_dialog_picker_select_file">Seleziona file .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Seleziona una cartella (viene usato il .mpp più recente)</string>
     <string name="patch_source_dialog_folder_hint">Scegli una cartella per caricare sempre il .mpp più recente al suo interno: utile quando ricompili le patch</string>
+    <string name="patch_source_dialog_crumb">Fonti</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB disattivato</string>
     <string name="device_indicator_checking">Controllo…</string>
@@ -1023,7 +1030,9 @@
     <string name="supporters_become">Diventa un sostenitore</string>
     <string name="people_more">E altri %1$s</string>
     <string name="people_unavailable">Impossibile caricare l'elenco</string>
+    <string name="contributor_profile">Profilo GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Ultimo</string>
     <string name="changelog_badge_prerelease">Pre-rilascio</string>

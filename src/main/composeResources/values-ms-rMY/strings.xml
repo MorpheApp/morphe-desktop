@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Semua aplikasi</string>
     <string name="home_filter_your_apps">Aplikasi anda</string>
+    <string name="home_filter_pin_tooltip">Buka Laman Utama pada tab ini</string>
+    <string name="home_filter_pinned_tooltip">Laman Utama dibuka pada tab ini</string>
+    <string name="home_filter_pin_description">Buka Laman Utama pada %1$s</string>
     <string name="home_banner_view">Lihat</string>
     <string name="home_your_apps_install_ready">Sedia untuk dipasang</string>
     <string name="home_action_install_to_device">Pasang ke peranti</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">PAT GitHub diperlukan untuk memuat turun sumber permintaan tarik</string>
     <string name="source_error_pr_no_artifact">Tiada artifak ditemui untuk permintaan tarik</string>
     <string name="source_error_patcher_incompatible">Sumber ini dibina untuk patcher %1$s, tetapi Morphe %2$s menyertakan patcher %3$s. Kemas kini Morphe untuk menggunakannya</string>
+    <string name="source_error_bundle_linkage">Sumber ini tidak berfungsi dengan Morphe %1$s: ia tidak dapat memuatkan %2$s. Pengarangnya mungkin perlu mengemas kini sumber tersebut</string>
     <string name="version_label_local">Tempatan</string>
     <string name="add_source">Tambah sumber</string>
     <string name="source_sheet_title">Tampalan sumber-sumber</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Seret sumber untuk menetapkan keutamaan. Nombor yang lebih rendah diberi keutamaan apabila dua sumber menyertakan tampalan yang sama</string>
     <string name="sources_page_reloading">Memuat semula sumber…</string>
     <string name="source_card_version">Versi</string>
+    <string name="source_card_refresh_tooltip">Semak semula</string>
+    <string name="source_card_refresh_description">Semak %1$s semula</string>
     <string name="source_card_pull_request">Permintaan tarik</string>
     <string name="source_card_pinned">Disematkan</string>
     <string name="source_card_pinned_tip">Disematkan dalam Semua versi</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">Pilih fail .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Pilih folder (.mpp terbaru akan digunakan)</string>
     <string name="patch_source_dialog_folder_hint">Pilih folder untuk sentiasa memuatkan .mpp terbaru di dalamnya - memudahkan semasa membina semula tampalan</string>
+    <string name="patch_source_dialog_crumb">Sumber</string>
+    <string name="patch_source_dialog_crumb_new">baharu</string>
+    <string name="patch_source_dialog_field_placeholder">Tampal pautan, atau pemilik/repo</string>
+    <string name="patch_source_dialog_paste">Tampal</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Permintaan tarik</string>
+    <string name="patch_source_dialog_kind_json">Bundel JSON</string>
+    <string name="patch_source_dialog_kind_file">fail .mpp</string>
+    <string name="patch_source_dialog_via_deep_link">Daripada pautan Morphe</string>
+    <string name="patch_source_dialog_via_bare">pemilik/repo, dibaca sebagai GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">cawangan dev, bermula pada Pra-rilis</string>
+    <string name="patch_source_dialog_via_main_branch">cawangan utama, bermula pada Stabil</string>
+    <string name="patch_source_dialog_via_release">Pautan Rilis %1$s, menambah keseluruhan repo dan mengikut rilis terbaharunya</string>
+    <string name="patch_source_dialog_via_dev_bundle">Fail Bundle pada dev, bermula pada Pra-rilis</string>
+    <string name="patch_source_dialog_via_main_bundle">Fail Bundle pada utama</string>
+    <string name="patch_source_dialog_via_other_bundle">Fail Bundle pada %1$s, sentiasa memuatkan cawangan ini</string>
+    <string name="patch_source_dialog_priority_tooltip">Keutamaan. Taip nombor atau gunakan ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Gerakkan ke atas</string>
+    <string name="patch_source_dialog_priority_down">Gerakkan ke bawah</string>
+    <string name="patch_source_dialog_move_to">Gerakkan ke #%1$d, sebelum %2$s</string>
+    <string name="patch_source_dialog_new_tag">Baharu</string>
+    <string name="patch_source_dialog_prerelease_warning">Binaan Pra-rilis mungkin tidak stabil atau boleh merosakkan penampalan</string>
+    <string name="patch_source_dialog_no_mpp">Tiada .mpp dijumpai</string>
+    <string name="patch_source_dialog_no_releases">Tiada keluaran lagi</string>
+    <string name="patch_source_dialog_unreachable">Tidak dapat dicapai</string>
+    <string name="patch_source_dialog_ghost_hint">Tampal pautan atau lepaskan .mpp</string>
+    <string name="patch_source_dialog_already_added">Sudah ada dalam sumber anda</string>
+    <string name="patch_source_dialog_position_of">#%1$d daripada %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Repositori yang sama dengan sumber ini, jadi menambahnya sekali lagi tidak akan memberi apa-apa kesan</string>
+    <string name="patch_source_dialog_duplicate_channel">Repositori yang sama, kini pada %1$s. Anda boleh menukar salurannya sebagai ganti</string>
+    <string name="patch_source_dialog_show">Tunjukkan #%1$d</string>
+    <string name="patch_source_dialog_switch">Tukar #%1$d kepada %2$s</string>
+    <string name="patch_source_dialog_pr_of">Permintaan tarik %1$s (#%2$d). Jika kedua-duanya mempunyai tampalan yang sama, yang lebih tinggi dalam senarai akan dipilih</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB tutup</string>
     <string name="device_indicator_checking">Menyemak…</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">Jadi penyokong</string>
     <string name="people_more">Dan %1$s lagi</string>
     <string name="people_unavailable">Tidak dapat memuatkan senarai</string>
+    <string name="contributor_profile">Profil GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Terbaharu</string>
     <string name="changelog_badge_prerelease">Pra-rilis</string>

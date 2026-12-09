@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">ແອັບທັງໝົດ</string>
     <string name="home_filter_your_apps">ແອັບຂອງທ່ານ</string>
+    <string name="home_filter_pin_tooltip">ເປີດໜ້າຫຼັກໃນແທັບນີ້</string>
+    <string name="home_filter_pinned_tooltip">ໜ້າຫຼັກຈະເປີດໃນແທັບນີ້</string>
+    <string name="home_filter_pin_description">ເປີດໜ້າຫຼັກໃນ %1$s</string>
     <string name="home_banner_view">ເບິ່ງ</string>
     <string name="home_your_apps_install_ready">ພ້ອມຕິດຕັ້ງ</string>
     <string name="home_action_install_to_device">ຕິດຕັ້ງລົງໃນອຸປະກອນ</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">ຕ້ອງມີ GitHub PAT ເພື່ອດາວໂຫລດແຫຼ່ງຂໍ້ມູນ pull request</string>
     <string name="source_error_pr_no_artifact">ບໍ່ພົບ artifacts ສຳລັບ pull request</string>
     <string name="source_error_patcher_incompatible">ແຫຼ່ງຂໍ້ມູນນີ້ຖືກສ້າງຂຶ້ນສຳລັບ patcher %1$s, ແຕ່ Morphe %2$s ປະກອບມີ patcher %3$s. ອັບເດດ Morphe ເພື່ອໃຊ້ງານມັນ</string>
+    <string name="source_error_bundle_linkage">ແຫຼ່ງຂໍ້ມູນນີ້ບໍ່ເຮັດວຽກກັບ Morphe %1$s: ມັນບໍ່ສາມາດໂຫລດ %2$s ໄດ້. ຜູ້ສ້າງອາດຈະຕ້ອງໄດ້ອັບເດດມັນ</string>
     <string name="version_label_local">ທ້ອງຖິ່ນ</string>
     <string name="add_source">ເພີ່ມແຫຼ່ງຂໍ້ມູນ</string>
     <string name="source_sheet_title">ແຫຼ່ງຂໍ້ມູນ Patch</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">ລາກແຫຼ່ງທີ່ມາເພື່ອຕັ້ງລໍາດັບຄວາມສໍາຄັນ. ຕົວເລກທີ່ນ້ອຍກວ່າຈະໄດ້ຮັບຄວາມສໍາຄັນກ່ອນ ເມື່ອມີສອງແຫຼ່ງທີ່ມາທີ່ມີບົດປັບປຸງດຽວກັນ</string>
     <string name="sources_page_reloading">ກຳລັງໂຫຼດແຫຼ່ງທີ່ມາຄືນໃໝ່…</string>
     <string name="source_card_version">ເວີຊັນ</string>
+    <string name="source_card_refresh_tooltip">ກວດສອບຄືນໃໝ່</string>
+    <string name="source_card_refresh_description">ກວດສອບ %1$s ຄືນໃໝ່</string>
     <string name="source_card_pull_request">ຄຳຮ້ອງຂໍດຶງຂໍ້ມູນ (Pull request)</string>
     <string name="source_card_pinned">ປັກໝຸດໄວ້</string>
     <string name="source_card_pinned_tip">ປັກໝຸດໄວ້ໃນທຸກເວີຊັນ</string>
@@ -745,6 +751,7 @@
     <string name="patch_source_dialog_picker_select_file">ເລືອກໄຟລ໌ .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">ເລືອກໂຟນເດີ (ຈະໃຊ້ .mpp ທີ່ໃໝ່ທີ່ສຸດ)</string>
     <string name="patch_source_dialog_folder_hint">ເລືອກໂຟນເດີເພື່ອໂຫລດໄຟລ໌ .mpp ຫຼ້າສຸດໃນນັ້ນສະເໝີ - ສະດວກໃນເວລາສ້າງ patches ຄືນໃໝ່</string>
+    <string name="patch_source_dialog_crumb">ແຫຼ່ງຂໍ້ມູນ</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB ປິດ</string>
     <string name="device_indicator_checking">ກຳລັງກວດສອບ…</string>
@@ -1023,7 +1030,9 @@
     <string name="supporters_become">ກາຍເປັນຜູ້ສະໜັບສະໜູນ</string>
     <string name="people_more">ແລະ ອີກ %1$s ຄົນ</string>
     <string name="people_unavailable">ບໍ່ສາມາດໂຫຼດລາຍການໄດ້</string>
+    <string name="contributor_profile">ໂປຣຟາຍ GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">ຫຼ້າສຸດ</string>
     <string name="changelog_badge_prerelease">ລຸ້ນກ່ອນປ່ອຍຕົວຈິງ</string>

@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Barcha ilovalar</string>
     <string name="home_filter_your_apps">Sizning ilovalaringiz</string>
+    <string name="home_filter_pin_tooltip">Bosh sahifani ushbu vkladkada ochish</string>
+    <string name="home_filter_pinned_tooltip">Bosh sahifa ushbu vkladkada ochiladi</string>
+    <string name="home_filter_pin_description">Bosh sahifani %1$s da ochish</string>
     <string name="home_banner_view">Ko'rish</string>
     <string name="home_your_apps_install_ready">O'rnatishga tayyor</string>
     <string name="home_action_install_to_device">Qurilmaga o'rnatish</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Pull request manbalarini yuklab olish uchun GitHub PAT talab qilinadi</string>
     <string name="source_error_pr_no_artifact">Pull request uchun hech qanday artefaktlar topilmadi</string>
     <string name="source_error_patcher_incompatible">Ushbu manba %1$s patcheri uchun yaratilgan, ammo Morphe %2$s versiyasi %3$s patcherini o'z ichiga oladi. Undan foydalanish uchun Morphe’ni yangilang</string>
+    <string name="source_error_bundle_linkage">Ushbu manba Morphe %1$s bilan ishlamaydi: %2$s yuklanmadi. Muallifi uni yangilashi kerak bo"lishi mumkin</string>
     <string name="version_label_local">Mahalliy</string>
     <string name="add_source">Manba qo‘shish</string>
     <string name="source_sheet_title">Patch manbalari</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Prioritetni belgilash uchun manbalarni suring. Agar ikkita manba bir xil patchga ega bo'lsa, kichik raqamli manba ustunlikka ega bo'ladi</string>
     <string name="sources_page_reloading">Manbalar qayta yuklanmoqda…</string>
     <string name="source_card_version">Versiya</string>
+    <string name="source_card_refresh_tooltip">Qayta tekshirish</string>
+    <string name="source_card_refresh_description">%1$s ni qayta tekshirish</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Qadalgand</string>
     <string name="source_card_pinned_tip">Barcha versiyalarda qadalgand</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">.mpp faylini tanlang</string>
     <string name="patch_source_dialog_picker_select_folder">Papkani tanlang (eng yangi .mpp ishlatiladi)</string>
     <string name="patch_source_dialog_folder_hint">Har doim ichidagi eng yangi .mpp faylini yuklash uchun papka tanlang - bu patchlarni qayta qurishda qulay</string>
+    <string name="patch_source_dialog_crumb">Manbalar</string>
+    <string name="patch_source_dialog_crumb_new">yangi</string>
+    <string name="patch_source_dialog_field_placeholder">Havola yoki egasi/reponi joylang</string>
+    <string name="patch_source_dialog_paste">Joylash</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull request</string>
+    <string name="patch_source_dialog_kind_json">JSON paketi</string>
+    <string name="patch_source_dialog_kind_file">.mpp fayli</string>
+    <string name="patch_source_dialog_via_deep_link">Morphe havolasi orqali</string>
+    <string name="patch_source_dialog_via_bare">ega/repo, GitHub sifatida o'qiladi</string>
+    <string name="patch_source_dialog_via_dev_branch">dev branchi, Pre-release'dan boshlanadi</string>
+    <string name="patch_source_dialog_via_main_branch">main branchi, Stable'dan boshlanadi</string>
+    <string name="patch_source_dialog_via_release">Release %1$s havolasi, butun reponi qo'shadi va uning so'nggi relizini kuzatadi</string>
+    <string name="patch_source_dialog_via_dev_bundle">dev'dagi Bundle fayli, Pre-release'dan boshlanadi</string>
+    <string name="patch_source_dialog_via_main_bundle">main'dagi Bundle fayli</string>
+    <string name="patch_source_dialog_via_other_bundle">%1$s'dagi Bundle fayli, har doim ushbu branchini yuklaydi</string>
+    <string name="patch_source_dialog_priority_tooltip">Prioritet. Son kiriting yoki ⌥← / ⌥→ tugmalaridan foydalaning</string>
+    <string name="patch_source_dialog_priority_up">Yuqoriga ko'chirish</string>
+    <string name="patch_source_dialog_priority_down">Pastga ko'chirish</string>
+    <string name="patch_source_dialog_move_to">#%1$d ga, %2$s dan oldinga ko'chirish</string>
+    <string name="patch_source_dialog_new_tag">Yangi</string>
+    <string name="patch_source_dialog_prerelease_warning">Pre-release versiyalari beqaror bo'lishi yoki patch qilishni buzishi mumkin</string>
+    <string name="patch_source_dialog_no_mpp">.mpp topilmadi</string>
+    <string name="patch_source_dialog_no_releases">Hali relizlar yo'q</string>
+    <string name="patch_source_dialog_unreachable">Unga ulanib bo'lmadi</string>
+    <string name="patch_source_dialog_ghost_hint">Havolani joylang yoki .mpp faylini tashlang</string>
+    <string name="patch_source_dialog_already_added">Manbalaringizda mavjud</string>
+    <string name="patch_source_dialog_position_of">%2$d tadan #%1$d-chi</string>
+    <string name="patch_source_dialog_duplicate_body">Ushbu manba bilan bir xil repozitoriy, shuning uchun uni qayta qo'shish hech qanday natija bermaydi</string>
+    <string name="patch_source_dialog_duplicate_channel">Bir xil repozitoriy, hozirda %1$s kanalida. Buning o'rniga kanalini o'zgartirishingiz mumkin</string>
+    <string name="patch_source_dialog_show">#%1$d ni ko'rsatish</string>
+    <string name="patch_source_dialog_switch">#%1$d ni %2$s ga o'tkazish</string>
+    <string name="patch_source_dialog_pr_of">%1$s (#%2$d) ning pull so'rovi. Ikkalasida ham bir xil patch bo'lganda, ro'yxatning yuqorisidagisi ustunlik qiladi</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB o'chirilgan</string>
     <string name="device_indicator_checking">Tekshirilmoqda…</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">Homiylikka qo'shiling</string>
     <string name="people_more">Va yana %1$s kishi</string>
     <string name="people_unavailable">Ro'yxatni yuklab bo'lmadi</string>
+    <string name="contributor_profile">GitHub profili</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Oxirgisi</string>
     <string name="changelog_badge_prerelease">Pre-reliz</string>

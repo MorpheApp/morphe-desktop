@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Lahat ng app</string>
     <string name="home_filter_your_apps">Iyong mga app</string>
+    <string name="home_filter_pin_tooltip">Buksan ang Home sa tab na ito</string>
+    <string name="home_filter_pinned_tooltip">Nagbubukas ang Home sa tab na ito</string>
+    <string name="home_filter_pin_description">Buksan ang Home sa %1$s</string>
     <string name="home_banner_view">Tingnan</string>
     <string name="home_your_apps_install_ready">Handa nang i-install</string>
     <string name="home_action_install_to_device">I-install sa device</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Kinakailangan ang GitHub PAT upang i-download ang mga source ng pull request</string>
     <string name="source_error_pr_no_artifact">Walang nakitang artifact para sa pull request</string>
     <string name="source_error_patcher_incompatible">Ang mapagkukunang ito ay ginawa para sa patcher %1$s, ngunit ang Morphe %2$s ay may kasamang patcher %3$s. I-update ang Morphe para magamit ito</string>
+    <string name="source_error_bundle_linkage">Hindi gumagana ang source na ito sa Morphe %1$s: hindi nito ma-load ang %2$s. Maaaring kailanganin itong i-update ng author nito</string>
     <string name="version_label_local">Lokal</string>
     <string name="add_source">Magdagdag ng source</string>
     <string name="source_sheet_title">Mga source ng patch</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">I-drag ang mga mapagkukunan para itakda ang priyoridad. Mas may priyoridad ang mga mas mababang numero kapag ang dalawang mapagkukunan ay may parehong patch</string>
     <string name="sources_page_reloading">Iniloload muli ang mga mapagkukunan…</string>
     <string name="source_card_version">Bersyon</string>
+    <string name="source_card_refresh_tooltip">Suriin muli</string>
+    <string name="source_card_refresh_description">Suriin muli ang %1$s</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Naka-pin</string>
     <string name="source_card_pinned_tip">Naka-pin sa Lahat ng bersyon</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">Pumili ng .mpp file</string>
     <string name="patch_source_dialog_picker_select_folder">Pumili ng folder (gagamitin ang pinakabagong .mpp)</string>
     <string name="patch_source_dialog_folder_hint">Pumili ng folder upang palaging i-load ang pinakabagong .mpp sa loob nito - madaling gamitin kapag muli kang nagbu-build ng mga patch</string>
+    <string name="patch_source_dialog_crumb">Mga mapagkukunan</string>
+    <string name="patch_source_dialog_crumb_new">bago</string>
+    <string name="patch_source_dialog_field_placeholder">I-paste ang link, o owner/repo</string>
+    <string name="patch_source_dialog_paste">I-paste</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull request</string>
+    <string name="patch_source_dialog_kind_json">JSON bundle</string>
+    <string name="patch_source_dialog_kind_file">.mpp file</string>
+    <string name="patch_source_dialog_via_deep_link">Mula sa isang Morphe link</string>
+    <string name="patch_source_dialog_via_bare">owner/repo, babasahin bilang GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">dev branch, nagsisimula sa Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">main branch, nagsisimula sa Stable</string>
+    <string name="patch_source_dialog_via_release">Release %1$s link, idinaragdag ang buong repo at sinusundan ang pinakabagong release nito</string>
+    <string name="patch_source_dialog_via_dev_bundle">Bundle file sa dev, nagsisimula sa Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">Bundle file sa main</string>
+    <string name="patch_source_dialog_via_other_bundle">Bundle file sa %1$s, laging kinakarga ang branch na ito</string>
+    <string name="patch_source_dialog_priority_tooltip">Prayoridad. Mag-type ng numero o gamitin ang ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Ilipat pataas</string>
+    <string name="patch_source_dialog_priority_down">Ilipat pababa</string>
+    <string name="patch_source_dialog_move_to">Ilipat sa #%1$d, bago ang %2$s</string>
+    <string name="patch_source_dialog_new_tag">Bago</string>
+    <string name="patch_source_dialog_prerelease_warning">Ang mga pre-release build ay maaaring hindi stable o makasira sa patching</string>
+    <string name="patch_source_dialog_no_mpp">Walang nahanap na .mpp</string>
+    <string name="patch_source_dialog_no_releases">Wala pang mga release</string>
+    <string name="patch_source_dialog_unreachable">Hindi ito maabot</string>
+    <string name="patch_source_dialog_ghost_hint">Mag-paste ng link o mag-drop ng .mpp</string>
+    <string name="patch_source_dialog_already_added">Nasa iyong mga source na</string>
+    <string name="patch_source_dialog_position_of">#%1$d sa %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Kaparehong repository ng source na ito, kaya ang pagdaragdag nito muli ay walang maidudulot</string>
+    <string name="patch_source_dialog_duplicate_channel">Kaparehong repository, kasalukuyang nasa %1$s. Maaari mong palitan ang channel nito sa halip</string>
+    <string name="patch_source_dialog_show">Ipakita ang #%1$d</string>
+    <string name="patch_source_dialog_switch">Ilipat ang #%1$d sa %2$s</string>
+    <string name="patch_source_dialog_pr_of">Isang pull request ng %1$s (#%2$d). Kung pareho silang may patch, ang mas mataas sa listahan ang mananaig</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">Naka-off ang ADB</string>
     <string name="device_indicator_checking">Sinusuri…</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">Maging isang suportante</string>
     <string name="people_more">At %1$s pa</string>
     <string name="people_unavailable">Hindi ma-load ang listahan</string>
+    <string name="contributor_profile">GitHub profile</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Pinakabago</string>
     <string name="changelog_badge_prerelease">Pre-release</string>
