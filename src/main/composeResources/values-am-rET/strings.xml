@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">ቅድመ-ልቀት ፓቾችን ማብራት?</string>
     <string name="source_prerelease_body">ቅድመ-ልቀት ግንባታዎች አሁንም በልማት ላይ ናቸው። ፓቾች ሊበላሹ ወይም መተግበሪያውን ሊያበላሹ ይችላሉ፣ እና ባህሪያት ያለ ማስጠንቀቂያ ሊለወጡ ይችላሉ</string>
     <string name="source_prerelease_confirm">አግብር</string>
-    <string name="patch_source_dialog_kind_repository">የርቀት</string>
     <string name="patch_source_dialog_kind_local">የአካባቢ</string>
-    <string name="patch_source_dialog_valid_github">የGitHub ማከማቻ</string>
-    <string name="patch_source_dialog_valid_gitlab">የGitLab ማከማቻ</string>
-    <string name="patch_source_dialog_valid_codeberg">የCodeberg ማከማቻ</string>
-    <string name="patch_source_dialog_valid_json">የJSON ፓች ጥቅል</string>
-    <string name="patch_source_dialog_valid_pr">በ %2$s ላይ ያለ የPull request #%1$s። ሁልጊዜ ከዚህ PR የቅርብ ጊዜውን ግንባታ ይጠቀማል</string>
     <string name="patch_source_dialog_builtin_note">ይህ የተገነባው የጥገና ምንጭ ነው። ስሙ እና ቦታው ሊቀየሩ አይችሉም። በካርዱ ላይ በstable እና pre-release መካከል ይቀያየሩ</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' አልተዘመናም ምክንያቱም የቅርብ ጊዜው ስሪት ቀደም ሲል በነበረው ቁልፍ አልተፈረመም</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">አዲሱን ቁልፍ ላምነው?</string>
     <string name="sources_signing_key_trusted">የታመነ ቁልፍ</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">የአካባቢ ፋይል</string>
-    <string name="patch_source_dialog_name_label">ስም</string>
-    <string name="patch_source_dialog_name_placeholder">የእኔ ብጁ ፓቾች</string>
-    <string name="patch_source_dialog_repo_url_label">የምንጩ URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo ወይም example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">GitHub, GitLab, Codeberg, .json URL, ወይም morphe.software/add-source ሊንክን ይቀበላል</string>
-    <string name="patch_source_dialog_error_name_required">ስም ያስፈልጋል</string>
     <string name="patch_source_dialog_error_invalid_url">ትክክለኛ የGitHub, GitLab, Codeberg, ወይም .json URL ያስገቡ</string>
-    <string name="patch_source_dialog_error_invalid_file">ትክክለኛ .mpp ፋይል ይምረጡ</string>
-    <string name="patch_source_dialog_add_button">ጨምር</string>
     <string name="patch_source_dialog_edit_title">ምንጩን አርም</string>
-    <string name="patch_source_dialog_type_github_repo">የGitHub ማከማቻ</string>
-    <string name="patch_source_dialog_type_github_pr">የGitHub ፑል ሪኩዌስት</string>
-    <string name="patch_source_dialog_type_gitlab_repo">የGitLab ማከማቻ</string>
-    <string name="patch_source_dialog_type_codeberg_repo">የCodeberg ማከማቻ</string>
-    <string name="patch_source_dialog_type_json_bundle">የJSON ፓች ጥቅል</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp ፋይል ወይም ፎልደር</string>
-    <string name="patch_source_dialog_mpp_label">.mpp ፋይል</string>
-    <string name="patch_source_dialog_path_placeholder_dev">ወደ .mpp ወይም ፎልደር የሚወስድ መንገድ</string>
-    <string name="patch_source_dialog_path_placeholder">ወደ .mpp የሚወስድ መንገድ</string>
-    <string name="patch_source_dialog_file_button">ፋይል</string>
-    <string name="patch_source_dialog_picker_select_file">.mpp ፋይል ይምረጡ</string>
     <string name="patch_source_dialog_picker_select_folder">ፎልደር ይምረጡ (አዲሱ .mpp ጥቅም ላይ ይውላል)</string>
-    <string name="patch_source_dialog_folder_hint">ሁልጊዜ በውስጡ ያለውን አዲሱን .mpp ለመጫን ፎልደር ይምረጡ - ፓቾችን በድጋሚ ሲገነቡ ጠቃሚ ነው</string>
-    <string name="patch_source_dialog_crumb">ምንጮች</string>
-    <string name="patch_source_dialog_crumb_new">አዲስ</string>
     <string name="patch_source_dialog_field_placeholder">ሊንክን፣ ወይም ባለቤቱን/ሪፖን ይለጥፉ</string>
     <string name="patch_source_dialog_paste">ለጥፍ</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">ሎጎችን ለማስቀመጥ አልተቻለም</string>
     <string name="settings_runtime_logs_cleared_success">ሎጎች በመሣሪያው ላይ ተጸድተዋል</string>
     <string name="settings_runtime_logs_nothing_captured">እስካሁን ምንም የተመዘገበ ነገር የለም። የተስተካከለውን መተግበሪያ በስልክዎ ላይ ያሂዱ፣ ከዚያ እንደገና ያስቀምጡ</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">የፑል ሪኩዌስት አርቲፋክቶችን ለማውረድ public_repo ስኮፕ ያለው የGitHub Personal Access Token (PAT) ያስፈልጋል። በ %1$s ላይ public_repo ስኮፕ ያለው PAT ይፍጠሩ</string>
-    <string name="settings_github_pat_label">የግል መዳረሻ ቶከን</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">የመግቢያ டோከኖች</string>
+    <string name="settings_access_tokens_github_description">ለፑል ጥያቄ ምንጮች፣ ለግል ማከማቻዎች እና ለላቀ የGitHub ፍጥነት ገደብ</string>
+    <string name="settings_access_tokens_gitlab_description">በግል የGitLab ማከማቻዎች ውስጥ ላሉ ምንጮች</string>
+    <string name="settings_access_token_create">በ %1$s ላይ டோከን ፍጠራ</string>
+    <string name="settings_access_token_create_description">%1$sን በ %2$s ስኮፕ አስቀድሞ በመምረጥ ይከፍታል</string>
+    <string name="settings_access_token_checking">በ %1$s እየተረጋገጠ ነው…</string>
+    <string name="settings_access_token_account">ወደ %1$s እንደ %2$s ተገብቷል</string>
+    <string name="settings_access_token_rejected">%1$s ይህን டோከን ውድቅ አድርጎታል። ጊዜው አልፎ ሊሆን ይችላል ወይም ተሰርዟል</string>
+    <string name="settings_access_token_unreachable">ይህንን டோከን ለማረጋገጥ %1$sን ማግኘት አልተቻለም</string>
     <!-- App Info Dialog -->
     <string name="about_component">ዴስክቶፕ</string>
     <string name="about_version_patcher">ፓቸር v%1$s</string>

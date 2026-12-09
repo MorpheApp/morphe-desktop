@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">पूर्व प्रकाशित पॅच सक्षम करायचे का?</string>
     <string name="source_prerelease_body">प्री-रिलीज बिल्ड अजूनही विकासात आहेत. पॅचेस अयशस्वी होऊ शकतात किंवा ॲप तुटू शकतो, आणि सूचनेशिवाय वैशिष्ट्ये बदलू शकतात.</string>
     <string name="source_prerelease_confirm">सक्षम करा</string>
-    <string name="patch_source_dialog_kind_repository">बाहेरून</string>
     <string name="patch_source_dialog_kind_local">याच फोनमधील</string>
-    <string name="patch_source_dialog_valid_github">GitHub रिपॉझिटरी</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab रिपॉझिटरी</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg रिपॉझिटरी</string>
-    <string name="patch_source_dialog_valid_json">JSON पॅच बंडल</string>
-    <string name="patch_source_dialog_valid_pr">%2$s वरील पुल रिक्वेस्ट #%1$s. नेहमी या PR मधील नवीनतम बिल्ड वापरते</string>
     <string name="patch_source_dialog_builtin_note">हा अंगभूत पॅच स्रोत आहे. याचे नाव आणि स्थान बदलता येणार नाही. त्याच्या कार्डवर स्टेबल आणि प्री-रिलीज दरम्यान स्विच करा</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' अपडेट केले नाही कारण त्याची नवीनतम रिलीज पूर्वी वापरलेल्या की द्वारे स्वाक्षरीत नाही</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">नवीन की वर विश्वास ठेवावा का?</string>
     <string name="sources_signing_key_trusted">विश्वसनीय की</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">स्थानिक फाइल</string>
-    <string name="patch_source_dialog_name_label">नाव</string>
-    <string name="patch_source_dialog_name_placeholder">माझे सानुकूल पॅचेस</string>
-    <string name="patch_source_dialog_repo_url_label">मुळाची लिंक</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo किंवा example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">GitHub, GitLab, Codeberg, .json URL, किंवा morphe.software/add-source लिंक स्वीकारले जाते</string>
-    <string name="patch_source_dialog_error_name_required">नाव आवश्यक आहे</string>
     <string name="patch_source_dialog_error_invalid_url">कृपया वैध GitHub, GitLab, Codeberg, किंवा .json URL प्रविष्ट करा</string>
-    <string name="patch_source_dialog_error_invalid_file">वैध .mpp फाईल निवडा</string>
-    <string name="patch_source_dialog_add_button">जोडा</string>
     <string name="patch_source_dialog_edit_title">स्रोत संपादित करा</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub रिपॉझिटरी</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub पुल रिक्वेस्ट</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab रिपॉझिटरी</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg रिपॉझिटरी</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON पॅच बंडल</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp फाइल किंवा फोल्डर</string>
-    <string name="patch_source_dialog_mpp_label">.mpp फाइल</string>
-    <string name="patch_source_dialog_path_placeholder_dev">.mpp किंवा फोल्डरचा पाथ</string>
-    <string name="patch_source_dialog_path_placeholder">.mpp चा पाथ</string>
-    <string name="patch_source_dialog_file_button">फाइल</string>
-    <string name="patch_source_dialog_picker_select_file">.mpp फाइल निवडा</string>
     <string name="patch_source_dialog_picker_select_folder">फोल्डर निवडा (सर्वात नवीन .mpp वापरली जाईल)</string>
-    <string name="patch_source_dialog_folder_hint">नेहमी त्यातील नवीन .mpp लोड करण्यासाठी फोल्डर निवडा - पॅचेस पुन्हा तयार करताना सोयीस्कर</string>
-    <string name="patch_source_dialog_crumb">स्रोत</string>
-    <string name="patch_source_dialog_crumb_new">नवीन</string>
     <string name="patch_source_dialog_field_placeholder">लिंक, किंवा मालक/रिपो पेस्ट करा</string>
     <string name="patch_source_dialog_paste">पेस्ट करा</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">लॉग्स सेव्ह करण्यात अयशस्वी</string>
     <string name="settings_runtime_logs_cleared_success">डिव्हाइसवरील लॉग्स साफ झाले</string>
     <string name="settings_runtime_logs_nothing_captured">अद्याप काहीही कॅप्चर केलेले नाही. तुमच्या फोनवर पॅच केलेले ॲप चालवा, त्यानंतर पुन्हा सेव्ह करा</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">पुल रिक्वेस्ट आर्टिफॅक्ट्स डाउनलोड करण्यासाठी public_repo स्कोपसह GitHub पर्सनल ॲक्सेस टोकन (PAT) आवश्यक आहे. %1$s वर public_repo स्कोपसह PAT तयार करा</string>
-    <string name="settings_github_pat_label">पर्सनल ॲक्सेस टोकन</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">ॲक्सेस टोकन्स</string>
+    <string name="settings_access_tokens_github_description">पुल रिक्वेस्ट स्त्रोत, खाजगी रिपॉझिटरीज आणि उच्च GitHub रेट लिमिटसाठी</string>
+    <string name="settings_access_tokens_gitlab_description">खाजगी GitLab रिपॉझिटरीजमधील स्त्रोतांसाठी</string>
+    <string name="settings_access_token_create">%1$s वर टोकन तयार करा</string>
+    <string name="settings_access_token_create_description">%2$s स्कोप आधीच निवडलेले असताना %1$s उघडते</string>
+    <string name="settings_access_token_checking">%1$s द्वारे तपासत आहे…</string>
+    <string name="settings_access_token_account">%2$s म्हणून %1$s मध्ये साइन इन केले आहे</string>
+    <string name="settings_access_token_rejected">%1$s ने हे टोकन नाकारले आहे. ते कदाचित कालबाह्य झाले असावे किंवा रद्द केले असावे</string>
+    <string name="settings_access_token_unreachable">हे टोकन तपासण्यासाठी %1$s शी संपर्क होऊ शकला नाही</string>
     <!-- App Info Dialog -->
     <string name="about_component">डेस्कटॉप</string>
     <string name="about_version_patcher">पॅचर v%1$s</string>

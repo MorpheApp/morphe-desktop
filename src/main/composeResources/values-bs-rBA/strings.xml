@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Omogući zakrpe iz predizdanja?</string>
     <string name="source_prerelease_body">Buildovi iz predizdanja su još uvijek u razvoju. Zakrpe mogu zakazati ili pokvariti aplikaciju, a funkcionalnosti se mogu promijeniti bez upozorenja</string>
     <string name="source_prerelease_confirm">Omogući</string>
-    <string name="patch_source_dialog_kind_repository">Udaljeno</string>
     <string name="patch_source_dialog_kind_local">Lokalno</string>
-    <string name="patch_source_dialog_valid_github">GitHub repozitorij</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab repozitorij</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg repozitorij</string>
-    <string name="patch_source_dialog_valid_json">JSON paket zakrpa</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s na %2$s. Uvijek koristi najnoviji build iz ovog PR-a</string>
     <string name="patch_source_dialog_builtin_note">Ovo je ugrađeni izvor zakrpa. Njegovo ime i lokacija se ne mogu promijeniti. Prebacujte između stabilne verzije i predizdanja na njegovoj kartici</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' nije ažuriran jer njegovo najnovije izdanje nije potpisano ključem koji je koristio ranije</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Vjerovati novom ključu?</string>
     <string name="sources_signing_key_trusted">Pouzdan ključ</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Lokalna datoteka</string>
-    <string name="patch_source_dialog_name_label">Ime</string>
-    <string name="patch_source_dialog_name_placeholder">Moje prilagođene zakrpe</string>
-    <string name="patch_source_dialog_repo_url_label">URL izvora</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/vlasnik/repo ili example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Prihvata GitHub, GitLab, Codeberg, .json URL ili morphe.software/add-source link</string>
-    <string name="patch_source_dialog_error_name_required">Ime je obavezno</string>
     <string name="patch_source_dialog_error_invalid_url">Unesite validan GitHub, GitLab, Codeberg ili .json URL</string>
-    <string name="patch_source_dialog_error_invalid_file">Odaberite važeću .mpp datoteku</string>
-    <string name="patch_source_dialog_add_button">Dodaj</string>
     <string name="patch_source_dialog_edit_title">Uredi izvor</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub repozitorij</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub zahtjev za povlačenje (Pull Request)</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab repozitorij</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg repozitorij</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON paket zakrpa</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp datoteka ili mapa</string>
-    <string name="patch_source_dialog_mpp_label">.mpp datoteka</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Putanja do .mpp datoteke ili mape</string>
-    <string name="patch_source_dialog_path_placeholder">Putanja do .mpp datoteke</string>
-    <string name="patch_source_dialog_file_button">Datoteka</string>
-    <string name="patch_source_dialog_picker_select_file">Odaberite .mpp datoteku</string>
     <string name="patch_source_dialog_picker_select_folder">Odaberite mapu (koristi se najnovija .mpp datoteka)</string>
-    <string name="patch_source_dialog_folder_hint">Odaberite mapu kako biste uvijek učitali najnoviji .mpp unutar nje - korisno prilikom ponovne izrade zakrpa</string>
-    <string name="patch_source_dialog_crumb">Izvori</string>
-    <string name="patch_source_dialog_crumb_new">novo</string>
     <string name="patch_source_dialog_field_placeholder">Zalijepite link ili vlasnik/repo</string>
     <string name="patch_source_dialog_paste">Zalijepi</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Neuspjelo čuvanje logova</string>
     <string name="settings_runtime_logs_cleared_success">Logovi na uređaju su očišćeni</string>
     <string name="settings_runtime_logs_nothing_captured">Još ništa nije zabilježeno. Pokrenite zakrpljenu aplikaciju na svom telefonu, a zatim ponovite spremanje</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Za preuzimanje artefakata pull requesta potreban je GitHub lični pristupni token (PAT) sa opsegom public_repo. Kreirajte PAT sa opsegom public_repo na %1$s</string>
-    <string name="settings_github_pat_label">Lični pristupni token</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Tokeni za pristup</string>
+    <string name="settings_access_tokens_github_description">Za izvore zahtjeva za povlačenje, privatne repozitorije i veći GitHub limit brzine</string>
+    <string name="settings_access_tokens_gitlab_description">Za izvore u privatnim GitLab repozitorijima</string>
+    <string name="settings_access_token_create">Kreirajte token na %1$s</string>
+    <string name="settings_access_token_create_description">Otvara %1$s sa već odabranim opsegom %2$s</string>
+    <string name="settings_access_token_checking">Provjera sa %1$s…</string>
+    <string name="settings_access_token_account">Prijavljeni ste na %1$s kao %2$s</string>
+    <string name="settings_access_token_rejected">%1$s je odbio ovaj token. Možda je istekao ili je opozvan</string>
+    <string name="settings_access_token_unreachable">Nije bilo moguće pristupiti %1$s kako bi se provjerio ovaj token</string>
     <!-- App Info Dialog -->
     <string name="about_component">Radna površina</string>
     <string name="about_version_patcher">Zakrpljivač v%1$s</string>

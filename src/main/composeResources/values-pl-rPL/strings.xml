@@ -712,13 +712,7 @@
     <string name="source_prerelease_title">Włączyć przedpremierowe modyfikacje?</string>
     <string name="source_prerelease_body">Wersje przedpremierowe są nadal w fazie rozwoju. Modyfikacje mogą zakończyć się niepowodzeniem lub popsuć aplikację, a funkcje mogą ulec zmianie bez ostrzeżenia</string>
     <string name="source_prerelease_confirm">Włącz</string>
-    <string name="patch_source_dialog_kind_repository">Zdalne</string>
     <string name="patch_source_dialog_kind_local">Lokalne</string>
-    <string name="patch_source_dialog_valid_github">Repozytorium GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Repozytorium GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Repozytorium Codeberg</string>
-    <string name="patch_source_dialog_valid_json">Pakiet modyfikacji JSON</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s w %2$s. Zawsze używa najnowszej kompilacji z tego PR</string>
     <string name="patch_source_dialog_builtin_note">To jest wbudowane źródło modyfikacji. Jego nazwy ani lokalizacji nie można zmienić. Przełączaj między wersją stabilną a przedpremierową na jego karcie</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">Nie zaktualizowano źródła "%1$s", ponieważ jego najnowsze wydanie nie zostało podpisane używanym wcześniej kluczem</string>
@@ -728,32 +722,9 @@
     <string name="sources_signing_key_trust_title">Zaufać nowemu kluczowi?</string>
     <string name="sources_signing_key_trusted">Zaufany klucz</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Lokalny plik</string>
-    <string name="patch_source_dialog_name_label">Nazwa</string>
-    <string name="patch_source_dialog_name_placeholder">Moje własne modyfikacje</string>
-    <string name="patch_source_dialog_repo_url_label">Adres źródła</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/właściciel/repo lub przykład.pl/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Obsługuje linki GitHub, GitLab, Codeberg, adresy .json lub linki morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">Nazwa jest wymagana</string>
     <string name="patch_source_dialog_error_invalid_url">Wprowadź prawidłowy adres GitHub, GitLab, Codeberg lub .json</string>
-    <string name="patch_source_dialog_error_invalid_file">Wybierz prawidłowy plik .mpp</string>
-    <string name="patch_source_dialog_add_button">Dodaj</string>
     <string name="patch_source_dialog_edit_title">Edytuj źródło</string>
-    <string name="patch_source_dialog_type_github_repo">Repozytorium GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Repozytorium GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Repozytorium Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">Pakiet modyfikacji JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">Plik .mpp lub folder</string>
-    <string name="patch_source_dialog_mpp_label">Plik .mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Ścieżka do pliku .mpp lub folderu</string>
-    <string name="patch_source_dialog_path_placeholder">Ścieżka do pliku .mpp</string>
-    <string name="patch_source_dialog_file_button">Plik</string>
-    <string name="patch_source_dialog_picker_select_file">Wybierz plik .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Wybierz folder (użyty zostanie najnowszy plik .mpp)</string>
-    <string name="patch_source_dialog_folder_hint">Wybierz folder, aby zawsze wczytywać znajdujący się w nim najnowszy plik .mpp. Przydatne podczas przebudowywania modyfikacji</string>
-    <string name="patch_source_dialog_crumb">Źródła</string>
-    <string name="patch_source_dialog_crumb_new">nowe</string>
     <string name="patch_source_dialog_field_placeholder">Wklej link lub właściciel/repozytorium</string>
     <string name="patch_source_dialog_paste">Wklej</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1042,10 +1013,16 @@
     <string name="settings_runtime_logs_failed_to_save">Nie udało się zapisać logów</string>
     <string name="settings_runtime_logs_cleared_success">Wyczyszczono logi na urządzeniu</string>
     <string name="settings_runtime_logs_nothing_captured">Nic jeszcze nie zarejestrowano. Uruchom zmodyfikowaną aplikację na telefonie, a następnie zapisz ponownie</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">Token GitHub</string>
-    <string name="settings_github_pat_desc">Osobisty token dostępu GitHub (PAT) z zakresem public_repo jest wymagany do pobierania artefaktów z pull requestów. Utwórz PAT z zakresem public_repo na %1$s</string>
-    <string name="settings_github_pat_label">Osobisty token dostępu</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Tokeny dostępu</string>
+    <string name="settings_access_tokens_github_description">Obsługa źródeł z pull requestów, prywatnych repozytoriów oraz wyższy limit zapytań GitHub</string>
+    <string name="settings_access_tokens_gitlab_description">Dla źródeł w prywatnych repozytoriach GitLab</string>
+    <string name="settings_access_token_create">Utwórz token na %1$s</string>
+    <string name="settings_access_token_create_description">Otwiera %1$s ze wstępnie wybranym zakresem %2$s</string>
+    <string name="settings_access_token_checking">Weryfikowanie na %1$s…</string>
+    <string name="settings_access_token_account">Zalogowano w %1$s jako %2$s</string>
+    <string name="settings_access_token_rejected">%1$s odrzucił ten token. Mógł wygasnąć lub zostać unieważniony</string>
+    <string name="settings_access_token_unreachable">Nie udało się połączyć z %1$s, aby zweryfikować ten token</string>
     <!-- App Info Dialog -->
     <string name="about_component">Desktop</string>
     <string name="about_version_patcher">Modyfikator v%1$s</string>

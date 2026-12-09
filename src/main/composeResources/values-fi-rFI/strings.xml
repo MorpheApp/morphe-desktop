@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Ota käyttöön esijulkaisupaikkaukset?</string>
     <string name="source_prerelease_body">Esijulkaisuversiot ovat vielä kehitysvaiheessa. Paikkaukset voivat epäonnistua tai rikkoa sovelluksen, ja ominaisuudet voivat muuttua ilman varoitusta</string>
     <string name="source_prerelease_confirm">Ota käyttöön</string>
-    <string name="patch_source_dialog_kind_repository">Etälähde</string>
     <string name="patch_source_dialog_kind_local">Paikallinen</string>
-    <string name="patch_source_dialog_valid_github">GitHub-arkisto</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab-arkisto</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg-arkisto</string>
-    <string name="patch_source_dialog_valid_json">JSON-paikkauspaketti</string>
-    <string name="patch_source_dialog_valid_pr">Pull-pyyntö #%1$s kohteessa %2$s. Käyttää aina tämän PR:n uusinta versiota</string>
     <string name="patch_source_dialog_builtin_note">Tämä on sisäänrakennettu päivityslähde. Sen nimeä ja sijaintia ei voi muuttaa. Vaihda vakaan ja esijulkaisun välillä sen kortista</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s'-sovellusta ei päivitetty, koska sen viimeisintä versiota ei ole allekirjoitettu aiemmin käytetyllä avaimella</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Luotetaanko uuteen avaimeen?</string>
     <string name="sources_signing_key_trusted">Luotettu avain</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Paikallinen tiedosto</string>
-    <string name="patch_source_dialog_name_label">Nimi</string>
-    <string name="patch_source_dialog_name_placeholder">Omat mukautetut paikkaukset</string>
-    <string name="patch_source_dialog_repo_url_label">Lähteen URL-osoite</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/omistaja/repo tai example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Hyväksytään GitHub, GitLab, Codeberg, .json-URL tai morphe.software/add-source-linkki</string>
-    <string name="patch_source_dialog_error_name_required">Nimi on pakollinen</string>
     <string name="patch_source_dialog_error_invalid_url">Syötä voimassa oleva GitHub-, GitLab-, Codeberg- tai .json-URL</string>
-    <string name="patch_source_dialog_error_invalid_file">Valitse kelvollinen .mpp-tiedosto</string>
-    <string name="patch_source_dialog_add_button">Lisää</string>
     <string name="patch_source_dialog_edit_title">Muokkaa lähdettä</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub-arkisto</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab-arkisto</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg-arkisto</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON-paikkauspaketti</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp-tiedosto tai kansio</string>
-    <string name="patch_source_dialog_mpp_label">.mpp-tiedosto</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Polku .mpp-tiedostoon tai kansioon</string>
-    <string name="patch_source_dialog_path_placeholder">Polku .mpp-tiedostoon</string>
-    <string name="patch_source_dialog_file_button">Tiedosto</string>
-    <string name="patch_source_dialog_picker_select_file">Valitse .mpp-tiedosto</string>
     <string name="patch_source_dialog_picker_select_folder">Valitse kansio (uusin .mpp käytetään)</string>
-    <string name="patch_source_dialog_folder_hint">Valitse kansio, josta aina ladataan uusin .mpp - kätevä kun rakennat paikkauksia uudelleen</string>
-    <string name="patch_source_dialog_crumb">Lähdettä</string>
-    <string name="patch_source_dialog_crumb_new">uusi</string>
     <string name="patch_source_dialog_field_placeholder">Liitä linkki tai omistaja/repo</string>
     <string name="patch_source_dialog_paste">Liitä</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Lokien tallennus epäonnistui</string>
     <string name="settings_runtime_logs_cleared_success">Lokit tyhjennetty laitteella</string>
     <string name="settings_runtime_logs_nothing_captured">Ei vielä tallennettua. Suorita paikattu sovellus puhelimessasi ja tallenna uudelleen</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHubin henkilökohtainen käyttöoikeustunnus</string>
-    <string name="settings_github_pat_desc">Pull request -artefaktien lataamiseen tarvitaan GitHubin henkilökohtainen käyttöoikeustunnus (PAT), jolla on public_repo-oikeus. Luo public_repo-oikeuden sisältävä PAT osoitteessa %1$s</string>
-    <string name="settings_github_pat_label">Henkilökohtainen käyttöoikeustunnus</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Pääsytokenit</string>
+    <string name="settings_access_tokens_github_description">Pull request -lähteille, yksityisille repositorioille ja korkeammalle GitHub-nopeusrajoitukselle</string>
+    <string name="settings_access_tokens_gitlab_description">Yksityisissä GitLab-arkistoissa oleville lähteille</string>
+    <string name="settings_access_token_create">Luo token %1$s-palveluun</string>
+    <string name="settings_access_token_create_description">Avaa %1$s valmiiksi valitulla %2$s-oikeudella</string>
+    <string name="settings_access_token_checking">Tarkistetaan %1$s-palvelulla…</string>
+    <string name="settings_access_token_account">Kirjattu sisään %1$s-palveluun tunnuksella %2$s</string>
+    <string name="settings_access_token_rejected">%1$s hylkäsi tämän tokenin. Se on saattanut vanhentua tai tulla peruutetuksi</string>
+    <string name="settings_access_token_unreachable">Yhteyttä %1$s-palveluun ei saatu tokenin tarkistamiseksi</string>
     <!-- App Info Dialog -->
     <string name="about_component">Työpöytä</string>
     <string name="about_version_patcher">Paikkaaja v%1$s</string>

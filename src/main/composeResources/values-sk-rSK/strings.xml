@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Povoliť predbežne vydané záplaty?</string>
     <string name="source_prerelease_body">Preduvydaní verzie sú stále vo vývoji. Záplaty môžu zlyhať alebo aplikáciu poškodiť a funkcie sa môžu zmeniť bez preddozorného upozornenia</string>
     <string name="source_prerelease_confirm">Povoliť</string>
-    <string name="patch_source_dialog_kind_repository">Vzdialené</string>
     <string name="patch_source_dialog_kind_local">Lokálne</string>
-    <string name="patch_source_dialog_valid_github">Repozitárium GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Repozitárium GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Repozitár Codeberg</string>
-    <string name="patch_source_dialog_valid_json">JSON balík záplát</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s na %2$s. Vždy používa najnovšiu verziu z tohto PR</string>
     <string name="patch_source_dialog_builtin_note">Toto je vstavaný zdroj záplat. Jeho názov a poloha sa nedajú zmeniť. Prepínajte medzi stabilnou a preduvydanou verziou na jeho karte</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' nebol aktualizovaný, pretože jeho najnovšia verzia nie je podpísaná kľúčom, ktorý sa používal predtým</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Dôverovať novému kľúču?</string>
     <string name="sources_signing_key_trusted">Dôveryhodný kľúč</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Lokálny súbor</string>
-    <string name="patch_source_dialog_name_label">Názov</string>
-    <string name="patch_source_dialog_name_placeholder">Moje vlastné záplaty</string>
-    <string name="patch_source_dialog_repo_url_label">URL zdroja</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/vlastník/repo alebo example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Akceptuje GitHub, GitLab, Codeberg, .json URL alebo odkaz morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">Názov je povinný</string>
     <string name="patch_source_dialog_error_invalid_url">Zadajte platnú URL adresu GitHub, GitLab, Codeberg alebo .json</string>
-    <string name="patch_source_dialog_error_invalid_file">Vyberte platný súbor .mpp</string>
-    <string name="patch_source_dialog_add_button">Pridať</string>
     <string name="patch_source_dialog_edit_title">Upraviť zdroj</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub úložisko</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab úložisko</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Repozitár Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON balík záplát</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp súbor alebo priečinok</string>
-    <string name="patch_source_dialog_mpp_label">.mpp súbor</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Cesta k .mpp alebo priečinku</string>
-    <string name="patch_source_dialog_path_placeholder">Cesta k .mpp</string>
-    <string name="patch_source_dialog_file_button">Súbor</string>
-    <string name="patch_source_dialog_picker_select_file">Vyberte súbor .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Vyberte priečinok (použije sa najnovší .mpp)</string>
-    <string name="patch_source_dialog_folder_hint">Vyberte priečinok, v ktorom sa vždy načíta najnovší .mpp - užitočné pri opätovnom zostavovaní záplat</string>
-    <string name="patch_source_dialog_crumb">Zdroje</string>
-    <string name="patch_source_dialog_crumb_new">nový</string>
     <string name="patch_source_dialog_field_placeholder">Vložte odkaz, alebo vlastníka/repo</string>
     <string name="patch_source_dialog_paste">Vložiť</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Uloženie protokolov zlyhalo</string>
     <string name="settings_runtime_logs_cleared_success">Protokoly na zariadení boli vymazané</string>
     <string name="settings_runtime_logs_nothing_captured">Zatiaľ sa nič nezachytilo. Spustite záplatovanú aplikáciu v telefóne a potom znova uložte</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Na stiahnutie artefaktov pull requestov sa vyžaduje GitHub Personal Access Token (PAT) s rozsahom public_repo. Vytvorte PAT s rozsahom public_repo na %1$s</string>
-    <string name="settings_github_pat_label">Osobný prístupový token</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Prístupové tokeny</string>
+    <string name="settings_access_tokens_github_description">Pre zdroje pull requestov, súkromné repozitáre a vyšší limit rýchlosti GitHubu</string>
+    <string name="settings_access_tokens_gitlab_description">Pre zdroje v súkromných GitLab repozitory</string>
+    <string name="settings_access_token_create">Vytvorte token na %1$s</string>
+    <string name="settings_access_token_create_description">Otvára %1$s s už vybraným rozsahom %2$s</string>
+    <string name="settings_access_token_checking">Kontrola pomocou %1$s…</string>
+    <string name="settings_access_token_account">Prihlásený do %1$s ako %2$s</string>
+    <string name="settings_access_token_rejected">%1$s tento token odmietol. Mohol vypršať alebo byť zrušený</string>
+    <string name="settings_access_token_unreachable">Nepodarilo sa spojiť s %1$s na kontrolu tohto tokena</string>
     <!-- App Info Dialog -->
     <string name="about_component">Komputer</string>
     <string name="about_version_patcher">Patcher v%1$s</string>

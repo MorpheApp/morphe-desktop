@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Patchên pêş-berdanê bên çalak kirin?</string>
     <string name="source_prerelease_body">Avahiyên pêş-berdanê hîn di pêşgeşiyê de ne. Dibe ku patch bi xerabûnê bike an appê xira bike, û taybetmendî bêyî agahdarkirinê biguherin</string>
     <string name="source_prerelease_confirm">Çalak bike</string>
-    <string name="patch_source_dialog_kind_repository">Dûr</string>
     <string name="patch_source_dialog_kind_local">Herêmî</string>
-    <string name="patch_source_dialog_valid_github">Kodepanê GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Kodepanê GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Depoya Codeberg</string>
-    <string name="patch_source_dialog_valid_json">Paketa patch-ê JSON</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s li ser %2$s. Her tim build-a herî dawî ya ji vê PR-ê bikar tîne</string>
     <string name="patch_source_dialog_builtin_note">Ev çavkaniya patch-a avakirî ye. Nav û cihê wê nayê guhertin. Li ser karta wê di navbera stable û pre-release de guhertinê bike</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' nehat nûkirin ji ber ku îsdara wê ya herîdawî bi wê kêlîda ku berê bikar tîne nehat îmzekirin</string>
@@ -727,31 +721,9 @@
     <string name="sources_signing_key_trust_title">Bawerî bi kêya nû bike?</string>
     <string name="sources_signing_key_trusted">Kêya bawerkirî</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Fayla lokal</string>
-    <string name="patch_source_dialog_name_label">Nav</string>
-    <string name="patch_source_dialog_name_placeholder">Patchên min ên taybet</string>
-    <string name="patch_source_dialog_repo_url_label">URL-yê çavkaniyê</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo an example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">GitHub, GitLab, Codeberg, URL-yê .json, an girêdana morphe.software/add-source qebûldike</string>
-    <string name="patch_source_dialog_error_name_required">Nav pêwîst e</string>
     <string name="patch_source_dialog_error_invalid_url">URL-yekî rast ê GitHub, GitLab, Codeberg, an .json binivîse</string>
-    <string name="patch_source_dialog_error_invalid_file">Peleke .mpp ya rast hilbijêre</string>
-    <string name="patch_source_dialog_add_button">Zêde bike</string>
     <string name="patch_source_dialog_edit_title">Çavkaniyê biguherîne</string>
-    <string name="patch_source_dialog_type_github_repo">Depoya GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Depoya GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Depoya Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">Paketa Patch-ê JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">pela .mpp an folderek</string>
-    <string name="patch_source_dialog_mpp_label">pela .mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Rêya .mpp an folderekî</string>
-    <string name="patch_source_dialog_path_placeholder">Rêya .mpp</string>
-    <string name="patch_source_dialog_file_button">Pel</string>
-    <string name="patch_source_dialog_picker_select_file">Dosyaya .mpp hilbijêre</string>
     <string name="patch_source_dialog_picker_select_folder">Folderekî hilbijêre (.mpp ya herî nû tê bikaranîn)</string>
-    <string name="patch_source_dialog_folder_hint">Foldereke hilbijêre ku her dem .mpp ya herî nû ya tê de bê barkirin, ji bo ava kirina dubare ya patchan bikêr e</string>
-    <string name="patch_source_dialog_crumb">Çavkanî</string>
     <string name="patch_source_dialog_priority_up">Jor bibe</string>
     <string name="patch_source_dialog_priority_down">Jêr bibe</string>
     <!-- Device Indicator -->
@@ -1009,10 +981,16 @@
     <string name="settings_runtime_logs_failed_to_save">Savekirina logan ne serketiya</string>
     <string name="settings_runtime_logs_cleared_success">Log li ser amûrê hatin paqijkirin</string>
     <string name="settings_runtime_logs_nothing_captured">Hêj tişt ne hatiye girtin. Appa patchkirî li ser telefona xwe bixebitîne, paşê dîsa save bike</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">PAT-ê GitHub</string>
-    <string name="settings_github_pat_desc">Ji bo daxistina artifactên pull request, Tokenekî Vegava ya Keskeş (PAT) a GitHub bi scope-a public_repo pêwîst e. Li ser %1$s PATek bi scope-a public_repo çêbike</string>
-    <string name="settings_github_pat_label">Tokenê Vegava yê Keskeş</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Tokenên gihîştinê</string>
+    <string name="settings_access_tokens_github_description">Ji bo çavkaniyên daxwaza kişandinê, depozîtoyên taybet û sînorê GitHub ê bilindtir</string>
+    <string name="settings_access_tokens_gitlab_description">Ji bo çavkaniyên di depozîtoyên taybet ên GitLab de</string>
+    <string name="settings_access_token_create">Tokenekê li ser %1$s çêbike</string>
+    <string name="settings_access_token_create_description">%1$s vedike ku qada %2$s jixwe hatiye hilbijartin</string>
+    <string name="settings_access_token_checking">Kontrolkirina bi %1$s…</string>
+    <string name="settings_access_token_account">Bi %1$s ve wek %2$s hatiye têketin</string>
+    <string name="settings_access_token_rejected">%1$s vî tokenî red kir. Dibêje ku wextê wê qediya yan jî hatiye betalkirin</string>
+    <string name="settings_access_token_unreachable">Nekirî bigihîje %1$s da ku vî tokenî kontrol bike</string>
     <!-- App Info Dialog -->
     <string name="about_component">Desktop</string>
     <string name="about_version_patcher">Patcher v%1$s</string>

@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">確定要啟用預先發行修補程式？</string>
     <string name="source_prerelease_body">預先發行版本仍在開發中。修補程式可能失敗或導致應用程式損壞，功能也可能在未經警告的情況下變更</string>
     <string name="source_prerelease_confirm">啟用</string>
-    <string name="patch_source_dialog_kind_repository">遠端</string>
     <string name="patch_source_dialog_kind_local">本機</string>
-    <string name="patch_source_dialog_valid_github">GitHub 存放庫</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab 存放庫</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg 存放庫</string>
-    <string name="patch_source_dialog_valid_json">JSON 修補程式集</string>
-    <string name="patch_source_dialog_valid_pr">%2$s 上的拉取請求 #%1$s。一律使用此 PR 的最新組建</string>
     <string name="patch_source_dialog_builtin_note">此為內建的修補來源，無法變更名稱和位置。您可以在來源卡片上切換穩定版本和預先發行版本</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">「%1$s」未更新，因為最新版本並非由先前使用的金鑰簽署</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">確定要信任新金鑰？</string>
     <string name="sources_signing_key_trusted">已信任金鑰</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">本機檔案</string>
-    <string name="patch_source_dialog_name_label">名稱</string>
-    <string name="patch_source_dialog_name_placeholder">我的自訂修補程式</string>
-    <string name="patch_source_dialog_repo_url_label">來源 URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo 或 example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">支援 GitHub、GitLab、Codeberg、.json URL 或 morphe.software/add-source 連結</string>
-    <string name="patch_source_dialog_error_name_required">必須填寫名稱</string>
     <string name="patch_source_dialog_error_invalid_url">請輸入有效的 GitHub、GitLab、Codeberg 或 .json URL</string>
-    <string name="patch_source_dialog_error_invalid_file">請選取有效的 .mpp 檔案</string>
-    <string name="patch_source_dialog_add_button">新增</string>
     <string name="patch_source_dialog_edit_title">編輯來源</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub 存放庫</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub 拉取請求</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab 存放庫</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg 存放庫</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON 修補程式集</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp 檔案或資料夾</string>
-    <string name="patch_source_dialog_mpp_label">.mpp 檔案</string>
-    <string name="patch_source_dialog_path_placeholder_dev">.mpp 或資料夾的路徑</string>
-    <string name="patch_source_dialog_path_placeholder">.mpp 的路徑</string>
-    <string name="patch_source_dialog_file_button">檔案</string>
-    <string name="patch_source_dialog_picker_select_file">選取 .mpp 檔案</string>
     <string name="patch_source_dialog_picker_select_folder">選取資料夾（Morphe 會使用資料夾中最新的 .mpp）</string>
-    <string name="patch_source_dialog_folder_hint">選擇資料夾後，Morphe 一律會載入其中最新的 .mpp，適合在重新建置修補程式時使用</string>
-    <string name="patch_source_dialog_crumb">來源</string>
-    <string name="patch_source_dialog_crumb_new">新支援</string>
     <string name="patch_source_dialog_field_placeholder">貼上連結，或擁有者/儲存庫</string>
     <string name="patch_source_dialog_paste">貼上</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">無法儲存記錄</string>
     <string name="settings_runtime_logs_cleared_success">已清除裝置上的記錄</string>
     <string name="settings_runtime_logs_nothing_captured">尚未擷取任何內容。請在手機上執行已修補的應用程式，然後再次儲存</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub 個人存取權杖</string>
-    <string name="settings_github_pat_desc">下載拉取請求成品需要具有 public_repo 範圍的 GitHub 個人存取權杖 (PAT)。在 %1$s 上建立範圍為 public_repo 的 PAT</string>
-    <string name="settings_github_pat_label">個人存取權杖</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">存取權杖</string>
+    <string name="settings_access_tokens_github_description">適用於拉取請求來源、私有存放庫以及較高的 GitHub 速率限制</string>
+    <string name="settings_access_tokens_gitlab_description">適用於私人 GitLab 儲存庫中的來源</string>
+    <string name="settings_access_token_create">在 %1$s 上建立權杖</string>
+    <string name="settings_access_token_create_description">開啟 %1$s 並已預先選取 %2$s 範圍</string>
+    <string name="settings_access_token_checking">正在向 %1$s 檢查……</string>
+    <string name="settings_access_token_account">已以 %2$s 身分登入 %1$s</string>
+    <string name="settings_access_token_rejected">%1$s 已拒絕此權杖，權杖可能已過期或遭撤銷</string>
+    <string name="settings_access_token_unreachable">無法連線至 %1$s 以檢查此權杖</string>
     <!-- App Info Dialog -->
     <string name="about_component">Desktop</string>
     <string name="about_version_patcher">修補工具 v%1$s</string>

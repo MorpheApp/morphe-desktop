@@ -715,13 +715,7 @@
     <string name="source_prerelease_title">Включи предварителните пачове?</string>
     <string name="source_prerelease_body">Пре-релизните версии все още са в разработка. Пачовете могат да се провалят или да повредят приложението, а функциите могат да се променят без предупреждение</string>
     <string name="source_prerelease_confirm">Разрешаване</string>
-    <string name="patch_source_dialog_kind_repository">Отдалечен</string>
     <string name="patch_source_dialog_kind_local">Локален</string>
-    <string name="patch_source_dialog_valid_github">GitHub хранилище</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab хранилище</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg хранилище</string>
-    <string name="patch_source_dialog_valid_json">JSON пакет с кръпки</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s в %2$s. Винаги използва последната версия от този PR</string>
     <string name="patch_source_dialog_builtin_note">Това е вграденият източник на пачове. Неговото име и местоположение не могат да бъдат променени. Превключвайте между стабилна и предварителна версия от неговата карта</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' не беше актуализиран, защото последната му версия не е подписана с ключа, който е използвал преди</string>
@@ -731,32 +725,9 @@
     <string name="sources_signing_key_trust_title">Доверявате ли се на новия ключ?</string>
     <string name="sources_signing_key_trusted">Доверен ключ</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Локален файл</string>
-    <string name="patch_source_dialog_name_label">Име</string>
-    <string name="patch_source_dialog_name_placeholder">Моите персонализирани кръпки</string>
-    <string name="patch_source_dialog_repo_url_label">URL на източника</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo или example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Приема GitHub, GitLab, Codeberg, .json URL или връзка към morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">Името е задължително</string>
     <string name="patch_source_dialog_error_invalid_url">Въведете валиден GitHub, GitLab, Codeberg или .json URL</string>
-    <string name="patch_source_dialog_error_invalid_file">Изберете валиден .mpp файл</string>
-    <string name="patch_source_dialog_add_button">Добавяне</string>
     <string name="patch_source_dialog_edit_title">Редактиране на източник</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub хранилище</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab хранилище</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg хранилище</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON пакет с кръпки</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp файл или папка</string>
-    <string name="patch_source_dialog_mpp_label">.mpp файл</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Път до .mpp или папка</string>
-    <string name="patch_source_dialog_path_placeholder">Път до .mpp</string>
-    <string name="patch_source_dialog_file_button">Файл</string>
-    <string name="patch_source_dialog_picker_select_file">Изберете .mpp файл</string>
     <string name="patch_source_dialog_picker_select_folder">Изберете папка (използва се най-новият .mpp)</string>
-    <string name="patch_source_dialog_folder_hint">Изберете папка, за да винаги зареждате най-новия .mpp в нея - удобно при изграждане на кръпки</string>
-    <string name="patch_source_dialog_crumb">Източници</string>
-    <string name="patch_source_dialog_crumb_new">нов</string>
     <string name="patch_source_dialog_field_placeholder">Поставете връзка или собственик/репозиториум</string>
     <string name="patch_source_dialog_paste">Поставяне</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1045,10 +1016,16 @@
     <string name="settings_runtime_logs_failed_to_save">Неуспех при запазване на журналите</string>
     <string name="settings_runtime_logs_cleared_success">Журналите на устройството са изчистени</string>
     <string name="settings_runtime_logs_nothing_captured">Все още нищо не е записано. Стартирайте пачваното приложение на телефона си и след това запазете отново</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">За изтегляне на артефакти от pull request е необходим GitHub Personal Access Token (PAT) с обхват public_repo. Създайте PAT с обхват public_repo на %1$s</string>
-    <string name="settings_github_pat_label">Личен токен за достъп</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Токени за достъп</string>
+    <string name="settings_access_tokens_github_description">За източници на заявки за сливане, частни хранилища и по-висок лимит на GitHub</string>
+    <string name="settings_access_tokens_gitlab_description">За източници в частни GitLab хранилища</string>
+    <string name="settings_access_token_create">Създайте токен в %1$s</string>
+    <string name="settings_access_token_create_description">Отваря %1$s с вече избрана област на действие %2$s</string>
+    <string name="settings_access_token_checking">Проверка с %1$s…</string>
+    <string name="settings_access_token_account">Вхождате в %1$s като %2$s</string>
+    <string name="settings_access_token_rejected">%1$s отхвърли този токен. Може да е изтекъл или да е бил отменен</string>
+    <string name="settings_access_token_unreachable">Не беше възможно свързване с %1$s за проверка на този токен</string>
     <!-- App Info Dialog -->
     <string name="about_component">Настолно</string>
     <string name="about_version_patcher">Пачер v%1$s</string>

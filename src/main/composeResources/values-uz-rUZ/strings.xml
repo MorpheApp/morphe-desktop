@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Pre-reliz patchlarini yoqish?</string>
     <string name="source_prerelease_body">Pre-reliz versiyalar hali ishlab chiqilmoqda. Patchlar ishlamasligi yoki ilovani buzishi mumkin, shuningdek, funksiyalar ogohlantirissiz o'zgarishi mumkin</string>
     <string name="source_prerelease_confirm">Yoqish</string>
-    <string name="patch_source_dialog_kind_repository">Masofaviy</string>
     <string name="patch_source_dialog_kind_local">Lokal</string>
-    <string name="patch_source_dialog_valid_github">GitHub repozitoriyasi</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab repozitoriyasi</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg repozitariysi</string>
-    <string name="patch_source_dialog_valid_json">JSON patch paketi</string>
-    <string name="patch_source_dialog_valid_pr">%2$s-dagi %1$s-sonli Pull request. Har doim ushbu PR-ning eng so'nggi build-idan foydalanadi</string>
     <string name="patch_source_dialog_builtin_note">Bu ichki patch manbai. Uning nomi va joylashuvini o'zgartirib bo'lmaydi. Uning kartasida barqaror va pre-release versiyalari o'rtasida almashing</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' yangilanmadi, chunki uning so'nggi versiyasi avvalgi kalit bilan imzolanmagan</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Yangi kalitga ishonasizmi?</string>
     <string name="sources_signing_key_trusted">Ishonchli kalit</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Mahalliy fayl</string>
-    <string name="patch_source_dialog_name_label">Nomi</string>
-    <string name="patch_source_dialog_name_placeholder">Mening maxsus patchlarim</string>
-    <string name="patch_source_dialog_repo_url_label">Manba URL manzili</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/egasi/repo yoki example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">GitHub, GitLab, Codeberg, .json URL yoki morphe.software/add-source havolasini qabul qiladi</string>
-    <string name="patch_source_dialog_error_name_required">Ism kiritilishi shart</string>
     <string name="patch_source_dialog_error_invalid_url">To'g'ri GitHub, GitLab, Codeberg yoki .json URL manzilini kiriting</string>
-    <string name="patch_source_dialog_error_invalid_file">Haqiqiy .mpp faylini tanlang</string>
-    <string name="patch_source_dialog_add_button">Qo‘shish</string>
     <string name="patch_source_dialog_edit_title">Manbani tahrirlash</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub Repozitoriyasi</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab Repozitoriyasi</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg Repozitariysi</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON Patch Paketi</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp fayli yoki papkasi</string>
-    <string name="patch_source_dialog_mpp_label">.mpp fayli</string>
-    <string name="patch_source_dialog_path_placeholder_dev">.mpp fayli yoki papkaga yo'l</string>
-    <string name="patch_source_dialog_path_placeholder">.mpp fayliga yo'l</string>
-    <string name="patch_source_dialog_file_button">Fayl</string>
-    <string name="patch_source_dialog_picker_select_file">.mpp faylini tanlang</string>
     <string name="patch_source_dialog_picker_select_folder">Papkani tanlang (eng yangi .mpp ishlatiladi)</string>
-    <string name="patch_source_dialog_folder_hint">Har doim ichidagi eng yangi .mpp faylini yuklash uchun papka tanlang - bu patchlarni qayta qurishda qulay</string>
-    <string name="patch_source_dialog_crumb">Manbalar</string>
-    <string name="patch_source_dialog_crumb_new">yangi</string>
     <string name="patch_source_dialog_field_placeholder">Havola yoki egasi/reponi joylang</string>
     <string name="patch_source_dialog_paste">Joylash</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Loglarni saqlashda xatolik yuz berdi</string>
     <string name="settings_runtime_logs_cleared_success">Loglar qurilmadan tozalandi</string>
     <string name="settings_runtime_logs_nothing_captured">Hali hech narsa yozilmadi. Patch qilingan ilovani telefoningizda ishga tushiring, so'ngra qayta saqlang</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Pull request artefaktlarini yuklab olish uchun public_repo ko'lamiga ega GitHub shaxsiy kirish tokeni (PAT) talab qilinadi. %1$s sahifasida public_repo ko'lamiga ega PAT yarating</string>
-    <string name="settings_github_pat_label">Shaxsiy kirish tokeni</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Kirish tokenlari</string>
+    <string name="settings_access_tokens_github_description">Pull request manbalari, shaxsiy repozitoriyalar va yuqoriroq GitHub rate limiti uchun</string>
+    <string name="settings_access_tokens_gitlab_description">Shaxsiy GitLab repozitoriyalaridagi manbalar uchun</string>
+    <string name="settings_access_token_create">%1$s da token yaratish</string>
+    <string name="settings_access_token_create_description">%1$s sahifasini %2$s ko'lami tanlangan holda ochadi</string>
+    <string name="settings_access_token_checking">%1$s orqali tekshirilmoqda…</string>
+    <string name="settings_access_token_account">%1$s ga %2$s sifatida kirildi</string>
+    <string name="settings_access_token_rejected">%1$s ushbu tokenni rad etdi. Uning muddati tugagan yoki bekor qilingan bo'lishi mumkin</string>
+    <string name="settings_access_token_unreachable">Ushbu tokenni tekshirish uchun %1$s ga ulanib bo'lmadi</string>
     <!-- App Info Dialog -->
     <string name="about_component">Ish stoli</string>
     <string name="about_version_patcher">Patcher v%1$s</string>

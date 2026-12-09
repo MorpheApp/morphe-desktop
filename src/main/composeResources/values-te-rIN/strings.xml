@@ -24,7 +24,6 @@
     <string name="source_card_disabled_tag">నిలిపివే</string>
     <!-- Signing Key Trust Dialog -->
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_crumb">మూలాలు</string>
     <!-- Device Indicator -->
     <!-- Error Dialog -->
     <!-- Banners -->
@@ -38,7 +37,7 @@
     <!-- Settings - Signing -->
     <!-- Settings - Keystore Info Dialog -->
     <!-- Settings - Runtime Logs -->
-    <!-- Settings - GitHub PAT -->
+    <!-- Settings - Access Tokens -->
     <!-- App Info Dialog -->
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->

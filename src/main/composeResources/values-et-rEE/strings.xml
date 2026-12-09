@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Kas lubada paikade eelversioonid?</string>
     <string name="source_prerelease_body">Eelversioonid on veel arendamisel. Paikamine võib nurjuda või rakenduse rikkuda ning funktsioonid võivad hoiatuseta muutuda</string>
     <string name="source_prerelease_confirm">Lülita sisse</string>
-    <string name="patch_source_dialog_kind_repository">Kaugallikas</string>
     <string name="patch_source_dialog_kind_local">Kohalik</string>
-    <string name="patch_source_dialog_valid_github">GitHubi hoidla</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLabi hoidla</string>
-    <string name="patch_source_dialog_valid_codeberg">Codebergi repositorioium</string>
-    <string name="patch_source_dialog_valid_json">JSON-i paranduste pakett</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s aadressil %2$s. Kasutab alati sellest PR-ist uusimat versiooni</string>
     <string name="patch_source_dialog_builtin_note">See on sisseehitatud plaastiallika. Selle nime ja asukohta ei saa muuta. Lülitage stabiilse ja eelväljalasetud versiooni vahel selle kaardi pealt</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' ei uuendatud, kuna selle uusim versioon ei ole allkirjastatud varem kasutatud võtiga</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Kas usaldada uut võtmet?</string>
     <string name="sources_signing_key_trusted">Usaldatud võti</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Kohalik fail</string>
-    <string name="patch_source_dialog_name_label">Nimi</string>
-    <string name="patch_source_dialog_name_placeholder">Minu kohandatud plaastrid</string>
-    <string name="patch_source_dialog_repo_url_label">Allika URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/omanik/repo või example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Toetatud on GitHub, GitLab, Codeberg, .json URL või morphe.software/add-source link</string>
-    <string name="patch_source_dialog_error_name_required">Nimi on kohustuslik</string>
     <string name="patch_source_dialog_error_invalid_url">Sisestage kehtiv GitHubi, GitLabi, Codebergi või .json URL</string>
-    <string name="patch_source_dialog_error_invalid_file">Valige kehtiv .mpp fail</string>
-    <string name="patch_source_dialog_add_button">Lisa</string>
     <string name="patch_source_dialog_edit_title">Muuda allikat</string>
-    <string name="patch_source_dialog_type_github_repo">GitHubi hoidla</string>
-    <string name="patch_source_dialog_type_github_pr">GitHubi Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLabi hoidla</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codebergi Repositoorium</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON-i Paranduste Pakett</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp fail või kaust</string>
-    <string name="patch_source_dialog_mpp_label">.mpp fail</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Tee .mpp failini või kaustani</string>
-    <string name="patch_source_dialog_path_placeholder">Tee .mpp failini</string>
-    <string name="patch_source_dialog_file_button">Fail</string>
-    <string name="patch_source_dialog_picker_select_file">Valige .mpp fail</string>
     <string name="patch_source_dialog_picker_select_folder">Valige kaust (kasutatakse uusimat .mpp faili)</string>
-    <string name="patch_source_dialog_folder_hint">Valige kaust, et laadida alati sealt uusimat .mpp faili – kasulik plaastrite uuesti koostamisel</string>
-    <string name="patch_source_dialog_crumb">Allikad</string>
-    <string name="patch_source_dialog_crumb_new">uus</string>
     <string name="patch_source_dialog_field_placeholder">Kleepige link või omanik/repo</string>
     <string name="patch_source_dialog_paste">Kleepige</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Logide salvestamine ebaõnnestus</string>
     <string name="settings_runtime_logs_cleared_success">Logid seadmel tühjendatud</string>
     <string name="settings_runtime_logs_nothing_captured">Midagi ei ole veel salvestatud. Käivitage oma telefonis muudetud rakendus ja proovige uuesti salvestada</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHubi PAT</string>
-    <string name="settings_github_pat_desc">Pull requesti artefaktide allalaadimiseks on vaja GitHubi isiklikku juurdepääsu tokenit (PAT) ulatusega "public_repo". Looge PAT token ulatusega public_repo aadressil %1$s</string>
-    <string name="settings_github_pat_label">Isiklik juurdepääsu token</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Juurdepääsu tokeenid</string>
+    <string name="settings_access_tokens_github_description">Pull requestide allikate, privaatsete hoidlate ja kõrgema GitHubi kiiruspiirangu jaoks</string>
+    <string name="settings_access_tokens_gitlab_description">Privaatsetes GitLabi hoidlates allikate jaoks</string>
+    <string name="settings_access_token_create">Looge token %1$s-is</string>
+    <string name="settings_access_token_create_description">Avab %1$s-i, kus on juba valitud ulatuse %2$s</string>
+    <string name="settings_access_token_checking">Kontrollitakse %1$s-iga…</string>
+    <string name="settings_access_token_account">Sisse logitud %1$s-isse kasutajana %2$s</string>
+    <string name="settings_access_token_rejected">%1$s keeldus sellest tokenist. See võib olla aegunud või tühistatud</string>
+    <string name="settings_access_token_unreachable">Ei õnnestunud ühendust saada %1$s-ga, et tokenit kontrollida</string>
     <!-- App Info Dialog -->
     <string name="about_component">Töölaud</string>
     <string name="about_version_patcher">Paikaja v%1$s</string>

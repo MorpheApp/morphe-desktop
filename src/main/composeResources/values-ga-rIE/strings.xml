@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Cumasaigh paistí réamheisiúna?</string>
     <string name="source_prerelease_body">Tá leaganacha réamheisiúna fós á bhforbairt. D’fhéadfadh paistí teip nó an aip a chur as ord, agus d’fhéadfadh gnéithe athrú gan rabhadh.</string>
     <string name="source_prerelease_confirm">Cumasaigh</string>
-    <string name="patch_source_dialog_kind_repository">Cianda</string>
     <string name="patch_source_dialog_kind_local">Áitiúil</string>
-    <string name="patch_source_dialog_valid_github">Stór GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Stór GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Stór Codeberg</string>
-    <string name="patch_source_dialog_valid_json">Beart paiste JSON</string>
-    <string name="patch_source_dialog_valid_pr">Iarraidh tharraingthe #%1$s ar %2$s. Úsáidtear an leagan tógála is déanaí ón iarraidh tharraingthe seo i gcónaí</string>
     <string name="patch_source_dialog_builtin_note">Seo an fhoinse paiste ionsuite. Ní féidir a hainm ná a suíomh a athrú. Athraigh idir an leagan cobhsaí agus an leagan réamheisiúna ar a cárta</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">Níor nuashonraíodh '%1$s' toisc nach bhfuil an eisiúint is déanaí sínithe leis an eochair a d'úsáid sé roimhe seo</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Muinín a chur sa eochair nua?</string>
     <string name="sources_signing_key_trusted">Eochair iontaofa</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Comhad áitiúil</string>
-    <string name="patch_source_dialog_name_label">Ainm</string>
-    <string name="patch_source_dialog_name_placeholder">Mo Phaistí Saincheaptha</string>
-    <string name="patch_source_dialog_repo_url_label">URL an fhoinse</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo nó example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Glacann sé le GitHub, GitLab, Codeberg, URL .json, nó nasc morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">Tá ainm ag teastáil</string>
     <string name="patch_source_dialog_error_invalid_url">Cuir isteach URL bailí do GitHub, GitLab, Codeberg, nó .json</string>
-    <string name="patch_source_dialog_error_invalid_file">Roghnaigh comhad .mpp bailí</string>
-    <string name="patch_source_dialog_add_button">Cuir leis</string>
     <string name="patch_source_dialog_edit_title">Cuir foinse in eagar</string>
-    <string name="patch_source_dialog_type_github_repo">Stór GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">Iarratas Tarraingthe GitHub</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Stór GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Stór Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">Beart JSON Patch</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp comhad nó fillteán</string>
-    <string name="patch_source_dialog_mpp_label">.mpp comhad</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Cosán chuig .mpp nó fillteán</string>
-    <string name="patch_source_dialog_path_placeholder">Cosán chuig .mpp</string>
-    <string name="patch_source_dialog_file_button">Comhad</string>
-    <string name="patch_source_dialog_picker_select_file">Roghnaigh comhad .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Roghnaigh fillteán (úsáidtear an .mpp is déanaí)</string>
-    <string name="patch_source_dialog_folder_hint">Roghnaigh fillteán chun an .mpp is déanaí ann a lódáil i gcónaí - áisiúil nuair a bhíonn paistí á n-aththógáil</string>
-    <string name="patch_source_dialog_crumb">Foinsí</string>
-    <string name="patch_source_dialog_crumb_new">nua</string>
     <string name="patch_source_dialog_field_placeholder">Greamaigh nasc, nó úinéir/stór</string>
     <string name="patch_source_dialog_paste">Greamaigh</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Theip ar logaí a shábháil</string>
     <string name="settings_runtime_logs_cleared_success">Logaí glanta ar an ngléas</string>
     <string name="settings_runtime_logs_nothing_captured">Níl aon rud gafa go fóill. Rith an aip phaisteáilte ar do ghuthán, agus sábháil arís ansin.</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">PAT GitHub</string>
-    <string name="settings_github_pat_desc">Tá gá le Comhartha Rochtana Pearsanta GitHub (PAT) a bhfuil raon public_repo aige chun sainghnéithe a íoslódáil ó iarratais tarraingthe. Cruthaigh PAT le raon public_repo ar %1$s</string>
-    <string name="settings_github_pat_label">Comhartha Rochtana Pearsanta</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Comharthaí rochtana</string>
+    <string name="settings_access_tokens_github_description">I gcás foinsí iarratas tarraingthe, stórtha príobháideacha agus teorainn ráta GitHub níos airde</string>
+    <string name="settings_access_tokens_gitlab_description">I gcás foinsí i stórtha príobháideacha GitLab</string>
+    <string name="settings_access_token_create">Cruthaigh comhartha ar %1$s</string>
+    <string name="settings_access_token_create_description">Osclaíonn sé %1$s agus an raon feidhme %2$s roghnaithe cheana féin</string>
+    <string name="settings_access_token_checking">Ag seiceáil le %1$s…</string>
+    <string name="settings_access_token_account">Sínithe isteach i %1$s mar %2$s</string>
+    <string name="settings_access_token_rejected">Dhiúltaigh %1$s don chomhartha seo. D’fhéadfadh sé go bhfuil a thréimhse caite nó go bhfuil sé curtha ar ceal.</string>
+    <string name="settings_access_token_unreachable">Níorbh fhéidir teagmháil a dhéanamh le %1$s chun an comhartha seo a sheiceáil</string>
     <!-- App Info Dialog -->
     <string name="about_component">Deasc</string>
     <string name="about_version_patcher">Paisteálaí v%1$s</string>

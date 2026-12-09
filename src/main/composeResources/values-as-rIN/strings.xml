@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">প্ৰি-ৰিলিজ পেচবোৰ সক্ৰিয় কৰিব নেকি?</string>
     <string name="source_prerelease_body">প্ৰি-ৰিলিজ বিল্ডবোৰ এতিয়াও উন্নয়নৰ অৱস্থাত আছে। পেচিং ব্যৰ্থ হ'ব পাৰে বা এপটোত সমস্যাৰ সৃষ্টি কৰিব পাৰে, আৰু কোনো আগতীয়া জাননী নোহোৱাকৈ বৈশিষ্ট্যবোৰ সলনি হ'ব পাৰে</string>
     <string name="source_prerelease_confirm">সক্ৰিয় কৰক</string>
-    <string name="patch_source_dialog_kind_repository">ৰিমোট</string>
     <string name="patch_source_dialog_kind_local">স্থানীয়</string>
-    <string name="patch_source_dialog_valid_github">GitHub ৰিপজিটৰী</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab ৰিপজিটৰী</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg ৰিপজিটেৰী</string>
-    <string name="patch_source_dialog_valid_json">JSON পেচ বান্ডেল</string>
-    <string name="patch_source_dialog_valid_pr">%2$s ৰ পুল ৰিকুৱেষ্ট #%1$s। সদায় এই PR ৰ পৰা শেৰিত বিল্ডটো ব্যৱহাৰ কৰে</string>
     <string name="patch_source_dialog_builtin_note">এইটো হৈছে বিল্ট-ইন পেচ উৎস। ইয়াৰ নাম আৰু স্থান সলনি কৰিব নোৱাৰি। ইয়াৰ কাৰ্ডত ষ্টেবল আৰু প্ৰি-ৰিলিজৰ মাজত পৰিৱৰ্তন কৰক</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' আপডেট কৰা হোৱা নাই কাৰণ ইয়াৰ শেহতীয়া মুক্তিটো ইয়াৰ পূৰ্বৰ কিৰ দ্বাৰা স্বাক্ষৰিত হোৱা নাই</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">নতুন কিটোক বিশ্বাস কৰিবনে?</string>
     <string name="sources_signing_key_trusted">বিশ্বাসযোগ্য কি</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">স্থানীয় ফাইল</string>
-    <string name="patch_source_dialog_name_label">নাম</string>
-    <string name="patch_source_dialog_name_placeholder">মোৰ কাস্টম পেচসমূহ</string>
-    <string name="patch_source_dialog_repo_url_label">উৎস URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo বা example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">GitHub, GitLab, Codeberg, .json URL, অথবা morphe.software/add-source লিংক গ্ৰহণ কৰে</string>
-    <string name="patch_source_dialog_error_name_required">নামটো প্ৰয়োজনীয়</string>
     <string name="patch_source_dialog_error_invalid_url">এটা বৈধ GitHub, GitLab, Codeberg, বা .json URL লিখক</string>
-    <string name="patch_source_dialog_error_invalid_file">এটা বৈধ .mpp ফাইল বাছনি কৰক</string>
-    <string name="patch_source_dialog_add_button">যোগ কৰক</string>
     <string name="patch_source_dialog_edit_title">উৎস সম্পাদনা কৰক</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub ৰিপজিটেৰী</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub পুল ৰিকুৱেষ্ট</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab ৰিপজিটেৰী</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg ৰিপজিটেৰী</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON পেচ বান্ডেল</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp ফাইল বা ফোল্ডাৰ</string>
-    <string name="patch_source_dialog_mpp_label">.mpp ফাইল</string>
-    <string name="patch_source_dialog_path_placeholder_dev">.mpp বা ফোল্ডাৰৰ পথ</string>
-    <string name="patch_source_dialog_path_placeholder">.mpp ৰ পথ</string>
-    <string name="patch_source_dialog_file_button">ফাইল</string>
-    <string name="patch_source_dialog_picker_select_file">.mpp ফাইল নিৰ্বাচন কৰক</string>
     <string name="patch_source_dialog_picker_select_folder">এটা ফোল্ডাৰ নিৰ্বাচন কৰক (নৱতম .mpp ব্যৱহাৰ কৰা হয়)</string>
-    <string name="patch_source_dialog_folder_hint">সৰ্বদা ইয়াৰ ভিতৰৰ নৱতম .mpp লোড কৰিবলৈ এটা ফোল্ডাৰ নিৰ্বাচন কৰক - পেচবোৰ পুনৰ নিৰ্মাণ কৰোতে ই উপযোগী</string>
-    <string name="patch_source_dialog_crumb">উত্‍সসমূহ</string>
-    <string name="patch_source_dialog_crumb_new">নতুন</string>
     <string name="patch_source_dialog_field_placeholder">এটা লিংক, অথবা owner/repo পেষ্ট কৰক</string>
     <string name="patch_source_dialog_paste">পেষ্ট কৰক</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">লগ সংৰক্ষণ কৰাত ব্যৰ্থ হৈছে</string>
     <string name="settings_runtime_logs_cleared_success">ডিভাইচৰ লগবোৰ মুছা হৈছে</string>
     <string name="settings_runtime_logs_nothing_captured">এতিয়াও একো কেপচাৰ কৰা হোৱা নাই। আপোনাৰ ফোনত পেচড এপটো চলাই পুনৰ সংৰক্ষণ কৰক</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">পুল ৰিকুৱেষ্ট আৰ্টিফেক্টসমূহ ডাউনলোড কৰিবলৈ public_repo স্কোপ থকা এটা GitHub ব্যক্তিগত এক্সেছ টোকেন (PAT)ৰ প্ৰয়োজন। %1$s ত public_repo স্কোপৰ সৈতে এটা PAT সৃষ্টি কৰক</string>
-    <string name="settings_github_pat_label">ব্যক্তিগত এক্সেছ টোকেন</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">এক্সেছ টোকেনসমূহ</string>
+    <string name="settings_access_tokens_github_description">পুল ৰিকুৱেষ্ট উৎসসমূহ, ব্যক্তিগত ৰিপজিটৰীসমূহ আৰু অধিক GitHub ৰেট লিমিটৰ বাবে</string>
+    <string name="settings_access_tokens_gitlab_description">ব্যক্তিগত GitLab ৰিপজিটৰীৰ উৎসসমূহৰ বাবে</string>
+    <string name="settings_access_token_create">%1$s ত এটা টোকেন সৃষ্টি কৰক</string>
+    <string name="settings_access_token_create_description">%2$s স্কোপটো ইতিমধ্যে নিৰ্বাচিত কৰি %1$s খোলক</string>
+    <string name="settings_access_token_checking">%1$s ৰ সৈতে পৰীক্ষা কৰা হৈছে…</string>
+    <string name="settings_access_token_account">%1$s ত %2$s হিচাপে ছাইন-ইন কৰা হৈছে</string>
+    <string name="settings_access_token_rejected">%1$s এ এই টোকেনটো নাকৰ কৰিছে। ই হয়তো মেয়াদোত্তৰ হৈছে বা বাতিল কৰা হৈছে</string>
+    <string name="settings_access_token_unreachable">এই টোকেনটো পৰীক্ষা কৰিবলৈ %1$s ৰ সৈতে যোগাযোগ কৰিব নোৱাৰিল</string>
     <!-- App Info Dialog -->
     <string name="about_component">ডেস্কটপ</string>
     <string name="about_version_patcher">পেচাৰ v%1$s</string>

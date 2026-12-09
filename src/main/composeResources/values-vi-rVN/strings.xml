@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Bật các bản vá tiền phát hành?</string>
     <string name="source_prerelease_body">Các bản build tiền phát hành vẫn đang trong quá trình phát triển. Các bản vá có thể bị lỗi hoặc làm hỏng ứng dụng, và các tính năng có thể thay đổi mà không có thông báo trước</string>
     <string name="source_prerelease_confirm">Bật</string>
-    <string name="patch_source_dialog_kind_repository">Từ URL</string>
     <string name="patch_source_dialog_kind_local">Cục bộ</string>
-    <string name="patch_source_dialog_valid_github">Kho lưu trữ GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Kho lưu trữ GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Kho lưu trữ Codeberg</string>
-    <string name="patch_source_dialog_valid_json">Gói vá JSON</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s trên %2$s. Luôn sử dụng bản build mới nhất từ PR này</string>
     <string name="patch_source_dialog_builtin_note">Đây là nguồn bản vá tích hợp sẵn. Tên và vị trí của nó không thể thay đổi. Chuyển đổi giữa bản ổn định và tiền phát hành trên thẻ của nó</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' không được cập nhật vì bản phát hành mới nhất của nó không được ký bởi khóa đã sử dụng trước đó</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Tin tưởng khóa mới?</string>
     <string name="sources_signing_key_trusted">Khóa đáng tin cậy</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Tệp cục bộ</string>
-    <string name="patch_source_dialog_name_label">Tên</string>
-    <string name="patch_source_dialog_name_placeholder">Bản vá tùy chỉnh của tôi</string>
-    <string name="patch_source_dialog_repo_url_label">URL nguồn</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo hoặc example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Chấp nhận GitHub, GitLab, Codeberg, URL .json, hoặc liên kết morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">Bắt buộc nhập tên</string>
     <string name="patch_source_dialog_error_invalid_url">Nhập URL GitHub, GitLab, Codeberg hoặc .json hợp lệ</string>
-    <string name="patch_source_dialog_error_invalid_file">Chọn tệp .mpp hợp lệ</string>
-    <string name="patch_source_dialog_add_button">Thêm</string>
     <string name="patch_source_dialog_edit_title">Chỉnh sửa nguồn</string>
-    <string name="patch_source_dialog_type_github_repo">Kho GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Kho GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Kho lưu trữ Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">Gói vá JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">Tệp .mpp hoặc thư mục</string>
-    <string name="patch_source_dialog_mpp_label">Tệp .mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Đường dẫn đến tệp .mpp hoặc thư mục</string>
-    <string name="patch_source_dialog_path_placeholder">Đường dẫn đến tệp .mpp</string>
-    <string name="patch_source_dialog_file_button">Tệp</string>
-    <string name="patch_source_dialog_picker_select_file">Chọn tệp .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Chọn thư mục (tệp .mpp mới nhất sẽ được dùng)</string>
-    <string name="patch_source_dialog_folder_hint">Chọn một thư mục để luôn tải tệp .mpp mới nhất trong đó - tiện khi dựng lại các bản vá</string>
-    <string name="patch_source_dialog_crumb">Nguồn</string>
-    <string name="patch_source_dialog_crumb_new">mới</string>
     <string name="patch_source_dialog_field_placeholder">Dán một liên kết, hoặc chủ sở hữu/kho lưu trữ</string>
     <string name="patch_source_dialog_paste">Dán</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Không thể lưu nhật ký</string>
     <string name="settings_runtime_logs_cleared_success">Đã xóa nhật ký trên thiết bị</string>
     <string name="settings_runtime_logs_nothing_captured">Chưa có gì được ghi lại. Chạy ứng dụng đã vá trên điện thoại, rồi lưu lại</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Cần có Mã thông báo truy cập cá nhân GitHub (PAT) với phạm vi public_repo để tải xuống các artifact của pull request. Tạo PAT với phạm vi public_repo tại %1$s</string>
-    <string name="settings_github_pat_label">Mã thông báo truy cập cá nhân</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Token truy cập</string>
+    <string name="settings_access_tokens_github_description">Đối với các nguồn pull request, kho lưu trữ riêng tư và hạn mức GitHub cao hơn</string>
+    <string name="settings_access_tokens_gitlab_description">Đối với các nguồn trong kho lưu trữ GitLab riêng tư</string>
+    <string name="settings_access_token_create">Tạo token trên %1$s</string>
+    <string name="settings_access_token_create_description">Mở %1$s với phạm vi %2$s đã được chọn sẵn</string>
+    <string name="settings_access_token_checking">Đang kiểm tra với %1$s…</string>
+    <string name="settings_access_token_account">Đã đăng nhập vào %1$s với tư cách %2$s</string>
+    <string name="settings_access_token_rejected">%1$s đã từ chối token này. Nó có thể đã hết hạn hoặc bị thu hồi</string>
+    <string name="settings_access_token_unreachable">Không thể kết nối với %1$s để kiểm tra token này</string>
     <!-- App Info Dialog -->
     <string name="about_component">Máy tính để bàn</string>
     <string name="about_version_patcher">Trình vá v%1$s</string>

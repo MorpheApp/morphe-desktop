@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Aktivizēt pirmizlaiduma labojumus?</string>
     <string name="source_prerelease_body">Pirmizlaiduma versijas joprojām tiek izstrādātas. Labošana var neizdoties vai sabojāt lietotni, un funkcijas var mainīties bez brīdinājuma</string>
     <string name="source_prerelease_confirm">Iespējot</string>
-    <string name="patch_source_dialog_kind_repository">Attālinātais</string>
     <string name="patch_source_dialog_kind_local">Lokāls</string>
-    <string name="patch_source_dialog_valid_github">GitHub repozitorijs</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab repozitorijs</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg repozitorijs</string>
-    <string name="patch_source_dialog_valid_json">JSON lāpījumu pakotne</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s %2$s. Vienmēr izmanto jaunāko buildu no šī PR</string>
     <string name="patch_source_dialog_builtin_note">Šis ir iebūvēts plāstumu avots. Tuvē nosaukums un atrašanās vieta nav maināmi. Pārslēdzieties starp stabilu un pirmizlaida versiju tā kartē</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' netika atjaunināts, jo tā jaunākais izlaidums nav parakstīts ar iepriekš izmantoto atslēgu</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Uzticēties jaunajai atslēgai?</string>
     <string name="sources_signing_key_trusted">Uzticama atslēga</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Lokāls fails</string>
-    <string name="patch_source_dialog_name_label">Nosaukums</string>
-    <string name="patch_source_dialog_name_placeholder">Mani pielagotie patchi</string>
-    <string name="patch_source_dialog_repo_url_label">Avota URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo vai example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Pieņem GitHub, GitLab, Codeberg, .json URL vai morphe.software/add-source saiti</string>
-    <string name="patch_source_dialog_error_name_required">Nosaukums ir obligāts</string>
     <string name="patch_source_dialog_error_invalid_url">Ievadiet derīgu GitHub, GitLab, Codeberg vai .json URL</string>
-    <string name="patch_source_dialog_error_invalid_file">Atlasiet derīgu .mpp failu</string>
-    <string name="patch_source_dialog_add_button">Pievienot</string>
     <string name="patch_source_dialog_edit_title">Rediģēt avotu</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub repozitorijs</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab repozitorijs</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg repozitorijs</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON lāpījumu pakotne</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp fails vai mappa</string>
-    <string name="patch_source_dialog_mpp_label">.mpp fails</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Ceļš uz .mpp failu vai mappi</string>
-    <string name="patch_source_dialog_path_placeholder">Ceļš uz .mpp</string>
-    <string name="patch_source_dialog_file_button">Fails</string>
-    <string name="patch_source_dialog_picker_select_file">Atlasiet .mpp failu</string>
     <string name="patch_source_dialog_picker_select_folder">Atlasiet mapi (tiks izmantots jaunākais .mpp fails)</string>
-    <string name="patch_source_dialog_folder_hint">Izvēlieties mapi, lai vienmēr ielādētu tajā esošo jaunāko .mpp failu - tas ir noderīgi, pārbūvējot lāpījumus</string>
-    <string name="patch_source_dialog_crumb">Avoti</string>
-    <string name="patch_source_dialog_crumb_new">jauni</string>
     <string name="patch_source_dialog_priority_up">Pārvietot uz augšu</string>
     <string name="patch_source_dialog_priority_down">Pārvietot uz leju</string>
     <string name="patch_source_dialog_new_tag">Jauni</string>
@@ -1011,10 +982,16 @@
     <string name="settings_runtime_logs_failed_to_save">Neizdevās saglabāt žurnālus</string>
     <string name="settings_runtime_logs_cleared_success">Žurnāli notīrīti ierīcē</string>
     <string name="settings_runtime_logs_nothing_captured">Vēl nekas nav saglabāts. Palaidiet lāpīto lietotni tālrunī un pēc tam saglabājiet vēlreiz</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Lai lejupielādētu pull request artefaktus, ir nepieciešams GitHub Personīgā piekļuves tokenis (PAT) ar public_repo scope. Izveidojiet PAT ar scope public_repo vietnē %1$s</string>
-    <string name="settings_github_pat_label">Personīgā piekļuves tokenis</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Piekļuves tokeni</string>
+    <string name="settings_access_tokens_github_description">Pull request avotiem, privātiem repozitorijiem un augstākam GitHub rate limitam</string>
+    <string name="settings_access_tokens_gitlab_description">Avotiem privātos GitLab repozitorijos</string>
+    <string name="settings_access_token_create">Izveidot tokenu %1$s</string>
+    <string name="settings_access_token_create_description">Atver %1$s, jau izvēloties %2$s ambitu</string>
+    <string name="settings_access_token_checking">Pārbauda ar %1$s…</string>
+    <string name="settings_access_token_account">Pierakstījies %1$s kā %2$s</string>
+    <string name="settings_access_token_rejected">%1$s noraidīja šo tokenu. Iespējams, ka tas ir nobeidzies vai atsaukts</string>
+    <string name="settings_access_token_unreachable">Neizdevās sasniegt %1$s, lai pārbaudītu šo tokenu</string>
     <!-- App Info Dialog -->
     <string name="about_component">Galddators</string>
     <string name="about_version_patcher">Labotājs v%1$s</string>

@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Dayakan tampalan pra-keluaran?</string>
     <string name="source_prerelease_body">Binaan pra-keluaran masih dalam pembangunan. Tampalan mungkin gagal atau merosakkan aplikasi, dan ciri-ciri boleh berubah tanpa amaran</string>
     <string name="source_prerelease_confirm">Dayakan</string>
-    <string name="patch_source_dialog_kind_repository">Jauh</string>
     <string name="patch_source_dialog_kind_local">Tempatan</string>
-    <string name="patch_source_dialog_valid_github">Repositori GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Repositori GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Repositori Codeberg</string>
-    <string name="patch_source_dialog_valid_json">Pakej tampalan JSON</string>
-    <string name="patch_source_dialog_valid_pr">Permintaan tarik #%1$s pada %2$s. Sentiasa menggunakan binaan terbaru daripada PR ini</string>
     <string name="patch_source_dialog_builtin_note">Ini adalah sumber tampalan terbina dalam. Nama dan lokasinya tidak boleh diubah. Tukar antara stabil dan pra-rilis pada kadnya</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' tidak dikemas kini kerana keluaran terbaharunya tidak ditandatangani oleh kunci yang digunakan sebelum ini</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Percayai kunci baharu?</string>
     <string name="sources_signing_key_trusted">Kunci dipercayai</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Fail tempatan</string>
-    <string name="patch_source_dialog_name_label">Nama</string>
-    <string name="patch_source_dialog_name_placeholder">Tampalan Tersuai Saya</string>
-    <string name="patch_source_dialog_repo_url_label">URL sumber</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo atau example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Menerima GitHub, GitLab, Codeberg, URL .json, atau pautan morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">Nama diperlukan</string>
     <string name="patch_source_dialog_error_invalid_url">Masukkan URL GitHub, GitLab, Codeberg, atau .json yang sah</string>
-    <string name="patch_source_dialog_error_invalid_file">Pilih fail .mpp yang sah</string>
-    <string name="patch_source_dialog_add_button">Tambah</string>
     <string name="patch_source_dialog_edit_title">Edit sumber</string>
-    <string name="patch_source_dialog_type_github_repo">Repositori GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">Permintaan Tarik GitHub</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Repositori GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Repositori Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">Pakej Tampalan JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">fail atau folder .mpp</string>
-    <string name="patch_source_dialog_mpp_label">fail .mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Laluan ke .mpp atau folder</string>
-    <string name="patch_source_dialog_path_placeholder">Laluan ke .mpp</string>
-    <string name="patch_source_dialog_file_button">Fail</string>
-    <string name="patch_source_dialog_picker_select_file">Pilih fail .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Pilih folder (.mpp terbaru akan digunakan)</string>
-    <string name="patch_source_dialog_folder_hint">Pilih folder untuk sentiasa memuatkan .mpp terbaru di dalamnya - memudahkan semasa membina semula tampalan</string>
-    <string name="patch_source_dialog_crumb">Sumber</string>
-    <string name="patch_source_dialog_crumb_new">baharu</string>
     <string name="patch_source_dialog_field_placeholder">Tampal pautan, atau pemilik/repo</string>
     <string name="patch_source_dialog_paste">Tampal</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Gagal menyimpan log</string>
     <string name="settings_runtime_logs_cleared_success">Log telah dikosongkan pada peranti</string>
     <string name="settings_runtime_logs_nothing_captured">Tiada apa-apa yang ditangkap lagi. Jalankan aplikasi yang telah ditampal pada telefon anda, kemudian simpan sekali lagi</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">PAT GitHub</string>
-    <string name="settings_github_pat_desc">Token Capaian Peribadi (PAT) GitHub dengan skop public_repo diperlukan untuk memuat turun artifak permintaan tarik. Cipta PAT dengan skop public_repo di %1$s</string>
-    <string name="settings_github_pat_label">Token Capaian Peribadi</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Token akses</string>
+    <string name="settings_access_tokens_github_description">Untuk sumber permintaan tarik, repositori peribadi dan had kadar GitHub yang lebih tinggi</string>
+    <string name="settings_access_tokens_gitlab_description">Untuk sumber dalam repositori GitLab peribadi</string>
+    <string name="settings_access_token_create">Cipta token di %1$s</string>
+    <string name="settings_access_token_create_description">Membuka %1$s dengan skop %2$s yang telah dipilih</string>
+    <string name="settings_access_token_checking">Menyemak dengan %1$s…</string>
+    <string name="settings_access_token_account">Log masuk ke %1$s sebagai %2$s</string>
+    <string name="settings_access_token_rejected">%1$s menolak token ini. Ia mungkin telah tamat tempoh atau ditarik balik</string>
+    <string name="settings_access_token_unreachable">Tidak dapat menghubungi %1$s untuk menyemak token ini</string>
     <!-- App Info Dialog -->
     <string name="about_component">Desktop</string>
     <string name="about_version_patcher">Penampal v%1$s</string>

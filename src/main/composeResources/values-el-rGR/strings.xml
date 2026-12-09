@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Ενεργοποίηση πρώιμων τροποποιήσεων;</string>
     <string name="source_prerelease_body">Οι πρώιμες εκδόσεις είναι ακόμη υπό ανάπτυξη. Οι τροποποιήσεις ενδέχεται να αποτύχουν ή να χαλάσουν την εφαρμογή, ενώ οι λειτουργίες μπορεί να αλλάζουν χωρίς προειδοποίηση</string>
     <string name="source_prerelease_confirm">Ενεργοποίηση</string>
-    <string name="patch_source_dialog_kind_repository">Απομακρυσμένη</string>
     <string name="patch_source_dialog_kind_local">Τοπική</string>
-    <string name="patch_source_dialog_valid_github">Αποθετήριο GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Αποθετήριο GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Αποθετήριο Codeberg</string>
-    <string name="patch_source_dialog_valid_json">Πακέτο patch JSON</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s στο %2$s. Χρησιμοποιεί πάντα το τελευταίο build από αυτό το PR</string>
     <string name="patch_source_dialog_builtin_note">Αυτή είναι η ενσωματωμένη πηγή τροποποιήσεων. Το όνομά της και η τοποθεσία της δεν μπορούν να αλλάξουν. Αλλάξτε μεταξύ σταθερής έκδοσης και προ-έκδοσης στην κάρτα της</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">Το '%1$s' δεν ενημερώθηκε επειδή η τελευταία του έκδοση δεν είναι υπογεγραμμένη με το κλειδί που χρησιμοποιούσε προηγουμένως</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Να εμπιστευτείτε το νέο κλειδί;</string>
     <string name="sources_signing_key_trusted">Έμπιστο κλειδί</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Τοπικό αρχείο</string>
-    <string name="patch_source_dialog_name_label">Όνομα</string>
-    <string name="patch_source_dialog_name_placeholder">Τα προσαρμοσμένα patches μου</string>
-    <string name="patch_source_dialog_repo_url_label">URL Πηγής</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo ή example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Δέχεται GitHub, GitLab, Codeberg, URL .json ή σύνδεσμο morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">Το όνομα είναι υποχρεωτικό</string>
     <string name="patch_source_dialog_error_invalid_url">Εισαγάγετε ένα έγκυρο URL GitHub, GitLab, Codeberg ή .json</string>
-    <string name="patch_source_dialog_error_invalid_file">Επιλέξτε ένα έγκυρο αρχείο .mpp</string>
-    <string name="patch_source_dialog_add_button">Προσθήκη</string>
     <string name="patch_source_dialog_edit_title">Επεξεργασία πηγής</string>
-    <string name="patch_source_dialog_type_github_repo">Αποθετήριο GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">Αίτημα έλξης GitHub</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Αποθετήριο GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Αποθετήριο Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">Πακέτο Patch JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp αρχείο ή φάκελος</string>
-    <string name="patch_source_dialog_mpp_label">.mpp αρχείο</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Διαδρομή προς .mpp ή φάκελο</string>
-    <string name="patch_source_dialog_path_placeholder">Διαδρομή προς .mpp</string>
-    <string name="patch_source_dialog_file_button">Αρχείο</string>
-    <string name="patch_source_dialog_picker_select_file">Επιλογή αρχείου .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Επιλέξτε έναν φάκελο (χρησιμοποιείται το νεότερο .mpp)</string>
-    <string name="patch_source_dialog_folder_hint">Επιλέξτε έναν φάκελο για να φορτώνεται πάντα το νεότερο .mpp μέσα σε αυτόν - βολικό όταν αναδημιουργείτε patches</string>
-    <string name="patch_source_dialog_crumb">Πηγές</string>
-    <string name="patch_source_dialog_crumb_new">νέο</string>
     <string name="patch_source_dialog_new_tag">Νέο</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB ανενεργό</string>
@@ -1009,10 +980,16 @@
     <string name="settings_runtime_logs_failed_to_save">Απέτυχε η αποθήκευση αρχείων καταγραφής</string>
     <string name="settings_runtime_logs_cleared_success">Τα αρχεία καταγραφής καθαρίστηκαν στη συσκευή</string>
     <string name="settings_runtime_logs_nothing_captured">Δεν έχει καταγραφεί τίποτα ακόμα. Εκτελέστε την εφαρμογή με patch στο τηλέφωνό σας και μετά αποθηκεύστε ξανά</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Απαιτείται ένα Προσωπικό κωδικό πρόσβασης (PAT) του GitHub με εμβέλεια public_repo για τη λήψη artifacts από pull requests. Δημιουργήστε ένα PAT με εμβέλεια public_repo στο %1$s</string>
-    <string name="settings_github_pat_label">Προσωπικός κωδικός πρόσβασης</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Έντοκνα πρόσβασης</string>
+    <string name="settings_access_tokens_github_description">Για αιτήματα ενσωμάτωσης, ιδιωτικά αποθετήρια και μεγαλύτερο όριο ρυθμού για το GitHub</string>
+    <string name="settings_access_tokens_gitlab_description">Για πηγές σε ιδιωτικά αποθετήρια GitLab</string>
+    <string name="settings_access_token_create">Δημιουργήστε ένα έντοκνο στο %1$s</string>
+    <string name="settings_access_token_create_description">Ανοίγει το %1$s με την ενότητα «%2$s» ήδη επιλεγμένη</string>
+    <string name="settings_access_token_checking">Διασταύρωση με το %1$s…</string>
+    <string name="settings_access_token_account">Έχετε συνδεθεί στο %1$s ως %2$s</string>
+    <string name="settings_access_token_rejected">Το %1$s απέρριψε αυτό το διακριτικό. Μπορεί να έχει λήξει ή ανακληθεί</string>
+    <string name="settings_access_token_unreachable">Δεν ήταν δυνατή η επικοινωνία με το %1$s για τον έλεγχο αυτού του διακριτικού</string>
     <!-- App Info Dialog -->
     <string name="about_component">Επιτραπέζιος</string>
     <string name="about_version_patcher">Patcher έκδοση %1$s</string>

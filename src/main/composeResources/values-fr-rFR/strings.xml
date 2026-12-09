@@ -713,13 +713,7 @@
     <string name="source_prerelease_title">Activer les patchs en préversion ?</string>
     <string name="source_prerelease_body">Les builds en préversion sont encore en cours de développement. Les patchs peuvent échouer ou entraîner un dysfonctionnement de l'application, et les fonctionnalités peuvent changer sans avertissement</string>
     <string name="source_prerelease_confirm">Activer</string>
-    <string name="patch_source_dialog_kind_repository">Distante</string>
     <string name="patch_source_dialog_kind_local">Locale</string>
-    <string name="patch_source_dialog_valid_github">Dépôt GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Dépôt GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Dépôt Codeberg</string>
-    <string name="patch_source_dialog_valid_json">Bundle de patchs JSON</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s sur %2$s. Utilise toujours le dernier build de cette PR</string>
     <string name="patch_source_dialog_builtin_note">Il s'agit de la source de patchs intégrée. Son nom et son emplacement ne peuvent pas être modifiés. Basculez entre les versions stables et les préversions sur sa carte</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' n'a pas été mis à jour car sa dernière version n'est pas signée avec la clé utilisée précédemment</string>
@@ -729,32 +723,9 @@
     <string name="sources_signing_key_trust_title">Faire confiance à la nouvelle clé ?</string>
     <string name="sources_signing_key_trusted">Clé de confiance</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Fichier local</string>
-    <string name="patch_source_dialog_name_label">Nom</string>
-    <string name="patch_source_dialog_name_placeholder">Mes Patchs Personnalisés</string>
-    <string name="patch_source_dialog_repo_url_label">URL de la source</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo ou example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Accepte les liens GitHub, GitLab, Codeberg, les URL .json ou les liens morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">Le nom est nécessaire</string>
     <string name="patch_source_dialog_error_invalid_url">Entrez une URL GitHub, GitLab, Codeberg ou .json valide</string>
-    <string name="patch_source_dialog_error_invalid_file">Sélectionnez un fichier .mpp valide</string>
-    <string name="patch_source_dialog_add_button">Ajouter</string>
     <string name="patch_source_dialog_edit_title">Modifier la source</string>
-    <string name="patch_source_dialog_type_github_repo">Dépôt GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">Pull Request GitHub</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Dépôt GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Dépôt Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">Bundle de patchs JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">Fichier ou dossier .mpp</string>
-    <string name="patch_source_dialog_mpp_label">Fichier .mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Chemin vers le .mpp ou le dossier</string>
-    <string name="patch_source_dialog_path_placeholder">Chemin vers le .mpp</string>
-    <string name="patch_source_dialog_file_button">Fichier</string>
-    <string name="patch_source_dialog_picker_select_file">Sélectionner un fichier .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Sélectionnez un dossier (le .mpp le plus récent est utilisé)</string>
-    <string name="patch_source_dialog_folder_hint">Choisissez un dossier pour toujours charger le fichier .mpp le plus récent à l'intérieur - pratique lors de la reconstruction des patchs</string>
-    <string name="patch_source_dialog_crumb">Sources</string>
-    <string name="patch_source_dialog_crumb_new">nouvelle</string>
     <string name="patch_source_dialog_field_placeholder">Collez un lien, ou owner/repo</string>
     <string name="patch_source_dialog_paste">Coller</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1043,10 +1014,16 @@
     <string name="settings_runtime_logs_failed_to_save">Échec de l'enregistrement des journaux</string>
     <string name="settings_runtime_logs_cleared_success">Journaux effacés sur l'appareil</string>
     <string name="settings_runtime_logs_nothing_captured">Rien n'a encore été capturé. Lancez l'application patchée sur votre téléphone, puis enregistrez à nouveau</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">PAT GitHub</string>
-    <string name="settings_github_pat_desc">Un GitHub Personal Access Token (PAT) avec le champ public_repo est nécessaire pour télécharger les artefacts d'une pull request. Créez un PAT avec le champ public_repo sur %1$s</string>
-    <string name="settings_github_pat_label">Personal Access Token</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Jetons d'accès</string>
+    <string name="settings_access_tokens_github_description">Pour les sources de pull request, les dépôts privés et une limite de requêtes GitHub plus élevée</string>
+    <string name="settings_access_tokens_gitlab_description">Pour les sources dans les dépôts GitLab privés</string>
+    <string name="settings_access_token_create">Créer un jeton sur %1$s</string>
+    <string name="settings_access_token_create_description">Ouvre %1$s avec le champ %2$s déjà sélectionné</string>
+    <string name="settings_access_token_checking">Vérification auprès de %1$s…</string>
+    <string name="settings_access_token_account">Connecté à %1$s en tant que %2$s</string>
+    <string name="settings_access_token_rejected">%1$s a refusé ce jeton. Il a peut-être expiré ou été révoqué</string>
+    <string name="settings_access_token_unreachable">Impossible de contacter %1$s pour vérifier ce jeton</string>
     <!-- App Info Dialog -->
     <string name="about_component">Bureau</string>
     <string name="about_version_patcher">Patcheur v%1$s</string>

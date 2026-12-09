@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">เปิดใช้งานแพตช์ก่อนเผยแพร่?</string>
     <string name="source_prerelease_body">บิลด์ก่อนเผยแพร่อยู่ในระหว่างการพัฒนา แพตช์อาจล้มเหลวหรือทำให้แอปเสีย และฟีเจอร์อาจเปลี่ยนแปลงได้โดยไม่ต้องแจ้งให้ทราบล่วงหน้า</string>
     <string name="source_prerelease_confirm">เปิดใช้งาน</string>
-    <string name="patch_source_dialog_kind_repository">ระยะไกล</string>
     <string name="patch_source_dialog_kind_local">ในเครื่อง</string>
-    <string name="patch_source_dialog_valid_github">คลัง GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">คลัง GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">รีโพสิทอรี Codeberg</string>
-    <string name="patch_source_dialog_valid_json">ชุดแพตช์ JSON</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s บน %2$s โดยจะใช้บิลด์ล่าสุดจาก PR นี้เสมอ</string>
     <string name="patch_source_dialog_builtin_note">นี่คือแหล่งแพตช์ในตัว ไม่สามารถเปลี่ยนชื่อและตำแหน่งได้ คุณสามารถสลับระหว่างรุ่นเสถียรและรุ่นก่อนเผยแพร่ได้ที่การ์ดของแหล่งนี้</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' ไม่ได้รับการอัปเดตเนื่องจากเวอร์ชันล่าสุดไม่ได้ลงนามด้วยคีย์ที่เคยใช้ก่อนหน้านี้</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">เชื่อถือคีย์ใหม่นี้หรือไม่?</string>
     <string name="sources_signing_key_trusted">คีย์ที่เชื่อถือได้</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">ไฟล์ในเครื่อง</string>
-    <string name="patch_source_dialog_name_label">ชื่อ</string>
-    <string name="patch_source_dialog_name_placeholder">แพตช์กำหนดเองของฉัน</string>
-    <string name="patch_source_dialog_repo_url_label">URL แหล่งที่มา</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo หรือ example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">รองรับ GitHub, GitLab, Codeberg, URL .json หรือลิงก์ morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">จำเป็นต้องระบุชื่อ</string>
     <string name="patch_source_dialog_error_invalid_url">กรุณาป้อน URL ของ GitHub, GitLab, Codeberg หรือ .json ที่ถูกต้อง</string>
-    <string name="patch_source_dialog_error_invalid_file">เลือกไฟล์ .mpp ที่ถูกต้อง</string>
-    <string name="patch_source_dialog_add_button">เพิ่ม</string>
     <string name="patch_source_dialog_edit_title">แก้ไขแหล่ง</string>
-    <string name="patch_source_dialog_type_github_repo">ที่เก็บ GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">Pull Request ของ GitHub</string>
-    <string name="patch_source_dialog_type_gitlab_repo">ที่เก็บ GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">รีโพสิทอรี Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">ชุดแพตช์ JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">ไฟล์ .mpp หรือโฟลเดอร์</string>
-    <string name="patch_source_dialog_mpp_label">ไฟล์ .mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">เส้นทางไปยัง .mpp หรือโฟลเดอร์</string>
-    <string name="patch_source_dialog_path_placeholder">เส้นทางไปยัง .mpp</string>
-    <string name="patch_source_dialog_file_button">ไฟล์</string>
-    <string name="patch_source_dialog_picker_select_file">เลือกไฟล์ .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">เลือกโฟลเดอร์ (จะใช้ .mpp ใหม่สุด)</string>
-    <string name="patch_source_dialog_folder_hint">เลือกโฟลเดอร์เพื่อให้โหลด .mpp ใหม่สุดในนั้นเสมอ - สะดวกเมื่อสร้างแพตช์ใหม่</string>
-    <string name="patch_source_dialog_crumb">แหล่งที่มา</string>
-    <string name="patch_source_dialog_crumb_new">ใหม่</string>
     <string name="patch_source_dialog_field_placeholder">วางลิงก์ หรือ เจ้าของ/คลังเก็บข้อมูล</string>
     <string name="patch_source_dialog_paste">วาง</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">ไม่สามารถบันทึกการบันทึกได้</string>
     <string name="settings_runtime_logs_cleared_success">ล้างบันทึกบนอุปกรณ์แล้ว</string>
     <string name="settings_runtime_logs_nothing_captured">ยังไม่มีข้อมูลที่จับได้ รันแอปที่แพตช์แล้วบนโทรศัพท์ แล้วบันทึกอีกครั้ง</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">จำเป็นต้องมี GitHub Personal Access Token (PAT) ที่มีสิทธิ์ public_repo เพื่อดาวน์โหลดอาร์ติแฟกต์ของ pull request. สร้าง PAT ที่มีสิทธิ์ public_repo บน %1$s</string>
-    <string name="settings_github_pat_label">โทเค็นการเข้าถึงส่วนบุคคล</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">โทเคนการเข้าถึง</string>
+    <string name="settings_access_tokens_github_description">สำหรับแหล่งที่มาของ pull request, repository ส่วนตัว และขีดจำกัดอัตราการเรียกใช้ GitHub ที่สูงขึ้น</string>
+    <string name="settings_access_tokens_gitlab_description">สำหรับแหล่งที่มาใน GitLab repository ส่วนตัว</string>
+    <string name="settings_access_token_create">สร้างโทเคนบน %1$s</string>
+    <string name="settings_access_token_create_description">เปิด %1$s โดยเลือกขอบเขต %2$s ไว้ให้แล้ว</string>
+    <string name="settings_access_token_checking">กำลังตรวจสอบด้วย %1$s…</string>
+    <string name="settings_access_token_account">ลงชื่อเข้าใช้ %1$s ในชื่อ %2$s</string>
+    <string name="settings_access_token_rejected">%1$s ปฏิเสธโทเคนนี้ โทเคนอาจหมดอายุหรือถูกเพิกถอน</string>
+    <string name="settings_access_token_unreachable">ไม่สามารถติดต่อ %1$s เพื่อตรวจสอบโทเคนนี้ได้</string>
     <!-- App Info Dialog -->
     <string name="about_component">เดสก์ท็อป</string>
     <string name="about_version_patcher">ตัวแพตช์ v%1$s</string>

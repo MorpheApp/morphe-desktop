@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Увімкнути передрелізні патчі?</string>
     <string name="source_prerelease_body">Передрелізні збірки ще в розробці. Патчі можуть не спрацювати або зламати застосунок, а функції можуть змінюватися без попередження</string>
     <string name="source_prerelease_confirm">Увімкнути</string>
-    <string name="patch_source_dialog_kind_repository">Віддалене</string>
     <string name="patch_source_dialog_kind_local">Локальне</string>
-    <string name="patch_source_dialog_valid_github">Репозиторій GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Репозиторій GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Репозиторій Codeberg</string>
-    <string name="patch_source_dialog_valid_json">Пакет патчів JSON</string>
-    <string name="patch_source_dialog_valid_pr">Pull-запит #%1$s у %2$s. Завжди використовує останню збірку з цього PR</string>
     <string name="patch_source_dialog_builtin_note">Це вбудоване джерело патчів. Його назву та розташування змінити неможливо. Перемикайтеся між стабільною та передрелізною версіями на його картці</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">"%1$s" не оновлено, оскільки його останній реліз не підписано ключем, який він використовував раніше</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Довіряти новому ключу?</string>
     <string name="sources_signing_key_trusted">Довірений ключ</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Локальний файл</string>
-    <string name="patch_source_dialog_name_label">Назва</string>
-    <string name="patch_source_dialog_name_placeholder">Мої власні патчі</string>
-    <string name="patch_source_dialog_repo_url_label">URL джерела</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo або example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Приймає GitHub, GitLab, Codeberg, URL .json або посилання morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">Назва обов'язкова</string>
     <string name="patch_source_dialog_error_invalid_url">Введіть дійсну URL-адресу GitHub, GitLab, Codeberg або .json</string>
-    <string name="patch_source_dialog_error_invalid_file">Виберіть дійсний файл .mpp</string>
-    <string name="patch_source_dialog_add_button">Додати</string>
     <string name="patch_source_dialog_edit_title">Редагувати джерело</string>
-    <string name="patch_source_dialog_type_github_repo">Репозиторій GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Репозиторій GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Репозиторій Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">Пакет патчів JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp-файл або тека</string>
-    <string name="patch_source_dialog_mpp_label">.mpp-файл</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Шлях до .mpp або теки</string>
-    <string name="patch_source_dialog_path_placeholder">Шлях до .mpp</string>
-    <string name="patch_source_dialog_file_button">Файл</string>
-    <string name="patch_source_dialog_picker_select_file">Виберіть файл .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Виберіть теку (буде використано найновіший .mpp)</string>
-    <string name="patch_source_dialog_folder_hint">Виберіть теку, щоб завжди завантажувати найновіший .mpp у ній - зручно під час перезбирання патчів</string>
-    <string name="patch_source_dialog_crumb">Джерела</string>
-    <string name="patch_source_dialog_crumb_new">нове</string>
     <string name="patch_source_dialog_field_placeholder">Вставте посилання або власник/репозиторій</string>
     <string name="patch_source_dialog_paste">Вставити</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Не вдалося зберегти журнали</string>
     <string name="settings_runtime_logs_cleared_success">Журнали на пристрої очищено</string>
     <string name="settings_runtime_logs_nothing_captured">Поки що нічого не записано. Запустіть пропатчений застосунок на телефоні, а потім збережіть знову</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Для завантаження артефактів pull request потрібен Personal Access Token (PAT) GitHub з областю дії public_repo. Створіть PAT з областю дії public_repo на %1$s</string>
-    <string name="settings_github_pat_label">Персональний токен доступу</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Токени доступу</string>
+    <string name="settings_access_tokens_github_description">Для джерел із pull-запитів, приватних репозиторіїв та вищого ліміту запитів GitHub</string>
+    <string name="settings_access_tokens_gitlab_description">Для джерел у приватних репозиторіях GitLab</string>
+    <string name="settings_access_token_create">Створити токен на %1$s</string>
+    <string name="settings_access_token_create_description">Відкриває %1$s із уже вибраною областю дії %2$s</string>
+    <string name="settings_access_token_checking">Перевірка через %1$s…</string>
+    <string name="settings_access_token_account">Виконано вхід у %1$s як %2$s</string>
+    <string name="settings_access_token_rejected">%1$s відхилив цей токен. Він міг закінчитися або бути відкликаним</string>
+    <string name="settings_access_token_unreachable">Не вдалося зв'язатися з %1$s, щоб перевірити цей токен</string>
     <!-- App Info Dialog -->
     <string name="about_component">Десктоп</string>
     <string name="about_version_patcher">Патчер v%1$s</string>

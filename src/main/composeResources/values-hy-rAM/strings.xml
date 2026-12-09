@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Միացնե՞լ նախնական թողարկման պատչերը։</string>
     <string name="source_prerelease_body">Նախնական թողարկման կառուցվածքները դեռևս մշակման փուլում են: Պատչերը կարող են ձախողվել կամ խափանել հավելվածը, իսկ գործառույթները կարող են փոխվել առանց նախնական ծանուցման</string>
     <string name="source_prerelease_confirm">Միացնել</string>
-    <string name="patch_source_dialog_kind_repository">Հեռակա</string>
     <string name="patch_source_dialog_kind_local">Տեղական</string>
-    <string name="patch_source_dialog_valid_github">GitHub-ի ռեպոզիտորիա</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab-ի ռեպոզիտորիա</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg-ի ռեպոզիտորիա</string>
-    <string name="patch_source_dialog_valid_json">JSON փաթեթ</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s-ը %2$s-ում: Միշտ օգտագործում է այս PR-ի վերջին կառուցվածքը</string>
     <string name="patch_source_dialog_builtin_note">Սա ներկառուցված փաչի աղբյուրն է: Դրա անվանումը և տեղադրությունը չեն կարող փոփոխվել: Անցնեք կայուն և նախնական թողարկման տարբերակների միջև դրա քարտի վրա</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s'-ը չի թարմացվել, քանի որ դրա վերջին թողարկումը ստորագրված չէ նախկինում օգտագործված բանալիով</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Վստահե՞լ նոր բանալին։</string>
     <string name="sources_signing_key_trusted">Վստահելի բանալի</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Տեղական ֆայլ</string>
-    <string name="patch_source_dialog_name_label">Անուն</string>
-    <string name="patch_source_dialog_name_placeholder">Իմ հատուկ փաթեթները</string>
-    <string name="patch_source_dialog_repo_url_label">Աղբյուրի URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo կամ example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Ընդունում է GitHub, GitLab, Codeberg, .json URL կամ morphe.software/add-source հղում</string>
-    <string name="patch_source_dialog_error_name_required">Անունը պարտադիր է</string>
     <string name="patch_source_dialog_error_invalid_url">Մուտքագրեք GitHub-ի, GitLab-ի, Codeberg-ի կամ .json-ի վավեր URL</string>
-    <string name="patch_source_dialog_error_invalid_file">Ընտրեք վավեր .mpp ֆայլ</string>
-    <string name="patch_source_dialog_add_button">Ավելացնել</string>
     <string name="patch_source_dialog_edit_title">Խմբագրել աղբյուրը</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub ռեպոզիտորիում</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab-ի ռեպոզիտորիա</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg-ի ռեպոզիտորիա</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON փաթեթ</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp ֆայլ կամ թղթապանակ</string>
-    <string name="patch_source_dialog_mpp_label">.mpp ֆայլ</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Ուղին դեպի .mpp կամ թղթապանակ</string>
-    <string name="patch_source_dialog_path_placeholder">Ուղին դեպի .mpp</string>
-    <string name="patch_source_dialog_file_button">Ֆայլ</string>
-    <string name="patch_source_dialog_picker_select_file">Ընտրեք .mpp ֆայլը</string>
     <string name="patch_source_dialog_picker_select_folder">Ընտրեք թղթապանակը (օգտագործվում է ամենանոր .mpp-ն)</string>
-    <string name="patch_source_dialog_folder_hint">Ընտրեք թղթապանակը, որպեսզի միշտ բեռնվի դրա մեջ գտնվող ամենանոր .mpp-ն. սա հարմար է պատչերը վերակառուցելիս</string>
-    <string name="patch_source_dialog_crumb">Աղբյուրներ</string>
-    <string name="patch_source_dialog_crumb_new">նոր</string>
     <string name="patch_source_dialog_field_placeholder">Տեղադրեք հղումը կամ սեփականատիրոջ/ռեպոզիտորիայի անվանումը</string>
     <string name="patch_source_dialog_paste">Տեղադրել</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Չհաջողվեց պահպանել մատյանները</string>
     <string name="settings_runtime_logs_cleared_success">Մատյանները մաքրվեցին սարքի վրա</string>
     <string name="settings_runtime_logs_nothing_captured">Դեռ ոչինչ չի գրանցվել: Գործարկեք փոփոխված հավելվածը ձեր հեռախոսի վրա, ապա կրկին պահպանեք</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Pull request-ի արտեֆակտները ներբեռնելու համար անհրաժեշտ է public_repo ոլորությամբ GitHub-ի անձնական հասանելիության տոկեն (PAT): Ստեղծեք PAT՝ public_repo ոլորությամբ %1$s կայքում</string>
-    <string name="settings_github_pat_label">Անձնական հասանելիության տոկեն</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Մուտքի թոկեններ</string>
+    <string name="settings_access_tokens_github_description">Pull request-ների աղբյուրների, մասնավոր ռեպոզիտորիաների և GitHub-ի ավելի բարձր rate limit-ի համար</string>
+    <string name="settings_access_tokens_gitlab_description">Մասնավոր GitLab ռեպոզիտորիաների աղբյուրների համար</string>
+    <string name="settings_access_token_create">Ստեղծել թոկեն %1$s-ում</string>
+    <string name="settings_access_token_create_description">Բացում է %1$s-ը՝ արդեն ընտրված %2$s ոլորտով</string>
+    <string name="settings_access_token_checking">Ստուգում է %1$s-ի միջոցով…</string>
+    <string name="settings_access_token_account">Մուտք է կատարվել %1$s %2$s որպես օգտատեր</string>
+    <string name="settings_access_token_rejected">%1$s-ը մերժել է այս թոկենը: Այն կարող է լինել ժամկետանց կամ չեղարկված</string>
+    <string name="settings_access_token_unreachable">Չհաջողվեց կապ հաստատել %1$s-ի հետ այս թոկենը ստուգելու համար</string>
     <!-- App Info Dialog -->
     <string name="about_component">Աշխատասեղան</string>
     <string name="about_version_patcher">Պատչեր v%1$s</string>

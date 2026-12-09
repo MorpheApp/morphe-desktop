@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Vorabversions-Patches aktivieren?</string>
     <string name="source_prerelease_body">Pre-Release-Builds befinden sich noch in der Entwicklung. Patches können fehlschlagen oder die App beschädigen, und Funktionen können sich ohne Vorwarnung ändern</string>
     <string name="source_prerelease_confirm">Aktivieren</string>
-    <string name="patch_source_dialog_kind_repository">Remote</string>
     <string name="patch_source_dialog_kind_local">Lokal</string>
-    <string name="patch_source_dialog_valid_github">GitHub-Repository</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab-Repository</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg-Repository</string>
-    <string name="patch_source_dialog_valid_json">JSON-Patch-Bündel</string>
-    <string name="patch_source_dialog_valid_pr">Pull-Request #%1$s auf %2$s. Verwendet immer den neuesten Build aus diesem PR</string>
     <string name="patch_source_dialog_builtin_note">Dies ist die integrierte Patch-Quelle. Ihr Name und Standort können nicht geändert werden. Wechseln Sie auf ihrer Karte zwischen stabil und Pre-Release</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' wurde nicht aktualisiert, da die neueste Version nicht mit dem zuvor verwendeten Schlüssel signiert wurde</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Dem neuen Schlüssel vertrauen?</string>
     <string name="sources_signing_key_trusted">Vertrauenswürdiger Schlüssel</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Lokale Datei</string>
-    <string name="patch_source_dialog_name_label">Name</string>
-    <string name="patch_source_dialog_name_placeholder">Meine benutzerdefinierten Patches</string>
-    <string name="patch_source_dialog_repo_url_label">Quell-URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo oder example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Akzeptiert GitHub, GitLab, Codeberg, .json-URL oder morphe.software/add-source-Link</string>
-    <string name="patch_source_dialog_error_name_required">Name ist erforderlich</string>
     <string name="patch_source_dialog_error_invalid_url">Geben Sie eine gültige GitHub-, GitLab-, Codeberg- oder .json-URL ein</string>
-    <string name="patch_source_dialog_error_invalid_file">Wähle eine gültige .mpp-Datei</string>
-    <string name="patch_source_dialog_add_button">Hinzufügen</string>
     <string name="patch_source_dialog_edit_title">Quelle bearbeiten</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub-Repository</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub-Pull-Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab-Repository</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg-Repository</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON-Patch-Bündel</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp-Datei oder Ordner</string>
-    <string name="patch_source_dialog_mpp_label">.mpp-Datei</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Pfad zur .mpp-Datei oder zum Ordner</string>
-    <string name="patch_source_dialog_path_placeholder">Pfad zur .mpp-Datei</string>
-    <string name="patch_source_dialog_file_button">Datei</string>
-    <string name="patch_source_dialog_picker_select_file">.mpp-Datei auswählen</string>
     <string name="patch_source_dialog_picker_select_folder">Ordner auswählen (die neueste .mpp-Datei wird verwendet)</string>
-    <string name="patch_source_dialog_folder_hint">Wähle einen Ordner, um immer die neueste .mpp-Datei darin zu laden – praktisch beim Neuerstellen von Patches</string>
-    <string name="patch_source_dialog_crumb">Quellen</string>
-    <string name="patch_source_dialog_crumb_new">neu</string>
     <string name="patch_source_dialog_field_placeholder">Link oder Besitzer/Repo einfügen</string>
     <string name="patch_source_dialog_paste">Einfügen</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1040,10 +1011,16 @@
     <string name="settings_runtime_logs_failed_to_save">Fehler beim Speichern der Protokolle</string>
     <string name="settings_runtime_logs_cleared_success">Protokolle auf dem Gerät gelöscht</string>
     <string name="settings_runtime_logs_nothing_captured">Noch nichts erfasst. Führe die gepatchte App auf deinem Smartphone aus und speichere dann erneut</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub-PAT</string>
-    <string name="settings_github_pat_desc">Um Pull-Request-Artefakte herunterzuladen, ist ein GitHub Personal Access Token (PAT) mit dem Bereich public_repo erforderlich. Erstelle ein PAT mit dem Bereich public_repo auf %1$s</string>
-    <string name="settings_github_pat_label">Persönliches Zugriffstoken</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Zugriffstoken</string>
+    <string name="settings_access_tokens_github_description">Für Pull-Request-Quellen, private Repositories und ein höheres GitHub-Ratenlimit</string>
+    <string name="settings_access_tokens_gitlab_description">Für Quellen in privaten GitLab-Repositories</string>
+    <string name="settings_access_token_create">Token auf %1$s erstellen</string>
+    <string name="settings_access_token_create_description">Öffnet %1$s mit dem bereits ausgewählten %2$s-Bereich</string>
+    <string name="settings_access_token_checking">Prüfe mit %1$s…</string>
+    <string name="settings_access_token_account">Angemeldet bei %1$s als %2$s</string>
+    <string name="settings_access_token_rejected">%1$s hat diesen Token abgelehnt. Er ist möglicherweise abgelaufen oder wurde widerrufen</string>
+    <string name="settings_access_token_unreachable">%1$s konnte nicht erreicht werden, um diesen Token zu prüfen</string>
     <!-- App Info Dialog -->
     <string name="about_component">Desktop</string>
     <string name="about_version_patcher">Patcher v%1$s</string>

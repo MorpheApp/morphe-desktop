@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">প্রি-রিলিজ প্যাচ সক্রিয় করবেন?</string>
     <string name="source_prerelease_body">প্রি-রিলিজ বিল্ডগুলি এখনও ডেভেলপমেন্ট পর্যায়ে আছে। প্যাচগুলি ব্যর্থ হতে পারে বা অ্যাপটি নষ্ট করে দিতে পারে, এবং কোনো সতর্কতা ছাড়াই ফিচারগুলি পরিবর্তিত হতে পারে</string>
     <string name="source_prerelease_confirm">সক্রিয় করুন</string>
-    <string name="patch_source_dialog_kind_repository">রিমোট</string>
     <string name="patch_source_dialog_kind_local">লোকাল</string>
-    <string name="patch_source_dialog_valid_github">GitHub রিপোজিটরি</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab রিপোজিটরি</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg রিপোজিটরি</string>
-    <string name="patch_source_dialog_valid_json">JSON প্যাচ বান্ডেল</string>
-    <string name="patch_source_dialog_valid_pr">%2$s-এর পুল রিকোয়েস্ট #%1$s। সব সময় এই PR থেকে সর্বশেষ বিল্ডটি ব্যবহার করা হয়</string>
     <string name="patch_source_dialog_builtin_note">এটি বিল্ট-ইন প্যাচ সোর্স। এর নাম এবং অবস্থান পরিবর্তন করা যাবে না। এর কার্ড থেকে স্টেবল এবং প্রি-রিলিজের মধ্যে পরিবর্তন করুন</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' আপডেট করা হয়নি কারণ এর সর্বশেষ রিলিজটি আগে ব্যবহৃত কী দ্বারা স্বাক্ষরিত নয়</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">নতুন কী-টি বিশ্বাস করবেন?</string>
     <string name="sources_signing_key_trusted">বিশ্বস্ত কী</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">লোকাল ফাইল</string>
-    <string name="patch_source_dialog_name_label">নাম</string>
-    <string name="patch_source_dialog_name_placeholder">আমার কাস্টম প্যাচ</string>
-    <string name="patch_source_dialog_repo_url_label">সোর্স URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo অথবা example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">GitHub, GitLab, Codeberg, .json URL, অথবা morphe.software/add-source লিঙ্ক গ্রহণ করে</string>
-    <string name="patch_source_dialog_error_name_required">নাম প্রয়োজন</string>
     <string name="patch_source_dialog_error_invalid_url">একটি বৈধ GitHub, GitLab, Codeberg, অথবা .json URL লিখুন</string>
-    <string name="patch_source_dialog_error_invalid_file">একটি বৈধ .mpp ফাইল নির্বাচন করুন</string>
-    <string name="patch_source_dialog_add_button">যোগ করুন</string>
     <string name="patch_source_dialog_edit_title">সোর্স সম্পাদনা করুন</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub রিপোজিটরি</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub পুল রিকোয়েস্ট</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab রিপোজিটরি</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg রিপোজিটরি</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON প্যাচ বান্ডেল</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp ফাইল বা ফোল্ডার</string>
-    <string name="patch_source_dialog_mpp_label">.mpp ফাইল</string>
-    <string name="patch_source_dialog_path_placeholder_dev">.mpp বা ফোল্ডারের পাথ</string>
-    <string name="patch_source_dialog_path_placeholder">.mpp-এর পাথ</string>
-    <string name="patch_source_dialog_file_button">ফাইল</string>
-    <string name="patch_source_dialog_picker_select_file">.mpp ফাইল নির্বাচন করুন</string>
     <string name="patch_source_dialog_picker_select_folder">একটি ফোল্ডার নির্বাচন করুন (সর্বশেষ .mpp ব্যবহৃত হয়)</string>
-    <string name="patch_source_dialog_folder_hint">একটি ফোল্ডার বেছে নিন যাতে সর্বদা এর ভিতরের সর্বশেষ .mpp লোড হয় - প্যাচ পুনর্নির্মাণের সময় সুবিধাজনক</string>
-    <string name="patch_source_dialog_crumb">সোর্স</string>
-    <string name="patch_source_dialog_crumb_new">নতুন</string>
     <string name="patch_source_dialog_field_placeholder">একটি লিঙ্ক, অথবা মালিক/রিপো পেস্ট করুন</string>
     <string name="patch_source_dialog_paste">পেস্ট করুন</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">লগ সংরক্ষণ করতে ব্যর্থ হয়েছে</string>
     <string name="settings_runtime_logs_cleared_success">ডিভাইসে লগ পরিষ্কার হয়েছে</string>
     <string name="settings_runtime_logs_nothing_captured">এখনও কিছু ক্যাপচার হয়নি। আপনার ফোনে প্যাচ করা অ্যাপ চালান, তারপর আবার সংরক্ষণ করুন</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">পুল রিকোয়েস্ট আর্টিফ্যাক্ট ডাউনলোড করতে public_repo স্কোপসহ একটি GitHub ব্যক্তিগত অ্যাক্সেস টোকেন (PAT) প্রয়োজন। %1$s-এ public_repo স্কোপসহ একটি PAT তৈরি করুন।</string>
-    <string name="settings_github_pat_label">ব্যক্তিগত অ্যাক্সেস টোকেন</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">অ্যাক্সেস টোকেন</string>
+    <string name="settings_access_tokens_github_description">পুল রিকোয়েস্ট সোর্স, প্রাইভেট রিপোজিটরি এবং উচ্চতর GitHub রেট লিমিটের জন্য</string>
+    <string name="settings_access_tokens_gitlab_description">প্রাইভেট GitLab রিপোজিটরির সোর্সগুলোর জন্য</string>
+    <string name="settings_access_token_create">%1$s-এ একটি টোকেন তৈরি করুন</string>
+    <string name="settings_access_token_create_description">%2$s স্কোপটি আগে থেকেই নির্বাচিত থাকা অবস্থায় %1$s ওপেন করে</string>
+    <string name="settings_access_token_checking">%1$s দিয়ে পরীক্ষা করা হচ্ছে…</string>
+    <string name="settings_access_token_account">%1$s-এ %2$s হিসেবে সাইন-ইন করা হয়েছে</string>
+    <string name="settings_access_token_rejected">%1$s এই টোকেনটি প্রত্যাখ্যান করেছে। এটি মেয়াদোত্তীর্ণ হয়ে থাকতে পারে বা বাতিল করা হয়ে থাকতে পারে</string>
+    <string name="settings_access_token_unreachable">এই টোকেনটি পরীক্ষা করার জন্য %1$s-এর সাথে যোগাযোগ করা সম্ভব হয়নি</string>
     <!-- App Info Dialog -->
     <string name="about_component">ডেস্কটপ</string>
     <string name="about_version_patcher">প্যাচার v%1$s</string>

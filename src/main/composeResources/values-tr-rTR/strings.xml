@@ -712,13 +712,7 @@
     <string name="source_prerelease_title">Ön sürüm yamaları etkinleştirilsin mi?</string>
     <string name="source_prerelease_body">Ön sürüm derlemeleri hâlâ geliştirme aşamasındadır. Yamalar başarısız olabilir veya uygulamayı bozabilir, özellikler bir uyarı olmadan değişebilir</string>
     <string name="source_prerelease_confirm">Etkinleştir</string>
-    <string name="patch_source_dialog_kind_repository">Uzak</string>
     <string name="patch_source_dialog_kind_local">Yerel</string>
-    <string name="patch_source_dialog_valid_github">GitHub deposu</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab deposu</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg deposu</string>
-    <string name="patch_source_dialog_valid_json">JSON yama paketi</string>
-    <string name="patch_source_dialog_valid_pr">%2$s üzerindeki #%1$s numaralı çekme isteği. Her zaman bu PR'ın en son derlemesini kullanır</string>
     <string name="patch_source_dialog_builtin_note">Bu, yerleşik yama kaynağıdır. Adı ve konumu değiştirilemez. Kartı üzerinden kararlı ve ön sürüm arasında geçiş yapın</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' güncellenmedi, çünkü son sürümü önceden kullandığı anahtar ile imzalanmamış</string>
@@ -728,32 +722,9 @@
     <string name="sources_signing_key_trust_title">Yeni anahtara güvenilsin mi?</string>
     <string name="sources_signing_key_trusted">Güvenilen anahtar</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Yerel dosya</string>
-    <string name="patch_source_dialog_name_label">Ad</string>
-    <string name="patch_source_dialog_name_placeholder">Özel Yamalarım</string>
-    <string name="patch_source_dialog_repo_url_label">Kaynak URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/sahip/depo veya example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">GitHub, GitLab, Codeberg, .json URL'si veya morphe.software/add-source bağlantısı kabul edilir</string>
-    <string name="patch_source_dialog_error_name_required">Ad gereklidir</string>
     <string name="patch_source_dialog_error_invalid_url">Geçerli bir GitHub, GitLab, Codeberg veya .json URL'si girin</string>
-    <string name="patch_source_dialog_error_invalid_file">Geçerli bir .mpp dosyası seçin</string>
-    <string name="patch_source_dialog_add_button">Ekle</string>
     <string name="patch_source_dialog_edit_title">Kaynağı düzenle</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub Deposu</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab Deposu</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg Deposu</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON Yama Paketi</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp dosyası veya klasör</string>
-    <string name="patch_source_dialog_mpp_label">.mpp dosyası</string>
-    <string name="patch_source_dialog_path_placeholder_dev">.mpp veya klasör yolu</string>
-    <string name="patch_source_dialog_path_placeholder">.mpp yolu</string>
-    <string name="patch_source_dialog_file_button">Dosya</string>
-    <string name="patch_source_dialog_picker_select_file">.mpp dosyası seç</string>
     <string name="patch_source_dialog_picker_select_folder">Bir klasör seç (en yeni .mpp kullanılır)</string>
-    <string name="patch_source_dialog_folder_hint">İçindeki en yeni .mpp dosyasını her zaman yüklemek için bir klasör seçin - yamaları yeniden derlerken kullanışlıdır</string>
-    <string name="patch_source_dialog_crumb">Kaynaklar</string>
-    <string name="patch_source_dialog_crumb_new">yeni</string>
     <string name="patch_source_dialog_field_placeholder">Bir bağlantı veya sahip/depo yapıştırın</string>
     <string name="patch_source_dialog_paste">Yapıştır</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1042,10 +1013,16 @@
     <string name="settings_runtime_logs_failed_to_save">Günlükler kaydedilemedi</string>
     <string name="settings_runtime_logs_cleared_success">Cihazdaki günlükler temizlendi</string>
     <string name="settings_runtime_logs_nothing_captured">Henüz hiçbir şey yakalanmadı. Yamalı uygulamayı telefonunuzda çalıştırın, ardından tekrar kaydedin</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Çekme isteği yapıtlarını indirmek için public_repo kapsamına sahip bir GitHub Kişisel Erişim Belirteci (PAT) gereklidir. %1$s üzerinde public_repo kapsamına sahip bir PAT oluşturun.</string>
-    <string name="settings_github_pat_label">Kişisel Erişim Belirteci</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Erişim anahtarları</string>
+    <string name="settings_access_tokens_github_description">Çekme isteği kaynakları, özel depolar ve daha yüksek GitHub hız sınırı için</string>
+    <string name="settings_access_tokens_gitlab_description">Özel GitLab depolarındaki kaynaklar için</string>
+    <string name="settings_access_token_create">%1$s üzerinde bir anahtar oluşturun</string>
+    <string name="settings_access_token_create_description">%2$s kapsamı halihazırda seçilmiş olarak %1$s'i açar</string>
+    <string name="settings_access_token_checking">%1$s ile kontrol ediliyor…</string>
+    <string name="settings_access_token_account">%1$s sunucusuna %2$s olarak giriş yapıldı</string>
+    <string name="settings_access_token_rejected">%1$s bu anahtarı reddetti. Süresi dolmuş veya iptal edilmiş olabilir</string>
+    <string name="settings_access_token_unreachable">Bu anahtarı kontrol etmek için %1$s'e ulaşılamadı</string>
     <!-- App Info Dialog -->
     <string name="about_component">Masaüstü</string>
     <string name="about_version_patcher">Yama Aracı v%1$s</string>

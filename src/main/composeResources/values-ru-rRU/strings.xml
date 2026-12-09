@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Включить предрелизные патчи?</string>
     <string name="source_prerelease_body">Предрелизные сборки все еще находятся в разработке. Патчи могут работать некорректно или вызвать сбои в приложении, а функции могут измениться без предупреждения</string>
     <string name="source_prerelease_confirm">Включить</string>
-    <string name="patch_source_dialog_kind_repository">Из сети</string>
     <string name="patch_source_dialog_kind_local">Локальный</string>
-    <string name="patch_source_dialog_valid_github">Репозиторий GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Репозиторий GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Репозиторий Codeberg</string>
-    <string name="patch_source_dialog_valid_json">JSON-пакет патчей</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s в %2$s. Всегда используется последняя сборка из этого PR</string>
     <string name="patch_source_dialog_builtin_note">Это встроенный источник патчей. Его название и расположение нельзя изменить. Переключаться между стабильной и предрелизной версиями можно на его карточке</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">"%1$s" не обновлён, так как его последний релиз подписан не тем ключом, который использовался ранее</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Доверять новому ключу?</string>
     <string name="sources_signing_key_trusted">Доверенный ключ</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Локальный файл</string>
-    <string name="patch_source_dialog_name_label">Название</string>
-    <string name="patch_source_dialog_name_placeholder">Мои пользовательские патчи</string>
-    <string name="patch_source_dialog_repo_url_label">URL источника</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo или example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Поддерживаются GitHub, GitLab, Codeberg, URL .json или ссылка morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">Укажите название</string>
     <string name="patch_source_dialog_error_invalid_url">Введите корректный URL GitHub, GitLab, Codeberg или .json</string>
-    <string name="patch_source_dialog_error_invalid_file">Выберите корректный файл .mpp</string>
-    <string name="patch_source_dialog_add_button">Добавить</string>
     <string name="patch_source_dialog_edit_title">Редактировать источник</string>
-    <string name="patch_source_dialog_type_github_repo">Репозиторий GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Репозиторий GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Репозиторий Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON-пакет патчей</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp-файл или папка</string>
-    <string name="patch_source_dialog_mpp_label">.mpp-файл</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Путь к .mpp или папке</string>
-    <string name="patch_source_dialog_path_placeholder">Путь к .mpp</string>
-    <string name="patch_source_dialog_file_button">Файл</string>
-    <string name="patch_source_dialog_picker_select_file">Выберите файл .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Выберите папку (используется новейший .mpp)</string>
-    <string name="patch_source_dialog_folder_hint">Выберите папку, чтобы всегда загружать новейший .mpp внутри неё - удобно при пересборке патчей</string>
-    <string name="patch_source_dialog_crumb">Источники</string>
-    <string name="patch_source_dialog_crumb_new">новый</string>
     <string name="patch_source_dialog_field_placeholder">Вставьте ссылку или владелец/репозиторий</string>
     <string name="patch_source_dialog_paste">Вставить</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Не удалось сохранить журналы</string>
     <string name="settings_runtime_logs_cleared_success">Журналы на устройстве очищены</string>
     <string name="settings_runtime_logs_nothing_captured">Пока ничего не захвачено. Запустите пропатченное приложение на телефоне, затем сохраните снова</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Для скачивания артефактов pull request требуется личный токен доступа GitHub (PAT) с областью public_repo. Создайте PAT с областью public_repo на %1$s</string>
-    <string name="settings_github_pat_label">Личный токен доступа</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Токены доступа</string>
+    <string name="settings_access_tokens_github_description">Для источников из pull request, частных репозиториев и повышенного лимита запросов GitHub</string>
+    <string name="settings_access_tokens_gitlab_description">Для источников в приватных репозиториях GitLab</string>
+    <string name="settings_access_token_create">Создать токен на %1$s</string>
+    <string name="settings_access_token_create_description">Открывает %1$s с уже выбранной областью доступа %2$s</string>
+    <string name="settings_access_token_checking">Проверка через %1$s…</string>
+    <string name="settings_access_token_account">Вход в %1$s под именем %2$s</string>
+    <string name="settings_access_token_rejected">%1$s отклонил этот токен. Возможно, срок его действия истёк или он был отозван</string>
+    <string name="settings_access_token_unreachable">Не удалось связаться с %1$s для проверки этого токена</string>
     <!-- App Info Dialog -->
     <string name="about_component">Desktop</string>
     <string name="about_version_patcher">Патчер v%1$s</string>

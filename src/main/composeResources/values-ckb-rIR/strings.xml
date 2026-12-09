@@ -715,13 +715,7 @@
     <string name="source_prerelease_title">چالاککردنی پاتچەکانی پێش بڵاوکردنەوە؟</string>
     <string name="source_prerelease_body">بڵاوکراوەکانی پێش بڵاوکردنەوە هێشتا لە قۆناغی گەشەپێداندان. ڕەنگە پاتچەکان سەرکەوتوو نەبن یان ئەپڵیکەیشنەکە تێکبدەن، هەروەها تایبەتمەندییەکان دەکرێت بەبێ ئاگادارکردنەوە بگۆڕدرێن</string>
     <string name="source_prerelease_confirm">چالاککردن</string>
-    <string name="patch_source_dialog_kind_repository">دوورەدەست</string>
     <string name="patch_source_dialog_kind_local">ناوخۆ</string>
-    <string name="patch_source_dialog_valid_github">کۆگای GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">کۆگای GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">کۆگای Codeberg</string>
-    <string name="patch_source_dialog_valid_json">باندڵی پاتچی JSON</string>
-    <string name="patch_source_dialog_valid_pr">داواکاری ڕاکێشانی #%1$s لە %2$s. هەمیشە نوێترین وەشان لەم PR-ە بەکاردەهێنێت</string>
     <string name="patch_source_dialog_builtin_note">ئەمە سەرچاوەی پاتچی داخراوە. ناوی و شوێنەکەی ناگۆڕێت. لەسەر کارتەکەی نێوان جێگیر و پێش-بڵاوکردن بگۆڕە</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' نوێ نەکراوەوە چونکە نوێترین وەشانەکەی بەو کلیلە واژۆ نەکراوە کە پێشتر بەکارهاتوە</string>
@@ -731,32 +725,9 @@
     <string name="sources_signing_key_trust_title">متمانەت بە کلیلی نوێکە هەبێت؟</string>
     <string name="sources_signing_key_trusted">کلیلی جێی متمانە</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">فایلی ناوخۆیی</string>
-    <string name="patch_source_dialog_name_label">ناو</string>
-    <string name="patch_source_dialog_name_placeholder">پاتچە تایبەتەکانی من</string>
-    <string name="patch_source_dialog_repo_url_label">URLی سەرچاوە</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo یان example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">پشتگیری لە GitHub, GitLab, Codeberg, .json URL, یان لینکی morphe.software/add-source دەکات</string>
-    <string name="patch_source_dialog_error_name_required">ناو پێویستە</string>
     <string name="patch_source_dialog_error_invalid_url">ناونیشانێکی دروستی GitHub, GitLab, Codeberg, یان .json بنوسە</string>
-    <string name="patch_source_dialog_error_invalid_file">فایلێکی دروستی .mpp هەڵبژێرە</string>
-    <string name="patch_source_dialog_add_button">زیادکردن</string>
     <string name="patch_source_dialog_edit_title">دەستکاریکردنی سەرچاوە</string>
-    <string name="patch_source_dialog_type_github_repo">کۆگای GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">داواکاری ڕاکێشانی GitHub</string>
-    <string name="patch_source_dialog_type_gitlab_repo">کۆگای GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">کۆگای Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">باندڵی پاتچی JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">فایلی .mpp یان فۆڵدەر</string>
-    <string name="patch_source_dialog_mpp_label">فایلی .mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">ڕێگای .mpp یان فۆڵدەر</string>
-    <string name="patch_source_dialog_path_placeholder">ڕێگای .mpp</string>
-    <string name="patch_source_dialog_file_button">فایل</string>
-    <string name="patch_source_dialog_picker_select_file">فایلی .mpp هەڵبژێرە</string>
     <string name="patch_source_dialog_picker_select_folder">فۆڵدەرێک هەڵبژێرە (نوێترین .mpp بەکاردێت)</string>
-    <string name="patch_source_dialog_folder_hint">فۆڵدەرێک هەڵبژێرە بۆ ئەوەی هەمیشە نوێترین .mpp لە ناویدا باربکەیت - ئەمە بەسوودە لە کاتی دووبارە دروستکردنەوەی پاتچەکاندا</string>
-    <string name="patch_source_dialog_crumb">سەرچاوە</string>
-    <string name="patch_source_dialog_crumb_new">نوێ</string>
     <string name="patch_source_dialog_field_placeholder">لینکێک دابنێ، یان خاوەن/کۆگاکە</string>
     <string name="patch_source_dialog_paste">لکاندن</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1045,10 +1016,16 @@
     <string name="settings_runtime_logs_failed_to_save">پاشکەوتکردنی تۆمارەکان سەرکەوتوو نەبوو</string>
     <string name="settings_runtime_logs_cleared_success">تۆمارەکان لەسەر ئامێرەکە سڕانەوە</string>
     <string name="settings_runtime_logs_nothing_captured">تا ئێستا هیچ شتێک تۆمار نەکراوە. ئەپڵیکەیشنی دەستکاریکراو لەسەر مۆبایلەکەت ڕەبکە، پاشان دووبارە پاشکەوتی بکە</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">تۆکنی دەسترسی کەسی (PAT)ی GitHub کە مەودای public_repoی هەبێت پێویستە بۆ دابەزاندنی ئارتێفاکتەکانی pull request. PATێک لەگەڵ مەودای public_repo لە %1$s دروست بکە</string>
-    <string name="settings_github_pat_label">تۆکنی دەسترسی کەسی</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">تۆکەنەکانی دەستگەیشتن</string>
+    <string name="settings_access_tokens_github_description">بۆ سەرچاوەکانی pull request، کۆگا تایبەتەکان و سنووری بەرزتری GitHub rate limit</string>
+    <string name="settings_access_tokens_gitlab_description">بۆ سەرچاوەکانی ناو کۆگاکانی تایبەتی GitLab</string>
+    <string name="settings_access_token_create">تۆکەنێک لە %1$s دروست بکە</string>
+    <string name="settings_access_token_create_description">%1$s دەکاتەوە لەگەڵ هەڵبژاردنی پێشوەختەی مەودای %2$s</string>
+    <string name="settings_access_token_checking">پشکنین لەگەڵ %1$s…</string>
+    <string name="settings_access_token_account">چوونەوە بۆ %1$s وەک %2$s</string>
+    <string name="settings_access_token_rejected">%1$s ئەم تۆکنەی ڕەت کردەوە. ڕەنگە بەسەرچووبێت یان هەڵوەشێنرابێت</string>
+    <string name="settings_access_token_unreachable">نەتوانرا پەیوەندی بە %1$s بکرێت بۆ پشکنینی ئەم تۆکنە</string>
     <!-- App Info Dialog -->
     <string name="about_component">دێسکتۆپ</string>
     <string name="about_version_patcher">پاچی وێرژن %1$s</string>

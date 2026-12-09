@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Washa patch za kabla ya toleo?</string>
     <string name="source_prerelease_body">Build za kabla ya toleo bado ziko katika maendeleo. Patch zinaweza kufeli au kuharibu programu, na vipengele vinaweza kubadilika bila taarifa</string>
     <string name="source_prerelease_confirm">Washa</string>
-    <string name="patch_source_dialog_kind_repository">Kutoka mbali</string>
     <string name="patch_source_dialog_kind_local">Ya ndani</string>
-    <string name="patch_source_dialog_valid_github">Repository ya GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Repository ya GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Hifadhi ya Codeberg</string>
-    <string name="patch_source_dialog_valid_json">Kifurushi cha patch cha JSON</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s kwenye %2$s. Daima hutumia build ya hivi punde kutoka kwenye PR hii</string>
     <string name="patch_source_dialog_builtin_note">Hii ni chanzo cha patch kilichojengwa ndani. Jina na mahali pake haviwezi kubadilishwa. Badilisha kati ya stable na pre-release kwenye kadi yake</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' haikuhuishwa kwa sababu toleo lake la hivi karibuni halijatiwa saini kwa ufunguo uliotumiwa hapo awali</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Uuamini ufunguo mpya?</string>
     <string name="sources_signing_key_trusted">Ufunguo unaoaminika</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Faili ya ndani</string>
-    <string name="patch_source_dialog_name_label">Jina</string>
-    <string name="patch_source_dialog_name_placeholder">Patch Zangu Maalum</string>
-    <string name="patch_source_dialog_repo_url_label">URL ya Chanzo</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo au example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Inakubali GitHub, GitLab, Codeberg, URL ya .json, au kiungo cha morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">Jina linahitajika</string>
     <string name="patch_source_dialog_error_invalid_url">Ingiza URL halali ya GitHub, GitLab, Codeberg, au .json</string>
-    <string name="patch_source_dialog_error_invalid_file">Chagua faili halali ya .mpp</string>
-    <string name="patch_source_dialog_add_button">Ongeza</string>
     <string name="patch_source_dialog_edit_title">Hariri chanzo</string>
-    <string name="patch_source_dialog_type_github_repo">Hifadhi ya GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">Ombi la Mabadiliko la GitHub</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Hifadhi ya GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Hifadhi ya Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">Kifurushi cha Patch cha JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">faili au folda ya .mpp</string>
-    <string name="patch_source_dialog_mpp_label">faili ya .mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Njia ya .mpp au folda</string>
-    <string name="patch_source_dialog_path_placeholder">Njia ya .mpp</string>
-    <string name="patch_source_dialog_file_button">Faili</string>
-    <string name="patch_source_dialog_picker_select_file">Chagua faili ya .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Chagua folda (ya hivi karibuni ya .mpp itatumika)</string>
-    <string name="patch_source_dialog_folder_hint">Chagua folda ili kila mara upakie .mpp mpya zaidi ndani yake - inafaa wakati wa kujenga upya patches</string>
-    <string name="patch_source_dialog_crumb">Vyanzo</string>
-    <string name="patch_source_dialog_crumb_new">mpya</string>
     <string name="patch_source_dialog_field_placeholder">Bandika kiungo, au mmiliki/repo</string>
     <string name="patch_source_dialog_paste">Bandika</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Imeshindwa kuhifadhi logi</string>
     <string name="settings_runtime_logs_cleared_success">Logi zimefutwa kwenye kifaa</string>
     <string name="settings_runtime_logs_nothing_captured">Hakuna kilichonaswa bado. Endesha programu iliyopachwa kwenye simu yako, kisha hifadhi tena</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">GitHub Personal Access Token (PAT) yenye upeo wa public_repo inahitajika ili kupakua artifacts za ombi la mabadiliko. Tengeneza PAT yenye upeo wa public_repo kwenye %1$s</string>
-    <string name="settings_github_pat_label">Token ya Upatikanaji Binafsi</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Token za ufikiaji</string>
+    <string name="settings_access_tokens_github_description">Kwa vyanzo vya ombi la kuvuta, ghala za siri na kikomo cha juu cha GitHub</string>
+    <string name="settings_access_tokens_gitlab_description">Kwa vyanzo katika ghala za siri za GitLab</string>
+    <string name="settings_access_token_create">Tengeneza token kwenye %1$s</string>
+    <string name="settings_access_token_create_description">Inafungua %1$s ikiwa upeo wa %2$s umechaguliwa tayari</string>
+    <string name="settings_access_token_checking">Inakagua na %1$s…</string>
+    <string name="settings_access_token_account">Umeingia kwenye %1$s kama %2$s</string>
+    <string name="settings_access_token_rejected">%1$s imekataa token hii. Inaweza kuwa imeisha muda wake au imefutwa</string>
+    <string name="settings_access_token_unreachable">Hakuweza kuwasiliana na %1$s ili kukagua token hii</string>
     <!-- App Info Dialog -->
     <string name="about_component">Kompyuta ya mezani</string>
     <string name="about_version_patcher">Kipachia v%1$s</string>

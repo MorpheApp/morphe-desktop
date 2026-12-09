@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Омогући печеве пре објављивања?</string>
     <string name="source_prerelease_body">Верзије пре објављивања су и даље у развоју. Печеви могу быть неуспешни или покварити апликацију, а функционалности се могу променити без предупреϪћења</string>
     <string name="source_prerelease_confirm">Омогући</string>
-    <string name="patch_source_dialog_kind_repository">Дистантно</string>
     <string name="patch_source_dialog_kind_local">Локално</string>
-    <string name="patch_source_dialog_valid_github">GitHub рипозиторијум</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab рипозиторијум</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg рипозиторијум</string>
-    <string name="patch_source_dialog_valid_json">JSON пакет закрпа</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s на %2$s. Увек користи најновију верзију из овог PR-а</string>
     <string name="patch_source_dialog_builtin_note">Ово је уграђени извор за патчеве. Његово име и локација се не могу променити. Пребаците се између стабилне и пре-релиз верзије на његовој картици</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' није ажуриран јер његово најновије издање није потписано кључем који је раније користио</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Да ли верујете новом кључу?</string>
     <string name="sources_signing_key_trusted">Поуздани кључ</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Локална датотека</string>
-    <string name="patch_source_dialog_name_label">Назив</string>
-    <string name="patch_source_dialog_name_placeholder">Моје прилагођене закрпе</string>
-    <string name="patch_source_dialog_repo_url_label">URL извора</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo или example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Прихвата GitHub, GitLab, Codeberg, .json URL или morphe.software/add-source линк</string>
-    <string name="patch_source_dialog_error_name_required">Назив је обавезан</string>
     <string name="patch_source_dialog_error_invalid_url">Унесите исправен GitHub, GitLab, Codeberg или .json URL</string>
-    <string name="patch_source_dialog_error_invalid_file">Изаберите исправну .mpp датотеку</string>
-    <string name="patch_source_dialog_add_button">Додај</string>
     <string name="patch_source_dialog_edit_title">Уреди извор</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub репозиторијум</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab репозиторијум</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg рипозиторијум</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON пакет закрпа</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp датотека или фасцикла</string>
-    <string name="patch_source_dialog_mpp_label">.mpp датотека</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Путања до .mpp или фасцикле</string>
-    <string name="patch_source_dialog_path_placeholder">Путања до .mpp</string>
-    <string name="patch_source_dialog_file_button">Датотека</string>
-    <string name="patch_source_dialog_picker_select_file">Изаберите .mpp датотеку</string>
     <string name="patch_source_dialog_picker_select_folder">Изаберите фасциклу (користи се најновији .mpp)</string>
-    <string name="patch_source_dialog_folder_hint">Изаберите фасциклу да бисте увек учитавали најновији .mpp у њој - згодно при поновном прављењу закрпа</string>
-    <string name="patch_source_dialog_crumb">Извори</string>
-    <string name="patch_source_dialog_crumb_new">ново</string>
     <string name="patch_source_dialog_field_placeholder">Залепите линк или власник/риспозиторијум</string>
     <string name="patch_source_dialog_paste">Залепи</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Чување дневника није успело</string>
     <string name="settings_runtime_logs_cleared_success">Дневници су очишћени на уређају</string>
     <string name="settings_runtime_logs_nothing_captured">Још ништа није снимљено. Покрените закрпљену апликацију на телефону, па поново сачувајте</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">За преузимање артефаката из pull request-а потребан је GitHub лични приступни токен (PAT) са public_repo опсегом. Креирајте PAT са public_repo опсегом на %1$s</string>
-    <string name="settings_github_pat_label">Лични приступни токен</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Токени за приступ</string>
+    <string name="settings_access_tokens_github_description">За изворе из pull захтева, приватне рипозиторијуме и виши GitHub лимит стопе</string>
+    <string name="settings_access_tokens_gitlab_description">За изворе у приватним GitLab рипозиторијумима</string>
+    <string name="settings_access_token_create">Креирајте токен на %1$s</string>
+    <string name="settings_access_token_create_description">Отвора %1$s са већ одабраним опсегом %2$s</string>
+    <string name="settings_access_token_checking">Провера се са %1$s…</string>
+    <string name="settings_access_token_account">Пријављени сте на %1$s као %2$s</string>
+    <string name="settings_access_token_rejected">%1$s је одбио овај токен. Можда је истекао или је опозван</string>
+    <string name="settings_access_token_unreachable">Није било могућности да се контактира %1$s ради провере овог токена</string>
     <!-- App Info Dialog -->
     <string name="about_component">Рачунар</string>
     <string name="about_version_patcher">Патчер в%1$s</string>

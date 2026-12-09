@@ -717,13 +717,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="source_prerelease_title">¿Activar parches pre-lanzamiento?</string>
     <string name="source_prerelease_body">Las compilaciones pre-lanzamiento aún están en desarrollo. Los parches pueden fallar o romper la aplicación, y las funciones pueden cambiar sin previo aviso</string>
     <string name="source_prerelease_confirm">Activar</string>
-    <string name="patch_source_dialog_kind_repository">Remota</string>
     <string name="patch_source_dialog_kind_local">Local</string>
-    <string name="patch_source_dialog_valid_github">Repositorio de GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Repositorio de GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Repositorio de Codeberg</string>
-    <string name="patch_source_dialog_valid_json">Paquete de parches JSON</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s en %2$s. Siempre utiliza la última compilación de este PR</string>
     <string name="patch_source_dialog_builtin_note">Esta es la fuente de parches integrada. Su nombre y ubicación no se pueden cambiar. Cambia entre la versión estable y la pre-lanzamiento en su tarjeta</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">«%1$s» no se ha actualizado porque su última versión no está firmada con la clave que utilizaba antes</string>
@@ -733,32 +727,9 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="sources_signing_key_trust_title">¿Confiar en la nueva clave?</string>
     <string name="sources_signing_key_trusted">Clave de confianza</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Archivo local</string>
-    <string name="patch_source_dialog_name_label">Nombre</string>
-    <string name="patch_source_dialog_name_placeholder">Mis parches personalizados</string>
-    <string name="patch_source_dialog_repo_url_label">URL de origen</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo o example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Acepta enlaces de GitHub, GitLab, Codeberg, URL .json o morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">El nombre es obligatorio</string>
     <string name="patch_source_dialog_error_invalid_url">Introduce una URL válida de GitHub, GitLab, Codeberg o .json</string>
-    <string name="patch_source_dialog_error_invalid_file">Selecciona un archivo .mpp válido</string>
-    <string name="patch_source_dialog_add_button">Añadir</string>
     <string name="patch_source_dialog_edit_title">Editar fuente</string>
-    <string name="patch_source_dialog_type_github_repo">Repositorio de GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">Pull request de GitHub</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Repositorio de GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Repositorio de Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">Paquete de parches JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">Archivo .mpp o carpeta</string>
-    <string name="patch_source_dialog_mpp_label">Archivo .mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Ruta al .mpp o carpeta</string>
-    <string name="patch_source_dialog_path_placeholder">Ruta al .mpp</string>
-    <string name="patch_source_dialog_file_button">Archivo</string>
-    <string name="patch_source_dialog_picker_select_file">Seleccionar archivo .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Selecciona una carpeta (se usará el .mpp más reciente)</string>
-    <string name="patch_source_dialog_folder_hint">Elige una carpeta para cargar siempre el .mpp más reciente que contenga; útil al reconstruir parches</string>
-    <string name="patch_source_dialog_crumb">Fuentes</string>
-    <string name="patch_source_dialog_crumb_new">nueva</string>
     <string name="patch_source_dialog_field_placeholder">Pega un enlace, o dueño/repo</string>
     <string name="patch_source_dialog_paste">Pegar</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1047,10 +1018,16 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_runtime_logs_failed_to_save">Error al guardar los registros</string>
     <string name="settings_runtime_logs_cleared_success">Registros borrados en el dispositivo</string>
     <string name="settings_runtime_logs_nothing_captured">Aún no se ha capturado nada. Ejecuta la aplicación parcheada en tu teléfono y vuelve a guardar</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">PAT de GitHub</string>
-    <string name="settings_github_pat_desc">Se requiere un token de acceso personal (PAT) de GitHub con el alcance public_repo para descargar artefactos de pull request. Crea un PAT con el alcance public_repo en %1$s</string>
-    <string name="settings_github_pat_label">Token de acceso personal</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Tokens de acceso</string>
+    <string name="settings_access_tokens_github_description">Para fuentes de pull requests, repositorios privados y un límite de tasa de GitHub más alto</string>
+    <string name="settings_access_tokens_gitlab_description">Para fuentes en repositorios privados de GitLab</string>
+    <string name="settings_access_token_create">Crear un token en %1$s</string>
+    <string name="settings_access_token_create_description">Abre %1$s con el alcance %2$s ya seleccionado</string>
+    <string name="settings_access_token_checking">Comprobando con %1$s…</string>
+    <string name="settings_access_token_account">Conectado a %1$s como %2$s</string>
+    <string name="settings_access_token_rejected">%1$s ha rechazado este token. Puede que haya caducado o que se haya revocado</string>
+    <string name="settings_access_token_unreachable">No se ha podido conectar con %1$s para comprobar este token</string>
     <!-- App Info Dialog -->
     <string name="about_component">Escritorio</string>
     <string name="about_version_patcher">Parcheador v%1$s</string>

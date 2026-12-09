@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">启用预发布补丁？</string>
     <string name="source_prerelease_body">预发布版本仍在开发中。补丁可能会失败或导致应用崩溃，且功能可能会在不经通知的情况下发生更改</string>
     <string name="source_prerelease_confirm">启用</string>
-    <string name="patch_source_dialog_kind_repository">远程</string>
     <string name="patch_source_dialog_kind_local">本地</string>
-    <string name="patch_source_dialog_valid_github">GitHub 仓库</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab 仓库</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg 仓库</string>
-    <string name="patch_source_dialog_valid_json">JSON 补丁包</string>
-    <string name="patch_source_dialog_valid_pr">%2$s 上的 Pull Request #%1$s。始终使用此 PR 的最新构建版本</string>
     <string name="patch_source_dialog_builtin_note">这是内置的补丁源。其名称和位置无法更改。可以在其卡片上切换稳定版和预发布版</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' 未更新，因为其最新版本未由之前使用的密钥签名</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">信任新密钥？</string>
     <string name="sources_signing_key_trusted">受信任的密钥</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">本地文件</string>
-    <string name="patch_source_dialog_name_label">名称</string>
-    <string name="patch_source_dialog_name_placeholder">我的自定义补丁</string>
-    <string name="patch_source_dialog_repo_url_label">来源 URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo 或 example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">支持 GitHub、GitLab、Codeberg、.json URL 或 morphe.software/add-source 链接</string>
-    <string name="patch_source_dialog_error_name_required">名称为必填项</string>
     <string name="patch_source_dialog_error_invalid_url">请输入有效的 GitHub、GitLab、Codeberg 或 .json URL</string>
-    <string name="patch_source_dialog_error_invalid_file">选择有效的 .mpp 文件</string>
-    <string name="patch_source_dialog_add_button">添加</string>
     <string name="patch_source_dialog_edit_title">编辑来源</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub 仓库</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub 拉取请求</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab 仓库</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg 仓库</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON 补丁包</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp 文件或文件夹</string>
-    <string name="patch_source_dialog_mpp_label">.mpp 文件</string>
-    <string name="patch_source_dialog_path_placeholder_dev">.mpp 或文件夹的路径</string>
-    <string name="patch_source_dialog_path_placeholder">.mpp 的路径</string>
-    <string name="patch_source_dialog_file_button">文件</string>
-    <string name="patch_source_dialog_picker_select_file">选择 .mpp 文件</string>
     <string name="patch_source_dialog_picker_select_folder">选择文件夹（使用最新的 .mpp）</string>
-    <string name="patch_source_dialog_folder_hint">选择文件夹以始终加载其中最新的 .mpp - 在重新构建补丁时很方便</string>
-    <string name="patch_source_dialog_crumb">来源</string>
-    <string name="patch_source_dialog_crumb_new">新建</string>
     <string name="patch_source_dialog_field_placeholder">粘贴链接，或所有者/仓库</string>
     <string name="patch_source_dialog_paste">粘贴</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">保存日志失败</string>
     <string name="settings_runtime_logs_cleared_success">设备上的日志已清除</string>
     <string name="settings_runtime_logs_nothing_captured">尚未捕获任何内容。请在手机上运行已修补的应用，然后再次保存</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub访问令牌</string>
-    <string name="settings_github_pat_desc">需要具有 public_repo 权限的 GitHub 个人访问令牌 (PAT) 才能下载拉取请求工件。请在 %1$s 上创建具有 public_repo 权限的 PAT。</string>
-    <string name="settings_github_pat_label">个人访问令牌</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">访问令牌</string>
+    <string name="settings_access_tokens_github_description">用于拉取请求源、私有仓库以及更高的 GitHub 速率限制</string>
+    <string name="settings_access_tokens_gitlab_description">用于私有 GitLab 仓库中的源</string>
+    <string name="settings_access_token_create">在 %1$s 上创建令牌</string>
+    <string name="settings_access_token_create_description">打开 %1$s 并已预选 %2$s 范围</string>
+    <string name="settings_access_token_checking">正在通过 %1$s 检查……</string>
+    <string name="settings_access_token_account">已以 %2$s 身份登录 %1$s</string>
+    <string name="settings_access_token_rejected">%1$s 拒绝了此令牌。它可能已过期或被撤销</string>
+    <string name="settings_access_token_unreachable">无法连接到 %1$s 以检查此令牌</string>
     <!-- App Info Dialog -->
     <string name="about_component">桌面</string>
     <string name="about_version_patcher">补丁程序 v%1$s</string>

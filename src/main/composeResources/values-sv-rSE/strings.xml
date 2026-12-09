@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Aktivera förhandsversioner av tillägg?</string>
     <string name="source_prerelease_body">Förhandsversioner är fortfarande under utveckling. Tilläggen kan misslyckas eller få appen att sluta fungera, och funktioner kan ändras utan förvarning</string>
     <string name="source_prerelease_confirm">Aktivera</string>
-    <string name="patch_source_dialog_kind_repository">Fjärrkälla</string>
     <string name="patch_source_dialog_kind_local">Lokal</string>
-    <string name="patch_source_dialog_valid_github">GitHub-arkiv</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab-arkiv</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg-förråd</string>
-    <string name="patch_source_dialog_valid_json">JSON-patchpaket</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s på %2$s. Använder alltid den senaste builden från denna PR</string>
     <string name="patch_source_dialog_builtin_note">Detta är den inbyggda patch-källan. Dess namn och plats kan inte ändras. Växla mellan stabil och förhandsversion på dess kort</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' uppdaterades inte eftersom den senaste versionen inte är signerad med den nyckel som användes tidigare</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Lita på den nya nyckeln?</string>
     <string name="sources_signing_key_trusted">Betrodd nyckel</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Lokal fil</string>
-    <string name="patch_source_dialog_name_label">Namn</string>
-    <string name="patch_source_dialog_name_placeholder">Mina anpassade patchar</string>
-    <string name="patch_source_dialog_repo_url_label">Källadress</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/ägare/förråd eller example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Accepterar GitHub, GitLab, Codeberg, .json-URL eller morphe.software/add-source-länk</string>
-    <string name="patch_source_dialog_error_name_required">Namn krävs</string>
     <string name="patch_source_dialog_error_invalid_url">Ange en giltig GitHub-, GitLab-, Codeberg- eller .json-URL</string>
-    <string name="patch_source_dialog_error_invalid_file">Välj en giltig .mpp-fil</string>
-    <string name="patch_source_dialog_add_button">Lägg till</string>
     <string name="patch_source_dialog_edit_title">Redigera källa</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub-arkiv</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab-arkiv</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg-förråd</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON-patchpaket</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp-fil eller mapp</string>
-    <string name="patch_source_dialog_mpp_label">.mpp-fil</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Sökväg till .mpp eller mapp</string>
-    <string name="patch_source_dialog_path_placeholder">Sökväg till .mpp</string>
-    <string name="patch_source_dialog_file_button">Fil</string>
-    <string name="patch_source_dialog_picker_select_file">Välj .mpp-fil</string>
     <string name="patch_source_dialog_picker_select_folder">Välj en mapp (senaste .mpp används)</string>
-    <string name="patch_source_dialog_folder_hint">Välj en mapp för att alltid läsa in den senaste .mpp-filen i den - praktiskt när du bygger om patchar</string>
-    <string name="patch_source_dialog_crumb">Källor</string>
-    <string name="patch_source_dialog_crumb_new">nytt</string>
     <string name="patch_source_dialog_field_placeholder">Klistra in en länk, eller ägare/repo</string>
     <string name="patch_source_dialog_paste">Klistra in</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Det gick inte att spara loggar</string>
     <string name="settings_runtime_logs_cleared_success">Loggar rensade på enheten</string>
     <string name="settings_runtime_logs_nothing_captured">Inget har fångats ännu. Kör den patchade appen på telefonen och spara sedan igen</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">Personlig åtkomsttoken för GitHub</string>
-    <string name="settings_github_pat_desc">En personlig åtkomsttoken (PAT) från GitHub med scopet public_repo krävs för att ladda ner artefakter från pull requests. Skapa en PAT med scopet public_repo på %1$s</string>
-    <string name="settings_github_pat_label">Personlig åtkomsttoken</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Åtkomsttoken</string>
+    <string name="settings_access_tokens_github_description">För pull-begäranden som källor, privata lagringsplatser och en högre frekvensgräns för GitHub</string>
+    <string name="settings_access_tokens_gitlab_description">För källor i privata GitLab-arkiv</string>
+    <string name="settings_access_token_create">Skapa en token på %1$s</string>
+    <string name="settings_access_token_create_description">Öppnar %1$s med omfattningen %2$s redan vald</string>
+    <string name="settings_access_token_checking">Kontrollerar med %1$s…</string>
+    <string name="settings_access_token_account">Inloggad på %1$s som %2$s</string>
+    <string name="settings_access_token_rejected">%1$s har nekat denna token. Den kan ha gått ut eller återkallats</string>
+    <string name="settings_access_token_unreachable">Kunde inte nå %1$s för att kontrollera den här token</string>
     <!-- App Info Dialog -->
     <string name="about_component">Skrivbord</string>
     <string name="about_version_patcher">Modifierare v%1$s</string>

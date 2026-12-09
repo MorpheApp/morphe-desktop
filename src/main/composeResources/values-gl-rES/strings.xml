@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Activar parches preliminares?</string>
     <string name="source_prerelease_body">As versións preliminares aínda están en desenvolvemento. Os parches poden fallar ou romper a aplicación, e as funcións poden cambiar sen aviso previo</string>
     <string name="source_prerelease_confirm">Activar</string>
-    <string name="patch_source_dialog_kind_repository">Remoto</string>
     <string name="patch_source_dialog_kind_local">Local</string>
-    <string name="patch_source_dialog_valid_github">Repositorio de GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Repositorio de GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Repositorio de Codeberg</string>
-    <string name="patch_source_dialog_valid_json">Paquete de parches JSON</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s en %2$s. Usa sempre a compilación máis recente deste PR</string>
     <string name="patch_source_dialog_builtin_note">Esta é a fonte de parches integrada. O seu nome e localización non poden cambiarse. Cambia entre estable e pre-lanzamento na súa tarxeta</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' non se actualizou porque a súa última versión non está asinadoa coa clave que utilizaba anteriormente</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Confiar na nova clave?</string>
     <string name="sources_signing_key_trusted">Clave de confianza</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Ficheiro local</string>
-    <string name="patch_source_dialog_name_label">Nome</string>
-    <string name="patch_source_dialog_name_placeholder">Os meus parches personalizados</string>
-    <string name="patch_source_dialog_repo_url_label">URL da fonte</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/propietario/repo ou example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Acepta GitHub, GitLab, Codeberg, URL .json ou ligazón de morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">O nome é obrigatorio</string>
     <string name="patch_source_dialog_error_invalid_url">Introduza unha URL válida de GitHub, GitLab, Codeberg ou .json</string>
-    <string name="patch_source_dialog_error_invalid_file">Selecciona un ficheiro .mpp válido</string>
-    <string name="patch_source_dialog_add_button">Engadir</string>
     <string name="patch_source_dialog_edit_title">Editar fonte</string>
-    <string name="patch_source_dialog_type_github_repo">Repositorio de GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">Pull Request de GitHub</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Repositorio de GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Repositorio de Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">Paquete de parches JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">ficheiro ou carpeta .mpp</string>
-    <string name="patch_source_dialog_mpp_label">ficheiro .mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Camiño ao .mpp ou carpeta</string>
-    <string name="patch_source_dialog_path_placeholder">Camiño ao .mpp</string>
-    <string name="patch_source_dialog_file_button">Ficheiro</string>
-    <string name="patch_source_dialog_picker_select_file">Seleccionar ficheiro .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Seleccionar unha carpeta (úsase o .mpp máis recente)</string>
-    <string name="patch_source_dialog_folder_hint">Escolle unha carpeta para cargar sempre o .mpp máis recente que conteña - útil ao reconstruír parches</string>
-    <string name="patch_source_dialog_crumb">Fontes</string>
-    <string name="patch_source_dialog_crumb_new">novo</string>
     <string name="patch_source_dialog_field_placeholder">Pegue un enlace, ou propietario/repo</string>
     <string name="patch_source_dialog_paste">Pegar</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Fallo ao gardar os rexistros</string>
     <string name="settings_runtime_logs_cleared_success">Rexistros borrados no dispositivo</string>
     <string name="settings_runtime_logs_nothing_captured">Aínda non se capturou nada. Executa a aplicación parcheada no teu teléfono e, despois, garda de novo</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">É necesario un Token de Acceso Persoal (PAT) de GitHub co scope public_repo para descargar os artefactos de pull request. Cree un PAT co scope public_repo en %1$s</string>
-    <string name="settings_github_pat_label">Token de Acceso Persoal</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Tokens de acceso</string>
+    <string name="settings_access_tokens_github_description">Para orixes de solicitudes de extracción, repositorios privados e un límite de GitHub máis alto</string>
+    <string name="settings_access_tokens_gitlab_description">Para orixes en repositorios privados de GitLab</string>
+    <string name="settings_access_token_create">Crear un token en %1$s</string>
+    <string name="settings_access_token_create_description">Abre %1$s co alcance %2$s xa seleccionado</string>
+    <string name="settings_access_token_checking">Comprobando con %1$s…</string>
+    <string name="settings_access_token_account">Iniciado sesión en %1$s como %2$s</string>
+    <string name="settings_access_token_rejected">%1$s rexeitou este token. Pode que expireu ou foi revogado</string>
+    <string name="settings_access_token_unreachable">Non foi posible contactar con %1$s para comprobar este token</string>
     <!-- App Info Dialog -->
     <string name="about_component">Escritorio</string>
     <string name="about_version_patcher">Patcher v%1$s</string>

@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Pre-release patch-ak gaitzitu?</string>
     <string name="source_prerelease_body">Pre-release build-ak oraindik garapendean daude. Patch-ak huts egin ditzakete edo app-a hondatu ditzakete, eta ezagutzaileak abisurik gabe aldatu daitezke</string>
     <string name="source_prerelease_confirm">Gaitzitu</string>
-    <string name="patch_source_dialog_kind_repository">Urrunekoa</string>
     <string name="patch_source_dialog_kind_local">Lokala</string>
-    <string name="patch_source_dialog_valid_github">GitHub biltegia</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab biltegia</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg repositorioa</string>
-    <string name="patch_source_dialog_valid_json">JSON patch bundle bat</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s %2$s-ean. PR honetako azken build-a beti erabiltzen du</string>
     <string name="patch_source_dialog_builtin_note">Hau da txantxegiteko iturri integratua. Bere izena eta kokapena ezin dira alda tu. Stable eta pre-release arteen aldatu bere txartelko botoiaren bidez</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' ez da eguneratu, azken bertsioa ez baita lehen erabilitako giltzarekin sinatu</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Giltza berria konfiantzazkotzat jo?</string>
     <string name="sources_signing_key_trusted">Konfiantzazko giltza</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Fitxategi lokala</string>
-    <string name="patch_source_dialog_name_label">Izena</string>
-    <string name="patch_source_dialog_name_placeholder">Nire Patch Pertsonalizatuak</string>
-    <string name="patch_source_dialog_repo_url_label">Iturri URL-a</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/abari/repo edo example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">GitHub, GitLab, Codeberg, .json URL edo morphe.software/add-source esteka onartzen ditu</string>
-    <string name="patch_source_dialog_error_name_required">Izena beharrezkoa da</string>
     <string name="patch_source_dialog_error_invalid_url">Sartu GitHub, GitLab, Codeberg edo .json URL balidazio bat</string>
-    <string name="patch_source_dialog_error_invalid_file">Aukeratu .mpp fitxategi bali bat</string>
-    <string name="patch_source_dialog_add_button">Gehitu</string>
     <string name="patch_source_dialog_edit_title">Iturburua editatu</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub biltegia</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab Biltegia</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg Repositorioa</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON Patch Bundlea</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp fitxategia edo karpeta</string>
-    <string name="patch_source_dialog_mpp_label">.mpp fitxategia</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Bidea .mpp edo karpetara</string>
-    <string name="patch_source_dialog_path_placeholder">Bidea .mpp-ra</string>
-    <string name="patch_source_dialog_file_button">Fitxategia</string>
-    <string name="patch_source_dialog_picker_select_file">.mpp fitxategia hautatu</string>
     <string name="patch_source_dialog_picker_select_folder">Hautatu karpeta bat (.mpp berriena erabiltzen da)</string>
-    <string name="patch_source_dialog_folder_hint">Hautatu karpeta bat beti ere bertako .mpp berriena kargatzeko - patch-ak berriz egitean oso erabilgarria da</string>
-    <string name="patch_source_dialog_crumb">Iturriak</string>
-    <string name="patch_source_dialog_crumb_new">berria</string>
     <string name="patch_source_dialog_field_placeholder">Itsasi esteka bat, edo jabea/repo</string>
     <string name="patch_source_dialog_paste">Itsatsi</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Ezin izan dira log-ak gorde</string>
     <string name="settings_runtime_logs_cleared_success">Gailugako log-ak garbituta</string>
     <string name="settings_runtime_logs_nothing_captured">Oraindik ez da ezer jaso. Exekutatu patched aplikazioa zure telefonoan, eta gorde berriro</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Public_repo esparrua duen GitHub Access Token pertsonal bat (PAT) behar da pull request artefaktuak deskargatzeko. Sortu public_repo esparrua duen PAT bat %1$s-n</string>
-    <string name="settings_github_pat_label">Sarbide-token pertsonala</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Saritze tokenak</string>
+    <string name="settings_access_tokens_github_description">Pull request iturriak, repositorio pribatuak eta GitHub-en rate limit altuagoa lortzeko</string>
+    <string name="settings_access_tokens_gitlab_description">GitLab biltegi pribatueko iturrietarako</string>
+    <string name="settings_access_token_create">Sortu token bat %1$s-en</string>
+    <string name="settings_access_token_create_description">%1$s irekitzen du %2$s scope-a aurrez hautatuta</string>
+    <string name="settings_access_token_checking">%1$s-ekin egiaztatzen...</string>
+    <string name="settings_access_token_account">%1$s-en saioa hasita %2$s gisa</string>
+    <string name="settings_access_token_rejected">%1$s-ek token hau baztertu du. Agian iraungi da edo ezeztatu da</string>
+    <string name="settings_access_token_unreachable">Ezin izan da %1$s-era konektatu token hau egiaztatzeko</string>
     <!-- App Info Dialog -->
     <string name="about_component">Mahaian</string>
     <string name="about_version_patcher">Patcher b%1$s</string>

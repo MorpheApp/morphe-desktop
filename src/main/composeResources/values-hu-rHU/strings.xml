@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Engedélyezze a kiadás előtti módosításokat?</string>
     <string name="source_prerelease_body">A kiadás előtti buildek még fejlesztés alatt állnak. A módosításoktól az alkalmazás működése meghibásodhat, a funkciók pedig figyelmeztetés nélkül változhatnak</string>
     <string name="source_prerelease_confirm">Engedélyezés</string>
-    <string name="patch_source_dialog_kind_repository">Távoli</string>
     <string name="patch_source_dialog_kind_local">Helyi</string>
-    <string name="patch_source_dialog_valid_github">GitHub repository</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab repository</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg tárhely</string>
-    <string name="patch_source_dialog_valid_json">JSON módosítócsomag</string>
-    <string name="patch_source_dialog_valid_pr">%1$s számú Pull request a %2$s oldalán. Mindig ennek a PR-nak a legfrissebb buildjét használja</string>
     <string name="patch_source_dialog_builtin_note">Ez a beépített patch forrás. A neve és a helye nem módosítható. A kártyáján válthat a stabil és a pre-release verziók között</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' nem lett frissítve, mert a legújabb kiadása nem azzal a kulccsal van aláírva, amelyet korábban használt</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Bízni akar az új kulcsban?</string>
     <string name="sources_signing_key_trusted">Megbízható kulcs</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Helyi fájl</string>
-    <string name="patch_source_dialog_name_label">Név</string>
-    <string name="patch_source_dialog_name_placeholder">Saját egyéni javítások</string>
-    <string name="patch_source_dialog_repo_url_label">Forrás URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/tulajdonos/tárhely vagy example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Elfogadja GitHub, GitLab, Codeberg, .json URL vagy morphe.software/add-source linkeket</string>
-    <string name="patch_source_dialog_error_name_required">A név megadása kötelező</string>
     <string name="patch_source_dialog_error_invalid_url">Adj meg egy érvényes GitHub, GitLab, Codeberg vagy .json URL-t</string>
-    <string name="patch_source_dialog_error_invalid_file">Válassz egy érvényes .mpp fájlt</string>
-    <string name="patch_source_dialog_add_button">Hozzáadás</string>
     <string name="patch_source_dialog_edit_title">Forrás szerkesztése</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub-tároló</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub pull request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab-tároló</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg Tárhely</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON Patchcsomag</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp fájl vagy mappa</string>
-    <string name="patch_source_dialog_mpp_label">.mpp fájl</string>
-    <string name="patch_source_dialog_path_placeholder_dev">A .mpp vagy mappa elérési útja</string>
-    <string name="patch_source_dialog_path_placeholder">A .mpp elérési útja</string>
-    <string name="patch_source_dialog_file_button">Fájl</string>
-    <string name="patch_source_dialog_picker_select_file">Válassz .mpp fájlt</string>
     <string name="patch_source_dialog_picker_select_folder">Válassz egy mappát (a legújabb .mpp lesz használva)</string>
-    <string name="patch_source_dialog_folder_hint">Válassz egy mappát, hogy mindig a legújabb .mpp-t töltse be belőle – hasznos, amikor újraépíted a javításokat</string>
-    <string name="patch_source_dialog_crumb">Források</string>
-    <string name="patch_source_dialog_crumb_new">új</string>
     <string name="patch_source_dialog_new_tag">Új</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB kikapcsolva</string>
@@ -1009,10 +980,16 @@
     <string name="settings_runtime_logs_failed_to_save">A naplók mentése sikertelen</string>
     <string name="settings_runtime_logs_cleared_success">A naplók törölve az eszközön</string>
     <string name="settings_runtime_logs_nothing_captured">Még semmi nincs rögzítve. Futtasd a javított alkalmazást a telefonodon, majd ments újra</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">A pull request-összeállítások letöltéséhez public_repo hatókörű GitHub Personal Access Tokenre (PAT) van szükség. Hozzon létre egy public_repo hatókörű PAT-ot a(z) %1$s oldalon.</string>
-    <string name="settings_github_pat_label">Személyes hozzáférési token</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Hozzáférési tokenek</string>
+    <string name="settings_access_tokens_github_description">Pull request forrásaihoz, privát tárolókhoz és magasabb GitHub sebességi korláthoz</string>
+    <string name="settings_access_tokens_gitlab_description">Privát GitLab tárolókban található forrásokhoz</string>
+    <string name="settings_access_token_create">Token létrehozása a %1$s oldalon</string>
+    <string name="settings_access_token_create_description">Megnyitja a %1$s oldalt, ahol a %2$s jogosítvány már ki van választva</string>
+    <string name="settings_access_token_checking">Ellenőrizés a %1$s segítségével…</string>
+    <string name="settings_access_token_account">Bejelentkezve a %1$s oldalra %2$s felhasználóként</string>
+    <string name="settings_access_token_rejected">A %1$s elutasította ezt a tokent. Lehet, hogy lejárt vagy visszavonták</string>
+    <string name="settings_access_token_unreachable">Nem sikerült elérni a %1$s oldalt a token ellenőrzéséhez</string>
     <!-- App Info Dialog -->
     <string name="about_component">Asztali</string>
     <string name="about_version_patcher">Patcher v%1$s</string>

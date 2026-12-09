@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">پچ‌های پیش‌انتشار فعال شوند؟</string>
     <string name="source_prerelease_body">نسخه‌های پیش‌انتشار هنوز در حال توسعه‌اند. ممکن است پچ‌ها شکست بخورند یا برنامه را خراب کنند و ویژگی‌ها بدون هشدار تغییر کنند</string>
     <string name="source_prerelease_confirm">فعال‌کردن</string>
-    <string name="patch_source_dialog_kind_repository">از راه دور</string>
     <string name="patch_source_dialog_kind_local">محلی</string>
-    <string name="patch_source_dialog_valid_github">مخزن گیت‌هاب</string>
-    <string name="patch_source_dialog_valid_gitlab">مخزن GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">مخزن Codeberg</string>
-    <string name="patch_source_dialog_valid_json">بسته پچ JSON</string>
-    <string name="patch_source_dialog_valid_pr">درخواست pull شماره %1$s در %2$s. همیشه از آخرین بیلد این PR استفاده می‌کند</string>
     <string name="patch_source_dialog_builtin_note">این منبع پچ داخلی است. نام و مکان آن قابل تغییر نیست. در کارت مربوطه بین نسخه‌های پایدار و پیش‌انتشار جابه‌جا شوید</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' به‌روزرسانی نشد زیرا آخرین نسخه آن با کلیدی که قبلاً استفاده می‌کرد، امضا نشده است</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">به کلید جدید اعتماد کنید؟</string>
     <string name="sources_signing_key_trusted">کلید مورد اعتماد</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">فایل محلی</string>
-    <string name="patch_source_dialog_name_label">نام</string>
-    <string name="patch_source_dialog_name_placeholder">پچ‌های سفارشی من</string>
-    <string name="patch_source_dialog_repo_url_label">آدرس منبع</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo یا example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">پذیرای GitHub، GitLab، Codeberg، آدرس URL با پسوند .json یا لینک morphe.software/add-source است</string>
-    <string name="patch_source_dialog_error_name_required">نام الزامی است</string>
     <string name="patch_source_dialog_error_invalid_url">یک آدرس URL معتبر از GitHub، GitLab، Codeberg یا .json وارد کنید</string>
-    <string name="patch_source_dialog_error_invalid_file">یک فایل .mpp معتبر انتخاب کنید</string>
-    <string name="patch_source_dialog_add_button">افزودن</string>
     <string name="patch_source_dialog_edit_title">ویرایش منبع</string>
-    <string name="patch_source_dialog_type_github_repo">مخزن GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">درخواست کشش گیت‌هاب</string>
-    <string name="patch_source_dialog_type_gitlab_repo">مخزن GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">مخزن Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">بسته پچ JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">فایل .mpp یا پوشه</string>
-    <string name="patch_source_dialog_mpp_label">فایل .mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">مسیر .mpp یا پوشه</string>
-    <string name="patch_source_dialog_path_placeholder">مسیر .mpp</string>
-    <string name="patch_source_dialog_file_button">فایل</string>
-    <string name="patch_source_dialog_picker_select_file">انتخاب فایل .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">یک پوشه انتخاب کنید (جدیدترین فایل .mpp استفاده می‌شود)</string>
-    <string name="patch_source_dialog_folder_hint">پوشه‌ای انتخاب کنید تا همیشه جدیدترین فایل .mpp داخل آن بارگذاری شود - هنگام بازسازی پچ‌ها مفید است</string>
-    <string name="patch_source_dialog_crumb">منابع</string>
-    <string name="patch_source_dialog_crumb_new">جدید</string>
     <string name="patch_source_dialog_field_placeholder">یک لینک، یا مالک/مخزن را جای‌گذاری کنید</string>
     <string name="patch_source_dialog_paste">جای‌گذاری</string>
     <string name="patch_source_dialog_kind_github">گیت‌هاب</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">ذخیرهٔ گزارش‌ها ناموفق بود</string>
     <string name="settings_runtime_logs_cleared_success">گزارش‌های روی دستگاه پاک شدند</string>
     <string name="settings_runtime_logs_nothing_captured">هنوز چیزی ضبط نشده است. برنامهٔ پچ‌شده را روی گوشی اجرا کنید، سپس دوباره ذخیره کنید</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">PAT گیت‌هاب</string>
-    <string name="settings_github_pat_desc">برای دانلود آرتیفکت‌های درخواست کشش، یک توکن دسترسی شخصی گیت‌هاب (PAT) با حوزهٔ دسترسی public_repo الزامی است. یک PAT با حوزهٔ دسترسی public_repo در %1$s ایجاد کنید</string>
-    <string name="settings_github_pat_label">توکن دسترسی شخصی</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">توکن‌های دسترسی</string>
+    <string name="settings_access_tokens_github_description">برای منابع درخواست‌های pull، مخازن خصوصی و محدودیت نرخ بالاتر در GitHub</string>
+    <string name="settings_access_tokens_gitlab_description">برای منابع در مخازن خصوصی GitLab</string>
+    <string name="settings_access_token_create">ایجاد یک توکن در %1$s</string>
+    <string name="settings_access_token_create_description">باز کردن %1$s در حالی که محدوده %2$s از قبل انتخاب شده است</string>
+    <string name="settings_access_token_checking">در حال بررسی با %1$s…</string>
+    <string name="settings_access_token_account">ورود به %1$s به عنوان %2$s</string>
+    <string name="settings_access_token_rejected">%1$s این توکن را رد کرد. ممکن است منقضی شده یا ابطال شده باشد</string>
+    <string name="settings_access_token_unreachable">برای بررسی این توکن امکان برقراری ارتباط با %1$s وجود نداشت</string>
     <!-- App Info Dialog -->
     <string name="about_component">دسکتاپ</string>
     <string name="about_version_patcher">پچر نسخه %1$s</string>

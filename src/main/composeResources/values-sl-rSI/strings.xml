@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Omogoči predizdajne-popravke?</string>
     <string name="source_prerelease_body">Pred-različice so še v razvoju. Popravki lahko ne uspejo ali poškodujejo aplikacijo, funkcije pa se lahko spremenijo brez opozorila.</string>
     <string name="source_prerelease_confirm">Omogoči</string>
-    <string name="patch_source_dialog_kind_repository">Daljinski</string>
     <string name="patch_source_dialog_kind_local">Lokalni</string>
-    <string name="patch_source_dialog_valid_github">GitHub skladišče</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab skladišče</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg skladišče</string>
-    <string name="patch_source_dialog_valid_json">JSON paket popravkov</string>
-    <string name="patch_source_dialog_valid_pr">Zahtev za združitev #%1$s na %2$s. Vedno uporabi najnovejšo različijo iz tega PR</string>
     <string name="patch_source_dialog_builtin_note">To je vgrajen vir popravkov. Njegovega imena in lokacije ni mogoče spremeniti. Na njegovi kartici lahko preklopite med stabilno različijo in predrazličjo</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' ni bilo posodobljeno, ker najnovejša različica ni podpisana s ključem, ki je uporabljal prej</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Zaupate novemu ključu?</string>
     <string name="sources_signing_key_trusted">Zaupan ključ</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Lokalna datoteka</string>
-    <string name="patch_source_dialog_name_label">Ime</string>
-    <string name="patch_source_dialog_name_placeholder">Moji popravki po meri</string>
-    <string name="patch_source_dialog_repo_url_label">Izvorni URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/lastnik/repo ali example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Sprejema GitHub, GitLab, Codeberg, .json URL ali povezavo morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">Ime je obvezno</string>
     <string name="patch_source_dialog_error_invalid_url">Vnesite veljaven GitHub, GitLab, Codeberg ali .json URL</string>
-    <string name="patch_source_dialog_error_invalid_file">Izberite veljavno datoteko .mpp</string>
-    <string name="patch_source_dialog_add_button">Dodaj</string>
     <string name="patch_source_dialog_edit_title">Uredi vir</string>
-    <string name="patch_source_dialog_type_github_repo">Skladišče GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Skladišče GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg skladišče</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON paket popravkov</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp datoteka ali mapa</string>
-    <string name="patch_source_dialog_mpp_label">.mpp datoteka</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Pot do .mpp ali mape</string>
-    <string name="patch_source_dialog_path_placeholder">Pot do .mpp</string>
-    <string name="patch_source_dialog_file_button">Datoteka</string>
-    <string name="patch_source_dialog_picker_select_file">Izberi datoteko .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Izberite mapo (uporabi se najnovejši .mpp)</string>
-    <string name="patch_source_dialog_folder_hint">Izberite mapo, da se vedno naloži najnovejši .mpp v njej – priročno pri ponovnem ustvarjanju popravkov</string>
-    <string name="patch_source_dialog_crumb">Virov</string>
-    <string name="patch_source_dialog_crumb_new">nov</string>
     <string name="patch_source_dialog_field_placeholder">Prilepi povezavo ali lastnik/repo</string>
     <string name="patch_source_dialog_paste">Prilepi</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Shranjevanje dnevnikov ni uspelo</string>
     <string name="settings_runtime_logs_cleared_success">Dnevniki v napravi so počiščeni</string>
     <string name="settings_runtime_logs_nothing_captured">Nič še ni posneto. Zaženite popravljeno aplikacijo na telefonu in znova shranite</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Za prenos artefaktov pull requestov je potreben GitHub osebni dostopni žeton (PAT) z obsegom public_repo. Ustvarite PAT z obsegom public_repo na %1$s.</string>
-    <string name="settings_github_pat_label">Osebni dostopni žeton</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Dostopni žetoni</string>
+    <string name="settings_access_tokens_github_description">Za vire zahtevkov za združitev, zasebne skladiščnice in višjo omejitev GitHub</string>
+    <string name="settings_access_tokens_gitlab_description">Za vire v zasebnih GitLab skladiščnicah</string>
+    <string name="settings_access_token_create">Ustvarite žeton na %1$s</string>
+    <string name="settings_access_token_create_description">Odpre %1$s z že izbranim obsegom %2$s</string>
+    <string name="settings_access_token_checking">Preverjanje z %1$s…</string>
+    <string name="settings_access_token_account">Prijavljeni v %1$s kot %2$s</string>
+    <string name="settings_access_token_rejected">%1$s je zavrnil ta žeton. Morda je potekel ali bil preklican</string>
+    <string name="settings_access_token_unreachable">Ni bilo mogoče doseči %1$s za preverjanje tega žetona</string>
     <!-- App Info Dialog -->
     <string name="about_component">Namizni računalnik</string>
     <string name="about_version_patcher">Popravilnik v%1$s</string>

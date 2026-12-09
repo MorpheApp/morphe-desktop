@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Овозможи пред-издадени закрпи?</string>
     <string name="source_prerelease_body">Пред-издадените верзии се сè уште во развој. Закрпите може да не успеат или да ја оштетат апликацијата, а функциите можат да се променат без предупредување</string>
     <string name="source_prerelease_confirm">Овозможи</string>
-    <string name="patch_source_dialog_kind_repository">Далечински</string>
     <string name="patch_source_dialog_kind_local">Локално</string>
-    <string name="patch_source_dialog_valid_github">GitHub репозиториум</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab репозиториум</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg репозиториум</string>
-    <string name="patch_source_dialog_valid_json">JSON пакет со закрпи</string>
-    <string name="patch_source_dialog_valid_pr">Pull барање #%1$s на %2$s. Секогаш ја користи најновата верзија од ова PR</string>
     <string name="patch_source_dialog_builtin_note">Ова е вграден извор за закрпи. Неговото име и локација не можат да се променат. Префрлете се помеѓу стабилна и пред-релиза верзија на неговата картичка</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' не беше ажуриран бидејќи неговото најново издание не е потпишано со клучот што го користеше претходно</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Дали да му се довериме на новиот клуч?</string>
     <string name="sources_signing_key_trusted">Доверен клуч</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Локална датотека</string>
-    <string name="patch_source_dialog_name_label">Име</string>
-    <string name="patch_source_dialog_name_placeholder">Моите прилагодени закрпи</string>
-    <string name="patch_source_dialog_repo_url_label">URL на извор</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo или example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Прифаќа GitHub, GitLab, Codeberg, .json URL или линк од morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">Името е задолжително</string>
     <string name="patch_source_dialog_error_invalid_url">Внесете валиден GitHub, GitLab, Codeberg или .json URL</string>
-    <string name="patch_source_dialog_error_invalid_file">Изберете валидна .mpp датотека</string>
-    <string name="patch_source_dialog_add_button">Додај</string>
     <string name="patch_source_dialog_edit_title">Уреди извор</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub репозиториум</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub барање за спојување (Pull Request)</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab репозиториум</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg репозиториум</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON пакет со закрпи</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp датотека или папка</string>
-    <string name="patch_source_dialog_mpp_label">.mpp датотека</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Патека до .mpp или папка</string>
-    <string name="patch_source_dialog_path_placeholder">Патека до .mpp</string>
-    <string name="patch_source_dialog_file_button">Датотека</string>
-    <string name="patch_source_dialog_picker_select_file">Изберете .mpp датотека</string>
     <string name="patch_source_dialog_picker_select_folder">Изберете папка (се користи најновата .mpp датотека)</string>
-    <string name="patch_source_dialog_folder_hint">Изберете папка за секогаш да се вчитува најновиот .mpp во неа - корисно при повторно градење на закрпи</string>
-    <string name="patch_source_dialog_crumb">Извори</string>
-    <string name="patch_source_dialog_crumb_new">ново</string>
     <string name="patch_source_dialog_field_placeholder">Залепете линк или сопственик/репозиториум</string>
     <string name="patch_source_dialog_paste">Залепи</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Неуспешно зачувување на дневниците</string>
     <string name="settings_runtime_logs_cleared_success">Дневниците на уредот се исчистени</string>
     <string name="settings_runtime_logs_nothing_captured">Уште ништо не е запишано. Стартувајте ја модифицираната апликација на вашиот телефон, па зачувајте повторно</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Потребен е GitHub Personal Access Token (PAT) со public_repo опсег за преземање на артефактите од pull request. Креирајте PAT со опсег public_repo на %1$s</string>
-    <string name="settings_github_pat_label">Личен токен за пристап</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Токени за пристап</string>
+    <string name="settings_access_tokens_github_description">За извори на барања за спојување, приватни репозиториуми и повисок лимит на GitHub</string>
+    <string name="settings_access_tokens_gitlab_description">За извори во приватни GitLab репозиториуми</string>
+    <string name="settings_access_token_create">Креирајте токен на %1$s</string>
+    <string name="settings_access_token_create_description">Го отвора %1$s со веќе избран опсег %2$s</string>
+    <string name="settings_access_token_checking">Проверување со %1$s…</string>
+    <string name="settings_access_token_account">Најавено во %1$s како %2$s</string>
+    <string name="settings_access_token_rejected">%1$s го одби овој токен. Можеби е истекан или е поништен</string>
+    <string name="settings_access_token_unreachable">Не може да се поврзе со %1$s за да се провери овој токен</string>
     <!-- App Info Dialog -->
     <string name="about_component">Десктоп</string>
     <string name="about_version_patcher">Патчер верзија %1$s</string>

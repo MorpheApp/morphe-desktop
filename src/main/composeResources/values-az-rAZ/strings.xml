@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">İlkin buraxılış yamaqlarını aktivləşdirsin?</string>
     <string name="source_prerelease_body">İlkin buraxılış quruluşları hələ inkişaf mərhələsindədir. Yamaqlar uğursuz ola və ya tətbiqin işini poza bilər, xüsusiyyətlər isə xəbərdarlıq edilmədən dəyişə bilər</string>
     <string name="source_prerelease_confirm">Aktivləşdir</string>
-    <string name="patch_source_dialog_kind_repository">Uzaqdan</string>
     <string name="patch_source_dialog_kind_local">Yerli</string>
-    <string name="patch_source_dialog_valid_github">GitHub deposu</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab deposu</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg depo</string>
-    <string name="patch_source_dialog_valid_json">JSON yamaq paketi</string>
-    <string name="patch_source_dialog_valid_pr">%2$s üzərindən #%1$s Pull request. Həmişə bu PR-dan ən son quruluşu istifadə edir</string>
     <string name="patch_source_dialog_builtin_note">Bu, daxili yamaq mənbəyidir. Adı və yeri dəyişdirilə bilməz. Kartında sabit və ilkin buraxılışı arasında keçid edin</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' yenilənmədi, çünki onun son buraxılışı əvvəllər istifadə edilən açarla imzalanmadı</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Yeni açara etibar edilsin?</string>
     <string name="sources_signing_key_trusted">Etibarlı açar</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Lokal fayl</string>
-    <string name="patch_source_dialog_name_label">Ad</string>
-    <string name="patch_source_dialog_name_placeholder">Mənim xüsusi yamaqlarım</string>
-    <string name="patch_source_dialog_repo_url_label">Mənbə URL-si</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo və ya example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">GitHub, GitLab, Codeberg, .json URL və ya morphe.software/add-source keçidini qəbul edir</string>
-    <string name="patch_source_dialog_error_name_required">Ad tələb olunur</string>
     <string name="patch_source_dialog_error_invalid_url">Etibarlı GitHub, GitLab, Codeberg və ya .json URL daxil et</string>
-    <string name="patch_source_dialog_error_invalid_file">Düzgün .mpp faylı seçin</string>
-    <string name="patch_source_dialog_add_button">Əlavə et</string>
     <string name="patch_source_dialog_edit_title">Mənbəyə düzəliş et</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub Repozitoriyası</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request-i</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab Repozitoriyası</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg Depo</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON Yamaq Paketi</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp faylı və ya qovluğu</string>
-    <string name="patch_source_dialog_mpp_label">.mpp faylı</string>
-    <string name="patch_source_dialog_path_placeholder_dev">.mpp faylı və ya qovluğun yolu</string>
-    <string name="patch_source_dialog_path_placeholder">.mpp faylının yolu</string>
-    <string name="patch_source_dialog_file_button">Fayl</string>
-    <string name="patch_source_dialog_picker_select_file">.mpp faylı seçin</string>
     <string name="patch_source_dialog_picker_select_folder">Qovluq seçin (ən yeni .mpp istifadə olunur)</string>
-    <string name="patch_source_dialog_folder_hint">Daxilindəki ən yeni .mpp faylını həmişə yükləmək üçün qovluq seçin - yamaqları yenidən qurarkən elverişlidir</string>
-    <string name="patch_source_dialog_crumb">Mənbələr</string>
-    <string name="patch_source_dialog_crumb_new">yeni</string>
     <string name="patch_source_dialog_field_placeholder">Linki və ya sahib/repo-nu yapışdırın</string>
     <string name="patch_source_dialog_paste">Yapışdır</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Jurnallar saxlanıla bilmədi</string>
     <string name="settings_runtime_logs_cleared_success">Jurnallar cihazda təmizləndi</string>
     <string name="settings_runtime_logs_nothing_captured">Hələ heç nə tutulmayıb. Yamaqlanmış tətbiqi telefonunuzda işə salın, sonra yenidən saxlayın</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Pull request artifaktlarını yükləmək üçün public_repo miqyasına malik GitHub Şəxsi Giriş Tokeni (PAT) tələb olunur. %1$s üzərində public_repo miqyası ilə PAT yaradın</string>
-    <string name="settings_github_pat_label">Şəxsi Giriş Tokeni (PAT)</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Giriş tokenləri</string>
+    <string name="settings_access_tokens_github_description">Pull request mənbələri, şəxsi depolar və daha yüksək GitHub sürət limiti üçün</string>
+    <string name="settings_access_tokens_gitlab_description">Şəxsi GitLab repozitoriyalarındakı mənbələr üçün</string>
+    <string name="settings_access_token_create">%1$s-də token yarat</string>
+    <string name="settings_access_token_create_description">%2$s əhatə dairəsi artıq seçilmiş halda %1$s-i açır</string>
+    <string name="settings_access_token_checking">%1$s ilə yoxlanılır…</string>
+    <string name="settings_access_token_account">%1$s-ə %2$s olaraq daxil olunub</string>
+    <string name="settings_access_token_rejected">%1$s bu tokeni rədd etdi. Onun vaxtı bitmiş və ya ləğv edilmiş ola bilər</string>
+    <string name="settings_access_token_unreachable">Bu tokeni yoxlamaq üçün %1$s-ə qoşulmaq olmadı</string>
     <!-- App Info Dialog -->
     <string name="about_component">Masaüstü</string>
     <string name="about_version_patcher">Yamaqlayıcı v%1$s</string>

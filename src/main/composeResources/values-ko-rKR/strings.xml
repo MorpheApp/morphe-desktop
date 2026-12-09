@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Pre-release 패치 활성화</string>
     <string name="source_prerelease_body">Pre-release 빌드는 아직 개발 중입니다. 패치가 실패하거나 앱이 손상될 수 있으며, 기능은 예고 없이 변경될 수 있습니다</string>
     <string name="source_prerelease_confirm">활성화</string>
-    <string name="patch_source_dialog_kind_repository">원격</string>
     <string name="patch_source_dialog_kind_local">로컬</string>
-    <string name="patch_source_dialog_valid_github">GitHub 저장소</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab 저장소</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg 저장소</string>
-    <string name="patch_source_dialog_valid_json">JSON 패치 번들</string>
-    <string name="patch_source_dialog_valid_pr">%2$s의 풀 리퀘스트 #%1$s. 항상 이 PR의 최신 빌드를 사용합니다</string>
     <string name="patch_source_dialog_builtin_note">내장 패치 소스입니다. 이름과 위치를 변경할 수 없습니다. 카드에서 안정 버전과 프리릴리스 버전 간에 전환하세요</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' 앱은 최신 릴리스가 이전에 사용하던 키로 서명되지 않아 업데이트되지 않았습니다</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">새 키를 신뢰하시겠습니까?</string>
     <string name="sources_signing_key_trusted">신뢰할 수 있는 키</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">로컬 파일</string>
-    <string name="patch_source_dialog_name_label">이름</string>
-    <string name="patch_source_dialog_name_placeholder">내 사용자 지정 패치</string>
-    <string name="patch_source_dialog_repo_url_label">소스 URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo 또는 example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">GitHub, GitLab, Codeberg, .json URL 또는 morphe.software/add-source 링크를 지원합니다</string>
-    <string name="patch_source_dialog_error_name_required">이름은 필수입니다</string>
     <string name="patch_source_dialog_error_invalid_url">유효한 GitHub, GitLab, Codeberg 또는 .json URL을 입력하세요</string>
-    <string name="patch_source_dialog_error_invalid_file">유효한 .mpp 파일을 선택하세요</string>
-    <string name="patch_source_dialog_add_button">추가</string>
     <string name="patch_source_dialog_edit_title">소스 편집</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub 저장소</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab 저장소</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg 저장소</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON 패치 번들</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp 파일 또는 폴더</string>
-    <string name="patch_source_dialog_mpp_label">.mpp 파일</string>
-    <string name="patch_source_dialog_path_placeholder_dev">.mpp 또는 폴더 경로</string>
-    <string name="patch_source_dialog_path_placeholder">.mpp 경로</string>
-    <string name="patch_source_dialog_file_button">파일</string>
-    <string name="patch_source_dialog_picker_select_file">.mpp 파일 선택</string>
     <string name="patch_source_dialog_picker_select_folder">폴더 선택(최신 .mpp 사용)</string>
-    <string name="patch_source_dialog_folder_hint">항상 해당 폴더 안의 최신 .mpp를 불러오도록 폴더를 선택하세요. 패치를 다시 빌드할 때 유용합니다</string>
-    <string name="patch_source_dialog_crumb">소스</string>
-    <string name="patch_source_dialog_crumb_new">신규</string>
     <string name="patch_source_dialog_paste">붙여넣기</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
     <string name="patch_source_dialog_priority_up">위로 이동</string>
@@ -1014,10 +985,16 @@
     <string name="settings_runtime_logs_failed_to_save">로그를 저장하지 못했습니다</string>
     <string name="settings_runtime_logs_cleared_success">기기에서 로그가 지워졌습니다</string>
     <string name="settings_runtime_logs_nothing_captured">아직 캡처된 항목이 없습니다. 휴대폰에서 패치된 앱을 실행한 후 다시 저장하세요</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub 개인 액세스 토큰</string>
-    <string name="settings_github_pat_desc">Pull Request 아티팩트를 다운로드하려면 public_repo 권한 범위가 포함된 GitHub 개인 액세스 토큰(PAT)이 필요합니다. %1$s에서 public_repo 권한 범위로 PAT를 생성하세요</string>
-    <string name="settings_github_pat_label">개인 액세스 토큰</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">액세스 토큰</string>
+    <string name="settings_access_tokens_github_description">Pull Request 소스, 비공개 리포지토리 지원 및 더 높은 GitHub API 요청 한도</string>
+    <string name="settings_access_tokens_gitlab_description">비공개 GitLab 리포지토리의 소스용</string>
+    <string name="settings_access_token_create">%1$s에서 토큰 생성</string>
+    <string name="settings_access_token_create_description">%2$s 범위가 미리 선택된 상태로 %1$s를 엽니다</string>
+    <string name="settings_access_token_checking">%1$s 확인 중…</string>
+    <string name="settings_access_token_account">%2$s로 %1$s에 로그인됨</string>
+    <string name="settings_access_token_rejected">%1$s가 이 토큰을 거부하였습니다. 만료되었거나 무효화되었을 수 있습니다</string>
+    <string name="settings_access_token_unreachable">이 토큰을 확인하기 위해 %1$s에 연결할 수 없습니다</string>
     <!-- App Info Dialog -->
     <string name="about_component">데스크톱</string>
     <string name="about_version_patcher">패처 v%1$s</string>

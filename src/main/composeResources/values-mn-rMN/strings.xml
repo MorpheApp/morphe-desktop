@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Урьдчилсан хувилбарын патчуудыг идэвхжүүлэх үү?</string>
     <string name="source_prerelease_body">Урьдчилсан хувилбарын билдээрүүд хөгжүүлэлтийн шатандаа байгаа. Патчууд алдаа заах эсвэл аппликейшнийг эвдэх магадлалтай бөгөөд функцүүд урьдчилан мэдэгдэлгүйгээр өөрчлөгдөж болно</string>
     <string name="source_prerelease_confirm">Идэвхжүүлэх</string>
-    <string name="patch_source_dialog_kind_repository">Алсаас</string>
     <string name="patch_source_dialog_kind_local">Дотоод</string>
-    <string name="patch_source_dialog_valid_github">GitHub репозитори</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab репозитори</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg репозиториум</string>
-    <string name="patch_source_dialog_valid_json">JSON патчийн багц</string>
-    <string name="patch_source_dialog_valid_pr">%2$s дээрх %1$s дугаартай pull request. Энэхүү PR-ийн хамгийн сүүлийн билдийг үргэлж ашиглана</string>
     <string name="patch_source_dialog_builtin_note">Энэ бол суурилуулсан патчийн эх сурвалж юм. Үүний нэр болон байршлыг өөрчилж болохгүй. Түүний карт дээр тогтвортой болон урьдчилсан хувилбарын хооронд шилжинэ</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' шинэчлэгдээгүй. Учир нь хамгийн сүүлийн хувилбарыг өмнөх түлхүүрээр гарын үсэг зурж баталгаажуулаагүй байна</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Шинэ түлхүүрийг итгэх үү?</string>
     <string name="sources_signing_key_trusted">Итгэмжлэгдсэн түлхүүр</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Локал файл</string>
-    <string name="patch_source_dialog_name_label">Нэр</string>
-    <string name="patch_source_dialog_name_placeholder">Миний өөрийн патчууд</string>
-    <string name="patch_source_dialog_repo_url_label">Эх сурвалжийн URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo эсвэл example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">GitHub, GitLab, Codeberg, .json URL эсвэл morphe.software/add-source холбоосыг хүлээн авна</string>
-    <string name="patch_source_dialog_error_name_required">Нэр заавал шаардлагатай</string>
     <string name="patch_source_dialog_error_invalid_url">GitHub, GitLab, Codeberg эсвэл .json-ийн зөв URL оруулна уу</string>
-    <string name="patch_source_dialog_error_invalid_file">Зөв .mpp файлыг сонгоно уу</string>
-    <string name="patch_source_dialog_add_button">Нэмэх</string>
     <string name="patch_source_dialog_edit_title">Эх сурвалжийг засах</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub репозитори</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab репозитори</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg Репозиториум</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON Патчийн Багц</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp файл эсвэл хавтас</string>
-    <string name="patch_source_dialog_mpp_label">.mpp файл</string>
-    <string name="patch_source_dialog_path_placeholder_dev">.mpp эсвэл хавтасны зам</string>
-    <string name="patch_source_dialog_path_placeholder">.mpp файлын зам</string>
-    <string name="patch_source_dialog_file_button">Файл</string>
-    <string name="patch_source_dialog_picker_select_file">.mpp файл сонгох</string>
     <string name="patch_source_dialog_picker_select_folder">Хавтас сонгоно уу (хамгийн сүүлийн .mpp файлыг ашиглана)</string>
-    <string name="patch_source_dialog_folder_hint">Патчийг дахин үүсгэхэд хэрэгтэй, доторх хамгийн сүүлийн .mpp файлыг үргэлж ачаалах хавтас сонгоно уу</string>
-    <string name="patch_source_dialog_crumb">Эх сурвалжууд</string>
-    <string name="patch_source_dialog_crumb_new">шинэ</string>
     <string name="patch_source_dialog_field_placeholder">Холбоос эсвэл эзэмшигч/репозиторийг хуулж тавина уу</string>
     <string name="patch_source_dialog_paste">Хуулж тавих</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Логуудыг хадгалж чадсангүй</string>
     <string name="settings_runtime_logs_cleared_success">Төхөөрөмж дээрх логуудыг устгалаа</string>
     <string name="settings_runtime_logs_nothing_captured">Одоогоор хадгалагдсан зүйл алга. Утас дээрээ патч хийсэн апп-аа ажиллуулж, дахин хадгална уу</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Pull request-ийн artifact-уудыг татаж авахын тулд public_repo эрхтэй GitHub Personal Access Token (PAT) шаардлагатай. %1$s дээр public_repo эрхтэй PAT үүсгэнэ үү</string>
-    <string name="settings_github_pat_label">Хувийн хандалтын токен (Personal Access Token)</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Хандалтын токенууд</string>
+    <string name="settings_access_tokens_github_description">Pull request-ийн эх сурвалж, хувийн репозитори болон GitHub-ийн илүү өндөр rate limit-ийг ашиглахад зориулагдсан</string>
+    <string name="settings_access_tokens_gitlab_description">GitLab-ийн хувийн репозиториудын эх сурвалжийг ашиглахад зориулагдсан</string>
+    <string name="settings_access_token_create">%1$s дээр токен үүсгэх</string>
+    <string name="settings_access_token_create_description">%1$s-ийг %2$s хамрах хүрээг урьдчилан сонгосон байдлаар нээнэ</string>
+    <string name="settings_access_token_checking">%1$s-ээр шалгаж байна…</string>
+    <string name="settings_access_token_account">%1$s-д %2$s хэрэглэгчээр нэвтэрсэн</string>
+    <string name="settings_access_token_rejected">%1$s энэхүү токенийг татгалзлаа. Хугацаа нь дууссан эсвэл цуцлагдсан байж болзошгүй</string>
+    <string name="settings_access_token_unreachable">Энэхүү токенийг шалгахын тулд %1$s-тэй холбогдож чадсангүй</string>
     <!-- App Info Dialog -->
     <string name="about_component">Ширээ</string>
     <string name="about_version_patcher">Патчер v%1$s</string>

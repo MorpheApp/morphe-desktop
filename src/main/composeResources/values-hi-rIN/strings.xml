@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">प्री-रिलीज़ पैच सक्षम करें?</string>
     <string name="source_prerelease_body">प्री-रिलीज़ बिल्ड्स अभी भी विकास के अधीन हैं। पैच विफल हो सकते हैं या ऐप को खराब कर सकते हैं, और बिना किसी चेतावनी के सुविधाएँ बदल सकती हैं</string>
     <string name="source_prerelease_confirm">सक्षम करें</string>
-    <string name="patch_source_dialog_kind_repository">रिमोट</string>
     <string name="patch_source_dialog_kind_local">लोकल</string>
-    <string name="patch_source_dialog_valid_github">GitHub रिपॉजिटरी</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab रिपॉजिटरी</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg रिपॉजिटरी</string>
-    <string name="patch_source_dialog_valid_json">JSON पैच बंडल</string>
-    <string name="patch_source_dialog_valid_pr">%2$s पर पुल रिक्वेस्ट #%1$s। हमेशा इस PR से नवीनतम बिल्ड का उपयोग करता है</string>
     <string name="patch_source_dialog_builtin_note">यह बिल्ट-इन पैच सोर्स है। इसका नाम और स्थान बदला नहीं जा सकता। इसके कार्ड पर स्टेबल और प्री-रिलीज़ के बीच स्विच करें</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' अपडेट नहीं किया गया क्योंकि इसका नवीनतम रिलीज़ उस कुंजी से साइन नहीं है जिसका इसने पहले उपयोग किया था</string>
@@ -727,32 +721,16 @@
     <string name="sources_signing_key_trust_title">नई कुंजी पर भरोसा करें?</string>
     <string name="sources_signing_key_trusted">भरोसेमंद कुंजी</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">स्थानीय फ़ाइल</string>
-    <string name="patch_source_dialog_name_label">नाम</string>
-    <string name="patch_source_dialog_name_placeholder">मेरे कस्टम पैच</string>
-    <string name="patch_source_dialog_repo_url_label">स्रोत URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo या example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">GitHub, GitLab, Codeberg, .json URL, या morphe.software/add-source लिंक स्वीकार करता है</string>
-    <string name="patch_source_dialog_error_name_required">नाम आवश्यक है</string>
     <string name="patch_source_dialog_error_invalid_url">एक मान्य GitHub, GitLab, Codeberg, या .json URL दर्ज करें</string>
-    <string name="patch_source_dialog_error_invalid_file">एक मान्य .mpp फ़ाइल चुनें</string>
-    <string name="patch_source_dialog_add_button">जोड़ें</string>
     <string name="patch_source_dialog_edit_title">स्रोत संपादित करें</string>
-    <string name="patch_source_dialog_type_github_repo">गिटहब रिपॉज़िटरी</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub पुल रिक्वेस्ट</string>
-    <string name="patch_source_dialog_type_gitlab_repo">गिटलैब रिपॉज़िटरी</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg रिपॉजिटरी</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON पैच बंडल</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp फ़ाइल या फ़ोल्डर</string>
-    <string name="patch_source_dialog_mpp_label">.mpp फ़ाइल</string>
-    <string name="patch_source_dialog_path_placeholder_dev">.mpp या फ़ोल्डर का पथ</string>
-    <string name="patch_source_dialog_path_placeholder">.mpp का पथ</string>
-    <string name="patch_source_dialog_file_button">फ़ाइल</string>
-    <string name="patch_source_dialog_picker_select_file">.mpp फ़ाइल चुनें</string>
     <string name="patch_source_dialog_picker_select_folder">एक फ़ोल्डर चुनें (नवीनतम .mpp उपयोग होता है)</string>
-    <string name="patch_source_dialog_folder_hint">एक फ़ोल्डर चुनें ताकि उसके अंदर हमेशा नवीनतम .mpp लोड हो - पैच पुनर्निर्माण करते समय उपयोगी</string>
-    <string name="patch_source_dialog_crumb">स्रोत</string>
     <string name="patch_source_dialog_paste">पेस्ट करें</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">पुल रिक्वेस्ट</string>
+    <string name="patch_source_dialog_kind_json">JSON bundle</string>
+    <string name="patch_source_dialog_kind_file">.mpp फ़ाइल</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB बंद</string>
     <string name="device_indicator_checking">जाँच हो रही है…</string>
@@ -1008,10 +986,16 @@
     <string name="settings_runtime_logs_failed_to_save">लॉग सहेजने में विफल</string>
     <string name="settings_runtime_logs_cleared_success">डिवाइस पर लॉग साफ़ हुए</string>
     <string name="settings_runtime_logs_nothing_captured">अभी तक कुछ कैप्चर नहीं हुआ। अपने फोन पर पैच किया गया ऐप चलाएं, फिर पुनः सहेजें</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">पुल रिक्वेस्ट आर्टिफैक्ट्स डाउनलोड करने के लिए public_repo स्कोप वाले GitHub Personal Access Token (PAT) की आवश्यकता होती है। %1$s पर public_repo स्कोप के साथ एक PAT बनाएँ।</string>
-    <string name="settings_github_pat_label">व्यक्तिगत एक्सेस टोकन</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">एक्सेस टोकन</string>
+    <string name="settings_access_tokens_github_description">पुल रिक्वेस्ट सोर्स, प्राइवेट रिपॉजिटरी और उच्च GitHub रेट लिमिट के लिए</string>
+    <string name="settings_access_tokens_gitlab_description">प्राइवेट GitLab रिपॉजिटरी के सोर्स के लिए</string>
+    <string name="settings_access_token_create">%1$s पर टोकन बनाएं</string>
+    <string name="settings_access_token_create_description">%2$s स्कोप पहले से चुने हुए के साथ %1$s खोलता है</string>
+    <string name="settings_access_token_checking">%1$s के साथ जांच की जा रही है…</string>
+    <string name="settings_access_token_account">%1$s में %2$s के रूप में साइन इन किया गया</string>
+    <string name="settings_access_token_rejected">%1$s ने इस टोकन को अस्वीकार कर दिया। यह समाप्त हो गया होगा या इसे रद्द कर दिया गया होगा</string>
+    <string name="settings_access_token_unreachable">इस टोकन की जांच के लिए %1$s तक नहीं पहुंचा जा सका</string>
     <!-- App Info Dialog -->
     <string name="about_component">डेस्कटॉप</string>
     <string name="about_version_patcher">पैचर v%1$s</string>

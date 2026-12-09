@@ -711,13 +711,7 @@
     <string name="source_prerelease_title">Activar els pegats de pre-llançament?</string>
     <string name="source_prerelease_body">Les versions pre-llançament encara estan en desenvolupament. Els pedaços poden fallar o bloquejar l'aplicació, i les funcions poden canviar sense avisar</string>
     <string name="source_prerelease_confirm">Activar</string>
-    <string name="patch_source_dialog_kind_repository">Remot</string>
     <string name="patch_source_dialog_kind_local">Local</string>
-    <string name="patch_source_dialog_valid_github">Repositori de GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Repositori de GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Repositori de Codeberg</string>
-    <string name="patch_source_dialog_valid_json">Conjunt de pedaços JSON</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s a %2$s. Sempre utilitza la versió més recent d'aquesta PR</string>
     <string name="patch_source_dialog_builtin_note">Aquesta és la font de patch integrada. El seu nom i la seva ubicació no es poden canviar. Canvia entre l'estable i la pre-versió a la seva targeta</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' no s'ha actualitzat perquè la seva última versió no està signada amb la clau que s'utilitzava anteriorment</string>
@@ -727,32 +721,9 @@
     <string name="sources_signing_key_trust_title">Confies en la clau nova?</string>
     <string name="sources_signing_key_trusted">Clau fiable</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Arxiu local</string>
-    <string name="patch_source_dialog_name_label">Nom</string>
-    <string name="patch_source_dialog_name_placeholder">Els meus pegats personalitzats</string>
-    <string name="patch_source_dialog_repo_url_label">URL de la font</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/propietari/repo o example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Accepta GitHub, GitLab, Codeberg, URL .json, o l'enllaç morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">El nom és obligatori</string>
     <string name="patch_source_dialog_error_invalid_url">Introduïu una URL vàlida de GitHub, GitLab, Codeberg o .json</string>
-    <string name="patch_source_dialog_error_invalid_file">Selecciona un arxiu .mpp vàlid</string>
-    <string name="patch_source_dialog_add_button">Afegir</string>
     <string name="patch_source_dialog_edit_title">Edita la font</string>
-    <string name="patch_source_dialog_type_github_repo">Repositori de GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">Sol·licitud d'extracció de GitHub</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Repositori de GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Repositori de Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">Conjunt de pedaços JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">arxiu .mpp o carpeta</string>
-    <string name="patch_source_dialog_mpp_label">fitxer .mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Ruta al .mpp o a la carpeta</string>
-    <string name="patch_source_dialog_path_placeholder">Ruta al .mpp</string>
-    <string name="patch_source_dialog_file_button">Fitxer</string>
-    <string name="patch_source_dialog_picker_select_file">Seleccioneu el fitxer .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Seleccioneu una carpeta (s'utilitza el .mpp més recent)</string>
-    <string name="patch_source_dialog_folder_hint">Trieu una carpeta per carregar sempre el .mpp més recent que hi hagi; és útil per reconstruir els pegats</string>
-    <string name="patch_source_dialog_crumb">Fonts</string>
-    <string name="patch_source_dialog_crumb_new">nou</string>
     <string name="patch_source_dialog_field_placeholder">Enganxa un enllaç, o propietari/repo</string>
     <string name="patch_source_dialog_paste">Enganxa</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1041,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Error en desar els registres</string>
     <string name="settings_runtime_logs_cleared_success">Registres netejats al dispositiu</string>
     <string name="settings_runtime_logs_nothing_captured">Encara no s'ha capturat res. Executa l'aplicació modificada al teu telèfon i torna a desar</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">PAT de GitHub</string>
-    <string name="settings_github_pat_desc">Cal un Token d'Accés Personal (PAT) de GitHub amb l'àmbit public_repo per descarregar els artefacts de la sol·licitud d'extracció. Creeu un PAT amb l'àmbit public_repo a %1$s</string>
-    <string name="settings_github_pat_label">Token d'Accés Personal</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Tokens d'accés</string>
+    <string name="settings_access_tokens_github_description">Per a fonts de sol·licitud de commutació, repositoris privats i un límit de freqüència de GitHub més alt</string>
+    <string name="settings_access_tokens_gitlab_description">Per a fonts en repositoris privats de GitLab</string>
+    <string name="settings_access_token_create">Crea un token a %1$s</string>
+    <string name="settings_access_token_create_description">Obre %1$s amb l'àmbit %2$s ja seleccionat</string>
+    <string name="settings_access_token_checking">Comprovant amb %1$s…</string>
+    <string name="settings_access_token_account">Iniciat la sessió a %1$s com a %2$s</string>
+    <string name="settings_access_token_rejected">%1$s ha rebutjat aquest token. Potser ha caducat o ha estat revocat</string>
+    <string name="settings_access_token_unreachable">No s'ha pogut connectar amb %1$s per comprovar aquest token</string>
     <!-- App Info Dialog -->
     <string name="about_component">Escriptori</string>
     <string name="about_version_patcher">Patcher v%1$s</string>
