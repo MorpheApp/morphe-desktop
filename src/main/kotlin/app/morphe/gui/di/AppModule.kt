@@ -58,7 +58,7 @@ val appModule = module {
     single { SeenPatchesRepository() }
     single { PatchSourceManager(get(), get()) }
     single { UpdateCheckRepository(get()) }
-    single { AppUpdateManager(get(), get()) }
+    single { AppUpdateManager(get()) }
     single { ChangelogRepository(get()) }
     single { PeopleRepository(get(), get()) }
     single { PatchedAppStore.shared }

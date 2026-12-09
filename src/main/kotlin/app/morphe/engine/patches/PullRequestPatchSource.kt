@@ -14,7 +14,6 @@ import app.morphe.engine.network.TokenHost
 import app.morphe.engine.util.Logger
 import io.ktor.http.HttpStatusCode
 import java.io.File
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

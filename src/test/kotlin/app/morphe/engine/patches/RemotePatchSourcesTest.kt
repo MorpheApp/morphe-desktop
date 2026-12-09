@@ -225,6 +225,7 @@ class RemotePatchSourcesTest {
         var devVersion = "1.2.0-dev.1"
         var patRetryAttempts = 0
         val tempFile = Files.createTempFile("json-test-", ".mpp").toFile()
+        val tempConfigDir = Files.createTempDirectory("json-pat-test-").toFile()
         try {
             withLocalHttp(
                 handler = { exchange ->
@@ -295,22 +296,17 @@ class RemotePatchSourcesTest {
                 assertEquals(listOf("v1.3.0", "v1.2.0-dev.5"), ghSource.listReleases().getOrThrow().map { it.tagName })
 
                 // 3. PAT retry on raw.githubusercontent.com 404
-                val tempConfigDir = Files.createTempDirectory("json-pat-test-").toFile()
-                try {
-                    val tokens = AccessTokens(EngineConfigRepository(tempConfigDir.resolve("config.json")))
-                    tokens.save(mapOf(TokenHost.GITHUB to "secret-pat"))
-                    val privateSource = JsonPatchSource(
-                        http = http,
-                        endpoint = "https://raw.githubusercontent.com/Owner/Repo/main/patches-bundle.json",
-                        tokens = tokens,
-                        urlRewriter = { it.replace("https://raw.githubusercontent.com", "$base/private") },
-                    )
-                    val privateRelease = privateSource.fetchLatestFromManifest(prerelease = false).getOrThrow()
-                    assertEquals("v4.0.0", privateRelease.tagName)
-                    assertEquals(1, patRetryAttempts)
-                } finally {
-                    tempConfigDir.deleteRecursively()
-                }
+                val tokens = AccessTokens(EngineConfigRepository(tempConfigDir.resolve("config.json")))
+                tokens.save(mapOf(TokenHost.GITHUB to "secret-pat"))
+                val privateSource = JsonPatchSource(
+                    http = http,
+                    endpoint = "https://raw.githubusercontent.com/Owner/Repo/main/patches-bundle.json",
+                    tokens = tokens,
+                    urlRewriter = { it.replace("https://raw.githubusercontent.com", "$base/private") },
+                )
+                val privateRelease = privateSource.fetchLatestFromManifest(prerelease = false).getOrThrow()
+                assertEquals("v4.0.0", privateRelease.tagName)
+                assertEquals(1, patRetryAttempts)
 
                 // 4. PatchCache dirName mapping & 404 error handling
                 assertEquals("MorpheApp-morphe-patches", PatchCache.dirName("MorpheApp/morphe-patches"))
@@ -322,6 +318,7 @@ class RemotePatchSourcesTest {
             assertEquals("json-bundle-bytes", tempFile.readText())
         } finally {
             tempFile.delete()
+            tempConfigDir.deleteRecursively()
         }
     }
 

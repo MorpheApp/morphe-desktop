@@ -992,16 +992,14 @@ private fun cardScroll(below: Boolean, top: Float, height: Float, keptTop: Float
 /** A rounded card with an arrow on its top or bottom edge, [arrowX] pixels from its left. */
 private data class ArrowCardShape(
     private val cornerRadius: Dp,
-    private val arrowWidth: Dp,
-    private val arrowDepth: Dp,
     private val below: Boolean,
     private val arrowX: Float,
 ) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
         with(density) {
             val radius = cornerRadius.toPx()
-            val half = arrowWidth.toPx() / 2
-            val depth = arrowDepth.toPx()
+            val half = CardArrowWidth.toPx() / 2
+            val depth = CardArrowDepth.toPx()
             val card = Path().apply {
                 addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(radius)))
             }
@@ -1091,8 +1089,6 @@ private fun ContributionCard(
         val cornerRadius = MorpheTheme.shapes.largeDp
         val shape = ArrowCardShape(
             cornerRadius = cornerRadius,
-            arrowWidth = CardArrowWidth,
-            arrowDepth = CardArrowDepth,
             below = placement.below,
             arrowX = placement.arrowX,
         )

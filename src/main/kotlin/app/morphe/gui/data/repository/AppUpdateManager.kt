@@ -9,7 +9,6 @@ import app.morphe.engine.SelfUpdater
 import app.morphe.engine.SelfUpdater.AppInstallation
 import app.morphe.engine.SelfUpdater.StagedUpdate
 import app.morphe.engine.UpdateInfo
-import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.network.AccessTokens
 import app.morphe.engine.network.HttpService
 import app.morphe.engine.network.TokenHost
@@ -69,7 +68,6 @@ fun AppUpdateState.updateInfoOrNull(): UpdateInfo? = when (this) {
 /** Manages in-app self-update download, verification, and restart. */
 class AppUpdateManager(
     private val httpClient: HttpClient,
-    private val engineConfigRepository: EngineConfigRepository,
     val installation: AppInstallation = SelfUpdater.detectInstallation(),
     private val downloadRunner: suspend (
         info: UpdateInfo,

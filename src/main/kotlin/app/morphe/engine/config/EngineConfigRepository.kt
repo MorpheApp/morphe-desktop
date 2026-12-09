@@ -83,10 +83,6 @@ open class EngineConfigRepository(
         }
     }
 
-    suspend fun getGitHubPat(): String = loadConfig().gitHubPat
-
-    suspend fun setGitHubPat(pat: String) = saveConfig { it.copy(gitHubPat = pat) }
-
     suspend fun setKeystoreDetails(path: String?, password: String?, alias: String, entryPassword: String) =
         saveConfig {
             it.copy(

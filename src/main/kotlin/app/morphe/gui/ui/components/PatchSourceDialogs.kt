@@ -11,7 +11,6 @@ import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -23,6 +22,11 @@ import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.selectAll
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -48,12 +52,11 @@ import androidx.compose.ui.input.key.isAltPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.asAwtTransferable
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -87,9 +90,11 @@ import java.awt.datatransfer.DataFlavor
 import java.io.File
 import java.time.Instant
 import java.util.UUID
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
@@ -98,8 +103,8 @@ import org.koin.compose.koinInject
 private val SourceDialogWidth = 500.dp
 private const val LINEUP_WINDOW = 7
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class)
 @Composable
+@OptIn(ExperimentalComposeUiApi::class)
 internal fun PatchSourceDialog(
     sources: List<PatchSource>,
     onDismiss: () -> Unit,
@@ -114,9 +119,8 @@ internal fun PatchSourceDialog(
     val engineConfigRepository: EngineConfigRepository = koinInject()
     val httpClient: HttpClient = koinInject()
     val localConfig = rememberLocalSourceConfig(engineConfigRepository)
-    val clipboard = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
     val colors = MorpheTheme.colors
-    val scheme = MaterialTheme.colorScheme
 
     val isEdit = editing != null
     val builtIn = editing != null && !editing.deletable
@@ -157,7 +161,7 @@ internal fun PatchSourceDialog(
     LaunchedEffect(lookupKey) {
         val (url, pre) = lookupKey ?: run { lookup = Lookup.Idle; return@LaunchedEffect }
         lookup = Lookup.Loading
-        delay(350)
+        delay(350.milliseconds)
         lookup = withContext(Dispatchers.IO) { lookUpLatest(url, pre, httpClient) }
     }
 
@@ -339,7 +343,19 @@ internal fun PatchSourceDialog(
                     filePath = null
                     if (!isEdit) { nameTouched = false; preTouched = false }
                 },
-                onPaste = { clipboard.getText()?.text?.trim()?.let { input = it; filePath = null } },
+                onPaste = {
+                    scope.launch {
+                        val transferable = clipboard.getClipEntry()?.asAwtTransferable ?: return@launch
+                        val text = withContext(Dispatchers.IO) {
+                            if (!transferable.isDataFlavorSupported(DataFlavor.stringFlavor)) return@withContext null
+                            runCatching {
+                                transferable.getTransferData(DataFlavor.stringFlavor) as? String
+                            }.getOrNull()?.trim()
+                        } ?: return@launch
+                        input = text
+                        filePath = null
+                    }
+                },
                 onBrowse = ::pickFile,
                 onFolder = ::pickFolder,
             )
@@ -486,14 +502,27 @@ private fun PriorityLineup(
 private fun PositionField(position: Int, total: Int, onPosition: (Int) -> Unit, onFocusChange: (Boolean) -> Unit) {
     val colors = MorpheTheme.colors
     val scheme = MaterialTheme.colorScheme
-    var text by remember { mutableStateOf(TextFieldValue(position.toString())) }
+    val textState = rememberTextFieldState(position.toString())
+    val currentPosition by rememberUpdatedState(position)
+    val currentTotal by rememberUpdatedState(total)
+    val currentOnPosition by rememberUpdatedState(onPosition)
     var focused by remember { mutableStateOf(false) }
     val focusManager = LocalFocusManager.current
     LaunchedEffect(position, focused) {
-        if (!focused || text.text.toIntOrNull() != null) {
+        if (!focused || textState.text.toString().toIntOrNull() != null) {
             val s = position.toString()
-            if (text.text != s) text = TextFieldValue(s, TextRange(s.length))
+            if (textState.text.toString() != s) textState.setTextAndPlaceCursorAtEnd(s)
         }
+    }
+    LaunchedEffect(textState) {
+        snapshotFlow { textState.text.toString() }
+            .drop(1)
+            .collect { digits ->
+                digits.toIntOrNull()?.takeIf { it > 0 }?.let { entered ->
+                    val coerced = entered.coerceAtMost(currentTotal)
+                    if (coerced != currentPosition) currentOnPosition(coerced)
+                }
+            }
     }
     val border by animateColorAsState(if (focused) colors.primary else colors.primary.copy(alpha = 0.35f))
     val shape = RoundedCornerShape(7.dp)
@@ -510,13 +539,14 @@ private fun PositionField(position: Int, total: Int, onPosition: (Int) -> Unit, 
         ) {
             Text("#", style = style)
             BasicTextField(
-                value = text,
-                onValueChange = { v ->
-                    val digits = v.text.filter(Char::isDigit).take(3)
-                    text = v.copy(text = digits)
-                    digits.toIntOrNull()?.takeIf { it > 0 }?.let { onPosition(it.coerceAtMost(total)) }
+                state = textState,
+                inputTransformation = InputTransformation {
+                    val digits = asCharSequence().filter(Char::isDigit).take(3)
+                    if (digits.toString() != asCharSequence().toString()) {
+                        replace(0, length, digits)
+                    }
                 },
-                singleLine = true,
+                lineLimits = TextFieldLineLimits.SingleLine,
                 textStyle = style,
                 cursorBrush = SolidColor(colors.primary),
                 modifier = Modifier
@@ -525,7 +555,7 @@ private fun PositionField(position: Int, total: Int, onPosition: (Int) -> Unit, 
                     .onFocusChanged {
                         focused = it.isFocused
                         onFocusChange(it.isFocused)
-                        if (it.isFocused) text = text.copy(selection = TextRange(0, text.text.length))
+                        if (it.isFocused) textState.edit { selectAll() }
                     }
                     .onPreviewKeyEvent { e ->
                         if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
@@ -579,6 +609,19 @@ private fun SourceField(
     val focus = remember { MutableInteractionSource() }
     val focused by focus.collectIsFocusedAsState()
     val focusRequester = remember { FocusRequester() }
+    val textState = rememberTextFieldState(input)
+    val currentInput by rememberUpdatedState(input)
+    val currentOnInput by rememberUpdatedState(onInput)
+    LaunchedEffect(input) {
+        if (textState.text.toString() != input) textState.setTextAndPlaceCursorAtEnd(input)
+    }
+    LaunchedEffect(textState) {
+        snapshotFlow { textState.text.toString() }
+            .drop(1)
+            .collect { newText ->
+                if (newText != currentInput) currentOnInput(newText)
+            }
+    }
     val border by animateColorAsState(
         when {
             dropHover -> colors.primary
@@ -621,7 +664,7 @@ private fun SourceField(
                     overflow = TextOverflow.Ellipsis,
                 )
             } else {
-                if (input.isEmpty()) {
+                if (textState.text.isEmpty()) {
                     Text(
                         stringResource(Res.string.patch_source_dialog_field_placeholder),
                         style = MorpheTheme.typography.bodyMedium,
@@ -630,9 +673,8 @@ private fun SourceField(
                     )
                 }
                 BasicTextField(
-                    value = input,
-                    onValueChange = onInput,
-                    singleLine = true,
+                    state = textState,
+                    lineLimits = TextFieldLineLimits.SingleLine,
                     readOnly = readOnly,
                     textStyle = textStyle,
                     cursorBrush = SolidColor(colors.primary),
@@ -703,7 +745,6 @@ private fun KindPill(candidate: Candidate, preRelease: Boolean) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SubLine(candidate: Candidate?, invalid: Boolean, developerOptions: Boolean, builtIn: Boolean) {
     val colors = MorpheTheme.colors
@@ -860,15 +901,27 @@ private fun NameField(name: String, editable: Boolean, onName: (String) -> Unit,
     }
     val focus = remember { MutableInteractionSource() }
     val focused by focus.collectIsFocusedAsState()
+    val textState = rememberTextFieldState(name)
+    val currentName by rememberUpdatedState(name)
+    val currentOnName by rememberUpdatedState(onName)
+    LaunchedEffect(name) {
+        if (textState.text.toString() != name) textState.setTextAndPlaceCursorAtEnd(name)
+    }
+    LaunchedEffect(textState) {
+        snapshotFlow { textState.text.toString() }
+            .drop(1)
+            .collect { newText ->
+                if (newText != currentName) currentOnName(newText)
+            }
+    }
     BasicTextField(
-        value = name,
-        onValueChange = onName,
-        singleLine = true,
+        state = textState,
+        lineLimits = TextFieldLineLimits.SingleLine,
         textStyle = style,
         cursorBrush = SolidColor(colors.primary),
         interactionSource = focus,
         modifier = modifier.width(IntrinsicSize.Min).widthIn(min = 40.dp),
-        decorationBox = { inner ->
+        decorator = { inner ->
             Column {
                 inner()
                 Box(
@@ -1183,14 +1236,11 @@ private fun classify(input: String, filePath: String?): Candidate? {
     var detail: String? = null
     val via = when {
         normalized.contains("morphe.software/add-source") -> Via.DEEP_LINK
-        parsed.provider == PatchProvider.JSON -> {
-            val branch = SourceUrl.parse(canonical)?.branch
-            when (branch) {
-                null -> null
-                BRANCH_DEV -> Via.DEV_BUNDLE
-                BRANCH_STABLE -> Via.MAIN_BUNDLE
-                else -> { detail = branch; Via.OTHER_BUNDLE }
-            }
+        parsed.provider == PatchProvider.JSON -> when (val branch = SourceUrl.parse(canonical)?.branch) {
+            null -> null
+            BRANCH_DEV -> Via.DEV_BUNDLE
+            BRANCH_STABLE -> Via.MAIN_BUNDLE
+            else -> { detail = branch; Via.OTHER_BUNDLE }
         }
         parsed.provider == PatchProvider.GITHUB_PR -> null
         inputUrl?.codeHost == null -> Via.BARE
