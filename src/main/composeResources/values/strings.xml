@@ -253,6 +253,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">All apps</string>
     <string name="home_filter_your_apps">Your apps</string>
+    <string name="home_filter_pin_tooltip">Open Home on this tab</string>
+    <string name="home_filter_pinned_tooltip">Home opens on this tab</string>
+    <string name="home_filter_pin_description">Open Home on %1$s</string>
     <string name="home_banner_view">View</string>
     <string name="home_your_apps_install_ready">Install ready</string>
     <string name="home_action_install_to_device">Install to device</string>
@@ -651,6 +654,8 @@
     <string name="sources_page_priority_hint">Drag sources to set priority. Lower numbers take priority when two sources include the same patch</string>
     <string name="sources_page_reloading">Reloading sources…</string>
     <string name="source_card_version">Version</string>
+    <string name="source_card_refresh_tooltip">Check again</string>
+    <string name="source_card_refresh_description">Check %1$s again</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Pinned</string>
     <string name="source_card_pinned_tip">Pinned in All versions</string>
@@ -768,6 +773,41 @@
     <string name="patch_source_dialog_picker_select_file">Select .mpp file</string>
     <string name="patch_source_dialog_picker_select_folder">Select a folder (newest .mpp is used)</string>
     <string name="patch_source_dialog_folder_hint">Pick a folder to always load the newest .mpp inside it - handy when rebuilding patches</string>
+    <string name="patch_source_dialog_crumb">Sources</string>
+    <string name="patch_source_dialog_crumb_new">new</string>
+    <string name="patch_source_dialog_field_placeholder">Paste a link, or owner/repo</string>
+    <string name="patch_source_dialog_paste">Paste</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull request</string>
+    <string name="patch_source_dialog_kind_json">JSON bundle</string>
+    <string name="patch_source_dialog_kind_file">.mpp file</string>
+    <string name="patch_source_dialog_via_deep_link">From a Morphe link</string>
+    <string name="patch_source_dialog_via_bare">owner/repo, read as GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">dev branch, starts on Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">main branch, starts on Stable</string>
+    <string name="patch_source_dialog_via_release">Release %1$s link, adds the whole repo and follows its latest release</string>
+    <string name="patch_source_dialog_via_dev_bundle">Bundle file on dev, starts on Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">Bundle file on main</string>
+    <string name="patch_source_dialog_via_other_bundle">Bundle file on %1$s, always loads this branch</string>
+    <string name="patch_source_dialog_priority_tooltip">Priority. Type a number or use ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Move up</string>
+    <string name="patch_source_dialog_priority_down">Move down</string>
+    <string name="patch_source_dialog_move_to">Move to #%1$d, before %2$s</string>
+    <string name="patch_source_dialog_new_tag">New</string>
+    <string name="patch_source_dialog_prerelease_warning">Pre-release builds can be unstable or break patching</string>
+    <string name="patch_source_dialog_no_mpp">No .mpp found</string>
+    <string name="patch_source_dialog_no_releases">No releases yet</string>
+    <string name="patch_source_dialog_unreachable">Couldn't reach it</string>
+    <string name="patch_source_dialog_ghost_hint">Paste a link or drop an .mpp</string>
+    <string name="patch_source_dialog_already_added">Already in your sources</string>
+    <string name="patch_source_dialog_position_of">#%1$d of %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Same repository as this source, so adding it again would do nothing</string>
+    <string name="patch_source_dialog_duplicate_channel">Same repository, currently on %1$s. You can switch its channel instead</string>
+    <string name="patch_source_dialog_show">Show #%1$d</string>
+    <string name="patch_source_dialog_switch">Switch #%1$d to %2$s</string>
+    <string name="patch_source_dialog_pr_of">A pull request of %1$s (#%2$d). Where both have the same patch, the higher one in the list wins</string>
 
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB off</string>

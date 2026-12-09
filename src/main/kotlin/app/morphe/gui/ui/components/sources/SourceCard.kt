@@ -7,6 +7,7 @@ package app.morphe.gui.ui.components.sources
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
@@ -68,6 +69,9 @@ import app.morphe.engine.patches.RemotePatchSourceFactory
 import app.morphe.engine.patches.SourceUrl
 import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.model.PatchSourceType
+import app.morphe.gui.ui.components.MorpheIconButton
+import app.morphe.gui.ui.components.MorpheIconButtonSize
+import app.morphe.gui.ui.components.MorpheIconButtonVariant
 import app.morphe.gui.ui.components.MorpheSwitch
 import app.morphe.gui.ui.components.MorpheTooltip
 import app.morphe.gui.ui.components.handCursor
@@ -130,6 +134,7 @@ class SourceCardActions(
     val onRetry: () -> Unit,
     val onReviewSigner: () -> Unit,
     val onShowInFolder: () -> Unit,
+    val onRefresh: (() -> Unit)? = null,
 )
 
 /** Resolves the repository issues page for [source], falling back to [manifestPageUrl] when known. */
@@ -229,6 +234,14 @@ fun SourceCard(
                 }
                 SourceLink(source)
             }
+            if (on && actions.onRefresh != null) {
+                SourceRefreshButton(
+                    sourceName = source.name,
+                    spinning = model.isLoading,
+                    enabled = enabled && !model.isLoading,
+                    onClick = actions.onRefresh,
+                )
+            }
             val switchLabel = stringResource(Res.string.source_card_enable_description, source.name)
             val locked = on && model.isLastEnabled
             MorpheTooltip(text = stringResource(Res.string.source_card_last_enabled), enabled = locked) {
@@ -275,6 +288,31 @@ fun SourceCard(
         if (on) {
             Footer(model, actions, enabled)
         }
+    }
+}
+
+@Composable
+private fun SourceRefreshButton(sourceName: String, spinning: Boolean, enabled: Boolean, onClick: () -> Unit) {
+    val rotation = if (spinning) {
+        val transition = rememberInfiniteTransition()
+        transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 360f,
+            animationSpec = infiniteRepeatable(tween(900, easing = LinearEasing)),
+        ).value
+    } else {
+        0f
+    }
+    MorpheTooltip(text = stringResource(Res.string.source_card_refresh_tooltip)) {
+        MorpheIconButton(
+            icon = MorpheIcons.Refresh,
+            contentDescription = stringResource(Res.string.source_card_refresh_description, sourceName),
+            onClick = onClick,
+            enabled = enabled,
+            size = MorpheIconButtonSize.COMPACT,
+            variant = MorpheIconButtonVariant.GHOST,
+            iconModifier = Modifier.graphicsLayer { rotationZ = rotation },
+        )
     }
 }
 
