@@ -1,3 +1,16 @@
+# [2.7.0-dev.3](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.0-dev.2...v2.7.0-dev.3) (2026-12-09)
+
+
+### Bug Fixes
+
+* Download only the skiko runtime for the current platform ([#488](https://github.com/MorpheApp/morphe-desktop/issues/488)) ([89caf54](https://github.com/MorpheApp/morphe-desktop/commit/89caf54f5259564083ed620a020f97dae0aa8121))
+* Keep renamed patch sources from reverting to the bundle name ([52d9a2b](https://github.com/MorpheApp/morphe-desktop/commit/52d9a2b75444a478251f86f18b755e07507d6197))
+
+
+### Features
+
+* Support GitLab personal access tokens ([5ef4a2d](https://github.com/MorpheApp/morphe-desktop/commit/5ef4a2d6ea044c2228cea78bee652cc92cd69eb2))
+
 # [2.7.0-dev.2](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.0-dev.1...v2.7.0-dev.2) (2026-12-09)
 
 
