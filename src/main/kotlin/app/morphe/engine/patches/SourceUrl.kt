@@ -66,6 +66,7 @@ enum class CodeHost(
         override fun rawFileUrl(owner: String, repo: String, branch: String, path: String) =
             "https://$host/$owner/$repo/raw/branch/$branch/$path"
         override fun avatarUrl(owner: String) = "https://$host/$owner.png"
+        override fun avatarApiUrl(owner: String) = "https://$host/api/v1/users/$owner"
         override fun isRawFile(host: String, segments: List<String>) = segments.getOrNull(2) == RAW_VIEW
 
         // codeberg.org/owner/repo/raw|src/branch/BRANCH/path
@@ -87,6 +88,8 @@ enum class CodeHost(
 
     /** Picture of the user or organization [owner]. */
     abstract fun avatarUrl(owner: String): String
+
+    open fun avatarApiUrl(owner: String): String? = null
 
     /** Whether a link on [host] with path [segments] already points at a raw file. */
     abstract fun isRawFile(host: String, segments: List<String>): Boolean
@@ -142,6 +145,8 @@ class SourceUrl private constructor(
 
     /** Picture of the repository owner, see [CodeHost.avatarUrl]. */
     val ownerAvatarUrl: String? get() = owner?.let { codeHost!!.avatarUrl(it) }
+
+    val ownerAvatarApiUrl: String? get() = owner?.let { codeHost!!.avatarApiUrl(it) }
 
     /** Where in [segments] the branch the link points at sits, see [CodeHost.branchIndex]. */
     private val branchIndex: Int?

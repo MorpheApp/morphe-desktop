@@ -14,6 +14,9 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -39,6 +42,7 @@ import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import kotlinx.coroutines.flow.drop
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -55,22 +59,42 @@ fun MorpheColorPickerCard(
     var s by remember { mutableStateOf(init[1]) }
     var v by remember { mutableStateOf(init[2]) }
     var a by remember { mutableStateOf(init[3]) }
-    var hex by remember { mutableStateOf(argbToHex(argb)) }
+    val hexState = rememberTextFieldState(argbToHex(argb))
 
     fun emit() {
         val out = hsvaToArgb(h, s, v, a)
-        hex = argbToHex(out)
+        val formatted = argbToHex(out)
+        if (hexState.text.toString() != formatted) {
+            hexState.setTextAndPlaceCursorAtEnd(formatted)
+        }
         onPick(out)
     }
 
-    fun setFrom(c: Int) {
+    fun setFrom(c: Int, updateHex: Boolean = true) {
         val q = argbToHsva(c)
         h = q[0]
         s = q[1]
         v = q[2]
         a = q[3]
-        hex = argbToHex(c)
+        if (updateHex) {
+            val formatted = argbToHex(c)
+            if (hexState.text.toString() != formatted) {
+                hexState.setTextAndPlaceCursorAtEnd(formatted)
+            }
+        }
         onPick(c)
+    }
+
+    LaunchedEffect(hexState) {
+        snapshotFlow { hexState.text.toString() }
+            .drop(1)
+            .collect { entered ->
+                parseHex(entered)?.let { parsed ->
+                    if (parsed != hsvaToArgb(h, s, v, a)) {
+                        setFrom(parsed, updateHex = false)
+                    }
+                }
+            }
     }
 
     Surface(
@@ -124,12 +148,8 @@ fun MorpheColorPickerCard(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     BasicTextField(
-                        value = hex,
-                        onValueChange = {
-                            hex = it
-                            parseHex(it)?.let { p -> setFrom(p) }
-                        },
-                        singleLine = true,
+                        state = hexState,
+                        lineLimits = TextFieldLineLimits.SingleLine,
                         textStyle = MorpheTheme.typography.labelSmall.copy(
                             color = MaterialTheme.colorScheme.onSurface,
                         ),
@@ -211,6 +231,9 @@ private fun PickerSlider(
     value: Float,
     onChange: (Float) -> Unit,
 ) {
+    val sliderState = remember { SliderState(value = value.coerceIn(0f, 1f), trackRange = 0f..1f) }
+    sliderState.value = value.coerceIn(0f, 1f)
+
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -222,9 +245,8 @@ private fun PickerSlider(
             modifier = Modifier.width(10.dp),
         )
         Slider(
-            value = value,
+            state = sliderState,
             onValueChange = onChange,
-            valueRange = 0f..1f,
             modifier = Modifier
                 .weight(1f)
                 .height(20.dp),

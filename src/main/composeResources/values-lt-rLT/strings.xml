@@ -1021,6 +1021,7 @@
     <string name="supporters_become">Tapkite rėmėju</string>
     <string name="people_more">Ir dar %1$s</string>
     <string name="people_unavailable">Nepavyko įkrauti sąrašo</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Naujausia</string>
     <string name="changelog_badge_prerelease">Išankstinio išleidimo versija</string>

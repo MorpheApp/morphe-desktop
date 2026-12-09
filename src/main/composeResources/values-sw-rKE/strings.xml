@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Kuwa mfadhili</string>
     <string name="people_more">Na %1$s zaidi</string>
     <string name="people_unavailable">Hakuweza kupakiwa orodha</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Ya hivi punde</string>
     <string name="changelog_badge_prerelease">Toleo la awali</string>

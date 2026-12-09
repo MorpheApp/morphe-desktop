@@ -11,6 +11,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -33,6 +37,7 @@ import app.morphe.morphe_desktop.generated.resources.*
 import javax.imageio.ImageIO
 import java.io.File
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
@@ -61,9 +66,19 @@ fun MorphePathInput(
     val dimens = MorpheTheme.dimens
     val scope = rememberCoroutineScope()
 
-    var localPath by remember(value) { mutableStateOf(value) }
+    val pathState = rememberTextFieldState(value)
+    val localPath = pathState.text.toString()
+    val currentValue by rememberUpdatedState(value)
+    val currentOnValueChange by rememberUpdatedState(onValueChange)
     LaunchedEffect(value) {
-        if (localPath != value) localPath = value
+        if (pathState.text.toString() != value) pathState.setTextAndPlaceCursorAtEnd(value)
+    }
+    LaunchedEffect(pathState) {
+        snapshotFlow { pathState.text.toString() }
+            .drop(1)
+            .collect { newPath ->
+                if (newPath != currentValue) currentOnValueChange(newPath)
+            }
     }
 
     var isFocused by remember { mutableStateOf(false) }
@@ -158,12 +173,8 @@ fun MorphePathInput(
                         )
                     }
                     BasicTextField(
-                        value = localPath,
-                        onValueChange = {
-                            localPath = it
-                            onValueChange(it)
-                        },
-                        singleLine = true,
+                        state = pathState,
+                        lineLimits = TextFieldLineLimits.SingleLine,
                         enabled = enabled,
                         textStyle = MorpheTheme.typography.bodySmall.copy(
                             color = MaterialTheme.colorScheme.onSurface,
@@ -182,7 +193,7 @@ fun MorphePathInput(
                             .clip(shapes.small)
                             .handCursor()
                             .clickable {
-                                localPath = ""
+                                pathState.clearText()
                                 onValueChange("")
                             },
                         contentAlignment = Alignment.Center,
@@ -220,7 +231,7 @@ fun MorphePathInput(
                             }
                         }
                         if (pickedPath != null) {
-                            localPath = pickedPath
+                            pathState.setTextAndPlaceCursorAtEnd(pickedPath)
                             onValueChange(pickedPath)
                         }
                     }

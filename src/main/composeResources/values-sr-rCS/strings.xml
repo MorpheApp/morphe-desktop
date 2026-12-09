@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Postani podržavaoc</string>
     <string name="people_more">I još %1$s</string>
     <string name="people_unavailable">Lista nije mogla biti učitana</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Najnovije</string>
     <string name="changelog_badge_prerelease">Predizdanje</string>

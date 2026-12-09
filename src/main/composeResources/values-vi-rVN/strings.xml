@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Trở thành người ủng hộ</string>
     <string name="people_more">Và %1$s người khác</string>
     <string name="people_unavailable">Không thể tải danh sách</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Mới nhất</string>
     <string name="changelog_badge_prerelease">Bản phát hành trước</string>

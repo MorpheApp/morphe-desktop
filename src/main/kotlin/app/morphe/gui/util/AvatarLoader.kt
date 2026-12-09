@@ -16,6 +16,9 @@ import app.morphe.gui.data.model.PatchSourceType
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsBytes
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 import java.io.File
 import java.security.MessageDigest
@@ -23,6 +26,10 @@ import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.jetbrains.skia.Image
 
 /** Utilities for extracting repository avatars and caching remote source icons. */
@@ -46,11 +53,12 @@ object AvatarLoader {
             } else {
                 return emptyList()
             }
-        val ownerUrl = SourceUrl.parse(endpoint)?.ownerAvatarUrl
+        val parsed = SourceUrl.parse(endpoint)
+        val ownerUrls = listOfNotNull(parsed?.ownerAvatarUrl, parsed?.ownerAvatarApiUrl)
         return if (source.type == PatchSourceType.JSON) {
-            listOfNotNull(SourceUrl.bundleAvatarUrl(endpoint), ownerUrl).distinct()
+            (listOfNotNull(SourceUrl.bundleAvatarUrl(endpoint)) + ownerUrls).distinct()
         } else {
-            listOfNotNull(ownerUrl)
+            ownerUrls
         }
     }
 
@@ -85,21 +93,18 @@ object AvatarLoader {
         }
 
         try {
-            val response = httpClient.get(url)
-            if (response.status.isSuccess()) {
-                val bytes = response.bodyAsBytes()
-                if (bytes.isNotEmpty()) {
-                    val bitmap = Image.makeFromEncoded(bytes).toComposeImageBitmap()
-                    memoryCache[url] = bitmap
-                    try {
-                        cacheFile.writeBytes(bytes)
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (_: Exception) {
-                        // Best-effort disk write
-                    }
-                    return@withContext bitmap
+            val bytes = httpClient.downloadAvatar(url)
+            if (bytes != null && bytes.isNotEmpty()) {
+                val bitmap = Image.makeFromEncoded(bytes).toComposeImageBitmap()
+                memoryCache[url] = bitmap
+                try {
+                    cacheFile.writeBytes(bytes)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    // Best-effort disk write
                 }
+                return@withContext bitmap
             }
             null
         } catch (e: CancellationException) {
@@ -107,6 +112,18 @@ object AvatarLoader {
         } catch (_: Exception) {
             null
         }
+    }
+
+    private suspend fun HttpClient.downloadAvatar(url: String): ByteArray? {
+        val response = get(url)
+        if (!response.status.isSuccess()) return null
+        if (response.contentType()?.match(ContentType.Application.Json) != true) return response.bodyAsBytes()
+        val pictureUrl = Json.parseToJsonElement(response.bodyAsText()).jsonObject["avatar_url"]
+            ?.jsonPrimitive?.contentOrNull
+            ?.takeIf { it.startsWith("https://") }
+            ?: return null
+        val picture = get(pictureUrl)
+        return if (picture.status.isSuccess()) picture.bodyAsBytes() else null
     }
 
     private fun sha256(input: String): String {

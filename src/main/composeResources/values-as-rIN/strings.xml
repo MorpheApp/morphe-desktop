@@ -1023,6 +1023,7 @@
     <string name="supporters_become">এজন সমৰ্থক হওক</string>
     <string name="people_more">আৰু %1$s জন</string>
     <string name="people_unavailable">তালিকাত লোড কৰিব পৰা নগ'ল</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">নৱতম</string>
     <string name="changelog_badge_prerelease">প্ৰি-ৰিলিজ</string>

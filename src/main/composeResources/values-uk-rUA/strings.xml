@@ -32,7 +32,7 @@
     <string name="installed_on">Встановлено на %1$s</string>
     <string name="device_default">пристрій</string>
     <string name="unknown">Невідомо</string>
-    <string name="installing">Інсталяція…</string>
+    <string name="installing">Встановлення…</string>
     <string name="installed">Встановлено</string>
     <string name="patched">Пропатчено</string>
     <string name="root_mount">Root-монтування</string>
@@ -62,7 +62,7 @@
     <string name="filter_apps_hint">Фільтрувати застосунки…</string>
     <string name="version">Версія</string>
     <string name="version_label_stable">Стабільна</string>
-    <string name="version_label_prerelease">Попередній реліз</string>
+    <string name="version_label_prerelease">Передреліз</string>
     <string name="version_label_experimental">Експериментальна</string>
     <string name="version_label_latest_stable">Остання стабільна</string>
     <string name="version_label_recommended">Рекомендована</string>
@@ -82,7 +82,7 @@
     <string name="error_log_label">Журнал помилок</string>
     <string name="back">Назад</string>
     <string name="open">Відкрити</string>
-    <string name="open_folder">Відкрити папку</string>
+    <string name="open_folder">Відкрити теку</string>
     <string name="temporary_files_label">Тимчасові файли</string>
     <string name="size_can_be_freed_label">%1$s можна звільнити</string>
     <string name="clean_up">Очистити</string>
@@ -93,28 +93,28 @@
     <string name="gradient_linear">Лінійний</string>
     <string name="gradient_radial">Радіальний</string>
     <string name="gradient_conic">Конічний</string>
-    <string name="gradient_add_stop">Додати стоп</string>
-    <string name="gradient_remove_stop_description">Видалити стоп</string>
+    <string name="gradient_add_stop">Додати точку</string>
+    <string name="gradient_remove_stop_description">Видалити точку</string>
     <string name="gradient_angle">Кут</string>
     <!-- App Card Fill Dialog -->
     <string name="card_fill_title">Налаштувати картку</string>
     <string name="card_fill_example_app_name">Приклад назви застосунку</string>
     <string name="card_fill_mode_default">Типова</string>
-    <string name="card_fill_mode_default_blurb">Колір, що постачається з набором патчів</string>
+    <string name="card_fill_mode_default_blurb">Колір, що постачається з пакетом патчів</string>
     <string name="card_fill_mode_accent">Акцентний</string>
     <string name="card_fill_mode_accent_blurb">Слідує за акцентним кольором і змінюється разом із ним</string>
     <string name="card_fill_mode_gradient">Градієнт</string>
-    <string name="card_fill_mode_gradient_blurb">Будь-яка кількість стопів: лінійний, радіальний або конічний</string>
+    <string name="card_fill_mode_gradient_blurb">Будь-яка кількість точок: лінійний, радіальний або конічний</string>
     <string name="card_fill_mode_solid">Суцільний</string>
     <string name="card_fill_mode_solid_blurb">Один суцільний колір</string>
     <string name="adb_install_on_button">Встановити на %1$s</string>
     <!-- Patcher Steps -->
     <string name="patching_step_loading_patches">Завантаження патчів</string>
-    <string name="patching_step_merging_split_apk">Об’єднання split APK файлу</string>
-    <string name="patching_step_read_apk">Читання APK файлу</string>
+    <string name="patching_step_merging_split_apk">Об'єднання файлу split APK</string>
+    <string name="patching_step_read_apk">Читання файлу APK</string>
     <string name="patching_step_applying_patches">Застосування патчів</string>
-    <string name="patching_step_writing_apk">Запис патченого APK файлу</string>
-    <string name="patching_step_signing">Підпис патченого APK файлу</string>
+    <string name="patching_step_writing_apk">Запис пропатченого файлу APK</string>
+    <string name="patching_step_signing">Підписання пропатченого файлу APK</string>
     <string name="patching_task_decoding_dex">Читання файлів DEX</string>
     <string name="patching_task_extracting_resources">Вилучення ресурсів</string>
     <string name="patching_task_decoding_resources">Декодування ресурсів</string>
@@ -127,17 +127,17 @@
     <string name="adb_error_downgrade">Не можна встановити старішу версію: уже встановлено новішу. Спочатку видаліть наявний застосунок</string>
     <string name="adb_error_already_exists">Застосунок уже існує. Спершу спробуйте видалити його</string>
     <string name="adb_error_storage">Недостатньо місця на пристрої</string>
-    <string name="adb_error_invalid_apk">Некоректний APK файл</string>
+    <string name="adb_error_invalid_apk">Некоректний файл APK</string>
     <string name="adb_error_no_certificates">APK підписано неправильно</string>
     <string name="adb_error_update_incompatible">Несумісне оновлення: підписи не збігаються. Спочатку видаліть наявний застосунок</string>
     <string name="adb_error_user_restricted">Встановлення обмежено налаштуваннями користувача</string>
     <string name="adb_error_verification_failure">Не вдалося перевірити пакет</string>
     <string name="adb_error_generic">Не вдалося встановити: %1$s</string>
     <string name="adb_error_not_found">ADB не знайдено. Будь ласка, встановіть Android SDK Platform Tools</string>
-    <string name="adb_error_unauthorized">Пристрій під’єднано, але не авторизовано. Будь ласка, прийміть запит на USB-налагодження на пристрої</string>
+    <string name="adb_error_unauthorized">Пристрій під'єднано, але не авторизовано. Будь ласка, прийміть запит на USB-налагодження на пристрої</string>
     <string name="adb_error_no_devices">Жодного пристрою не підключено. Підключіть пристрій Android із увімкненим налагодженням USB або Wi-Fi</string>
     <string name="adb_error_device_not_found">Пристрій %1$s не знайдено</string>
-    <string name="adb_error_multiple_devices">Під’єднано кілька пристроїв. Виберіть один</string>
+    <string name="adb_error_multiple_devices">Під'єднано кілька пристроїв. Виберіть один</string>
     <string name="adb_error_apk_not_found">Файл APK не знайдено: %1$s</string>
     <string name="adb_error_start_server">Не вдалося запустити сервер ADB: %1$s</string>
     <string name="adb_error_kill_server">Не вдалося зупинити сервер ADB: %1$s</string>
@@ -148,7 +148,7 @@
     <string name="adb_error_run_command">Не вдалося виконати команду: %1$s</string>
     <string name="adb_error_pm_list_packages">pm list packages не вдалося: %1$s</string>
     <string name="adb_status_routing_links">Спрямування посилань на %1$s…</string>
-    <string name="adb_status_restoring_links">Відновлення стандартної обробки посилань…</string>
+    <string name="adb_status_restoring_links">Відновлення типової обробки посилань…</string>
     <string name="adb_status_disabling_links">Вимкнення посилань у %1$s…</string>
     <string name="adb_status_enabling_links">Повторне ввімкнення посилань у %1$s…</string>
     <!-- Version Status (ApkInfoCard & Quick Patch) -->
@@ -185,7 +185,7 @@
     <string name="home_validation_parse_failed">Не вдалося розібрати APK. Файл може бути пошкоджений або не бути дійсним APK</string>
     <!-- Home Screen - ApkInfoCard -->
     <string name="home_apk_info_remove_description">Видалити APK</string>
-    <string name="home_apk_info_limited_info_warning">Не вдалося повністю прочитати маніфест цього APK (часто буває для розділених наборів). Деталі нижче приблизні, патчинг усе одно має працювати</string>
+    <string name="home_apk_info_limited_info_warning">Не вдалося повністю прочитати маніфест цього APK (часто буває для розділених пакетів). Деталі нижче приблизні, патчинг усе одно має працювати</string>
     <string name="home_apk_info_unsupported_app_warning">Не знайдено сумісних патчів для цього застосунку. Ви можете продовжити, але патчинг може не мати ефекту</string>
     <string name="home_apk_info_unsupported_app_simple_warning">Для цього застосунку не знайдено сумісних патчів</string>
     <string name="home_apk_info_build_label">Збірка</string>
@@ -198,17 +198,17 @@
     <string name="home_stage_reading_metadata">Читання метаданих застосунку…</string>
     <!-- Home Screen - Dialogs -->
     <string name="home_dialog_forget_button">Забути</string>
-    <string name="home_dialog_uninstall_button">Деінсталювати</string>
+    <string name="home_dialog_uninstall_button">Видалити</string>
     <string name="home_dialog_continue_anyway">Усе одно продовжити</string>
     <string name="home_dialog_forget_title">Забути %1$s?</string>
     <string name="home_dialog_forget_message">Це прибере %1$s з історії пропатчених застосунків. Пропатчений файл APK залишиться на диску, а повторний патчинг додасть його назад</string>
     <string name="home_dialog_also_delete_original">Також видалити збережений оригінальний файл APK</string>
     <string name="home_dialog_uninstall_title">Видалити %1$s?</string>
     <string name="home_dialog_uninstall_message">Це видалить %1$s з підключеного пристрою. Пропатчений APK на диску та ваша історія зберігаються, якщо ви не оберете інакше нижче</string>
-    <string name="home_dialog_uninstall_also_forget">Також видалити з «Ваших застосунків»</string>
+    <string name="home_dialog_uninstall_also_forget">Також видалити з "Ваших застосунків"</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Керування джерелами</string>
-    <string name="home_header_multi_source_hint">Патчі з усіх увімкнених джерел об’єднуються. Керуйте ними за допомогою кнопки джерел вище</string>
+    <string name="home_header_multi_source_hint">Патчі з усіх увімкнених джерел об'єднуються. Керуйте ними за допомогою кнопки джерел вище</string>
     <!-- Home Screen - SupportedAppListRow -->
     <string name="home_app_row_latest_experimental">Остання експериментальна</string>
     <string name="home_app_row_any">Будь-яка</string>
@@ -242,16 +242,16 @@
     <string name="home_banner_view">Переглянути</string>
     <string name="home_your_apps_install_ready">Готово до встановлення</string>
     <string name="home_action_install_to_device">Встановити на пристрій</string>
-    <string name="home_action_installing">Інсталяція…</string>
+    <string name="home_action_installing">Встановлення…</string>
     <string name="home_action_preparing">Підготовка…</string>
     <string name="home_action_update">Оновити</string>
-    <string name="home_action_repatch">Репатчити</string>
+    <string name="home_action_repatch">Перепатчити</string>
     <string name="home_action_uninstalling">Видалення…</string>
     <string name="home_detail_source_apk_label">Вихідний APK</string>
-    <string name="home_detail_patch_bundle_label">Пакет патчу</string>
+    <string name="home_detail_patch_bundle_label">Пакет патчів</string>
     <string name="home_detail_no_sources_enabled">Не ввімкнено жодного джерела</string>
     <string name="home_detail_enable_or_add_source">увімкніть або додайте одне нижче</string>
-    <string name="home_detail_the_loaded_bundle">завантажений набір</string>
+    <string name="home_detail_the_loaded_bundle">завантажений пакет</string>
     <string name="home_detail_error_download_bundle">Не вдалося завантажити %1$s %2$s: %3$s</string>
     <string name="home_detail_downloading_patch">завантаження %1$s</string>
     <string name="home_detail_resolving_patch_files">визначення файлів патчів</string>
@@ -260,7 +260,7 @@
     <string name="home_detail_output_path_label">Шлях виводу</string>
     <string name="home_detail_using_label">Використання</string>
     <string name="home_detail_apk_origin_sub">файл APK, з якого було пропатчено цей застосунок</string>
-    <string name="home_detail_reading_chosen_bundle">Читання вибраного набору…</string>
+    <string name="home_detail_reading_chosen_bundle">Читання вибраного пакета…</string>
     <string name="home_detail_bundle_not_downloaded_warning">Версії нижче - це те, що підтримує %1$s. Ви вибрали %2$s, яке не завантажено, тому невідомо, що воно підтримує</string>
     <string name="home_detail_bundle_does_not_support_warning">%1$s не підтримує %2$s. Виберіть одне з цих замість цього</string>
     <string name="home_detail_versions_what_bundle_supports">Версії нижче - це те, що підтримує %1$s</string>
@@ -268,15 +268,15 @@
     <string name="home_detail_select_apk_title">Виберіть APK для патчингу</string>
     <string name="home_detail_new_source_button">Нове джерело</string>
     <string name="home_detail_local_mpp_button">Локальний .mpp</string>
-    <string name="home_detail_select_patch_bundle_title">Виберіть набір патчів</string>
+    <string name="home_detail_select_patch_bundle_title">Виберіть пакет патчів</string>
     <string name="home_detail_latest_available">остання доступна</string>
     <string name="home_detail_pinned_badge">Закріплено</string>
     <string name="home_detail_loading_versions">Завантаження версій…</string>
     <string name="home_detail_no_other_versions">Немає інших доступних версій</string>
     <string name="home_detail_app_version_label">Версія застосунку</string>
-    <string name="home_detail_newer_patch_available_note">Доступний новіший патч, який може підтримувати новішу версію застосунку. Натисніть «Оновити», щоб перевірити</string>
+    <string name="home_detail_newer_patch_available_note">Доступний новіший патч, який може підтримувати новішу версію застосунку. Натисніть "Оновити", щоб перевірити</string>
     <string name="home_detail_section_patches_applied">Застосовані патчі</string>
-    <string name="home_detail_section_options">Опції</string>
+    <string name="home_detail_section_options">Параметри</string>
     <string name="home_detail_output_size_label">Розмір вихідного файлу</string>
     <string name="home_detail_sha256_label">SHA-256</string>
     <string name="home_detail_ready_device_version">v%1$s готова · на пристрої v%2$s</string>
@@ -290,13 +290,13 @@
     <string name="home_advice_unsupported_by_patches">v%1$s більше не підтримується останніми патчами</string>
     <string name="home_date_today">сьогодні</string>
     <string name="home_date_yesterday">вчора</string>
-    <string name="home_date_days_ago">%1$d днів тому</string>
+    <string name="home_date_days_ago">%1$d дн. тому</string>
     <string name="home_your_apps_empty_title">Поки немає пропатчених застосунків</string>
-    <string name="home_your_apps_empty_subtitle">Застосуйте патч до застосунку, і він з’явиться тут</string>
+    <string name="home_your_apps_empty_subtitle">Застосуйте патч до застосунку, і він з'явиться тут</string>
     <string name="home_your_apps_no_matches_subtitle">Нічого не відповідає "%1$s"</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Помилка</string>
-    <string name="patches_title_select_bundle_version">Виберіть версію набору</string>
+    <string name="patches_title_select_bundle_version">Виберіть версію пакета</string>
     <string name="patches_refresh_description">Оновити</string>
     <string name="patches_fetching_releases">Отримання релізів</string>
     <string name="patches_no_releases_found">Релізів не знайдено</string>
@@ -311,7 +311,7 @@
     <string name="patch_selection_error_title">Помилка завантаження патчів</string>
     <string name="patch_selection_title">Вибрати патчі</string>
     <string name="patch_selection_cmd_preview">Попередній перегляд команди</string>
-    <string name="patch_selection_root_mode_description">Режим root монтування</string>
+    <string name="patch_selection_root_mode_description">Режим root-монтування</string>
     <string name="patch_selection_lock_unavailable">Недоступно для root-монтування</string>
     <string name="patch_selection_continue_on_error_tooltip">Продовжувати патчинг, навіть якщо якийсь патч не спрацює</string>
     <string name="patch_selection_continue_on_error_description">Продовжувати при помилці</string>
@@ -333,7 +333,7 @@
     <string name="patch_selection_option_disabled">Вимкнено</string>
     <string name="patch_selection_mode_your_defaults">Ваші типові налаштування</string>
     <string name="patch_selection_mode_patch_defaults">Типові налаштування патча</string>
-    <string name="patch_selection_mode_all">Всі</string>
+    <string name="patch_selection_mode_all">Усі</string>
     <string name="patch_selection_strip_no_libs_headline">Немає нативних бібліотек</string>
     <string name="patch_selection_strip_no_libs_detail">видалення не застосовується</string>
     <string name="patch_selection_strip_universal_headline">Універсальні бібліотеки</string>
@@ -341,7 +341,7 @@
     <string name="patch_selection_strip_keep_all_headline">Видалення не потрібне</string>
     <string name="patch_selection_strip_keep_all_detail">список збереження покриває всі архітектури в цьому APK</string>
     <string name="patch_selection_strip_fallback_headline">Запасний варіант: зберегти все</string>
-    <string name="patch_selection_strip_fallback_detail">немає бажаних архітектур, перегляньте налаштування «Видалення бібліотек»</string>
+    <string name="patch_selection_strip_fallback_detail">немає бажаних архітектур, перегляньте налаштування "Видалення бібліотек"</string>
     <string name="patch_selection_strip_will_strip_headline">Видалення нативних бібліотек</string>
     <string name="patch_selection_strip_will_strip_detail">залишити лише зазначені архітектури</string>
     <string name="patch_selection_strip_settings_hint">· Налаштування → Видалення бібліотек</string>
@@ -352,7 +352,7 @@
     <string name="patch_selection_error_patches_file_missing">Файл патчів відсутній, і його не вдалося завантажити: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Не вдалося отримати список патчів: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Переглянути еквівалентну команду CLI</string>
-    <string name="patch_selection_run_info_tooltip">APK і набір патчів, використані для цього запуску</string>
+    <string name="patch_selection_run_info_tooltip">APK і пакет патчів, використані для цього запуску</string>
     <string name="patch_selection_run_info_description">Інформація про запуск</string>
     <string name="patch_selection_badge_new">Новий</string>
     <string name="patch_selection_option_required">Цей параметр є обов'язковим</string>
@@ -373,7 +373,7 @@
     <string name="patch_selection_run_info_title">Цей запуск</string>
     <string name="patch_selection_run_info_app_group">Застосунок</string>
     <string name="patch_selection_run_info_bundles_group">Пакети патчів</string>
-    <string name="patch_selection_run_info_no_bundles">Не знайдено жодного набору</string>
+    <string name="patch_selection_run_info_no_bundles">Не знайдено жодного пакета</string>
     <string name="patch_selection_run_info_dev_group">Параметри розробника</string>
     <string name="patch_selection_run_info_validate">Перевірка відбитків: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Перевірка Android SDK: %1$s</string>
@@ -442,10 +442,10 @@
     <string name="result_adb_stock_app_not_installed">Оригінальний застосунок %1$s не встановлено на %2$s. Спершу встановіть офіційний застосунок, а потім виконуйте монтування</string>
     <string name="result_adb_mount_version_mismatch">Оригінальний застосунок на %3$s має версію v%1$s, а пропатчений APK - v%2$s. Для root-монтування потрібні однакові версії</string>
     <string name="result_adb_mount_abi_mismatch">Пристрій %3$s має архітектуру %1$s, а APK містить лише [%2$s]. Нативні бібліотеки не зможуть завантажитися</string>
-    <string name="result_link_default_restored">Стандартну обробку посилань відновлено</string>
+    <string name="result_link_default_restored">Типову обробку посилань відновлено</string>
     <string name="result_link_routed_stock_disabled">Посилання перенаправляються в пропатчений застосунок, стандартний застосунок вимкнено</string>
-    <string name="result_adb_not_found_hint">ADB не знайдено. Установіть Android SDK Platform Tools, щоб увімкнути пряме встановлення</string>
-    <string name="result_adb_section_title">Установлення через ADB</string>
+    <string name="result_adb_not_found_hint">ADB не знайдено. Встановіть Android SDK Platform Tools, щоб увімкнути пряме встановлення</string>
+    <string name="result_adb_section_title">Встановлення через ADB</string>
     <string name="result_adb_no_devices">Немає підключених пристроїв</string>
     <string name="result_adb_connect_hint">Підключіться через налагодження USB або Wi-Fi</string>
     <string name="result_device_status_unauth">Не авторизовано</string>
@@ -460,7 +460,7 @@
     <string name="result_cleanup_cleaned_title">Тимчасові файли очищено</string>
     <string name="result_cleanup_auto_enabled">Автоматичне очищення ввімкнено</string>
     <string name="result_cleanup_freed">Звільнено %1$s</string>
-    <string name="result_adb_disabled_title">ADB вимкнено. Установлення на пристрій вимкнено</string>
+    <string name="result_adb_disabled_title">ADB вимкнено. Встановлення на пристрій вимкнено</string>
     <string name="result_adb_disabled_subtitle">Увімкніть ADB у налаштуваннях, щоб надсилати пропатчені APK безпосередньо</string>
     <!-- Batch Patching -->
     <string name="batch_patch_title">Пакетний патчинг</string>
@@ -553,7 +553,7 @@
     <string name="icon_studio_undo_button">Скасувати</string>
     <string name="icon_studio_redo_button">Повторити</string>
     <string name="icon_studio_templates">Шаблони</string>
-    <string name="icon_studio_template_badge">Бейдж</string>
+    <string name="icon_studio_template_badge">Мітка</string>
     <string name="icon_studio_preview_adaptive">Адаптивний</string>
     <string name="icon_studio_preview_monochrome">Монохромний</string>
     <string name="icon_studio_preview_shapes">Перегляд форм</string>
@@ -567,7 +567,7 @@
     <string name="icon_studio_adjust_scale">Масштаб</string>
     <string name="icon_studio_adjust_rotation">Поворот</string>
     <string name="icon_studio_reset_position_button">Скинути позицію</string>
-    <string name="icon_studio_color_label">Кольоровий</string>
+    <string name="icon_studio_color_label">Колір</string>
     <string name="icon_studio_adjust_hue">Відтінок</string>
     <string name="icon_studio_adjust_saturation">Насиченість</string>
     <string name="icon_studio_adjust_brightness">Яскравість</string>
@@ -606,7 +606,7 @@
     <!-- Source Management Sheet -->
     <string name="source_error_local_no_path">У локальному джерелі не налаштовано шлях до файлу</string>
     <string name="source_error_local_not_found">Локальний шлях до патчів не знайдено: %1$s</string>
-    <string name="source_error_local_no_mpp">У папці не знайдено файлів .mpp: %1$s</string>
+    <string name="source_error_local_no_mpp">У теці не знайдено файлів .mpp: %1$s</string>
     <string name="source_error_no_repository">Для джерела не налаштовано репозиторій</string>
     <string name="source_error_fetch_releases">Не вдалося отримати релізи</string>
     <string name="source_error_failed_to_load">Не вдалося завантажити</string>
@@ -667,12 +667,12 @@
     <string name="versions_in_use">Використовується</string>
     <string name="versions_downloaded">Завантажено</string>
     <string name="versions_following_stable">Стежити за стабільними</string>
-    <string name="versions_following_prerelease">Стежити за попередніми релізами</string>
+    <string name="versions_following_prerelease">Стежити за передрелізами</string>
     <string name="versions_you_are_on">Зараз використовується</string>
     <string name="versions_go_to_in_use">Перейти до версії, що використовується</string>
     <string name="versions_auto_update">Автооновлення</string>
     <string name="versions_auto_update_tip_stable">Автоматично оновлюється до нових стабільних релізів</string>
-    <string name="versions_auto_update_tip_prerelease">Автоматично оновлюється до нових попередніх збірок</string>
+    <string name="versions_auto_update_tip_prerelease">Автоматично оновлюється до нових передрелізних збірок</string>
     <string name="versions_pin_tip">Залишається на цій версії, доки її не змінять</string>
     <string name="versions_use">Використовувати %1$s</string>
     <string name="versions_downloading_progress">Завантаження… %1$d%</string>
@@ -702,8 +702,8 @@
     <string name="versions_group_older">Старіші</string>
     <string name="source_remove_title">Видалити %1$s?</string>
     <string name="source_remove_body">Його патчі більше не будуть доступні. Ви зможете додати це джерело знову пізніше</string>
-    <string name="source_prerelease_title">Увімкнути попередні релізи патчів?</string>
-    <string name="source_prerelease_body">Попередні збірки ще в розробці. Патчі можуть не спрацювати або зламати застосунок, а функції можуть змінюватися без попередження</string>
+    <string name="source_prerelease_title">Увімкнути передрелізні патчі?</string>
+    <string name="source_prerelease_body">Передрелізні збірки ще в розробці. Патчі можуть не спрацювати або зламати застосунок, а функції можуть змінюватися без попередження</string>
     <string name="source_prerelease_confirm">Увімкнути</string>
     <string name="patch_source_dialog_kind_repository">Віддалене</string>
     <string name="patch_source_dialog_kind_local">Локальне</string>
@@ -712,7 +712,7 @@
     <string name="patch_source_dialog_valid_codeberg">Репозиторій Codeberg</string>
     <string name="patch_source_dialog_valid_json">Пакет патчів JSON</string>
     <string name="patch_source_dialog_valid_pr">Pull-запит #%1$s у %2$s. Завжди використовує останню збірку з цього PR</string>
-    <string name="patch_source_dialog_builtin_note">Це вбудоване джерело патчів. Його назву та розташування змінити неможливо. Перемикайтеся між стабільною та попередньою версіями на його картці</string>
+    <string name="patch_source_dialog_builtin_note">Це вбудоване джерело патчів. Його назву та розташування змінити неможливо. Перемикайтеся між стабільною та передрелізною версіями на його картці</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">"%1$s" не оновлено, оскільки його останній реліз не підписано ключем, який він використовував раніше</string>
     <string name="sources_signing_key_new">Новий ключ</string>
@@ -743,8 +743,8 @@
     <string name="patch_source_dialog_path_placeholder">Шлях до .mpp</string>
     <string name="patch_source_dialog_file_button">Файл</string>
     <string name="patch_source_dialog_picker_select_file">Виберіть файл .mpp</string>
-    <string name="patch_source_dialog_picker_select_folder">Виберіть папку (буде використано найновіший .mpp)</string>
-    <string name="patch_source_dialog_folder_hint">Виберіть папку, щоб завжди завантажувати найновіший .mpp у ній — зручно під час перезбирання патчів</string>
+    <string name="patch_source_dialog_picker_select_folder">Виберіть теку (буде використано найновіший .mpp)</string>
+    <string name="patch_source_dialog_folder_hint">Виберіть теку, щоб завжди завантажувати найновіший .mpp у ній - зручно під час перезбирання патчів</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB вимкнено</string>
     <string name="device_indicator_checking">Перевірка…</string>
@@ -806,7 +806,7 @@
     <string name="licenses_row_link_source">Джерело</string>
     <string name="licenses_notice_button">Повідомлення</string>
     <string name="licenses_notice_title">Повідомлення Morphe</string>
-    <string name="licenses_notice_subtitle">Обов'язкове зазначення авторства &amp; гарантій (GPLv3 §7)</string>
+    <string name="licenses_notice_subtitle">Обов'язкове зазначення авторства та гарантій (GPLv3 §7)</string>
     <string name="licenses_text_not_bundled">// повний текст ліцензії не додано</string>
     <string name="licenses_text_open_canonical">Відкрити канонічний текст ліцензії:</string>
     <string name="licenses_text_open_license_button">Відкрити ліцензію</string>
@@ -871,13 +871,13 @@
     <string name="settings_toggle_expert_mode_desc">Повний контроль над вибором і налаштуванням патчів</string>
     <string name="settings_expert_mode_disabled_in_flow">Поверніться на головну, щоб змінити режим</string>
     <string name="settings_toggle_route_links_label">Перенаправляти посилання в пропатчений застосунок</string>
-    <string name="settings_toggle_route_links_desc">Після встановлення через ADB змусити пропатчений застосунок відкривати підтримувані вебпосилання замість браузера або стандартного застосунку</string>
-    <string name="settings_toggle_disable_stock_links_label">Вимкнути посилання стандартного застосунку</string>
+    <string name="settings_toggle_route_links_desc">Після встановлення через ADB змусити пропатчений застосунок відкривати підтримувані вебпосилання замість браузера або типового застосунку</string>
+    <string name="settings_toggle_disable_stock_links_label">Вимкнути посилання оригінального застосунку</string>
     <string name="settings_toggle_disable_stock_links_desc">Також заблокувати відкривання цих посилань оригінальним застосунком (тільки якщо використано патч перейменування та встановлено стандартний застосунок). Це можна скасувати</string>
     <string name="settings_section_signing">Підписування</string>
     <string name="settings_section_strip_libs">Видалення бібліотек</string>
-    <string name="settings_toggle_developer_options_label">Опції розробника</string>
-    <string name="settings_toggle_developer_options_desc">Для розробників патчів. Відкриває набір параметрів робочого процесу для створення та тестування патчів (повний список див. у документації). Наразі це вказування локального джерела на папку, щоб Morphe завжди завантажував її найновіший .mpp</string>
+    <string name="settings_toggle_developer_options_label">Параметри розробника</string>
+    <string name="settings_toggle_developer_options_desc">Для розробників патчів. Відкриває набір параметрів робочого процесу для створення та тестування патчів (повний список див. у документації). Наразі це вказування локального джерела на теку, щоб Morphe завжди завантажував її найновіший .mpp</string>
     <string name="settings_dev_validate_label">Перевірка відбитків</string>
     <string name="settings_dev_validate_desc">Перевіряє, що кожен match() відповідає лише одному методу (повільніший патчинг, для тестування патчів)</string>
     <string name="settings_dev_verify_sdk_label">Перевірка Android SDK</string>
@@ -893,11 +893,11 @@
     <string name="settings_channel_desc_stable">Ви побачите банер, коли стане доступний новий стабільний реліз</string>
     <string name="settings_channel_desc_dev">Ви побачите банер, коли стане доступний новий dev або стабільний реліз</string>
     <string name="settings_channel_desc_off">Перевірку оновлень вимкнено. Ви можете ввімкнути її тут будь-коли</string>
-    <string name="settings_section_output_folder">Тека виведення</string>
+    <string name="settings_section_output_folder">Вихідна тека</string>
     <string name="settings_output_folder_desc">Де зберігаються пропатчені APK. Усередині створюється підтека для кожного застосунку</string>
     <string name="settings_output_folder_default">Тека APK (типово)</string>
-    <string name="settings_output_folder_picker_title">Виберіть вихідну папку</string>
-    <string name="settings_output_folder_not_found">Папку не знайдено, її буде створено під час наступного патчингу</string>
+    <string name="settings_output_folder_picker_title">Виберіть вихідну теку</string>
+    <string name="settings_output_folder_not_found">Теку не знайдено, її буде створено під час наступного патчингу</string>
     <string name="settings_section_original_apks">Оригінальні файли APK</string>
     <string name="settings_original_apks_mode_label">Зберігати оригінальні файли APK</string>
     <string name="settings_original_apks_mode_copy">Копіювати</string>
@@ -939,7 +939,7 @@
     <string name="settings_cache_confirm_message">Це видалить завантажені патчі, файли журналів і тимчасові файли. Патчі буде завантажено повторно за потреби</string>
     <string name="settings_storage_open_app_data_button">Відкрити дані застосунку</string>
     <string name="settings_storage_open_logs_button">Відкрити журнали</string>
-    <string name="settings_section_about">Про сервіс</string>
+    <string name="settings_section_about">Про Morphe</string>
     <string name="settings_about_version">Версія %1$s</string>
     <string name="settings_about_changelogs_title">Переглянути списки змін</string>
     <string name="settings_about_changelogs_desc">Ознайомтеся з останніми змінами в цьому оновленні</string>
@@ -955,7 +955,7 @@
     <string name="settings_strip_libs_x86">Intel 32-bit (старі емулятори)</string>
     <!-- Settings - Signing -->
     <string name="settings_signing_desc">Сховище ключів для підпису пропатчених APK</string>
-    <string name="settings_signing_default_keystore">За замовчуванням (автоматично згенероване)</string>
+    <string name="settings_signing_default_keystore">Типове (автоматично згенероване)</string>
     <string name="settings_signing_picker_title">Виберіть сховище ключів</string>
     <string name="settings_signing_not_found">Сховище ключів не знайдено. Патчинг не працюватиме, доки ви не відновите його, виберете інше або скинете налаштування</string>
     <string name="settings_signing_invalid_file_type">Недійсний тип файлу. Очікується: %1$s</string>
@@ -986,8 +986,8 @@
     <string name="settings_cert_info_sha256">Відбиток SHA-256</string>
     <string name="settings_cert_info_sha1">Відбиток SHA-1</string>
     <string name="settings_cert_info_could_not_read">Не вдалося прочитати сховище ключів. Перевірте пароль і псевдонім</string>
-    <string name="settings_cert_warning_alias_not_found">Псевдонім «%1$s» не знайдено у сховищі ключів</string>
-    <string name="settings_cert_warning_key_password_incorrect">Пароль ключа неправильний для псевдоніма «%1$s»</string>
+    <string name="settings_cert_warning_alias_not_found">Псевдонім "%1$s" не знайдено у сховищі ключів</string>
+    <string name="settings_cert_warning_key_password_incorrect">Пароль ключа неправильний для псевдоніма "%1$s"</string>
     <!-- Settings - Runtime Logs -->
     <string name="settings_runtime_logs_title">Журнали виконання пропатченого застосунку</string>
     <string name="settings_runtime_logs_desc">Записуйте журнали з телефона після збою або некоректної поведінки пропатченого застосунку. Очистіть перед відтворенням помилки, а потім збережіть відфільтрований вивід, щоб додати його до звіту про помилку</string>
@@ -1023,9 +1023,10 @@
     <string name="supporters_become">Стати підтримувачем</string>
     <string name="people_more">І ще %1$s</string>
     <string name="people_unavailable">Не вдалося завантажити список</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Найновіша</string>
-    <string name="changelog_badge_prerelease">Попередній реліз</string>
+    <string name="changelog_badge_prerelease">Передреліз</string>
     <string name="changelog_date_today">Сьогодні</string>
     <string name="changelog_date_yesterday">Вчора</string>
     <string name="changelog_dialog_title">Переглянути журнал змін</string>

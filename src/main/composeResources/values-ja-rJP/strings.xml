@@ -1024,6 +1024,7 @@
     <string name="supporters_become">サポーターになる</string>
     <string name="people_more">他 %1$s 件</string>
     <string name="people_unavailable">リストを読み込めませんでした</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">最新</string>
     <string name="changelog_badge_prerelease">プレリリース版</string>

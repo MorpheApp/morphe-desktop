@@ -75,4 +75,5 @@
     <plurals name="batch_selected_count">
         <item quantity="other">ເລືອກ %1$d ລາຍການ</item>
     </plurals>
+    <!-- Commits of a contributor in the period shown, the number already formatted -->
 </resources>

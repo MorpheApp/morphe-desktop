@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Convertiu-vos en patrocinador</string>
     <string name="people_more">I %1$s més</string>
     <string name="people_unavailable">No s'ha pogut carregar la llista</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Últim</string>
     <string name="changelog_badge_prerelease">Preestrena</string>

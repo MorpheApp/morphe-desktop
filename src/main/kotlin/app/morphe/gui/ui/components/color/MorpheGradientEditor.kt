@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -53,10 +55,13 @@ fun MorpheGradientEditor(
                 MorpheColorChip(stop.argb) { picked ->
                     onChange(gradient.mapStop(index) { it.copy(argb = picked) })
                 }
+                val sliderState = remember {
+                    SliderState(value = stop.position.coerceIn(0f, 1f), trackRange = 0f..1f)
+                }
+                sliderState.value = stop.position.coerceIn(0f, 1f)
                 Slider(
-                    value = stop.position,
+                    state = sliderState,
                     onValueChange = { at -> onChange(gradient.mapStop(index) { it.copy(position = at) }) },
-                    valueRange = 0f..1f,
                     modifier = Modifier.weight(1f).height(20.dp),
                 )
                 if (gradient.stops.size > MIN_STOPS) {

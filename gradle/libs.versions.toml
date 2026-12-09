@@ -7,14 +7,14 @@ kotlin = "2.4.21"
 picocli = "4.7.7"
 # Keep in step with morphe-patcher: Gradle ships only one of the two, picked by comparing hashes as versions
 arsclib = "e016e76dcc"
-morphe-patcher = "2.9.0-dev.1"
+morphe-patcher = "2.9.0-dev.5"
 
 # Compose Desktop
-compose = "1.12.2"
-material3 = "1.12.0-alpha03"
+compose = "1.13.0"
+material3 = "1.13.0"
 
 # Networking
-ktor = "3.6.1"
+ktor = "3.6.2"
 
 # DI
 koin-bom = "4.2.2"
@@ -37,7 +37,7 @@ slf4j = "2.0.20"
 
 # Libraries
 about-libraries = "15.3.0"
-oshi = "7.8.0"
+oshi = "7.8.1"
 
 [libraries]
 # Morphe Core

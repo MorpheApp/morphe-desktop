@@ -478,6 +478,11 @@ class HomeViewModel(
     fun setAppListFilter(filter: AppListFilter) {
         if (_uiState.value.appListFilter == filter) return
         _uiState.value = _uiState.value.copy(appListFilter = filter)
+    }
+
+    fun pinAppListFilter(filter: AppListFilter) {
+        if (_uiState.value.pinnedAppListFilter == filter) return
+        _uiState.value = _uiState.value.copy(pinnedAppListFilter = filter)
         viewModelScope.launch { configRepository.setHomeAppListFilter(filter.name) }
     }
 
@@ -516,7 +521,7 @@ class HomeViewModel(
     private var lastResolveKeys: Map<String, List<Any?>> = emptyMap()
 
     /** Loads patches from all enabled sources and aggregates their supported apps. */
-    private fun loadPatchesAndSupportedApps(forceRefresh: Boolean = false) {
+    private fun loadPatchesAndSupportedApps(forceRefresh: Boolean = false, forceSourceIds: Set<String> = emptySet()) {
         loadJob?.cancel()
         sourceUpdateDismissJob?.cancel()
         loadJob = viewModelScope.launch {
@@ -549,7 +554,7 @@ class HomeViewModel(
                 _uiState.update {
                     it.copy(
                         reloadingSourceIds = if (forceRefresh) resolveKeys.keys
-                            else resolveKeys.filter { (id, key) -> lastResolveKeys[id] != key }.keys,
+                            else resolveKeys.filter { (id, key) -> lastResolveKeys[id] != key || id in forceSourceIds }.keys,
                         sourceUpdateBanner = SourceUpdateBannerState(
                             visible = true,
                             status = SourceUpdateStatus.Updating,
@@ -570,6 +575,7 @@ class HomeViewModel(
                     prefsBySource = prefs,
                     excludedMppPatterns = engineConfigRepository.loadConfig().excludedMppPatterns,
                     forceRefresh = forceRefresh,
+                    forceRefreshIds = forceSourceIds,
                     onSourceProgress = { progress ->
                         _uiState.update { state ->
                             state.copy(
@@ -1315,6 +1321,10 @@ class HomeViewModel(
         loadPatchesAndSupportedApps(forceRefresh = forceRefresh)
     }
 
+    fun refreshSource(sourceId: String) {
+        loadPatchesAndSupportedApps(forceSourceIds = setOf(sourceId))
+    }
+
     fun setSourceChannel(source: PatchSource, preRelease: Boolean) {
         viewModelScope.launch {
             followChannel(source.id, preRelease)
@@ -1662,13 +1672,15 @@ class HomeViewModel(
             val dismissed = config.dismissedUpdateVersion
             val multiSourceShouldShow = !config.multiSourceHintDismissed &&
                     patchSourceManager.getEnabledSourcesSync().size > 1
+            val pinnedFilter = runCatching {
+                AppListFilter.valueOf(config.homeAppListFilter)
+            }.getOrDefault(AppListFilter.ALL)
             _uiState.value = _uiState.value.copy(
                 updateInfo = info,
                 dismissedUpdateVersion = dismissed,
                 showMultiSourceHint = multiSourceShouldShow,
-                appListFilter = runCatching {
-                    AppListFilter.valueOf(config.homeAppListFilter)
-                }.getOrDefault(AppListFilter.ALL),
+                appListFilter = pinnedFilter,
+                pinnedAppListFilter = pinnedFilter,
                 sortMode = HomeAppSortMode.fromPreference(config.homeAppSortMode),
                 preferredPatchSourceByPackage = config.preferredPatchSourceByPackage,
             )
@@ -1712,6 +1724,7 @@ class HomeViewModel(
                 val carriedDismissed = _uiState.value.dismissedUpdateVersion
                 val carriedSelectedPage = _uiState.value.selectedPage
                 val carriedAppListFilter = _uiState.value.appListFilter
+                val carriedPinnedAppListFilter = _uiState.value.pinnedAppListFilter
                 val carriedSourceUpdateBanner = _uiState.value.sourceUpdateBanner
                 _uiState.value = HomeUiState(
                     isDefaultSource = isDefaultSource,
@@ -1719,6 +1732,7 @@ class HomeViewModel(
                     dismissedUpdateVersion = carriedDismissed,
                     selectedPage = carriedSelectedPage,
                     appListFilter = carriedAppListFilter,
+                    pinnedAppListFilter = carriedPinnedAppListFilter,
                     sourceUpdateBanner = carriedSourceUpdateBanner,
                 )
                 loadPatchesAndSupportedApps()
@@ -1825,6 +1839,7 @@ data class HomeUiState(
     /** Per-package update info (patch-file + app freshness) for the list/cards. */
     val updateInfoByPackage: Map<String, RecallUpdateInfo> = emptyMap(),
     val appListFilter: AppListFilter = AppListFilter.ALL,
+    val pinnedAppListFilter: AppListFilter = AppListFilter.ALL,
     val sortMode: HomeAppSortMode = HomeAppSortMode.RECOMMENDED,
     /** Package currently being installed to the device. */
     val installingPackage: String? = null,

@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Γίνετε υποστηρικτής</string>
     <string name="people_more">Και %1$s ακόμα</string>
     <string name="people_unavailable">Δεν ήταν δυνατή η φόρτωση της λίστας</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Τελευταίο</string>
     <string name="changelog_badge_prerelease">Πρώιμη έκδοση</string>

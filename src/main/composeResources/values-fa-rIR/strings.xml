@@ -1023,6 +1023,7 @@
     <string name="supporters_become">حامی شوید</string>
     <string name="people_more">و %1$s نفر دیگر</string>
     <string name="people_unavailable">بارگذاری لیست امکان‌پذیر نبود</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">آخرین</string>
     <string name="changelog_badge_prerelease">پیش‌انتشار</string>

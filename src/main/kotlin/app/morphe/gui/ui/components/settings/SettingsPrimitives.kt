@@ -164,7 +164,6 @@ internal fun rememberSegmentShape(position: SegmentPosition): Shape {
 
 // endregion
 
-@PublishedApi
 internal data class SegmentEntry(
     val key: Any?,
     val visible: Boolean,
@@ -187,7 +186,6 @@ internal data class SettingsRowMeta(
  * section that's locked while patching.
  */
 class SettingsGroupBuilder {
-    @PublishedApi
     internal val entries = mutableListOf<SegmentEntry>()
 
     /** A raw card, stacked with rounded group corners. For lists that aren't settings. */
@@ -402,7 +400,7 @@ class SettingsGroupBuilder {
 
 /** Stacks rows; settings rows are ruled lines, raw [SettingsGroupBuilder.item] cards keep rounded corners. */
 @Composable
-inline fun SettingsGroup(
+fun SettingsGroup(
     modifier: Modifier = Modifier,
     builder: @Composable SettingsGroupBuilder.() -> Unit,
 ) {
@@ -411,7 +409,6 @@ inline fun SettingsGroup(
     SettingsGroupContent(entries = scope.entries, modifier = modifier)
 }
 
-@PublishedApi
 @Composable
 internal fun SettingsGroupContent(
     entries: List<SegmentEntry>,

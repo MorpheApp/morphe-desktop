@@ -19,7 +19,7 @@
     <string name="drop_apk_here">Leggið APK-skrá(ir) hér</string>
     <string name="release_to_drop">Slepptu til að setja niður</string>
     <string name="click_to_browse">eða smelltu til að fletta</string>
-    <string name="error_could_not_load_patches">Ekki tókst að hlaða plástrum</string>
+    <string name="error_could_not_load_patches">Tókst ekki að hlaða plástrum</string>
     <string name="error_network_timeout">Nettenging rann út á tíma, athugaðu tenginguna þína og reyndu aftur</string>
     <string name="error_could_not_reach_patch_server">Gat ekki náð sambandi við plásturþjóninn, athugaðu tenginguna þína</string>
     <string name="error_github_rate_limit">GitHub hraðatakmörkum náð, bíddu í nokkrar mínútur og reyndu aftur</string>
@@ -34,7 +34,7 @@
     <string name="unknown">Óþekkt</string>
     <string name="installing">Set upp…</string>
     <string name="installed">Uppsett</string>
-    <string name="patched">Bætt</string>
+    <string name="patched">Breytt</string>
     <string name="root_mount">Root-tenging</string>
     <string name="change_apk">Breyta APK</string>
     <string name="folder">Mappa</string>
@@ -50,8 +50,8 @@
     <string name="enable_adb_button">Virkja ADB</string>
     <string name="drag_to_reorder">Dragðu til að endurraða</string>
     <string name="website">Vefsíða</string>
-    <string name="off">Af</string>
-    <string name="on">Á</string>
+    <string name="off">Slökkt</string>
+    <string name="on">Kveikt</string>
     <string name="browse">Fletta</string>
     <string name="save">Vista</string>
     <string name="select_folder">Veldu möppu</string>
@@ -62,11 +62,11 @@
     <string name="filter_apps_hint">Sía forrit…</string>
     <string name="version">Útgáfa</string>
     <string name="version_label_stable">Stöðug</string>
-    <string name="version_label_prerelease">Forsýnivertugga</string>
+    <string name="version_label_prerelease">Forútgáfa</string>
     <string name="version_label_experimental">Tilraunaútgáfa</string>
     <string name="version_label_latest_stable">Nýjasta stöðuga útgáfa</string>
     <string name="version_label_recommended">Mælt með</string>
-    <string name="version_label_supported">Stuðningur</string>
+    <string name="version_label_supported">Í boði</string>
     <string name="app_info_arch_label">Arkitektúr</string>
     <string name="app_info_min_sdk_label">Lágmarks SDK</string>
     <string name="app_info_extensions_label">.apk  ·  .apkm  ·  .xapk  ·  .apks</string>
@@ -74,11 +74,11 @@
     <string name="form_factor_tv">Sjónvarp</string>
     <string name="form_factor_automotive">Bifreiðar</string>
     <string name="patches_search_hint">Leita í plástrum…</string>
-    <string name="status_patching_completed">Plástrun lokið</string>
-    <string name="status_patching_failed">Plástrun mistókst</string>
-    <string name="status_patching_cancelled">Hætt við plástrun</string>
-    <string name="view_full_logs_button">Skoða alla annála</string>
-    <string name="error_patching_unknown">Plástrun mistókst af óþekktri ástæðu</string>
+    <string name="status_patching_completed">Uppfærsla lokið</string>
+    <string name="status_patching_failed">Uppfærsla mistókst</string>
+    <string name="status_patching_cancelled">Hætt við uppfærslu</string>
+    <string name="view_full_logs_button">Skoða allar annálar</string>
+    <string name="error_patching_unknown">Uppfærsla mistókst af óþekktri ástæðu</string>
     <string name="error_log_label">Villuannáll</string>
     <string name="back">Til baka</string>
     <string name="open">Opna</string>
@@ -109,10 +109,10 @@
     <string name="card_fill_mode_solid_blurb">Einn flatlitur</string>
     <string name="adb_install_on_button">Setja upp á %1$s</string>
     <!-- Patcher Steps -->
-    <string name="patching_step_loading_patches">Hleð inn plástrum</string>
-    <string name="patching_step_merging_split_apk">Sameina split-APK</string>
+    <string name="patching_step_loading_patches">Hleð inn uppfærslur</string>
+    <string name="patching_step_merging_split_apk">Sameina klofnar APK-skrár</string>
     <string name="patching_step_read_apk">Lesa APK-skrá</string>
-    <string name="patching_step_applying_patches">Nota plástra</string>
+    <string name="patching_step_applying_patches">Beiti uppfærslum</string>
     <string name="patching_step_writing_apk">Skrifa plástraða APK-skrá</string>
     <string name="patching_step_signing">Undirrita plástraða APK-skrá</string>
     <string name="patching_task_decoding_dex">Les DEX-skrár</string>
@@ -148,7 +148,7 @@
     <string name="adb_error_run_command">Mistókst að keyra skipun: %1$s</string>
     <string name="adb_error_pm_list_packages">pm list packages mistókst: %1$s</string>
     <string name="adb_status_routing_links">Beini tenglum á %1$s…</string>
-    <string name="adb_status_restoring_links">Endurheimti sjálfgefna tenglameðhöndlun…</string>
+    <string name="adb_status_restoring_links">Er að endurheimta sjálfgefna tenglameðhöndlun…</string>
     <string name="adb_status_disabling_links">Slökkva á tenglum í %1$s…</string>
     <string name="adb_status_enabling_links">Endurvirkja tengla í %1$s…</string>
     <!-- Version Status (ApkInfoCard & Quick Patch) -->
@@ -161,8 +161,8 @@
     <string name="version_status_experimental_detail">Studd, en gæti ekki virkað rétt</string>
     <string name="version_status_unsupported_detail">Ekki opinberlega stutt, líklegast munu plástrarnir mistakast</string>
     <string name="version_status_unsupported">Óstudd útgáfa</string>
-    <string name="version_status_build_unsupported">Gerð ekki studd</string>
-    <string name="version_status_build_unsupported_detail">Þessi útgáfa er studd, en ekki þessi gerð hennar. Náðu í gerð sem plástrarnir miða á</string>
+    <string name="version_status_build_unsupported">Uppsetning ekki studd</string>
+    <string name="version_status_build_unsupported_detail">Þessi útgáfa er studd, en ekki þessi smíði hennar. Sæktu smíði sem uppfærslurnar ná til</string>
     <string name="version_status_build_unsupported_with_code">Breytistillingar krefjast uppbyggingar %1$s</string>
     <!-- Version Warning Dialogs -->
     <string name="version_warning_notice_title">Útgáfutilkynning</string>
@@ -176,25 +176,25 @@
     <string name="home_could_not_resolve_patch_files">Gat ekki fundið plástraskrár</string>
     <string name="home_install_failed">Uppsetning mistókst: %1$s</string>
     <string name="home_uninstall_failed">Fjarlæging mistókst: %1$s</string>
-    <string name="home_no_sources_enabled">Engar plástraheimildir virkar. Bættu við eða virkjaðu heimild á heimaskjánum</string>
+    <string name="home_no_sources_enabled">Engar plástraheimildir eru virkar. Bættu við eða virkjaðu heimild á heimaskjánum</string>
     <string name="home_patch_file_corrupted">Plástraskrá vantar eða er skemmd. Hreinsaðu skyndiminnið og sæktu hana aftur</string>
     <string name="home_validation_file_not_exist">Skráin er ekki til</string>
     <string name="home_validation_not_a_file">Valda atriðið er ekki skrá</string>
-    <string name="home_validation_invalid_extension">Skráin verður að hafa endingu .apk, .apkm, .xapk eða .apks</string>
+    <string name="home_validation_invalid_extension">Skráin verður að hafa skráviðun .apk, .apkm, .xapk eða .apks</string>
     <string name="home_validation_file_too_small">Skráin er of lítil til að vera gild APK</string>
     <string name="home_validation_parse_failed">Ekki var hægt að túlka APK. Skráin gæti verið skemmd eða ekki gild APK</string>
     <!-- Home Screen - ApkInfoCard -->
     <string name="home_apk_info_remove_description">Fjarlægja APK</string>
     <string name="home_apk_info_limited_info_warning">Gat ekki lesið allt manifestið í þessu APK (algengt fyrir split-söfn). Upplýsingar hér að neðan eru nálgun, plástrun ætti samt að virka</string>
     <string name="home_apk_info_unsupported_app_warning">Engir samhæfir plástrar fundust fyrir þetta forrit. Þú getur samt haldið áfram, en plástrun gæti haft engin áhrif</string>
-    <string name="home_apk_info_unsupported_app_simple_warning">Engir samhæfir færingar fundnir fyrir þessa forrit</string>
+    <string name="home_apk_info_unsupported_app_simple_warning">Engir samhæfir færingar fundnir fyrir þessu forriti</string>
     <string name="home_apk_info_build_label">Gerð</string>
     <string name="home_apk_info_size_label">Stærð</string>
     <string name="home_apk_info_value_api">API %1$d</string>
     <string name="home_apk_info_from_label">Frá</string>
     <string name="home_stage_continue">Halda áfram</string>
-    <string name="home_stage_patch">Engar samhæfar breytistillingar fundust fyrir þetta forrit</string>
-    <string name="home_stage_analyzing_title">Greini</string>
+    <string name="home_stage_patch">Uppfærsla</string>
+    <string name="home_stage_analyzing_title">Greinir</string>
     <string name="home_stage_reading_metadata">Les lýsigögn forrits…</string>
     <!-- Home Screen - Dialogs -->
     <string name="home_dialog_forget_button">Gleyma</string>
@@ -205,7 +205,7 @@
     <string name="home_dialog_also_delete_original">Eyða einnig upprunalegri APK skrá</string>
     <string name="home_dialog_uninstall_title">Fjarlægja %1$s?</string>
     <string name="home_dialog_uninstall_message">Þetta fjarlægir %1$s af tengda tækinu. Plástraða APK á diski og saga þín eru geymd nema þú veljir annað hér að neðan</string>
-    <string name="home_dialog_uninstall_also_forget">Fjarlægja einnig úr „Forritin þín“</string>
+    <string name="home_dialog_uninstall_also_forget">Fjarlægja einnig úr Forritunum þínum</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Stjórna heimildum</string>
     <string name="home_header_multi_source_hint">Plástrar frá öllum virkum heimildum eru sameinaðir. Stjórnaðu frá heimildahnappnum hér fyrir ofan</string>
@@ -232,10 +232,10 @@
     <string name="home_sort_name_asc_desc">Stafrófsröð</string>
     <string name="home_sort_name_desc">Nafn (Z–A)</string>
     <string name="home_sort_name_desc_desc">Öfug stafrófsröð</string>
-    <string name="home_sort_updates_first">Plástruppfærslur fyrst</string>
-    <string name="home_sort_updates_first_desc">Forrit með plástruppfærslu fyrst, síðan mælt með</string>
-    <string name="home_sort_recently_patched">Nýlega plástruð</string>
-    <string name="home_sort_recently_patched_desc">Nýlega plástruð fyrst</string>
+    <string name="home_sort_updates_first">Lagfæringauppfærslur fyrst</string>
+    <string name="home_sort_updates_first_desc">Forrit með lagfæringauppfærslur fyrst, síðan mælt með</string>
+    <string name="home_sort_recently_patched">Nýlega uppfærð</string>
+    <string name="home_sort_recently_patched_desc">Nýlega uppfærð fyrst</string>
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Öll forrit</string>
     <string name="home_filter_your_apps">Forritin þín</string>
@@ -248,13 +248,13 @@
     <string name="home_action_repatch">Endurplástra</string>
     <string name="home_action_uninstalling">Fjarlægi…</string>
     <string name="home_detail_source_apk_label">Upprunaleg APK</string>
-    <string name="home_detail_patch_bundle_label">Plástrasafn</string>
+    <string name="home_detail_patch_bundle_label">Uppfærslupakki</string>
     <string name="home_detail_no_sources_enabled">Engar heimildir virkar</string>
     <string name="home_detail_enable_or_add_source">virkjaðu eða bættu við einni hér fyrir neðan</string>
     <string name="home_detail_the_loaded_bundle">hlaðna safnið</string>
     <string name="home_detail_error_download_bundle">Ekki var hægt að sækja %1$s %2$s: %3$s</string>
     <string name="home_detail_downloading_patch">sæki %1$s</string>
-    <string name="home_detail_resolving_patch_files">finna plástraskrár</string>
+    <string name="home_detail_resolving_patch_files">samhæfir uppfærsluskrár</string>
     <string name="home_detail_downloading_percent">Sæki %1$d%</string>
     <string name="home_detail_details_title">Upplýsingar</string>
     <string name="home_detail_output_path_label">Úttaksslóð</string>
@@ -267,14 +267,14 @@
     <string name="home_detail_choose_apk_button">Veldu APK</string>
     <string name="home_detail_select_apk_title">Veldu APK til að plástra</string>
     <string name="home_detail_new_source_button">Ný heimild</string>
-    <string name="home_detail_local_mpp_button">Staðvær .mpp</string>
+    <string name="home_detail_local_mpp_button">Staðbundinn .mpp</string>
     <string name="home_detail_select_patch_bundle_title">Veldu plástrasafn</string>
     <string name="home_detail_latest_available">nýjasta fáanlega</string>
     <string name="home_detail_pinned_badge">Fest</string>
     <string name="home_detail_loading_versions">Hleð inn útgáfur…</string>
     <string name="home_detail_no_other_versions">Engar aðrar útgáfur fáanlegar</string>
     <string name="home_detail_app_version_label">Forritsútgáfa</string>
-    <string name="home_detail_newer_patch_available_note">Nýrri plástur er tiltækur og gæti stutt nýrri útgáfu appsins. Smelltu á Uppfæra til að athuga</string>
+    <string name="home_detail_newer_patch_available_note">Nýrri uppfærsla er tiltæk og gæti stutt nýrri útgáfu appsins. Smelltu á Uppfæra til að athuga</string>
     <string name="home_detail_section_patches_applied">Plástrar notaðir</string>
     <string name="home_detail_section_options">Valkostir</string>
     <string name="home_detail_output_size_label">Úttaksstærð</string>
@@ -283,10 +283,10 @@
     <string name="home_detail_ready_no_repatch">v%1$s tilbúin, engin endurplástrun þarf</string>
     <string name="home_detail_source_disabled">Óvirk</string>
     <string name="home_detail_source_removed">Fjarlægð</string>
-    <string name="home_detail_source_disabled_sub">Uppspretta er afsett í Uppsprettum. Virkja hana til að patcha aftur</string>
-    <string name="home_detail_source_disabled_alternatives_sub">Upprunaleg uppspretta er afsett. Veldu aðra uppsprettu eða virkja hana aftur í Uppsprettum</string>
+    <string name="home_detail_source_disabled_sub">Uppspretta er óvirk í Uppsprettum. Virkja hana til að uppfæra aftur</string>
+    <string name="home_detail_source_disabled_alternatives_sub">Upprunaleg uppspretta er óvirk. Veldu aðra uppsprettu eða virkja hana aftur í Uppsprettum</string>
     <string name="home_detail_no_compatible_source">Engin samhæf uppspretta virk</string>
-    <string name="home_detail_choose_source">Veldu uppsprettu fyrir patch</string>
+    <string name="home_detail_choose_source">Veldu uppsprettu fyrir uppfæra</string>
     <string name="home_advice_unsupported_by_patches">v%1$s er ekki lengur stutt af nýjustu plástrunum</string>
     <string name="home_date_today">í dag</string>
     <string name="home_date_yesterday">í gær</string>
@@ -302,18 +302,18 @@
     <string name="patches_no_releases_found">Engar útgáfur fundust</string>
     <string name="patches_export_options_title">Flytja út options.json</string>
     <string name="patches_latest_badge">Nýjasta</string>
-    <string name="patches_local_patch_file">Staðvær plástraskrá</string>
-    <string name="patches_error_local_file_not_found">Staðvær plástraskrá fannst ekki: %1$s</string>
+    <string name="patches_local_patch_file">Staðbundin plástraskrá</string>
+    <string name="patches_error_local_file_not_found">Staðbundin plástraskrá fannst ekki: %1$s</string>
     <string name="patches_error_failed_to_load_releases">Mistókst að hlaða inn útgáfum</string>
-    <string name="patches_error_failed_to_download_patches">Mistókst að sækja plástra</string>
-    <string name="patches_error_failed_to_export_options">Mistókst að flytja út valkosti: %1$s</string>
+    <string name="patches_error_failed_to_download_patches">Mistókst að sækja uppfæra</string>
+    <string name="patches_error_failed_to_export_options">Útflutningur á valkostum mistókst: %1$s</string>
     <!-- Patch Selection Screen -->
-    <string name="patch_selection_error_title">Villa við að hlaða inn plástrum</string>
-    <string name="patch_selection_title">Veldu plástra</string>
+    <string name="patch_selection_error_title">Villa við að hlaða inn uppfærslum</string>
+    <string name="patch_selection_title">Veldu uppfærslur</string>
     <string name="patch_selection_cmd_preview">Forskoðun skipunar</string>
     <string name="patch_selection_root_mode_description">Root-tengingarstilling</string>
     <string name="patch_selection_lock_unavailable">Óaðgengilegt fyrir root-tengingu</string>
-    <string name="patch_selection_continue_on_error_tooltip">Halda áfram plástrun jafnvel þótt plástur mistakist</string>
+    <string name="patch_selection_continue_on_error_tooltip">Halda áfram að uppfæra jafnvel þótt uppfærsla mistakist</string>
     <string name="patch_selection_continue_on_error_description">Halda áfram þrátt fyrir villu</string>
     <string name="patch_selection_no_patches_found">Engir plástrar fundust</string>
     <string name="patch_selection_no_source_patches_for_app">Engin af virkum heimildum þínum er með plástra fyrir þetta forrit</string>
@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Verðu stuðningsmaður</string>
     <string name="people_more">Og %1$s fleiri</string>
     <string name="people_unavailable">Gat ekki hlaðið listanum</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Nýjasta útgáfa</string>
     <string name="changelog_badge_prerelease">Forsýn</string>

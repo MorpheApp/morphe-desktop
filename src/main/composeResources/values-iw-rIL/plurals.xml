@@ -125,4 +125,5 @@
         <item quantity="two">%1$d נבחרו</item>
         <item quantity="other">%1$d נבחרים</item>
     </plurals>
+    <!-- Commits of a contributor in the period shown, the number already formatted -->
 </resources>

@@ -1023,6 +1023,7 @@
     <string name="supporters_become">Bibe piştgir</string>
     <string name="people_more">Û %1$s din</string>
     <string name="people_unavailable">Lîste nehat barkirin</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Herî dawî</string>
     <string name="changelog_badge_prerelease">Berî berbelavkirinê</string>

@@ -5,6 +5,12 @@
 
 package app.morphe.gui.ui.components
 
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector2D
 import androidx.compose.animation.core.Spring
@@ -18,6 +24,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.draw.clip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -54,6 +67,7 @@ import app.morphe.gui.ui.components.sources.SourceCardModel
 import app.morphe.gui.ui.components.sources.resolveIssuesUrl
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.SourceDetails
 import app.morphe.gui.util.openInFolder
 import app.morphe.morphe_desktop.generated.resources.*
@@ -67,13 +81,14 @@ import org.koin.compose.koinInject
 fun SourcesPage(
     sources: List<PatchSource>,
     onToggleEnabled: (id: String, enabled: Boolean) -> Unit,
-    onAdd: (PatchSource) -> Unit,
-    onEdit: (PatchSource) -> Unit,
+    onAdd: (source: PatchSource, position: Int) -> Unit,
+    onEdit: (source: PatchSource, orderedIds: List<String>?) -> Unit,
     onRemove: (id: String) -> Unit,
     onChannelChange: (source: PatchSource, preRelease: Boolean) -> Unit,
     onFollowLatest: (PatchSource) -> Unit,
     onOpenPatches: ((sourceId: String) -> Unit)? = null,
     onRefresh: () -> Unit = {},
+    onRefreshSource: (id: String) -> Unit = {},
     onReorder: (orderedIds: List<String>) -> Unit = {},
     enabled: Boolean = true,
     sourceVersions: Map<String, String?> = emptyMap(),
@@ -95,6 +110,7 @@ fun SourcesPage(
     var removingSource by remember { mutableStateOf<PatchSource?>(null) }
     var confirmingPrerelease by remember { mutableStateOf<PatchSource?>(null) }
     var trustingSourceId by remember { mutableStateOf<String?>(null) }
+    var flashId by remember { mutableStateOf<String?>(null) }
 
     val sourcesById = remember(sources) { sources.associateBy { it.id } }
     var workingOrder by remember { mutableStateOf(sources.map { it.id }) }
@@ -133,11 +149,26 @@ fun SourcesPage(
                 )
                 Spacer(Modifier.height(22.dp))
 
+                DeveloperMppExclusionsSection(enabled = enabled)
+
                 SourceGrid(minCellWidth = 340.dp, gap = 16.dp) {
                     ordered.forEachIndexed { index, source ->
                         key(source.id) {
                             val id = source.id
                             val isDragging = draggingId == id
+                            val bringIntoView = remember { BringIntoViewRequester() }
+                            val flash = remember { Animatable(0f) }
+                            LaunchedEffect(flashId) {
+                                if (flashId != id) return@LaunchedEffect
+                                bringIntoView.bringIntoView()
+                                repeat(2) {
+                                    flash.animateTo(1f, tween(180))
+                                    flash.animateTo(0f, tween(420))
+                                }
+                                flashId = null
+                            }
+                            val flashColor = MorpheTheme.colors.primary
+                            val flashShape = MorpheTheme.shapes.large
                             val model = SourceCardModel(
                                 source = source,
                                 position = index + 1,
@@ -162,6 +193,7 @@ fun SourcesPage(
                                 onReportIssue = issuesUrl?.let { url -> { runCatching { uriHandler.openUri(url) } } },
                                 onFollowLatest = { onFollowLatest(source) },
                                 onRetry = onRefresh,
+                                onRefresh = { onRefreshSource(id) },
                                 onReviewSigner = { trustingSourceId = id },
                                 onShowInFolder = {
                                     openInFolder(source.filePath?.takeIf { source.type == PatchSourceType.LOCAL }?.let(::File))
@@ -173,6 +205,17 @@ fun SourcesPage(
                                 enabled = enabled,
                                 isDragging = isDragging,
                                 modifier = Modifier
+                                    .bringIntoViewRequester(bringIntoView)
+                                    .drawWithContent {
+                                        drawContent()
+                                        if (flash.value > 0f) {
+                                            drawOutline(
+                                                outline = flashShape.createOutline(size, layoutDirection, this),
+                                                color = flashColor.copy(alpha = flash.value),
+                                                style = Stroke(width = 2.dp.toPx()),
+                                            )
+                                        }
+                                    }
                                     .onGloballyPositioned { slots[id] = Rect(it.positionInParent(), it.size.toSize()) }
                                     .pointerInput(id, canReorder) {
                                         if (!canReorder) return@pointerInput
@@ -221,8 +264,6 @@ fun SourcesPage(
                         }
                     }
                 }
-
-                DeveloperMppExclusionsSection(enabled = enabled)
             }
         }
 
@@ -235,23 +276,41 @@ fun SourcesPage(
         }
     }
 
-    if (showAddDialog) {
-        AddPatchSourceDialog(
-            onDismiss = { showAddDialog = false },
-            onAdd = {
-                onAdd(it)
-                showAddDialog = false
+    if (showAddDialog || editingSource != null) {
+        val editing = editingSource
+        val close = { showAddDialog = false; editingSource = null }
+        PatchSourceDialog(
+            sources = ordered,
+            editing = editing,
+            sourceVersions = sourceVersions,
+            onDismiss = close,
+            onSubmit = { source, position ->
+                if (editing == null) {
+                    onAdd(source, position)
+                } else {
+                    val ids = ordered.map { it.id }
+                    val from = ids.indexOf(editing.id)
+                    val reordered = if (from >= 0 && from != position - 1) {
+                        ids.toMutableList().apply { removeAt(from); add((position - 1).coerceIn(0, size), editing.id) }
+                    } else {
+                        null
+                    }
+                    onEdit(source, reordered)
+                }
+                close()
             },
-        )
-    }
-
-    editingSource?.let { src ->
-        EditPatchSourceDialog(
-            source = src,
-            onDismiss = { editingSource = null },
-            onSave = {
-                onEdit(it)
-                editingSource = null
+            onShowExisting = { existing ->
+                close()
+                flashId = existing.id
+            },
+            onSwitchExisting = { existing, preRelease ->
+                close()
+                onChannelChange(existing, preRelease)
+                flashId = existing.id
+            },
+            onRemove = { src ->
+                close()
+                removingSource = src
             },
         )
     }
@@ -439,30 +498,49 @@ private fun DeveloperMppExclusionsSection(enabled: Boolean) {
     val currentConfig = config ?: return
     if (!currentConfig.developerOptions) return
 
-    Column(
-        modifier = Modifier.padding(top = 32.dp).widthIn(max = 560.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+    val scheme = MaterialTheme.colorScheme
+    val shape = MorpheTheme.shapes.large
+    Row(
+        modifier = Modifier
+            .padding(bottom = 16.dp)
+            .fillMaxWidth()
+            .clip(shape)
+            .background(scheme.surfaceContainer)
+            .outlineBorder(scheme.outlineVariant.copy(alpha = 0.6f), shape)
+            .padding(horizontal = 18.dp, vertical = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(24.dp),
     ) {
-        Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)))
-        Spacer(Modifier.height(4.dp))
-        Text(
-            text = stringResource(Res.string.source_sheet_ignored_mpp_title),
-            style = MorpheTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-            color = MaterialTheme.colorScheme.onSurface,
-        )
+        Column(
+            modifier = Modifier.weight(0.45f),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                text = stringResource(Res.string.source_sheet_ignored_mpp_title),
+                style = MorpheTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = scheme.onSurface,
+            )
+            Text(
+                text = stringResource(Res.string.source_sheet_ignored_mpp_hint),
+                style = MorpheTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 17.sp),
+                color = scheme.onSurfaceVariant,
+            )
+        }
         ExcludedPatternsEditor(
             patterns = currentConfig.excludedMppPatterns,
             onChange = { next -> scope.launch { engineConfigRepository.setExcludedMppPatterns(next) } },
             enabled = enabled,
+            modifier = Modifier.weight(0.55f),
         )
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ExcludedPatternsEditor(
     patterns: List<String>,
     onChange: (List<String>) -> Unit,
     enabled: Boolean,
+    modifier: Modifier = Modifier,
 ) {
     var draft by remember { mutableStateOf("") }
 
@@ -474,18 +552,20 @@ private fun ExcludedPatternsEditor(
         draft = ""
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            text = stringResource(Res.string.source_sheet_ignored_mpp_hint),
-            style = MorpheTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         SlimTextField(
             value = draft,
             onValueChange = { draft = it },
             placeholder = stringResource(Res.string.source_sheet_ignored_mpp_placeholder),
             enabled = enabled,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().onPreviewKeyEvent { event ->
+                if (event.type == KeyEventType.KeyDown && (event.key == Key.Enter || event.key == Key.NumPadEnter)) {
+                    commitDraft()
+                    true
+                } else {
+                    false
+                }
+            },
             trailing = {
                 MorpheIconButton(
                     icon = MorpheIcons.Add,
@@ -499,26 +579,28 @@ private fun ExcludedPatternsEditor(
                 )
             },
         )
-        patterns.forEach { pat ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+        if (patterns.isNotEmpty()) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Text(
-                    text = pat,
-                    style = MorpheTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f),
-                )
-                MorpheIconButton(
-                    icon = MorpheIcons.Close,
-                    contentDescription = stringResource(Res.string.source_sheet_remove_pattern_description),
-                    onClick = { onChange(patterns.filterNot { it == pat }) },
-                    enabled = enabled,
-                    size = MorpheIconButtonSize.COMPACT,
-                    variant = MorpheIconButtonVariant.GHOST,
-                )
+                val removeDescription = stringResource(Res.string.source_sheet_remove_pattern_description)
+                patterns.forEach { pat ->
+                    MorpheChoiceChip(
+                        text = pat,
+                        dense = true,
+                        enabled = enabled,
+                        trailingContent = {
+                            Icon(
+                                MorpheIcons.Close,
+                                contentDescription = removeDescription,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(13.dp),
+                            )
+                        },
+                        onClick = { onChange(patterns.filterNot { it == pat }) },
+                    )
+                }
             }
         }
     }
