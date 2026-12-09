@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Alle programme</string>
     <string name="home_filter_your_apps">Jou programme</string>
+    <string name="home_filter_pin_tooltip">Maak Tuisblad oop op hierdie tab</string>
+    <string name="home_filter_pinned_tooltip">Tuisblad maak oop op hierdie tab</string>
+    <string name="home_filter_pin_description">Maak Tuisblad oop op %1$s</string>
     <string name="home_banner_view">Kyk</string>
     <string name="home_your_apps_install_ready">Gereed vir installasie</string>
     <string name="home_action_install_to_device">Installeer op toestel</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">'n GitHub PAT word benodig om trekversoek-bronne af te laai</string>
     <string name="source_error_pr_no_artifact">Geen artefakte vir die trekversoek gevind nie</string>
     <string name="source_error_patcher_incompatible">Hierdie bron is gebou vir patcher %1$s, maar Morphe %2$s sluit patcher %3$s in. Opdateer Morphe om dit te gebruik</string>
+    <string name="source_error_bundle_linkage">Hierdie bron werk nie met Morphe %1$s nie: dit kon nie %2$s laai nie. Die outeur moet dit moontlik opdateer</string>
     <string name="version_label_local">Plaaslik</string>
     <string name="add_source">Voeg bron by</string>
     <string name="source_sheet_title">Patch-bronne</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Sleep oorspronge om prioriteit te stel. Laer nommers kry prioriteit wanneer twee oorspronge dieselfde regstelling insluit</string>
     <string name="sources_page_reloading">Herlaai oorspronge…</string>
     <string name="source_card_version">Weergawe</string>
+    <string name="source_card_refresh_tooltip">Gaan weer na</string>
+    <string name="source_card_refresh_description">Gaan %1$s weer na</string>
     <string name="source_card_pull_request">Trekversoek</string>
     <string name="source_card_pinned">Vasgesteek</string>
     <string name="source_card_pinned_tip">Vasgesteek in alle weergawes</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">Kies .mpp-lêer</string>
     <string name="patch_source_dialog_picker_select_folder">Kies 'n vouer (die nuutste .mpp word gebruik)</string>
     <string name="patch_source_dialog_folder_hint">Kies 'n vouer om altyd die nuutste .mpp daarin te laai - handig wanneer jy patches herbou</string>
+    <string name="patch_source_dialog_crumb">Bronne</string>
+    <string name="patch_source_dialog_crumb_new">nuut</string>
+    <string name="patch_source_dialog_field_placeholder">Plak 'n skakel, of eienaar/repo</string>
+    <string name="patch_source_dialog_paste">Plak</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Trekversoek</string>
+    <string name="patch_source_dialog_kind_json">JSON-bundel</string>
+    <string name="patch_source_dialog_kind_file">.mpp-lêer</string>
+    <string name="patch_source_dialog_via_deep_link">Van 'n Morphe-skakel</string>
+    <string name="patch_source_dialog_via_bare">eienaar/repo, gelees as GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">dev-tak, begin by Pre-vrystelling</string>
+    <string name="patch_source_dialog_via_main_branch">hooftak, begin by Stabiel</string>
+    <string name="patch_source_dialog_via_release">Vrystelling %1$s skakel, voeg die hele repo by en volg die nuutste vrystelling</string>
+    <string name="patch_source_dialog_via_dev_bundle">Bundellêer op dev, begin by Pre-vrystelling</string>
+    <string name="patch_source_dialog_via_main_bundle">Bundellêer op hoof</string>
+    <string name="patch_source_dialog_via_other_bundle">Bundellêer op %1$s, laai altyd hierdie tak</string>
+    <string name="patch_source_dialog_priority_tooltip">Prioriteit. Tik 'n nommer of gebruik ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Skuif op</string>
+    <string name="patch_source_dialog_priority_down">Skuif af</string>
+    <string name="patch_source_dialog_move_to">Skuif na #%1$d, voor %2$s</string>
+    <string name="patch_source_dialog_new_tag">Nuwe</string>
+    <string name="patch_source_dialog_prerelease_warning">Voorafgaande vrystellingsboue kan onstabil be wees of regstellings breek</string>
+    <string name="patch_source_dialog_no_mpp">Geen .mpp gevind nie</string>
+    <string name="patch_source_dialog_no_releases">Nog geen vrystellings nie</string>
+    <string name="patch_source_dialog_unreachable">Kon dit nie bereik nie</string>
+    <string name="patch_source_dialog_ghost_hint">Plak 'n skakel of laat 'n .mpp val</string>
+    <string name="patch_source_dialog_already_added">Reeds in jou bronne</string>
+    <string name="patch_source_dialog_position_of">#%1$d van %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Dieselfde depot as hierdie bron, so om dit weer by te voeg sal niks doen nie</string>
+    <string name="patch_source_dialog_duplicate_channel">Dieselfde depot, tans op %1$s. Jy kan eerder die kanaal daarvan verander</string>
+    <string name="patch_source_dialog_show">Wys #%1$d</string>
+    <string name="patch_source_dialog_switch">Skakel #%1$d na %2$s</string>
+    <string name="patch_source_dialog_pr_of">'n Trekversoek van %1$s (#%2$d). Waar beide dieselfde kolleksie het, wen die een wat hoër in die lys is</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB af</string>
     <string name="device_indicator_checking">Besig om na te gaan…</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">Word 'n ondersteuner</string>
     <string name="people_more">En %1$s meer</string>
     <string name="people_unavailable">Kon nie die lys laai nie</string>
+    <string name="contributor_profile">GitHub-profiel</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Nuutste</string>
     <string name="changelog_badge_prerelease">Voor-vrystelling</string>

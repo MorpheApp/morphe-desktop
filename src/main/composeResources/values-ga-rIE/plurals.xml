@@ -176,4 +176,11 @@
         <item quantity="other">%1$d roghnaithe</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%1$s tiomantas</item>
+        <item quantity="two">+%1$s tiomantais</item>
+        <item quantity="few">+%1$s tiomantais</item>
+        <item quantity="many">+%1$s tiomantais</item>
+        <item quantity="other">+%1$s tiomantais</item>
+    </plurals>
 </resources>

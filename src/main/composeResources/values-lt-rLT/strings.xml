@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Visos programos</string>
     <string name="home_filter_your_apps">Jūsų programėlės</string>
+    <string name="home_filter_pin_tooltip">Atidaryti „Pagrindinį“ šioje skirtyje</string>
+    <string name="home_filter_pinned_tooltip">„Pagrindinis“ atidaromas šioje skirtyje</string>
+    <string name="home_filter_pin_description">Atidaryti „Pagrindinį“ %1$s</string>
     <string name="home_banner_view">Peržiūrėti</string>
     <string name="home_your_apps_install_ready">Paruošta diegti</string>
     <string name="home_action_install_to_device">Įdiegti į įrenginį</string>
@@ -611,6 +614,7 @@
     <string name="source_error_github_pat_required">Norint atsisiųsti pull request šaltinius, reikalingas GitHub PAT</string>
     <string name="source_error_pr_no_artifact">Nerasta pull request artefaktų</string>
     <string name="source_error_patcher_incompatible">Šis šaltinis sukurtas pataisikliu %1$s, tačiau Morphe %2$s apima pataisiklį %3$s. Atnaujinkite Morphe, kad galėtumėte juo naudotis</string>
+    <string name="source_error_bundle_linkage">Šis šaltinis neveikia su "Morphe %1$s": nepavyko užkrauti %2$s. Galbūt autorius turėtų jį atnaujinti</string>
     <string name="version_label_local">Vietinis</string>
     <string name="add_source">Pridėti šaltinį</string>
     <string name="source_sheet_title">Pataisų šaltiniai</string>
@@ -628,6 +632,8 @@
     <string name="sources_page_priority_hint">Vilkyti šaltinius, kad nustatytumėte prioritetą. Mažesni skaičiai turi prioritetą, kai du šaltiniai turi tą pačią pataisą</string>
     <string name="sources_page_reloading">Šaltiniai perkraunami…</string>
     <string name="source_card_version">Versija</string>
+    <string name="source_card_refresh_tooltip">Patikrinti dar kartą</string>
+    <string name="source_card_refresh_description">Patikrinti %1$s dar kartą</string>
     <string name="source_card_pull_request">Pull užklausa</string>
     <string name="source_card_pinned">Kylutais</string>
     <string name="source_card_pinned_tip">Kylutais visose versijose</string>
@@ -743,6 +749,9 @@
     <string name="patch_source_dialog_picker_select_file">Pasirinkite .mpp failą</string>
     <string name="patch_source_dialog_picker_select_folder">Pasirinkite aplanką (naudojamas naujausias .mpp failas)</string>
     <string name="patch_source_dialog_folder_hint">Pasirinkite aplanką, kad visada būtų įkeliamas naujausias jame esantis .mpp failas - patogu, kai perkuriate pataisas</string>
+    <string name="patch_source_dialog_crumb">Šaltinių</string>
+    <string name="patch_source_dialog_crumb_new">nauja</string>
+    <string name="patch_source_dialog_new_tag">Nauja</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB išjungtas</string>
     <string name="device_indicator_checking">Tikrinama…</string>
@@ -1021,7 +1030,9 @@
     <string name="supporters_become">Tapkite rėmėju</string>
     <string name="people_more">Ir dar %1$s</string>
     <string name="people_unavailable">Nepavyko įkrauti sąrašo</string>
+    <string name="contributor_profile">GitHub profilis</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Naujausia</string>
     <string name="changelog_badge_prerelease">Išankstinio išleidimo versija</string>

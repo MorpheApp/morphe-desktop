@@ -245,6 +245,9 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Todas las aplicaciones</string>
     <string name="home_filter_your_apps">Tus aplicaciones</string>
+    <string name="home_filter_pin_tooltip">Abrir Inicio en esta pestaña</string>
+    <string name="home_filter_pinned_tooltip">Inicio se abre en esta pestaña</string>
+    <string name="home_filter_pin_description">Abrir Inicio en %1$s</string>
     <string name="home_banner_view">Ver</string>
     <string name="home_your_apps_install_ready">Lista para instalar</string>
     <string name="home_action_install_to_device">Instalar en el dispositivo</string>
@@ -619,6 +622,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="source_error_github_pat_required">Se requiere un PAT de GitHub para descargar fuentes de pull request</string>
     <string name="source_error_pr_no_artifact">No se encontraron artefactos para la pull request</string>
     <string name="source_error_patcher_incompatible">Esta fuente está creada para el parcheador %1$s, pero Morphe %2$s incluye el parcheador %3$s. Actualiza Morphe para usarlo</string>
+    <string name="source_error_bundle_linkage">Esta fuente no funciona con Morphe %1$s: no se pudo cargar %2$s. Es posible que el autor deba actualizarla</string>
     <string name="version_label_local">Local</string>
     <string name="add_source">Añadir fuente</string>
     <string name="source_sheet_title">Fuentes de parches</string>
@@ -636,6 +640,8 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="sources_page_priority_hint">Arrastra las fuentes para establecer la prioridad. Los números más bajos tienen prioridad cuando dos fuentes incluyen el mismo parche</string>
     <string name="sources_page_reloading">Recargando fuentes…</string>
     <string name="source_card_version">Versión</string>
+    <string name="source_card_refresh_tooltip">Volver a comprobar</string>
+    <string name="source_card_refresh_description">Volver a comprobar %1$s</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Fijada</string>
     <string name="source_card_pinned_tip">Fijado en todas las versiones</string>
@@ -751,6 +757,41 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="patch_source_dialog_picker_select_file">Seleccionar archivo .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Selecciona una carpeta (se usará el .mpp más reciente)</string>
     <string name="patch_source_dialog_folder_hint">Elige una carpeta para cargar siempre el .mpp más reciente que contenga; útil al reconstruir parches</string>
+    <string name="patch_source_dialog_crumb">Fuentes</string>
+    <string name="patch_source_dialog_crumb_new">nueva</string>
+    <string name="patch_source_dialog_field_placeholder">Pega un enlace, o dueño/repo</string>
+    <string name="patch_source_dialog_paste">Pegar</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull request</string>
+    <string name="patch_source_dialog_kind_json">Paquete JSON</string>
+    <string name="patch_source_dialog_kind_file">Archivo .mpp</string>
+    <string name="patch_source_dialog_via_deep_link">Desde un enlace de Morphe</string>
+    <string name="patch_source_dialog_via_bare">dueño/repo, leído como GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">rama dev, comienza en Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">rama main, comienza en Stable</string>
+    <string name="patch_source_dialog_via_release">Enlace de versión %1$s, añade todo el repo y sigue su última versión</string>
+    <string name="patch_source_dialog_via_dev_bundle">Archivo de paquete en dev, comienza en Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">Archivo bundle en main</string>
+    <string name="patch_source_dialog_via_other_bundle">Archivo bundle en %1$s, siempre carga esta rama</string>
+    <string name="patch_source_dialog_priority_tooltip">Prioridad. Escribe un número o usa ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Subir</string>
+    <string name="patch_source_dialog_priority_down">Bajar</string>
+    <string name="patch_source_dialog_move_to">Mover a #%1$d, antes de %2$s</string>
+    <string name="patch_source_dialog_new_tag">Nueva</string>
+    <string name="patch_source_dialog_prerelease_warning">Las versiones preliminares pueden ser inestables o romper el parcheo</string>
+    <string name="patch_source_dialog_no_mpp">No se encontró ningún .mpp</string>
+    <string name="patch_source_dialog_no_releases">Aún no hay versiones</string>
+    <string name="patch_source_dialog_unreachable">No se pudo acceder</string>
+    <string name="patch_source_dialog_ghost_hint">Pega un enlace o arrastra un .mpp</string>
+    <string name="patch_source_dialog_already_added">Ya está en tus fuentes</string>
+    <string name="patch_source_dialog_position_of">#%1$d de %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Mismo repositorio que esta fuente, por lo que añadirlo de nuevo no serviría de nada</string>
+    <string name="patch_source_dialog_duplicate_channel">Mismo repositorio, actualmente en %1$s. Puedes cambiar su canal en su lugar</string>
+    <string name="patch_source_dialog_show">Mostrar #%1$d</string>
+    <string name="patch_source_dialog_switch">Cambiar #%1$d a %2$s</string>
+    <string name="patch_source_dialog_pr_of">Una solicitud de extracción de %1$s (#%2$d). Cuando ambos tengan el mismo parche, prevalecerá el que esté más arriba en la lista</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB desactivado</string>
     <string name="device_indicator_checking">Comprobando…</string>
@@ -1029,7 +1070,9 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="supporters_become">Convertirse en patrocinador</string>
     <string name="people_more">Y %1$s más</string>
     <string name="people_unavailable">No se ha podido cargar la lista</string>
+    <string name="contributor_profile">Perfil de GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Última</string>
     <string name="changelog_badge_prerelease">Prelanzamiento</string>

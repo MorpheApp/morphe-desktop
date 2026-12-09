@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">सभी ऐप्स</string>
     <string name="home_filter_your_apps">आपके ऐप्स</string>
+    <string name="home_filter_pin_tooltip">इस टैब पर होम खोलें</string>
+    <string name="home_filter_pinned_tooltip">होम इस टैब पर खुलता है</string>
+    <string name="home_filter_pin_description">%1$s पर होम खोलें</string>
     <string name="home_banner_view">देखें</string>
     <string name="home_your_apps_install_ready">इंस्टॉल के लिए तैयार</string>
     <string name="home_action_install_to_device">डिवाइस पर इंस्टॉल करें</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">पुल रिक्वेस्ट के स्रोत डाउनलोड करने के लिए GitHub PAT आवश्यक है</string>
     <string name="source_error_pr_no_artifact">पुल रिक्वेस्ट के लिए कोई आर्टिफैक्ट नहीं मिला</string>
     <string name="source_error_patcher_incompatible">यह स्रोत पैचर %1$s के लिए बनाया गया है, लेकिन Morphe %2$s में पैचर %3$s शामिल है। इसे उपयोग करने के लिए Morphe अपडेट करें</string>
+    <string name="source_error_bundle_linkage">यह स्रोत Morphe %1$s के साथ काम नहीं करता है: यह %2$s को लोड नहीं कर सका। इसके लेखक को इसे अपडेट करने की आवश्यकता हो सकती है</string>
     <string name="version_label_local">स्थानीय</string>
     <string name="add_source">स्रोत जोड़ें</string>
     <string name="source_sheet_title">पैच स्रोत</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">प्राथमिकता सेट करने के लिए सोर्स को ड्रैग करें। जब दो सोर्स में एक ही पैच शामिल हो, तो कम नंबर वाली प्राथमिकता ली जाती है</string>
     <string name="sources_page_reloading">सोर्स रीलोड हो रहे हैं…</string>
     <string name="source_card_version">संस्करण</string>
+    <string name="source_card_refresh_tooltip">फिर से जांचें</string>
+    <string name="source_card_refresh_description">%1$s को फिर से जांचें</string>
     <string name="source_card_pull_request">पुल रिक्वेस्ट</string>
     <string name="source_card_pinned">पिन किया गया</string>
     <string name="source_card_pinned_tip">सभी वर्ज़न में पिन किया गया</string>
@@ -745,6 +751,8 @@
     <string name="patch_source_dialog_picker_select_file">.mpp फ़ाइल चुनें</string>
     <string name="patch_source_dialog_picker_select_folder">एक फ़ोल्डर चुनें (नवीनतम .mpp उपयोग होता है)</string>
     <string name="patch_source_dialog_folder_hint">एक फ़ोल्डर चुनें ताकि उसके अंदर हमेशा नवीनतम .mpp लोड हो - पैच पुनर्निर्माण करते समय उपयोगी</string>
+    <string name="patch_source_dialog_crumb">स्रोत</string>
+    <string name="patch_source_dialog_paste">पेस्ट करें</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB बंद</string>
     <string name="device_indicator_checking">जाँच हो रही है…</string>
@@ -1023,7 +1031,9 @@
     <string name="supporters_become">समर्थक बनें</string>
     <string name="people_more">और %1$s और</string>
     <string name="people_unavailable">सूची लोड नहीं की जा सकी</string>
+    <string name="contributor_profile">GitHub प्रोफ़ाइल</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">नवीनतम</string>
     <string name="changelog_badge_prerelease">प्री-रिलीज़</string>

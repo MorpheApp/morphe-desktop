@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Alla appar</string>
     <string name="home_filter_your_apps">Dina appar</string>
+    <string name="home_filter_pin_tooltip">Öppna Hem på den här fliken</string>
+    <string name="home_filter_pinned_tooltip">Hem öppnas på den här fliken</string>
+    <string name="home_filter_pin_description">Öppna Hem på %1$s</string>
     <string name="home_banner_view">Visa</string>
     <string name="home_your_apps_install_ready">Redo att installera</string>
     <string name="home_action_install_to_device">Installera på enhet</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">En GitHub-PAT krävs för att ladda ner källkoden från pull requesten.</string>
     <string name="source_error_pr_no_artifact">Inga artefakter hittades för pull requesten.</string>
     <string name="source_error_patcher_incompatible">Den här källan är avsedd för modifieringsverktyg %1$s, men i Morphe %2$s ingår modifieringsverktyg %3$s. Uppdatera Morphe om du vill använda den</string>
+    <string name="source_error_bundle_linkage">Den här källan fungerar inte med Morphe %1$s: den kunde inte ladda %2$s. Författaren kan behöva uppdatera den</string>
     <string name="version_label_local">Lokal</string>
     <string name="add_source">Lägg till källa</string>
     <string name="source_sheet_title">Tilläggskällor</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Dra källor för att ange prioritet. Lägre nummer prioriteras när två källor innehåller samma patch</string>
     <string name="sources_page_reloading">Laddar om källor…</string>
     <string name="source_card_version">Version</string>
+    <string name="source_card_refresh_tooltip">Kontrollera igen</string>
+    <string name="source_card_refresh_description">Kontrollera %1$s igen</string>
     <string name="source_card_pull_request">Pull-begäran</string>
     <string name="source_card_pinned">Fastnålad</string>
     <string name="source_card_pinned_tip">Fastnålad i alla versioner</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">Välj .mpp-fil</string>
     <string name="patch_source_dialog_picker_select_folder">Välj en mapp (senaste .mpp används)</string>
     <string name="patch_source_dialog_folder_hint">Välj en mapp för att alltid läsa in den senaste .mpp-filen i den - praktiskt när du bygger om patchar</string>
+    <string name="patch_source_dialog_crumb">Källor</string>
+    <string name="patch_source_dialog_crumb_new">nytt</string>
+    <string name="patch_source_dialog_field_placeholder">Klistra in en länk, eller ägare/repo</string>
+    <string name="patch_source_dialog_paste">Klistra in</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull-begäran</string>
+    <string name="patch_source_dialog_kind_json">JSON-paket</string>
+    <string name="patch_source_dialog_kind_file">.mpp-fil</string>
+    <string name="patch_source_dialog_via_deep_link">Från en Morphe-länk</string>
+    <string name="patch_source_dialog_via_bare">ägare/repo, läses som GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">dev-gren, startar på Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">huvudgren, startar på Stable</string>
+    <string name="patch_source_dialog_via_release">Release %1$s-länk, lägger till hela repon och följer dess senaste release</string>
+    <string name="patch_source_dialog_via_dev_bundle">Bundle-fil på dev, startar på Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">Bundle-fil på main</string>
+    <string name="patch_source_dialog_via_other_bundle">Bundle-fil på %1$s, laddar alltid denna gren</string>
+    <string name="patch_source_dialog_priority_tooltip">Prioritet. Skriv ett nummer eller använd ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Flytta uppåt</string>
+    <string name="patch_source_dialog_priority_down">Flytta nedåt</string>
+    <string name="patch_source_dialog_move_to">Flytta till #%1$d, före %2$s</string>
+    <string name="patch_source_dialog_new_tag">Nytt</string>
+    <string name="patch_source_dialog_prerelease_warning">Pre-release-byggen kan vara instabila eller störa patchning</string>
+    <string name="patch_source_dialog_no_mpp">Ingen .mpp hittades</string>
+    <string name="patch_source_dialog_no_releases">Inga versioner än</string>
+    <string name="patch_source_dialog_unreachable">Kunde inte nå den</string>
+    <string name="patch_source_dialog_ghost_hint">Klistra in en länk eller släpp en .mpp</string>
+    <string name="patch_source_dialog_already_added">Redan i dina källor</string>
+    <string name="patch_source_dialog_position_of">#%1$d av %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Samma arkiv som denna källa, så att lägga till den igen skulle inte göra något</string>
+    <string name="patch_source_dialog_duplicate_channel">Samma arkiv, för närvarande på %1$s. Du kan byta dess kanal istället</string>
+    <string name="patch_source_dialog_show">Visa #%1$d</string>
+    <string name="patch_source_dialog_switch">Byt #%1$d till %2$s</string>
+    <string name="patch_source_dialog_pr_of">En pull request från %1$s (#%2$d). Där båda har samma patch vinner den som ligger högst i listan</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB av</string>
     <string name="device_indicator_checking">Kontrollerar…</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">Bli en supporter</string>
     <string name="people_more">Och %1$s till</string>
     <string name="people_unavailable">Kunde inte ladda listan</string>
+    <string name="contributor_profile">GitHub-profil</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Senaste</string>
     <string name="changelog_badge_prerelease">Förhandsversion</string>

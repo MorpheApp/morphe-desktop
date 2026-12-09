@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">ყველა აპლიკაცია</string>
     <string name="home_filter_your_apps">თქვენი აპლიკაციები</string>
+    <string name="home_filter_pin_tooltip">გახსენით მთავარი ამ ჩანართში</string>
+    <string name="home_filter_pinned_tooltip">მთავარი იხსნება ამ ჩანართში</string>
+    <string name="home_filter_pin_description">გახსენით მთავარი %1$s-ზე</string>
     <string name="home_banner_view">ნახვა</string>
     <string name="home_your_apps_install_ready">ინსტალაცია მზადაა</string>
     <string name="home_action_install_to_device">ინსტალაცია მოწყობილობაზე</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Pull request-ის წყაროების ჩამოსატვირთად საჭიროა GitHub PAT</string>
     <string name="source_error_pr_no_artifact">Pull request-ისთვის არტიფაქტები ვერ მოიძებნა</string>
     <string name="source_error_patcher_incompatible">ეს წყარო შექმნილია პატჩერის %1$s-ისთვის, მაგრამ Morphe %2$s მოიცავს პატჩერს %3$s. განაახლეთ Morphe მისი გამოსაყენებლად</string>
+    <string name="source_error_bundle_linkage">ეს წყარო არ მუშაობს Morphe %1$s-თან: ვერ მოხერხდა %2$s-ის ჩატვირთვა. შესაძლოა, ავტორმა მისი განახლება მოი სურვეს</string>
     <string name="version_label_local">ლოკალური</string>
     <string name="add_source">წყაროს დამატება</string>
     <string name="source_sheet_title">პატჩების წყაროები</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">გადაიტანეთ წყაროები პრიორიტეტის განსასაზღვრად. როდესაც ორი წყარო შეიცავს ერთსა და იმავე პატჩს, პრიორიტეტი ენიჭება მცირე ნომერს</string>
     <string name="sources_page_reloading">წყაროების განახლება…</string>
     <string name="source_card_version">ვერსია</string>
+    <string name="source_card_refresh_tooltip">შეამოწმეთ ხელახლა</string>
+    <string name="source_card_refresh_description">შეამოწმეთ %1$s ხელახლა</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">დამაგრებული</string>
     <string name="source_card_pinned_tip">fixing-ია ყველა ვერსიაში</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">აირჩიეთ .mpp ფაილი</string>
     <string name="patch_source_dialog_picker_select_folder">აირჩიეთ საქაღალდე (გამოიყენება უახლესი .mpp)</string>
     <string name="patch_source_dialog_folder_hint">აირჩიეთ საქაღალდე, რათა ყოველთვის ჩაიტვირთოს მასში არსებული უახლესი .mpp - მოსახერხებელია პატჩების ხელახალი აგებისას</string>
+    <string name="patch_source_dialog_crumb">წყაროები</string>
+    <string name="patch_source_dialog_crumb_new">ახალი</string>
+    <string name="patch_source_dialog_field_placeholder">ჩასვით ბმული, ან მფლობელი/რეპოზიტორი</string>
+    <string name="patch_source_dialog_paste">ჩასმა</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull request</string>
+    <string name="patch_source_dialog_kind_json">JSON პაკეტი</string>
+    <string name="patch_source_dialog_kind_file">.mpp ფაილი</string>
+    <string name="patch_source_dialog_via_deep_link">Morphe-ს ბმულიდან</string>
+    <string name="patch_source_dialog_via_bare">მფლობელი/რეპო, აღქმულია როგორც GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">dev ბრანჩი, იწყება Pre-release-ით</string>
+    <string name="patch_source_dialog_via_main_branch">main ბრანჩი, იწყება Stable-ით</string>
+    <string name="patch_source_dialog_via_release">Release %1$s ბმული, ამატებს მთელ რეპოზიტორიას და მიყვება მის ბოლო რელიზს</string>
+    <string name="patch_source_dialog_via_dev_bundle">Bundle ფაილი dev-ზე, იწყება Pre-release-ით</string>
+    <string name="patch_source_dialog_via_main_bundle">Bundle ფაილი main-ზე</string>
+    <string name="patch_source_dialog_via_other_bundle">Bundle ფაილი %1$s-ზე, ყოველთვის ტვირთავს ამ ბრანჩს</string>
+    <string name="patch_source_dialog_priority_tooltip">პრიორიტეტი. ჩაწერეთ ციფრი ან გამოიყენეთ ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">ზემოთ გადატანა</string>
+    <string name="patch_source_dialog_priority_down">ქვემოთ გადატანა</string>
+    <string name="patch_source_dialog_move_to">გადატანა #%1$d-ზე, %2$s-ის წინ</string>
+    <string name="patch_source_dialog_new_tag">ახალი</string>
+    <string name="patch_source_dialog_prerelease_warning">წინასწარი ვერსიები შეიძლება იყოს არასტაბილური ან დაარღვიოს პატჩინგი</string>
+    <string name="patch_source_dialog_no_mpp">.mpp ფაილი ვერ მოიძებნა</string>
+    <string name="patch_source_dialog_no_releases">გამოშვებები ჯერ არ არსებობს</string>
+    <string name="patch_source_dialog_unreachable">კავშირი ვერ დამყარდა</string>
+    <string name="patch_source_dialog_ghost_hint">ჩასვით ბმული ან ჩააგდეთ .mpp ფაილი</string>
+    <string name="patch_source_dialog_already_added">უკვე არის თქვენს წყაროებში</string>
+    <string name="patch_source_dialog_position_of">#%1$d %2$d-დან</string>
+    <string name="patch_source_dialog_duplicate_body">იგივე რეპოზიტორია, რაც ამ წყაროს, ამიტომ მისი ხელახლა დამატება არაფერს შეცვლის</string>
+    <string name="patch_source_dialog_duplicate_channel">იგივე რეპოზიტორია, ამჟამად არის %1$s-ზე. შეგიძლიათ შეცვალოთ მისი არხი</string>
+    <string name="patch_source_dialog_show">ციკლურად გამოჩინება #%1$d</string>
+    <string name="patch_source_dialog_switch">გადართეთ #%1$d %2$s-ზე</string>
+    <string name="patch_source_dialog_pr_of">Pull request %1$s-ის (#%2$d). როდესაც ორივეს აქვს ერთი და იგივე პატჩი, სიაში უფრო მაღლა მდებარე ამარცხებს</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB გამორთულია</string>
     <string name="device_indicator_checking">შემოწმება...</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">გახდით მხარდამჭერი</string>
     <string name="people_more">და კიდევ %1$s</string>
     <string name="people_unavailable">სია ვერ ჩაიტვირთა</string>
+    <string name="contributor_profile">GitHub-ის პროფილს</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">უახლესი</string>
     <string name="changelog_badge_prerelease">წინასწარი ვერსია</string>

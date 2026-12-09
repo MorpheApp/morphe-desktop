@@ -243,6 +243,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">هەموو ئەپەکان</string>
     <string name="home_filter_your_apps">ئەپەکانی تۆ</string>
+    <string name="home_filter_pin_tooltip">سەرەت لەم تەبەرەدا بکەرەوە</string>
+    <string name="home_filter_pinned_tooltip">سەرەت لەم تەبەرەدا دەکرێتەوە</string>
+    <string name="home_filter_pin_description">سەرەت لە %1$s بکەرەوە</string>
     <string name="home_banner_view">بینین</string>
     <string name="home_your_apps_install_ready">ئامادەیە بۆ دابەزاندن</string>
     <string name="home_action_install_to_device">دابەزاندن بۆ ئامێر</string>
@@ -617,6 +620,7 @@
     <string name="source_error_github_pat_required">GitHub PAT پێویستە بۆ داگرتنی سەرچاوەکانی pull request</string>
     <string name="source_error_pr_no_artifact">هیچ ئارتێفاکتێک بۆ pull request نەدۆزرایەوە</string>
     <string name="source_error_patcher_incompatible">ئەم سەرچاوەیە بۆ پاتچەری %1$s دروستکراوە، بەڵام Morphe %2$s پاتچەری %3$s لەخۆ دەگرێت. Morphe نوێ بکەرەوە بۆ بەکارهێنانی</string>
+    <string name="source_error_bundle_linkage">ئەم سەرچاوەیە لەگەڵ Morphe %1$s کار ناکات: نەیتوانی %2$s باربکات. ڕەنگە نووسەری پێویست بێت نوێی بکاتەوە</string>
     <string name="version_label_local">ناوخۆ</string>
     <string name="add_source">زیادکردنی سەرچاوە</string>
     <string name="source_sheet_title">سەرچاوەکانی پاتچ</string>
@@ -634,6 +638,8 @@
     <string name="sources_page_priority_hint">سەرچاوەکان ڕابکێشە بۆ دیاریکردنی پێشینە. ژمارە بچووکترەکان پێشینەیان دەبێت کاتێک دوو سەرچاوە هەمان پاتشیان تێدایە</string>
     <string name="sources_page_reloading">دووبارە بارکردنی سەرچاوەکان...</string>
     <string name="source_card_version">وەشان</string>
+    <string name="source_card_refresh_tooltip">دووبارە پشکنین بکەرەوە</string>
+    <string name="source_card_refresh_description">دووبارە پشکنینی %1$s بکەرەوە</string>
     <string name="source_card_pull_request">داواکاری ڕاکێشان</string>
     <string name="source_card_pinned">چەسپێنراو</string>
     <string name="source_card_pinned_tip">جێگیرکراوە لە هەموو وەشانەکان</string>
@@ -749,6 +755,41 @@
     <string name="patch_source_dialog_picker_select_file">فایلی .mpp هەڵبژێرە</string>
     <string name="patch_source_dialog_picker_select_folder">فۆڵدەرێک هەڵبژێرە (نوێترین .mpp بەکاردێت)</string>
     <string name="patch_source_dialog_folder_hint">فۆڵدەرێک هەڵبژێرە بۆ ئەوەی هەمیشە نوێترین .mpp لە ناویدا باربکەیت - ئەمە بەسوودە لە کاتی دووبارە دروستکردنەوەی پاتچەکاندا</string>
+    <string name="patch_source_dialog_crumb">سەرچاوە</string>
+    <string name="patch_source_dialog_crumb_new">نوێ</string>
+    <string name="patch_source_dialog_field_placeholder">لینکێک دابنێ، یان خاوەن/کۆگاکە</string>
+    <string name="patch_source_dialog_paste">لکاندن</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">داواکاری ڕاکێشان</string>
+    <string name="patch_source_dialog_kind_json">کۆمەڵەی JSON</string>
+    <string name="patch_source_dialog_kind_file">فایلی .mpp</string>
+    <string name="patch_source_dialog_via_deep_link">لە لینکی Morphe یەک</string>
+    <string name="patch_source_dialog_via_bare">خاوەن/کۆگا، وەکو GitHub دەخوێندرێت</string>
+    <string name="patch_source_dialog_via_dev_branch">لقى گەشەپێدان، لە Pre-release دەست پێ دەکات</string>
+    <string name="patch_source_dialog_via_main_branch">بڕشە سەرەکی، لە Stable دەستپێدەکات</string>
+    <string name="patch_source_dialog_via_release">لینکی بڵاوکراوەی %1$s، هەموو ڕیپۆزیتۆرییەکە زیاد دەکات و دوایین بڵاوکراوەی 그것 دەکەوێت</string>
+    <string name="patch_source_dialog_via_dev_bundle">فایلی Bundle لە dev، لە Pre-release دەستپێدەکات</string>
+    <string name="patch_source_dialog_via_main_bundle">فایلی Bundle لە main</string>
+    <string name="patch_source_dialog_via_other_bundle">فایلی Bundle لە %1$s، هەمیشە ئەم بڕشەیە بار دەکات</string>
+    <string name="patch_source_dialog_priority_tooltip">ئەولەویت. ژمارەیەک بنوسە یان ⌥← / ⌥→ بەکاربهێنە</string>
+    <string name="patch_source_dialog_priority_up">بڕۆ بۆ سەرەوە</string>
+    <string name="patch_source_dialog_priority_down">بڕۆ بۆ خوارەوە</string>
+    <string name="patch_source_dialog_move_to">بگوێزەرە بۆ #%1$d، پێش %2$s</string>
+    <string name="patch_source_dialog_new_tag">نوێ</string>
+    <string name="patch_source_dialog_prerelease_warning">بونیادنانی Pre-release ڕەنگە ناجێگیر بن یان پرۆسەی پاتشینگ تێک بدەن</string>
+    <string name="patch_source_dialog_no_mpp">هیچ .mpp نەدۆزرایەوە</string>
+    <string name="patch_source_dialog_no_releases">تا ئێستا هیچ بڵاوکراوەیەک نییە</string>
+    <string name="patch_source_dialog_unreachable">نەتوانرا دەستگەیشترێ</string>
+    <string name="patch_source_dialog_ghost_hint">لینکێک دابنێ یان فایلێکی .mpp بخە</string>
+    <string name="patch_source_dialog_already_added">ئەگەر لە سەرچاوەکانتدا هەبێت</string>
+    <string name="patch_source_dialog_position_of">#%1$d لە %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">هەمان کۆگای ئەم سەرچاوەیە، بۆیە زیادکردنی دووبارە هیچ کاریگەرییەک نییە</string>
+    <string name="patch_source_dialog_duplicate_channel">هەمان کۆگا، ئێستا لەسەر %1$sـە. دەتوانیت لە جیاتی ئەوە چانەڵی بگۆڕیت</string>
+    <string name="patch_source_dialog_show">نیشاندانی #%1$d</string>
+    <string name="patch_source_dialog_switch">گۆڕینی #%1$d بۆ %2$s</string>
+    <string name="patch_source_dialog_pr_of">داواکاری ڕاکێشانێکی %1$s (#%2$d). لەو شوێنانەی هەردووکیان هەمان پاتچیان هەیە، ئەوەی لە لیستی سەرەوەیە سەردەکەوێت</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB کوژاوەتەوە</string>
     <string name="device_indicator_checking">پشکنین دەکرێت…</string>
@@ -1027,7 +1068,9 @@
     <string name="supporters_become">ببە بە پشتگیر</string>
     <string name="people_more">و %1$s کەسی تریش</string>
     <string name="people_unavailable">نەتوانرا لیستەکە باربکرێت</string>
+    <string name="contributor_profile">پڕۆفایلی GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">نوێترین</string>
     <string name="changelog_badge_prerelease">پێش بڵاوکردنەوە</string>

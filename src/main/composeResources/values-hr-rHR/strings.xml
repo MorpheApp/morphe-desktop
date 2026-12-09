@@ -245,6 +245,9 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Sve aplikacije</string>
     <string name="home_filter_your_apps">Vaše aplikacije</string>
+    <string name="home_filter_pin_tooltip">Otvori Početni na ovom tabu</string>
+    <string name="home_filter_pinned_tooltip">Početni se otvara na ovom tabu</string>
+    <string name="home_filter_pin_description">Otvori Početni na %1$s</string>
     <string name="home_banner_view">Prikaži</string>
     <string name="home_your_apps_install_ready">Spremno za instalaciju</string>
     <string name="home_action_install_to_device">Instaliraj na uređaj</string>
@@ -619,6 +622,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="source_error_github_pat_required">Za preuzimanje izvora pull requesta potreban je GitHub PAT.</string>
     <string name="source_error_pr_no_artifact">Nisu pronađeni artefakti za pull request.</string>
     <string name="source_error_patcher_incompatible">Ovaj izvorni kod je napravljen za patcher %1$s, ali Morphe %2$s uključuje patcher %3$s. Ažurirajte Morphe da biste ga koristili.</string>
+    <string name="source_error_bundle_linkage">Ovaj izvor ne radi s aplikacijom Morphe %1$s: nije bilo moguće učitati %2$s. Autor ga možda treba ažurirati</string>
     <string name="version_label_local">Lokalno</string>
     <string name="add_source">Dodajte izvor</string>
     <string name="source_sheet_title">Izvori patcheva</string>
@@ -636,6 +640,8 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="sources_page_priority_hint">Povucite izvore za postavljanje prioriteta. Manji brojevi imaju prednost kada dva izvora sadrže isti patch</string>
     <string name="sources_page_reloading">Ponovno učitavanje izvora…</string>
     <string name="source_card_version">Verzija</string>
+    <string name="source_card_refresh_tooltip">Provjeri ponovno</string>
+    <string name="source_card_refresh_description">Ponovno provjeri %1$s</string>
     <string name="source_card_pull_request">Zahtjev za povlačenje</string>
     <string name="source_card_pinned">Zakačeno</string>
     <string name="source_card_pinned_tip">Zakačeno u svim verzijama</string>
@@ -751,6 +757,41 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="patch_source_dialog_picker_select_file">Odaberi .mpp datoteku</string>
     <string name="patch_source_dialog_picker_select_folder">Odaberi mapu (koristi se najnoviji .mpp)</string>
     <string name="patch_source_dialog_folder_hint">Odaberi mapu da se uvijek učita najnoviji .mpp u njoj - zgodno pri ponovnoj izradi zakrpa</string>
+    <string name="patch_source_dialog_crumb">Izvori</string>
+    <string name="patch_source_dialog_crumb_new">novi</string>
+    <string name="patch_source_dialog_field_placeholder">Zalijepi poveznicu ili vlasnika/repozitorij</string>
+    <string name="patch_source_dialog_paste">Zalijepi</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull zahtjev</string>
+    <string name="patch_source_dialog_kind_json">JSON paket</string>
+    <string name="patch_source_dialog_kind_file">.mpp datoteka</string>
+    <string name="patch_source_dialog_via_deep_link">Putem Morphe poveznice</string>
+    <string name="patch_source_dialog_via_bare">vlasnik/repo, čita kao GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">dev grana, počinje na Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">glavna grana, počinje na Stable</string>
+    <string name="patch_source_dialog_via_release">Release %1$s poveznica, dodaje cijeli repo i prati njegovo najnovije izdanje</string>
+    <string name="patch_source_dialog_via_dev_bundle">Bundle datoteka na dev, počinje na Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">Bundle datoteka na main</string>
+    <string name="patch_source_dialog_via_other_bundle">Bundle datoteka na %1$s, uvijek učitava ovu granu</string>
+    <string name="patch_source_dialog_priority_tooltip">Prioritet. Upišite broj ili koristite ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Pomakni gore</string>
+    <string name="patch_source_dialog_priority_down">Pomakni dolje</string>
+    <string name="patch_source_dialog_move_to">Pomakni na #%1$d, prije %2$s</string>
+    <string name="patch_source_dialog_new_tag">Novi</string>
+    <string name="patch_source_dialog_prerelease_warning">Pre-release izgradnje mogu biti nestabilne ili pokvariti zakrpljivanje</string>
+    <string name="patch_source_dialog_no_mpp">Nije pronađen .mpp</string>
+    <string name="patch_source_dialog_no_releases">Još nema izdanja</string>
+    <string name="patch_source_dialog_unreachable">Nije moguće pristupiti</string>
+    <string name="patch_source_dialog_ghost_hint">Zalijepi poveznicu ili prevuci .mpp</string>
+    <string name="patch_source_dialog_already_added">Već se nalazi u tvojim izvorima</string>
+    <string name="patch_source_dialog_position_of">#%1$d od %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Isti repozitorij kao ovaj izvor, stoga ponovno dodavanje ne bi ništa promijenilo</string>
+    <string name="patch_source_dialog_duplicate_channel">Isti repozitorij, trenutno na %1$s. Umjesto toga možeš promijeniti njegov kanal</string>
+    <string name="patch_source_dialog_show">Prikaži #%1$d</string>
+    <string name="patch_source_dialog_switch">Prebaci #%1$d na %2$s</string>
+    <string name="patch_source_dialog_pr_of">Zahtjev za povlačenje od %1$s (#%2$d). Tamo gdje oba imaju isti zakrpu, pobjeđuje ona koja je više na popisu</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB isključen</string>
     <string name="device_indicator_checking">Provjera…</string>
@@ -1029,7 +1070,9 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="supporters_become">Postani podržavatelj</string>
     <string name="people_more">I još %1$s</string>
     <string name="people_unavailable">Popis nije mogao biti učitan</string>
+    <string name="contributor_profile">GitHub profil</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Najnovije</string>
     <string name="changelog_badge_prerelease">Pred-izdanje</string>

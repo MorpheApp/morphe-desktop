@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Todas as aplicacións</string>
     <string name="home_filter_your_apps">As túas aplicacións</string>
+    <string name="home_filter_pin_tooltip">Abrir Inicio nesta pestana</string>
+    <string name="home_filter_pinned_tooltip">Inicio ábrese nesta pestana</string>
+    <string name="home_filter_pin_description">Abrir Inicio en %1$s</string>
     <string name="home_banner_view">Ver</string>
     <string name="home_your_apps_install_ready">Instalación lista</string>
     <string name="home_action_install_to_device">Instalar no dispositivo</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">É necesario un PAT de GitHub para descargar as fontes da solicitude de extracción</string>
     <string name="source_error_pr_no_artifact">Non se atoparon artefactos para a solicitude de extracción</string>
     <string name="source_error_patcher_incompatible">Esta fonte está construída para o patcher %1$s, pero Morphe %2$s inclúe o patcher %3$s. Actualiza Morphe para usala</string>
+    <string name="source_error_bundle_linkage">Esta fonte non funciona con Morphe %1$s: non se puido cargar %2$s. É posible que o seu autor teña que actualizala</string>
     <string name="version_label_local">Local</string>
     <string name="add_source">Engadir fonte</string>
     <string name="source_sheet_title">Fonte de parches</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Arrastra as fontes para establecer a prioridade. Os números máis baixos ten prioridade cando dúas fontes inclúen o mesmo parche</string>
     <string name="sources_page_reloading">Recargando fontes…</string>
     <string name="source_card_version">Versión</string>
+    <string name="source_card_refresh_tooltip">Comprobar de novo</string>
+    <string name="source_card_refresh_description">Comprobar %1$s de novo</string>
     <string name="source_card_pull_request">Solicitude de integración</string>
     <string name="source_card_pinned">Fixado</string>
     <string name="source_card_pinned_tip">Fixado en todas as versións</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">Seleccionar ficheiro .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Seleccionar unha carpeta (úsase o .mpp máis recente)</string>
     <string name="patch_source_dialog_folder_hint">Escolle unha carpeta para cargar sempre o .mpp máis recente que conteña - útil ao reconstruír parches</string>
+    <string name="patch_source_dialog_crumb">Fontes</string>
+    <string name="patch_source_dialog_crumb_new">novo</string>
+    <string name="patch_source_dialog_field_placeholder">Pegue un enlace, ou propietario/repo</string>
+    <string name="patch_source_dialog_paste">Pegar</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull request</string>
+    <string name="patch_source_dialog_kind_json">Paquete JSON</string>
+    <string name="patch_source_dialog_kind_file">ficheiro .mpp</string>
+    <string name="patch_source_dialog_via_deep_link">Desde un enlace de Morphe</string>
+    <string name="patch_source_dialog_via_bare">propietario/repo, léase como GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">rama dev, comeza en Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">rama main, comeza en Stable</string>
+    <string name="patch_source_dialog_via_release">Enlace de Release %1$s, engade todo o repo e segue a súa última versión</string>
+    <string name="patch_source_dialog_via_dev_bundle">Arquivo bundle en dev, comeza en Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">Arquivo bundle en main</string>
+    <string name="patch_source_dialog_via_other_bundle">Arquivo bundle en %1$s, sempre carga esta rama</string>
+    <string name="patch_source_dialog_priority_tooltip">Prioridade. Escribe un número ou usa ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Mover arriba</string>
+    <string name="patch_source_dialog_priority_down">Mover abaixo</string>
+    <string name="patch_source_dialog_move_to">Mover ao #%1$d, antes de %2$s</string>
+    <string name="patch_source_dialog_new_tag">Novo</string>
+    <string name="patch_source_dialog_prerelease_warning">As compilacións de Pre-release poden ser inestables ou romper o parcheo</string>
+    <string name="patch_source_dialog_no_mpp">Non se atopou ningún .mpp</string>
+    <string name="patch_source_dialog_no_releases">Aínda non hai lanzamentos</string>
+    <string name="patch_source_dialog_unreachable">Non foi posible contactalo</string>
+    <string name="patch_source_dialog_ghost_hint">Pegue un enlace ou solte un .mpp</string>
+    <string name="patch_source_dialog_already_added">Xa está nas súas fontes</string>
+    <string name="patch_source_dialog_position_of">#%1$d de %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">É o mesmo repositorio que esta fonte, polo que engadilo de novo non serviría de nada</string>
+    <string name="patch_source_dialog_duplicate_channel">O mesmo repositorio, actualmente en %1$s. Pode cambiar o seu canal en su lugar</string>
+    <string name="patch_source_dialog_show">Mostrar #%1$d</string>
+    <string name="patch_source_dialog_switch">Cambiar #%1$d a %2$s</string>
+    <string name="patch_source_dialog_pr_of">Un pull request de %1$s (#%2$d). Cando ambos teñan o mesmo parche, prevalece o que estea máis arriba na lista</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB desactivado</string>
     <string name="device_indicator_checking">Comprobando…</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">Converteuse nun apoiador</string>
     <string name="people_more">E %1$s máis</string>
     <string name="people_unavailable">Non foi posible cargar a lista</string>
+    <string name="contributor_profile">Perfil de GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Última</string>
     <string name="changelog_badge_prerelease">Pre-lanzamento</string>

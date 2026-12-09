@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Wszystkie aplikacje</string>
     <string name="home_filter_your_apps">Twoje aplikacje</string>
+    <string name="home_filter_pin_tooltip">Otwieraj stronę główną w tej zakładce</string>
+    <string name="home_filter_pinned_tooltip">Strona główna otwiera się w tej zakładce</string>
+    <string name="home_filter_pin_description">Otwieraj stronę główną na karcie %1$s</string>
     <string name="home_banner_view">Wyświetl</string>
     <string name="home_your_apps_install_ready">Gotowe do instalacji</string>
     <string name="home_action_install_to_device">Zainstaluj na urządzeniu</string>
@@ -614,6 +617,7 @@
     <string name="source_error_pr_no_artifact">Nie znaleziono artefaktów dla tego pull requesta</string>
     <string name="source_error_patcher_incompatible">To źródło zostało przygotowane dla modyfikatora %1$s, ale Morphe %2$s zawiera modyfikator %3$s. Zaktualizuj Morphe, aby go użyć
 </string>
+    <string name="source_error_bundle_linkage">To źródło nie działa z Morphe %1$s: nie udało się wczytać %2$s. Jego autor może musieć je zaktualizować</string>
     <string name="version_label_local">Lokalne</string>
     <string name="add_source">Dodaj źródło</string>
     <string name="source_sheet_title">Źródła modyfikacji</string>
@@ -631,6 +635,8 @@
     <string name="sources_page_priority_hint">Przeciągaj źródła, aby ustawić ich priorytet. Niższe numery mają pierwszeństwo, gdy dwa źródła zawierają tę samą modyfikację</string>
     <string name="sources_page_reloading">Ponowne wczytywanie źródeł…</string>
     <string name="source_card_version">Wersja</string>
+    <string name="source_card_refresh_tooltip">Sprawdź ponownie</string>
+    <string name="source_card_refresh_description">Sprawdź ponownie %1$s</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Przypięte</string>
     <string name="source_card_pinned_tip">Przypięto w sekcji "Wszystkie wersje"</string>
@@ -746,6 +752,41 @@
     <string name="patch_source_dialog_picker_select_file">Wybierz plik .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Wybierz folder (użyty zostanie najnowszy plik .mpp)</string>
     <string name="patch_source_dialog_folder_hint">Wybierz folder, aby zawsze wczytywać znajdujący się w nim najnowszy plik .mpp. Przydatne podczas przebudowywania modyfikacji</string>
+    <string name="patch_source_dialog_crumb">Źródła</string>
+    <string name="patch_source_dialog_crumb_new">nowe</string>
+    <string name="patch_source_dialog_field_placeholder">Wklej link lub właściciel/repozytorium</string>
+    <string name="patch_source_dialog_paste">Wklej</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull request</string>
+    <string name="patch_source_dialog_kind_json">Pakiet JSON</string>
+    <string name="patch_source_dialog_kind_file">Plik .mpp</string>
+    <string name="patch_source_dialog_via_deep_link">Z linku Morphe</string>
+    <string name="patch_source_dialog_via_bare">właściciel/repozytorium, interpretowane jako GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">gałąź dev, startuje na wersji przedpremierowej</string>
+    <string name="patch_source_dialog_via_main_branch">gałąź main, startuje na wersji stabilnej</string>
+    <string name="patch_source_dialog_via_release">Link do wydania %1$s, dodaje całe repozytorium i śledzi jego najnowsze wydanie</string>
+    <string name="patch_source_dialog_via_dev_bundle">Plik pakietu w gałęzi dev, startuje na wersji przedpremierowej</string>
+    <string name="patch_source_dialog_via_main_bundle">Plik pakietu w gałęzi main</string>
+    <string name="patch_source_dialog_via_other_bundle">Plik pakietu w gałęzi %1$s, zawsze wczytuje tę gałąź</string>
+    <string name="patch_source_dialog_priority_tooltip">Priorytet. Wpisz liczbę lub użyj ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Przenieś w górę</string>
+    <string name="patch_source_dialog_priority_down">Przenieś w dół</string>
+    <string name="patch_source_dialog_move_to">Przenieś na pozycję #%1$d, przed %2$s</string>
+    <string name="patch_source_dialog_new_tag">Nowe</string>
+    <string name="patch_source_dialog_prerelease_warning">Wersje przedpremierowe mogą być niestabilne lub zepsuć modyfikowanie</string>
+    <string name="patch_source_dialog_no_mpp">Nie znaleziono pliku .mpp</string>
+    <string name="patch_source_dialog_no_releases">Brak wydań</string>
+    <string name="patch_source_dialog_unreachable">Nie udało się połączyć</string>
+    <string name="patch_source_dialog_ghost_hint">Wklej link lub upuść plik .mpp</string>
+    <string name="patch_source_dialog_already_added">Już w Twoich źródłach</string>
+    <string name="patch_source_dialog_position_of">#%1$d z %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">To samo repozytorium co to źródło, więc ponowne dodanie nic nie zmieni</string>
+    <string name="patch_source_dialog_duplicate_channel">To samo repozytorium, obecnie na kanale %1$s. Zamiast tego, możesz przełączyć jego kanał</string>
+    <string name="patch_source_dialog_show">Pokaż #%1$d</string>
+    <string name="patch_source_dialog_switch">Przełącz #%1$d na %2$s</string>
+    <string name="patch_source_dialog_pr_of">Pull request z %1$s (#%2$d). Jeśli oba zawierają tę samą modyfikację, wygrywa wyższa pozycja na liście</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB wyłączone</string>
     <string name="device_indicator_checking">Sprawdzanie…</string>
@@ -1024,7 +1065,9 @@
     <string name="supporters_become">Zostań wspierającym</string>
     <string name="people_more">Oraz %1$s więcej</string>
     <string name="people_unavailable">Nie udało się wczytać listy</string>
+    <string name="contributor_profile">Profil GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s - %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Najnowsza</string>
     <string name="changelog_badge_prerelease">Przedpremierowa</string>

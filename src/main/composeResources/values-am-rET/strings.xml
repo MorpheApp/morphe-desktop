@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">ሁሉም መተግበሪያዎች</string>
     <string name="home_filter_your_apps">የእርስዎ መተግበሪያዎች</string>
+    <string name="home_filter_pin_tooltip">መነሻን በዚህ ታብ ላይ ክፈት</string>
+    <string name="home_filter_pinned_tooltip">መነሻ በዚህ ታብ ላይ ይከፈታል</string>
+    <string name="home_filter_pin_description">መነሻን በ%1$s ላይ ክፈት</string>
     <string name="home_banner_view">ይዩ</string>
     <string name="home_your_apps_install_ready">ለመጫን ዝግጁ ነው</string>
     <string name="home_action_install_to_device">በመሣሪያው ላይ ጫን</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">የፑል ሪኩዌስት ምንጮችን ለማውረድ የGitHub PAT ያስፈልጋል</string>
     <string name="source_error_pr_no_artifact">ለፑል ሪኩዌስቱ ምንም አርቲፋክቶች አልተገኙም</string>
     <string name="source_error_patcher_incompatible">ይህ ምንጭ የተሰራው ለፓቸር %1$s ነው፣ ነገር ግን Morphe %2$s ፓቸር %3$sን ያካትታል። ለመጠቀም Morpheን ያዘምኑ</string>
+    <string name="source_error_bundle_linkage">ይህ ምንጭ ከ Morphe %1$s ጋር አይሰራም፦ %2$s መጫን አልቻለም። ጸሐፊው ሊያዘምነው ይኖር ይሆናል</string>
     <string name="version_label_local">ሎካል</string>
     <string name="add_source">ምንጭ አክል</string>
     <string name="source_sheet_title">የፓች ምንጮች</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">ቅድሚያ የሚሰጣቸውን ለማስቀመጥ ምንጮችን ይሳቡ። ሁለት ምንጮች ተመሳሳይ ፓች ሲያካትቱ ዝቅተኛ ቁጥሮች ቅድሚያ ያገኛሉ</string>
     <string name="sources_page_reloading">ምንጮች በድጋሚ እየተጫኑ ነው…</string>
     <string name="source_card_version">ስሪት</string>
+    <string name="source_card_refresh_tooltip">እንደገና አረጋግጥ</string>
+    <string name="source_card_refresh_description">%1$sን እንደገና አረጋግጥ</string>
     <string name="source_card_pull_request">የመሳብ ጥያቄ</string>
     <string name="source_card_pinned">የተሰቀለ</string>
     <string name="source_card_pinned_tip">በሁሉም ስሪቶች ውስጥ ተሰቅሏል</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">.mpp ፋይል ይምረጡ</string>
     <string name="patch_source_dialog_picker_select_folder">ፎልደር ይምረጡ (አዲሱ .mpp ጥቅም ላይ ይውላል)</string>
     <string name="patch_source_dialog_folder_hint">ሁልጊዜ በውስጡ ያለውን አዲሱን .mpp ለመጫን ፎልደር ይምረጡ - ፓቾችን በድጋሚ ሲገነቡ ጠቃሚ ነው</string>
+    <string name="patch_source_dialog_crumb">ምንጮች</string>
+    <string name="patch_source_dialog_crumb_new">አዲስ</string>
+    <string name="patch_source_dialog_field_placeholder">ሊንክን፣ ወይም ባለቤቱን/ሪፖን ይለጥፉ</string>
+    <string name="patch_source_dialog_paste">ለጥፍ</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">የመሳቢያ ጥያቄ</string>
+    <string name="patch_source_dialog_kind_json">የJSON ጥቅል</string>
+    <string name="patch_source_dialog_kind_file">.mpp ፋይል</string>
+    <string name="patch_source_dialog_via_deep_link">ከ Morphe ሊንክ</string>
+    <string name="patch_source_dialog_via_bare">ባለቤት/ሪፖ፣ እንደ GitHub ይነበባል</string>
+    <string name="patch_source_dialog_via_dev_branch">የdev ቅርንጫፍ፣ በPre-release ይጀምራል</string>
+    <string name="patch_source_dialog_via_main_branch">የmain ቅርንጫፍ፣ በStable ይጀምራል</string>
+    <string name="patch_source_dialog_via_release">የRelease %1$s ሊንክ፣ ሙሉውን repo ይጨምራል እና የቅርብ ጊዜውን release ይከተላል</string>
+    <string name="patch_source_dialog_via_dev_bundle">በdev ላይ ያለ የBundle ፋይል፣ በPre-release ይጀምራል</string>
+    <string name="patch_source_dialog_via_main_bundle">በmain ላይ ያለ የBundle ፋይል</string>
+    <string name="patch_source_dialog_via_other_bundle">በ %1$s ላይ ያለ የBundle ፋይል፣ ሁልጊዜ ይህንን ቅርንጫፍ ይጭናል</string>
+    <string name="patch_source_dialog_priority_tooltip">ቅድሚያ የሚሰጠው። ቁጥር ይጻፉ ወይም ⌥← / ⌥→ ይጠቀሙ</string>
+    <string name="patch_source_dialog_priority_up">ወደ ላይ አንቀሳቅስ</string>
+    <string name="patch_source_dialog_priority_down">ወደ ታች አንቀሳቅስ</string>
+    <string name="patch_source_dialog_move_to">ወደ #%1$d ያዛውሩ፣ ከ %2$s በፊት</string>
+    <string name="patch_source_dialog_new_tag">አዲስ</string>
+    <string name="patch_source_dialog_prerelease_warning">የPre-release ግንባታዎች ያልተረጋጉ ሊሆኑ ወይም patchingን ሊያበላሹ ይችላሉ</string>
+    <string name="patch_source_dialog_no_mpp">.mpp አልተገኘም</string>
+    <string name="patch_source_dialog_no_releases">እስካሁን የተለቀቁ ስሪቶች የሉም</string>
+    <string name="patch_source_dialog_unreachable">ሊደረስበት አልተቻለም</string>
+    <string name="patch_source_dialog_ghost_hint">ሊንክ ይለጥፉ ወይም .mpp ፋይል ያስገቡ</string>
+    <string name="patch_source_dialog_already_added">ቀድሞውኑ በምንጮችዎ ውስጥ አለ</string>
+    <string name="patch_source_dialog_position_of">#%1$d ከ %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">ከዚህ ምንጭ ጋር ተመሳሳይ የሆነ ማከማቻ ነው፣ ስለዚህ በድጋሚ መጨመር ምንም ለውጥ አያመጣም</string>
+    <string name="patch_source_dialog_duplicate_channel">ተመሳሳይ ማከማቻ፣ በአሁኑ ጊዜ በ %1$s ላይ ነው። ይልቁንም የቻናሉን ዓይነት መቀየር ይችላሉ</string>
+    <string name="patch_source_dialog_show">#%1$d ያሳዩ</string>
+    <string name="patch_source_dialog_switch">#%1$d ወደ %2$s ይቀይሩ</string>
+    <string name="patch_source_dialog_pr_of">የ %1$s (#%2$d) የመሳቢያ ጥያቄ። ሁለቱም ተመሳሳይ ፓች ካላቸው፣ በዝርዝሩ ውስጥ የላይኛው ይቀድማል</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB ጠፍቷል</string>
     <string name="device_indicator_checking">በመፈተሽ ላይ…</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">ደጋፊ ይሁኑ</string>
     <string name="people_more">እና %1$s ተጨማሪ</string>
     <string name="people_unavailable">ዝርዝሩን መጫን አልተቻለም</string>
+    <string name="contributor_profile">የGitHub ፕሮፋይል</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">የቅርብ ጊዜ</string>
     <string name="changelog_badge_prerelease">ቅድመ-ምርት</string>

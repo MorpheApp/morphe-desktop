@@ -76,4 +76,7 @@
         <item quantity="other">%1$d đã chọn</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
+    <plurals name="contributor_commits">
+        <item quantity="other">+%1$s commit</item>
+    </plurals>
 </resources>

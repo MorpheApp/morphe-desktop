@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Aplikazio guztiak</string>
     <string name="home_filter_your_apps">Zure aplikazioak</string>
+    <string name="home_filter_pin_tooltip">Ireki Etxebidea fitxan honetan</string>
+    <string name="home_filter_pinned_tooltip">Etxebidea fitxan honetan irekitzen da</string>
+    <string name="home_filter_pin_description">Ireki Etxebidea %1$s-en</string>
     <string name="home_banner_view">Ikusi</string>
     <string name="home_your_apps_install_ready">Instalatzeko prest</string>
     <string name="home_action_install_to_device">Instalatu gailuan</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">GitHub PAT bat behar da pull request iturriak deskargatzeko</string>
     <string name="source_error_pr_no_artifact">Ez da artefakturik aurkitu pull request-erako</string>
     <string name="source_error_patcher_incompatible">Iturri hau %1$s patcherrarentzat egin da, baina Morphe %2$s-k %3$s patcherra dakar. Eguneratu Morphe hura erabiltzeko</string>
+    <string name="source_error_bundle_linkage">Iturri honek ez dabil Morphe %1$s-rekin: %2$s ez du kargatu. Egizki, egalebi egiteko egilea eguneratzea behar du</string>
     <string name="version_label_local">Lokala</string>
     <string name="add_source">Iturria gehitu</string>
     <string name="source_sheet_title">Patch-iturriak</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Arrastatu iturriak lehentasuna ezartzeko. Bi iturriek patch bera sailatzen badute, zenbaki txikiagoek dute lehentasuna</string>
     <string name="sources_page_reloading">Iturriak berkargatzen...</string>
     <string name="source_card_version">Bertsioa</string>
+    <string name="source_card_refresh_tooltip">Egiaztatu berriro</string>
+    <string name="source_card_refresh_description">Egiaztatu berriro %1$s</string>
     <string name="source_card_pull_request">Pull request-a</string>
     <string name="source_card_pinned">Finkatuta</string>
     <string name="source_card_pinned_tip">Gogoratu Bertsio guztien atalean</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">.mpp fitxategia hautatu</string>
     <string name="patch_source_dialog_picker_select_folder">Hautatu karpeta bat (.mpp berriena erabiltzen da)</string>
     <string name="patch_source_dialog_folder_hint">Hautatu karpeta bat beti ere bertako .mpp berriena kargatzeko - patch-ak berriz egitean oso erabilgarria da</string>
+    <string name="patch_source_dialog_crumb">Iturriak</string>
+    <string name="patch_source_dialog_crumb_new">berria</string>
+    <string name="patch_source_dialog_field_placeholder">Itsasi esteka bat, edo jabea/repo</string>
+    <string name="patch_source_dialog_paste">Itsatsi</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull request</string>
+    <string name="patch_source_dialog_kind_json">JSON paketea</string>
+    <string name="patch_source_dialog_kind_file">.mpp fitxategia</string>
+    <string name="patch_source_dialog_via_deep_link">Morphe esteka batetik</string>
+    <string name="patch_source_dialog_via_bare">jabea/repo, GitHub gisa irakurtuta</string>
+    <string name="patch_source_dialog_via_dev_branch">dev adarka, Pre-release-en hasten da</string>
+    <string name="patch_source_dialog_via_main_branch">main adarka, Stable-en hasten da</string>
+    <string name="patch_source_dialog_via_release">Release %1$s esteka, repo osoa gehitzen du eta bere azken release-ari jarraitzen dio</string>
+    <string name="patch_source_dialog_via_dev_bundle">Bundle fitxategia dev-en, Pre-release-en hasten da</string>
+    <string name="patch_source_dialog_via_main_bundle">Bundle fitxategia main-en</string>
+    <string name="patch_source_dialog_via_other_bundle">Bundle fitxategia %1$s-en, beti kargaatzen du adarka hau</string>
+    <string name="patch_source_dialog_priority_tooltip">Prioritatea. Idatzi zenbaki bat edo erabili ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Gora mugitu</string>
+    <string name="patch_source_dialog_priority_down">Behera mugitu</string>
+    <string name="patch_source_dialog_move_to">%1$d#ra mugitu, %2$s lehenago</string>
+    <string name="patch_source_dialog_new_tag">Berria</string>
+    <string name="patch_source_dialog_prerelease_warning">Pre-release build-ak ezestabilak izan daitezke edo patching prozesua hautsi</string>
+    <string name="patch_source_dialog_no_mpp">Ez da .mppik aurkitu</string>
+    <string name="patch_source_dialog_no_releases">Ez da releaseik existitzen orain</string>
+    <string name="patch_source_dialog_unreachable">Ezin izan da iritsi</string>
+    <string name="patch_source_dialog_ghost_hint">Itsasi esteka bat edo drop-atu .mpp bat</string>
+    <string name="patch_source_dialog_already_added">Zure iturrietan dagolely</string>
+    <string name="patch_source_dialog_position_of">#%1$d / %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Iturri honekin repositorioa bera da, beraz, berriz gehitu ezaugarriak ez duk ezik ezer</string>
+    <string name="patch_source_dialog_duplicate_channel">Repositorio bera, gaur egun %1$s-en. Bere kanala alda egin dezakezu ordez</string>
+    <string name="patch_source_dialog_show">Erakutsi #%1$d</string>
+    <string name="patch_source_dialog_switch">Aldatu #%1$d %2$s-ra</string>
+    <string name="patch_source_dialog_pr_of">%1$s-en pull request bat (#%2$d). Biek patch berdin badute, zerrendan goiagokoak irabaziko du</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB desaktibatuta</string>
     <string name="device_indicator_checking">Egiaztatzen...</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">Bihurtu laguntzaile batean</string>
     <string name="people_more">Eta %1$s gehiago</string>
     <string name="people_unavailable">Ezin izan da zerrenda kargatu</string>
+    <string name="contributor_profile">GitHub profila</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s-tik %2$s-ra</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Azkenena</string>
     <string name="changelog_badge_prerelease">Aurrebertsioa</string>

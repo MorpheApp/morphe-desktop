@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Alle apps</string>
     <string name="home_filter_your_apps">Dine apps</string>
+    <string name="home_filter_pin_tooltip">Åbn Hjem på denne fane</string>
+    <string name="home_filter_pinned_tooltip">Hjem åbnes på denne fane</string>
+    <string name="home_filter_pin_description">Åbn Hjem på %1$s</string>
     <string name="home_banner_view">Vis</string>
     <string name="home_your_apps_install_ready">Installationsklar</string>
     <string name="home_action_install_to_device">Installér på enhed</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Der kræves en GitHub PAT for at downloade pull request-kilder</string>
     <string name="source_error_pr_no_artifact">Ingen artefakter fundet til pull request</string>
     <string name="source_error_patcher_incompatible">Denne kilde er bygget til patcher %1$s, men Morphe %2$s inkluderer patcher %3$s. Opdater Morphe for at bruge den</string>
+    <string name="source_error_bundle_linkage">Denne kilde fungerer ikke med Morphe %1$s: den kunne ikke indlæse %2$s. Forfatteren skal muligvis opdatere den</string>
     <string name="version_label_local">Lokal</string>
     <string name="add_source">Tilføj kilde</string>
     <string name="source_sheet_title">Patchkilder</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Træk i kilder for at angive prioritet. Lavere numre har prioritet, når to kilder indeholder den samme patch</string>
     <string name="sources_page_reloading">Genindlæser kilder…</string>
     <string name="source_card_version">Version</string>
+    <string name="source_card_refresh_tooltip">Tjek igen</string>
+    <string name="source_card_refresh_description">Tjek %1$s igen</string>
     <string name="source_card_pull_request">Pull-anmodning</string>
     <string name="source_card_pinned">Fastgjort</string>
     <string name="source_card_pinned_tip">Fastgjort i alle versioner</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">Vælg .mpp-fil</string>
     <string name="patch_source_dialog_picker_select_folder">Vælg en mappe (nyeste .mpp bruges)</string>
     <string name="patch_source_dialog_folder_hint">Vælg en mappe for altid at indlæse den nyeste .mpp i den - praktisk, når du genopbygger patches</string>
+    <string name="patch_source_dialog_crumb">Kilder</string>
+    <string name="patch_source_dialog_crumb_new">nyt</string>
+    <string name="patch_source_dialog_field_placeholder">Indsæt et link eller ejer/repo</string>
+    <string name="patch_source_dialog_paste">Indsæt</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull-forespørgsel</string>
+    <string name="patch_source_dialog_kind_json">JSON-pakke</string>
+    <string name="patch_source_dialog_kind_file">.mpp-fil</string>
+    <string name="patch_source_dialog_via_deep_link">Fra et Morphe-link</string>
+    <string name="patch_source_dialog_via_bare">ejer/repo, læses som GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">dev-branch, starter på Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">hovedgren, starter på Stable</string>
+    <string name="patch_source_dialog_via_release">Release %1$s link, tilføjer hele repoet og følger den nyeste udgivelse</string>
+    <string name="patch_source_dialog_via_dev_bundle">Bundle-fil på dev, starter på Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">Bundle-fil på main</string>
+    <string name="patch_source_dialog_via_other_bundle">Bundle-fil på %1$s, indlæser altid denne gren</string>
+    <string name="patch_source_dialog_priority_tooltip">Prioritet. Indtast et tal eller brug ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Flyt op</string>
+    <string name="patch_source_dialog_priority_down">Flyt ned</string>
+    <string name="patch_source_dialog_move_to">Flyt til #%1$d, før %2$s</string>
+    <string name="patch_source_dialog_new_tag">Nyt</string>
+    <string name="patch_source_dialog_prerelease_warning">Pre-release builds kan være ustabile eller ødelægge patching</string>
+    <string name="patch_source_dialog_no_mpp">Ingen .mpp fundet</string>
+    <string name="patch_source_dialog_no_releases">Ingen udgivelser endnu</string>
+    <string name="patch_source_dialog_unreachable">Kunne ikke nå den</string>
+    <string name="patch_source_dialog_ghost_hint">Indsæt et link eller slip en .mpp</string>
+    <string name="patch_source_dialog_already_added">Allerede i dine kilder</string>
+    <string name="patch_source_dialog_position_of">#%1$d af %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Samme repository som denne kilde, så det vil ikke gøre nogen forskel at tilføje den igen</string>
+    <string name="patch_source_dialog_duplicate_channel">Samme repository, i øjeblikket på %1$s. Du kan i stedet skifte dens kanal</string>
+    <string name="patch_source_dialog_show">Vis #%1$d</string>
+    <string name="patch_source_dialog_switch">Skift #%1$d til %2$s</string>
+    <string name="patch_source_dialog_pr_of">En pull request fra %1$s (#%2$d). Hvor begge har samme patch, vinder den øverste på listen</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB fra</string>
     <string name="device_indicator_checking">Tjekker…</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">Bliv støtte</string>
     <string name="people_more">Og %1$s flere</string>
     <string name="people_unavailable">Kunne ikke indlæse listen</string>
+    <string name="contributor_profile">GitHub-profil</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Seneste</string>
     <string name="changelog_badge_prerelease">Præ-udgivelse</string>

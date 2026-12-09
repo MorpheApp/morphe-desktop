@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Tüm uygulamalar</string>
     <string name="home_filter_your_apps">Uygulamalarım</string>
+    <string name="home_filter_pin_tooltip">Ana Sayfa'yı bu sekmede aç</string>
+    <string name="home_filter_pinned_tooltip">Ana Sayfa bu sekmede açılır</string>
+    <string name="home_filter_pin_description">Ana Sayfa'yı %1$s üzerinde aç</string>
     <string name="home_banner_view">Görüntüle</string>
     <string name="home_your_apps_install_ready">Kuruluma hazır</string>
     <string name="home_action_install_to_device">Cihaza kur</string>
@@ -614,6 +617,7 @@
     <string name="source_error_github_pat_required">Pull request kaynaklarını indirmek için GitHub PAT gerekli.</string>
     <string name="source_error_pr_no_artifact">Pull request için hiçbir yapıt bulunamadı.</string>
     <string name="source_error_patcher_incompatible">Bu kaynak %1$s yamalayıcı sürümü için derlenmiş; fakat Morphe %2$s, %3$s yamalayıcı sürümünü içeriyor. Kullanmak için Morphe'yi güncelleyin</string>
+    <string name="source_error_bundle_linkage">Bu kaynak Morphe %1$s ile çalışmıyor: %2$s yüklenemedi. Yazarının güncellemesi gerekebilir</string>
     <string name="version_label_local">Yerel</string>
     <string name="add_source">Kaynak ekle</string>
     <string name="source_sheet_title">Yama kaynakları</string>
@@ -631,6 +635,8 @@
     <string name="sources_page_priority_hint">Öncelik belirlemek için kaynakları sürükleyin. İki kaynak aynı yamayı içerdiğinde düşük numaralar öncelik kazanır</string>
     <string name="sources_page_reloading">Kaynaklar yeniden yükleniyor…</string>
     <string name="source_card_version">Sürüm</string>
+    <string name="source_card_refresh_tooltip">Tekrar kontrol et</string>
+    <string name="source_card_refresh_description">%1$s'yi tekrar kontrol et</string>
     <string name="source_card_pull_request">Pull isteği</string>
     <string name="source_card_pinned">Sabitlenmiş</string>
     <string name="source_card_pinned_tip">Tüm sürümlerde sabitlendi</string>
@@ -746,6 +752,41 @@
     <string name="patch_source_dialog_picker_select_file">.mpp dosyası seç</string>
     <string name="patch_source_dialog_picker_select_folder">Bir klasör seç (en yeni .mpp kullanılır)</string>
     <string name="patch_source_dialog_folder_hint">İçindeki en yeni .mpp dosyasını her zaman yüklemek için bir klasör seçin - yamaları yeniden derlerken kullanışlıdır</string>
+    <string name="patch_source_dialog_crumb">Kaynaklar</string>
+    <string name="patch_source_dialog_crumb_new">yeni</string>
+    <string name="patch_source_dialog_field_placeholder">Bir bağlantı veya sahip/depo yapıştırın</string>
+    <string name="patch_source_dialog_paste">Yapıştır</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Çekme isteği</string>
+    <string name="patch_source_dialog_kind_json">JSON paketi</string>
+    <string name="patch_source_dialog_kind_file">.mpp dosyası</string>
+    <string name="patch_source_dialog_via_deep_link">Morphe bağlantısından</string>
+    <string name="patch_source_dialog_via_bare">sahip/depo, GitHub olarak oku</string>
+    <string name="patch_source_dialog_via_dev_branch">dev dalı, Ön sürüm ile başlar</string>
+    <string name="patch_source_dialog_via_main_branch">main dalı, Kararlı sürüm ile başlar</string>
+    <string name="patch_source_dialog_via_release">Yayın %1$s bağlantısı, tüm depoyu ekler ve en son yayınını takip eder</string>
+    <string name="patch_source_dialog_via_dev_bundle">Dev üzerindeki paket dosyası, Ön sürüm ile başlar</string>
+    <string name="patch_source_dialog_via_main_bundle">Main üzerindeki paket dosyası</string>
+    <string name="patch_source_dialog_via_other_bundle">%1$s üzerindeki Paket dosyası, her zaman bu dalı yükler</string>
+    <string name="patch_source_dialog_priority_tooltip">Öncelik. Bir sayı yazın veya ⌥← / ⌥→ tuşlarını kullanın</string>
+    <string name="patch_source_dialog_priority_up">Yukarı taşı</string>
+    <string name="patch_source_dialog_priority_down">Aşağı taşı</string>
+    <string name="patch_source_dialog_move_to">#%1$d konumuna, %2$s öncesine taşı</string>
+    <string name="patch_source_dialog_new_tag">Yeni</string>
+    <string name="patch_source_dialog_prerelease_warning">Ön sürüm yapıları kararsız olabilir veya yamama işlemini bozabilir</string>
+    <string name="patch_source_dialog_no_mpp">.mpp bulunamadı</string>
+    <string name="patch_source_dialog_no_releases">Henüz sürüm yok</string>
+    <string name="patch_source_dialog_unreachable">Erişilemedi</string>
+    <string name="patch_source_dialog_ghost_hint">Bir bağlantı yapıştırın veya bir .mpp dosyası bırakın</string>
+    <string name="patch_source_dialog_already_added">Zaten kaynaklarınızda mevcut</string>
+    <string name="patch_source_dialog_position_of">%2$d arasından #%1$d</string>
+    <string name="patch_source_dialog_duplicate_body">Bu kaynakla aynı depo, bu nedenle tekrar eklemek hiçbir şeyi değiştirmez</string>
+    <string name="patch_source_dialog_duplicate_channel">Aynı depo, şu anda %1$s üzerinde. Bunun yerine kanalını değiştirebilirsiniz</string>
+    <string name="patch_source_dialog_show">#%1$d göster</string>
+    <string name="patch_source_dialog_switch">#%1$d'yi %2$s ile değiştir</string>
+    <string name="patch_source_dialog_pr_of">%1$s'in bir pull request'i (#%2$d). Her ikisinin de aynı yamaya sahip olduğu durumda, listedeki daha üstte olan kazanır</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB kapalı</string>
     <string name="device_indicator_checking">Kontrol ediliyor…</string>
@@ -1024,7 +1065,9 @@
     <string name="supporters_become">Destekçi olun</string>
     <string name="people_more">Ve %1$s daha</string>
     <string name="people_unavailable">Liste yüklenemedi</string>
+    <string name="contributor_profile">GitHub profili</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">En son</string>
     <string name="changelog_badge_prerelease">Ön sürüm</string>

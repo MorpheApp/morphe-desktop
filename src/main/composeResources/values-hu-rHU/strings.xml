@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Összes alkalmazás</string>
     <string name="home_filter_your_apps">Saját alkalmazások</string>
+    <string name="home_filter_pin_tooltip">Kezdőlap megnyitása ezen a fülön</string>
+    <string name="home_filter_pinned_tooltip">A Kezdőlap ezen a fülön nyílik meg</string>
+    <string name="home_filter_pin_description">Kezdőlap megnyitása %1$s elemben</string>
     <string name="home_banner_view">Megtekintés</string>
     <string name="home_your_apps_install_ready">Telepítésre kész</string>
     <string name="home_action_install_to_device">Telepítés az eszközre</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">A pull request forrásainak letöltéséhez GitHub PAT szükséges</string>
     <string name="source_error_pr_no_artifact">Nem találhatók összetevők a pull requesthez</string>
     <string name="source_error_patcher_incompatible">Ez a forrás a %1$s patcherhez készült, de a Morphe %2$s a %3$s patchert tartalmazza. Frissítse a Morphe-t a használatához</string>
+    <string name="source_error_bundle_linkage">Ez a forrás nem működik a Morphe %1$s verziójával: nem sikerült betölteni a %2$s fájlt. A szerzőnek esetleg frissítenie kell</string>
     <string name="version_label_local">Helyi</string>
     <string name="add_source">Forrás hozzáadása</string>
     <string name="source_sheet_title">Módosításforrások</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Húzza a forrásokat a prioritás beállításához. A kisebb számok prioritást élveznek, ha két forrás ugyanazt a módosítást tartalmazza</string>
     <string name="sources_page_reloading">Források újratöltése…</string>
     <string name="source_card_version">Verzió</string>
+    <string name="source_card_refresh_tooltip">Ellenőrizze újra</string>
+    <string name="source_card_refresh_description">Ellenőrizze újra %1$s elemet</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Rögzítve</string>
     <string name="source_card_pinned_tip">Rögzítve minden verzióban</string>
@@ -745,6 +751,9 @@
     <string name="patch_source_dialog_picker_select_file">Válassz .mpp fájlt</string>
     <string name="patch_source_dialog_picker_select_folder">Válassz egy mappát (a legújabb .mpp lesz használva)</string>
     <string name="patch_source_dialog_folder_hint">Válassz egy mappát, hogy mindig a legújabb .mpp-t töltse be belőle – hasznos, amikor újraépíted a javításokat</string>
+    <string name="patch_source_dialog_crumb">Források</string>
+    <string name="patch_source_dialog_crumb_new">új</string>
+    <string name="patch_source_dialog_new_tag">Új</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB kikapcsolva</string>
     <string name="device_indicator_checking">Ellenőrzés…</string>
@@ -1023,7 +1032,9 @@
     <string name="supporters_become">Legyen Ön is támogató</string>
     <string name="people_more">És további %1$s</string>
     <string name="people_unavailable">A lista nem tölthető be</string>
+    <string name="contributor_profile">GitHub-profil</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Legfrissebb</string>
     <string name="changelog_badge_prerelease">Előzetes kiadás</string>

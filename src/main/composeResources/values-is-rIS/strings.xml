@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Öll forrit</string>
     <string name="home_filter_your_apps">Forritin þín</string>
+    <string name="home_filter_pin_tooltip">Opna Heima á þessum blæði</string>
+    <string name="home_filter_pinned_tooltip">Heima opnast á þessum blæði</string>
+    <string name="home_filter_pin_description">Opna Heima á %1$s</string>
     <string name="home_banner_view">Skoða</string>
     <string name="home_your_apps_install_ready">Tilbúið til uppsetningar</string>
     <string name="home_action_install_to_device">Setja upp á tæki</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">GitHub PAT er krafist til að sækja uppruna pull requesta.</string>
     <string name="source_error_pr_no_artifact">Engar afurðir fundust fyrir pull request.</string>
     <string name="source_error_patcher_incompatible">Þessi uppspretta er byggð fyrir patcher %1$s, en Morphe %2$s inniheldur patcher %3$s. Uppfærið Morphe til að nota hana</string>
+    <string name="source_error_bundle_linkage">Þessi uppspretta virkar ekki með Morphe %1$s: gat ekki hlaðið %2$s. Höfundur hennar gæti þurft að uppfæra hana</string>
     <string name="version_label_local">Staðbundin</string>
     <string name="add_source">Bæta við heimild</string>
     <string name="source_sheet_title">Plástraheimildir</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Dragið heimildir til að setja forgang. Lágar tölur hafa forgang þegar tvær heimildir innihalda sömu breytistillingu</string>
     <string name="sources_page_reloading">Endurhlaðningu heimilda…</string>
     <string name="source_card_version">Útgáfa</string>
+    <string name="source_card_refresh_tooltip">Athuga aftur</string>
+    <string name="source_card_refresh_description">Athuga %1$s aftur</string>
     <string name="source_card_pull_request">Pull-beiðni</string>
     <string name="source_card_pinned">Fest</string>
     <string name="source_card_pinned_tip">Fest í öllum útgáfum</string>
@@ -745,6 +751,7 @@
     <string name="patch_source_dialog_picker_select_file">Veldu .mpp skrá</string>
     <string name="patch_source_dialog_picker_select_folder">Veldu möppu (nýjasta .mpp er notuð)</string>
     <string name="patch_source_dialog_folder_hint">Hentugt þegar plástrar eru endurbyggðir</string>
+    <string name="patch_source_dialog_crumb">Uppsprettur</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB slökkt</string>
     <string name="device_indicator_checking">Athuga…</string>
@@ -1023,7 +1030,9 @@
     <string name="supporters_become">Verðu stuðningsmaður</string>
     <string name="people_more">Og %1$s fleiri</string>
     <string name="people_unavailable">Gat ekki hlaðið listanum</string>
+    <string name="contributor_profile">GitHub-prófíll</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Nýjasta útgáfa</string>
     <string name="changelog_badge_prerelease">Forsýn</string>

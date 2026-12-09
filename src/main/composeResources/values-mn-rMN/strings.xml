@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Бүх апп</string>
     <string name="home_filter_your_apps">Таны апп-ууд</string>
+    <string name="home_filter_pin_tooltip">Энэ таб дээр Нүүр хуудсыг нээх</string>
+    <string name="home_filter_pinned_tooltip">Нүүр хуудас энэ таб дээр нээгдэнэ</string>
+    <string name="home_filter_pin_description">Нүүр хуудсыг %1$s дээр нээх</string>
     <string name="home_banner_view">Үзэх</string>
     <string name="home_your_apps_install_ready">Суулгахад бэлэн</string>
     <string name="home_action_install_to_device">Төхөөрөмж дээр суулгах</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Pull request-ийн эх сурвалжийг татаж авахын тулд GitHub PAT шаардлагатай</string>
     <string name="source_error_pr_no_artifact">Pull request-д ямар нэгэн artifact олдсонгүй</string>
     <string name="source_error_patcher_incompatible">Энэхүү сурвалж нь %1$s патчерт зориулагдсан боловч Morphe %2$s хувилбарт %3$s патчер багтсан байна. Үүнийг ашиглахын тулд Morphe-ийг шинэчилнэ үү</string>
+    <string name="source_error_bundle_linkage">Энэхүү эх сурвалж нь Morphe %1$s-тэй ажиллахгүй байна: %2$s-ийг ачаалж чадсангүй. Зохиогч нь шинэчлэх шаардлагатай байж магадгүй</string>
     <string name="version_label_local">Локал</string>
     <string name="add_source">Эх сурвалж нэмэх</string>
     <string name="source_sheet_title">Патчийн эх сурвалжууд</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Дарааллыг тохируулахын тулд эх сурвалжийг чирж зөөгөөрэй. Хоёр эх сурвалж ижил патч агуулсан тохиолдолд бага дугаартай нь давуу эрхтэй байна</string>
     <string name="sources_page_reloading">Эх сурвалжуудыг дахин ачаалж байна…</string>
     <string name="source_card_version">Хувилбар</string>
+    <string name="source_card_refresh_tooltip">Дахин шалгах</string>
+    <string name="source_card_refresh_description">%1$s-ыг дахин шалгах</string>
     <string name="source_card_pull_request">Пул хүсэлт</string>
     <string name="source_card_pinned">Бэхлэгдсэн</string>
     <string name="source_card_pinned_tip">Бүх хувилбарт бэхлэгдсэн</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">.mpp файл сонгох</string>
     <string name="patch_source_dialog_picker_select_folder">Хавтас сонгоно уу (хамгийн сүүлийн .mpp файлыг ашиглана)</string>
     <string name="patch_source_dialog_folder_hint">Патчийг дахин үүсгэхэд хэрэгтэй, доторх хамгийн сүүлийн .mpp файлыг үргэлж ачаалах хавтас сонгоно уу</string>
+    <string name="patch_source_dialog_crumb">Эх сурвалжууд</string>
+    <string name="patch_source_dialog_crumb_new">шинэ</string>
+    <string name="patch_source_dialog_field_placeholder">Холбоос эсвэл эзэмшигч/репозиторийг хуулж тавина уу</string>
+    <string name="patch_source_dialog_paste">Хуулж тавих</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull request</string>
+    <string name="patch_source_dialog_kind_json">JSON багц</string>
+    <string name="patch_source_dialog_kind_file">.mpp файл</string>
+    <string name="patch_source_dialog_via_deep_link">Morphe холбоосоор</string>
+    <string name="patch_source_dialog_via_bare">эзэмшигч/репозиторий, GitHub-аас унших</string>
+    <string name="patch_source_dialog_via_dev_branch">dev салбар, Pre-release-ээс эхэлнэ</string>
+    <string name="patch_source_dialog_via_main_branch">main салбар, Stable-ээс эхэлнэ</string>
+    <string name="patch_source_dialog_via_release">Release %1$s холбоос, бүх репозиторыг нэмж, хамгийн сүүлийн хувилбарыг дагана</string>
+    <string name="patch_source_dialog_via_dev_bundle">Dev дээрх багц файл, Pre-release-ээс эхэлнэ</string>
+    <string name="patch_source_dialog_via_main_bundle">Main дээрх багц файл</string>
+    <string name="patch_source_dialog_via_other_bundle">%1$s дээрх Bundle файл, үргэлж энэ салбарыг ачаална</string>
+    <string name="patch_source_dialog_priority_tooltip">Priority. Тоо оруулна уу эсвэл ⌥← / ⌥→ ашиглана уу</string>
+    <string name="patch_source_dialog_priority_up">Дээшлүүлэх</string>
+    <string name="patch_source_dialog_priority_down">Доошлуулах</string>
+    <string name="patch_source_dialog_move_to">#%1$d руу, %2$s-ээс өмнө зөөх</string>
+    <string name="patch_source_dialog_new_tag">Шинэ</string>
+    <string name="patch_source_dialog_prerelease_warning">Хувилбарын өмнөх build-ууд нь тогтворгүй эсвэл патчинг-ийг алдагдуулж болзошгүй</string>
+    <string name="patch_source_dialog_no_mpp">.mpp файл олдсонгүй</string>
+    <string name="patch_source_dialog_no_releases">Одоогоор хувилбарууд байхгүй байна</string>
+    <string name="patch_source_dialog_unreachable">Холболт тогтоож чадсангүй</string>
+    <string name="patch_source_dialog_ghost_hint">Линк хуулж тавих эсвэл .mpp файл чирж оруулна уу</string>
+    <string name="patch_source_dialog_already_added">Таны эх сурвалжуудад аль хэдийн байгаа</string>
+    <string name="patch_source_dialog_position_of">%2$d-рын %1$d</string>
+    <string name="patch_source_dialog_duplicate_body">Энэхүү эх сурвалжтай ижил репозиторт байгаа тул дахин нэмэх нь ямар ч үр дүнгүй</string>
+    <string name="patch_source_dialog_duplicate_channel">Ижил репозитор, одоогоор %1$s дээр байна. Үүний оронд сувагийг нь сольж болно</string>
+    <string name="patch_source_dialog_show">#%1$d-ыг харуулах</string>
+    <string name="patch_source_dialog_switch">#%1$d-ыг %2$s болгож солих</string>
+    <string name="patch_source_dialog_pr_of">%1$s-ийн pull request (#%2$d). Хоёулаа ижил патчтай тохиолдолд жагсаалтын дээгүүр байгаа нь түрүүлнэ</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB унтраалттай</string>
     <string name="device_indicator_checking">Шалгаж байна…</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">Дэмжигч болох</string>
     <string name="people_more">Бас %1$s хүн</string>
     <string name="people_unavailable">Жагсаалтыг ачаалж чадсангүй</string>
+    <string name="contributor_profile">GitHub профиль</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Хамгийн сүүлийн</string>
     <string name="changelog_badge_prerelease">Урьдчилсан хувилбар</string>

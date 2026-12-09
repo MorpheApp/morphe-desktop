@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Kõik rakendused</string>
     <string name="home_filter_your_apps">Sinu rakendused</string>
+    <string name="home_filter_pin_tooltip">Ava Avaleht selles vahelehel</string>
+    <string name="home_filter_pinned_tooltip">Avaleht avaneb selles vahelehel</string>
+    <string name="home_filter_pin_description">Ava Avaleht %1$s</string>
     <string name="home_banner_view">Vaata</string>
     <string name="home_your_apps_install_ready">Installimiseks valmis</string>
     <string name="home_action_install_to_device">Installi seadmesse</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Pull requesti allikate allalaadimiseks on vaja GitHubi PAT-tokenit</string>
     <string name="source_error_pr_no_artifact">Pull requestile ei leitud artefakte</string>
     <string name="source_error_patcher_incompatible">See allikas on loodud patcheri %1$s jaoks, kuid Morphe %2$s sisaldab patcherit %3$s. Selle kasutamiseks uuendage Morphe'i</string>
+    <string name="source_error_bundle_linkage">See allikas ei tööta Morphe %1$s-iga: see ei suutnud laadida %2$s. Selle autor peab seda tõenäoliselt uuendama</string>
     <string name="version_label_local">Kohalik</string>
     <string name="add_source">Lisa allikas</string>
     <string name="source_sheet_title">Plaastriallikad</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Prioriteedi määramiseks lohige allikaid. Kui kahes allikas on sama plaaster, on eelis väiksematel numbritel</string>
     <string name="sources_page_reloading">Laaditakse allikaid uuesti…</string>
     <string name="source_card_version">Versioon</string>
+    <string name="source_card_refresh_tooltip">Kontrolli uuesti</string>
+    <string name="source_card_refresh_description">Kontrolli %1$s uuesti</string>
     <string name="source_card_pull_request">Muudatuspäisus</string>
     <string name="source_card_pinned">Kinnitatud</string>
     <string name="source_card_pinned_tip">Kinnitatud kõigis versioonides</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">Valige .mpp fail</string>
     <string name="patch_source_dialog_picker_select_folder">Valige kaust (kasutatakse uusimat .mpp faili)</string>
     <string name="patch_source_dialog_folder_hint">Valige kaust, et laadida alati sealt uusimat .mpp faili – kasulik plaastrite uuesti koostamisel</string>
+    <string name="patch_source_dialog_crumb">Allikad</string>
+    <string name="patch_source_dialog_crumb_new">uus</string>
+    <string name="patch_source_dialog_field_placeholder">Kleepige link või omanik/repo</string>
+    <string name="patch_source_dialog_paste">Kleepige</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Muudatuspäisus</string>
+    <string name="patch_source_dialog_kind_json">JSON-pakett</string>
+    <string name="patch_source_dialog_kind_file">.mpp fail</string>
+    <string name="patch_source_dialog_via_deep_link">Morphe lingi kaudu</string>
+    <string name="patch_source_dialog_via_bare">omanik/repo, loetakse GitHubina</string>
+    <string name="patch_source_dialog_via_dev_branch">dev haru, algab Pre-release'ist</string>
+    <string name="patch_source_dialog_via_main_branch">peamine haru, algab Stable'ist</string>
+    <string name="patch_source_dialog_via_release">Väljalase %1$s link, lisab kogu repo ja järgib selle uusimat väljalaset</string>
+    <string name="patch_source_dialog_via_dev_bundle">Pakettfail dev'is, algab Pre-release'ist</string>
+    <string name="patch_source_dialog_via_main_bundle">Pakettfail peamis harus</string>
+    <string name="patch_source_dialog_via_other_bundle">Pakettfail %1$s-is, laadib alati seda haru</string>
+    <string name="patch_source_dialog_priority_tooltip">Prioriteet. Trükke number või kasuta ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Liiguta üles</string>
+    <string name="patch_source_dialog_priority_down">Liiguta alla</string>
+    <string name="patch_source_dialog_move_to">Liiguta kohale #%1$d, enne %2$s</string>
+    <string name="patch_source_dialog_new_tag">Uus</string>
+    <string name="patch_source_dialog_prerelease_warning">Eelväljalase ehitused võivad olla ebastabiilsed või rikkuda paigutamist</string>
+    <string name="patch_source_dialog_no_mpp">.mpp faili ei leitud</string>
+    <string name="patch_source_dialog_no_releases">Väljalaskeid pole veel</string>
+    <string name="patch_source_dialog_unreachable">Ühendust ei õnnistunud</string>
+    <string name="patch_source_dialog_ghost_hint">Kleepi link või lohista .mpp fail</string>
+    <string name="patch_source_dialog_already_added">On juba teie allikate hulgas</string>
+    <string name="patch_source_dialog_position_of">#%1$d / %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Sama hoidla kui see allikas, seega selle uuesti lisamine ei muuta midagi</string>
+    <string name="patch_source_dialog_duplicate_channel">Sama hoidla, praegune on %1$s. Võite selle asemel vahetada kanalit</string>
+    <string name="patch_source_dialog_show">Näita #%1$d</string>
+    <string name="patch_source_dialog_switch">Vaheta #%1$d komplektiks %2$s</string>
+    <string name="patch_source_dialog_pr_of">Kasutaja %1$s pull request (#%2$d). Kui mõlemal on sama lapp, võidab listis kõrgem</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB on väljas</string>
     <string name="device_indicator_checking">Kontrollimine…</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">Saage toetajaks</string>
     <string name="people_more">Ja veel %1$s</string>
     <string name="people_unavailable">Loendit ei õnnestunud laadida</string>
+    <string name="contributor_profile">GitHubi profiil</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Uusim</string>
     <string name="changelog_badge_prerelease">Eelversioon</string>

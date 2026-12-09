@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Programu zote</string>
     <string name="home_filter_your_apps">Programu zako</string>
+    <string name="home_filter_pin_tooltip">Fungua Nyumbani kwenye tab hii</string>
+    <string name="home_filter_pinned_tooltip">Nyumbani inafunguka kwenye tab hii</string>
+    <string name="home_filter_pin_description">Fungua Nyumbani kwenye %1$s</string>
     <string name="home_banner_view">Tazama</string>
     <string name="home_your_apps_install_ready">Tayari kusakinishwa</string>
     <string name="home_action_install_to_device">Sakinisha kwenye kifaa</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">GitHub PAT inahitajika ili kupakua vyanzo vya ombi la mabadiliko</string>
     <string name="source_error_pr_no_artifact">Hakuna artifacts zilizopatikana kwa ombi la mabadiliko</string>
     <string name="source_error_patcher_incompatible">Chanzo hiki kimeundwa kwa patcher %1$s, lakini Morphe %2$s inajumuisha patcher %3$s. Sasisha Morphe ili kukitumia</string>
+    <string name="source_error_bundle_linkage">Chanzo hiki hakifanyi kazi na Morphe %1$s: hakikuweza kupakia %2$s. Mwandishi wake anaweza kuhitaji kukisasisha</string>
     <string name="version_label_local">Hapa</string>
     <string name="add_source">Ongeza chanzo</string>
     <string name="source_sheet_title">Vyanzo vya patch</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Buruta vyanzo ili kuweka kipaumbele. Namba ndogo hupata kipaumbele wakati vyanzo viwili vinapojumuisha kiraka kilekile</string>
     <string name="sources_page_reloading">Inapakia upya vyanzo…</string>
     <string name="source_card_version">Toleo</string>
+    <string name="source_card_refresh_tooltip">Angalia tena</string>
+    <string name="source_card_refresh_description">Angalia %1$s tena</string>
     <string name="source_card_pull_request">Ombi la kuvuta</string>
     <string name="source_card_pinned">Imepiniwa</string>
     <string name="source_card_pinned_tip">Imepiniwa katika Toleo Zote</string>
@@ -745,6 +751,41 @@
     <string name="patch_source_dialog_picker_select_file">Chagua faili ya .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Chagua folda (ya hivi karibuni ya .mpp itatumika)</string>
     <string name="patch_source_dialog_folder_hint">Chagua folda ili kila mara upakie .mpp mpya zaidi ndani yake - inafaa wakati wa kujenga upya patches</string>
+    <string name="patch_source_dialog_crumb">Vyanzo</string>
+    <string name="patch_source_dialog_crumb_new">mpya</string>
+    <string name="patch_source_dialog_field_placeholder">Bandika kiungo, au mmiliki/repo</string>
+    <string name="patch_source_dialog_paste">Bandika</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Ombi la kuvuta</string>
+    <string name="patch_source_dialog_kind_json">Kifurushi cha JSON</string>
+    <string name="patch_source_dialog_kind_file">faili la .mpp</string>
+    <string name="patch_source_dialog_via_deep_link">Kutoka kwenye kiungo cha Morphe</string>
+    <string name="patch_source_dialog_via_bare">mmiliki/repo, inasomwa kama GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">tawi la dev, huanza kwenye Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">tawi kuu, huanza kwenye Stable</string>
+    <string name="patch_source_dialog_via_release">Kiungo cha Release %1$s, huongeza repo nzima na hufuata toleo lake la hivi karibuni</string>
+    <string name="patch_source_dialog_via_dev_bundle">Faili ya Bundle kwenye dev, huanza kwenye Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">Faili ya Bundle kwenye tawi kuu</string>
+    <string name="patch_source_dialog_via_other_bundle">Faili ya Bundle kwenye %1$s, daima hupakia tawi hili</string>
+    <string name="patch_source_dialog_priority_tooltip">Kipaumbele. Andika namba au tumia ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Sogeza juu</string>
+    <string name="patch_source_dialog_priority_down">Sogeza chini</string>
+    <string name="patch_source_dialog_move_to">Sogeza kwenda #%1$d, kabla ya %2$s</string>
+    <string name="patch_source_dialog_new_tag">Mpya</string>
+    <string name="patch_source_dialog_prerelease_warning">Builds za kabla ya toleo zinaweza kuwa zisizo imara au kuharibu patching</string>
+    <string name="patch_source_dialog_no_mpp">Hakuna .mpp iliyopatikana</string>
+    <string name="patch_source_dialog_no_releases">Hakuna matoleo bado</string>
+    <string name="patch_source_dialog_unreachable">Hakuweza kufikiwa</string>
+    <string name="patch_source_dialog_ghost_hint">Bandika kiungo au weka .mpp</string>
+    <string name="patch_source_dialog_already_added">Tayari ipo katika vyanzo vyako</string>
+    <string name="patch_source_dialog_position_of">#%1$d kati ya %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Repository sawa na chanzo hiki, hivyo kuiongeza tena hakutafanya chochote</string>
+    <string name="patch_source_dialog_duplicate_channel">Repository sawa, kwa sasa iko kwenye %1$s. Unaweza kubadilisha chaneli yake badala yake</string>
+    <string name="patch_source_dialog_show">Onyesha #%1$d</string>
+    <string name="patch_source_dialog_switch">Badili #%1$d kwenda %2$s</string>
+    <string name="patch_source_dialog_pr_of">Ombi la pull la %1$s (#%2$d). Pale ambapo vyote vina patch moja, ile ya juu zaidi kwenye orodha ndiyo inayotumika</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB imezimwa</string>
     <string name="device_indicator_checking">Inakagua…</string>
@@ -1023,7 +1064,9 @@
     <string name="supporters_become">Kuwa mfadhili</string>
     <string name="people_more">Na %1$s zaidi</string>
     <string name="people_unavailable">Hakuweza kupakiwa orodha</string>
+    <string name="contributor_profile">Wasifu wa GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Ya hivi punde</string>
     <string name="changelog_badge_prerelease">Toleo la awali</string>
