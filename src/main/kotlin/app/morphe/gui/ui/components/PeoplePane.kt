@@ -149,6 +149,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
+import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
 import kotlinx.coroutines.flow.filterNotNull
@@ -207,6 +208,9 @@ private val PersonCellWidth = 84.dp
 private const val MIN_PERSON_COLUMNS = 3
 
 private val AvatarSize = 56.dp
+
+// The size a GitHub picture is served at, which the API sets for a smaller picture than ours
+private val GitHubAvatarSize = Regex("""^(https://avatars\.githubusercontent\.com/.*[?&]s=)\d+$""")
 private val ProjectAvatarSize = 40.dp
 
 private val AvatarRingWidth = 2.dp
@@ -733,14 +737,23 @@ private fun PersonAvatar(
     // Cells are reused positionally, so a period change hands this slot a different person.
     // Start from the memory cache so an already loaded picture shows on the first frame
     // instead of fading in again.
-    val cachedPicture = remember(person.avatar) { person.avatar?.let(AvatarLoader::cachedAvatar) }
-    var picture by remember(person.avatar) { mutableStateOf(cachedPicture) }
-    LaunchedEffect(person.avatar) {
-        if (picture == null) {
-            picture = person.avatar?.let { AvatarLoader.loadAvatar(it, httpClient) }
+    // Fetched at the pixels of the grid's picture on this screen, which the card's smaller one
+    // shares rather than downloading the same picture twice.
+    val density = LocalDensity.current
+    val avatar = remember(person.avatar, density) {
+        person.avatar?.let { url ->
+            val pixels = ceil(with(density) { AvatarSize.toPx() }).toInt()
+            GitHubAvatarSize.matchEntire(url)?.let { it.groupValues[1] + pixels } ?: url
         }
     }
-    val pictureAlpha = remember(person.avatar) { Animatable(if (cachedPicture != null) 1f else 0f) }
+    val cachedPicture = remember(avatar) { avatar?.let(AvatarLoader::cachedAvatar) }
+    var picture by remember(avatar) { mutableStateOf(cachedPicture) }
+    LaunchedEffect(avatar) {
+        if (picture == null) {
+            picture = avatar?.let { AvatarLoader.loadAvatar(it, httpClient) }
+        }
+    }
+    val pictureAlpha = remember(avatar) { Animatable(if (cachedPicture != null) 1f else 0f) }
     LaunchedEffect(picture) {
         pictureAlpha.animateTo(if (picture != null) 1f else 0f, tween(AVATAR_ANIMATION_MILLIS))
     }
