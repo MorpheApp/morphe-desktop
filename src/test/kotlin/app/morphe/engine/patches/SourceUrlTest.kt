@@ -69,6 +69,8 @@ class SourceUrlTest {
         assertEquals("https://codeberg.org/Owner/Repo/issues", codeberg.issuesUrl)
         assertEquals("https://codeberg.org/Owner/Repo/releases/tag/v1.2.3", codeberg.releaseUrl("v1.2.3"))
         assertEquals("https://codeberg.org/Owner.png", codeberg.ownerAvatarUrl)
+        assertEquals("https://codeberg.org/api/v1/users/Owner", codeberg.ownerAvatarApiUrl)
+        assertEquals(null, gitlab.ownerAvatarApiUrl)
         assertEquals("main", codeberg.branch)
         assertEquals("patches-bundle.json", codeberg.filePath)
         assertEquals("https://codeberg.org/Owner/Repo/raw/branch/dev/patches-bundle.json", codeberg.rawFileUrl(BRANCH_DEV))

@@ -600,7 +600,6 @@ fun HomeScreenContent(
                                             coroutineScope.launch {
                                                 patchSourceManager.updateSource(updated)
                                                 orderedIds?.let { patchSourceManager.reorderSources(it) }
-                                                viewModel.retryLoadPatches(forceRefresh = true)
                                             }
                                         },
                                         onRemove = { id ->

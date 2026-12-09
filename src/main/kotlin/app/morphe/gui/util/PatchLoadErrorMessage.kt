@@ -8,8 +8,10 @@ package app.morphe.gui.util
 import androidx.compose.runtime.Composable
 import app.morphe.engine.GitHubPatMissingException
 import app.morphe.engine.PatchBundleIncompatibleException
+import app.morphe.engine.PatchBundleLinkageException
 import app.morphe.engine.PatchSourceLoadException
 import app.morphe.engine.UpdateChecker
+import app.morphe.engine.failedClass
 import app.morphe.engine.patches.PatchBundleSignerChangedException
 import app.morphe.engine.readableMessage
 import app.morphe.morphe_desktop.generated.resources.*
@@ -30,11 +32,8 @@ private fun formatIncompatiblePatcherArgs(e: PatchBundleIncompatibleException): 
     return arrayOf(req, app, cur)
 }
 
-private fun formatLinkageErrorArgs(): Array<out Any> {
-    val app = UpdateChecker.currentVersion() ?: "?"
-    val cur = currentPatcherVersion ?: "?"
-    return arrayOf("?", app, cur)
-}
+private fun formatLinkageErrorArgs(failedClass: String): Array<out Any> =
+    arrayOf(UpdateChecker.currentVersion() ?: "?", failedClass)
 
 /** Maps load failure exceptions to localized or human-readable strings. */
 private inline fun <T> mapPatchLoadError(
@@ -68,6 +67,9 @@ private inline fun <T> mapPatchLoadError(
     is PatchBundleIncompatibleException ->
         onResource(Res.string.source_error_patcher_incompatible, formatIncompatiblePatcherArgs(e))
 
+    is PatchBundleLinkageException ->
+        onResource(Res.string.source_error_bundle_linkage, formatLinkageErrorArgs(e.failedClass))
+
     is PatchSourceLoadException -> {
         val cause = e.cause
         when {
@@ -75,8 +77,10 @@ private inline fun <T> mapPatchLoadError(
                 onResource(Res.string.sources_management_signing_key_changed_hint, emptyArray())
             cause is PatchBundleIncompatibleException ->
                 onResource(Res.string.source_error_patcher_incompatible, formatIncompatiblePatcherArgs(cause))
+            cause is PatchBundleLinkageException ->
+                onResource(Res.string.source_error_bundle_linkage, formatLinkageErrorArgs(cause.failedClass))
             cause is LinkageError ->
-                onResource(Res.string.source_error_patcher_incompatible, formatLinkageErrorArgs())
+                onResource(Res.string.source_error_bundle_linkage, formatLinkageErrorArgs(cause.failedClass))
             e.message?.contains("A GitHub PAT is required", ignoreCase = true) == true ->
                 onResource(Res.string.source_error_github_pat_required, emptyArray())
             e.message?.contains("No artifacts found", ignoreCase = true) == true ||
@@ -87,7 +91,7 @@ private inline fun <T> mapPatchLoadError(
     }
 
     is LinkageError ->
-        onResource(Res.string.source_error_patcher_incompatible, formatLinkageErrorArgs())
+        onResource(Res.string.source_error_bundle_linkage, formatLinkageErrorArgs(e.failedClass))
 
     else -> when {
         e.message?.contains("A GitHub PAT is required", ignoreCase = true) == true ->

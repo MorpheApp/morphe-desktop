@@ -216,10 +216,13 @@ class PatchSourceManager(
         _sourceVersion.value++
     }
 
-    /** Updates patch source configuration and invalidates cached repository. */
+    /** Updates patch source configuration, dropping its cached repository when the URL or type changes. */
     suspend fun updateSource(updated: PatchSource) {
+        val previous = _allSources.value.firstOrNull { it.id == updated.id }
         configRepository.updatePatchSource(updated)
-        repositories.remove(updated.id)
+        if (previous == null || previous.type != updated.type || previous.url != updated.url) {
+            repositories.remove(updated.id)
+        }
         if (cachedActiveSource?.id == updated.id) {
             cachedActiveSource = updated
             cachedActiveRepo = getRepositoryForSource(updated)
@@ -234,7 +237,6 @@ class PatchSourceManager(
         if (current.name != newName && newName.isNotBlank() && !PatchSourceNaming.isRawOrCorruptedName(newName)) {
             Logger.info("Syncing patch source '${current.name}' (id=$sourceId) name from manifest -> '$newName'")
             configRepository.updatePatchSource(current.copy(name = newName))
-            repositories.remove(sourceId)
             refreshEnabledSources()
             _sourceVersion.value++
         }
