@@ -774,8 +774,6 @@
     <string name="patch_source_dialog_picker_select_file">Select .mpp file</string>
     <string name="patch_source_dialog_picker_select_folder">Select a folder (newest .mpp is used)</string>
     <string name="patch_source_dialog_folder_hint">Pick a folder to always load the newest .mpp inside it - handy when rebuilding patches</string>
-    <string name="patch_source_dialog_crumb">Sources</string>
-    <string name="patch_source_dialog_crumb_new">new</string>
     <string name="patch_source_dialog_field_placeholder">Paste a link, or owner/repo</string>
     <string name="patch_source_dialog_paste">Paste</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
