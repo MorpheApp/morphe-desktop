@@ -80,7 +80,6 @@ jobs:
       # Step 2: Compile app to check string resources
       - name: Compile app to check resources
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           _JAVA_OPTIONS: "-Djava.awt.headless=true"
         run: |
           chmod +x ./gradlew

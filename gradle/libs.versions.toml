@@ -7,7 +7,7 @@ kotlin = "2.4.21"
 picocli = "4.7.7"
 # Keep in step with morphe-patcher: Gradle ships only one of the two, picked by comparing hashes as versions
 arsclib = "e016e76dcc"
-morphe-patcher = "2.9.0-dev.5"
+morphe-patcher = "2.9.0-dev.9"
 
 # Compose Desktop
 compose = "1.13.0"
@@ -44,7 +44,7 @@ oshi = "7.8.1"
 arsclib = { module = "com.github.MorpheApp:ARSCLib", version.ref = "arsclib" }
 junit-params = { module = "org.junit.jupiter:junit-jupiter-params", version.ref = "junit" }
 picocli = { module = "info.picocli:picocli", version.ref = "picocli" }
-morphe-patcher = { module = "app.morphe:morphe-patcher", version.ref = "morphe-patcher" }
+morphe-patcher = { module = "io.github.morpheapp:morphe-patcher", version.ref = "morphe-patcher" }
 
 # Ktor Client
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
