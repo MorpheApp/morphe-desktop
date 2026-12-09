@@ -10,8 +10,9 @@ import app.morphe.engine.ReleaseChannel
 import app.morphe.engine.SelfUpdater
 import app.morphe.engine.SelfUpdater.AppInstallation
 import app.morphe.engine.UpdateChecker
-import app.morphe.engine.config.EngineConfigRepository
+import app.morphe.engine.network.AccessTokens
 import app.morphe.engine.network.HttpService
+import app.morphe.engine.network.TokenHost
 import app.morphe.engine.network.sharedHttpClient
 import app.morphe.engine.util.Logger
 import app.morphe.engine.util.formatFileSize
@@ -84,7 +85,7 @@ internal object UpdateCommand : Callable<Int> {
                     var lastLoggedPct = -10
                     var lastLoggedBytes = 0L
                     val staged = runBlocking {
-                        val pat = EngineConfigRepository.shared.loadConfig().gitHubPat
+                        val pat = AccessTokens.shared.usable(TokenHost.GITHUB)
                         SelfUpdater.downloadAndVerify(
                             info = info,
                             installation = writable,

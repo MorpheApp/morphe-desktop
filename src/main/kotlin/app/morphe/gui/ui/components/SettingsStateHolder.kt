@@ -198,11 +198,6 @@ class SettingsStateHolder(
         scope.launch { engineConfigRepository.setDefaultOutputDirectory(path) }
     }
 
-    fun setGitHubPat(pat: String) {
-        engineConfig = engineConfig.copy(gitHubPat = pat)
-        scope.launch { engineConfigRepository.setGitHubPat(pat) }
-    }
-
     fun setKeystorePath(path: String?) {
         scope.launch { engineConfigRepository.setKeystorePath(path) }
     }

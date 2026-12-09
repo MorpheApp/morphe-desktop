@@ -276,6 +276,9 @@ internal fun SlimPasswordField(
     modifier: Modifier = Modifier,
     placeholder: String = "",
     enabled: Boolean = true,
+    leadingIcon: (@Composable () -> Unit)? = null,
+    isError: Boolean = false,
+    showClearButton: Boolean = false,
 ) {
     var passwordVisible by remember { mutableStateOf(false) }
     val dimens = MorpheTheme.dimens
@@ -297,18 +300,25 @@ internal fun SlimPasswordField(
     }
 
     val borderWidth by animateDpAsState(
-        if (isFocused) 1.5.dp else 1.dp,
+        if (isFocused || isError) 1.5.dp else 1.dp,
         animationSpec = spring(dampingRatio = 0.7f, stiffness = 400f),
         label = "slimPasswordBorderWidth",
     )
     val containerColor by animateColorAsState(
-        if (isFocused) MorpheTheme.colors.primary.copy(alpha = 0.04f) else Color.Transparent,
+        when {
+            isError -> MaterialTheme.colorScheme.error.copy(alpha = 0.04f)
+            isFocused -> MorpheTheme.colors.primary.copy(alpha = 0.04f)
+            else -> Color.Transparent
+        },
         animationSpec = MorpheMotion.fastTween(),
         label = "slimPasswordBg",
     )
     val borderColor by animateColorAsState(
-        if (isFocused) MorpheTheme.colors.primary.copy(alpha = MorpheTheme.alphas.borderFocus)
-        else MaterialTheme.colorScheme.outline.copy(alpha = MorpheTheme.alphas.borderMuted),
+        when {
+            isError -> MaterialTheme.colorScheme.error
+            isFocused -> MorpheTheme.colors.primary.copy(alpha = MorpheTheme.alphas.borderFocus)
+            else -> MaterialTheme.colorScheme.outline.copy(alpha = MorpheTheme.alphas.borderMuted)
+        },
         animationSpec = MorpheMotion.fastTween(),
         label = "slimPasswordBorder",
     )
@@ -334,6 +344,10 @@ internal fun SlimPasswordField(
                     .padding(start = 10.dp, end = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                if (leadingIcon != null) {
+                    leadingIcon()
+                    Spacer(modifier = Modifier.width(8.dp))
+                }
                 Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                     if (state.text.isEmpty() && placeholder.isNotEmpty()) {
                         Text(
@@ -343,6 +357,24 @@ internal fun SlimPasswordField(
                         )
                     }
                     innerTextField()
+                }
+                if (showClearButton) {
+                    AnimatedVisibility(
+                        visible = enabled && state.text.isNotEmpty(),
+                        enter = fadeIn(MorpheMotion.fastTween()) + scaleIn(MorpheMotion.fastTween()),
+                        exit = fadeOut(MorpheMotion.fastTween()) + scaleOut(MorpheMotion.fastTween()),
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Spacer(modifier = Modifier.width(4.dp))
+                            MorpheIconButton(
+                                icon = MorpheIcons.Clear,
+                                contentDescription = stringResource(Res.string.clear),
+                                size = MorpheIconButtonSize.TINY,
+                                variant = MorpheIconButtonVariant.GHOST,
+                                onClick = { currentOnValueChange("") },
+                            )
+                        }
+                    }
                 }
                 MorpheIconButton(
                     icon = if (passwordVisible) MorpheIcons.VisibilityOff else MorpheIcons.Visibility,

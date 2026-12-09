@@ -5,7 +5,10 @@
 
 package app.morphe.engine.patches
 
+import app.morphe.engine.config.EngineConfigRepository
+import app.morphe.engine.network.AccessTokens
 import app.morphe.engine.network.HttpService
+import app.morphe.engine.network.TokenHost
 import app.morphe.engine.network.createHttpClient
 import com.sun.net.httpserver.HttpExchange
 import com.sun.net.httpserver.HttpServer
@@ -292,15 +295,22 @@ class RemotePatchSourcesTest {
                 assertEquals(listOf("v1.3.0", "v1.2.0-dev.5"), ghSource.listReleases().getOrThrow().map { it.tagName })
 
                 // 3. PAT retry on raw.githubusercontent.com 404
-                val privateSource = JsonPatchSource(
-                    http = http,
-                    endpoint = "https://raw.githubusercontent.com/Owner/Repo/main/patches-bundle.json",
-                    patProvider = { "secret-pat" },
-                    urlRewriter = { it.replace("https://raw.githubusercontent.com", "$base/private") },
-                )
-                val privateRelease = privateSource.fetchLatestFromManifest(prerelease = false).getOrThrow()
-                assertEquals("v4.0.0", privateRelease.tagName)
-                assertEquals(1, patRetryAttempts)
+                val tempConfigDir = Files.createTempDirectory("json-pat-test-").toFile()
+                try {
+                    val tokens = AccessTokens(EngineConfigRepository(tempConfigDir.resolve("config.json")))
+                    tokens.save(mapOf(TokenHost.GITHUB to "secret-pat"))
+                    val privateSource = JsonPatchSource(
+                        http = http,
+                        endpoint = "https://raw.githubusercontent.com/Owner/Repo/main/patches-bundle.json",
+                        tokens = tokens,
+                        urlRewriter = { it.replace("https://raw.githubusercontent.com", "$base/private") },
+                    )
+                    val privateRelease = privateSource.fetchLatestFromManifest(prerelease = false).getOrThrow()
+                    assertEquals("v4.0.0", privateRelease.tagName)
+                    assertEquals(1, patRetryAttempts)
+                } finally {
+                    tempConfigDir.deleteRecursively()
+                }
 
                 // 4. PatchCache dirName mapping & 404 error handling
                 assertEquals("MorpheApp-morphe-patches", PatchCache.dirName("MorpheApp/morphe-patches"))
@@ -312,6 +322,66 @@ class RemotePatchSourcesTest {
             assertEquals("json-bundle-bytes", tempFile.readText())
         } finally {
             tempFile.delete()
+        }
+    }
+
+    @Test
+    fun `GitHubPatchSource and GitLabPatchSource send Bearer tokens when configured`() {
+        val tempConfigDir = Files.createTempDirectory("source-pat-test-").toFile()
+        var ghAuth: String? = null
+        var glReleasesAuth: String? = null
+        var glHeadAuth: String? = null
+        try {
+            val tokens = AccessTokens(EngineConfigRepository(tempConfigDir.resolve("config.json")))
+            runBlocking {
+                tokens.save(mapOf(TokenHost.GITHUB to "gh-secret", TokenHost.GITLAB to "gl-secret"))
+            }
+            withLocalHttp(
+                handler = { exchange ->
+                    val base = "http://127.0.0.1:${exchange.localAddress.port}"
+                    val auth = exchange.requestHeaders.getFirst("Authorization")
+                    when (exchange.requestURI.rawPath) {
+                        "/gh-api/repos/Owner/Repo/releases" -> {
+                            ghAuth = auth
+                            if (auth == "Bearer gh-secret") {
+                                exchange.respond(
+                                    200,
+                                    """[{"id":1,"tag_name":"v1.0.0","assets":[]}]""".toByteArray(),
+                                )
+                            } else {
+                                exchange.respond(401, ByteArray(0))
+                            }
+                        }
+                        "/gl-api/projects/group%2Frepo/releases" -> {
+                            glReleasesAuth = auth
+                            if (auth == "Bearer gl-secret") {
+                                exchange.respond(
+                                    200,
+                                    """[{"tag_name":"v2.0.0","assets":{"links":[{"name":"p.mpp","direct_asset_url":"$base/files/p.mpp"}]}}]""".toByteArray(),
+                                )
+                            } else {
+                                exchange.respond(401, ByteArray(0))
+                            }
+                        }
+                        else -> {
+                            glHeadAuth = auth
+                            exchange.respond(404, ByteArray(0))
+                        }
+                    }
+                },
+            ) { base, http ->
+                val gh = GitHubPatchSource(http, "Owner/Repo", apiBase = "$base/gh-api", rawBase = "$base/gh-raw", tokens = tokens)
+                assertEquals(listOf("v1.0.0"), gh.listReleases().getOrThrow().map { it.tagName })
+                assertEquals("Bearer gh-secret", ghAuth)
+
+                val gl = GitLabPatchSource(http, "group/repo", apiBase = "$base/gl-api", rawBase = "$base/gl-raw", tokens = tokens)
+                assertEquals(listOf("v2.0.0"), gl.listReleases().getOrThrow().map { it.tagName })
+                assertEquals("Bearer gl-secret", glReleasesAuth)
+                // Non-GitLab direct asset URL receives no Bearer token on HEAD.
+                assertNull(glHeadAuth)
+            }
+        } finally {
+            tempConfigDir.deleteRecursively()
         }
     }
 }

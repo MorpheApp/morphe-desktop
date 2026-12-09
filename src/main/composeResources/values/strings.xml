@@ -1075,10 +1075,16 @@
     <string name="settings_runtime_logs_cleared_success">Logs cleared on device</string>
     <string name="settings_runtime_logs_nothing_captured">Nothing captured yet. Run the patched app on your phone, then save again</string>
 
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">A GitHub Personal Access Token (PAT) with the public_repo scope is required to download pull request artifacts. Create a PAT with scope public_repo on %1$s</string>
-    <string name="settings_github_pat_label">Personal Access Token</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Access tokens</string>
+    <string name="settings_access_tokens_github_description">For pull request sources, private repositories and a higher GitHub rate limit</string>
+    <string name="settings_access_tokens_gitlab_description">For sources in private GitLab repositories</string>
+    <string name="settings_access_token_create">Create a token on %1$s</string>
+    <string name="settings_access_token_create_description">Opens %1$s with the %2$s scope already picked</string>
+    <string name="settings_access_token_checking">Checking with %1$s…</string>
+    <string name="settings_access_token_account">Signed in to %1$s as %2$s</string>
+    <string name="settings_access_token_rejected">%1$s turned this token down. It may have expired or been revoked</string>
+    <string name="settings_access_token_unreachable">Couldn't reach %1$s to check this token</string>
 
     <!-- App Info Dialog -->
     <string name="about_component">Desktop</string>

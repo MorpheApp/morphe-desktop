@@ -63,6 +63,16 @@ class SourceUrlTest {
         assertEquals("custom.json", gitlab.filePath)
         assertEquals("https://gitlab.com/Owner/Repo/-/raw/main/custom.json", gitlab.rawFileUrl(BRANCH_STABLE))
 
+        val nestedGitlab = SourceUrl.parse("https://gitlab.com/group/subgroup/repo/-/raw/dev/patches-bundle.json")!!
+        assertEquals("group/subgroup", nestedGitlab.owner)
+        assertEquals("repo", nestedGitlab.repo)
+        assertEquals("group/subgroup/repo", nestedGitlab.repoPath)
+        assertEquals("https://gitlab.com/group/subgroup/repo", nestedGitlab.repositoryUrl)
+        assertEquals("gitlab=group/subgroup/repo", nestedGitlab.repositoryKey)
+        assertEquals("dev", nestedGitlab.branch)
+        assertEquals("https://unavatar.io/gitlab/group", nestedGitlab.ownerAvatarUrl)
+        assertEquals("gitlab=group/subgroup/repo", SourceUrl.parse("https://gitlab.com/group/subgroup/repo")?.repositoryKey)
+
         val codeberg = SourceUrl.parse("https://codeberg.org/Owner/Repo/src/branch/main/patches-bundle.json")!!
         assertEquals(CodeHost.CODEBERG, codeberg.codeHost)
         assertEquals("codeberg=Owner/Repo", codeberg.repositoryKey)
@@ -81,6 +91,7 @@ class SourceUrlTest {
         assertEquals("v1.2.3", SourceUrl.parse("https://github.com/Owner/Repo/releases/tag/v1.2.3")?.pinnedTag)
         assertEquals("v1.2.4", SourceUrl.parse("https://github.com/Owner/Repo/release/tag/v1.2.4")?.pinnedTag)
         assertEquals("v2.0.0", SourceUrl.parse("https://gitlab.com/Owner/Repo/-/releases/v2.0.0")?.pinnedTag)
+        assertEquals("v2.2.0", SourceUrl.parse("https://gitlab.com/group/subgroup/repo/-/releases/v2.2.0")?.pinnedTag)
         assertEquals("v2.1.0", SourceUrl.parse("https://gitlab.com/Owner/Repo/releases/v2.1.0")?.pinnedTag)
         assertEquals("v3.0.0", SourceUrl.parse("https://codeberg.org/Owner/Repo/releases/tag/v3.0.0")?.pinnedTag)
         assertNull(SourceUrl.parse("https://github.com/Owner/Repo/tree/main")?.pinnedTag)
@@ -163,6 +174,10 @@ class SourceUrlTest {
             SourceUrl.normalizeJsonUrl("gitlab.com/Owner/Repo/-/tree/main"),
         )
         assertEquals(
+            "https://gitlab.com/group/subgroup/repo/-/raw/dev/patches-bundle.json",
+            SourceUrl.normalizeJsonUrl("https://gitlab.com/group/subgroup/repo/-/tree/dev"),
+        )
+        assertEquals(
             "https://codeberg.org/Owner/Repo/raw/branch/dev/custom.json",
             SourceUrl.normalizeJsonUrl("https://codeberg.org/Owner/Repo/src/branch/dev/custom.json"),
         )
@@ -174,5 +189,53 @@ class SourceUrlTest {
         assertNull(SourceUrl.normalizeJsonUrl("ftp://example.com/patches.json"))
         assertNull(SourceUrl.normalizeJsonUrl("https://github.com/Owner/Repo/pull/42"))
         assertNull(SourceUrl.normalizeJsonUrl("https://github.com/Owner/Repo"))
+    }
+
+    private fun tokenUrl(url: String): String? = SourceUrl.parse(url)?.tokenUrl
+
+    @Test
+    fun `raw github link takes a token itself, other github links take none`() {
+        val raw = "https://raw.githubusercontent.com/owner/repo/dev/patches-bundle.json"
+        assertEquals(raw, tokenUrl(raw))
+        assertNull(tokenUrl("https://github.com/owner/repo/releases/download/v1.0.0/patches.mpp"))
+    }
+
+    @Test
+    fun `gitlab raw file is read by a token through the api`() {
+        assertEquals(
+            "https://gitlab.com/api/v4/projects/owner%2Frepo/repository/files/patches-bundle.json/raw?ref=dev",
+            tokenUrl("https://gitlab.com/owner/repo/-/raw/dev/patches-bundle.json?inline=false"),
+        )
+        assertEquals(
+            "https://gitlab.com/api/v4/projects/group%2Fsubgroup%2Frepo/repository/files/bundles%2Fmy%20bundle.json/raw?ref=main",
+            tokenUrl("https://gitlab.com/group/subgroup/repo/-/raw/main/bundles/my%20bundle.json"),
+        )
+    }
+
+    @Test
+    fun `gitlab release asset is read by a token through the api`() {
+        assertEquals(
+            "https://gitlab.com/api/v4/projects/owner%2Frepo/releases/v1.0.0/downloads/bin/patches.mpp",
+            tokenUrl("https://gitlab.com/owner/repo/-/releases/v1.0.0/downloads/bin/patches.mpp"),
+        )
+        assertEquals(
+            "https://gitlab.com/api/v4/projects/owner%2Frepo/releases/permalink/latest/downloads/patches.mpp",
+            tokenUrl("https://gitlab.com/owner/repo/-/releases/permalink/latest/downloads/patches.mpp"),
+        )
+    }
+
+    @Test
+    fun `gitlab api link takes a token itself`() {
+        val api = "https://gitlab.com/api/v4/projects/owner%2Frepo/packages/generic/patches/1.0.0/patches.mpp"
+        assertEquals(api, tokenUrl(api))
+    }
+
+    @Test
+    fun `links no token reaches have no token address`() {
+        assertNull(tokenUrl("https://gitlab.com/owner/repo"))
+        assertNull(tokenUrl("https://gitlab.com/owner/repo/-/releases/v1.0.0"))
+        assertNull(tokenUrl("https://gitlab.com/owner/repo/-/raw/dev"))
+        assertNull(tokenUrl("https://codeberg.org/owner/repo/raw/branch/dev/patches-bundle.json"))
+        assertNull(tokenUrl("https://example.com/patches/bundle.json"))
     }
 }

@@ -5,7 +5,8 @@
 
 package app.morphe.engine
 
-import app.morphe.engine.config.EngineConfigRepository
+import app.morphe.engine.network.AccessTokens
+import app.morphe.engine.network.TokenHost
 import app.morphe.engine.util.Logger
 import app.morphe.engine.util.isDevTag
 import app.morphe.engine.util.isNewerVersion
@@ -194,8 +195,8 @@ object UpdateChecker {
         val clean = version.normalizeVersion()
         val apiUrl = "https://api.github.com/repos/$REPO_OWNER/$REPO_NAME/releases/tags/v$clean"
         val pat = runCatching {
-            runBlocking { EngineConfigRepository.shared.loadConfig().gitHubPat }
-        }.getOrNull()?.takeIf { it.isNotBlank() }
+            runBlocking { AccessTokens.shared.usable(TokenHost.GITHUB) }
+        }.getOrNull()
 
         return try {
             val builder = HttpRequest.newBuilder(URI(apiUrl))

@@ -5,6 +5,7 @@
 
 package app.morphe.gui.data.repository
 
+import app.morphe.engine.network.AccessTokens
 import app.morphe.engine.network.HttpService
 import app.morphe.engine.patches.BRANCH_DEV
 import app.morphe.engine.patches.BRANCH_STABLE
@@ -27,6 +28,7 @@ import kotlinx.coroutines.withContext
 
 class ChangelogRepository(
     httpClient: HttpClient,
+    private val tokens: AccessTokens = AccessTokens.shared,
 ) {
     private val http = HttpService(httpClient)
     private val mutex = Mutex()
@@ -38,7 +40,7 @@ class ChangelogRepository(
             mutex.withLock {
                 cache[url]?.let { return@withContext it }
                 val entries = try {
-                    ChangelogParser.parse(http.request<String>(url))
+                    ChangelogParser.parse(tokens.rawFileRequest<String>(http, url))
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {

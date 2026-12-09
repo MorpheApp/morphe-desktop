@@ -52,7 +52,7 @@ internal data class AdvancedSearchVisibility(
     val verifyWithSdk: Boolean,
     val androidSdkPath: Boolean,
     val runtimeLogs: Boolean,
-    val githubPat: Boolean,
+    val accessTokens: Boolean,
 ) {
     val hasLinkRoutingGroup: Boolean get() = routeLinks || disableStockLinks
     val hasDeveloperGroup: Boolean
@@ -64,7 +64,7 @@ internal data class AdvancedSearchVisibility(
             stripLibs ||
             hasDeveloperGroup ||
             runtimeLogs ||
-            githubPat
+            accessTokens
 }
 
 @Composable
@@ -81,7 +81,7 @@ internal fun rememberAdvancedSearchVisibility(query: String): AdvancedSearchVisi
             verifyWithSdk = true,
             androidSdkPath = true,
             runtimeLogs = true,
-            githubPat = true,
+            accessTokens = true,
         )
     }
 
@@ -106,9 +106,9 @@ internal fun rememberAdvancedSearchVisibility(query: String): AdvancedSearchVisi
     val sdkPathTitle = stringResource(Res.string.settings_dev_sdk_path_label)
     val logsTitle = stringResource(Res.string.settings_runtime_logs_title)
     val logsDesc = stringResource(Res.string.settings_runtime_logs_desc)
-    val patTitle = stringResource(Res.string.settings_section_github_pat)
-    val patLabel = stringResource(Res.string.settings_github_pat_label)
-    val patDesc = stringResource(Res.string.settings_github_pat_desc, "github.com")
+    val tokensTitle = stringResource(Res.string.settings_section_access_tokens)
+    val githubDesc = stringResource(Res.string.settings_access_tokens_github_description)
+    val gitlabDesc = stringResource(Res.string.settings_access_tokens_gitlab_description)
 
     return AdvancedSearchVisibility(
         expertMode = matchesSettingQuery(query, expertTitle, expertDesc, "expert", "simple", "mode"),
@@ -145,7 +145,21 @@ internal fun rememberAdvancedSearchVisibility(query: String): AdvancedSearchVisi
         verifyWithSdk = matchesSettingQuery(query, verifyTitle, verifyDesc, "sdk", "d8", "zipalign", "verify"),
         androidSdkPath = matchesSettingQuery(query, sdkPathTitle, "sdk", "android_home", "directory"),
         runtimeLogs = matchesSettingQuery(query, logsTitle, logsDesc, "runtime", "logs", "logcat", "crash", "device"),
-        githubPat = matchesSettingQuery(query, patTitle, patLabel, patDesc, "github", "pat", "token", "pr", "pull request"),
+        accessTokens = matchesSettingQuery(
+            query,
+            tokensTitle,
+            githubDesc,
+            gitlabDesc,
+            "access",
+            "tokens",
+            "github",
+            "gitlab",
+            "pat",
+            "token",
+            "private",
+            "pr",
+            "pull request",
+        ),
     )
 }
 
@@ -417,20 +431,12 @@ internal fun AdvancedSection(
             }
         }
 
-        if (visibility.githubPat) {
+        if (visibility.accessTokens) {
             SettingsSection(
-                title = stringResource(Res.string.settings_section_github_pat),
+                title = stringResource(Res.string.settings_section_access_tokens),
                 icon = MorpheIcons.Key,
             ) {
-                SettingsGroup {
-                    blockItem(key = "github_pat") {
-                        GitHubPatSection(
-                            gitHubPat = engineConfig.gitHubPat,
-                            onGitHubPatChange = settings::setGitHubPat,
-                            enabled = !isPatching,
-                        )
-                    }
-                }
+                AccessTokensSection(enabled = !isPatching)
             }
         }
     }
