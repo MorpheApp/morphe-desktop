@@ -1020,7 +1020,7 @@
     <string name="settings_access_token_create_description">Osclaíonn sé %1$s agus an raon feidhme %2$s roghnaithe cheana féin</string>
     <string name="settings_access_token_checking">Ag seiceáil le %1$s…</string>
     <string name="settings_access_token_account">Sínithe isteach i %1$s mar %2$s</string>
-    <string name="settings_access_token_rejected">Dhiúltaigh %1$s don chomhartha seo. D’fhéadfadh sé go bhfuil a thréimhse caite nó go bhfuil sé curtha ar ceal.</string>
+    <string name="settings_access_token_rejected">Dhiúltaigh %1$s don chomhartha seo. D’fhéadfadh sé go bhfuil a thréimhse bailíochta caite nó go bhfuil sé tarraingthe siar.</string>
     <string name="settings_access_token_unreachable">Níorbh fhéidir teagmháil a dhéanamh le %1$s chun an comhartha seo a sheiceáil</string>
     <!-- App Info Dialog -->
     <string name="about_component">Deasc</string>
