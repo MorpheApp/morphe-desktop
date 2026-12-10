@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Gach aip</string>
     <string name="home_filter_your_apps">Do chuid aipeanna</string>
+    <string name="home_filter_pin_tooltip">Oscail an baile sa chluaisín seo</string>
+    <string name="home_filter_pinned_tooltip">Osclaíonn an baile sa chluaisín seo</string>
+    <string name="home_filter_pin_description">Oscail Baile ar %1$s</string>
     <string name="home_banner_view">Amharc</string>
     <string name="home_your_apps_install_ready">Réidh le suiteáil</string>
     <string name="home_action_install_to_device">Suiteáil ar an bhfeiste</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Teastaíonn PAT GitHub chun foinsí an iarratais tarraingthe a íoslódáil.</string>
     <string name="source_error_pr_no_artifact">Níor aimsíodh aon déantán don iarratas tarraingthe.</string>
     <string name="source_error_patcher_incompatible">Tá an foinse seo tógtha don phaisteoir %1$s, ach tá an paisteoir %3$s san áireamh i Morphe %2$s. Nuashonraigh Morphe chun é a úsáid.</string>
+    <string name="source_error_bundle_linkage">Ní oibríonn an fhoinse seo le Morphe %1$s: níorbh fhéidir léi %2$s a luchtú. B’fhéidir go gcaithfidh an t-údar í a nuashonrú.</string>
     <string name="version_label_local">Áitiúil</string>
     <string name="add_source">Cuir foinse leis</string>
     <string name="source_sheet_title">Foinsí paiste</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Tarraing foinsí chun tosaíocht a shocrú. Bíonn tosaíocht ag uimhreacha níos ísle nuair a bhíonn an paiste céanna i gceist i dhá fhoinse</string>
     <string name="sources_page_reloading">Foinsí á n-athlódáil…</string>
     <string name="source_card_version">Leagan</string>
+    <string name="source_card_refresh_tooltip">Seiceáil arís</string>
+    <string name="source_card_refresh_description">Seiceáil %1$s arís</string>
     <string name="source_card_pull_request">Iarratas tarraingthe</string>
     <string name="source_card_pinned">Bioraithe</string>
     <string name="source_card_pinned_tip">Bioraithe i ngach leagan</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">Cumasaigh paistí réamheisiúna?</string>
     <string name="source_prerelease_body">Tá leaganacha réamheisiúna fós á bhforbairt. D’fhéadfadh paistí teip nó an aip a chur as ord, agus d’fhéadfadh gnéithe athrú gan rabhadh.</string>
     <string name="source_prerelease_confirm">Cumasaigh</string>
-    <string name="patch_source_dialog_kind_repository">Cianda</string>
     <string name="patch_source_dialog_kind_local">Áitiúil</string>
-    <string name="patch_source_dialog_valid_github">Stór GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Stór GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Stór Codeberg</string>
-    <string name="patch_source_dialog_valid_json">Beart paiste JSON</string>
-    <string name="patch_source_dialog_valid_pr">Iarraidh tharraingthe #%1$s ar %2$s. Úsáidtear an leagan tógála is déanaí ón iarraidh tharraingthe seo i gcónaí</string>
     <string name="patch_source_dialog_builtin_note">Seo an fhoinse paiste ionsuite. Ní féidir a hainm ná a suíomh a athrú. Athraigh idir an leagan cobhsaí agus an leagan réamheisiúna ar a cárta</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">Níor nuashonraíodh '%1$s' toisc nach bhfuil an eisiúint is déanaí sínithe leis an eochair a d'úsáid sé roimhe seo</string>
@@ -721,30 +721,42 @@
     <string name="sources_signing_key_trust_title">Muinín a chur sa eochair nua?</string>
     <string name="sources_signing_key_trusted">Eochair iontaofa</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Comhad áitiúil</string>
-    <string name="patch_source_dialog_name_label">Ainm</string>
-    <string name="patch_source_dialog_name_placeholder">Mo Phaistí Saincheaptha</string>
-    <string name="patch_source_dialog_repo_url_label">URL an fhoinse</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo nó example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Glacann sé le GitHub, GitLab, Codeberg, URL .json, nó nasc morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">Tá ainm ag teastáil</string>
     <string name="patch_source_dialog_error_invalid_url">Cuir isteach URL bailí do GitHub, GitLab, Codeberg, nó .json</string>
-    <string name="patch_source_dialog_error_invalid_file">Roghnaigh comhad .mpp bailí</string>
-    <string name="patch_source_dialog_add_button">Cuir leis</string>
     <string name="patch_source_dialog_edit_title">Cuir foinse in eagar</string>
-    <string name="patch_source_dialog_type_github_repo">Stór GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">Iarratas Tarraingthe GitHub</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Stór GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Stór Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">Beart JSON Patch</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp comhad nó fillteán</string>
-    <string name="patch_source_dialog_mpp_label">.mpp comhad</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Cosán chuig .mpp nó fillteán</string>
-    <string name="patch_source_dialog_path_placeholder">Cosán chuig .mpp</string>
-    <string name="patch_source_dialog_file_button">Comhad</string>
-    <string name="patch_source_dialog_picker_select_file">Roghnaigh comhad .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Roghnaigh fillteán (úsáidtear an .mpp is déanaí)</string>
-    <string name="patch_source_dialog_folder_hint">Roghnaigh fillteán chun an .mpp is déanaí ann a lódáil i gcónaí - áisiúil nuair a bhíonn paistí á n-aththógáil</string>
+    <string name="patch_source_dialog_field_placeholder">Greamaigh nasc, nó úinéir/stór</string>
+    <string name="patch_source_dialog_paste">Greamaigh</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Iarratas tarraingthe</string>
+    <string name="patch_source_dialog_kind_json">Beart JSON</string>
+    <string name="patch_source_dialog_kind_file">.mpp comhad</string>
+    <string name="patch_source_dialog_via_deep_link">Ó nasc Morphe</string>
+    <string name="patch_source_dialog_via_bare">úinéir/stór, léite mar GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">brainse forbartha, tosaíonn ar réamheisiúint</string>
+    <string name="patch_source_dialog_via_main_branch">príomhbhrainse, tosaíonn ar Stable</string>
+    <string name="patch_source_dialog_via_release">Nasc scaoilte %1$s, cuireann sé an stór iomlán leis agus leanann sé an scaoileadh is déanaí de</string>
+    <string name="patch_source_dialog_via_dev_bundle">Comhad cuachta ar an timpeallacht forbartha, tosaíonn sé ar an leagan réamheisiúna</string>
+    <string name="patch_source_dialog_via_main_bundle">Comhad an bhabhta ar an bpríomhbhrainse</string>
+    <string name="patch_source_dialog_via_other_bundle">Comhad an bhabhta ar %1$s; luchtar an brainse seo i gcónaí</string>
+    <string name="patch_source_dialog_priority_tooltip">Tosaíocht. Clóscríobh uimhir nó bain úsáid as ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Bog suas</string>
+    <string name="patch_source_dialog_priority_down">Bog síos</string>
+    <string name="patch_source_dialog_move_to">Bog go #%1$d, roimh %2$s</string>
+    <string name="patch_source_dialog_new_tag">Nua</string>
+    <string name="patch_source_dialog_prerelease_warning">D’fhéadfadh leaganacha réamheisiúna a bheith éagobhsaí nó cur isteach ar chur i bhfeidhm paistí</string>
+    <string name="patch_source_dialog_no_mpp">Níor aimsíodh aon .mpp</string>
+    <string name="patch_source_dialog_no_releases">Gan eisiúintí go fóill</string>
+    <string name="patch_source_dialog_unreachable">Níorbh fhéidir teacht air</string>
+    <string name="patch_source_dialog_ghost_hint">Greamaigh nasc nó scaoil isteach comhad .mpp</string>
+    <string name="patch_source_dialog_already_added">Cheana féin i do chuid foinsí</string>
+    <string name="patch_source_dialog_position_of">#%1$d de %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">An stór céanna leis an bhfoinse seo, mar sin ní bheadh ​​aon éifeacht leis dá gcuirfí arís é</string>
+    <string name="patch_source_dialog_duplicate_channel">An stór céanna, ar %1$s faoi láthair. Is féidir leat a chainéal a athrú ina ionad sin</string>
+    <string name="patch_source_dialog_show">Taispeáin #%1$d</string>
+    <string name="patch_source_dialog_switch">Athraigh #%1$d go %2$s</string>
+    <string name="patch_source_dialog_pr_of">Iarratas tarraingthe %1$s (#%2$d). I gcás go bhfuil an paiste céanna ag an dá cheann, bíonn an ceann atá níos airde sa liosta i réim</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB as</string>
     <string name="device_indicator_checking">Ag seiceáil…</string>
@@ -1000,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Theip ar logaí a shábháil</string>
     <string name="settings_runtime_logs_cleared_success">Logaí glanta ar an ngléas</string>
     <string name="settings_runtime_logs_nothing_captured">Níl aon rud gafa go fóill. Rith an aip phaisteáilte ar do ghuthán, agus sábháil arís ansin.</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">PAT GitHub</string>
-    <string name="settings_github_pat_desc">Tá gá le Comhartha Rochtana Pearsanta GitHub (PAT) a bhfuil raon public_repo aige chun sainghnéithe a íoslódáil ó iarratais tarraingthe. Cruthaigh PAT le raon public_repo ar %1$s</string>
-    <string name="settings_github_pat_label">Comhartha Rochtana Pearsanta</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Comharthaí rochtana</string>
+    <string name="settings_access_tokens_github_description">I gcás foinsí iarratas tarraingthe, stórtha príobháideacha agus teorainn ráta GitHub níos airde</string>
+    <string name="settings_access_tokens_gitlab_description">I gcás foinsí i stórtha príobháideacha GitLab</string>
+    <string name="settings_access_token_create">Cruthaigh comhartha ar %1$s</string>
+    <string name="settings_access_token_create_description">Osclaíonn sé %1$s agus an raon feidhme %2$s roghnaithe cheana féin</string>
+    <string name="settings_access_token_checking">Ag seiceáil le %1$s…</string>
+    <string name="settings_access_token_account">Sínithe isteach i %1$s mar %2$s</string>
+    <string name="settings_access_token_rejected">Dhiúltaigh %1$s don chomhartha seo. D’fhéadfadh sé go bhfuil a thréimhse caite nó go bhfuil sé curtha ar ceal.</string>
+    <string name="settings_access_token_unreachable">Níorbh fhéidir teagmháil a dhéanamh le %1$s chun an comhartha seo a sheiceáil</string>
     <!-- App Info Dialog -->
     <string name="about_component">Deasc</string>
     <string name="about_version_patcher">Paisteálaí v%1$s</string>
@@ -1023,7 +1041,9 @@
     <string name="supporters_become">Bí i do thacadóir</string>
     <string name="people_more">Agus %1$s eile</string>
     <string name="people_unavailable">Níorbh fhéidir an liosta a luchtú</string>
+    <string name="contributor_profile">Próifíl GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Is déanaí</string>
     <string name="changelog_badge_prerelease">Réamh-eisiúint</string>

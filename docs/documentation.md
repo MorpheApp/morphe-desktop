@@ -197,7 +197,7 @@ The page header displays a live summary (`N of M enabled, X patches across Y app
 
 **Reordering.** Drag any source card directly to change its position in the grid. The priority number on each avatar represents **load priority** – lower numbers are loaded first. If two sources ship a patch or class with identical names, the higher-priority (lower-numbered) source wins.
 
-**Adding & editing sources.** Click **Add source** and choose **Remote** (accepts GitHub, GitLab, or Codeberg repo URLs, GitHub pull request URLs, `.json` bundle manifests, or `morphe.software/add-source` links with live URL validation) or **Local** (pick a `.mpp` file, or a build folder when [Developer options](#gui-settings-developer) is enabled).
+**Adding & editing sources.** Click **Add source** and choose **Remote** (accepts GitHub, GitLab - including nested groups such as `gitlab.com/group/subgroup/repo` - or Codeberg repo URLs, GitHub pull request URLs, `.json` bundle manifests, or `morphe.software/add-source` links with live URL validation; private GitHub/GitLab repositories and private `.json` manifests work when an access token is configured under **Settings → Advanced → Access tokens**) or **Local** (pick a `.mpp` file, or a build folder when [Developer options](#gui-settings-developer) is enabled).
 
 **Local sources & Folder watching.** A local source can point at a `.mpp` file on disk. When [Developer options](#gui-settings-developer) is enabled, local sources can also point at a build **folder** and an **Ignored .mpp patterns** editor appears at the bottom of the Sources page. Morphe automatically loads the newest `.mpp` built into that directory, and clicking **Reload patches** re-scans on demand without restarting the app.
 
@@ -493,7 +493,7 @@ Open Settings from the **Settings** tab in the Home navigation pill, or via the 
 | **Strip libs**                 | Native-lib architectures to keep                                                                          | Keep all                                                                             | `--striplibs`                                                                              |
 | **Developer options**          | Unlock patch-developer workflows (folder local sources, fingerprint validation, SDK verify) | Off                                                                                  | –                                                                                          |
 | **Patched app runtime logs**   | Capture logcat from a device after a patched app misbehaves                                               | –                                                                                    | –                                                                                          |
-| **GitHub PAT**                 | Personal Access Token (`public_repo` scope) for downloading GitHub PR artifact bundles                    | –                                                                                    | `GITHUB_TOKEN` / `GH_TOKEN`                                                                |
+| **Access tokens**              | GitHub (`public_repo` / `repo`) and GitLab (`read_api`) Personal Access Tokens for PR sources, private repositories, and higher GitHub rate limits | –                                                                                    | `GITHUB_TOKEN` / `GH_TOKEN`, `GITLAB_TOKEN` / `GL_TOKEN`                                   |
 | **Auto-cleanup temp files**    | Delete scratch files after patching                                                                       | On                                                                                   | On by default; `--disable-purge` to turn off                                               |
 | **Check for updates**          | Stable, Prerelease, or Off app update checks (dropdown menu)                                              | Smart (Prerelease on dev builds, else Stable)                                        | [`utility update --channel`](#utility-update)                                              |
 | **Output folder**              | Default location for patched APKs                                                                         | The input APK's folder                                                               | `-o` / `--out`                                                                             |
@@ -516,6 +516,7 @@ A couple of items worth expanding on:
 - **Auto-start ADB** & **Auto-install after patching** *(Settings → System → ADB & Installation)* - when **Auto-start ADB** is off, Morphe never starts the ADB server and all install/push features are disabled. Turn it on to install patched APKs to your phone from Morphe. Enabling **Auto-install after patching** automatically installs (or root-mounts) finished APKs onto the selected connected device on the Result screen and turns on **Install / Mount when finished** by default in batch patching (respecting **Route links to patched app**, without ever auto-uninstalling on signature conflicts).
 - **Check for updates** - *Prerelease* surfaces pre-releases; *Stable* only stable ones; *Off* disables update checks. If you've never chosen, Morphe defaults smartly (Prerelease when you're running a dev build). When a newer release is found and you're running a signed release JAR in a writable folder, you can update in-app from the Home update banner, **Settings → System → About**, or **Changelog**: Morphe downloads the new JAR into `morphe-data/updates/`, verifies its cryptographic signature against the running JAR's signing certificate, swaps the JAR (renaming versioned `morphe-desktop-*-all.jar` files or updating symlinks and custom filenames in place), and restarts automatically (pausing at **Restart now** if a patch or batch run is active). Homebrew installs prompt `brew upgrade morphe`, and unsigned or read-only installs fall back to opening the release page.
 - **Route links to patched app** - when on, every ADB install is followed by routing the app's supported web links to the patched app (the [Link handling](#gui-expert-links) step, run automatically). A nested **Disable stock app's links** option also stops the original app from opening those links – only relevant when a rename patch was used and the stock app is still installed. Both are reversible and need a connected device.
+- **Access tokens** - found under **Settings → Advanced → Access tokens**, with **GitHub** and **GitLab** tabs and **Create a token on GitHub** / **Create a token on GitLab** shortcuts that pre-select the default scope (`public_repo` on GitHub - pick `repo` if you need access to private repositories - and `read_api` on GitLab). Morphe verifies tokens against the host's user API on view and save, showing the signed-in account name when valid or highlighting the tab and warning if expired or revoked (rejected tokens are skipped until replaced or removed). Saved tokens in `config.json` (`gitHubPat` / `gitLabPat`) take precedence, falling back to `GITHUB_TOKEN` / `GH_TOKEN` and `GITLAB_TOKEN` / `GL_TOKEN`.
 
 <h4 id="gui-settings-signing">Signing</h4>
 
@@ -719,7 +720,7 @@ java -jar morphe-desktop-*-all.jar patch --patches patches-*.mpp your_app.apk
 java -jar morphe-desktop-*-all.jar patch --patches /path/to/patches/ your_app.apk
 ```
 
-You can also pass a GitHub, GitLab, Codeberg, or `.json` bundle URL:
+You can also pass a GitHub, GitLab (including nested groups such as `https://gitlab.com/group/subgroup/morphe-patches`), Codeberg, or `.json` bundle URL:
 
 ```
 java -jar morphe-desktop-*-all.jar patch --patches https://github.com/MorpheApp/morphe-patches your_app.apk
@@ -734,12 +735,15 @@ java -jar morphe-desktop-*-all.jar patch --patches https://github.com/MorpheApp/
 ```
 
 > [!NOTE]
-> Downloading patch bundles from GitHub Pull Requests requires a GitHub Personal Access Token (PAT) with `public_repo` scope to access GitHub Actions artifacts.
+> Downloading patch bundles from GitHub Pull Requests, private GitHub/GitLab repositories (including nested GitLab groups), or higher-rate-limit GitHub endpoints requires a Personal Access Token:
 >
-> You can create a token at [github.com/settings/tokens](https://github.com/settings/tokens) (classic token with `public_repo` scope) and configure it via:
+> - **GitHub** ([github.com/settings/tokens](https://github.com/settings/tokens)): classic token with `public_repo` scope for GitHub Actions PR artifacts and higher rate limits, or `repo` scope for private repositories.
+> - **GitLab** ([gitlab.com/-/user_settings/personal_access_tokens](https://gitlab.com/-/user_settings/personal_access_tokens)): Personal Access Token with `read_api` scope for private GitLab repositories and nested groups.
 >
-> - **Environment variable** (CLI): `export GITHUB_TOKEN="ghp_your_token"` (or `GH_TOKEN`)
-> - **Settings UI / Config**: In the GUI under **Settings &rarr; Advanced &rarr; GitHub PAT &rarr; Personal Access Token**
+> Configure tokens via:
+>
+> - **Environment variables** (CLI): `export GITHUB_TOKEN="ghp_your_token"` (or `GH_TOKEN`), `export GITLAB_TOKEN="glpat-your_token"` (or `GL_TOKEN`)
+> - **Settings UI / Config**: In the GUI under **Settings &rarr; Advanced &rarr; Access tokens** (includes **GitHub** and **GitLab** tabs with one-click token creation links)
 
 <h5 id="using-multiple-bundles">Using multiple patch bundles</h5>
 
@@ -1847,13 +1851,5 @@ Want to build Morphe Desktop from source instead of grabbing a release? Here's h
    ```bash
    ./gradlew build
    ```
-
-> [!NOTE]
-> If the build fails with an authentication error, you need to authenticate to GitHub Packages. Create a personal access token with the `read:packages` scope [here](https://github.com/settings/tokens/new?scopes=read:packages&description=Morphe), then add it to `~/.gradle/gradle.properties`:
->
-> ```properties
-> gpr.user = your-github-username
-> gpr.key = your-token
-> ```
 
 When the build finishes, the runnable JAR is at `build/libs/morphe-desktop-<version>-all.jar`.

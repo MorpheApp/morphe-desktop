@@ -101,4 +101,8 @@
         <item quantity="other">%1$d টি নির্বাচন করা হয়েছে</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%1$sটি কমিট</item>
+        <item quantity="other">+%1$sটি কমিট</item>
+    </plurals>
 </resources>

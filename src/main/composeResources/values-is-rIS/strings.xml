@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Öll forrit</string>
     <string name="home_filter_your_apps">Forritin þín</string>
+    <string name="home_filter_pin_tooltip">Opna Heima á þessum blæði</string>
+    <string name="home_filter_pinned_tooltip">Heima opnast á þessum blæði</string>
+    <string name="home_filter_pin_description">Opna Heima á %1$s</string>
     <string name="home_banner_view">Skoða</string>
     <string name="home_your_apps_install_ready">Tilbúið til uppsetningar</string>
     <string name="home_action_install_to_device">Setja upp á tæki</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">GitHub PAT er krafist til að sækja uppruna pull requesta.</string>
     <string name="source_error_pr_no_artifact">Engar afurðir fundust fyrir pull request.</string>
     <string name="source_error_patcher_incompatible">Þessi uppspretta er byggð fyrir patcher %1$s, en Morphe %2$s inniheldur patcher %3$s. Uppfærið Morphe til að nota hana</string>
+    <string name="source_error_bundle_linkage">Þessi uppspretta virkar ekki með Morphe %1$s: gat ekki hlaðið %2$s. Höfundur hennar gæti þurft að uppfæra hana</string>
     <string name="version_label_local">Staðbundin</string>
     <string name="add_source">Bæta við heimild</string>
     <string name="source_sheet_title">Plástraheimildir</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Dragið heimildir til að setja forgang. Lágar tölur hafa forgang þegar tvær heimildir innihalda sömu breytistillingu</string>
     <string name="sources_page_reloading">Endurhlaðningu heimilda…</string>
     <string name="source_card_version">Útgáfa</string>
+    <string name="source_card_refresh_tooltip">Athuga aftur</string>
+    <string name="source_card_refresh_description">Athuga %1$s aftur</string>
     <string name="source_card_pull_request">Pull-beiðni</string>
     <string name="source_card_pinned">Fest</string>
     <string name="source_card_pinned_tip">Fest í öllum útgáfum</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">Virkja forútgáfur plástra?</string>
     <string name="source_prerelease_body">Forútgáfur eru enn í þróun. Plástrar geta mistekist eða skemmt forritið og eiginleikar geta breyst án fyrirvara</string>
     <string name="source_prerelease_confirm">Virkja</string>
-    <string name="patch_source_dialog_kind_repository">Fjarstýrt</string>
     <string name="patch_source_dialog_kind_local">Staðbundið</string>
-    <string name="patch_source_dialog_valid_github">GitHub gefing</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab gefing</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg-geymsla</string>
-    <string name="patch_source_dialog_valid_json">JSON-bótapakki</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s á %2$s. Notar alltaf nýjasta build úr þessari PR</string>
     <string name="patch_source_dialog_builtin_note">Þetta er innbyggð uppspretta fyrir patch. Nafnið og staðsetningin geta ekki verið breytt. Skiptu á milli stöðugrar útgáfu og pre-release á kortinu</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' var ekki uppfært því nýjasta útgáfan er ekki undirrituð með lyklnum sem var notaður áður</string>
@@ -721,30 +721,9 @@
     <string name="sources_signing_key_trust_title">Treysta nýjum lykli?</string>
     <string name="sources_signing_key_trusted">Treystur lykill</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Staðvær skrá</string>
-    <string name="patch_source_dialog_name_label">Nafn</string>
-    <string name="patch_source_dialog_name_placeholder">Mín sérsniðnu plástrar</string>
-    <string name="patch_source_dialog_repo_url_label">Vefslóð heimildar</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/eigandi/geymsla eða example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Tekur við GitHub, GitLab, Codeberg, .json URL eða morphe.software/add-source tengli</string>
-    <string name="patch_source_dialog_error_name_required">Nafn er nauðsynlegt</string>
     <string name="patch_source_dialog_error_invalid_url">Sláðu inn gildt GitHub, GitLab, Codeberg eða .json URL</string>
-    <string name="patch_source_dialog_error_invalid_file">Veldu gilda .mpp skrá</string>
-    <string name="patch_source_dialog_add_button">Bæta við</string>
     <string name="patch_source_dialog_edit_title">Breyta heimild</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub geymslusafn</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab geymslusafn</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg-geymsla</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON-bótapakki</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp skrá eða mappa</string>
-    <string name="patch_source_dialog_mpp_label">.mpp skrá</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Slóð að .mpp eða möppu</string>
-    <string name="patch_source_dialog_path_placeholder">Slóð að .mpp</string>
-    <string name="patch_source_dialog_file_button">Skrá</string>
-    <string name="patch_source_dialog_picker_select_file">Veldu .mpp skrá</string>
     <string name="patch_source_dialog_picker_select_folder">Veldu möppu (nýjasta .mpp er notuð)</string>
-    <string name="patch_source_dialog_folder_hint">Hentugt þegar plástrar eru endurbyggðir</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB slökkt</string>
     <string name="device_indicator_checking">Athuga…</string>
@@ -1000,10 +979,16 @@
     <string name="settings_runtime_logs_failed_to_save">Mistókst að vista annála</string>
     <string name="settings_runtime_logs_cleared_success">Annálar hreinsaðir á tæki</string>
     <string name="settings_runtime_logs_nothing_captured">Ekkert fangað enn. Keyrðu plástraða forritið í símanum þínum og vistaðu svo aftur</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Persónulegt aðgangstákn (PAT) með public_repo umfangi er nauðsynlegt til að sækja pull request afurðir. Búðu til PAT með public_repo umfangi á %1$s.</string>
-    <string name="settings_github_pat_label">Persónulegt aðgangstákn</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Aðgangstákn</string>
+    <string name="settings_access_tokens_github_description">Fyrir pull request-uppsprettur, einkageymslur og hærri GitHub-hraðatakmörk</string>
+    <string name="settings_access_tokens_gitlab_description">Fyrir uppsprettur í einkageymslum GitLab</string>
+    <string name="settings_access_token_create">Búðu til tákn á %1$s</string>
+    <string name="settings_access_token_create_description">Opnar %1$s með %2$s heimildasviði þegar valið</string>
+    <string name="settings_access_token_checking">Athugar með %1$s…</string>
+    <string name="settings_access_token_account">Skráð inn á %1$s sem %2$s</string>
+    <string name="settings_access_token_rejected">%1$s hafnaði þessu tákni. Gæti hafa runnið út eða verið afturkallað</string>
+    <string name="settings_access_token_unreachable">Gat ekki náð í %1$s til að athuga þennan tóken</string>
     <!-- App Info Dialog -->
     <string name="about_component">Skálborð</string>
     <string name="about_version_patcher">Patcher v%1$s</string>
@@ -1023,7 +1008,9 @@
     <string name="supporters_become">Verðu stuðningsmaður</string>
     <string name="people_more">Og %1$s fleiri</string>
     <string name="people_unavailable">Gat ekki hlaðið listanum</string>
+    <string name="contributor_profile">GitHub-prófíll</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Nýjasta útgáfa</string>
     <string name="changelog_badge_prerelease">Forsýn</string>

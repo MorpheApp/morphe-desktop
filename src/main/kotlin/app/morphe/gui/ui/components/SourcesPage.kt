@@ -534,7 +534,6 @@ private fun DeveloperMppExclusionsSection(enabled: Boolean) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ExcludedPatternsEditor(
     patterns: List<String>,

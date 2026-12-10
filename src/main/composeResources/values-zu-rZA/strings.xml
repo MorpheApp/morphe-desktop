@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Zonke izinhlelo</string>
     <string name="home_filter_your_apps">Izinhlelo zakho</string>
+    <string name="home_filter_pin_tooltip">Vula iKhaya kule tab</string>
+    <string name="home_filter_pinned_tooltip">IKhaya livulwa kule tab</string>
+    <string name="home_filter_pin_description">Vula iKhaya ku-%1$s</string>
     <string name="home_banner_view">Buka</string>
     <string name="home_your_apps_install_ready">Kulungile ukufaka</string>
     <string name="home_action_install_to_device">Faka kudivayisi</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">I-GitHub PAT idingeka ukuze kulandwe imithombo ye-pull request</string>
     <string name="source_error_pr_no_artifact">Ayikho imikhiqizo etholakele kule pull request</string>
     <string name="source_error_patcher_incompatible">Lo mthombo wakhelwe i-patcher %1$s, kodwa i-Morphe %2$s ihlanganisa i-patcher %3$s. Update i-Morphe ukuze ukusebenzise</string>
+    <string name="source_error_bundle_linkage">Lo osizinda alunasebenzi ku-Morphe %1$s: alukwazanga ukulodisha u-%2$s. Umbhali walo kungenzeka ukuthi adingeke awu-apdate-e</string>
     <string name="version_label_local">Indawo</string>
     <string name="add_source">Yengeza umthombo</string>
     <string name="source_sheet_title">Imithombo ye-patch</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Hambisa imithombo ukuze ubeke ukubaluleka. Izinombolo ezincane zinikezwa ukubaluleka kakhulu lapho imithombo emibili ihlanganisa iphetshi elifanayo</string>
     <string name="sources_page_reloading">Kulayishwa kabusha imithombo…</string>
     <string name="source_card_version">Inguqulo</string>
+    <string name="source_card_refresh_tooltip">Hlola futhi</string>
+    <string name="source_card_refresh_description">Hlola %1$s futhi</string>
     <string name="source_card_pull_request">Isicelo sokudonsa</string>
     <string name="source_card_pinned">Yinishelwe</string>
     <string name="source_card_pinned_tip">Yinishelwe kuzo zonke izinguqulo</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">Vula ama-patch angakakhiphelwa ngaphandle?</string>
     <string name="source_prerelease_body">Izakhiwo ezingakakhiphelwa ngaphandle zisasebenzelwa. Ama-patch angahluleka noma aphule i-app, futhi izici zingashintsha ngaphandle kwesixwayiso</string>
     <string name="source_prerelease_confirm">Vumela</string>
-    <string name="patch_source_dialog_kind_repository">Ikude</string>
     <string name="patch_source_dialog_kind_local">Indawo</string>
-    <string name="patch_source_dialog_valid_github">I-GitHub repository</string>
-    <string name="patch_source_dialog_valid_gitlab">I-GitLab Repository</string>
-    <string name="patch_source_dialog_valid_codeberg">I-repository lakaCodeberg</string>
-    <string name="patch_source_dialog_valid_json">I-bundle le-patch le-JSON</string>
-    <string name="patch_source_dialog_valid_pr">Isicelo sokudonsa #%1$s ku %2$s. Soloko sisebenzisa ukwakha kwakamuva kule PR</string>
     <string name="patch_source_dialog_builtin_note">Lona wumthombo we-patch owakhelwe phakathi. Igama lawo nendawo yawo ngeke kushintshwe. Shintsha phakathi kwe-stable ne-pre-release ekhadini layo</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' ayizange ivuselelwe ngoba ikhishwe okugcina ayisayiniwe ngekey ebisetshenziswa ngaphambilini</string>
@@ -721,30 +721,42 @@
     <string name="sources_signing_key_trust_title">Yithembe ikey entsha?</string>
     <string name="sources_signing_key_trusted">Ikey ethembekile</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Ifayela lendawo</string>
-    <string name="patch_source_dialog_name_label">Igama</string>
-    <string name="patch_source_dialog_name_placeholder">Ama-Custom Patches Ami</string>
-    <string name="patch_source_dialog_repo_url_label">I-URL lomthombo</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo noma example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Yamukela i-GitHub, i-GitLab, i-Codeberg, i-URL ye-.json, noma i-link ye-morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">Igama lidingeka</string>
     <string name="patch_source_dialog_error_invalid_url">Faka i-URL efanele ye-GitHub, i-GitLab, i-Codeberg, noma i-.json</string>
-    <string name="patch_source_dialog_error_invalid_file">Khetha ifayela le-.mpp elisemthethweni</string>
-    <string name="patch_source_dialog_add_button">Yengeza</string>
     <string name="patch_source_dialog_edit_title">Hlela umthombo</string>
-    <string name="patch_source_dialog_type_github_repo">I-GitHub Repository</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">I-GitLab Repository</string>
-    <string name="patch_source_dialog_type_codeberg_repo">I-Repository lakaCodeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">I-Bundle le-Patch le-JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">ifayela noma ifolda le-.mpp</string>
-    <string name="patch_source_dialog_mpp_label">ifayela le-.mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Indlela eya ku-.mpp noma ifolda</string>
-    <string name="patch_source_dialog_path_placeholder">Indlela eya ku-.mpp</string>
-    <string name="patch_source_dialog_file_button">Ifayela</string>
-    <string name="patch_source_dialog_picker_select_file">Khetha ifayela le-.mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Khetha ifolda (i-.mpp entsha iyasetshenziswa)</string>
-    <string name="patch_source_dialog_folder_hint">Khetha ifolda ukuze uhlode njalo i-.mpp entsha ngaphakathi kuyo - kuyasiza lapho kwakha kabusha ama-patch</string>
+    <string name="patch_source_dialog_field_placeholder">Namathisa isixhumanisi, noma umnikazi/i-repo</string>
+    <string name="patch_source_dialog_paste">Namathisa</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Isicelo sokudonsa</string>
+    <string name="patch_source_dialog_kind_json">I-JSON bundle</string>
+    <string name="patch_source_dialog_kind_file">ifayela le-.mpp</string>
+    <string name="patch_source_dialog_via_deep_link">Kusuka esixhumanisini se-Morphe</string>
+    <string name="patch_source_dialog_via_bare">umnikazi/i-repo, kufundwa njenge-GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">i-branch yoku-dev, iqala ku-Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">i-branch eyinhloko, iqala ku-Stable</string>
+    <string name="patch_source_dialog_via_release">I-link ye-Release %1$s, yenge i-repo yonke bese ilandela i-release yakhe yakamuva</string>
+    <string name="patch_source_dialog_via_dev_bundle">I-Bundle file ku-dev, iqala ku-Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">I-Bundle file ku-main</string>
+    <string name="patch_source_dialog_via_other_bundle">I-Bundle file ku-%1$s, ihloha njalo le-branch</string>
+    <string name="patch_source_dialog_priority_tooltip">Priority. Bhala inombolo noma usebenzise ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Yusa phezulu</string>
+    <string name="patch_source_dialog_priority_down">Yusa phansi</string>
+    <string name="patch_source_dialog_move_to">Yisa ku- #%1$d, ngaphambi kuka %2$s</string>
+    <string name="patch_source_dialog_new_tag">Okusha</string>
+    <string name="patch_source_dialog_prerelease_warning">Izakhiwo ze-pre-release zingasebenzi kahle noma zingaphazamisa uku-patching</string>
+    <string name="patch_source_dialog_no_mpp">Akukho .mpp etholakele</string>
+    <string name="patch_source_dialog_no_releases">Akukho releases okwamanje</string>
+    <string name="patch_source_dialog_unreachable">Kukwazekile ukufika kuyo</string>
+    <string name="patch_source_dialog_ghost_hint">Namathisa isixhumanisi noma ufake i-.mpp</string>
+    <string name="patch_source_dialog_already_added">Isesemithonjeni yakho</string>
+    <string name="patch_source_dialog_position_of">#%1$d kwenge-%2$d</string>
+    <string name="patch_source_dialog_duplicate_body">I-repository efanayo naleli thonsi, ngakho ukuyifaka futhi ngeke kusize lutho</string>
+    <string name="patch_source_dialog_duplicate_channel">I-repository efanayo, okwamanje iku-%1$s. Ungashintsha i-channel yayo esikhundleni salokho</string>
+    <string name="patch_source_dialog_show">Khombisa #%1$d</string>
+    <string name="patch_source_dialog_switch">Shintsha #%1$d ibe ngu-%2$s</string>
+    <string name="patch_source_dialog_pr_of">I-pull request lika %1$s (#%2$d). Lapho zombili zinama-patch afanayo, leyo ephakeme ohlwini iyona enqoba</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">I-ADB icishiwe</string>
     <string name="device_indicator_checking">Kuhlolwa…</string>
@@ -1000,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Kuhleleke ukulondoloza ama-log</string>
     <string name="settings_runtime_logs_cleared_success">Ama-logs asuswe kudivayisi</string>
     <string name="settings_runtime_logs_nothing_captured">Akukho okubanjwe okwamanje. Shayela i-app e-patched ocingweni lwakho, bese ugcina futhi</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Kudingeka i-GitHub Personal Access Token (PAT) enohlobo lwe-public_repo ukuze ulandele imikhiqizo ye-pull request. Yakha i-PAT enohlobo lwe-public_repo ku-%1$s</string>
-    <string name="settings_github_pat_label">Personal Access Token</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Ama-access token</string>
+    <string name="settings_access_tokens_github_description">Kuma-pull request sources, ama-repository ayimfihlo kanye nomkhawulo we-GitHub rate limit ophakeme</string>
+    <string name="settings_access_tokens_gitlab_description">Kuma-source ama-repository ayimfihlo we-GitLab</string>
+    <string name="settings_access_token_create">Dala i-token ku-%1$s</string>
+    <string name="settings_access_token_create_description">Ivula i-%1$s nendlela ye-%2$s scope esele ikhethiwe</string>
+    <string name="settings_access_token_checking">Kuhlola ku-%1$s…</string>
+    <string name="settings_access_token_account">Ungene ku-%1$s njengo-%2$s</string>
+    <string name="settings_access_token_rejected">I-%1$s iyenqabe le token. Kungenzeka ukuthi iphelelwe yisikhathi noma ihoxisiwe</string>
+    <string name="settings_access_token_unreachable">Akukwazanga ukufika ku-%1$s ukuze kuhlolwe le token</string>
     <!-- App Info Dialog -->
     <string name="about_component">Ideskithopu</string>
     <string name="about_version_patcher">IPatcher v%1$s</string>
@@ -1023,7 +1041,9 @@
     <string name="supporters_become">Ba baba usekile</string>
     <string name="people_more">Kanye nezinye ezi-%1$s</string>
     <string name="people_unavailable">Akukwazanga ukulayisha uhlu</string>
+    <string name="contributor_profile">Iphrofayili ye-GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Okusezingeni lokugcina</string>
     <string name="changelog_badge_prerelease">Inguqulo engakaphumi</string>

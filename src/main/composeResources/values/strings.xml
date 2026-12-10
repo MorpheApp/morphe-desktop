@@ -695,13 +695,7 @@
     <string name="source_prerelease_title">Enable pre-release patches?</string>
     <string name="source_prerelease_body">Pre-release builds are still in development. Patches may fail or break the app, and features can change without warning</string>
     <string name="source_prerelease_confirm">Enable</string>
-    <string name="patch_source_dialog_kind_repository">Remote</string>
     <string name="patch_source_dialog_kind_local">Local</string>
-    <string name="patch_source_dialog_valid_github">GitHub repository</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab repository</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg repository</string>
-    <string name="patch_source_dialog_valid_json">JSON patch bundle</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s on %2$s. Always uses the latest build from this PR</string>
     <string name="patch_source_dialog_builtin_note">This is the built-in patch source. Its name and location cannot be changed. Switch between stable and pre-release on its card</string>
 
     <!-- Signing Key Trust Dialog -->
@@ -713,32 +707,9 @@
     <string name="sources_signing_key_trusted">Trusted key</string>
 
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Local file</string>
-    <string name="patch_source_dialog_name_label">Name</string>
-    <string name="patch_source_dialog_name_placeholder">My Custom Patches</string>
-    <string name="patch_source_dialog_repo_url_label">Source URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo or example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Accepts GitHub, GitLab, Codeberg, .json URL, or morphe.software/add-source link</string>
-    <string name="patch_source_dialog_error_name_required">Name is required</string>
     <string name="patch_source_dialog_error_invalid_url">Enter a valid GitHub, GitLab, Codeberg, or .json URL</string>
-    <string name="patch_source_dialog_error_invalid_file">Select a valid .mpp file</string>
-    <string name="patch_source_dialog_add_button">Add</string>
     <string name="patch_source_dialog_edit_title">Edit source</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub Repository</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab Repository</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg Repository</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON Patch Bundle</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp file or folder</string>
-    <string name="patch_source_dialog_mpp_label">.mpp file</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Path to .mpp or folder</string>
-    <string name="patch_source_dialog_path_placeholder">Path to .mpp</string>
-    <string name="patch_source_dialog_file_button">File</string>
-    <string name="patch_source_dialog_picker_select_file">Select .mpp file</string>
     <string name="patch_source_dialog_picker_select_folder">Select a folder (newest .mpp is used)</string>
-    <string name="patch_source_dialog_folder_hint">Pick a folder to always load the newest .mpp inside it - handy when rebuilding patches</string>
-    <string name="patch_source_dialog_crumb">Sources</string>
-    <string name="patch_source_dialog_crumb_new">new</string>
     <string name="patch_source_dialog_field_placeholder">Paste a link, or owner/repo</string>
     <string name="patch_source_dialog_paste">Paste</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
@@ -1210,10 +1181,16 @@
     <string name="settings_runtime_logs_cleared_success">Logs cleared on device</string>
     <string name="settings_runtime_logs_nothing_captured">Nothing captured yet. Run the patched app on your phone, then save again</string>
 
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">A GitHub Personal Access Token (PAT) with the public_repo scope is required to download pull request artifacts. Create a PAT with scope public_repo on %1$s</string>
-    <string name="settings_github_pat_label">Personal Access Token</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Access tokens</string>
+    <string name="settings_access_tokens_github_description">For pull request sources, private repositories and a higher GitHub rate limit</string>
+    <string name="settings_access_tokens_gitlab_description">For sources in private GitLab repositories</string>
+    <string name="settings_access_token_create">Create a token on %1$s</string>
+    <string name="settings_access_token_create_description">Opens %1$s with the %2$s scope already picked</string>
+    <string name="settings_access_token_checking">Checking with %1$s…</string>
+    <string name="settings_access_token_account">Signed in to %1$s as %2$s</string>
+    <string name="settings_access_token_rejected">%1$s turned this token down. It may have expired or been revoked</string>
+    <string name="settings_access_token_unreachable">Couldn't reach %1$s to check this token</string>
 
     <!-- App Info Dialog -->
     <string name="about_component">Desktop</string>

@@ -34,16 +34,6 @@ repositories {
     mavenLocal()
     mavenCentral()
     google()
-    maven {
-        // A repository must be specified for some reason. "registry" is a dummy.
-        url = uri("https://maven.pkg.github.com/MorpheApp/registry")
-        credentials {
-            username = project.findProperty("gpr.user") as String? ?: System.getenv("GITHUB_ACTOR")
-            password = project.findProperty("gpr.key") as String? ?: System.getenv("GITHUB_TOKEN")
-        }
-    }
-    // Obtain baksmali/smali from source builds - https://github.com/iBotPeaches/smali
-    // Remove when official smali releases come out again.
     maven { url = uri("https://jitpack.io") }
 }
 
@@ -53,6 +43,26 @@ val bootstrapDependencies = configurations.create("bootstrapDependencies") {
     isCanBeResolved = true
     isTransitive = true
     extendsFrom(configurations.implementation.get())
+}
+
+val composeSkikoVersion: String by lazy {
+    bootstrapDependencies.incoming.resolutionResult.allComponents
+        .mapNotNull { it.moduleVersion }
+        .firstOrNull { it.group == "org.jetbrains.skiko" }
+        ?.version
+        ?: error("Could not resolve Skiko version from Compose dependencies")
+}
+
+// Compose only brings in skiko-awt-runtime-all, but the bootstrap downloads one runtime per platform.
+val skikoPlatformRuntimes = configurations.create("skikoPlatformRuntimes") {
+    isCanBeConsumed = false
+    isCanBeResolved = true
+    isTransitive = false
+    withDependencies {
+        listOf("macos-x64", "macos-arm64", "linux-x64", "linux-arm64", "windows-x64", "windows-arm64").forEach { target ->
+            add(project.dependencies.create("org.jetbrains.skiko:skiko-awt-runtime-$target:$composeSkikoVersion"))
+        }
+    }
 }
 
 dependencies {
@@ -98,14 +108,8 @@ aboutLibraries {
 tasks {
     val generateBootstrapConstants = register<GenerateBootstrapConstantsTask>("generateBootstrapConstants") {
         description = "Generates BootstrapConstants.kt containing Skiko and JNA runtime artifact hashes for OS platforms"
-        artifactFiles.from(bootstrapDependencies)
-        skikoVersion.set(provider {
-            bootstrapDependencies.incoming.resolutionResult.allComponents
-                .mapNotNull { it.moduleVersion }
-                .firstOrNull { it.group == "org.jetbrains.skiko" }
-                ?.version
-                ?: error("Could not resolve Skiko version from Compose dependencies")
-        })
+        artifactFiles.from(bootstrapDependencies, skikoPlatformRuntimes)
+        skikoVersion.set(provider { composeSkikoVersion })
         jnaVersion.set(libs.versions.jna)
         oshiVersion.set(libs.versions.oshi)
         outputDir.set(layout.buildDirectory.dir("generated/source/bootstrap/main/app/morphe/engine"))
@@ -182,7 +186,7 @@ tasks {
         from(rootProject.file("NOTICE"), rootProject.file("LICENSE"))
         minimize {
             // Core patcher & bytecode manipulation
-            exclude(dependency("app.morphe:morphe-patcher"))
+            exclude(dependency("io.github.morpheapp:morphe-patcher"))
             exclude(dependency("com.github.MorpheApp:ARSCLib"))
             exclude(dependency("org.bouncycastle:.*"))
 

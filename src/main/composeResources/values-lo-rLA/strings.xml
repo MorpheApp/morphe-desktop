@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">ແອັບທັງໝົດ</string>
     <string name="home_filter_your_apps">ແອັບຂອງທ່ານ</string>
+    <string name="home_filter_pin_tooltip">ເປີດໜ້າຫຼັກໃນແທັບນີ້</string>
+    <string name="home_filter_pinned_tooltip">ໜ້າຫຼັກຈະເປີດໃນແທັບນີ້</string>
+    <string name="home_filter_pin_description">ເປີດໜ້າຫຼັກໃນ %1$s</string>
     <string name="home_banner_view">ເບິ່ງ</string>
     <string name="home_your_apps_install_ready">ພ້ອມຕິດຕັ້ງ</string>
     <string name="home_action_install_to_device">ຕິດຕັ້ງລົງໃນອຸປະກອນ</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">ຕ້ອງມີ GitHub PAT ເພື່ອດາວໂຫລດແຫຼ່ງຂໍ້ມູນ pull request</string>
     <string name="source_error_pr_no_artifact">ບໍ່ພົບ artifacts ສຳລັບ pull request</string>
     <string name="source_error_patcher_incompatible">ແຫຼ່ງຂໍ້ມູນນີ້ຖືກສ້າງຂຶ້ນສຳລັບ patcher %1$s, ແຕ່ Morphe %2$s ປະກອບມີ patcher %3$s. ອັບເດດ Morphe ເພື່ອໃຊ້ງານມັນ</string>
+    <string name="source_error_bundle_linkage">ແຫຼ່ງຂໍ້ມູນນີ້ບໍ່ເຮັດວຽກກັບ Morphe %1$s: ມັນບໍ່ສາມາດໂຫລດ %2$s ໄດ້. ຜູ້ສ້າງອາດຈະຕ້ອງໄດ້ອັບເດດມັນ</string>
     <string name="version_label_local">ທ້ອງຖິ່ນ</string>
     <string name="add_source">ເພີ່ມແຫຼ່ງຂໍ້ມູນ</string>
     <string name="source_sheet_title">ແຫຼ່ງຂໍ້ມູນ Patch</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">ລາກແຫຼ່ງທີ່ມາເພື່ອຕັ້ງລໍາດັບຄວາມສໍາຄັນ. ຕົວເລກທີ່ນ້ອຍກວ່າຈະໄດ້ຮັບຄວາມສໍາຄັນກ່ອນ ເມື່ອມີສອງແຫຼ່ງທີ່ມາທີ່ມີບົດປັບປຸງດຽວກັນ</string>
     <string name="sources_page_reloading">ກຳລັງໂຫຼດແຫຼ່ງທີ່ມາຄືນໃໝ່…</string>
     <string name="source_card_version">ເວີຊັນ</string>
+    <string name="source_card_refresh_tooltip">ກວດສອບຄືນໃໝ່</string>
+    <string name="source_card_refresh_description">ກວດສອບ %1$s ຄືນໃໝ່</string>
     <string name="source_card_pull_request">ຄຳຮ້ອງຂໍດຶງຂໍ້ມູນ (Pull request)</string>
     <string name="source_card_pinned">ປັກໝຸດໄວ້</string>
     <string name="source_card_pinned_tip">ປັກໝຸດໄວ້ໃນທຸກເວີຊັນ</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">ເປີດໃຊ້ງານ Patches ເວີຊັນ Pre-release ບໍ່?</string>
     <string name="source_prerelease_body">ເວີຊັນກ່ອນປ່ອຍຕົວຍັງຢູ່ໃນຂັ້ນຕອນການພັດທະນາ. ການແພັດຊ໌ອາດຈະລົ້ມເຫຼວ ຫຼື ເຮັດໃຫ້ແອັບໃຊ້ງານບໍ່ໄດ້, ແລະ ຄຸນສົມບັດຕ່າງໆອາດມີການປ່ຽນແປງໂດຍບໍ່ມີການແຈ້ງລ່ວງໜ້າ</string>
     <string name="source_prerelease_confirm">ເປີດໃຊ້ງານ</string>
-    <string name="patch_source_dialog_kind_repository">ຣີໂມດ</string>
     <string name="patch_source_dialog_kind_local">ທ້ອງຖິ່ນ</string>
-    <string name="patch_source_dialog_valid_github">ສາງเก็บຂໍ້ມູນ GitHub (GitHub repository)</string>
-    <string name="patch_source_dialog_valid_gitlab">ຄັງເກັບ GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">ຄັງเก็บ Codeberg</string>
-    <string name="patch_source_dialog_valid_json">ຊຸດ patch JSON</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s ໃນ %2$s. ຈະໃຊ້ການບິລລ໌ຫຼ້າສຸດຈາກ PR ນີ້ສະເໝີ</string>
     <string name="patch_source_dialog_builtin_note">ນີ້ແມ່ນແຫຼ່ງ patch ທີ່ຕິດຕັ້ງມາພ້ອມກັບລະບົບ. ຊື່ ແລະ ຕຳແໜ່ງຂອງມັນບໍ່ສາມາດປ່ຽນໄດ້. ສະລັບລະຫວ່າງ stable ແລະ pre-release ໄດ້ໃນບັດຂອງມັນ</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' ບໍ່ໄດ້ຖືກອັບເດດ ເນື່ອງຈາກເວີຊັນຫຼ້າສຸດບໍ່ໄດ້ລົງລາຍເຊັນດ້ວຍຄີທີ່ເຄີຍໃຊ້ກ່ອນໜ້ານີ້</string>
@@ -721,30 +721,9 @@
     <string name="sources_signing_key_trust_title">ເຊື່ອໝັ້ນຄີໃໝ່ຫຼືບໍ່?</string>
     <string name="sources_signing_key_trusted">ຄີທີ່ເຊື່ອໝັ້ນໄດ້</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">ໄຟລ໌ທ້ອງຖິ່ນ</string>
-    <string name="patch_source_dialog_name_label">ຊື່</string>
-    <string name="patch_source_dialog_name_placeholder">Custom Patches ຂອງຂ້ອຍ</string>
-    <string name="patch_source_dialog_repo_url_label">URL ຂອງແຫຼ່ງຂໍ້ມູນ</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo ຫຼື example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">ຮອງຮັບ GitHub, GitLab, Codeberg, .json URL, ຫຼື ລິ້ງ morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">ຈຳເປັນຕ້ອງໃສ່ຊື່</string>
     <string name="patch_source_dialog_error_invalid_url">ກະລຸນາປ້ອນ URL ຂອງ GitHub, GitLab, Codeberg, ຫຼື .json ທີ່ຖືກຕ້ອງ</string>
-    <string name="patch_source_dialog_error_invalid_file">ກະລຸນາເລືອກໄຟລ໌ .mpp ທີ່ຖືກຕ້ອງ</string>
-    <string name="patch_source_dialog_add_button">ເພີ່ມ</string>
     <string name="patch_source_dialog_edit_title">ແກ້ໄຂແຫຼ່ງທີ່ມາ</string>
-    <string name="patch_source_dialog_type_github_repo">ຄັງເກັບຂໍ້ມູນ GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">ຄັງເກັບຂໍ້ມູນ GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">ຄັງเก็บ Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">ຊຸດ Patch JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">ໄຟລ໌ ຫຼື ໂຟນເດີ .mpp</string>
-    <string name="patch_source_dialog_mpp_label">ໄຟລ໌ .mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">ເສັ້ນທາງໄປຫາ .mpp ຫຼື ໂຟນເດີ</string>
-    <string name="patch_source_dialog_path_placeholder">ເສັ້ນທາງໄປຫາ .mpp</string>
-    <string name="patch_source_dialog_file_button">ໄຟລ໌</string>
-    <string name="patch_source_dialog_picker_select_file">ເລືອກໄຟລ໌ .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">ເລືອກໂຟນເດີ (ຈະໃຊ້ .mpp ທີ່ໃໝ່ທີ່ສຸດ)</string>
-    <string name="patch_source_dialog_folder_hint">ເລືອກໂຟນເດີເພື່ອໂຫລດໄຟລ໌ .mpp ຫຼ້າສຸດໃນນັ້ນສະເໝີ - ສະດວກໃນເວລາສ້າງ patches ຄືນໃໝ່</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB ປິດ</string>
     <string name="device_indicator_checking">ກຳລັງກວດສອບ…</string>
@@ -1000,10 +979,16 @@
     <string name="settings_runtime_logs_failed_to_save">ບັນທຶກ logs ບໍ່ສຳເລັດ</string>
     <string name="settings_runtime_logs_cleared_success">ລຶບ logs ໃນອຸປະກອນສຳເລັດແລ້ວ</string>
     <string name="settings_runtime_logs_nothing_captured">ຍັງບໍ່ມີການບັນທຶກຂໍ້ມູນ. ກະລຸນາລັນແອັບທີ່ຖືກ patch ໃນໂທລະສັບຂອງທ່ານ, ຈາກນັ້ນໃຫ້ບັນທຶກອີກຄັ້ງ</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">ຕ້ອງມີ GitHub Personal Access Token (PAT) ທີ່ມີຂອບເຂດ public_repo ເພື່ອດາວໂຫລດ pull request artifacts. ສ້າງ PAT ທີ່ມີຂອບເຂດ public_repo ຢູ່ %1$s</string>
-    <string name="settings_github_pat_label">ໂທເຄັນການເຂົ້າເຖິງສ່ວນຕົວ (Personal Access Token)</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">ໂທເຄັນການເຂົ້າເຖິງ</string>
+    <string name="settings_access_tokens_github_description">ສຳລັບແຫຼ່ງ pull request, repository ສ່ວນຕົວ ແລະ ຂີດຈຳກັດ GitHub rate limit ທີ່ສູງຂຶ້ນ</string>
+    <string name="settings_access_tokens_gitlab_description">ສຳລັບແຫຼ່ງຂໍ້ມູນໃນ GitLab repository ສ່ວນຕົວ</string>
+    <string name="settings_access_token_create">ສ້າງ token ໃນ %1$s</string>
+    <string name="settings_access_token_create_description">ເປີດ %1$s ໂດຍມີ scope %2$s ຖືກເລືອກໄວ້ແລ້ວ</string>
+    <string name="settings_access_token_checking">ກຳລັງກວດສອບກັບ %1$s…</string>
+    <string name="settings_access_token_account">ເຂົ້າສູ່ລະບົບ %1$s ໃນນາມ %2$s</string>
+    <string name="settings_access_token_rejected">%1$s ປະຕິເສດ token ນີ້. ມັນອາດຈະໝົດອາຍຸ ຫຼື ຖືກຍົກເລີກ</string>
+    <string name="settings_access_token_unreachable">ບໍ່ສາມາດຕິດຕໍ່ %1$s ເພື່ອກວດສອບ token ນີ້ໄດ້</string>
     <!-- App Info Dialog -->
     <string name="about_component">ເດັສທັອບ</string>
     <string name="about_version_patcher">ຕົວປັບປຸງ Patcher v%1$s</string>
@@ -1023,7 +1008,9 @@
     <string name="supporters_become">ກາຍເປັນຜູ້ສະໜັບສະໜູນ</string>
     <string name="people_more">ແລະ ອີກ %1$s ຄົນ</string>
     <string name="people_unavailable">ບໍ່ສາມາດໂຫຼດລາຍການໄດ້</string>
+    <string name="contributor_profile">ໂປຣຟາຍ GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">ຫຼ້າສຸດ</string>
     <string name="changelog_badge_prerelease">ລຸ້ນກ່ອນປ່ອຍຕົວຈິງ</string>

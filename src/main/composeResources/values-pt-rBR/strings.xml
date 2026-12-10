@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Todos os aplicativos</string>
     <string name="home_filter_your_apps">Seus apps</string>
+    <string name="home_filter_pin_tooltip">Abrir Início nesta guia</string>
+    <string name="home_filter_pinned_tooltip">Início abre nesta guia</string>
+    <string name="home_filter_pin_description">Abrir Início em %1$s</string>
     <string name="home_banner_view">Ver</string>
     <string name="home_your_apps_install_ready">Pronto para instalar</string>
     <string name="home_action_install_to_device">Instalar no dispositivo</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">É necessário um PAT do GitHub para baixar as fontes do pull request.</string>
     <string name="source_error_pr_no_artifact">Nenhum artefato encontrado para o pull request.</string>
     <string name="source_error_patcher_incompatible">Esta fonte foi criada para o patcher %1$s, mas o Morphe %2$s já inclui o patcher %3$s. Atualize o Morphe para usá-la</string>
+    <string name="source_error_bundle_linkage">Esta fonte não funciona com o Morphe %1$s: não foi possível carregar %2$s. O autor pode precisar atualizá-la</string>
     <string name="version_label_local">Local</string>
     <string name="add_source">Adicionar fonte</string>
     <string name="source_sheet_title">Fontes de modificações</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Arraste as fontes para definir a prioridade. Números menores têm prioridade quando duas fontes incluem a mesma modificação</string>
     <string name="sources_page_reloading">Recarregando fontes…</string>
     <string name="source_card_version">Versão</string>
+    <string name="source_card_refresh_tooltip">Verificar novamente</string>
+    <string name="source_card_refresh_description">Verificar %1$s novamente</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Fixado</string>
     <string name="source_card_pinned_tip">Fixado em todas as versões</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">Ativar modificações pré-lançamento?</string>
     <string name="source_prerelease_body">Compilações de pré-lançamento ainda estão em desenvolvimento. A modificação pode falhar ou corromper o aplicativo, e os recursos podem mudar sem aviso</string>
     <string name="source_prerelease_confirm">Ativar</string>
-    <string name="patch_source_dialog_kind_repository">Remoto</string>
     <string name="patch_source_dialog_kind_local">Local</string>
-    <string name="patch_source_dialog_valid_github">Repositório GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Repositório GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Repositório Codeberg</string>
-    <string name="patch_source_dialog_valid_json">Pacote de modificações JSON</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s em %2$s. Sempre usa a build mais recente deste PR</string>
     <string name="patch_source_dialog_builtin_note">Esta é a fonte de modificações integrada. Seu nome e local não podem ser alterados. Alterne entre estável e pré-lançamento em seu cartão</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' não foi atualizado porque seu lançamento mais recente não foi assinado pela chave usada anteriormente</string>
@@ -721,30 +721,42 @@
     <string name="sources_signing_key_trust_title">Confiar na nova chave?</string>
     <string name="sources_signing_key_trusted">Chave confiável</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Arquivo local</string>
-    <string name="patch_source_dialog_name_label">Nome</string>
-    <string name="patch_source_dialog_name_placeholder">Minhas modificações personalizadas</string>
-    <string name="patch_source_dialog_repo_url_label">URL de origem</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo ou example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Aceita GitHub, GitLab, Codeberg, URL .json ou link morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">O nome é obrigatório</string>
     <string name="patch_source_dialog_error_invalid_url">Insira uma URL válida do GitHub, GitLab, Codeberg ou .json</string>
-    <string name="patch_source_dialog_error_invalid_file">Selecione um arquivo .mpp válido</string>
-    <string name="patch_source_dialog_add_button">Adicionar</string>
     <string name="patch_source_dialog_edit_title">Editar fonte</string>
-    <string name="patch_source_dialog_type_github_repo">Repositório do GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">Pull Request do GitHub</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Repositório do GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Repositório Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">Pacote de modificações JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">Arquivo .mpp ou pasta</string>
-    <string name="patch_source_dialog_mpp_label">Arquivo .mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Caminho para .mpp ou pasta</string>
-    <string name="patch_source_dialog_path_placeholder">Caminho para .mpp</string>
-    <string name="patch_source_dialog_file_button">Arquivo</string>
-    <string name="patch_source_dialog_picker_select_file">Selecionar arquivo .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Selecione uma pasta (o .mpp mais recente é usado)</string>
-    <string name="patch_source_dialog_folder_hint">Escolha uma pasta para sempre carregar o .mpp mais recente dentro dela - útil ao recompilar patches</string>
+    <string name="patch_source_dialog_field_placeholder">Cole um link ou proprietário/repositório</string>
+    <string name="patch_source_dialog_paste">Colar</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull request</string>
+    <string name="patch_source_dialog_kind_json">Pacote de modificações JSON</string>
+    <string name="patch_source_dialog_kind_file">Arquivo .mpp</string>
+    <string name="patch_source_dialog_via_deep_link">A partir de um link do Morphe</string>
+    <string name="patch_source_dialog_via_bare">proprietário/repositório, lido como GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">branch dev, inicia em Pré-lançamento</string>
+    <string name="patch_source_dialog_via_main_branch">branch main, inicia em Estável</string>
+    <string name="patch_source_dialog_via_release">Link de versão %1$s, adiciona todo o repositório e segue a versão mais recente</string>
+    <string name="patch_source_dialog_via_dev_bundle">Arquivo de pacote em dev, inicia na pré-versão</string>
+    <string name="patch_source_dialog_via_main_bundle">Arquivo de pacote na main</string>
+    <string name="patch_source_dialog_via_other_bundle">Arquivo de pacote em %1$s, sempre carrega este branch</string>
+    <string name="patch_source_dialog_priority_tooltip">Prioridade. Digite um número ou use ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Mover para cima</string>
+    <string name="patch_source_dialog_priority_down">Mover para baixo</string>
+    <string name="patch_source_dialog_move_to">Mover para #%1$d, antes de %2$s</string>
+    <string name="patch_source_dialog_new_tag">Novo</string>
+    <string name="patch_source_dialog_prerelease_warning">Builds de pré-versão podem ser instáveis ou quebrar a aplicação de patches</string>
+    <string name="patch_source_dialog_no_mpp">Nenhum .mpp encontrado</string>
+    <string name="patch_source_dialog_no_releases">Nenhuma versão ainda</string>
+    <string name="patch_source_dialog_unreachable">Não foi possível alcançá-lo</string>
+    <string name="patch_source_dialog_ghost_hint">Cole um link ou arraste um .mpp</string>
+    <string name="patch_source_dialog_already_added">Já está em suas fontes</string>
+    <string name="patch_source_dialog_position_of">#%1$d de %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Mesmo repositório que esta fonte, então adicioná-lo novamente não faria nada</string>
+    <string name="patch_source_dialog_duplicate_channel">Mesmo repositório, atualmente no %1$s. Você pode alternar o canal dele em vez disso</string>
+    <string name="patch_source_dialog_show">Mostrar #%1$d</string>
+    <string name="patch_source_dialog_switch">Alternar #%1$d para %2$s</string>
+    <string name="patch_source_dialog_pr_of">Um pull request de %1$s (#%2$d). Onde ambos tenham o mesmo patch, o mais alto na lista vence</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB desativado</string>
     <string name="device_indicator_checking">Verificando…</string>
@@ -1000,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Falha ao salvar logs</string>
     <string name="settings_runtime_logs_cleared_success">Logs limpos no dispositivo</string>
     <string name="settings_runtime_logs_nothing_captured">Nada capturado ainda. Execute o aplicativo modificado no seu celular e salve novamente</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">É necessário um token de acesso pessoal (PAT) do GitHub com o escopo public_repo para baixar artefatos de pull request. Crie um PAT com o escopo public_repo em %1$s</string>
-    <string name="settings_github_pat_label">Token de acesso pessoal</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Tokens de acesso</string>
+    <string name="settings_access_tokens_github_description">Para fontes de pull request, repositórios privados e um limite de taxa do GitHub mais alto</string>
+    <string name="settings_access_tokens_gitlab_description">Para fontes em repositórios privados do GitLab</string>
+    <string name="settings_access_token_create">Criar um token em %1$s</string>
+    <string name="settings_access_token_create_description">Abre o %1$s com o escopo %2$s já selecionado</string>
+    <string name="settings_access_token_checking">Verificando com %1$s…</string>
+    <string name="settings_access_token_account">Conectado ao %1$s como %2$s</string>
+    <string name="settings_access_token_rejected">O %1$s recusou este token. Ele pode ter expirado ou sido revogado</string>
+    <string name="settings_access_token_unreachable">Não foi possível contactar o %1$s para verificar este token</string>
     <!-- App Info Dialog -->
     <string name="about_component">Desktop</string>
     <string name="about_version_patcher">Patcher v%1$s</string>
@@ -1023,7 +1041,9 @@
     <string name="supporters_become">Torne-se um apoiador</string>
     <string name="people_more">E mais %1$s</string>
     <string name="people_unavailable">Não foi possível carregar a lista</string>
+    <string name="contributor_profile">Perfil do GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Mais recente</string>
     <string name="changelog_badge_prerelease">Pré-lançamento</string>

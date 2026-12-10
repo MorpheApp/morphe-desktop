@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Visos programos</string>
     <string name="home_filter_your_apps">Jūsų programėlės</string>
+    <string name="home_filter_pin_tooltip">Atidaryti „Pagrindinį“ šioje skirtyje</string>
+    <string name="home_filter_pinned_tooltip">„Pagrindinis“ atidaromas šioje skirtyje</string>
+    <string name="home_filter_pin_description">Atidaryti „Pagrindinį“ %1$s</string>
     <string name="home_banner_view">Peržiūrėti</string>
     <string name="home_your_apps_install_ready">Paruošta diegti</string>
     <string name="home_action_install_to_device">Įdiegti į įrenginį</string>
@@ -611,6 +614,7 @@
     <string name="source_error_github_pat_required">Norint atsisiųsti pull request šaltinius, reikalingas GitHub PAT</string>
     <string name="source_error_pr_no_artifact">Nerasta pull request artefaktų</string>
     <string name="source_error_patcher_incompatible">Šis šaltinis sukurtas pataisikliu %1$s, tačiau Morphe %2$s apima pataisiklį %3$s. Atnaujinkite Morphe, kad galėtumėte juo naudotis</string>
+    <string name="source_error_bundle_linkage">Šis šaltinis neveikia su "Morphe %1$s": nepavyko užkrauti %2$s. Galbūt autorius turėtų jį atnaujinti</string>
     <string name="version_label_local">Vietinis</string>
     <string name="add_source">Pridėti šaltinį</string>
     <string name="source_sheet_title">Pataisų šaltiniai</string>
@@ -628,6 +632,8 @@
     <string name="sources_page_priority_hint">Vilkyti šaltinius, kad nustatytumėte prioritetą. Mažesni skaičiai turi prioritetą, kai du šaltiniai turi tą pačią pataisą</string>
     <string name="sources_page_reloading">Šaltiniai perkraunami…</string>
     <string name="source_card_version">Versija</string>
+    <string name="source_card_refresh_tooltip">Patikrinti dar kartą</string>
+    <string name="source_card_refresh_description">Patikrinti %1$s dar kartą</string>
     <string name="source_card_pull_request">Pull užklausa</string>
     <string name="source_card_pinned">Kylutais</string>
     <string name="source_card_pinned_tip">Kylutais visose versijose</string>
@@ -703,13 +709,7 @@
     <string name="source_prerelease_title">Įjungti prieš-išleidimo pataisymus?</string>
     <string name="source_prerelease_body">Prieš-išleidimo versijos vis dar yra kuriamos. Pataisymai gali neveikti arba sugadinti programėlę, o funkcijos gali pasikeisti be perspėjimo</string>
     <string name="source_prerelease_confirm">Įjungti</string>
-    <string name="patch_source_dialog_kind_repository">Nuotolinis</string>
     <string name="patch_source_dialog_kind_local">Vietinis</string>
-    <string name="patch_source_dialog_valid_github">GitHub repozitorijus</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab repozitorijus</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg saugykla</string>
-    <string name="patch_source_dialog_valid_json">JSON pataisymų paketas</string>
-    <string name="patch_source_dialog_valid_pr">Traukimo užklausa #%1$s %2$s. Visada naudojamas naujausias šios užklausos versija</string>
     <string name="patch_source_dialog_builtin_note">Tai integruotas pataymų šaltinis. Jo pavadadimo ir vietos pakeisti negalima. Jo kortelėje perjunkite tarp stabilios ir ankstyvos versijų</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">"%1$s" nebuvo atnaujinta, nes naujausia versija nėra pasirašyta raktu, kuris buvo naudojamas anksčiau</string>
@@ -719,30 +719,10 @@
     <string name="sources_signing_key_trust_title">Pasitikėti nauju raktu?</string>
     <string name="sources_signing_key_trusted">Patikimas raktas</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Vietinis failas</string>
-    <string name="patch_source_dialog_name_label">Pavadinimas</string>
-    <string name="patch_source_dialog_name_placeholder">Mano pasirinktinės pataisos</string>
-    <string name="patch_source_dialog_repo_url_label">Šaltinio URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/savininkas/saugykla arba pavyzdys.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Priima GitHub, GitLab, Codeberg, .json URL arba morphe.software/add-source nuorodą</string>
-    <string name="patch_source_dialog_error_name_required">Pavadinimas privalomas</string>
     <string name="patch_source_dialog_error_invalid_url">Įveskite galiojantį GitHub, GitLab, Codeberg arba .json URL</string>
-    <string name="patch_source_dialog_error_invalid_file">Pasirinkite tinkamą .mpp failą</string>
-    <string name="patch_source_dialog_add_button">Pridėti</string>
     <string name="patch_source_dialog_edit_title">Redaguoti šaltinį</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub saugykla</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab saugykla</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg saugykla</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON pataisymų paketas</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp failas arba aplankas</string>
-    <string name="patch_source_dialog_mpp_label">.mpp failas</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Kelias iki .mpp failo arba aplanko</string>
-    <string name="patch_source_dialog_path_placeholder">Kelias iki .mpp failo</string>
-    <string name="patch_source_dialog_file_button">Failas</string>
-    <string name="patch_source_dialog_picker_select_file">Pasirinkite .mpp failą</string>
     <string name="patch_source_dialog_picker_select_folder">Pasirinkite aplanką (naudojamas naujausias .mpp failas)</string>
-    <string name="patch_source_dialog_folder_hint">Pasirinkite aplanką, kad visada būtų įkeliamas naujausias jame esantis .mpp failas - patogu, kai perkuriate pataisas</string>
+    <string name="patch_source_dialog_new_tag">Nauja</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB išjungtas</string>
     <string name="device_indicator_checking">Tikrinama…</string>
@@ -998,10 +978,16 @@
     <string name="settings_runtime_logs_failed_to_save">Nepavyko išsaugoti žurnalų</string>
     <string name="settings_runtime_logs_cleared_success">Įrenginio žurnalai išvalyti</string>
     <string name="settings_runtime_logs_nothing_captured">Kol kas nieko neužfiksuota. Paleiskite pataisytą programėlę telefone ir bandykite išsaugoti dar kartą</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Norint atsisiųsti pull request artefaktus, reikalingas GitHub asmeninis prieigos raktas (PAT), turintis public_repo sritį. Sukurkite PAT su public_repo sritimi adresu %1$s</string>
-    <string name="settings_github_pat_label">Asmeninis prieigos raktas</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Prisijungimo raktai</string>
+    <string name="settings_access_tokens_github_description">surašinėjimo prašymų šaltiniams, privačiam repozitorijams ir didesnei „GitHub“ ribai</string>
+    <string name="settings_access_tokens_gitlab_description">privačių „GitLab“ repozitorijų šaltiniams</string>
+    <string name="settings_access_token_create">Sukurkite raktą %1$s</string>
+    <string name="settings_access_token_create_description">Atidaro %1$s jau pasirinkta %2$s sritis</string>
+    <string name="settings_access_token_checking">Tikrinama per %1$s…</string>
+    <string name="settings_access_token_account">Prisijungta prie %1$s kaip %2$s</string>
+    <string name="settings_access_token_rejected">%1$s atmetė šį raktą. Galbūt jis pasenjo arba buvo panaikintas</string>
+    <string name="settings_access_token_unreachable">Nepavyko susisiekti su %1$s, kad būtų galima patikrinti šį raktą</string>
     <!-- App Info Dialog -->
     <string name="about_component">Stalo kompiuteris</string>
     <string name="about_version_patcher">Pataisykis v%1$s</string>
@@ -1021,7 +1007,9 @@
     <string name="supporters_become">Tapkite rėmėju</string>
     <string name="people_more">Ir dar %1$s</string>
     <string name="people_unavailable">Nepavyko įkrauti sąrašo</string>
+    <string name="contributor_profile">GitHub profilis</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Naujausia</string>
     <string name="changelog_badge_prerelease">Išankstinio išleidimo versija</string>

@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Toate aplicațiile</string>
     <string name="home_filter_your_apps">Aplicațiile tale</string>
+    <string name="home_filter_pin_tooltip">Deschide Pagina principală în acest tab</string>
+    <string name="home_filter_pinned_tooltip">Pagina principală se deschide în acest tab</string>
+    <string name="home_filter_pin_description">Deschide Pagina principală în %1$s</string>
     <string name="home_banner_view">Vezi</string>
     <string name="home_your_apps_install_ready">Instalare gata</string>
     <string name="home_action_install_to_device">Instalează pe dispozitiv</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Un PAT GitHub este necesar pentru a descărca sursele pull request-urilor</string>
     <string name="source_error_pr_no_artifact">Nu s-au găsit artefacte pentru pull request</string>
     <string name="source_error_patcher_incompatible">Această sursă este construită pentru patcherul %1$s, însă Morphe %2$s include patcherul %3$s. Actualizează Morphe pentru a-l folosi</string>
+    <string name="source_error_bundle_linkage">Această sursă nu funcționează cu Morphe %1$s: nu a putut încărca %2$s. Este posibil ca autorul să trebuiască să o actualizeze</string>
     <string name="version_label_local">Local</string>
     <string name="add_source">Adaugă sursă</string>
     <string name="source_sheet_title">Surse de patch-uri</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Trageți sursele pentru a seta prioritatea. Numerele mai mici au prioritate atunci când două surse includ același patch</string>
     <string name="sources_page_reloading">Se reîncarcă sursele…</string>
     <string name="source_card_version">Versiune</string>
+    <string name="source_card_refresh_tooltip">Verifică din nou</string>
+    <string name="source_card_refresh_description">Verifică din nou %1$s</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Fixată</string>
     <string name="source_card_pinned_tip">Fixată în toate versiunile</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">Activați patch-urile pre-release?</string>
     <string name="source_prerelease_body">Build-urile pre-release sunt încă în curs de dezvoltare. Patch-urile pot eșua sau pot bloca aplicația, iar funcționalitățile se pot schimba fără avertizare</string>
     <string name="source_prerelease_confirm">Activează</string>
-    <string name="patch_source_dialog_kind_repository">Remote</string>
     <string name="patch_source_dialog_kind_local">Local</string>
-    <string name="patch_source_dialog_valid_github">Repository GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Repository GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Repository Codeberg</string>
-    <string name="patch_source_dialog_valid_json">Pachet de patch-uri JSON</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s pe %2$s. Folosește întotdeauna cea mai recentă versiune compilată din acest PR</string>
     <string name="patch_source_dialog_builtin_note">Aceasta este sursa de patch integrată. Numele și locația sa nu pot fi modificate. Comută între versiunea stabilă și cea pre-release pe cardul acesteia</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">"%1$s" nu a fost actualizat deoarece cea mai recentă versiune nu este semnată cu cheia utilizată anterior</string>
@@ -721,30 +721,42 @@
     <string name="sources_signing_key_trust_title">Aveți încredere în noua cheie?</string>
     <string name="sources_signing_key_trusted">Cheie de încredere</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Fișier local</string>
-    <string name="patch_source_dialog_name_label">Nume</string>
-    <string name="patch_source_dialog_name_placeholder">Patch-urile mele personalizate</string>
-    <string name="patch_source_dialog_repo_url_label">URL sursă</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/proprietar/repo sau example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Acceptă GitHub, GitLab, Codeberg, URL .json sau link morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">Numele este obligatoriu</string>
     <string name="patch_source_dialog_error_invalid_url">Introduceți un URL valid de GitHub, GitLab, Codeberg sau .json</string>
-    <string name="patch_source_dialog_error_invalid_file">Selectați un fișier .mpp valid</string>
-    <string name="patch_source_dialog_add_button">Adaugă</string>
     <string name="patch_source_dialog_edit_title">Editează sursa</string>
-    <string name="patch_source_dialog_type_github_repo">Depozit GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">Pull request GitHub</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Depozit GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Repository Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">Pachet de patch-uri JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">Fișier .mpp sau dosar</string>
-    <string name="patch_source_dialog_mpp_label">Fișier .mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Cale către .mpp sau dosar</string>
-    <string name="patch_source_dialog_path_placeholder">Cale către .mpp</string>
-    <string name="patch_source_dialog_file_button">Fișier</string>
-    <string name="patch_source_dialog_picker_select_file">Selectează fișierul .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Selectează un dosar (se folosește cel mai nou .mpp)</string>
-    <string name="patch_source_dialog_folder_hint">Alegeți un dosar pentru a încărca întotdeauna cel mai nou .mpp din el - util când reconstruiți patch-urile</string>
+    <string name="patch_source_dialog_field_placeholder">Lipește un link sau proprietar/repo</string>
+    <string name="patch_source_dialog_paste">Lipește</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull request</string>
+    <string name="patch_source_dialog_kind_json">Pachet JSON</string>
+    <string name="patch_source_dialog_kind_file">fișier .mpp</string>
+    <string name="patch_source_dialog_via_deep_link">Dintr-un link Morphe</string>
+    <string name="patch_source_dialog_via_bare">proprietar/repo, citit ca GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">branch dev, începe pe Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">branch main, începe pe Stable</string>
+    <string name="patch_source_dialog_via_release">Link Release %1$s, adaugă întregul repo și urmărește cea mai recentă versiune</string>
+    <string name="patch_source_dialog_via_dev_bundle">Fișier Bundle pe dev, începe pe Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">Fișier Bundle pe main</string>
+    <string name="patch_source_dialog_via_other_bundle">Fișier Bundle pe %1$s, încarcă întotdeauna acest branch</string>
+    <string name="patch_source_dialog_priority_tooltip">Prioritate. Tastează un număr sau folosește ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Mută sus</string>
+    <string name="patch_source_dialog_priority_down">Mută în jos</string>
+    <string name="patch_source_dialog_move_to">Mută la #%1$d, înainte de %2$s</string>
+    <string name="patch_source_dialog_new_tag">Nou</string>
+    <string name="patch_source_dialog_prerelease_warning">Versiunile pre-release pot fi instabile sau pot bloca patch-ul</string>
+    <string name="patch_source_dialog_no_mpp">Nu a fost găsit niciun fișier .mpp</string>
+    <string name="patch_source_dialog_no_releases">Nu există încă versiuni</string>
+    <string name="patch_source_dialog_unreachable">Nu a putut fi accesat</string>
+    <string name="patch_source_dialog_ghost_hint">Lipește un link sau trage un fișier .mpp</string>
+    <string name="patch_source_dialog_already_added">Este deja în sursele tale</string>
+    <string name="patch_source_dialog_position_of">#%1$d din %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Același repository ca această sursă, deci adăugarea din nou nu ar produce niciun efect</string>
+    <string name="patch_source_dialog_duplicate_channel">Același repository, în prezent pe %1$s. În schimb, poți schimba canalul acestuia</string>
+    <string name="patch_source_dialog_show">Afișează #%1$d</string>
+    <string name="patch_source_dialog_switch">Schimbă #%1$d în %2$s</string>
+    <string name="patch_source_dialog_pr_of">Un pull request de %1$s (#%2$d). Acolo unde ambele au același patch, cel mai sus în listă câștigă</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB oprit</string>
     <string name="device_indicator_checking">Se verifică…</string>
@@ -1000,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Salvarea jurnalelor a eșuat</string>
     <string name="settings_runtime_logs_cleared_success">Jurnale șterse pe dispozitiv</string>
     <string name="settings_runtime_logs_nothing_captured">Nimic capturat încă. Rulează aplicația patch-uită pe telefon, apoi salvează din nou</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">Jeton GitHub</string>
-    <string name="settings_github_pat_desc">Este necesar un Personal Access Token (PAT) GitHub cu scopul public_repo pentru a descărca artefactele cererilor de pull. Creați un PAT cu scopul public_repo pe %1$s.</string>
-    <string name="settings_github_pat_label">Token de acces personal</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Tokenuri de acces</string>
+    <string name="settings_access_tokens_github_description">Pentru surse de pull request, repository-uri private și o limită GitHub mai ridicată</string>
+    <string name="settings_access_tokens_gitlab_description">Pentru surse în repository-uri GitLab private</string>
+    <string name="settings_access_token_create">Creați un token pe %1$s</string>
+    <string name="settings_access_token_create_description">Deschide %1$s cu domeniul %2$s deja selectat</string>
+    <string name="settings_access_token_checking">Se verifică cu %1$s…</string>
+    <string name="settings_access_token_account">Autentificat în %1$s ca %2$s</string>
+    <string name="settings_access_token_rejected">%1$s a respins acest token. Acesta ar putea fi expirat sau revocat</string>
+    <string name="settings_access_token_unreachable">Nu s-a putut stabili conexiunea cu %1$s pentru a verifica acest token</string>
     <!-- App Info Dialog -->
     <string name="about_component">Desktop</string>
     <string name="about_version_patcher">Patcher v%1$s</string>
@@ -1023,7 +1041,9 @@
     <string name="supporters_become">Devino un susținător</string>
     <string name="people_more">Și încă %1$s</string>
     <string name="people_unavailable">Lista nu a putut fi încărcată</string>
+    <string name="contributor_profile">Profil GitHub</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Ultima versiune</string>
     <string name="changelog_badge_prerelease">Pre-lansare</string>

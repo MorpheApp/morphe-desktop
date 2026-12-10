@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Бардык тиркемелер</string>
     <string name="home_filter_your_apps">Сиздин тиркемелер</string>
+    <string name="home_filter_pin_tooltip">Башкы бетти ушул вкладкада ачуу</string>
+    <string name="home_filter_pinned_tooltip">Башкы бет ушул вкладкада ачылат</string>
+    <string name="home_filter_pin_description">Башкы бетти %1$s жерден ачуу</string>
     <string name="home_banner_view">Көрүү</string>
     <string name="home_your_apps_install_ready">Орнотууга даяр</string>
     <string name="home_action_install_to_device">Түзмөктө орнотуу</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Pull request булактарын жүктөө үчүн GitHub PAT талап кылынат</string>
     <string name="source_error_pr_no_artifact">Pull request үчүн artefact-тер табылган жок</string>
     <string name="source_error_patcher_incompatible">Бул булак %1$s патчери үчүн жасалган, бирок Morphe %2$s версиясы %3$s патчерин камтыйт. Колдонуу үчүн Morphe программасын жаңылаңыз</string>
+    <string name="source_error_bundle_linkage">Бул булак Morphe %1$s менен иштебейт: %2$s жүктөлгөн жок. Авторго аны жаңыртуу керек болушу мүмкүн</string>
     <string name="version_label_local">Жергиликтүү</string>
     <string name="add_source">Булак кошуу</string>
     <string name="source_sheet_title">Патч булактары</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Артыкчылыкты белгилөө үчүн булактарды сүйрөңүз. Эки булак бир эле патчты камтыса, кичинекей сандар артыкчылыкка ээ болот</string>
     <string name="sources_page_reloading">Булактар кайра жүктөлүүдө…</string>
     <string name="source_card_version">Версия</string>
+    <string name="source_card_refresh_tooltip">Кайра текшерүү</string>
+    <string name="source_card_refresh_description">%1$s кайра текшерүү</string>
     <string name="source_card_pull_request">Pull-запрос</string>
     <string name="source_card_pinned">Бекитилген</string>
     <string name="source_card_pinned_tip">Бардык версияларда бекитилген</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">Алдын ала чыгарылган патчтарды иштетүүбү?</string>
     <string name="source_prerelease_body">Релизга чейинки версиялар дагы деле иштелип жатат. Патчтар иштебей калышы же тиркемени бузушу мүмкүн, ал эми функциялар эскертүүсүз өзгөрүшү мүмкүн</string>
     <string name="source_prerelease_confirm">Ишке киргизүү</string>
-    <string name="patch_source_dialog_kind_repository">Алыс</string>
     <string name="patch_source_dialog_kind_local">Жергиликтүү</string>
-    <string name="patch_source_dialog_valid_github">GitHub репозиторийи</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab репозиторийи</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg репозиторий</string>
-    <string name="patch_source_dialog_valid_json">JSON патч топтому</string>
-    <string name="patch_source_dialog_valid_pr">%2$s сайтындагы %1$s # Pull request. Ар дайым ушул PR'ден акыркы версияны колдонот</string>
     <string name="patch_source_dialog_builtin_note">Бул орнотулган патч булагы. Анын аталышын жана жайгашкан жерин өзгөртүү мүмкүн эмес. Анын карточкасында туруктуу жана релизге чейинки версиялардын ортосунда которуңуз</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' жаңыртылган жок, себеби анын акыркы версиясы мурунку колдонулган ачкыч менен кол коюлган эмес</string>
@@ -721,30 +721,9 @@
     <string name="sources_signing_key_trust_title">Жаңы ачкычка ишенсеңизби?</string>
     <string name="sources_signing_key_trusted">Ишенимдүү ачкыч</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Жергиликтүү файл</string>
-    <string name="patch_source_dialog_name_label">Аты</string>
-    <string name="patch_source_dialog_name_placeholder">Менин ыңгайлаштырылган патчтарым</string>
-    <string name="patch_source_dialog_repo_url_label">Булак URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo же example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">GitHub, GitLab, Codeberg, .json URL же morphe.software/add-source шилтемелерин кабыл кылат</string>
-    <string name="patch_source_dialog_error_name_required">Аты талап кылынат</string>
     <string name="patch_source_dialog_error_invalid_url">Туура GitHub, GitLab, Codeberg же .json URL киргизиңиз</string>
-    <string name="patch_source_dialog_error_invalid_file">Туура .mpp файлын тандаңыз</string>
-    <string name="patch_source_dialog_add_button">Кошуу</string>
     <string name="patch_source_dialog_edit_title">Булакты түзөтүү</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub репозиторийи</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab репозиторийи</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg репозиторий</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON патч топтому</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp файлы же папкасы</string>
-    <string name="patch_source_dialog_mpp_label">.mpp файлы</string>
-    <string name="patch_source_dialog_path_placeholder_dev">.mpp файлына же папкага баруучу жол</string>
-    <string name="patch_source_dialog_path_placeholder">.mpp файлына баруучу жол</string>
-    <string name="patch_source_dialog_file_button">Файл</string>
-    <string name="patch_source_dialog_picker_select_file">.mpp файлын тандаңыз</string>
     <string name="patch_source_dialog_picker_select_folder">Папканы тандаңыз (эң акыркы .mpp колдонулат)</string>
-    <string name="patch_source_dialog_folder_hint">Ичиндеги эң жаңы .mpp файлын дайыма жүктөө үчүн папканы тандаңыз - бул патчтарды кайра түзүүдө ыңгайлуу</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB өчүрүлгөн</string>
     <string name="device_indicator_checking">Текшерилүүдө…</string>
@@ -1000,10 +979,16 @@
     <string name="settings_runtime_logs_failed_to_save">Логдорду сактоо мүмкүн болгон жок</string>
     <string name="settings_runtime_logs_cleared_success">Түзмөктөгү логдор тазаланды</string>
     <string name="settings_runtime_logs_nothing_captured">Азырынча эч нерсе жазылган жок. Телефонуңузда патчилген тиркемени иштетип, андан кийин кайра сактаңыз</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Pull request artefact-терин жүктөө үчүн public_repo чөйрөсүнө ээ болгон GitHub жеке кирүү токени (PAT) талап кылынат. %1$s сайтында public_repo чөйрөсү менен PAT түзүңүз</string>
-    <string name="settings_github_pat_label">Жеке кирүү токени</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Кирүү токендери</string>
+    <string name="settings_access_tokens_github_description">Pull request булактары, жеке репозиторийлер жана жогорку GitHub чектөөлөрү үчүн</string>
+    <string name="settings_access_tokens_gitlab_description">Жеке GitLab репозиторийлериндеги булактар үчүн</string>
+    <string name="settings_access_token_create">%1$s сайтында токен түзүү</string>
+    <string name="settings_access_token_create_description">%1$s сайтына %2$s чөйрөсү алдын ала тандалган абалда ачат</string>
+    <string name="settings_access_token_checking">%1$s аркылуу текшерилүүдө…</string>
+    <string name="settings_access_token_account">%1$s кызматына %2$s катары кирдиңиз</string>
+    <string name="settings_access_token_rejected">%1$s бул токенди четке какты. Ал мөөнөтү өтүп кеткен болушу мүмкүн же жокко чыгарылган</string>
+    <string name="settings_access_token_unreachable">Бул токенди текшерүү үчүн %1$s сайтына байланыша алган жоктук</string>
     <!-- App Info Dialog -->
     <string name="about_component">Иш столу</string>
     <string name="about_version_patcher">Патчер v%1$s</string>
@@ -1023,7 +1008,9 @@
     <string name="supporters_become">Колдоочу болуңуз</string>
     <string name="people_more">Жана дагы %1$s адам</string>
     <string name="people_unavailable">Тизмени жүктөө мүмкүн болгон жок</string>
+    <string name="contributor_profile">GitHub профили</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Акыркы</string>
     <string name="changelog_badge_prerelease">Пре-релиз</string>

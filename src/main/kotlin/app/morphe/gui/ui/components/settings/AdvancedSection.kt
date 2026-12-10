@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -22,17 +21,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.apk.AndroidArchitectures
 import app.morphe.engine.apk.ApkOutputNaming
-import app.morphe.engine.network.GitHubTokenStatus
 import app.morphe.engine.util.AndroidSdkLocator
 import app.morphe.engine.util.PortablePaths
-import app.morphe.gui.ui.components.MorpheBadge
-import app.morphe.gui.ui.components.MorpheBadgeTone
 import app.morphe.gui.ui.components.MorpheButton
 import app.morphe.gui.ui.components.MorpheButtonSize
 import app.morphe.gui.ui.components.MorpheButtonVariant
@@ -357,51 +351,15 @@ internal fun AdvancedSettings(
         }
     }
 
-    SettingsSection(
-        id = SettingsSectionId.GITHUB,
-        subtitle = stringResource(Res.string.settings_github_subtitle),
-    ) {
-        val tokenRejected = SettingsProblem.GITHUB_TOKEN_REJECTED in health
-        SettingsGroup {
-            blockItem(
-                key = "github_pat",
-                title = stringResource(Res.string.settings_section_github_pat),
-                keywords = listOf("token", "pat", "pull request", "github"),
-                changed = config.gitHubPat.isNotBlank(),
-                onReset = { settings.setGitHubPat("") },
-                problem = if (tokenRejected) stringResource(SettingsProblem.GITHUB_TOKEN_REJECTED.messageRes) else null,
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text(
-                        text = stringResource(Res.string.settings_section_github_pat),
-                        style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    when (val token = health.gitHubToken) {
-                        is GitHubTokenStatus.Valid -> MorpheBadge(
-                            text = token.scopes.joinToString(", ").ifEmpty { stringResource(Res.string.settings_github_token_valid) },
-                            tone = MorpheBadgeTone.Success,
-                        )
-                        GitHubTokenStatus.Rejected -> MorpheBadge(
-                            text = stringResource(Res.string.settings_github_token_rejected),
-                            tone = MorpheBadgeTone.Error,
-                        )
-                        else -> Unit
-                    }
-                }
-                Column(Modifier.widthIn(max = 620.dp)) {
-                    GitHubPatSection(
-                        gitHubPat = config.gitHubPat,
-                        onGitHubPatChange = settings::setGitHubPat,
-                        enabled = !LocalSettingsLocked.current,
-                    )
-                }
-            }
-        }
+    SettingsSection(id = SettingsSectionId.ACCESS_TOKENS) {
+        AccessTokensSection(
+            enabled = !LocalSettingsLocked.current,
+            problem = if (SettingsProblem.GITHUB_TOKEN_REJECTED in health) {
+                stringResource(SettingsProblem.GITHUB_TOKEN_REJECTED.messageRes)
+            } else {
+                null
+            },
+        )
     }
 }
 

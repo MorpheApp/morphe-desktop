@@ -76,4 +76,7 @@
         <item quantity="other">已选择 %1$d 个</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
+    <plurals name="contributor_commits">
+        <item quantity="other">+%1$s 个提交</item>
+    </plurals>
 </resources>

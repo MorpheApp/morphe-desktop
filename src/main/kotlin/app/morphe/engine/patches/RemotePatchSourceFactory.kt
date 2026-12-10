@@ -137,7 +137,12 @@ object RemotePatchSourceFactory {
 
     private fun buildParsed(rawPath: String, provider: PatchProvider, pinnedTag: String? = null): Parsed? {
         val clean = rawPath.trimEnd('/').removeSuffix(".git")
-        if (!clean.contains('/') || clean.split('/').size != 2) return null
+        val parts = clean.split('/')
+        val valid = when (provider) {
+            PatchProvider.GITLAB -> parts.size >= 2 && parts.all { it.isNotBlank() }
+            else -> parts.size == 2 && parts.all { it.isNotBlank() }
+        }
+        if (!valid) return null
         return Parsed(provider, clean, pinnedTag = pinnedTag)
     }
 

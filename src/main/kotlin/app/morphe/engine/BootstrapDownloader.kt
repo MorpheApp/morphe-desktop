@@ -15,11 +15,18 @@ import java.security.MessageDigest
 object BootstrapDownloader {
     data class RemoteDependency(val fileName: String, val url: String, val expectedHash: String)
 
-    private val SKIKO = RemoteDependency(
-        fileName = "skiko-awt-runtime-all-${BootstrapConstants.SKIKO_VERSION}.jar",
-        url = "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-all/${BootstrapConstants.SKIKO_VERSION}/skiko-awt-runtime-all-${BootstrapConstants.SKIKO_VERSION}.jar",
-        expectedHash = BootstrapConstants.SKIKO_RUNTIME_HASH
-    )
+    private val SKIKO by lazy {
+        val targetName = PlatformDetector.skikoTargetName
+        val skikoHash = BootstrapConstants.SKIKO_HASHES[targetName]
+            ?: error("Unsupported or unknown Skiko target: $targetName")
+
+        val skikoFileName = "skiko-awt-runtime-$targetName-${BootstrapConstants.SKIKO_VERSION}.jar"
+        RemoteDependency(
+            fileName = skikoFileName,
+            url = "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-$targetName/${BootstrapConstants.SKIKO_VERSION}/$skikoFileName",
+            expectedHash = skikoHash
+        )
+    }
 
     private val SKIKO_AWT = RemoteDependency(
         fileName = "skiko-awt-${BootstrapConstants.SKIKO_VERSION}.jar",

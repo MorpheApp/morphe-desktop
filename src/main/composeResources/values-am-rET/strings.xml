@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">ሁሉም መተግበሪያዎች</string>
     <string name="home_filter_your_apps">የእርስዎ መተግበሪያዎች</string>
+    <string name="home_filter_pin_tooltip">መነሻን በዚህ ታብ ላይ ክፈት</string>
+    <string name="home_filter_pinned_tooltip">መነሻ በዚህ ታብ ላይ ይከፈታል</string>
+    <string name="home_filter_pin_description">መነሻን በ%1$s ላይ ክፈት</string>
     <string name="home_banner_view">ይዩ</string>
     <string name="home_your_apps_install_ready">ለመጫን ዝግጁ ነው</string>
     <string name="home_action_install_to_device">በመሣሪያው ላይ ጫን</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">የፑል ሪኩዌስት ምንጮችን ለማውረድ የGitHub PAT ያስፈልጋል</string>
     <string name="source_error_pr_no_artifact">ለፑል ሪኩዌስቱ ምንም አርቲፋክቶች አልተገኙም</string>
     <string name="source_error_patcher_incompatible">ይህ ምንጭ የተሰራው ለፓቸር %1$s ነው፣ ነገር ግን Morphe %2$s ፓቸር %3$sን ያካትታል። ለመጠቀም Morpheን ያዘምኑ</string>
+    <string name="source_error_bundle_linkage">ይህ ምንጭ ከ Morphe %1$s ጋር አይሰራም፦ %2$s መጫን አልቻለም። ጸሐፊው ሊያዘምነው ይኖር ይሆናል</string>
     <string name="version_label_local">ሎካል</string>
     <string name="add_source">ምንጭ አክል</string>
     <string name="source_sheet_title">የፓች ምንጮች</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">ቅድሚያ የሚሰጣቸውን ለማስቀመጥ ምንጮችን ይሳቡ። ሁለት ምንጮች ተመሳሳይ ፓች ሲያካትቱ ዝቅተኛ ቁጥሮች ቅድሚያ ያገኛሉ</string>
     <string name="sources_page_reloading">ምንጮች በድጋሚ እየተጫኑ ነው…</string>
     <string name="source_card_version">ስሪት</string>
+    <string name="source_card_refresh_tooltip">እንደገና አረጋግጥ</string>
+    <string name="source_card_refresh_description">%1$sን እንደገና አረጋግጥ</string>
     <string name="source_card_pull_request">የመሳብ ጥያቄ</string>
     <string name="source_card_pinned">የተሰቀለ</string>
     <string name="source_card_pinned_tip">በሁሉም ስሪቶች ውስጥ ተሰቅሏል</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">ቅድመ-ልቀት ፓቾችን ማብራት?</string>
     <string name="source_prerelease_body">ቅድመ-ልቀት ግንባታዎች አሁንም በልማት ላይ ናቸው። ፓቾች ሊበላሹ ወይም መተግበሪያውን ሊያበላሹ ይችላሉ፣ እና ባህሪያት ያለ ማስጠንቀቂያ ሊለወጡ ይችላሉ</string>
     <string name="source_prerelease_confirm">አግብር</string>
-    <string name="patch_source_dialog_kind_repository">የርቀት</string>
     <string name="patch_source_dialog_kind_local">የአካባቢ</string>
-    <string name="patch_source_dialog_valid_github">የGitHub ማከማቻ</string>
-    <string name="patch_source_dialog_valid_gitlab">የGitLab ማከማቻ</string>
-    <string name="patch_source_dialog_valid_codeberg">የCodeberg ማከማቻ</string>
-    <string name="patch_source_dialog_valid_json">የJSON ፓች ጥቅል</string>
-    <string name="patch_source_dialog_valid_pr">በ %2$s ላይ ያለ የPull request #%1$s። ሁልጊዜ ከዚህ PR የቅርብ ጊዜውን ግንባታ ይጠቀማል</string>
     <string name="patch_source_dialog_builtin_note">ይህ የተገነባው የጥገና ምንጭ ነው። ስሙ እና ቦታው ሊቀየሩ አይችሉም። በካርዱ ላይ በstable እና pre-release መካከል ይቀያየሩ</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' አልተዘመናም ምክንያቱም የቅርብ ጊዜው ስሪት ቀደም ሲል በነበረው ቁልፍ አልተፈረመም</string>
@@ -721,30 +721,42 @@
     <string name="sources_signing_key_trust_title">አዲሱን ቁልፍ ላምነው?</string>
     <string name="sources_signing_key_trusted">የታመነ ቁልፍ</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">የአካባቢ ፋይል</string>
-    <string name="patch_source_dialog_name_label">ስም</string>
-    <string name="patch_source_dialog_name_placeholder">የእኔ ብጁ ፓቾች</string>
-    <string name="patch_source_dialog_repo_url_label">የምንጩ URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo ወይም example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">GitHub, GitLab, Codeberg, .json URL, ወይም morphe.software/add-source ሊንክን ይቀበላል</string>
-    <string name="patch_source_dialog_error_name_required">ስም ያስፈልጋል</string>
     <string name="patch_source_dialog_error_invalid_url">ትክክለኛ የGitHub, GitLab, Codeberg, ወይም .json URL ያስገቡ</string>
-    <string name="patch_source_dialog_error_invalid_file">ትክክለኛ .mpp ፋይል ይምረጡ</string>
-    <string name="patch_source_dialog_add_button">ጨምር</string>
     <string name="patch_source_dialog_edit_title">ምንጩን አርም</string>
-    <string name="patch_source_dialog_type_github_repo">የGitHub ማከማቻ</string>
-    <string name="patch_source_dialog_type_github_pr">የGitHub ፑል ሪኩዌስት</string>
-    <string name="patch_source_dialog_type_gitlab_repo">የGitLab ማከማቻ</string>
-    <string name="patch_source_dialog_type_codeberg_repo">የCodeberg ማከማቻ</string>
-    <string name="patch_source_dialog_type_json_bundle">የJSON ፓች ጥቅል</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp ፋይል ወይም ፎልደር</string>
-    <string name="patch_source_dialog_mpp_label">.mpp ፋይል</string>
-    <string name="patch_source_dialog_path_placeholder_dev">ወደ .mpp ወይም ፎልደር የሚወስድ መንገድ</string>
-    <string name="patch_source_dialog_path_placeholder">ወደ .mpp የሚወስድ መንገድ</string>
-    <string name="patch_source_dialog_file_button">ፋይል</string>
-    <string name="patch_source_dialog_picker_select_file">.mpp ፋይል ይምረጡ</string>
     <string name="patch_source_dialog_picker_select_folder">ፎልደር ይምረጡ (አዲሱ .mpp ጥቅም ላይ ይውላል)</string>
-    <string name="patch_source_dialog_folder_hint">ሁልጊዜ በውስጡ ያለውን አዲሱን .mpp ለመጫን ፎልደር ይምረጡ - ፓቾችን በድጋሚ ሲገነቡ ጠቃሚ ነው</string>
+    <string name="patch_source_dialog_field_placeholder">ሊንክን፣ ወይም ባለቤቱን/ሪፖን ይለጥፉ</string>
+    <string name="patch_source_dialog_paste">ለጥፍ</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">የመሳቢያ ጥያቄ</string>
+    <string name="patch_source_dialog_kind_json">የJSON ጥቅል</string>
+    <string name="patch_source_dialog_kind_file">.mpp ፋይል</string>
+    <string name="patch_source_dialog_via_deep_link">ከ Morphe ሊንክ</string>
+    <string name="patch_source_dialog_via_bare">ባለቤት/ሪፖ፣ እንደ GitHub ይነበባል</string>
+    <string name="patch_source_dialog_via_dev_branch">የdev ቅርንጫፍ፣ በPre-release ይጀምራል</string>
+    <string name="patch_source_dialog_via_main_branch">የmain ቅርንጫፍ፣ በStable ይጀምራል</string>
+    <string name="patch_source_dialog_via_release">የRelease %1$s ሊንክ፣ ሙሉውን repo ይጨምራል እና የቅርብ ጊዜውን release ይከተላል</string>
+    <string name="patch_source_dialog_via_dev_bundle">በdev ላይ ያለ የBundle ፋይል፣ በPre-release ይጀምራል</string>
+    <string name="patch_source_dialog_via_main_bundle">በmain ላይ ያለ የBundle ፋይል</string>
+    <string name="patch_source_dialog_via_other_bundle">በ %1$s ላይ ያለ የBundle ፋይል፣ ሁልጊዜ ይህንን ቅርንጫፍ ይጭናል</string>
+    <string name="patch_source_dialog_priority_tooltip">ቅድሚያ የሚሰጠው። ቁጥር ይጻፉ ወይም ⌥← / ⌥→ ይጠቀሙ</string>
+    <string name="patch_source_dialog_priority_up">ወደ ላይ አንቀሳቅስ</string>
+    <string name="patch_source_dialog_priority_down">ወደ ታች አንቀሳቅስ</string>
+    <string name="patch_source_dialog_move_to">ወደ #%1$d ያዛውሩ፣ ከ %2$s በፊት</string>
+    <string name="patch_source_dialog_new_tag">አዲስ</string>
+    <string name="patch_source_dialog_prerelease_warning">የPre-release ግንባታዎች ያልተረጋጉ ሊሆኑ ወይም patchingን ሊያበላሹ ይችላሉ</string>
+    <string name="patch_source_dialog_no_mpp">.mpp አልተገኘም</string>
+    <string name="patch_source_dialog_no_releases">እስካሁን የተለቀቁ ስሪቶች የሉም</string>
+    <string name="patch_source_dialog_unreachable">ሊደረስበት አልተቻለም</string>
+    <string name="patch_source_dialog_ghost_hint">ሊንክ ይለጥፉ ወይም .mpp ፋይል ያስገቡ</string>
+    <string name="patch_source_dialog_already_added">ቀድሞውኑ በምንጮችዎ ውስጥ አለ</string>
+    <string name="patch_source_dialog_position_of">#%1$d ከ %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">ከዚህ ምንጭ ጋር ተመሳሳይ የሆነ ማከማቻ ነው፣ ስለዚህ በድጋሚ መጨመር ምንም ለውጥ አያመጣም</string>
+    <string name="patch_source_dialog_duplicate_channel">ተመሳሳይ ማከማቻ፣ በአሁኑ ጊዜ በ %1$s ላይ ነው። ይልቁንም የቻናሉን ዓይነት መቀየር ይችላሉ</string>
+    <string name="patch_source_dialog_show">#%1$d ያሳዩ</string>
+    <string name="patch_source_dialog_switch">#%1$d ወደ %2$s ይቀይሩ</string>
+    <string name="patch_source_dialog_pr_of">የ %1$s (#%2$d) የመሳቢያ ጥያቄ። ሁለቱም ተመሳሳይ ፓች ካላቸው፣ በዝርዝሩ ውስጥ የላይኛው ይቀድማል</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB ጠፍቷል</string>
     <string name="device_indicator_checking">በመፈተሽ ላይ…</string>
@@ -1000,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">ሎጎችን ለማስቀመጥ አልተቻለም</string>
     <string name="settings_runtime_logs_cleared_success">ሎጎች በመሣሪያው ላይ ተጸድተዋል</string>
     <string name="settings_runtime_logs_nothing_captured">እስካሁን ምንም የተመዘገበ ነገር የለም። የተስተካከለውን መተግበሪያ በስልክዎ ላይ ያሂዱ፣ ከዚያ እንደገና ያስቀምጡ</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">የፑል ሪኩዌስት አርቲፋክቶችን ለማውረድ public_repo ስኮፕ ያለው የGitHub Personal Access Token (PAT) ያስፈልጋል። በ %1$s ላይ public_repo ስኮፕ ያለው PAT ይፍጠሩ</string>
-    <string name="settings_github_pat_label">የግል መዳረሻ ቶከን</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">የመግቢያ டோከኖች</string>
+    <string name="settings_access_tokens_github_description">ለፑል ጥያቄ ምንጮች፣ ለግል ማከማቻዎች እና ለላቀ የGitHub ፍጥነት ገደብ</string>
+    <string name="settings_access_tokens_gitlab_description">በግል የGitLab ማከማቻዎች ውስጥ ላሉ ምንጮች</string>
+    <string name="settings_access_token_create">በ %1$s ላይ டோከን ፍጠራ</string>
+    <string name="settings_access_token_create_description">%1$sን በ %2$s ስኮፕ አስቀድሞ በመምረጥ ይከፍታል</string>
+    <string name="settings_access_token_checking">በ %1$s እየተረጋገጠ ነው…</string>
+    <string name="settings_access_token_account">ወደ %1$s እንደ %2$s ተገብቷል</string>
+    <string name="settings_access_token_rejected">%1$s ይህን டோከን ውድቅ አድርጎታል። ጊዜው አልፎ ሊሆን ይችላል ወይም ተሰርዟል</string>
+    <string name="settings_access_token_unreachable">ይህንን டோከን ለማረጋገጥ %1$sን ማግኘት አልተቻለም</string>
     <!-- App Info Dialog -->
     <string name="about_component">ዴስክቶፕ</string>
     <string name="about_version_patcher">ፓቸር v%1$s</string>
@@ -1023,7 +1041,9 @@
     <string name="supporters_become">ደጋፊ ይሁኑ</string>
     <string name="people_more">እና %1$s ተጨማሪ</string>
     <string name="people_unavailable">ዝርዝሩን መጫን አልተቻለም</string>
+    <string name="contributor_profile">የGitHub ፕሮፋይል</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">የቅርብ ጊዜ</string>
     <string name="changelog_badge_prerelease">ቅድመ-ምርት</string>

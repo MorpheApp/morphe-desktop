@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">সব অ্যাপ</string>
     <string name="home_filter_your_apps">আপনার অ্যাপ</string>
+    <string name="home_filter_pin_tooltip">এই ট্যাবে হোম ওপেন করুন</string>
+    <string name="home_filter_pinned_tooltip">হোম এই ট্যাবে ওপেন হয়</string>
+    <string name="home_filter_pin_description">%1$s-এ হোম ওপেন করুন</string>
     <string name="home_banner_view">দেখুন</string>
     <string name="home_your_apps_install_ready">ইনস্টলের জন্য প্রস্তুত</string>
     <string name="home_action_install_to_device">ডিভাইসে ইনস্টল করুন</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">পুল রিকোয়েস্টের সোর্স ডাউনলোড করতে একটি GitHub PAT প্রয়োজন</string>
     <string name="source_error_pr_no_artifact">পুল রিকোয়েস্টের জন্য কোনো আর্টিফ্যাক্ট পাওয়া যায়নি</string>
     <string name="source_error_patcher_incompatible">এই সোর্সটি প্যাচার %1$s-এর জন্য তৈরি করা হয়েছে, কিন্তু Morphe %2$s-এ প্যাচার %3$s অন্তর্ভুক্ত রয়েছে। এটি ব্যবহার করতে Morphe আপডেট করুন</string>
+    <string name="source_error_bundle_linkage">এই সোর্সটি Morphe %1$s এর সাথে কাজ করছে না: এটি %2$s লোড করতে পারেনি। এর লেখকের এটি আপডেট করার প্রয়োজন হতে পারে</string>
     <string name="version_label_local">লোকাল</string>
     <string name="add_source">সোর্স যোগ করুন</string>
     <string name="source_sheet_title">প্যাচ সোর্সগুলো</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">অগ্রাধিকার সেট করতে সোর্সগুলো ড্র্যাগ করুন। দুটি সোর্সে একই প্যাচ থাকলে কম সংখ্যার সোর্সটি অগ্রাধিকার পায়</string>
     <string name="sources_page_reloading">সোর্স রিলোড হচ্ছে…</string>
     <string name="source_card_version">সংস্করণ</string>
+    <string name="source_card_refresh_tooltip">আবার চেক করুন</string>
+    <string name="source_card_refresh_description">%1$s আবার চেক করুন</string>
     <string name="source_card_pull_request">পুল রিকোয়েস্ট</string>
     <string name="source_card_pinned">পিন করা হয়েছে</string>
     <string name="source_card_pinned_tip">সকল ভার্সনে পিন করা হয়েছে</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">প্রি-রিলিজ প্যাচ সক্রিয় করবেন?</string>
     <string name="source_prerelease_body">প্রি-রিলিজ বিল্ডগুলি এখনও ডেভেলপমেন্ট পর্যায়ে আছে। প্যাচগুলি ব্যর্থ হতে পারে বা অ্যাপটি নষ্ট করে দিতে পারে, এবং কোনো সতর্কতা ছাড়াই ফিচারগুলি পরিবর্তিত হতে পারে</string>
     <string name="source_prerelease_confirm">সক্রিয় করুন</string>
-    <string name="patch_source_dialog_kind_repository">রিমোট</string>
     <string name="patch_source_dialog_kind_local">লোকাল</string>
-    <string name="patch_source_dialog_valid_github">GitHub রিপোজিটরি</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab রিপোজিটরি</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg রিপোজিটরি</string>
-    <string name="patch_source_dialog_valid_json">JSON প্যাচ বান্ডেল</string>
-    <string name="patch_source_dialog_valid_pr">%2$s-এর পুল রিকোয়েস্ট #%1$s। সব সময় এই PR থেকে সর্বশেষ বিল্ডটি ব্যবহার করা হয়</string>
     <string name="patch_source_dialog_builtin_note">এটি বিল্ট-ইন প্যাচ সোর্স। এর নাম এবং অবস্থান পরিবর্তন করা যাবে না। এর কার্ড থেকে স্টেবল এবং প্রি-রিলিজের মধ্যে পরিবর্তন করুন</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' আপডেট করা হয়নি কারণ এর সর্বশেষ রিলিজটি আগে ব্যবহৃত কী দ্বারা স্বাক্ষরিত নয়</string>
@@ -721,30 +721,42 @@
     <string name="sources_signing_key_trust_title">নতুন কী-টি বিশ্বাস করবেন?</string>
     <string name="sources_signing_key_trusted">বিশ্বস্ত কী</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">লোকাল ফাইল</string>
-    <string name="patch_source_dialog_name_label">নাম</string>
-    <string name="patch_source_dialog_name_placeholder">আমার কাস্টম প্যাচ</string>
-    <string name="patch_source_dialog_repo_url_label">সোর্স URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo অথবা example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">GitHub, GitLab, Codeberg, .json URL, অথবা morphe.software/add-source লিঙ্ক গ্রহণ করে</string>
-    <string name="patch_source_dialog_error_name_required">নাম প্রয়োজন</string>
     <string name="patch_source_dialog_error_invalid_url">একটি বৈধ GitHub, GitLab, Codeberg, অথবা .json URL লিখুন</string>
-    <string name="patch_source_dialog_error_invalid_file">একটি বৈধ .mpp ফাইল নির্বাচন করুন</string>
-    <string name="patch_source_dialog_add_button">যোগ করুন</string>
     <string name="patch_source_dialog_edit_title">সোর্স সম্পাদনা করুন</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub রিপোজিটরি</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub পুল রিকোয়েস্ট</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab রিপোজিটরি</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg রিপোজিটরি</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON প্যাচ বান্ডেল</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp ফাইল বা ফোল্ডার</string>
-    <string name="patch_source_dialog_mpp_label">.mpp ফাইল</string>
-    <string name="patch_source_dialog_path_placeholder_dev">.mpp বা ফোল্ডারের পাথ</string>
-    <string name="patch_source_dialog_path_placeholder">.mpp-এর পাথ</string>
-    <string name="patch_source_dialog_file_button">ফাইল</string>
-    <string name="patch_source_dialog_picker_select_file">.mpp ফাইল নির্বাচন করুন</string>
     <string name="patch_source_dialog_picker_select_folder">একটি ফোল্ডার নির্বাচন করুন (সর্বশেষ .mpp ব্যবহৃত হয়)</string>
-    <string name="patch_source_dialog_folder_hint">একটি ফোল্ডার বেছে নিন যাতে সর্বদা এর ভিতরের সর্বশেষ .mpp লোড হয় - প্যাচ পুনর্নির্মাণের সময় সুবিধাজনক</string>
+    <string name="patch_source_dialog_field_placeholder">একটি লিঙ্ক, অথবা মালিক/রিপো পেস্ট করুন</string>
+    <string name="patch_source_dialog_paste">পেস্ট করুন</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">পুল রিকোয়েস্ট</string>
+    <string name="patch_source_dialog_kind_json">JSON বান্ডিল</string>
+    <string name="patch_source_dialog_kind_file">.mpp ফাইল</string>
+    <string name="patch_source_dialog_via_deep_link">Morphe লিঙ্ক থেকে</string>
+    <string name="patch_source_dialog_via_bare">owner/repo, GitHub হিসেবে পড়া হবে</string>
+    <string name="patch_source_dialog_via_dev_branch">dev ব্রাঞ্চ, Pre-release থেকে শুরু হয়</string>
+    <string name="patch_source_dialog_via_main_branch">main ব্রাঞ্চ, Stable থেকে শুরু হয়</string>
+    <string name="patch_source_dialog_via_release">Release %1$s লিঙ্ক, সম্পূর্ণ রেপো যোগ করে এবং এর সর্বশেষ রিলিজ অনুসরণ করে</string>
+    <string name="patch_source_dialog_via_dev_bundle">Dev-এ বান্ডিল ফাইল, Pre-release থেকে শুরু হয়</string>
+    <string name="patch_source_dialog_via_main_bundle">Main-এ বান্ডিল ফাইল</string>
+    <string name="patch_source_dialog_via_other_bundle">%1$s-এ বান্ডিল ফাইল, সর্বদা এই ব্রাঞ্চ লোড করে</string>
+    <string name="patch_source_dialog_priority_tooltip">অগ্রাধিকার। একটি নম্বর লিখুন অথবা ⌥← / ⌥→ ব্যবহার করুন</string>
+    <string name="patch_source_dialog_priority_up">উপরে সরান</string>
+    <string name="patch_source_dialog_priority_down">নিচে সরান</string>
+    <string name="patch_source_dialog_move_to">#%1$d নম্বরে, %2$s এর আগে সরান</string>
+    <string name="patch_source_dialog_new_tag">নতুন</string>
+    <string name="patch_source_dialog_prerelease_warning">প্রি-রিলিজ বিল্ডগুলো অস্থির হতে পারে বা প্যাচিং নষ্ট করতে পারে</string>
+    <string name="patch_source_dialog_no_mpp">কোনো .mpp পাওয়া যায়নি</string>
+    <string name="patch_source_dialog_no_releases">এখনো কোনো রিলিজ নেই</string>
+    <string name="patch_source_dialog_unreachable">এটি অ্যাক্সেস করা যায়নি</string>
+    <string name="patch_source_dialog_ghost_hint">একটি লিঙ্ক পেস্ট করুন বা একটি .mpp ড্রপ করুন</string>
+    <string name="patch_source_dialog_already_added">ইতিমধ্যেই আপনার সোর্সগুলোতে আছে</string>
+    <string name="patch_source_dialog_position_of">%2$dটির মধ্যে #%1$d</string>
+    <string name="patch_source_dialog_duplicate_body">এই উৎসের সাথে একই রিপোজিটরি, তাই এটি পুনরায় যোগ করলে কোনো কাজ হবে না</string>
+    <string name="patch_source_dialog_duplicate_channel">একই রিপোজিটরি, বর্তমানে %1$s-এ আছে। এর পরিবর্তে আপনি এর চ্যানেল পরিবর্তন করতে পারেন</string>
+    <string name="patch_source_dialog_show">#%1$d দেখান</string>
+    <string name="patch_source_dialog_switch">#%1$d-কে %2$s-এ পরিবর্তন করুন</string>
+    <string name="patch_source_dialog_pr_of">%1$s-এর একটি পুল রিকোয়েস্ট (#%2$d)। যেখানে উভয়ের একই প্যাচ রয়েছে, তালিকার উপরেরটি কার্যকর হবে</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB বন্ধ</string>
     <string name="device_indicator_checking">পরীক্ষা করা হচ্ছে…</string>
@@ -1000,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">লগ সংরক্ষণ করতে ব্যর্থ হয়েছে</string>
     <string name="settings_runtime_logs_cleared_success">ডিভাইসে লগ পরিষ্কার হয়েছে</string>
     <string name="settings_runtime_logs_nothing_captured">এখনও কিছু ক্যাপচার হয়নি। আপনার ফোনে প্যাচ করা অ্যাপ চালান, তারপর আবার সংরক্ষণ করুন</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">পুল রিকোয়েস্ট আর্টিফ্যাক্ট ডাউনলোড করতে public_repo স্কোপসহ একটি GitHub ব্যক্তিগত অ্যাক্সেস টোকেন (PAT) প্রয়োজন। %1$s-এ public_repo স্কোপসহ একটি PAT তৈরি করুন।</string>
-    <string name="settings_github_pat_label">ব্যক্তিগত অ্যাক্সেস টোকেন</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">অ্যাক্সেস টোকেন</string>
+    <string name="settings_access_tokens_github_description">পুল রিকোয়েস্ট সোর্স, প্রাইভেট রিপোজিটরি এবং উচ্চতর GitHub রেট লিমিটের জন্য</string>
+    <string name="settings_access_tokens_gitlab_description">প্রাইভেট GitLab রিপোজিটরির সোর্সগুলোর জন্য</string>
+    <string name="settings_access_token_create">%1$s-এ একটি টোকেন তৈরি করুন</string>
+    <string name="settings_access_token_create_description">%2$s স্কোপটি আগে থেকেই নির্বাচিত থাকা অবস্থায় %1$s ওপেন করে</string>
+    <string name="settings_access_token_checking">%1$s দিয়ে পরীক্ষা করা হচ্ছে…</string>
+    <string name="settings_access_token_account">%1$s-এ %2$s হিসেবে সাইন-ইন করা হয়েছে</string>
+    <string name="settings_access_token_rejected">%1$s এই টোকেনটি প্রত্যাখ্যান করেছে। এটি মেয়াদোত্তীর্ণ হয়ে থাকতে পারে বা বাতিল করা হয়ে থাকতে পারে</string>
+    <string name="settings_access_token_unreachable">এই টোকেনটি পরীক্ষা করার জন্য %1$s-এর সাথে যোগাযোগ করা সম্ভব হয়নি</string>
     <!-- App Info Dialog -->
     <string name="about_component">ডেস্কটপ</string>
     <string name="about_version_patcher">প্যাচার v%1$s</string>
@@ -1023,7 +1041,9 @@
     <string name="supporters_become">সমর্থক হয়ে উঠুন</string>
     <string name="people_more">এবং আরও %1$s জন</string>
     <string name="people_unavailable">তালিকাটি লোড করা যায়নি</string>
+    <string name="contributor_profile">GitHub প্রোফাইল</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">সর্বশেষ</string>
     <string name="changelog_badge_prerelease">প্রি-রিলিজ</string>

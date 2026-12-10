@@ -68,7 +68,6 @@ import app.morphe.gui.util.humanizePatchLoadError
 import app.morphe.gui.util.patchSourceHeaders
 import app.morphe.morphe_desktop.generated.resources.*
 import app.morphe.patcher.patch.FormFactor
-import app.morphe.patcher.patch.PatchBundleManifest
 import java.io.File
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
@@ -635,20 +634,9 @@ class HomeViewModel(
                 lastResolveKeys = resolveKeys
                 viewModelScope.launch(Dispatchers.IO) { SourceSnapshots.write(result, snapshotKeys) }
 
-                // Reading bundle manifests opens each .mpp; do it off the UI thread.
-                val effectiveNames = withContext(Dispatchers.IO) {
-                    result.resolved.mapNotNull { (source, file) ->
-                        if (file == null) return@mapNotNull null
-                        val manifestName = PatchBundleManifest.of(file)?.name
-                        val effectiveName = manifestName?.takeUnless { it.isBlank() || PatchSourceNaming.isRawOrCorruptedName(it) }
-                            ?: PatchSourceNaming.suggestNameFromUrl(source.url)
-                            ?: source.name
-                        source.id to effectiveName
-                    }
-                }
-                for ((sourceId, effectiveName) in effectiveNames) {
-                    if (!PatchSourceNaming.isRawOrCorruptedName(effectiveName)) {
-                        patchSourceManager.syncSourceNameIfChanged(sourceId, effectiveName)
+                for ((source, file) in result.resolved) {
+                    if (file != null && !PatchSourceNaming.isRawOrCorruptedName(source.name)) {
+                        patchSourceManager.syncSourceNameIfChanged(source.id, source.name)
                     }
                 }
 

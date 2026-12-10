@@ -1,3 +1,35 @@
+# [2.7.0-dev.4](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.0-dev.3...v2.7.0-dev.4) (2026-12-10)
+
+
+### Bug Fixes
+
+* Update the patcher name in the jar minimize exclusion ([#490](https://github.com/MorpheApp/morphe-desktop/issues/490)) ([c13142f](https://github.com/MorpheApp/morphe-desktop/commit/c13142fb6765b3a0aaf8f2c1a3adb734ab1c898b))
+
+# [2.7.0-dev.3](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.0-dev.2...v2.7.0-dev.3) (2026-12-09)
+
+
+### Bug Fixes
+
+* Download only the skiko runtime for the current platform ([#488](https://github.com/MorpheApp/morphe-desktop/issues/488)) ([89caf54](https://github.com/MorpheApp/morphe-desktop/commit/89caf54f5259564083ed620a020f97dae0aa8121))
+* Keep renamed patch sources from reverting to the bundle name ([52d9a2b](https://github.com/MorpheApp/morphe-desktop/commit/52d9a2b75444a478251f86f18b755e07507d6197))
+
+
+### Features
+
+* Support GitLab personal access tokens ([5ef4a2d](https://github.com/MorpheApp/morphe-desktop/commit/5ef4a2d6ea044c2228cea78bee652cc92cd69eb2))
+
+# [2.7.0-dev.2](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.0-dev.1...v2.7.0-dev.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* Load codeberg and community patch sources reliably ([#486](https://github.com/MorpheApp/morphe-desktop/issues/486)) ([068ff9a](https://github.com/MorpheApp/morphe-desktop/commit/068ff9aaeeca1d6ae0e4cf404c4a805989a28198))
+
+
+### Features
+
+* Redesign add/edit source dialog + per source refresh + pinnable home tabs ([#477](https://github.com/MorpheApp/morphe-desktop/issues/477)) ([ae4703c](https://github.com/MorpheApp/morphe-desktop/commit/ae4703c4709d6da17f83cea9371b6f9ee79bd1ff))
+
 # [2.7.0-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.6.4-dev.1...v2.7.0-dev.1) (2026-12-08)
 
 

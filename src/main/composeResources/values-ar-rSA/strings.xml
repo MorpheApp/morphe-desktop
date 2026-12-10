@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">كل التطبيقات</string>
     <string name="home_filter_your_apps">تطبيقاتك</string>
+    <string name="home_filter_pin_tooltip">فتح الصفحة الرئيسية في هذا التبويب</string>
+    <string name="home_filter_pinned_tooltip">تفتح الصفحة الرئيسية في هذا التبويب</string>
+    <string name="home_filter_pin_description">فتح الصفحة الرئيسية في %1$s</string>
     <string name="home_banner_view">عرض</string>
     <string name="home_your_apps_install_ready">جاهز للتثبيت</string>
     <string name="home_action_install_to_device">التثبيت على الجهاز</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">مطلوب رمز وصول شخصي (PAT) من GitHub لتنزيل مصادر طلب السحب</string>
     <string name="source_error_pr_no_artifact">لم يتم العثور على أي ملفات ناتجة عن طلب السحب</string>
     <string name="source_error_patcher_incompatible">تم إنشاء هذا المصدر لأداة التعديل %1$s، لكن Morphe %2$s يتضمن أداة التعديل %3$s. قم بتحديث Morphe لاستخدامها</string>
+    <string name="source_error_bundle_linkage">هذا المصدر لا يعمل مع Morphe %1$s: تعذر تحميل %2$s. قد يحتاج المؤلف إلى تحديثه</string>
     <string name="version_label_local">محلي</string>
     <string name="add_source">إضافة مصدر</string>
     <string name="source_sheet_title">مصادر التعديل</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">اسحب المصادر لتعيين الأولوية. تأخذ الأرقام الأقل الأولوية عندما يتضمن مصدران نفس التعديل</string>
     <string name="sources_page_reloading">جارٍ إعادة تحميل المصادر…</string>
     <string name="source_card_version">الإصدار</string>
+    <string name="source_card_refresh_tooltip">التحقق مرة أخرى</string>
+    <string name="source_card_refresh_description">التحقق من %1$s مرة أخرى</string>
     <string name="source_card_pull_request">طلب سحب</string>
     <string name="source_card_pinned">مثبّت</string>
     <string name="source_card_pinned_tip">مثبّت في كل الإصدارات</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">تفعيل إصدارات تعديلات ما قبل الإطلاق؟</string>
     <string name="source_prerelease_body">إصدارات ما قبل الإطلاق لا تزال قيد التطوير. قد تفشل التعديلات أو تتسبب في تعطل التطبيق، ويمكن أن تتغير الميزات دون إشعار مسبق</string>
     <string name="source_prerelease_confirm">تفعيل</string>
-    <string name="patch_source_dialog_kind_repository">عن بُعد</string>
     <string name="patch_source_dialog_kind_local">محلي</string>
-    <string name="patch_source_dialog_valid_github">مستودع GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">مستودع GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">مستودع Codeberg</string>
-    <string name="patch_source_dialog_valid_json">حزمة تعديل JSON</string>
-    <string name="patch_source_dialog_valid_pr">طلب سحب #%1$s على %2$s. يستخدم دائمًا أحدث إصدار من طلب السحب هذا</string>
     <string name="patch_source_dialog_builtin_note">هذا هو مصدر التعديل المدمج. لا يمكن تغيير اسمه وموقعه. بدّل بين الإصدار المستقر والإصدار التجريبي في بطاقته</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">لم يتم تحديث '%1$s' لأن إصداره الأخير غير موقّع بالمفتاح الذي استخدمه سابقًا</string>
@@ -721,30 +721,42 @@
     <string name="sources_signing_key_trust_title">هل تثق بالمفتاح الجديد؟</string>
     <string name="sources_signing_key_trusted">المفتاح الموثوق</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">ملف محلي</string>
-    <string name="patch_source_dialog_name_label">الاسم</string>
-    <string name="patch_source_dialog_name_placeholder">تعديلاتي المخصصة</string>
-    <string name="patch_source_dialog_repo_url_label">رابط المصدر</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo أو example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">يقبل GitHub أو GitLab أو Codeberg أو رابط .json أو رابط morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">الاسم مطلوب</string>
     <string name="patch_source_dialog_error_invalid_url">أدخل رابط GitHub أو GitLab أو Codeberg أو .json صالح</string>
-    <string name="patch_source_dialog_error_invalid_file">اختر ملف .mpp صالحًا</string>
-    <string name="patch_source_dialog_add_button">إضافة</string>
     <string name="patch_source_dialog_edit_title">تعديل المصدر</string>
-    <string name="patch_source_dialog_type_github_repo">مستودع GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">طلب سحب GitHub</string>
-    <string name="patch_source_dialog_type_gitlab_repo">مستودع GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">مستودع Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">حزمة تعديل JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">ملف (.mpp) أو مجلد</string>
-    <string name="patch_source_dialog_mpp_label">ملف (.mpp)</string>
-    <string name="patch_source_dialog_path_placeholder_dev">المسار إلى ملف .mpp أو مجلد</string>
-    <string name="patch_source_dialog_path_placeholder">المسار إلى ملف .mpp</string>
-    <string name="patch_source_dialog_file_button">ملف</string>
-    <string name="patch_source_dialog_picker_select_file">اختر ملف .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">اختر مجلدًا (سيتم استخدام أحدث ملف .mpp)</string>
-    <string name="patch_source_dialog_folder_hint">اختر مجلدًا لتحميل دائمًا أحدث ملف .mpp بداخله - مفيد عند إعادة بناء التصحيحات</string>
+    <string name="patch_source_dialog_field_placeholder">أدخل رابطًا، أو المالك/المستودع</string>
+    <string name="patch_source_dialog_paste">لصق</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">طلب سحب</string>
+    <string name="patch_source_dialog_kind_json">حزمة JSON</string>
+    <string name="patch_source_dialog_kind_file">ملف .mpp</string>
+    <string name="patch_source_dialog_via_deep_link">من رابط Morphe</string>
+    <string name="patch_source_dialog_via_bare">المالك/المستودع، يتم قراءته كـ GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">فرع dev، يبدأ في Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">الفرع الرئيسي، يبدأ من Stable</string>
+    <string name="patch_source_dialog_via_release">رابط الإصدار %1$s، يضيف المستودع بالكامل ويتابع أحدث إصدار له</string>
+    <string name="patch_source_dialog_via_dev_bundle">ملف الحزمة على dev، يبدأ من Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">ملف الحزمة على main</string>
+    <string name="patch_source_dialog_via_other_bundle">ملف الحزمة على %1$s، يحمل هذا الفرع دائمًا</string>
+    <string name="patch_source_dialog_priority_tooltip">الأولوية. اكتب رقمًا أو استخدم ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">حرّك لأعلى</string>
+    <string name="patch_source_dialog_priority_down">حرّك لأسفل</string>
+    <string name="patch_source_dialog_move_to">نقل إلى #%1$d، قبل %2$s</string>
+    <string name="patch_source_dialog_new_tag">الجديد</string>
+    <string name="patch_source_dialog_prerelease_warning">يمكن أن تكون إصدارات Pre-release غير مستقرة أو تتسبب في تعطل عملية التعديل</string>
+    <string name="patch_source_dialog_no_mpp">لم يتم العثور على .mpp</string>
+    <string name="patch_source_dialog_no_releases">لا توجد إصدارات بعد</string>
+    <string name="patch_source_dialog_unreachable">تعذر الوصول إليه</string>
+    <string name="patch_source_dialog_ghost_hint">ألصق رابطًا أو أسقط ملف .mpp</string>
+    <string name="patch_source_dialog_already_added">موجود بالفعل في مصادرك</string>
+    <string name="patch_source_dialog_position_of">‎#%1$d من %2$d‎</string>
+    <string name="patch_source_dialog_duplicate_body">نفس المستودع لهذا المصدر، لذا فإن إضافته مرة أخرى لن يغير شيئًا</string>
+    <string name="patch_source_dialog_duplicate_channel">نفس المستودع، حاليًا على %1$s. يمكنك تبديل قناته بدلًا من ذلك</string>
+    <string name="patch_source_dialog_show">عرض #%1$d</string>
+    <string name="patch_source_dialog_switch">تغيير #%1$d إلى %2$s</string>
+    <string name="patch_source_dialog_pr_of">طلب سحب لـ %1$s (#%2$d). عندما يتوفر نفس التعديل في كليهما، فإن التعديل الأعلى في القائمة هو الذي يسود</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB معطّل</string>
     <string name="device_indicator_checking">جارٍ الفحص…</string>
@@ -1000,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">فشل حفظ السجلات</string>
     <string name="settings_runtime_logs_cleared_success">تم مسح السجلات على الجهاز</string>
     <string name="settings_runtime_logs_nothing_captured">لم يتم التقاط أي شيء بعد. شغّل التطبيق المعدل على هاتفك، ثم احفظ مرة أخرى</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">رمز GitHub PAT</string>
-    <string name="settings_github_pat_desc">مطلوب رمز الوصول الشخصي لـ GitHub (PAT) بنطاق public_repo لتنزيل عناصر طلب السحب. أنشئ رمز PAT بنطاق public_repo على %1$s</string>
-    <string name="settings_github_pat_label">رمز الوصول الشخصي</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">رموز الوصول</string>
+    <string name="settings_access_tokens_github_description">لمصادر طلبات السحب والمستودعات الخاصة وللحصول على حد معدل أعلى في GitHub</string>
+    <string name="settings_access_tokens_gitlab_description">للمصادر في مستودعات GitLab الخاصة</string>
+    <string name="settings_access_token_create">إنشاء رمز على %1$s</string>
+    <string name="settings_access_token_create_description">يفتح %1$s مع نطاق %2$s مُحددًا بالفعل</string>
+    <string name="settings_access_token_checking">جارٍ التحقق مع %1$s…</string>
+    <string name="settings_access_token_account">تم تسجيل الدخول إلى %1$s باسم %2$s</string>
+    <string name="settings_access_token_rejected">رفض %1$s هذا الرمز. قد يكون منتهي الصلاحية أو ملغى</string>
+    <string name="settings_access_token_unreachable">تعذر الاتصال بـ %1$s للتحقق من هذا الرمز</string>
     <!-- App Info Dialog -->
     <string name="about_component">سطح المكتب</string>
     <string name="about_version_patcher">أداة التعديل إصدار %1$s</string>
@@ -1023,7 +1041,9 @@
     <string name="supporters_become">كن داعمًا</string>
     <string name="people_more"> و %1$s أخرى</string>
     <string name="people_unavailable">تعذر تحميل القائمة</string>
+    <string name="contributor_profile">ملف GitHub الشخصي</string>
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">الأحدث</string>
     <string name="changelog_badge_prerelease">إصدار ما قبل الإطلاق</string>

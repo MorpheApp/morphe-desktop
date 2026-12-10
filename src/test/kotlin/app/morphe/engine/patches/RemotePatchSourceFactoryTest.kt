@@ -39,6 +39,16 @@ class RemotePatchSourceFactoryTest {
         assertEquals("Owner/Repo", gl.repoPath)
         assertEquals("https://gitlab.com/Owner/Repo", gl.canonicalUrl)
 
+        val glNested = RemotePatchSourceFactory.parse("https://morphe.software/add-source?gitlab=group/subgroup/repo")!!
+        assertEquals(PatchProvider.GITLAB, glNested.provider)
+        assertEquals("group/subgroup/repo", glNested.repoPath)
+        assertEquals("https://gitlab.com/group/subgroup/repo", glNested.canonicalUrl)
+
+        val glNestedBranch = RemotePatchSourceFactory.parse("https://gitlab.com/group/subgroup/repo/-/tree/dev")!!
+        assertEquals(PatchProvider.GITLAB, glNestedBranch.provider)
+        assertEquals("group/subgroup/repo", glNestedBranch.repoPath)
+        assertTrue(glNestedBranch.defaultPreRelease)
+
         val cb = RemotePatchSourceFactory.parse("https://morphe.software/add-source?codeberg=Owner/Repo")!!
         assertEquals(PatchProvider.CODEBERG, cb.provider)
         assertEquals("Owner/Repo", cb.repoPath)
