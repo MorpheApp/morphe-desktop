@@ -186,7 +186,7 @@ tasks {
         from(rootProject.file("NOTICE"), rootProject.file("LICENSE"))
         minimize {
             // Core patcher & bytecode manipulation
-            exclude(dependency("app.morphe:morphe-patcher"))
+            exclude(dependency("io.github.morpheapp:morphe-patcher"))
             exclude(dependency("com.github.MorpheApp:ARSCLib"))
             exclude(dependency("org.bouncycastle:.*"))
 
