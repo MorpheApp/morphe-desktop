@@ -37,7 +37,7 @@ enum class SettingsProblem(
 ) {
     OUTPUT_FOLDER_MISSING(SettingsSectionId.OUTPUT_FILE, Res.string.settings_problem_output_folder),
     KEYSTORE_LOCKED(SettingsSectionId.SIGNING, Res.string.settings_problem_keystore),
-    GITHUB_TOKEN_REJECTED(SettingsSectionId.GITHUB, Res.string.settings_problem_github_token),
+    GITHUB_TOKEN_REJECTED(SettingsSectionId.ACCESS_TOKENS, Res.string.settings_problem_github_token),
     ADB_NOT_FOUND(SettingsSectionId.ADB, Res.string.settings_problem_adb),
 }
 
@@ -45,7 +45,6 @@ enum class SettingsProblem(
 @Immutable
 data class SettingsHealth(
     val problems: Set<SettingsProblem> = emptySet(),
-    val gitHubToken: GitHubTokenStatus? = null,
     val signingKey: KeystoreInspectionResult? = null,
     val usesDefaultKeystore: Boolean = true,
 ) {
@@ -106,7 +105,6 @@ fun rememberSettingsHealth(settings: SettingsStateHolder): SettingsHealth {
     }
     return SettingsHealth(
         problems = problems,
-        gitHubToken = gitHubToken,
         signingKey = signingKey,
         usesDefaultKeystore = config.keystorePath == null,
     )
