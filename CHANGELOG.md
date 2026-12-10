@@ -1,3 +1,10 @@
+# [2.7.0-dev.4](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.0-dev.3...v2.7.0-dev.4) (2026-12-10)
+
+
+### Bug Fixes
+
+* Update the patcher name in the jar minimize exclusion ([#490](https://github.com/MorpheApp/morphe-desktop/issues/490)) ([c13142f](https://github.com/MorpheApp/morphe-desktop/commit/c13142fb6765b3a0aaf8f2c1a3adb734ab1c898b))
+
 # [2.7.0-dev.3](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.0-dev.2...v2.7.0-dev.3) (2026-12-09)
 
 
