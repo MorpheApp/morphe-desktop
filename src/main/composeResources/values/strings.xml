@@ -835,7 +835,6 @@
     <string name="settings_section_after_install">After installing with ADB</string>
     <string name="settings_section_developer">Developer</string>
     <string name="settings_section_diagnostics">Diagnostics</string>
-    <string name="settings_section_github">GitHub</string>
     <string name="settings_section_updates">Updates</string>
     <string name="settings_section_files">Files</string>
     <string name="settings_section_notifications">Notifications</string>
@@ -898,9 +897,6 @@
     <string name="settings_signing_same_key_note">Phones only update an app over one signed with the same key. If a phone has this app signed with a different key, choose that keystore here.</string>
     <string name="settings_strip_libs_subtitle">The output keeps only the checked architectures</string>
     <string name="settings_developer_subtitle">For patch developers</string>
-    <string name="settings_github_subtitle">Needed to download pull request builds</string>
-    <string name="settings_github_token_valid">Valid</string>
-    <string name="settings_github_token_rejected">Rejected</string>
     <string name="settings_about_up_to_date">Up to date</string>
     <string name="settings_about_update_available">Update available</string>
     <string name="settings_channel_dev">Dev</string>

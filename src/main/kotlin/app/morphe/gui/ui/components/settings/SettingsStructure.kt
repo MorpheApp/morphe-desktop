@@ -46,7 +46,7 @@ enum class SettingsSectionId(
     STRIP_LIBS(SettingsCategory.ADVANCED, Res.string.settings_section_strip_libs, lockedWhilePatching = true),
     DEVELOPER(SettingsCategory.ADVANCED, Res.string.settings_section_developer, lockedWhilePatching = true),
     DIAGNOSTICS(SettingsCategory.ADVANCED, Res.string.settings_section_diagnostics),
-    GITHUB(SettingsCategory.ADVANCED, Res.string.settings_section_github),
+    ACCESS_TOKENS(SettingsCategory.ADVANCED, Res.string.settings_section_access_tokens, lockedWhilePatching = true),
 
     ABOUT(SettingsCategory.SYSTEM, Res.string.settings_section_about),
     UPDATES(SettingsCategory.SYSTEM, Res.string.settings_section_updates, lockedWhilePatching = true),
