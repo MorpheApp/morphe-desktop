@@ -1852,4 +1852,12 @@ Want to build Morphe Desktop from source instead of grabbing a release? Here's h
    ./gradlew build
    ```
 
+> [!NOTE]
+> If the build fails with an authentication error, you need to authenticate to GitHub Packages. Create a personal access token with the `read:packages` scope [here](https://github.com/settings/tokens/new?scopes=read:packages&description=Morphe), then add it to `~/.gradle/gradle.properties`:
+>
+> ```properties
+> gpr.user = your-github-username
+> gpr.key = your-token
+> ```
+
 When the build finishes, the runnable JAR is at `build/libs/morphe-desktop-<version>-all.jar`.

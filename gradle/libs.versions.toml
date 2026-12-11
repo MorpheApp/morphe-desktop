@@ -44,7 +44,7 @@ oshi = "7.8.1"
 arsclib = { module = "com.github.MorpheApp:ARSCLib", version.ref = "arsclib" }
 junit-params = { module = "org.junit.jupiter:junit-jupiter-params", version.ref = "junit" }
 picocli = { module = "info.picocli:picocli", version.ref = "picocli" }
-morphe-patcher = { module = "io.github.morpheapp:morphe-patcher", version.ref = "morphe-patcher" }
+morphe-patcher = { module = "app.morphe:morphe-patcher", version.ref = "morphe-patcher" }
 
 # Ktor Client
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }

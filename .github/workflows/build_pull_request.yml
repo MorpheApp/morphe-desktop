@@ -32,6 +32,8 @@ jobs:
 
       - name: Build
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew build --no-daemon
 
       - name: Upload artifacts
