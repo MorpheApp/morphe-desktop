@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">همهٔ برنامه‌ها</string>
     <string name="home_filter_your_apps">برنامههای شما</string>
+    <string name="home_filter_pin_tooltip">باز کردن صفحه اصلی در این زبانه</string>
+    <string name="home_filter_pinned_tooltip">صفحه اصلی در این زبانه باز می‌شود</string>
+    <string name="home_filter_pin_description">باز کردن صفحه اصلی در %1$s</string>
     <string name="home_banner_view">مشاهده</string>
     <string name="home_your_apps_install_ready">آماده نصب</string>
     <string name="home_action_install_to_device">نصب روی دستگاه</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">برای دانلود منابع درخواست کشش، یک PAT گیت‌هاب الزامی است</string>
     <string name="source_error_pr_no_artifact">هیچ آرتیفکتی برای درخواست کشش یافت نشد</string>
     <string name="source_error_patcher_incompatible">این منبع برای پچ‌کننده %1$s ساخته شده است، اما Morphe %2$s شامل پچ‌کننده %3$s است. برای استفاده از آن، Morphe را به‌روز کنید</string>
+    <string name="source_error_bundle_linkage">این منبع با Morphe %1$s کار نمی‌کند: %2$s بارگذاری نشد. ممکن است نویسنده آن نیاز به به‌روزرسانی داشته باشد</string>
     <string name="version_label_local">محلی</string>
     <string name="add_source">افزودن منبع</string>
     <string name="source_sheet_title">منابع پچ </string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">منابع را برای تعیین اولویت بکشید. وقتی دو منبع شامل یک پچ باشند، اعداد کوچک‌تر اولویت دارند</string>
     <string name="sources_page_reloading">در حال بارگذاری مجدد منابع…</string>
     <string name="source_card_version">نسخه</string>
+    <string name="source_card_refresh_tooltip">بررسی مجدد</string>
+    <string name="source_card_refresh_description">بررسی مجدد %1$s</string>
     <string name="source_card_pull_request">درخواست تغییر (Pull request)</string>
     <string name="source_card_pinned">سنجاق شده</string>
     <string name="source_card_pinned_tip">سنجاق شده در همه نسخه‌ها</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">پچ‌های پیش‌انتشار فعال شوند؟</string>
     <string name="source_prerelease_body">نسخه‌های پیش‌انتشار هنوز در حال توسعه‌اند. ممکن است پچ‌ها شکست بخورند یا برنامه را خراب کنند و ویژگی‌ها بدون هشدار تغییر کنند</string>
     <string name="source_prerelease_confirm">فعال‌کردن</string>
-    <string name="patch_source_dialog_kind_repository">از راه دور</string>
     <string name="patch_source_dialog_kind_local">محلی</string>
-    <string name="patch_source_dialog_valid_github">مخزن گیت‌هاب</string>
-    <string name="patch_source_dialog_valid_gitlab">مخزن GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">مخزن Codeberg</string>
-    <string name="patch_source_dialog_valid_json">بسته پچ JSON</string>
-    <string name="patch_source_dialog_valid_pr">درخواست pull شماره %1$s در %2$s. همیشه از آخرین بیلد این PR استفاده می‌کند</string>
     <string name="patch_source_dialog_builtin_note">این منبع پچ داخلی است. نام و مکان آن قابل تغییر نیست. در کارت مربوطه بین نسخه‌های پایدار و پیش‌انتشار جابه‌جا شوید</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' به‌روزرسانی نشد زیرا آخرین نسخه آن با کلیدی که قبلاً استفاده می‌کرد، امضا نشده است</string>
@@ -721,30 +721,42 @@
     <string name="sources_signing_key_trust_title">به کلید جدید اعتماد کنید؟</string>
     <string name="sources_signing_key_trusted">کلید مورد اعتماد</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">فایل محلی</string>
-    <string name="patch_source_dialog_name_label">نام</string>
-    <string name="patch_source_dialog_name_placeholder">پچ‌های سفارشی من</string>
-    <string name="patch_source_dialog_repo_url_label">آدرس منبع</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo یا example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">پذیرای GitHub، GitLab، Codeberg، آدرس URL با پسوند .json یا لینک morphe.software/add-source است</string>
-    <string name="patch_source_dialog_error_name_required">نام الزامی است</string>
     <string name="patch_source_dialog_error_invalid_url">یک آدرس URL معتبر از GitHub، GitLab، Codeberg یا .json وارد کنید</string>
-    <string name="patch_source_dialog_error_invalid_file">یک فایل .mpp معتبر انتخاب کنید</string>
-    <string name="patch_source_dialog_add_button">افزودن</string>
     <string name="patch_source_dialog_edit_title">ویرایش منبع</string>
-    <string name="patch_source_dialog_type_github_repo">مخزن GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">درخواست کشش گیت‌هاب</string>
-    <string name="patch_source_dialog_type_gitlab_repo">مخزن GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">مخزن Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">بسته پچ JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">فایل .mpp یا پوشه</string>
-    <string name="patch_source_dialog_mpp_label">فایل .mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">مسیر .mpp یا پوشه</string>
-    <string name="patch_source_dialog_path_placeholder">مسیر .mpp</string>
-    <string name="patch_source_dialog_file_button">فایل</string>
-    <string name="patch_source_dialog_picker_select_file">انتخاب فایل .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">یک پوشه انتخاب کنید (جدیدترین فایل .mpp استفاده می‌شود)</string>
-    <string name="patch_source_dialog_folder_hint">پوشه‌ای انتخاب کنید تا همیشه جدیدترین فایل .mpp داخل آن بارگذاری شود - هنگام بازسازی پچ‌ها مفید است</string>
+    <string name="patch_source_dialog_field_placeholder">یک لینک، یا مالک/مخزن را جای‌گذاری کنید</string>
+    <string name="patch_source_dialog_paste">جای‌گذاری</string>
+    <string name="patch_source_dialog_kind_github">گیت‌هاب</string>
+    <string name="patch_source_dialog_kind_gitlab">گیت‌لَب</string>
+    <string name="patch_source_dialog_kind_codeberg">کدبرگ</string>
+    <string name="patch_source_dialog_kind_pr">درخواست تغییر (Pull request)</string>
+    <string name="patch_source_dialog_kind_json">بسته JSON</string>
+    <string name="patch_source_dialog_kind_file">فایل .mpp</string>
+    <string name="patch_source_dialog_via_deep_link">از طریق لینک Morphe</string>
+    <string name="patch_source_dialog_via_bare">مالک/مخزن، خوانده شده به عنوان گیت‌هاب</string>
+    <string name="patch_source_dialog_via_dev_branch">شاخه dev، شروع از Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">شاخه main، شروع از Stable</string>
+    <string name="patch_source_dialog_via_release">لینک انتشار %1$s، کل مخزن را اضافه کرده و آخرین انتشار آن را دنبال می‌کند</string>
+    <string name="patch_source_dialog_via_dev_bundle">فایل Bundle در dev، شروع از Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">فایل Bundle در main</string>
+    <string name="patch_source_dialog_via_other_bundle">فایل Bundle در %1$s، همیشه این شاخه را بارگذاری می‌کند</string>
+    <string name="patch_source_dialog_priority_tooltip">اولویت. یک عدد تایپ کنید یا از ⌥← / ⌥→ استفاده کنید</string>
+    <string name="patch_source_dialog_priority_up">حرکت به بالا</string>
+    <string name="patch_source_dialog_priority_down">حرکت به پایین</string>
+    <string name="patch_source_dialog_move_to">انتقال به #%1$d، قبل از %2$s</string>
+    <string name="patch_source_dialog_new_tag">جدید</string>
+    <string name="patch_source_dialog_prerelease_warning">بیلد‌های Pre-release می‌توانند ناپایدار باشند یا باعث خرابی پچ شوند</string>
+    <string name="patch_source_dialog_no_mpp">هیچ فایل .mpp پیدا نشد</string>
+    <string name="patch_source_dialog_no_releases">هنوز نسخه‌ای منتشر نشده است</string>
+    <string name="patch_source_dialog_unreachable">امکان دسترسی وجود ندارد</string>
+    <string name="patch_source_dialog_ghost_hint">یک لینک را بچسبانید یا یک فایل .mpp را اینجا رها کنید</string>
+    <string name="patch_source_dialog_already_added">قبلاً به منابع شما اضافه شده است</string>
+    <string name="patch_source_dialog_position_of">#%1$d از %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">با این منبع مخزن یکسانی دارد، بنابراین افزودن مجدد آن تاثیری نخواهد داشت</string>
+    <string name="patch_source_dialog_duplicate_channel">مخزن یکسانی است، در حال حاضر روی %1$s است. در عوض می‌توانید کانال آن را تغییر دهید</string>
+    <string name="patch_source_dialog_show">نمایش #%1$d</string>
+    <string name="patch_source_dialog_switch">تغییر #%1$d به %2$s</string>
+    <string name="patch_source_dialog_pr_of">یک Pull Request از %1$s (#%2$d). در مواردی که هر دو دارای پچ یکسانی باشند، اولویت با موردی است که در لیست بالاتر قرار دارد</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB خاموش</string>
     <string name="device_indicator_checking">در حال بررسی…</string>
@@ -1000,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">ذخیرهٔ گزارش‌ها ناموفق بود</string>
     <string name="settings_runtime_logs_cleared_success">گزارش‌های روی دستگاه پاک شدند</string>
     <string name="settings_runtime_logs_nothing_captured">هنوز چیزی ضبط نشده است. برنامهٔ پچ‌شده را روی گوشی اجرا کنید، سپس دوباره ذخیره کنید</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">PAT گیت‌هاب</string>
-    <string name="settings_github_pat_desc">برای دانلود آرتیفکت‌های درخواست کشش، یک توکن دسترسی شخصی گیت‌هاب (PAT) با حوزهٔ دسترسی public_repo الزامی است. یک PAT با حوزهٔ دسترسی public_repo در %1$s ایجاد کنید</string>
-    <string name="settings_github_pat_label">توکن دسترسی شخصی</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">توکن‌های دسترسی</string>
+    <string name="settings_access_tokens_github_description">برای منابع درخواست‌های pull، مخازن خصوصی و محدودیت نرخ بالاتر در GitHub</string>
+    <string name="settings_access_tokens_gitlab_description">برای منابع در مخازن خصوصی GitLab</string>
+    <string name="settings_access_token_create">ایجاد یک توکن در %1$s</string>
+    <string name="settings_access_token_create_description">باز کردن %1$s در حالی که محدوده %2$s از قبل انتخاب شده است</string>
+    <string name="settings_access_token_checking">در حال بررسی با %1$s…</string>
+    <string name="settings_access_token_account">ورود به %1$s به عنوان %2$s</string>
+    <string name="settings_access_token_rejected">%1$s این توکن را رد کرد. ممکن است منقضی شده یا ابطال شده باشد</string>
+    <string name="settings_access_token_unreachable">برای بررسی این توکن امکان برقراری ارتباط با %1$s وجود نداشت</string>
     <!-- App Info Dialog -->
     <string name="about_component">دسکتاپ</string>
     <string name="about_version_patcher">پچر نسخه %1$s</string>
@@ -1023,6 +1041,9 @@
     <string name="supporters_become">حامی شوید</string>
     <string name="people_more">و %1$s نفر دیگر</string>
     <string name="people_unavailable">بارگذاری لیست امکان‌پذیر نبود</string>
+    <string name="contributor_profile">پروفایل گیت‌هاب</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s تا %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">آخرین</string>
     <string name="changelog_badge_prerelease">پیش‌انتشار</string>

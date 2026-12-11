@@ -100,4 +100,9 @@
         <item quantity="one">%1$d مورد انتخاب شد</item>
         <item quantity="other">%1$d مورد انتخاب شد</item>
     </plurals>
+    <!-- Commits of a contributor in the period shown, the number already formatted -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%1$s کامیت</item>
+        <item quantity="other">+%1$s کامیت</item>
+    </plurals>
 </resources>

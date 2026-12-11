@@ -23,8 +23,6 @@ jobs:
 
       - name: Clean
         shell: bash
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew clean --no-daemon
 
       - name: Setup Node.js

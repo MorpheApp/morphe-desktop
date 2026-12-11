@@ -39,7 +39,7 @@ import app.morphe.gui.data.repository.AppUpdateManager
 import app.morphe.gui.data.repository.AppUpdateState
 import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.navigateComplex
-import app.morphe.gui.ui.components.AddPatchSourceDialog
+import app.morphe.gui.ui.components.PatchSourceDialog
 import app.morphe.gui.ui.components.LocalSettingsState
 import app.morphe.gui.ui.components.MorpheErrorBar
 import app.morphe.gui.ui.components.SettingsPage
@@ -234,14 +234,20 @@ fun HomeScreenContent(
         }
     }
     if (showAddSourceDialog) {
-        AddPatchSourceDialog(
+        PatchSourceDialog(
+            sources = allSources,
             onDismiss = { showAddSourceDialog = false },
-            onAdd = { source ->
+            onSubmit = { source, position ->
                 showAddSourceDialog = false
                 coroutineScope.launch {
-                    patchSourceManager.addSource(source)
+                    patchSourceManager.addSource(source, position - 1)
                     viewModel.retryLoadPatches()
                 }
+            },
+            onShowExisting = { showAddSourceDialog = false },
+            onSwitchExisting = { source, preRelease ->
+                showAddSourceDialog = false
+                viewModel.setSourceChannel(source, preRelease)
             },
         )
     }
@@ -587,13 +593,13 @@ fun HomeScreenContent(
                                                 patchSourceManager.setSourceEnabled(id, enabled)
                                             }
                                         },
-                                        onAdd = { source ->
-                                            coroutineScope.launch { patchSourceManager.addSource(source) }
+                                        onAdd = { source, position ->
+                                            coroutineScope.launch { patchSourceManager.addSource(source, position - 1) }
                                         },
-                                        onEdit = { updated ->
+                                        onEdit = { updated, orderedIds ->
                                             coroutineScope.launch {
                                                 patchSourceManager.updateSource(updated)
-                                                viewModel.retryLoadPatches(forceRefresh = true)
+                                                orderedIds?.let { patchSourceManager.reorderSources(it) }
                                             }
                                         },
                                         onRemove = { id ->
@@ -606,6 +612,7 @@ fun HomeScreenContent(
                                         },
                                         onOpenPatches = if (isSimple) null else openSourceScreen,
                                         onRefresh = { viewModel.retryLoadPatches(forceRefresh = true) },
+                                        onRefreshSource = { id -> viewModel.refreshSource(id) },
                                         enabled = !uiState.isAnalyzing,
                                         modifier = Modifier.fillMaxSize(),
                                     )
@@ -627,6 +634,7 @@ fun HomeScreenContent(
                                         onSortModeChange = { viewModel.setSortMode(it) },
                                         onShowDetail = onShowDetail,
                                         onFilterChange = { viewModel.setAppListFilter(it) },
+                                        onPinFilter = { viewModel.pinAppListFilter(it) },
                                         onRetry = onRetry,
                                         onManageSources = { openPage(HomePage.SOURCES) },
                                         onClearClick = onClearClick,

@@ -53,6 +53,7 @@ data class ReleaseAsset(
     val size: Long = 0L,
     @SerialName("content_type")
     val contentType: String = "application/octet-stream",
+    val url: String = "",
 ) {
     fun isPatchFile(): Boolean = name.endsWith(".mpp", ignoreCase = true)
 }

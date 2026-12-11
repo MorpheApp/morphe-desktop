@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Sve aplikacije</string>
     <string name="home_filter_your_apps">Tvoje aplikacije</string>
+    <string name="home_filter_pin_tooltip">Otvori Početnu na ovom tabu</string>
+    <string name="home_filter_pinned_tooltip">Početna se otvara na ovom tabu</string>
+    <string name="home_filter_pin_description">Otvori Početnu na %1$s</string>
     <string name="home_banner_view">Prikaz</string>
     <string name="home_your_apps_install_ready">Spremno za instalaciju</string>
     <string name="home_action_install_to_device">Instaliraj na uređaj</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">GitHub PAT je neophodan za preuzimanje izvora pull request-a</string>
     <string name="source_error_pr_no_artifact">Nisu pronađeni artefakti za pull request</string>
     <string name="source_error_patcher_incompatible">Ovaj izvor je napravljen za patcher %1$s, ali Morphe %2$s uključuje patcher %3$s. Ažurirajte Morphe da biste ga koristili</string>
+    <string name="source_error_bundle_linkage">Ovaj izvor ne radi sa Morphe %1$s: nije mogao da učita %2$s. Njegov autor možda treba da ga ažurira</string>
     <string name="version_label_local">Lokalno</string>
     <string name="add_source">Dodaj izvor</string>
     <string name="source_sheet_title">Izvori zakrpe</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Prevucite izvore da biste postavili prioritet. Manji brojevi imaju prioritet kada dva izvora sadrže istu zakrpu</string>
     <string name="sources_page_reloading">Ponovno učitavanje izvora…</string>
     <string name="source_card_version">Verzija</string>
+    <string name="source_card_refresh_tooltip">Proveri ponovo</string>
+    <string name="source_card_refresh_description">Ponovo proveri %1$s</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Zakačeno</string>
     <string name="source_card_pinned_tip">Zakačeno u svim verzijama</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">Omogući zakrpe predizdanja?</string>
     <string name="source_prerelease_body">Pre-release verzije su još uvek u razvoju. Zakrpe mogu zakazati ili pokvariti aplikaciju, a funkcionalnosti se mogu promeniti bez upozorenja</string>
     <string name="source_prerelease_confirm">Omogući</string>
-    <string name="patch_source_dialog_kind_repository">Remote</string>
     <string name="patch_source_dialog_kind_local">Lokalni</string>
-    <string name="patch_source_dialog_valid_github">GitHub repozitorijum</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab repozitorijum</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg repozitorijum</string>
-    <string name="patch_source_dialog_valid_json">JSON paket zakrpa</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s na %2$s. Uvek koristi najnoviju verziju iz ovog PR-a</string>
     <string name="patch_source_dialog_builtin_note">Ovo je ugrađeni izvor zakrpa. Njegovo ime i lokacija se ne mogu promeniti. Prebacite se između stabilne i pre-release verzije na njegovoj kartici</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' nije ažuriran jer njegova najnovija verzija nije potpisana ključem koji je prethodno koristio</string>
@@ -721,30 +721,42 @@
     <string name="sources_signing_key_trust_title">Verujete li novom ključu?</string>
     <string name="sources_signing_key_trusted">Poverljivi ključ</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Lokalna datoteka</string>
-    <string name="patch_source_dialog_name_label">Naziv</string>
-    <string name="patch_source_dialog_name_placeholder">Moje prilagođene zakrpe</string>
-    <string name="patch_source_dialog_repo_url_label">URL izvor </string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo ili example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Prihvata GitHub, GitLab, Codeberg, .json URL ili morphe.software/add-source link</string>
-    <string name="patch_source_dialog_error_name_required">Naziv je obavezan</string>
     <string name="patch_source_dialog_error_invalid_url">Unesite validan GitHub, GitLab, Codeberg ili .json URL</string>
-    <string name="patch_source_dialog_error_invalid_file">Izaberi ispravnu .mpp datoteku</string>
-    <string name="patch_source_dialog_add_button">Dodaj</string>
     <string name="patch_source_dialog_edit_title">Uredi izvor</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub repozitorijum</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab repozitorijum</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg repozitorijum</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON paket zakrpa</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp datoteka ili fascikla</string>
-    <string name="patch_source_dialog_mpp_label">.mpp datoteka</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Putanja do .mpp datoteke ili fascikle</string>
-    <string name="patch_source_dialog_path_placeholder">Putanja do .mpp datoteke</string>
-    <string name="patch_source_dialog_file_button">Datoteka</string>
-    <string name="patch_source_dialog_picker_select_file">Izaberi .mpp datoteku</string>
     <string name="patch_source_dialog_picker_select_folder">Izaberi fasciklu (koristi se najnoviji .mpp)</string>
-    <string name="patch_source_dialog_folder_hint">Izaberi fasciklu da uvek učitavaš najnoviji .mpp u njoj - zgodno pri ponovnom sastavljanju zakrpa</string>
+    <string name="patch_source_dialog_field_placeholder">Zalepite link ili vlasnik/repo</string>
+    <string name="patch_source_dialog_paste">Zalepi</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull request</string>
+    <string name="patch_source_dialog_kind_json">JSON paket</string>
+    <string name="patch_source_dialog_kind_file">.mpp datoteka</string>
+    <string name="patch_source_dialog_via_deep_link">Preko Morphe linka</string>
+    <string name="patch_source_dialog_via_bare">vlasnik/repo, čita se kao GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">dev grana, počinje na Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">main grana, počinje na Stable</string>
+    <string name="patch_source_dialog_via_release">Release %1$s link, dodaje ceo repo i prati njegovo najnovije izdanje</string>
+    <string name="patch_source_dialog_via_dev_bundle">Bundle datoteka na dev, počinje na Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">Bundle datoteka na main</string>
+    <string name="patch_source_dialog_via_other_bundle">Bundle datoteka na %1$s, uvek učitava ovu granu</string>
+    <string name="patch_source_dialog_priority_tooltip">Prioritet. Ukucajte broj ili koristite ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Pomeri nagore</string>
+    <string name="patch_source_dialog_priority_down">Pomeri nadole</string>
+    <string name="patch_source_dialog_move_to">Pomeri na #%1$d, pre %2$s</string>
+    <string name="patch_source_dialog_new_tag">Novo</string>
+    <string name="patch_source_dialog_prerelease_warning">Pre-release verzije mogu biti nestabilne ili mogu poremetiti proces zakrpljivanja</string>
+    <string name="patch_source_dialog_no_mpp">.mpp nije pronađen</string>
+    <string name="patch_source_dialog_no_releases">Još uvek nema verzija</string>
+    <string name="patch_source_dialog_unreachable">Nije moguće pristupiti</string>
+    <string name="patch_source_dialog_ghost_hint">Zalepi link ili prevuci .mpp datoteku</string>
+    <string name="patch_source_dialog_already_added">Već se nalazi u tvojim izvorima</string>
+    <string name="patch_source_dialog_position_of">#%1$d od %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Isti repozitorijum kao ovaj izvor, tako da ponovno dodavanje neće imati efekta</string>
+    <string name="patch_source_dialog_duplicate_channel">Isti repozitorijum, trenutno na %1$s. Umesto toga možete promeniti njegov kanal</string>
+    <string name="patch_source_dialog_show">Prikaži #%1$d</string>
+    <string name="patch_source_dialog_switch">Prebaci #%1$d na %2$s</string>
+    <string name="patch_source_dialog_pr_of">Pull request od %1$s (#%2$d). Tamo gde oba imaju isti zakrpu, pobeđuje onaj koji je više na listi</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB isključen</string>
     <string name="device_indicator_checking">Provera…</string>
@@ -1000,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Čuvanje dnevnika nije uspelo</string>
     <string name="settings_runtime_logs_cleared_success">Dnevnici na uređaju su očišćeni</string>
     <string name="settings_runtime_logs_nothing_captured">Još ništa nije snimljeno. Pokreni zakrpljenu aplikaciju na telefonu, zatim ponovo sačuvaj</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Za preuzimanje artefakata pull request-a neophodan je GitHub lični pristupni token (PAT) sa public_repo opsegom. Kreirajte PAT sa public_repo opsegom na %1$s</string>
-    <string name="settings_github_pat_label">Lični pristupni token</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Access tokeni</string>
+    <string name="settings_access_tokens_github_description">Za pull request izvore, privatne repozitorijume i veći GitHub limit</string>
+    <string name="settings_access_tokens_gitlab_description">Za izvore u privatnim GitLab repozitorijumima</string>
+    <string name="settings_access_token_create">Kreirajte token na %1$s</string>
+    <string name="settings_access_token_create_description">Otvara %1$s sa već odabranim %2$s opsegom</string>
+    <string name="settings_access_token_checking">Provera sa %1$s…</string>
+    <string name="settings_access_token_account">Prijavljeni ste na %1$s kao %2$s</string>
+    <string name="settings_access_token_rejected">%1$s je odbio ovaj token. Možda je istekao ili je povučen</string>
+    <string name="settings_access_token_unreachable">Nije bilo moguće kontaktirati %1$s da bi se proverio ovaj token</string>
     <!-- App Info Dialog -->
     <string name="about_component">Računar</string>
     <string name="about_version_patcher">Zakrpljivač v%1$s</string>
@@ -1023,6 +1041,9 @@
     <string name="supporters_become">Postani podržavaoc</string>
     <string name="people_more">I još %1$s</string>
     <string name="people_unavailable">Lista nije mogla biti učitana</string>
+    <string name="contributor_profile">GitHub profil</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Najnovije</string>
     <string name="changelog_badge_prerelease">Predizdanje</string>

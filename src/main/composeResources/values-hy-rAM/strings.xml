@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Բոլոր հավելվածները</string>
     <string name="home_filter_your_apps">Ձեր հավելվածները</string>
+    <string name="home_filter_pin_tooltip">Բացել Գլխավոր էջը այս ներդիրում</string>
+    <string name="home_filter_pinned_tooltip">Գլխավոր էջը բացվում է այս ներդիրում</string>
+    <string name="home_filter_pin_description">Բացել Գլխավոր էջը %1$s-ում</string>
     <string name="home_banner_view">Տեսնել</string>
     <string name="home_your_apps_install_ready">Տեղադրման համար պատրաստ է</string>
     <string name="home_action_install_to_device">Տեղադրել սարքի մեջ</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">GitHub PAT-ը պահանջվում է pull request-ի աղբյուրները ներբեռնելու համար</string>
     <string name="source_error_pr_no_artifact">Pull request-ի համար արտեֆակտներ չեն գտնվել</string>
     <string name="source_error_patcher_incompatible">Այս աղբյուրը ստեղծված է %1$s փաթեթավորիչի համար, սակայն Morphe %2$s-ը ներառում է %3$s փաթեթավորիչը: Թարմացրեք Morphe-ը այն օգտագործելու համար</string>
+    <string name="source_error_bundle_linkage">Այս աղբյուրը չի աշխատում Morphe %1$s-ի հետ. այն չկարողացավ բեռնել %2$s-ը: Հնարավոր է՝ հեղինակը պետք է թարմացնի այն</string>
     <string name="version_label_local">Տեղական</string>
     <string name="add_source">Ավելացնել աղբյուր</string>
     <string name="source_sheet_title">Պատչերի աղբյուրներ</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Քաշեք աղբյուրները՝ առաջնահերթությունը սահմանելու համար: Ավելի փոքր թվերը ունեն առաջնահերթություն, երբ երկու աղբյուրներ ներառում են նույն պատչը</string>
     <string name="sources_page_reloading">Աղբյուրների վերբեռնում...</string>
     <string name="source_card_version">Տարբերակ</string>
+    <string name="source_card_refresh_tooltip">Ստուգել նորից</string>
+    <string name="source_card_refresh_description">Ստուգել %1$s-ը նորից</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Ամրացված է</string>
     <string name="source_card_pinned_tip">Ամրացված է բոլոր տարբերակներում</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">Միացնե՞լ նախնական թողարկման պատչերը։</string>
     <string name="source_prerelease_body">Նախնական թողարկման կառուցվածքները դեռևս մշակման փուլում են: Պատչերը կարող են ձախողվել կամ խափանել հավելվածը, իսկ գործառույթները կարող են փոխվել առանց նախնական ծանուցման</string>
     <string name="source_prerelease_confirm">Միացնել</string>
-    <string name="patch_source_dialog_kind_repository">Հեռակա</string>
     <string name="patch_source_dialog_kind_local">Տեղական</string>
-    <string name="patch_source_dialog_valid_github">GitHub-ի ռեպոզիտորիա</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab-ի ռեպոզիտորիա</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg-ի ռեպոզիտորիա</string>
-    <string name="patch_source_dialog_valid_json">JSON փաթեթ</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s-ը %2$s-ում: Միշտ օգտագործում է այս PR-ի վերջին կառուցվածքը</string>
     <string name="patch_source_dialog_builtin_note">Սա ներկառուցված փաչի աղբյուրն է: Դրա անվանումը և տեղադրությունը չեն կարող փոփոխվել: Անցնեք կայուն և նախնական թողարկման տարբերակների միջև դրա քարտի վրա</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s'-ը չի թարմացվել, քանի որ դրա վերջին թողարկումը ստորագրված չէ նախկինում օգտագործված բանալիով</string>
@@ -721,30 +721,42 @@
     <string name="sources_signing_key_trust_title">Վստահե՞լ նոր բանալին։</string>
     <string name="sources_signing_key_trusted">Վստահելի բանալի</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Տեղական ֆայլ</string>
-    <string name="patch_source_dialog_name_label">Անուն</string>
-    <string name="patch_source_dialog_name_placeholder">Իմ հատուկ փաթեթները</string>
-    <string name="patch_source_dialog_repo_url_label">Աղբյուրի URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo կամ example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Ընդունում է GitHub, GitLab, Codeberg, .json URL կամ morphe.software/add-source հղում</string>
-    <string name="patch_source_dialog_error_name_required">Անունը պարտադիր է</string>
     <string name="patch_source_dialog_error_invalid_url">Մուտքագրեք GitHub-ի, GitLab-ի, Codeberg-ի կամ .json-ի վավեր URL</string>
-    <string name="patch_source_dialog_error_invalid_file">Ընտրեք վավեր .mpp ֆայլ</string>
-    <string name="patch_source_dialog_add_button">Ավելացնել</string>
     <string name="patch_source_dialog_edit_title">Խմբագրել աղբյուրը</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub ռեպոզիտորիում</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab-ի ռեպոզիտորիա</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg-ի ռեպոզիտորիա</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON փաթեթ</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp ֆայլ կամ թղթապանակ</string>
-    <string name="patch_source_dialog_mpp_label">.mpp ֆայլ</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Ուղին դեպի .mpp կամ թղթապանակ</string>
-    <string name="patch_source_dialog_path_placeholder">Ուղին դեպի .mpp</string>
-    <string name="patch_source_dialog_file_button">Ֆայլ</string>
-    <string name="patch_source_dialog_picker_select_file">Ընտրեք .mpp ֆայլը</string>
     <string name="patch_source_dialog_picker_select_folder">Ընտրեք թղթապանակը (օգտագործվում է ամենանոր .mpp-ն)</string>
-    <string name="patch_source_dialog_folder_hint">Ընտրեք թղթապանակը, որպեսզի միշտ բեռնվի դրա մեջ գտնվող ամենանոր .mpp-ն. սա հարմար է պատչերը վերակառուցելիս</string>
+    <string name="patch_source_dialog_field_placeholder">Տեղադրեք հղումը կամ սեփականատիրոջ/ռեպոզիտորիայի անվանումը</string>
+    <string name="patch_source_dialog_paste">Տեղադրել</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull request</string>
+    <string name="patch_source_dialog_kind_json">JSON փաթեթ</string>
+    <string name="patch_source_dialog_kind_file">.mpp ֆայլ</string>
+    <string name="patch_source_dialog_via_deep_link">Morphe հղումից</string>
+    <string name="patch_source_dialog_via_bare">սեփականատիրոջ/ռեպոզիտորիա, ընթերցվում է որպես GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">dev ճյուղ, սկսվում է Pre-release-ից</string>
+    <string name="patch_source_dialog_via_main_branch">main ճյուղ, սկսվում է Stable-ից</string>
+    <string name="patch_source_dialog_via_release">Release %1$s հղում, ավելացնում է ամբողջ ռեպոզիտորիան և հետևում է դրա վերջին թողարկմանը</string>
+    <string name="patch_source_dialog_via_dev_bundle">Bundle ֆայլ dev-ում, սկսվում է Pre-release-ից</string>
+    <string name="patch_source_dialog_via_main_bundle">Bundle ֆայլ main-ում</string>
+    <string name="patch_source_dialog_via_other_bundle">Bundle ֆայլ %1$s-ում, միշտ բեռնում է այս ճյուղը</string>
+    <string name="patch_source_dialog_priority_tooltip">Առաջնահերթություն: Մուտքագրեք թիվ կամ օգտագործեք ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Տեղափոխել վերև</string>
+    <string name="patch_source_dialog_priority_down">Տեղափոխել ներքև</string>
+    <string name="patch_source_dialog_move_to">Տեղափոխել #%1$d, %2$s-ից առաջ</string>
+    <string name="patch_source_dialog_new_tag">Նոր</string>
+    <string name="patch_source_dialog_prerelease_warning">Նախաքողովիթային build-երը կարող են լինել անկայուն կամ խաթարել թարմացումը</string>
+    <string name="patch_source_dialog_no_mpp">.mpp ֆայլ չի գտնվել</string>
+    <string name="patch_source_dialog_no_releases">Թողարկումներ դեռ չկան</string>
+    <string name="patch_source_dialog_unreachable">Չհաջողվեց կապ հաստատել</string>
+    <string name="patch_source_dialog_ghost_hint">Տեղադրեք հղումը կամ ավելացրեք .mpp ֆայլը</string>
+    <string name="patch_source_dialog_already_added">Արդեն կա ձեր աղբյուրների մեջ</string>
+    <string name="patch_source_dialog_position_of">#%1$d-րդը %2$d-ից</string>
+    <string name="patch_source_dialog_duplicate_body">Նույն ռեպոզիտորիումն է, ինչ այս աղբյուրը, ուստի դրա կրկնակի ավելացումն ոչինչ չի փոխի</string>
+    <string name="patch_source_dialog_duplicate_channel">Նույն ռեպոզիտորիումն է, ներկայումս %1$s-ի վրա է: Փոխարենը կարող եք փոխել դրա ալիքը</string>
+    <string name="patch_source_dialog_show">Ցուցադրել #%1$d</string>
+    <string name="patch_source_dialog_switch">Փոխել #%1$d-ը %2$s-ի</string>
+    <string name="patch_source_dialog_pr_of">%1$s-ի pull request (#%2$d): Երբ երկուսն էլ ունեն նույն փաթեթը, ցուցակում ավելի բարձր դիրքով գտնվողն է հաղթում</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB-ն անջատված է</string>
     <string name="device_indicator_checking">Ստուգվում է…</string>
@@ -1000,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Չհաջողվեց պահպանել մատյանները</string>
     <string name="settings_runtime_logs_cleared_success">Մատյանները մաքրվեցին սարքի վրա</string>
     <string name="settings_runtime_logs_nothing_captured">Դեռ ոչինչ չի գրանցվել: Գործարկեք փոփոխված հավելվածը ձեր հեռախոսի վրա, ապա կրկին պահպանեք</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Pull request-ի արտեֆակտները ներբեռնելու համար անհրաժեշտ է public_repo ոլորությամբ GitHub-ի անձնական հասանելիության տոկեն (PAT): Ստեղծեք PAT՝ public_repo ոլորությամբ %1$s կայքում</string>
-    <string name="settings_github_pat_label">Անձնական հասանելիության տոկեն</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Մուտքի թոկեններ</string>
+    <string name="settings_access_tokens_github_description">Pull request-ների աղբյուրների, մասնավոր ռեպոզիտորիաների և GitHub-ի ավելի բարձր rate limit-ի համար</string>
+    <string name="settings_access_tokens_gitlab_description">Մասնավոր GitLab ռեպոզիտորիաների աղբյուրների համար</string>
+    <string name="settings_access_token_create">Ստեղծել թոկեն %1$s-ում</string>
+    <string name="settings_access_token_create_description">Բացում է %1$s-ը՝ արդեն ընտրված %2$s ոլորտով</string>
+    <string name="settings_access_token_checking">Ստուգում է %1$s-ի միջոցով…</string>
+    <string name="settings_access_token_account">Մուտք է կատարվել %1$s %2$s որպես օգտատեր</string>
+    <string name="settings_access_token_rejected">%1$s-ը մերժել է այս թոկենը: Այն կարող է լինել ժամկետանց կամ չեղարկված</string>
+    <string name="settings_access_token_unreachable">Չհաջողվեց կապ հաստատել %1$s-ի հետ այս թոկենը ստուգելու համար</string>
     <!-- App Info Dialog -->
     <string name="about_component">Աշխատասեղան</string>
     <string name="about_version_patcher">Պատչեր v%1$s</string>
@@ -1023,6 +1041,9 @@
     <string name="supporters_become">Դարձեք աջակից</string>
     <string name="people_more">Եվ ևս %1$s</string>
     <string name="people_unavailable">Չհաջողվեց բեռնել ցուցակը</string>
+    <string name="contributor_profile">GitHub-ի պրոֆիլ</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Վերջինը</string>
     <string name="changelog_badge_prerelease">Նախաթողարկում</string>

@@ -6,6 +6,8 @@
 package app.morphe.engine.patches
 
 import io.ktor.http.Url
+import io.ktor.http.encodeURLParameter
+import io.ktor.http.encodeURLPathPart
 import java.net.URI
 import java.util.Locale
 
@@ -18,9 +20,10 @@ const val JSON_EXTENSION = "json"
 enum class CodeHost(
     val key: String,
     val host: String,
+    val label: String,
     val rawHost: String = host,
 ) {
-    GITHUB("github", "github.com", rawHost = "raw.githubusercontent.com") {
+    GITHUB("github", "github.com", "GitHub", rawHost = "raw.githubusercontent.com") {
         override val issuesPath = "issues"
         override fun releasePath(tag: String) = "releases/tag/$tag"
         override fun releaseTag(segments: List<String>): String? = releaseTagByKeyword(segments)
@@ -29,6 +32,10 @@ enum class CodeHost(
         override fun avatarUrl(owner: String) = "https://$host/$owner.png"
         override fun isRawFile(host: String, segments: List<String>) = host == rawHost
 
+        // Only raw.githubusercontent.com accepts a token directly; release assets require an API lookup.
+        override fun tokenUrl(host: String, segments: List<String>, url: String): String? =
+            url.takeIf { host == rawHost }
+
         // raw.githubusercontent.com/owner/repo/BRANCH/path, unless pinned through refs/heads,
         // or github.com/owner/repo/tree|blob/BRANCH/path
         override fun branchIndex(host: String, segments: List<String>): Int? =
@@ -36,36 +43,64 @@ enum class CodeHost(
             else 3.takeIf { segments.size > 3 && segments[2] in BRANCH_VIEWS }
     },
 
-    GITLAB("gitlab", "gitlab.com") {
+    GITLAB("gitlab", "gitlab.com", "GitLab") {
         override val issuesPath = "-/issues"
         override fun releasePath(tag: String) = "-/releases/$tag"
-        override fun releaseTag(segments: List<String>): String? = when {
-            segments.getOrNull(2) == "-" && segments.getOrNull(3) == "releases" -> segments.getOrNull(4)
-            segments.getOrNull(2) == "releases" -> segments.getOrNull(3)
-            else -> null
+        override fun releaseTag(segments: List<String>): String? {
+            val dash = dashIndex(segments)
+            if (dash != null && segments.getOrNull(dash + 1) == RELEASES_VIEW) {
+                return segments.getOrNull(dash + 2)
+            }
+            return if (segments.size == 4 && segments[2] == RELEASES_VIEW) segments[3] else null
         }
         override fun rawFileUrl(owner: String, repo: String, branch: String, path: String) =
             "https://$host/$owner/$repo/-/raw/$branch/$path"
         // GitLab serves no avatar by username
         override fun avatarUrl(owner: String) = "https://unavatar.io/gitlab/$owner"
+        // GitLab subgroups can nest, so the project path runs up to `/-/`; also handle legacy /releases/<tag> links.
+        override fun repoPathSize(segments: List<String>): Int =
+            dashIndex(segments)
+                ?: 2.takeIf { segments.size == 4 && segments[2] == RELEASES_VIEW }
+                ?: segments.size
         override fun isRawFile(host: String, segments: List<String>) = viewIndex(segments, RAW_VIEW) != null
+
+        // GitLab web URLs don't accept bearer tokens, so rewrite raw file and release asset links to API v4.
+        override fun tokenUrl(host: String, segments: List<String>, url: String): String? {
+            if (segments.take(GITLAB_API_ROOT.size) == GITLAB_API_ROOT) return url
+            val dash = dashIndex(segments) ?: return null
+            val project = segments.take(dash).joinToString("/").encodeURLParameter()
+            val page = segments.drop(dash + 1)
+            val api = "https://${this.host}/${GITLAB_API_ROOT.joinToString("/")}/projects/$project"
+            return when {
+                page.size > 2 && page[0] == RAW_VIEW -> {
+                    val file = page.drop(2).joinToString("/").encodeURLParameter()
+                    "$api/repository/files/$file/raw?ref=${page[1].encodeURLParameter()}"
+                }
+                page.firstOrNull() == RELEASES_VIEW && page.indexOf(DOWNLOADS_VIEW) in 2 until page.lastIndex ->
+                    "$api/${page.joinToString("/") { it.encodeURLPathPart() }}"
+                else -> null
+            }
+        }
 
         // gitlab.com/owner/repo/-/raw|tree|blob/BRANCH/path
         override fun branchIndex(host: String, segments: List<String>): Int? =
             GITLAB_VIEWS.firstNotNullOfOrNull { viewIndex(segments, it) }
                 ?.plus(1)?.takeIf { it < segments.size }
 
+        private fun dashIndex(segments: List<String>) = segments.indexOf("-").takeIf { it >= 2 }
+
         private fun viewIndex(segments: List<String>, view: String) =
-            segments.indexOf(view).takeIf { it >= 3 && segments[it - 1] == "-" }
+            dashIndex(segments)?.plus(1)?.takeIf { segments.getOrNull(it) == view }
     },
 
-    CODEBERG("codeberg", "codeberg.org") {
+    CODEBERG("codeberg", "codeberg.org", "Codeberg") {
         override val issuesPath = "issues"
         override fun releasePath(tag: String) = "releases/tag/$tag"
         override fun releaseTag(segments: List<String>): String? = releaseTagByKeyword(segments)
         override fun rawFileUrl(owner: String, repo: String, branch: String, path: String) =
             "https://$host/$owner/$repo/raw/branch/$branch/$path"
         override fun avatarUrl(owner: String) = "https://$host/$owner.png"
+        override fun avatarApiUrl(owner: String) = "https://$host/api/v1/users/$owner"
         override fun isRawFile(host: String, segments: List<String>) = segments.getOrNull(2) == RAW_VIEW
 
         // codeberg.org/owner/repo/raw|src/branch/BRANCH/path
@@ -88,6 +123,14 @@ enum class CodeHost(
     /** Picture of the user or organization [owner]. */
     abstract fun avatarUrl(owner: String): String
 
+    open fun avatarApiUrl(owner: String): String? = null
+
+    /** Number of leading path [segments] forming the repository path (including owner/groups). */
+    open fun repoPathSize(segments: List<String>): Int = 2
+
+    /** Returns the URL to fetch [url] with bearer auth (itself or an API equivalent), or null if unsupported. */
+    open fun tokenUrl(host: String, segments: List<String>, url: String): String? = null
+
     /** Whether a link on [host] with path [segments] already points at a raw file. */
     abstract fun isRawFile(host: String, segments: List<String>): Boolean
 
@@ -96,6 +139,9 @@ enum class CodeHost(
 
     companion object {
         private const val RAW_VIEW = "raw"
+        private const val RELEASES_VIEW = "releases"
+        private const val DOWNLOADS_VIEW = "downloads"
+        private val GITLAB_API_ROOT = listOf("api", "v4")
         private val RELEASE_VIEWS = setOf("releases", "release")
         private val BRANCH_VIEWS = setOf("tree", "blob")
         private val GITLAB_VIEWS = BRANCH_VIEWS + RAW_VIEW
@@ -115,18 +161,23 @@ enum class CodeHost(
 
 /** Parsed HTTP(S) source URL with helpers for repository metadata and host-specific links. */
 class SourceUrl private constructor(
+    private val url: String,
     val host: String,
     val segments: List<String>,
 ) {
     /** The code host whose layout the link follows, or null for any other host. */
     val codeHost: CodeHost? = CodeHost.of(host)
 
-    /** Owner of the repository on a known code host. */
-    val owner: String? get() = segments.firstOrNull()?.takeIf { codeHost != null }
+    private val repoIndex: Int?
+        get() = codeHost?.repoPathSize(segments)?.minus(1)?.takeIf { it in 1..segments.lastIndex }
+
+    /** Repository owner on a known host (includes full subgroup path on GitLab, e.g. `group/subgroup`). */
+    val owner: String?
+        get() = codeHost?.let { segments.take(repoIndex ?: 1).joinToString("/") }?.ifEmpty { null }
 
     /** Name of the repository on a known code host. */
     val repo: String?
-        get() = segments.getOrNull(1)?.removeSuffix(".git")?.takeIf { codeHost != null && it.isNotEmpty() }
+        get() = repoIndex?.let(segments::get)?.removeSuffix(".git")?.takeIf { it.isNotEmpty() }
 
     /** Repository path as `owner/repo` on a known code host. */
     val repoPath: String? get() = repo?.let { "$owner/$it" }
@@ -140,8 +191,12 @@ class SourceUrl private constructor(
     /** Issues page of the repository, or null for unknown hosts. */
     val issuesUrl: String? get() = repositoryUrl?.let { "$it/${codeHost!!.issuesPath}" }
 
-    /** Picture of the repository owner, see [CodeHost.avatarUrl]. */
-    val ownerAvatarUrl: String? get() = owner?.let { codeHost!!.avatarUrl(it) }
+    /** Owner avatar URL (uses the top-level group for nested GitLab paths). */
+    val ownerAvatarUrl: String? get() = owner?.let { codeHost!!.avatarUrl(it.substringBefore('/')) }
+
+    val ownerAvatarApiUrl: String? get() = owner?.let { codeHost!!.avatarApiUrl(it) }
+
+    val tokenUrl: String? get() = codeHost?.tokenUrl(host, segments, url)
 
     /** Where in [segments] the branch the link points at sits, see [CodeHost.branchIndex]. */
     private val branchIndex: Int?
@@ -179,12 +234,14 @@ class SourceUrl private constructor(
 
         /** Takes [url] apart, or returns null when it is not an HTTP(S) URL with a host. */
         fun parse(url: String): SourceUrl? = try {
-            val uri = URI(url.trim())
+            val trimmed = url.trim()
+            val uri = URI(trimmed)
             val scheme = uri.scheme?.lowercase(Locale.US) ?: return null
             if (scheme != "http" && scheme != "https") return null
             val host = uri.host?.takeIf { it.isNotBlank() }?.lowercase(Locale.US) ?: return null
             val segments = uri.path.orEmpty().trim('/').split('/').filter { it.isNotBlank() }
             SourceUrl(
+                url = trimmed,
                 host = host,
                 segments = segments,
             )
@@ -280,14 +337,17 @@ class SourceUrl private constructor(
 
             val branchIndex = codeHost.branchIndex(rawHost, segments) ?: return null
             val branch = segments[branchIndex]
-            val repo = segments[1].removeSuffix(".git").takeIf { it.isNotEmpty() } ?: return null
+            val repoIndex = codeHost.repoPathSize(segments) - 1
+            if (repoIndex !in 1..segments.lastIndex) return null
+            val owner = segments.take(repoIndex).joinToString("/")
+            val repo = segments[repoIndex].removeSuffix(".git").takeIf { it.isNotEmpty() } ?: return null
             val file = segments.drop(branchIndex + 1).joinToString("/")
             val bundleFile = when {
                 file.endsWith(".$JSON_EXTENSION", ignoreCase = true) -> file
                 file.isEmpty() -> DEFAULT_BUNDLE_FILE
                 else -> "$file/$DEFAULT_BUNDLE_FILE"
             }
-            return codeHost.rawFileUrl(segments[0], repo, branch, bundleFile)
+            return codeHost.rawFileUrl(owner, repo, branch, bundleFile)
         }
 
         private fun looksLikeHostPort(hostPort: String): Boolean {

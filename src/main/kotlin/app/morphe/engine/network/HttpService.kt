@@ -26,6 +26,11 @@ import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
+import java.net.URI
+import java.net.http.HttpClient as JdkHttpClient
+import java.net.http.HttpRequest as JdkHttpRequest
+import java.net.http.HttpResponse as JdkHttpResponse
+import java.time.Duration
 import java.util.zip.ZipInputStream
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CancellationException
@@ -64,6 +69,31 @@ class HttpService(
             body as T
         } else {
             json.decodeFromString(body)
+        }
+    }
+
+    /** Sends a GET without following redirects and returns the resolved `Location` URL on 3xx, or null. */
+    suspend fun resolveRedirect(
+        url: String,
+        headers: Map<String, String> = emptyMap(),
+    ): String? = withContext(Dispatchers.IO) {
+        try {
+            val requestBuilder = JdkHttpRequest.newBuilder(URI(url))
+                .timeout(Duration.ofSeconds(15))
+                .GET()
+            headers.forEach { (k, v) -> requestBuilder.header(k, v) }
+            val response = redirectlessClient.send(
+                requestBuilder.build(),
+                JdkHttpResponse.BodyHandlers.discarding(),
+            )
+            if (response.statusCode() !in 300..399) return@withContext null
+            val location = response.headers().firstValue("Location").orElse(null)
+                ?: return@withContext null
+            URI(url).resolve(location).toString()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
         }
     }
 
@@ -384,6 +414,13 @@ class HttpService(
 
         private const val PROGRESS_MIN_BYTES = 64 * 1024L
         private const val PROGRESS_INTERVAL_MS = 200L
+
+        private val redirectlessClient: JdkHttpClient by lazy {
+            JdkHttpClient.newBuilder()
+                .followRedirects(JdkHttpClient.Redirect.NEVER)
+                .connectTimeout(Duration.ofSeconds(15))
+                .build()
+        }
     }
 }
 

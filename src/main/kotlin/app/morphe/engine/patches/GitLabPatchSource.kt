@@ -7,11 +7,15 @@ package app.morphe.engine.patches
 
 import app.morphe.engine.model.Release
 import app.morphe.engine.model.ReleaseAsset
+import app.morphe.engine.network.AccessTokens
 import app.morphe.engine.network.HttpService
+import app.morphe.engine.network.TokenHost
 import app.morphe.engine.util.Logger
+import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.headers
 import io.ktor.client.statement.HttpResponse
 import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
 import io.ktor.http.isSuccess
 import java.io.File
 import java.net.URLEncoder
@@ -34,6 +38,7 @@ class GitLabPatchSource(
     override val repoPath: String,
     apiBase: String = API_BASE,
     private val rawBase: String = RAW_BASE,
+    private val tokens: AccessTokens = AccessTokens.shared,
 ) : RemotePatchSource {
 
     override val provider = PatchProvider.GITLAB
@@ -48,7 +53,7 @@ class GitLabPatchSource(
     override suspend fun listReleases(): Result<List<Release>> = withContext(Dispatchers.IO) {
         try {
             Logger.info("GitLab: fetching releases from $releasesEndpoint")
-            val raw = http.request<String>(releasesEndpoint) {
+            val raw = tokens.request<String>(http, TokenHost.GITLAB, releasesEndpoint) {
                 headers { append(HttpHeaders.Accept, "application/json") }
             }
             val releases = parseReleases(raw)
@@ -63,14 +68,14 @@ class GitLabPatchSource(
     override suspend fun fetchLatestFromManifest(prerelease: Boolean): Result<Release> {
         val branch = if (prerelease) BRANCH_DEV else BRANCH_STABLE
         val url = "$rawBase/$repoPath/-/raw/$branch/$DEFAULT_BUNDLE_FILE"
-        return http.fetchManifestRelease("GitLab", url, repoPath, branch, prerelease)
+        return http.fetchManifestRelease("GitLab", url, repoPath, branch, prerelease, tokens)
     }
 
     override suspend fun downloadAsset(
         asset: ReleaseAsset,
         targetFile: File,
         onProgress: ((bytesRead: Long, contentLength: Long?) -> Unit)?,
-    ): Result<File> = http.downloadPatchAsset("GitLab", asset, targetFile, onProgress)
+    ): Result<File> = http.downloadPatchAsset("GitLab", asset, targetFile, onProgress, tokens)
 
     // ── Normalization ──────────────────────────────────────────────────────
 
@@ -145,7 +150,18 @@ class GitLabPatchSource(
     /** Reads Content-Length via HEAD request, returning 0 on failure. */
     private suspend fun resolveContentLength(url: String): Long {
         return try {
-            val response: HttpResponse = http.head(url)
+            val route = tokens.routeFor(url)
+            val response: HttpResponse = if (route != null) {
+                val authed = http.head(route.url) { bearerAuth(route.token) }
+                if (authed.status == HttpStatusCode.Unauthorized) {
+                    tokens.reject(route.host, route.token)
+                    http.head(url)
+                } else {
+                    authed
+                }
+            } else {
+                http.head(url)
+            }
             if (!response.status.isSuccess()) {
                 Logger.debug("HEAD $url returned ${response.status}")
                 return 0L

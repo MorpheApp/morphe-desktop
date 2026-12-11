@@ -85,6 +85,7 @@ object EnabledSourcesLoader {
         excludedMppPatterns: List<String> = emptyList(),
         onDownloadProgress: ((String, Float) -> Unit)? = null,
         forceRefresh: Boolean = false,
+        forceRefreshIds: Set<String> = emptySet(),
         onSourceProgress: ((SourceLoadProgress) -> Unit)? = null,
     ): Result = withContext(Dispatchers.IO) { supervisorScope {
         val total = enabled.size
@@ -125,11 +126,15 @@ object EnabledSourcesLoader {
                                 )
                             )
                         },
-                        forceRefresh = forceRefresh,
+                        forceRefresh = forceRefresh || source.id in forceRefreshIds,
                     )
                     val file = resolvedSource.patchFile
                     val manifestName = file?.let { PatchBundleManifest.of(it)?.name }
-                    val effectiveName = manifestName?.takeUnless { it.isBlank() || PatchSourceNaming.isRawOrCorruptedName(it) }
+                    val effectiveName = source.name.takeUnless {
+                        PatchSourceNaming.isRawOrCorruptedName(it) ||
+                            it == (PatchSourceNaming.suggestNameFromUrl(source.url) ?: source.filePath?.let { path -> File(path).nameWithoutExtension })
+                    }
+                        ?: manifestName?.takeUnless { it.isBlank() || PatchSourceNaming.isRawOrCorruptedName(it) }
                         ?: PatchSourceNaming.suggestNameFromUrl(source.url)
                         ?: source.name
                     if (effectiveName != resolvedSource.source.name) {
@@ -163,8 +168,8 @@ object EnabledSourcesLoader {
         val inputs = resolved.mapNotNull { res ->
             val file = res.patchFile ?: return@mapNotNull null
             val manifestName = PatchBundleManifest.of(file)?.name
-            val effectiveName = manifestName?.takeUnless { it.isBlank() }
-                ?: res.source.name.takeUnless { PatchSourceNaming.isRawOrCorruptedName(it) }
+            val effectiveName = res.source.name.takeUnless { PatchSourceNaming.isRawOrCorruptedName(it) }
+                ?: manifestName?.takeUnless { it.isBlank() }
                 ?: PatchSourceNaming.resolveSourceName(file = file, candidateName = res.source.name)
             MultiSourceLoader.SourceInput(
                 sourceId = res.source.id,

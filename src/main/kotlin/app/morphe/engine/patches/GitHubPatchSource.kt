@@ -7,7 +7,9 @@ package app.morphe.engine.patches
 
 import app.morphe.engine.model.Release
 import app.morphe.engine.model.ReleaseAsset
+import app.morphe.engine.network.AccessTokens
 import app.morphe.engine.network.HttpService
+import app.morphe.engine.network.TokenHost
 import app.morphe.engine.util.Logger
 import io.ktor.client.request.headers
 import io.ktor.http.HttpHeaders
@@ -21,6 +23,7 @@ open class GitHubPatchSource(
     override val repoPath: String,
     apiBase: String = API_BASE,
     private val rawBase: String = RAW_BASE,
+    private val tokens: AccessTokens = AccessTokens.shared,
 ) : RemotePatchSource {
 
     override val provider = PatchProvider.GITHUB
@@ -32,7 +35,7 @@ open class GitHubPatchSource(
     override suspend fun listReleases(): Result<List<Release>> = withContext(Dispatchers.IO) {
         try {
             Logger.info("GitHub: fetching releases from $releasesEndpoint")
-            val releases: List<Release> = http.request(releasesEndpoint) {
+            val releases: List<Release> = tokens.request(http, TokenHost.GITHUB, releasesEndpoint) {
                 headers {
                     append(HttpHeaders.Accept, "application/vnd.github+json")
                     append("X-GitHub-Api-Version", "2022-11-28")
@@ -49,14 +52,14 @@ open class GitHubPatchSource(
     override suspend fun fetchLatestFromManifest(prerelease: Boolean): Result<Release> {
         val branch = if (prerelease) BRANCH_DEV else BRANCH_STABLE
         val url = "$rawBase/$repoPath/$branch/$DEFAULT_BUNDLE_FILE"
-        return http.fetchManifestRelease("GitHub", url, repoPath, branch, prerelease)
+        return http.fetchManifestRelease("GitHub", url, repoPath, branch, prerelease, tokens)
     }
 
     override suspend fun downloadAsset(
         asset: ReleaseAsset,
         targetFile: File,
         onProgress: ((bytesRead: Long, contentLength: Long?) -> Unit)?,
-    ): Result<File> = http.downloadPatchAsset("GitHub", asset, targetFile, onProgress)
+    ): Result<File> = http.downloadPatchAsset("GitHub", asset, targetFile, onProgress, tokens)
 
     companion object {
         private const val API_BASE = "https://api.github.com"

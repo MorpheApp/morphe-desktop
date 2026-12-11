@@ -8,7 +8,6 @@ package app.morphe.gui.data.repository
 import app.morphe.engine.SelfUpdater.AppInstallation
 import app.morphe.engine.SelfUpdater.StagedUpdate
 import app.morphe.engine.UpdateInfo
-import app.morphe.engine.config.EngineConfigRepository
 import io.ktor.client.HttpClient
 import java.io.File
 import java.io.IOException
@@ -62,7 +61,6 @@ class AppUpdateManagerTest {
 
         val manager = AppUpdateManager(
             httpClient = HttpClient(),
-            engineConfigRepository = EngineConfigRepository(tempDir.resolve("config.json").toFile()),
             installation = writableInstall(oldJar),
             downloadRunner = { _, onProgress ->
                 onProgress(500L, 1_000L)
@@ -99,7 +97,6 @@ class AppUpdateManagerTest {
 
         val manager = AppUpdateManager(
             httpClient = HttpClient(),
-            engineConfigRepository = EngineConfigRepository(tempDir.resolve("config.json").toFile()),
             installation = writableInstall(oldJar),
             downloadRunner = { _, onProgress ->
                 onProgress(100L, 1_000L)
@@ -127,7 +124,6 @@ class AppUpdateManagerTest {
         // Download failure
         val failDownloadManager = AppUpdateManager(
             httpClient = HttpClient(),
-            engineConfigRepository = EngineConfigRepository(tempDir.resolve("config1.json").toFile()),
             installation = writableInstall(oldJar),
             downloadRunner = { _, _ -> throw IOException("Network unreachable") },
             mainDispatcher = Dispatchers.Unconfined,
@@ -149,7 +145,6 @@ class AppUpdateManagerTest {
         var exitCalled = 0
         val failApplyManager = AppUpdateManager(
             httpClient = HttpClient(),
-            engineConfigRepository = EngineConfigRepository(tempDir.resolve("config2.json").toFile()),
             installation = writableInstall(oldJar),
             downloadRunner = { _, _ ->
                 downloadCalls++

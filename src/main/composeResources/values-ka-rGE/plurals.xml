@@ -100,4 +100,9 @@
         <item quantity="one">%1$d შერჩეულია</item>
         <item quantity="other">%1$d შერჩეულია</item>
     </plurals>
+    <!-- Commits of a contributor in the period shown, the number already formatted -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%1$s კომიტი</item>
+        <item quantity="other">+%1$s კომიტი</item>
+    </plurals>
 </resources>

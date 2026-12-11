@@ -17,9 +17,9 @@ object BootstrapDownloader {
 
     private val SKIKO by lazy {
         val targetName = PlatformDetector.skikoTargetName
-        val skikoHash = BootstrapConstants.SKIKO_HASHES[targetName] 
+        val skikoHash = BootstrapConstants.SKIKO_HASHES[targetName]
             ?: error("Unsupported or unknown Skiko target: $targetName")
-        
+
         val skikoFileName = "skiko-awt-runtime-$targetName-${BootstrapConstants.SKIKO_VERSION}.jar"
         RemoteDependency(
             fileName = skikoFileName,

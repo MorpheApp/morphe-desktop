@@ -6,13 +6,14 @@
 package app.morphe.engine.patches
 
 import app.morphe.engine.GitHubPatMissingException
-import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.model.Release
 import app.morphe.engine.model.ReleaseAsset
+import app.morphe.engine.network.AccessTokens
 import app.morphe.engine.network.HttpService
+import app.morphe.engine.network.TokenHost
 import app.morphe.engine.util.Logger
+import io.ktor.http.HttpStatusCode
 import java.io.File
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -57,7 +58,14 @@ class PullRequestPatchSource(
     private suspend fun resolvePrRelease(): Release {
         val pat = getGitHubPat()
         Logger.info("GitHub PR: resolving artifact for $owner/$repo#$prNumber (auth=${pat != null})")
-        val prAsset = http.getAssetFromPullRequest(owner, repo, prNumber, pat)
+        val prAsset = try {
+            http.getAssetFromPullRequest(owner, repo, prNumber, pat)
+        } catch (e: HttpService.HttpException) {
+            if (e.status == HttpStatusCode.Unauthorized && !pat.isNullOrBlank()) {
+                AccessTokens.shared.reject(TokenHost.GITHUB, pat)
+            }
+            throw e
+        }
 
         val assetName = if (prAsset.artifactName.endsWith(".mpp", ignoreCase = true)) {
             prAsset.artifactName
@@ -97,7 +105,14 @@ class PullRequestPatchSource(
             }
 
             Logger.info("GitHub PR: downloading ${asset.name} for $repoPath#$prNumber from ${asset.downloadUrl}")
-            val file = http.downloadPrArtifactToFile(asset.downloadUrl, targetFile, pat, onProgress)
+            val file = try {
+                http.downloadPrArtifactToFile(asset.downloadUrl, targetFile, pat, onProgress)
+            } catch (e: HttpService.HttpException) {
+                if (e.status == HttpStatusCode.Unauthorized) {
+                    AccessTokens.shared.reject(TokenHost.GITHUB, pat)
+                }
+                throw e
+            }
             Logger.info("GitHub PR: downloaded ${file.length()} bytes to ${file.absolutePath}")
             Result.success(file)
         } catch (e: Exception) {
@@ -106,19 +121,9 @@ class PullRequestPatchSource(
     }
 
     companion object {
-        /** Reads GitHub PAT from config or GITHUB_TOKEN/GH_TOKEN environment variables. */
+        /** Reads usable GitHub PAT from config or GITHUB_TOKEN/GH_TOKEN environment variables. */
         suspend fun defaultGitHubPatProvider(): String? = withContext(Dispatchers.IO) {
-            val fromConfig = try {
-                EngineConfigRepository.shared.getGitHubPat().trim().takeIf { it.isNotEmpty() }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                null
-            }
-
-            fromConfig
-                ?: System.getenv("GITHUB_TOKEN")?.trim()?.takeIf { it.isNotEmpty() }
-                ?: System.getenv("GH_TOKEN")?.trim()?.takeIf { it.isNotEmpty() }
+            AccessTokens.shared.usable(TokenHost.GITHUB)
         }
     }
 }

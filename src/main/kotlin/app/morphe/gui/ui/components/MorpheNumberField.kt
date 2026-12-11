@@ -19,16 +19,20 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -36,6 +40,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheTheme
+import kotlinx.coroutines.flow.drop
 
 @Composable
 fun MorpheNumberField(
@@ -54,8 +59,27 @@ fun MorpheNumberField(
         else -> 0.005f
     }
     fun fmt(v: Float) = if (decimals == 0) "%.0f".format(v) else "%.${decimals}f".format(v)
-    var text by remember { mutableStateOf(fmt(value)) }
-    LaunchedEffect(value) { if (text.trim().toFloatOrNull() != value) text = fmt(value) }
+    val textState = rememberTextFieldState(fmt(value))
+    val currentValue by rememberUpdatedState(value)
+    val currentRange by rememberUpdatedState(range)
+    val currentOnValue by rememberUpdatedState(onValue)
+
+    LaunchedEffect(value, decimals) {
+        if (textState.text.toString().trim().toFloatOrNull() != value) {
+            textState.setTextAndPlaceCursorAtEnd(fmt(value))
+        }
+    }
+
+    LaunchedEffect(textState) {
+        snapshotFlow { textState.text.toString() }
+            .drop(1)
+            .collect { entered ->
+                entered.trim().toFloatOrNull()?.let { parsed ->
+                    val coerced = parsed.coerceIn(currentRange)
+                    if (coerced != currentValue) currentOnValue(coerced)
+                }
+            }
+    }
 
     Row(
         modifier = modifier
@@ -66,12 +90,8 @@ fun MorpheNumberField(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         BasicTextField(
-            value = text,
-            onValueChange = { entered ->
-                text = entered
-                entered.trim().toFloatOrNull()?.let { onValue(it.coerceIn(range)) }
-            },
-            singleLine = true,
+            state = textState,
+            lineLimits = TextFieldLineLimits.SingleLine,
             textStyle = MorpheTheme.typography.labelSmall.copy(
                 color = MaterialTheme.colorScheme.onSurface,
             ),
@@ -126,10 +146,13 @@ fun MorpheAdjustRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            val sliderState = remember(range) {
+                SliderState(value = value.coerceIn(range), trackRange = range)
+            }
+            sliderState.value = value.coerceIn(range)
             Slider(
-                value = value,
+                state = sliderState,
                 onValueChange = onChange,
-                valueRange = range,
                 modifier = Modifier.weight(1f).height(22.dp),
             )
             MorpheNumberField(value = value, range = range, decimals = decimals, onValue = onChange)

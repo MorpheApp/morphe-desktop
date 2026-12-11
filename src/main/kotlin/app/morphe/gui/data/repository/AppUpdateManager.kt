@@ -9,8 +9,9 @@ import app.morphe.engine.SelfUpdater
 import app.morphe.engine.SelfUpdater.AppInstallation
 import app.morphe.engine.SelfUpdater.StagedUpdate
 import app.morphe.engine.UpdateInfo
-import app.morphe.engine.config.EngineConfigRepository
+import app.morphe.engine.network.AccessTokens
 import app.morphe.engine.network.HttpService
+import app.morphe.engine.network.TokenHost
 import app.morphe.engine.util.Logger
 import io.ktor.client.HttpClient
 import java.io.File
@@ -67,13 +68,12 @@ fun AppUpdateState.updateInfoOrNull(): UpdateInfo? = when (this) {
 /** Manages in-app self-update download, verification, and restart. */
 class AppUpdateManager(
     private val httpClient: HttpClient,
-    private val engineConfigRepository: EngineConfigRepository,
     val installation: AppInstallation = SelfUpdater.detectInstallation(),
     private val downloadRunner: suspend (
         info: UpdateInfo,
         onProgress: (Long, Long?) -> Unit,
     ) -> File = { info, onProgress ->
-        val pat = engineConfigRepository.loadConfig().gitHubPat
+        val pat = AccessTokens.shared.usable(TokenHost.GITHUB)
         SelfUpdater.downloadToStaging(info, HttpService(httpClient), pat, onProgress = onProgress)
     },
     private val verifier: (File, UpdateInfo, AppInstallation.WritableJar) -> StagedUpdate = { file, info, install ->

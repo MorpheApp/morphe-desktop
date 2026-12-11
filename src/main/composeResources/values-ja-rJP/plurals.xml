@@ -75,4 +75,8 @@
     <plurals name="batch_selected_count">
         <item quantity="other">%1$d 件選択中</item>
     </plurals>
+    <!-- Commits of a contributor in the period shown, the number already formatted -->
+    <plurals name="contributor_commits">
+        <item quantity="other">+%1$s コミット</item>
+    </plurals>
 </resources>

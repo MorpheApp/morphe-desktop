@@ -150,4 +150,11 @@
         <item quantity="many">Выбрана: %1$d</item>
         <item quantity="other">Выбрана: %1$d</item>
     </plurals>
+    <!-- Commits of a contributor in the period shown, the number already formatted -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%1$s каміце</item>
+        <item quantity="few">+%1$s камітоў</item>
+        <item quantity="many">+%1$s камітаў</item>
+        <item quantity="other">+%1$s камітаў</item>
+    </plurals>
 </resources>

@@ -8,14 +8,12 @@ package app.morphe.engine.patches
 import app.morphe.engine.model.PatchesBundle
 import app.morphe.engine.model.Release
 import app.morphe.engine.model.ReleaseAsset
+import app.morphe.engine.network.AccessTokens
 import app.morphe.engine.network.HttpService
 import app.morphe.engine.util.Logger
 import app.morphe.engine.util.isDevTag
 import app.morphe.engine.util.newerRelease
 import app.morphe.patcher.patch.compareVersions
-import io.ktor.client.request.headers
-import io.ktor.http.HttpHeaders
-import io.ktor.http.HttpStatusCode
 import java.io.File
 import java.security.MessageDigest
 import java.util.Locale
@@ -34,7 +32,7 @@ import kotlinx.coroutines.withContext
 class JsonPatchSource(
     private val http: HttpService,
     val endpoint: String,
-    private val patProvider: suspend () -> String? = PullRequestPatchSource::defaultGitHubPatProvider,
+    private val tokens: AccessTokens = AccessTokens.shared,
     internal val urlRewriter: (String) -> String = { it },
 ) : RemotePatchSource {
 
@@ -45,23 +43,8 @@ class JsonPatchSource(
     private fun endpointOn(branch: String): String =
         if (supportsPrerelease) SourceUrl.switchBranch(endpoint, branch) else endpoint
 
-    private suspend fun fetchBundle(url: String): PatchesBundle {
-        val requestUrl = urlRewriter(url)
-        return try {
-            http.request(requestUrl)
-        } catch (e: HttpService.HttpException) {
-            if (e.status == HttpStatusCode.NotFound &&
-                SourceUrl.parse(url)?.host == CodeHost.GITHUB.rawHost
-            ) {
-                val pat = patProvider()?.takeIf { it.isNotBlank() } ?: throw e
-                http.request(requestUrl) {
-                    headers { append(HttpHeaders.Authorization, "Bearer $pat") }
-                }
-            } else {
-                throw e
-            }
-        }
-    }
+    private suspend fun fetchBundle(url: String): PatchesBundle =
+        tokens.rawFileRequest(http, url, urlRewriter)
 
     private fun PatchesBundle.toJsonRelease(prerelease: Boolean): Release {
         val release = toRelease(prerelease)
@@ -152,30 +135,11 @@ class JsonPatchSource(
         targetFile: File,
         onProgress: ((bytesRead: Long, contentLength: Long?) -> Unit)?,
     ): Result<File> = withContext(Dispatchers.IO) {
-        val requestUrl = urlRewriter(asset.downloadUrl)
         try {
             Logger.info("JSON: downloading ${asset.name} from ${asset.downloadUrl}")
-            val file = http.downloadToFile(requestUrl, targetFile, onProgress) {
-                headers { append(HttpHeaders.Accept, "application/octet-stream") }
-            }
+            val file = tokens.downloadAsset(http, asset.downloadUrl, targetFile, onProgress, urlRewriter)
             Logger.info("JSON: wrote ${file.length()} bytes to ${file.absolutePath}")
             Result.success(file)
-        } catch (e: HttpService.HttpException) {
-            if (e.status == HttpStatusCode.NotFound &&
-                SourceUrl.parse(asset.downloadUrl)?.host == CodeHost.GITHUB.rawHost
-            ) {
-                val pat = patProvider()?.takeIf { it.isNotBlank() } ?: return@withContext Result.failure(e)
-                runCatching {
-                    http.downloadToFile(requestUrl, targetFile, onProgress) {
-                        headers {
-                            append(HttpHeaders.Accept, "application/octet-stream")
-                            append(HttpHeaders.Authorization, "Bearer $pat")
-                        }
-                    }
-                }.onFailure { if (it is CancellationException) throw it }
-            } else {
-                Result.failure(e)
-            }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

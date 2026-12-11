@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Alle programme</string>
     <string name="home_filter_your_apps">Jou programme</string>
+    <string name="home_filter_pin_tooltip">Maak Tuisblad oop op hierdie tab</string>
+    <string name="home_filter_pinned_tooltip">Tuisblad maak oop op hierdie tab</string>
+    <string name="home_filter_pin_description">Maak Tuisblad oop op %1$s</string>
     <string name="home_banner_view">Kyk</string>
     <string name="home_your_apps_install_ready">Gereed vir installasie</string>
     <string name="home_action_install_to_device">Installeer op toestel</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">'n GitHub PAT word benodig om trekversoek-bronne af te laai</string>
     <string name="source_error_pr_no_artifact">Geen artefakte vir die trekversoek gevind nie</string>
     <string name="source_error_patcher_incompatible">Hierdie bron is gebou vir patcher %1$s, maar Morphe %2$s sluit patcher %3$s in. Opdateer Morphe om dit te gebruik</string>
+    <string name="source_error_bundle_linkage">Hierdie bron werk nie met Morphe %1$s nie: dit kon nie %2$s laai nie. Die outeur moet dit moontlik opdateer</string>
     <string name="version_label_local">Plaaslik</string>
     <string name="add_source">Voeg bron by</string>
     <string name="source_sheet_title">Patch-bronne</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Sleep oorspronge om prioriteit te stel. Laer nommers kry prioriteit wanneer twee oorspronge dieselfde regstelling insluit</string>
     <string name="sources_page_reloading">Herlaai oorspronge…</string>
     <string name="source_card_version">Weergawe</string>
+    <string name="source_card_refresh_tooltip">Gaan weer na</string>
+    <string name="source_card_refresh_description">Gaan %1$s weer na</string>
     <string name="source_card_pull_request">Trekversoek</string>
     <string name="source_card_pinned">Vasgesteek</string>
     <string name="source_card_pinned_tip">Vasgesteek in alle weergawes</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">Aktiveer voor-vrystelling patches?</string>
     <string name="source_prerelease_body">Voor-vrystelling weergawes is nog in ontwikkeling. Patches kan misluk of die app breek, en kenmerke kan sonder waarskuwing verander.</string>
     <string name="source_prerelease_confirm">Aktiveer</string>
-    <string name="patch_source_dialog_kind_repository">Op afstand</string>
     <string name="patch_source_dialog_kind_local">Plaaslik</string>
-    <string name="patch_source_dialog_valid_github">GitHub-repositorium</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab-repositorium</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg-repo</string>
-    <string name="patch_source_dialog_valid_json">JSON-patch-bundel</string>
-    <string name="patch_source_dialog_valid_pr">Trekversoek #%1$s op %2$s. Gebruik altyd die nuutste bou vanaf hierdie PR</string>
     <string name="patch_source_dialog_builtin_note">Dit is die ingeboude pleisterbron. Die naam en ligging daarvan kan nie verander word nie. Wissel tussen stabiel en voorlopige vrystelling op die kaart daarvan</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' is nie opgedateer nie omdat die nuutste vrystelling nie deur die sleutel onderteken is wat dit voorheen gebruik het nie</string>
@@ -721,30 +721,42 @@
     <string name="sources_signing_key_trust_title">Vertrou die nuwe sleutel?</string>
     <string name="sources_signing_key_trusted">Vertroude sleutel</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Lokale lêer</string>
-    <string name="patch_source_dialog_name_label">Naam</string>
-    <string name="patch_source_dialog_name_placeholder">My pasgemaakte patches</string>
-    <string name="patch_source_dialog_repo_url_label">Oorsprong URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo of voorbeeld.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Aanvaar GitHub, GitLab, Codeberg, .json-URL, of morphe.software/add-source skakel</string>
-    <string name="patch_source_dialog_error_name_required">Naam is verpligtend</string>
     <string name="patch_source_dialog_error_invalid_url">Voer 'n geldige GitHub-, GitLab-, Codeberg- of .json-URL in</string>
-    <string name="patch_source_dialog_error_invalid_file">Kies 'n geldige .mpp-lêer</string>
-    <string name="patch_source_dialog_add_button">Voeg by</string>
     <string name="patch_source_dialog_edit_title">Wysig bron</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub-bewaarplek</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub-trekversoek</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab-bewaarplek</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg-repo</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON-patch-bundel</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp-lêer of vouer</string>
-    <string name="patch_source_dialog_mpp_label">.mpp-lêer</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Pad na .mpp of vouer</string>
-    <string name="patch_source_dialog_path_placeholder">Pad na .mpp</string>
-    <string name="patch_source_dialog_file_button">Lêer</string>
-    <string name="patch_source_dialog_picker_select_file">Kies .mpp-lêer</string>
     <string name="patch_source_dialog_picker_select_folder">Kies 'n vouer (die nuutste .mpp word gebruik)</string>
-    <string name="patch_source_dialog_folder_hint">Kies 'n vouer om altyd die nuutste .mpp daarin te laai - handig wanneer jy patches herbou</string>
+    <string name="patch_source_dialog_field_placeholder">Plak 'n skakel, of eienaar/repo</string>
+    <string name="patch_source_dialog_paste">Plak</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Trekversoek</string>
+    <string name="patch_source_dialog_kind_json">JSON-bundel</string>
+    <string name="patch_source_dialog_kind_file">.mpp-lêer</string>
+    <string name="patch_source_dialog_via_deep_link">Van 'n Morphe-skakel</string>
+    <string name="patch_source_dialog_via_bare">eienaar/repo, gelees as GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">dev-tak, begin by Pre-vrystelling</string>
+    <string name="patch_source_dialog_via_main_branch">hooftak, begin by Stabiel</string>
+    <string name="patch_source_dialog_via_release">Vrystelling %1$s skakel, voeg die hele repo by en volg die nuutste vrystelling</string>
+    <string name="patch_source_dialog_via_dev_bundle">Bundellêer op dev, begin by Pre-vrystelling</string>
+    <string name="patch_source_dialog_via_main_bundle">Bundellêer op hoof</string>
+    <string name="patch_source_dialog_via_other_bundle">Bundellêer op %1$s, laai altyd hierdie tak</string>
+    <string name="patch_source_dialog_priority_tooltip">Prioriteit. Tik 'n nommer of gebruik ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Skuif op</string>
+    <string name="patch_source_dialog_priority_down">Skuif af</string>
+    <string name="patch_source_dialog_move_to">Skuif na #%1$d, voor %2$s</string>
+    <string name="patch_source_dialog_new_tag">Nuwe</string>
+    <string name="patch_source_dialog_prerelease_warning">Voorafgaande vrystellingsboue kan onstabil be wees of regstellings breek</string>
+    <string name="patch_source_dialog_no_mpp">Geen .mpp gevind nie</string>
+    <string name="patch_source_dialog_no_releases">Nog geen vrystellings nie</string>
+    <string name="patch_source_dialog_unreachable">Kon dit nie bereik nie</string>
+    <string name="patch_source_dialog_ghost_hint">Plak 'n skakel of laat 'n .mpp val</string>
+    <string name="patch_source_dialog_already_added">Reeds in jou bronne</string>
+    <string name="patch_source_dialog_position_of">#%1$d van %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Dieselfde depot as hierdie bron, so om dit weer by te voeg sal niks doen nie</string>
+    <string name="patch_source_dialog_duplicate_channel">Dieselfde depot, tans op %1$s. Jy kan eerder die kanaal daarvan verander</string>
+    <string name="patch_source_dialog_show">Wys #%1$d</string>
+    <string name="patch_source_dialog_switch">Skakel #%1$d na %2$s</string>
+    <string name="patch_source_dialog_pr_of">'n Trekversoek van %1$s (#%2$d). Waar beide dieselfde kolleksie het, wen die een wat hoër in die lys is</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB af</string>
     <string name="device_indicator_checking">Besig om na te gaan…</string>
@@ -1000,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Kon nie logboeke stoor nie</string>
     <string name="settings_runtime_logs_cleared_success">Logboeke op toestel skoongemaak</string>
     <string name="settings_runtime_logs_nothing_captured">Nog niks opgevang nie. Hardloop die gepatchte app op jou foon en stoor dan weer</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">'n GitHub-persoonlike toegangstoken (PAT) met die public_repo-omvang is nodig om trekversoek-artefakte af te laai. Skep 'n PAT met die public_repo-omvang op %1$s</string>
-    <string name="settings_github_pat_label">Persoonlike toegangstoken</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Toegangs-tokens</string>
+    <string name="settings_access_tokens_github_description">Vir trekversoek-bronne, private repositories en 'n hoër GitHub-koersbeperking</string>
+    <string name="settings_access_tokens_gitlab_description">Vir bronne in private GitLab-repositories</string>
+    <string name="settings_access_token_create">Skep 'n token op %1$s</string>
+    <string name="settings_access_token_create_description">Maak %1$s oop met die %2$s-omvang reeds gekies</string>
+    <string name="settings_access_token_checking">Kontroleer tans met %1$s…</string>
+    <string name="settings_access_token_account">Teken in by %1$s as %2$s</string>
+    <string name="settings_access_token_rejected">%1$s het hierdie token afgewys. Dit het dalk verval of is herroep</string>
+    <string name="settings_access_token_unreachable">Kon nie %1$s bereik om hierdie token te kontroleer nie</string>
     <!-- App Info Dialog -->
     <string name="about_component">Blaaivlak</string>
     <string name="about_version_patcher">Patcher v%1$s</string>
@@ -1023,6 +1041,9 @@
     <string name="supporters_become">Word 'n ondersteuner</string>
     <string name="people_more">En %1$s meer</string>
     <string name="people_unavailable">Kon nie die lys laai nie</string>
+    <string name="contributor_profile">GitHub-profiel</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Nuutste</string>
     <string name="changelog_badge_prerelease">Voor-vrystelling</string>

@@ -243,6 +243,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Всички приложения</string>
     <string name="home_filter_your_apps">Вашите приложения</string>
+    <string name="home_filter_pin_tooltip">Отвори Начало в този раздел</string>
+    <string name="home_filter_pinned_tooltip">Начало се отваря в този раздел</string>
+    <string name="home_filter_pin_description">Отвори Начало в %1$s</string>
     <string name="home_banner_view">Преглед</string>
     <string name="home_your_apps_install_ready">Готово за инсталиране</string>
     <string name="home_action_install_to_device">Инсталиране на устройството</string>
@@ -617,6 +620,7 @@
     <string name="source_error_github_pat_required">Необходим е GitHub PAT за изтегляне на източниците на pull request.</string>
     <string name="source_error_pr_no_artifact">Не са намерени артефакти за pull request.</string>
     <string name="source_error_patcher_incompatible">Този източник е създаден за пачер %1$s, но Morphe %2$s включва пачер %3$s. Обновете Morphe, за да го използвате</string>
+    <string name="source_error_bundle_linkage">Този източник не работи с Morphe %1$s: не успя да зареди %2$s. Авторът му вероятно трябва да го обнови</string>
     <string name="version_label_local">Локален</string>
     <string name="add_source">Добавяне на източник</string>
     <string name="source_sheet_title">Източници на кръпки</string>
@@ -634,6 +638,8 @@
     <string name="sources_page_priority_hint">Плъзгайте източниците, за да зададете приоритет. По-ниските числа имат приоритет, когато два източника включват един и същ пач</string>
     <string name="sources_page_reloading">Презареждане на източниците…</string>
     <string name="source_card_version">Версия</string>
+    <string name="source_card_refresh_tooltip">Провери отново</string>
+    <string name="source_card_refresh_description">Провери %1$s отново</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Закрепен</string>
     <string name="source_card_pinned_tip">Закрепен във всички версии</string>
@@ -709,13 +715,7 @@
     <string name="source_prerelease_title">Включи предварителните пачове?</string>
     <string name="source_prerelease_body">Пре-релизните версии все още са в разработка. Пачовете могат да се провалят или да повредят приложението, а функциите могат да се променят без предупреждение</string>
     <string name="source_prerelease_confirm">Разрешаване</string>
-    <string name="patch_source_dialog_kind_repository">Отдалечен</string>
     <string name="patch_source_dialog_kind_local">Локален</string>
-    <string name="patch_source_dialog_valid_github">GitHub хранилище</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab хранилище</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg хранилище</string>
-    <string name="patch_source_dialog_valid_json">JSON пакет с кръпки</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s в %2$s. Винаги използва последната версия от този PR</string>
     <string name="patch_source_dialog_builtin_note">Това е вграденият източник на пачове. Неговото име и местоположение не могат да бъдат променени. Превключвайте между стабилна и предварителна версия от неговата карта</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' не беше актуализиран, защото последната му версия не е подписана с ключа, който е използвал преди</string>
@@ -725,30 +725,42 @@
     <string name="sources_signing_key_trust_title">Доверявате ли се на новия ключ?</string>
     <string name="sources_signing_key_trusted">Доверен ключ</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Локален файл</string>
-    <string name="patch_source_dialog_name_label">Име</string>
-    <string name="patch_source_dialog_name_placeholder">Моите персонализирани кръпки</string>
-    <string name="patch_source_dialog_repo_url_label">URL на източника</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo или example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Приема GitHub, GitLab, Codeberg, .json URL или връзка към morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">Името е задължително</string>
     <string name="patch_source_dialog_error_invalid_url">Въведете валиден GitHub, GitLab, Codeberg или .json URL</string>
-    <string name="patch_source_dialog_error_invalid_file">Изберете валиден .mpp файл</string>
-    <string name="patch_source_dialog_add_button">Добавяне</string>
     <string name="patch_source_dialog_edit_title">Редактиране на източник</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub хранилище</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab хранилище</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg хранилище</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON пакет с кръпки</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp файл или папка</string>
-    <string name="patch_source_dialog_mpp_label">.mpp файл</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Път до .mpp или папка</string>
-    <string name="patch_source_dialog_path_placeholder">Път до .mpp</string>
-    <string name="patch_source_dialog_file_button">Файл</string>
-    <string name="patch_source_dialog_picker_select_file">Изберете .mpp файл</string>
     <string name="patch_source_dialog_picker_select_folder">Изберете папка (използва се най-новият .mpp)</string>
-    <string name="patch_source_dialog_folder_hint">Изберете папка, за да винаги зареждате най-новия .mpp в нея - удобно при изграждане на кръпки</string>
+    <string name="patch_source_dialog_field_placeholder">Поставете връзка или собственик/репозиториум</string>
+    <string name="patch_source_dialog_paste">Поставяне</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull заявка</string>
+    <string name="patch_source_dialog_kind_json">JSON пакет</string>
+    <string name="patch_source_dialog_kind_file">.mpp файл</string>
+    <string name="patch_source_dialog_via_deep_link">От връзка на Morphe</string>
+    <string name="patch_source_dialog_via_bare">собственик/репо, чете се като GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">dev клон, започва от Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">главен клон, започва от Stable</string>
+    <string name="patch_source_dialog_via_release">Линк към Release %1$s, добавя цялото репо и следи последното му издание</string>
+    <string name="patch_source_dialog_via_dev_bundle">Bundle файл в dev, започва от Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">Bundle файл в главния клон</string>
+    <string name="patch_source_dialog_via_other_bundle">Bundle файл в %1$s, винаги зарежда този клон</string>
+    <string name="patch_source_dialog_priority_tooltip">Приоритет. Въведете число или използвайте ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Премести нагоре</string>
+    <string name="patch_source_dialog_priority_down">Премести надолу</string>
+    <string name="patch_source_dialog_move_to">Премести до #%1$d, преди %2$s</string>
+    <string name="patch_source_dialog_new_tag">Ново</string>
+    <string name="patch_source_dialog_prerelease_warning">Пре-релизните версии могат да бъдат нестабилни или да нарушат пачването</string>
+    <string name="patch_source_dialog_no_mpp">Няма намерен .mpp файл</string>
+    <string name="patch_source_dialog_no_releases">Още няма версии</string>
+    <string name="patch_source_dialog_unreachable">Не може да бъде достигнат</string>
+    <string name="patch_source_dialog_ghost_hint">Поставете връзка или пуснете .mpp файл</string>
+    <string name="patch_source_dialog_already_added">Вече е в източниците ви</string>
+    <string name="patch_source_dialog_position_of">#%1$d от %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Същото хранилище като този източник, така че добавянето му отново няма да направи нищо</string>
+    <string name="patch_source_dialog_duplicate_channel">Същото хранилище, в момента е на %1$s. Вместо това можете да промените канала му</string>
+    <string name="patch_source_dialog_show">Покажи #%1$d</string>
+    <string name="patch_source_dialog_switch">Превключи #%1$d към %2$s</string>
+    <string name="patch_source_dialog_pr_of">Pull request на %1$s (#%2$d). Когато и двата имат един и същ пач, печели този, който е по-горе в списъка</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB изключен</string>
     <string name="device_indicator_checking">Проверка…</string>
@@ -1004,10 +1016,16 @@
     <string name="settings_runtime_logs_failed_to_save">Неуспех при запазване на журналите</string>
     <string name="settings_runtime_logs_cleared_success">Журналите на устройството са изчистени</string>
     <string name="settings_runtime_logs_nothing_captured">Все още нищо не е записано. Стартирайте пачваното приложение на телефона си и след това запазете отново</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">За изтегляне на артефакти от pull request е необходим GitHub Personal Access Token (PAT) с обхват public_repo. Създайте PAT с обхват public_repo на %1$s</string>
-    <string name="settings_github_pat_label">Личен токен за достъп</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Токени за достъп</string>
+    <string name="settings_access_tokens_github_description">За източници на заявки за сливане, частни хранилища и по-висок лимит на GitHub</string>
+    <string name="settings_access_tokens_gitlab_description">За източници в частни GitLab хранилища</string>
+    <string name="settings_access_token_create">Създайте токен в %1$s</string>
+    <string name="settings_access_token_create_description">Отваря %1$s с вече избрана област на действие %2$s</string>
+    <string name="settings_access_token_checking">Проверка с %1$s…</string>
+    <string name="settings_access_token_account">Вхождате в %1$s като %2$s</string>
+    <string name="settings_access_token_rejected">%1$s отхвърли този токен. Може да е изтекъл или да е бил отменен</string>
+    <string name="settings_access_token_unreachable">Не беше възможно свързване с %1$s за проверка на този токен</string>
     <!-- App Info Dialog -->
     <string name="about_component">Настолно</string>
     <string name="about_version_patcher">Пачер v%1$s</string>
@@ -1027,6 +1045,9 @@
     <string name="supporters_become">Станете поддържащ</string>
     <string name="people_more">И още %1$s</string>
     <string name="people_unavailable">Списъкът не можа да бъде зареден</string>
+    <string name="contributor_profile">GitHub профил</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Най-нова</string>
     <string name="changelog_badge_prerelease">Предварителна версия</string>

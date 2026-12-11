@@ -92,4 +92,9 @@
         <item quantity="one">%1$d தேர்ந்தெடுக்கப்பட்டது</item>
         <item quantity="other">%1$d தேர்ந்தெடுக்கப்பட்டன</item>
     </plurals>
+    <!-- Commits of a contributor in the period shown, the number already formatted -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%1$s কমিட்</item>
+        <item quantity="other">+%1$s কমিட்கள்</item>
+    </plurals>
 </resources>

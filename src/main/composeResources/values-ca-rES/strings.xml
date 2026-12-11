@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Totes les aplicacions</string>
     <string name="home_filter_your_apps">Les teves aplicacions</string>
+    <string name="home_filter_pin_tooltip">Obre l'Inici en aquesta pestanya</string>
+    <string name="home_filter_pinned_tooltip">L'Inici s'obre en aquesta pestanya</string>
+    <string name="home_filter_pin_description">Obre l'Inici a %1$s</string>
     <string name="home_banner_view">Veure</string>
     <string name="home_your_apps_install_ready">Instal·lació llesta</string>
     <string name="home_action_install_to_device">Instal·la al dispositiu</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Cal un PAT de GitHub per descarregar les fonts de la sol·licitud d'extracció</string>
     <string name="source_error_pr_no_artifact">No s'han trobat artefactes per a la sol·licitud d'extracció</string>
     <string name="source_error_patcher_incompatible">Aquesta font s'ha construït per al patcher %1$s, però Morphe %2$s inclou el patcher %3$s. Actualitza Morphe per utilitzar-lo</string>
+    <string name="source_error_bundle_linkage">Aquesta font no funciona amb Morphe %1$s: no s'ha pogut carregar %2$s. Potser l'autor hauria d'actualitzar-la</string>
     <string name="version_label_local">Local</string>
     <string name="add_source">Afegir font</string>
     <string name="source_sheet_title">Fonts de pegats</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Arrossega les fonts per establir la prioritat. Els números més baixos tenen prioritat quan dues fonts inclouen el mateix pedaç</string>
     <string name="sources_page_reloading">Recarregant fonts…</string>
     <string name="source_card_version">Versió</string>
+    <string name="source_card_refresh_tooltip">Torna a comprovar</string>
+    <string name="source_card_refresh_description">Torna a comprovar %1$s</string>
     <string name="source_card_pull_request">Solicitud de pull</string>
     <string name="source_card_pinned">Fixat</string>
     <string name="source_card_pinned_tip">Fixat en totes les versions</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">Activar els pegats de pre-llançament?</string>
     <string name="source_prerelease_body">Les versions pre-llançament encara estan en desenvolupament. Els pedaços poden fallar o bloquejar l'aplicació, i les funcions poden canviar sense avisar</string>
     <string name="source_prerelease_confirm">Activar</string>
-    <string name="patch_source_dialog_kind_repository">Remot</string>
     <string name="patch_source_dialog_kind_local">Local</string>
-    <string name="patch_source_dialog_valid_github">Repositori de GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Repositori de GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Repositori de Codeberg</string>
-    <string name="patch_source_dialog_valid_json">Conjunt de pedaços JSON</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s a %2$s. Sempre utilitza la versió més recent d'aquesta PR</string>
     <string name="patch_source_dialog_builtin_note">Aquesta és la font de patch integrada. El seu nom i la seva ubicació no es poden canviar. Canvia entre l'estable i la pre-versió a la seva targeta</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' no s'ha actualitzat perquè la seva última versió no està signada amb la clau que s'utilitzava anteriorment</string>
@@ -721,30 +721,42 @@
     <string name="sources_signing_key_trust_title">Confies en la clau nova?</string>
     <string name="sources_signing_key_trusted">Clau fiable</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Arxiu local</string>
-    <string name="patch_source_dialog_name_label">Nom</string>
-    <string name="patch_source_dialog_name_placeholder">Els meus pegats personalitzats</string>
-    <string name="patch_source_dialog_repo_url_label">URL de la font</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/propietari/repo o example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Accepta GitHub, GitLab, Codeberg, URL .json, o l'enllaç morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">El nom és obligatori</string>
     <string name="patch_source_dialog_error_invalid_url">Introduïu una URL vàlida de GitHub, GitLab, Codeberg o .json</string>
-    <string name="patch_source_dialog_error_invalid_file">Selecciona un arxiu .mpp vàlid</string>
-    <string name="patch_source_dialog_add_button">Afegir</string>
     <string name="patch_source_dialog_edit_title">Edita la font</string>
-    <string name="patch_source_dialog_type_github_repo">Repositori de GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">Sol·licitud d'extracció de GitHub</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Repositori de GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Repositori de Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">Conjunt de pedaços JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">arxiu .mpp o carpeta</string>
-    <string name="patch_source_dialog_mpp_label">fitxer .mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Ruta al .mpp o a la carpeta</string>
-    <string name="patch_source_dialog_path_placeholder">Ruta al .mpp</string>
-    <string name="patch_source_dialog_file_button">Fitxer</string>
-    <string name="patch_source_dialog_picker_select_file">Seleccioneu el fitxer .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Seleccioneu una carpeta (s'utilitza el .mpp més recent)</string>
-    <string name="patch_source_dialog_folder_hint">Trieu una carpeta per carregar sempre el .mpp més recent que hi hagi; és útil per reconstruir els pegats</string>
+    <string name="patch_source_dialog_field_placeholder">Enganxa un enllaç, o propietari/repo</string>
+    <string name="patch_source_dialog_paste">Enganxa</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull request</string>
+    <string name="patch_source_dialog_kind_json">Paquet JSON</string>
+    <string name="patch_source_dialog_kind_file">fitxer .mpp</string>
+    <string name="patch_source_dialog_via_deep_link">Des d'un enllaç de Morphe</string>
+    <string name="patch_source_dialog_via_bare">propietari/repo, llegit com a GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">branca dev, comença a Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">branca main, comença a Stable</string>
+    <string name="patch_source_dialog_via_release">Enllaç de Release %1$s, afegeix tot el repo i segueix el seu últim llançament</string>
+    <string name="patch_source_dialog_via_dev_bundle">Fitxer de paquet a dev, comença a Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">Fitxer de paquet a main</string>
+    <string name="patch_source_dialog_via_other_bundle">Fitxer de paquet a %1$s, sempre carrega aquesta branca</string>
+    <string name="patch_source_dialog_priority_tooltip">Prioritat. Escriu un número o utilitza ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up"> Puja</string>
+    <string name="patch_source_dialog_priority_down"> Baixa</string>
+    <string name="patch_source_dialog_move_to">Moveu a #%1$d, abans de %2$s</string>
+    <string name="patch_source_dialog_new_tag">Nou</string>
+    <string name="patch_source_dialog_prerelease_warning">Les versions pre-llançament poden ser inestables o interrompre el pegat</string>
+    <string name="patch_source_dialog_no_mpp">No s'ha trobat cap .mpp</string>
+    <string name="patch_source_dialog_no_releases">Encara no hi ha versions</string>
+    <string name="patch_source_dialog_unreachable">No s'hi ha pogut accedir</string>
+    <string name="patch_source_dialog_ghost_hint">Enganxa un enllaç o arrossega un .mpp</string>
+    <string name="patch_source_dialog_already_added">Ja està a les teves fonts</string>
+    <string name="patch_source_dialog_position_of">#%1$d de %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">És el mateix repositori que aquesta font, així que afegir-lo novament no serviria de res</string>
+    <string name="patch_source_dialog_duplicate_channel">El mateix repositori, actualment en %1$s. Pots canviar el seu canal en el seu lloc</string>
+    <string name="patch_source_dialog_show">Mostra #%1$d</string>
+    <string name="patch_source_dialog_switch">Canvia #%1$d a %2$s</string>
+    <string name="patch_source_dialog_pr_of">Una sol·licitud de canvi de %1$s (#%2$d). Quan tots dos tenen el mateix patch, guanya el que estigui més amunt a la llista</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB desactivat</string>
     <string name="device_indicator_checking">Comprovant…</string>
@@ -1000,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">Error en desar els registres</string>
     <string name="settings_runtime_logs_cleared_success">Registres netejats al dispositiu</string>
     <string name="settings_runtime_logs_nothing_captured">Encara no s'ha capturat res. Executa l'aplicació modificada al teu telèfon i torna a desar</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">PAT de GitHub</string>
-    <string name="settings_github_pat_desc">Cal un Token d'Accés Personal (PAT) de GitHub amb l'àmbit public_repo per descarregar els artefacts de la sol·licitud d'extracció. Creeu un PAT amb l'àmbit public_repo a %1$s</string>
-    <string name="settings_github_pat_label">Token d'Accés Personal</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Tokens d'accés</string>
+    <string name="settings_access_tokens_github_description">Per a fonts de sol·licitud de commutació, repositoris privats i un límit de freqüència de GitHub més alt</string>
+    <string name="settings_access_tokens_gitlab_description">Per a fonts en repositoris privats de GitLab</string>
+    <string name="settings_access_token_create">Crea un token a %1$s</string>
+    <string name="settings_access_token_create_description">Obre %1$s amb l'àmbit %2$s ja seleccionat</string>
+    <string name="settings_access_token_checking">Comprovant amb %1$s…</string>
+    <string name="settings_access_token_account">Iniciat la sessió a %1$s com a %2$s</string>
+    <string name="settings_access_token_rejected">%1$s ha rebutjat aquest token. Potser ha caducat o ha estat revocat</string>
+    <string name="settings_access_token_unreachable">No s'ha pogut connectar amb %1$s per comprovar aquest token</string>
     <!-- App Info Dialog -->
     <string name="about_component">Escriptori</string>
     <string name="about_version_patcher">Patcher v%1$s</string>
@@ -1023,6 +1041,9 @@
     <string name="supporters_become">Convertiu-vos en patrocinador</string>
     <string name="people_more">I %1$s més</string>
     <string name="people_unavailable">No s'ha pogut carregar la llista</string>
+    <string name="contributor_profile">Perfil de GitHub</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Últim</string>
     <string name="changelog_badge_prerelease">Preestrena</string>

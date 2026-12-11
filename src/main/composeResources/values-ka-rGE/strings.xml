@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">ყველა აპლიკაცია</string>
     <string name="home_filter_your_apps">თქვენი აპლიკაციები</string>
+    <string name="home_filter_pin_tooltip">გახსენით მთავარი ამ ჩანართში</string>
+    <string name="home_filter_pinned_tooltip">მთავარი იხსნება ამ ჩანართში</string>
+    <string name="home_filter_pin_description">გახსენით მთავარი %1$s-ზე</string>
     <string name="home_banner_view">ნახვა</string>
     <string name="home_your_apps_install_ready">ინსტალაცია მზადაა</string>
     <string name="home_action_install_to_device">ინსტალაცია მოწყობილობაზე</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Pull request-ის წყაროების ჩამოსატვირთად საჭიროა GitHub PAT</string>
     <string name="source_error_pr_no_artifact">Pull request-ისთვის არტიფაქტები ვერ მოიძებნა</string>
     <string name="source_error_patcher_incompatible">ეს წყარო შექმნილია პატჩერის %1$s-ისთვის, მაგრამ Morphe %2$s მოიცავს პატჩერს %3$s. განაახლეთ Morphe მისი გამოსაყენებლად</string>
+    <string name="source_error_bundle_linkage">ეს წყარო არ მუშაობს Morphe %1$s-თან: ვერ მოხერხდა %2$s-ის ჩატვირთვა. შესაძლოა, ავტორმა მისი განახლება მოი სურვეს</string>
     <string name="version_label_local">ლოკალური</string>
     <string name="add_source">წყაროს დამატება</string>
     <string name="source_sheet_title">პატჩების წყაროები</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">გადაიტანეთ წყაროები პრიორიტეტის განსასაზღვრად. როდესაც ორი წყარო შეიცავს ერთსა და იმავე პატჩს, პრიორიტეტი ენიჭება მცირე ნომერს</string>
     <string name="sources_page_reloading">წყაროების განახლება…</string>
     <string name="source_card_version">ვერსია</string>
+    <string name="source_card_refresh_tooltip">შეამოწმეთ ხელახლა</string>
+    <string name="source_card_refresh_description">შეამოწმეთ %1$s ხელახლა</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">დამაგრებული</string>
     <string name="source_card_pinned_tip">fixing-ია ყველა ვერსიაში</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">წინასწარი გამოშვების პატჩების ჩართვა?</string>
     <string name="source_prerelease_body">წინასწარი გამოშვებები ჯერ კიდევ განვითარების პროცესშია. პატჩირება შესაძლოა ჩაიშალოს ან გააფუჭოს აპლიკაცია, ხოლო ფუნქციები შეიძლება შეიცვალოს გაფრთხილების გარეშე</string>
     <string name="source_prerelease_confirm">გააქტიურება</string>
-    <string name="patch_source_dialog_kind_repository">დისტანციური</string>
     <string name="patch_source_dialog_kind_local">ლოკალური</string>
-    <string name="patch_source_dialog_valid_github">GitHub-ის რეპოზიტორია</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab-ის რეპოზიტორია</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg-ის რეპოზიტორია</string>
-    <string name="patch_source_dialog_valid_json">JSON პატჩის პაკეტი</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s %2$s-ზე. ყოველთვის იყენებს ამ PR-ის უახლეს ბილდს</string>
     <string name="patch_source_dialog_builtin_note">ეს არის ჩაშენებული პატჩის წყარო. მისი სახელისა და მდებარეობის შეცვლა შეუძლებელია. გადაირთვით სტაბილურ და წინასწარ ვერსიებს შორის მის ბარათზე</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' არ განახლდა, რადგან მისი ბოლო რელიზი არ არის ხელმოწერილი იმ გასაღებით, რომელიც მანამდე გამოიყენებოდა</string>
@@ -721,30 +721,42 @@
     <string name="sources_signing_key_trust_title">ენდოთ ახალ გასაღებს?</string>
     <string name="sources_signing_key_trusted">სანდო გასაღები</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">ლოკალური ფაილი</string>
-    <string name="patch_source_dialog_name_label">სახელი</string>
-    <string name="patch_source_dialog_name_placeholder">ჩემი პერსონალური პატჩები</string>
-    <string name="patch_source_dialog_repo_url_label">წყაროს URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo ან example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">იღებს GitHub-ის, GitLab-ის, Codeberg-ის, .json URL-ს ან morphe.software/add-source ბმულს</string>
-    <string name="patch_source_dialog_error_name_required">სახელი სავალდებულოა</string>
     <string name="patch_source_dialog_error_invalid_url">შეიყვანეთ ვალიდური GitHub, GitLab, Codeberg ან .json URL</string>
-    <string name="patch_source_dialog_error_invalid_file">აირჩიეთ ვალიდური .mpp ფაილი</string>
-    <string name="patch_source_dialog_add_button">დამატება</string>
     <string name="patch_source_dialog_edit_title">წყაროს რედაქტირება</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub რეპოზიტორი</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab რეპოზიტორი</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg-ის რეპოზიტორია</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON პატჩის პაკეტი</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp ფაილი ან საქაღალდე</string>
-    <string name="patch_source_dialog_mpp_label">.mpp ფაილი</string>
-    <string name="patch_source_dialog_path_placeholder_dev">გზა .mpp-ისკენ ან საქაღალდისკენ</string>
-    <string name="patch_source_dialog_path_placeholder">გზა .mpp-ისკენ</string>
-    <string name="patch_source_dialog_file_button">ფაილი</string>
-    <string name="patch_source_dialog_picker_select_file">აირჩიეთ .mpp ფაილი</string>
     <string name="patch_source_dialog_picker_select_folder">აირჩიეთ საქაღალდე (გამოიყენება უახლესი .mpp)</string>
-    <string name="patch_source_dialog_folder_hint">აირჩიეთ საქაღალდე, რათა ყოველთვის ჩაიტვირთოს მასში არსებული უახლესი .mpp - მოსახერხებელია პატჩების ხელახალი აგებისას</string>
+    <string name="patch_source_dialog_field_placeholder">ჩასვით ბმული, ან მფლობელი/რეპოზიტორი</string>
+    <string name="patch_source_dialog_paste">ჩასმა</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull request</string>
+    <string name="patch_source_dialog_kind_json">JSON პაკეტი</string>
+    <string name="patch_source_dialog_kind_file">.mpp ფაილი</string>
+    <string name="patch_source_dialog_via_deep_link">Morphe-ს ბმულიდან</string>
+    <string name="patch_source_dialog_via_bare">მფლობელი/რეპო, აღქმულია როგორც GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">dev ბრანჩი, იწყება Pre-release-ით</string>
+    <string name="patch_source_dialog_via_main_branch">main ბრანჩი, იწყება Stable-ით</string>
+    <string name="patch_source_dialog_via_release">Release %1$s ბმული, ამატებს მთელ რეპოზიტორიას და მიყვება მის ბოლო რელიზს</string>
+    <string name="patch_source_dialog_via_dev_bundle">Bundle ფაილი dev-ზე, იწყება Pre-release-ით</string>
+    <string name="patch_source_dialog_via_main_bundle">Bundle ფაილი main-ზე</string>
+    <string name="patch_source_dialog_via_other_bundle">Bundle ფაილი %1$s-ზე, ყოველთვის ტვირთავს ამ ბრანჩს</string>
+    <string name="patch_source_dialog_priority_tooltip">პრიორიტეტი. ჩაწერეთ ციფრი ან გამოიყენეთ ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">ზემოთ გადატანა</string>
+    <string name="patch_source_dialog_priority_down">ქვემოთ გადატანა</string>
+    <string name="patch_source_dialog_move_to">გადატანა #%1$d-ზე, %2$s-ის წინ</string>
+    <string name="patch_source_dialog_new_tag">ახალი</string>
+    <string name="patch_source_dialog_prerelease_warning">წინასწარი ვერსიები შეიძლება იყოს არასტაბილური ან დაარღვიოს პატჩინგი</string>
+    <string name="patch_source_dialog_no_mpp">.mpp ფაილი ვერ მოიძებნა</string>
+    <string name="patch_source_dialog_no_releases">გამოშვებები ჯერ არ არსებობს</string>
+    <string name="patch_source_dialog_unreachable">კავშირი ვერ დამყარდა</string>
+    <string name="patch_source_dialog_ghost_hint">ჩასვით ბმული ან ჩააგდეთ .mpp ფაილი</string>
+    <string name="patch_source_dialog_already_added">უკვე არის თქვენს წყაროებში</string>
+    <string name="patch_source_dialog_position_of">#%1$d %2$d-დან</string>
+    <string name="patch_source_dialog_duplicate_body">იგივე რეპოზიტორია, რაც ამ წყაროს, ამიტომ მისი ხელახლა დამატება არაფერს შეცვლის</string>
+    <string name="patch_source_dialog_duplicate_channel">იგივე რეპოზიტორია, ამჟამად არის %1$s-ზე. შეგიძლიათ შეცვალოთ მისი არხი</string>
+    <string name="patch_source_dialog_show">ციკლურად გამოჩინება #%1$d</string>
+    <string name="patch_source_dialog_switch">გადართეთ #%1$d %2$s-ზე</string>
+    <string name="patch_source_dialog_pr_of">Pull request %1$s-ის (#%2$d). როდესაც ორივეს აქვს ერთი და იგივე პატჩი, სიაში უფრო მაღლა მდებარე ამარცხებს</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB გამორთულია</string>
     <string name="device_indicator_checking">შემოწმება...</string>
@@ -1000,10 +1012,16 @@
     <string name="settings_runtime_logs_failed_to_save">ლოგების შენახვა ვერ მოხერხდა</string>
     <string name="settings_runtime_logs_cleared_success">ლოგები გასუფთავდა მოწყობილობაზე</string>
     <string name="settings_runtime_logs_nothing_captured">ჯერ არაფერია ჩაწერილი. გაუშვით პატჩირებული აპლიკაცია თქვენს ტელეფონზე, შემდეგ კი კვლავ სცადეთ შენახვა</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Pull request-ის არტიფაქტების ჩამოსატვირთად საჭიროა GitHub-ის პერსონალური წვდომის ტოკენი (PAT) public_repo სკოპით. შექმენით PAT public_repo სკოპით %1$s-ზე</string>
-    <string name="settings_github_pat_label">პერსონალური წვდომის ტოკენი</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">წვდომის ტოკენები</string>
+    <string name="settings_access_tokens_github_description">Pull request-ის წყაროებისთვის, პრივატული რეპოზიტორიებისთვის და GitHub-ის მაღალი rate limit-ისთვის</string>
+    <string name="settings_access_tokens_gitlab_description">პრივატული GitLab რეპოზიტორიების წყაროებისთვის</string>
+    <string name="settings_access_token_create">შექმენით ტოკენი %1$s-ზე</string>
+    <string name="settings_access_token_create_description">აღებს %1$s-ს უკვე არჩეული %2$s scope-ით</string>
+    <string name="settings_access_token_checking">მოწმდება %1$s-თან…</string>
+    <string name="settings_access_token_account">ავტორიზებულია %1$s-ზე, როგორც %2$s</string>
+    <string name="settings_access_token_rejected">%1$s-მა უარყო ეს ტოკენი. შესაძლოა ის ვადაგასულია ან გაუქმებულია</string>
+    <string name="settings_access_token_unreachable">ვერ მოხერხდა %1$s-თან დაკავშირება ამ ტოკენის შესამოწმებლად</string>
     <!-- App Info Dialog -->
     <string name="about_component">სამუშაო მაგიდა</string>
     <string name="about_version_patcher">პატჩერი v%1$s</string>
@@ -1023,6 +1041,9 @@
     <string name="supporters_become">გახდით მხარდამჭერი</string>
     <string name="people_more">და კიდევ %1$s</string>
     <string name="people_unavailable">სია ვერ ჩაიტვირთა</string>
+    <string name="contributor_profile">GitHub-ის პროფილს</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">უახლესი</string>
     <string name="changelog_badge_prerelease">წინასწარი ვერსია</string>

@@ -1,3 +1,63 @@
+# [2.7.0-dev.6](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.0-dev.5...v2.7.0-dev.6) (2026-12-10)
+
+
+### Bug Fixes
+
+* Update Patcher dependency ([656e56c](https://github.com/MorpheApp/morphe-desktop/commit/656e56c8eed36c9e379aaa26db5944d03505c36a))
+
+# [2.7.0-dev.5](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.0-dev.4...v2.7.0-dev.5) (2026-12-10)
+
+
+### Bug Fixes
+
+* Update Patcher dependency ([7e562c2](https://github.com/MorpheApp/morphe-desktop/commit/7e562c2006eeaf03880769d75c2f4464e6793f22))
+
+# [2.7.0-dev.4](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.0-dev.3...v2.7.0-dev.4) (2026-12-10)
+
+
+### Bug Fixes
+
+* Update the patcher name in the jar minimize exclusion ([#490](https://github.com/MorpheApp/morphe-desktop/issues/490)) ([c13142f](https://github.com/MorpheApp/morphe-desktop/commit/c13142fb6765b3a0aaf8f2c1a3adb734ab1c898b))
+
+# [2.7.0-dev.3](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.0-dev.2...v2.7.0-dev.3) (2026-12-09)
+
+
+### Bug Fixes
+
+* Download only the skiko runtime for the current platform ([#488](https://github.com/MorpheApp/morphe-desktop/issues/488)) ([89caf54](https://github.com/MorpheApp/morphe-desktop/commit/89caf54f5259564083ed620a020f97dae0aa8121))
+* Keep renamed patch sources from reverting to the bundle name ([52d9a2b](https://github.com/MorpheApp/morphe-desktop/commit/52d9a2b75444a478251f86f18b755e07507d6197))
+
+
+### Features
+
+* Support GitLab personal access tokens ([5ef4a2d](https://github.com/MorpheApp/morphe-desktop/commit/5ef4a2d6ea044c2228cea78bee652cc92cd69eb2))
+
+# [2.7.0-dev.2](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.0-dev.1...v2.7.0-dev.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* Load codeberg and community patch sources reliably ([#486](https://github.com/MorpheApp/morphe-desktop/issues/486)) ([068ff9a](https://github.com/MorpheApp/morphe-desktop/commit/068ff9aaeeca1d6ae0e4cf404c4a805989a28198))
+
+
+### Features
+
+* Redesign add/edit source dialog + per source refresh + pinnable home tabs ([#477](https://github.com/MorpheApp/morphe-desktop/issues/477)) ([ae4703c](https://github.com/MorpheApp/morphe-desktop/commit/ae4703c4709d6da17f83cea9371b6f9ee79bd1ff))
+
+# [2.7.0-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.6.4-dev.1...v2.7.0-dev.1) (2026-12-08)
+
+
+### Features
+
+* **Settings - Credits:** Add contributor popout menu summarizing their contributions to Morphe ([#487](https://github.com/MorpheApp/morphe-desktop/issues/487)) ([e50dd88](https://github.com/MorpheApp/morphe-desktop/commit/e50dd8880d174ba29b39d33d0fa4b7970782a4b4))
+
+## [2.6.4-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.6.3...v2.6.4-dev.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* Update Patcher dependency ([7ba1d05](https://github.com/MorpheApp/morphe-desktop/commit/7ba1d05a068fd6c31ea8f6124938ec74f48fab43))
+
 ## [2.6.3](https://github.com/MorpheApp/morphe-desktop/compare/v2.6.2...v2.6.3) (2026-12-03)
 
 

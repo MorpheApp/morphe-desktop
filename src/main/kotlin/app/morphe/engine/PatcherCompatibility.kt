@@ -27,6 +27,19 @@ object PatcherCompatibility {
     }
 }
 
+class PatchBundleLinkageException(
+    message: String,
+    val failedClass: String,
+    cause: LinkageError,
+) : Exception(message, cause)
+
+val LinkageError.failedClass: String
+    get() = message?.replace('/', '.')
+        ?.let { LINKED_CLASS.find(it)?.value }
+        ?: this::class.java.simpleName
+
+private val LINKED_CLASS = Regex("""[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*){2,}""")
+
 /** Thrown when a patch bundle requires a newer patcher version than the current build. */
 class PatchBundleIncompatibleException(
     message: String,

@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">すべてのアプリ</string>
     <string name="home_filter_your_apps">マイアプリ</string>
+    <string name="home_filter_pin_tooltip">このタブでホームを開く</string>
+    <string name="home_filter_pinned_tooltip">ホームはこのタブで開きます</string>
+    <string name="home_filter_pin_description">%1$sでホームを開く</string>
     <string name="home_banner_view">表示</string>
     <string name="home_your_apps_install_ready">インストール準備完了</string>
     <string name="home_action_install_to_device">デバイスにインストール</string>
@@ -614,6 +617,7 @@
     <string name="source_error_github_pat_required">プルリクエストのソースをダウンロードするには、GitHub PAT が必要です</string>
     <string name="source_error_pr_no_artifact">プルリクエストのアーティファクトが見つかりません。</string>
     <string name="source_error_patcher_incompatible">このソースはパッチャー %1$s 用に作成されていますが、Morphe %2$s にはパッチャー %3$s が含まれています。Morphe を更新して使用してください</string>
+    <string name="source_error_bundle_linkage">このソースはMorphe %1$sで動作しません：%2$sをロードできませんでした。作者によるアップデートが必要な可能性があります</string>
     <string name="version_label_local">ローカル</string>
     <string name="add_source">ソースを追加</string>
     <string name="source_sheet_title">パッチソース</string>
@@ -631,6 +635,8 @@
     <string name="sources_page_priority_hint">ソースをドラッグして優先順位を設定します。2つのソースに同じパッチが含まれている場合は、数値が小さい方が優先されます。</string>
     <string name="sources_page_reloading">ソースを再読み込み中…</string>
     <string name="source_card_version">バージョン</string>
+    <string name="source_card_refresh_tooltip">再確認</string>
+    <string name="source_card_refresh_description">%1$sを再確認</string>
     <string name="source_card_pull_request">プルリクエスト</string>
     <string name="source_card_pinned">固定済み</string>
     <string name="source_card_pinned_tip">すべてのバージョンで固定済み</string>
@@ -706,13 +712,7 @@
     <string name="source_prerelease_title">プレリリース版のパッチを有効にしますか？</string>
     <string name="source_prerelease_body">プレリリース版は現在開発中です。パッチに失敗したり、アプリが正常に動作しなくなったりする可能性があります。また、予告なく機能が変更される場合があります</string>
     <string name="source_prerelease_confirm">有効化</string>
-    <string name="patch_source_dialog_kind_repository">リモート</string>
     <string name="patch_source_dialog_kind_local">ローカル</string>
-    <string name="patch_source_dialog_valid_github">GitHub リポジトリ</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab リポジトリ</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg リポジトリ</string>
-    <string name="patch_source_dialog_valid_json">JSON パッチバンドル</string>
-    <string name="patch_source_dialog_valid_pr">%2$s のプルリクエスト #%1$s。常にこの PR の最新ビルドを使用します</string>
     <string name="patch_source_dialog_builtin_note">これは組み込みのパッチソースです。名前と場所は変更できません。カード上で安定版とプレリリース版を切り替えてください</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">「%1$s」の最新リリースは、以前に使用されていた署名キーで署名されていないため、更新されませんでした</string>
@@ -722,30 +722,12 @@
     <string name="sources_signing_key_trust_title">新しい署名キーを信頼しますか？</string>
     <string name="sources_signing_key_trusted">信頼済みの署名キー</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">ローカルファイル</string>
-    <string name="patch_source_dialog_name_label">名前</string>
-    <string name="patch_source_dialog_name_placeholder">マイカスタムパッチ</string>
-    <string name="patch_source_dialog_repo_url_label">ソース URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo または example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">GitHub、GitLab、Codeberg、.json URL、または morphe.software/add-source リンクに対応しています</string>
-    <string name="patch_source_dialog_error_name_required">名前は必須です</string>
     <string name="patch_source_dialog_error_invalid_url">有効な GitHub、GitLab、Codeberg、または .json の URL を入力してください</string>
-    <string name="patch_source_dialog_error_invalid_file">有効な .mpp ファイルを選択してください</string>
-    <string name="patch_source_dialog_add_button">追加</string>
     <string name="patch_source_dialog_edit_title">ソースを編集</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub リポジトリ</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub プルリクエスト</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab リポジトリ</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg リポジトリ</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON パッチバンドル</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp ファイルまたはフォルダ</string>
-    <string name="patch_source_dialog_mpp_label">.mpp ファイル</string>
-    <string name="patch_source_dialog_path_placeholder_dev">.mpp またはフォルダへのパス</string>
-    <string name="patch_source_dialog_path_placeholder">.mpp へのパス</string>
-    <string name="patch_source_dialog_file_button">ファイル</string>
-    <string name="patch_source_dialog_picker_select_file">.mpp ファイルを選択</string>
     <string name="patch_source_dialog_picker_select_folder">フォルダを選択（最新の .mpp が使用されます）</string>
-    <string name="patch_source_dialog_folder_hint">フォルダを選択すると、その中の最新の .mpp を常に読み込みます - パッチを再ビルドするときに便利です</string>
+    <string name="patch_source_dialog_paste">貼り付け</string>
+    <string name="patch_source_dialog_new_tag">新機能</string>
+    <string name="patch_source_dialog_position_of">#%1$d / %2$d</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB オフ</string>
     <string name="device_indicator_checking">確認中…</string>
@@ -1001,10 +983,16 @@
     <string name="settings_runtime_logs_failed_to_save">ログの保存に失敗しました</string>
     <string name="settings_runtime_logs_cleared_success">デバイスのログをクリアしました</string>
     <string name="settings_runtime_logs_nothing_captured">まだ何も取得されていません。スマートフォンでパッチ済みアプリを実行してから、再度保存してください</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT の設定</string>
-    <string name="settings_github_pat_desc">pull request のアーティファクトをダウンロードするには、public_repo スコープの GitHub の個人アクセストークン (PAT) が必要です。%1$s で public_repo スコープの PAT を作成してください。</string>
-    <string name="settings_github_pat_label">個人アクセストークン</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">アクセストークン</string>
+    <string name="settings_access_tokens_github_description">プルリクエストのソースやプライベート リポジトリを利用し、GitHub の API 利用制限を緩和するために使用します</string>
+    <string name="settings_access_tokens_gitlab_description">プライベート GitLab リポジトリのソース用</string>
+    <string name="settings_access_token_create">%1$s でトークンを作成</string>
+    <string name="settings_access_token_create_description">%2$s のスコープを選択した状態で %1$s を開きます</string>
+    <string name="settings_access_token_checking">%1$s で確認中…</string>
+    <string name="settings_access_token_account">%2$s として %1$s にサインイン済み</string>
+    <string name="settings_access_token_rejected">%1$s でこのトークンが拒否されました。有効期限が切れたか、取り消された可能性があります</string>
+    <string name="settings_access_token_unreachable">%1$s に接続できず、このトークンを確認できませんでした</string>
     <!-- App Info Dialog -->
     <string name="about_component">デスクトップ</string>
     <string name="about_version_patcher">パッチャー v%1$s</string>
@@ -1024,6 +1012,9 @@
     <string name="supporters_become">サポーターになる</string>
     <string name="people_more">他 %1$s 件</string>
     <string name="people_unavailable">リストを読み込めませんでした</string>
+    <string name="contributor_profile">GitHubプロフィール</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">最新</string>
     <string name="changelog_badge_prerelease">プレリリース版</string>

@@ -100,4 +100,9 @@
         <item quantity="one">%1$d ausgewählt</item>
         <item quantity="other">%1$d ausgewählt</item>
     </plurals>
+    <!-- Commits of a contributor in the period shown, the number already formatted -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%1$s Commit</item>
+        <item quantity="other">+%1$s Commits</item>
+    </plurals>
 </resources>

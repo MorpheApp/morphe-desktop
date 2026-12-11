@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Semua aplikasi</string>
     <string name="home_filter_your_apps">Aplikasi Anda</string>
+    <string name="home_filter_pin_tooltip">Buka Beranda di tab ini</string>
+    <string name="home_filter_pinned_tooltip">Beranda terbuka di tab ini</string>
+    <string name="home_filter_pin_description">Buka Beranda di %1$s</string>
     <string name="home_banner_view">Lihat</string>
     <string name="home_your_apps_install_ready">Siap dipasang</string>
     <string name="home_action_install_to_device">Pasang ke perangkat</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">PAT GitHub diperlukan untuk mengunduh sumber pull request</string>
     <string name="source_error_pr_no_artifact">Tidak ada artefak yang ditemukan untuk pull request</string>
     <string name="source_error_patcher_incompatible">Sumber ini dibuat untuk penambal %1$s, tetapi Morphe %2$s menyertakan penambal %3$s. Perbarui Morphe untuk menggunakannya</string>
+    <string name="source_error_bundle_linkage">Sumber ini tidak berfungsi dengan Morphe %1$s: tidak dapat memuat %2$s. Penulisnya mungkin perlu memperbaruinya</string>
     <string name="version_label_local">Lokal</string>
     <string name="add_source">Tambahkan sumber</string>
     <string name="source_sheet_title">Sumber tambalan</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Seret sumber untuk mengatur prioritas. Angka yang lebih rendah diprioritaskan jika dua sumber menyertakan tambalan yang sama</string>
     <string name="sources_page_reloading">Memuat ulang sumber…</string>
     <string name="source_card_version">Versi</string>
+    <string name="source_card_refresh_tooltip">Periksa lagi</string>
+    <string name="source_card_refresh_description">Periksa %1$s lagi</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Disematkan</string>
     <string name="source_card_pinned_tip">Disematkan di Semua versi</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">Aktifkan tambalan pra-rilis?</string>
     <string name="source_prerelease_body">Build pra-rilis masih tahap pengembangan. Tambalan mungkin gagal atau merusak aplikasi, dan fitur dapat berubah tanpa pemberitahuan</string>
     <string name="source_prerelease_confirm">Aktifkan</string>
-    <string name="patch_source_dialog_kind_repository">Daring</string>
     <string name="patch_source_dialog_kind_local">Lokal</string>
-    <string name="patch_source_dialog_valid_github">Repositori GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">Repositori GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">Repositori Codeberg</string>
-    <string name="patch_source_dialog_valid_json">Paket tambalan JSON</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s di %2$s. Selalu menggunakan build terbaru dari PR ini</string>
     <string name="patch_source_dialog_builtin_note">Ini adalah sumber patch bawaan. Nama dan lokasinya tidak dapat diubah. Beralihlah antara versi stabil dan pra-rilis pada kartunya</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' tidak diperbarui karena rilis terbarunya tidak ditandatangani oleh kunci yang digunakan sebelumnya</string>
@@ -721,30 +721,10 @@
     <string name="sources_signing_key_trust_title">Percayai kunci baru?</string>
     <string name="sources_signing_key_trusted">Kunci tepercaya</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Berkas lokal</string>
-    <string name="patch_source_dialog_name_label">Nama</string>
-    <string name="patch_source_dialog_name_placeholder">Tambalan Kustom Saya</string>
-    <string name="patch_source_dialog_repo_url_label">Sumber URL</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo atau example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">Menerima GitHub, GitLab, Codeberg, URL .json, atau tautan morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">Nama wajib diisi</string>
     <string name="patch_source_dialog_error_invalid_url">Masukkan URL GitHub, GitLab, Codeberg, atau .json yang valid</string>
-    <string name="patch_source_dialog_error_invalid_file">Pilih berkas .mpp yang valid</string>
-    <string name="patch_source_dialog_add_button">Tambah</string>
     <string name="patch_source_dialog_edit_title">Sunting sumber</string>
-    <string name="patch_source_dialog_type_github_repo">Repositori GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">Pull Request GitHub</string>
-    <string name="patch_source_dialog_type_gitlab_repo">Repositori GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Repositori Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">Paket Tambalan JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">Berkas MPP atau folder</string>
-    <string name="patch_source_dialog_mpp_label">Berkas MPP</string>
-    <string name="patch_source_dialog_path_placeholder_dev">Jalur ke .mpp atau folder</string>
-    <string name="patch_source_dialog_path_placeholder">Jalur ke .mpp</string>
-    <string name="patch_source_dialog_file_button">Berkas</string>
-    <string name="patch_source_dialog_picker_select_file">Pilih berkas .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">Pilih folder (.mpp terbaru digunakan)</string>
-    <string name="patch_source_dialog_folder_hint">Pilih folder untuk selalu memuat .mpp terbaru di dalamnya - berguna saat membangun ulang tambalan</string>
+    <string name="patch_source_dialog_position_of">#%1$d dari %2$d</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB mati</string>
     <string name="device_indicator_checking">Memeriksa…</string>
@@ -1000,10 +980,16 @@
     <string name="settings_runtime_logs_failed_to_save">Gagal menyimpan log</string>
     <string name="settings_runtime_logs_cleared_success">Log dibersihkan di perangkat</string>
     <string name="settings_runtime_logs_nothing_captured">Belum ada yang direkam. Jalankan aplikasi hasil tambalan di ponsel Anda, lalu simpan lagi</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">PAT GitHub</string>
-    <string name="settings_github_pat_desc">Token Akses Pribadi GitHub (PAT) dengan cakupan public_repo diperlukan untuk mengunduh artefak pull request. Buat PAT dengan cakupan public_repo di %1$s.</string>
-    <string name="settings_github_pat_label">Token Akses Pribadi</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Token akses</string>
+    <string name="settings_access_tokens_github_description">Untuk sumber pull request, repositori privat dan batas rate GitHub yang lebih tinggi</string>
+    <string name="settings_access_tokens_gitlab_description">Untuk sumber di repositori GitLab privat</string>
+    <string name="settings_access_token_create">Buat token di %1$s</string>
+    <string name="settings_access_token_create_description">Membuka %1$s dengan cakupan %2$s yang sudah terpilih</string>
+    <string name="settings_access_token_checking">Memeriksa dengan %1$s…</string>
+    <string name="settings_access_token_account">Masuk ke %1$s sebagai %2$s</string>
+    <string name="settings_access_token_rejected">%1$s menolak token ini. Token mungkin sudah kedaluwarsa atau telah dicabut</string>
+    <string name="settings_access_token_unreachable">Tidak dapat menjangkau %1$s untuk memeriksa token ini</string>
     <!-- App Info Dialog -->
     <string name="about_component">Desktop</string>
     <string name="about_version_patcher">Patcher v%1$s</string>
@@ -1023,6 +1009,9 @@
     <string name="supporters_become">Jadi pendukung</string>
     <string name="people_more">Dan %1$s lainnya</string>
     <string name="people_unavailable">Tidak dapat memuat daftar</string>
+    <string name="contributor_profile">Profil GitHub</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Terbaru</string>
     <string name="changelog_badge_prerelease">Pra-rilis</string>

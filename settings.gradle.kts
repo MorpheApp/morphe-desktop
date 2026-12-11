@@ -15,7 +15,7 @@ rootProject.name = "morphe-desktop"
 
 // Include morphe-patcher as composite builds if they exist locally
 mapOf(
-    "morphe-patcher" to "app.morphe:morphe-patcher"
+    "morphe-patcher" to "io.github.morpheapp:morphe-patcher"
 ).forEach { (libraryPath, libraryName) ->
     val libDir = file("../$libraryPath")
     if (libDir.exists()) {

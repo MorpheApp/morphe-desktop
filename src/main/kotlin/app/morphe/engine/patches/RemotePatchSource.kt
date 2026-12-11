@@ -8,10 +8,9 @@ package app.morphe.engine.patches
 import app.morphe.engine.model.PatchesBundle
 import app.morphe.engine.model.Release
 import app.morphe.engine.model.ReleaseAsset
+import app.morphe.engine.network.AccessTokens
 import app.morphe.engine.network.HttpService
 import app.morphe.engine.util.Logger
-import io.ktor.client.request.headers
-import io.ktor.http.HttpHeaders
 import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -64,10 +63,11 @@ internal suspend fun HttpService.fetchManifestRelease(
     repoPath: String,
     branch: String,
     prerelease: Boolean,
+    tokens: AccessTokens = AccessTokens.shared,
 ): Result<Release> = withContext(Dispatchers.IO) {
     try {
         Logger.info("$hostLabel: fetching $DEFAULT_BUNDLE_FILE from $url")
-        val bundle: PatchesBundle = request(url)
+        val bundle: PatchesBundle = tokens.rawFileRequest(this@fetchManifestRelease, url)
         Logger.info("$hostLabel: bundle ($branch) → v${bundle.version} @ ${bundle.downloadUrl}")
         Result.success(bundle.toRelease(prerelease))
     } catch (e: CancellationException) {
@@ -85,12 +85,11 @@ internal suspend fun HttpService.downloadPatchAsset(
     asset: ReleaseAsset,
     targetFile: File,
     onProgress: ((bytesRead: Long, contentLength: Long?) -> Unit)?,
+    tokens: AccessTokens = AccessTokens.shared,
 ): Result<File> = withContext(Dispatchers.IO) {
     try {
         Logger.info("$hostLabel: downloading ${asset.name} from ${asset.downloadUrl}")
-        val file = downloadToFile(asset.downloadUrl, targetFile, onProgress) {
-            headers { append(HttpHeaders.Accept, "application/octet-stream") }
-        }
+        val file = tokens.downloadAsset(this@downloadPatchAsset, asset.downloadUrl, targetFile, onProgress)
         Logger.info("$hostLabel: wrote ${file.length()} bytes to ${file.absolutePath}")
         Result.success(file)
     } catch (e: CancellationException) {

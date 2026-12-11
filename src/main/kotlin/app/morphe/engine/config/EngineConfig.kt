@@ -24,6 +24,7 @@ data class EngineConfig(
     val defaultOutputDirectory: String? = null,
     val keepArchitectures: Set<String> = AndroidArchitectures.ALL,
     val gitHubPat: String = "",
+    val gitLabPat: String = "",
     val autoStartAdb: Boolean = false,
     val autoInstallAfterPatching: Boolean = false,
     val autoRouteLinksAfterInstall: Boolean = false,

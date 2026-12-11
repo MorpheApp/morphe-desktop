@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <plurals name="home_header_sources_failed">
-        <item quantity="one">%1$d fonte de patch falhou ao carregar. Usando as que carregaram com sucesso</item>
-        <item quantity="other">%1$d fontes de patch falharam ao carregar. Usando as que carregaram com sucesso</item>
+        <item quantity="one">%1$d fonte de modificações falhou ao carregar. Usando as que carregaram com sucesso</item>
+        <item quantity="other">%1$d fontes de modificações falharam ao carregar. Usando as que carregaram com sucesso</item>
     </plurals>
     <plurals name="home_banner_update_available">
-        <item quantity="one">%1$d app corrigido tem uma atualização disponível</item>
-        <item quantity="other">%1$d apps corrigidos têm atualizações disponíveis</item>
+        <item quantity="one">%1$d aplicativo modificado tem uma atualização disponível</item>
+        <item quantity="other">%1$d aplicativos modificados têm atualizações disponíveis</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d linha salva em %2$s</item>
@@ -25,8 +25,8 @@
         <item quantity="other">%1$d de %2$d selecionados</item>
     </plurals>
     <plurals name="patch_selection_group_patch_count">
-        <item quantity="one">%1$d patch</item>
-        <item quantity="other">%1$d patches</item>
+        <item quantity="one">%1$d modificação</item>
+        <item quantity="other">%1$d modificações</item>
     </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d cartão substitui isto</item>
@@ -77,8 +77,8 @@
         <item quantity="other">%1$d versões mais antigas que</item>
     </plurals>
     <plurals name="versions_patch_count">
-        <item quantity="one">%1$d patch</item>
-        <item quantity="other">%1$d patches</item>
+        <item quantity="one">%1$d modificação</item>
+        <item quantity="other">%1$d modificações</item>
     </plurals>
     <plurals name="versions_app_count">
         <item quantity="one">%1$d aplicativo</item>
@@ -89,7 +89,7 @@
         <item quantity="other">%1$d opções</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
-        <item quantity="one">%1$d de %2$d aplicativos prontos</item>
+        <item quantity="one">%1$d de %2$d aplicativo pronto</item>
         <item quantity="other">%1$d de %2$d aplicativos prontos</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
@@ -99,5 +99,10 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d selecionado</item>
         <item quantity="other">%1$d selecionados</item>
+    </plurals>
+    <!-- Commits of a contributor in the period shown, the number already formatted -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%1$s commit</item>
+        <item quantity="other">+%1$s commits</item>
     </plurals>
 </resources>

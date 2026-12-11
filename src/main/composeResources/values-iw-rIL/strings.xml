@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">כל האפליקציות</string>
     <string name="home_filter_your_apps">האפליקציות שלך</string>
+    <string name="home_filter_pin_tooltip">פתח את דף הבית בלשונית זו</string>
+    <string name="home_filter_pinned_tooltip">דף הבית נפתח בלשונית זו</string>
+    <string name="home_filter_pin_description">פתח את דף הבית ב-%1$s</string>
     <string name="home_banner_view">הצג</string>
     <string name="home_your_apps_install_ready">מוכן להתקנה</string>
     <string name="home_action_install_to_device">התקן למכשיר</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">נדרש GitHub PAT כדי להוריד מקורות של בקשת משיכה</string>
     <string name="source_error_pr_no_artifact">לא נמצאו ארטיפקטים עבור בקשת המשיכה</string>
     <string name="source_error_patcher_incompatible">מקור זה נבנה עבור patcher %1$s, אך Morphe %2$s כולל את patcher %3$s. עדכן את Morphe כדי להשתמש בו</string>
+    <string name="source_error_bundle_linkage">מקור זה אינו עובד עם Morphe %1$s: לא ניתן היה לטעון את %2$s. ייתכן שהמחבר שלו צריך לעדכן אותו</string>
     <string name="version_label_local">מקומי</string>
     <string name="add_source">הוסף מקור</string>
     <string name="source_sheet_title">מקורות תיקונים</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">גררו מקורות כדי לקבוע עדיפות. מספרים נמוכים יותר מקבלים עדיפות כאשר שני מקורות כוללים את אותו תיקון</string>
     <string name="sources_page_reloading">טוען מחדש מקורות…</string>
     <string name="source_card_version">גרסה</string>
+    <string name="source_card_refresh_tooltip">בדוק שוב</string>
+    <string name="source_card_refresh_description">בדוק את %1$s שוב</string>
     <string name="source_card_pull_request">בקשת מיזוג</string>
     <string name="source_card_pinned">מעונן</string>
     <string name="source_card_pinned_tip">מעונן בכל הגרסאות</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">הפעל תיקוני טרום-שחרור?</string>
     <string name="source_prerelease_body">גרסאות Pre-release עדיין נמצאות בפיתוח. תיקונים עלולים להיכשל או להשבית את האפליקציה, ותכונות עשויות להשתנות ללא התראה</string>
     <string name="source_prerelease_confirm">הפעל</string>
-    <string name="patch_source_dialog_kind_repository">מרוחק</string>
     <string name="patch_source_dialog_kind_local">מקומי</string>
-    <string name="patch_source_dialog_valid_github">מאגר GitHub</string>
-    <string name="patch_source_dialog_valid_gitlab">מאגר GitLab</string>
-    <string name="patch_source_dialog_valid_codeberg">מאגר Codeberg</string>
-    <string name="patch_source_dialog_valid_json">חבילת תיקון JSON</string>
-    <string name="patch_source_dialog_valid_pr">Pull request #%1$s ב-%2$s. משתמש תמיד בבנייה האחרונה מ-PR זה</string>
     <string name="patch_source_dialog_builtin_note">זהו מקור התיקונים המובנה. לא ניתן לשנות את שמו או את מיקומו. ניתן לעבור בין גרסה יציבה ל-pre-release בכרטיס שלו</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' לא עודכן מכיוון שהגרסה האחרונה שלו אינה חתומה על ידי המפתח שבו השתמש בעבר</string>
@@ -721,30 +721,11 @@
     <string name="sources_signing_key_trust_title">לסמוך על המפתח החדש?</string>
     <string name="sources_signing_key_trusted">מפתח מהימן</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">קובץ מקומי</string>
-    <string name="patch_source_dialog_name_label">שם</string>
-    <string name="patch_source_dialog_name_placeholder">הטלאים המותאמים אישית שלי</string>
-    <string name="patch_source_dialog_repo_url_label">כתובת מקור</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo או example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">מקבל GitHub, GitLab, Codeberg, כתובת URL של .json, או קישור ל-morphe.software/add-source</string>
-    <string name="patch_source_dialog_error_name_required">שם הוא חובה</string>
     <string name="patch_source_dialog_error_invalid_url">הזן כתובת URL תקינה של GitHub, GitLab, Codeberg או .json</string>
-    <string name="patch_source_dialog_error_invalid_file">בחר קובץ .mpp תקני</string>
-    <string name="patch_source_dialog_add_button">הוסף</string>
     <string name="patch_source_dialog_edit_title">ערוך מקור</string>
-    <string name="patch_source_dialog_type_github_repo">מאגר GitHub</string>
-    <string name="patch_source_dialog_type_github_pr">בקשת משיכה של GitHub</string>
-    <string name="patch_source_dialog_type_gitlab_repo">מאגר GitLab</string>
-    <string name="patch_source_dialog_type_codeberg_repo">מאגר Codeberg</string>
-    <string name="patch_source_dialog_type_json_bundle">חבילת תיקון JSON</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">קובץ .mpp או תיקייה</string>
-    <string name="patch_source_dialog_mpp_label">קובץ .mpp</string>
-    <string name="patch_source_dialog_path_placeholder_dev">נתיב אל .mpp או תיקייה</string>
-    <string name="patch_source_dialog_path_placeholder">נתיב אל קובץ .mpp</string>
-    <string name="patch_source_dialog_file_button">קובץ</string>
-    <string name="patch_source_dialog_picker_select_file">בחר קובץ .mpp</string>
     <string name="patch_source_dialog_picker_select_folder">בחר תיקייה (נעשה שימוש בקובץ ה-.mpp החדש ביותר)</string>
-    <string name="patch_source_dialog_folder_hint">בחר תיקייה כדי שתמיד ייטען קובץ ה-.mpp החדש ביותר שבתוכה - שימושי כשמבנים מחדש טלאים</string>
+    <string name="patch_source_dialog_kind_file">קובץ .mpp</string>
+    <string name="patch_source_dialog_priority_down">הזז למטה</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB כבוי</string>
     <string name="device_indicator_checking">בודק…</string>
@@ -1000,10 +981,16 @@
     <string name="settings_runtime_logs_failed_to_save">שמירת היומנים נכשלה</string>
     <string name="settings_runtime_logs_cleared_success">היומנים נוקו במכשיר</string>
     <string name="settings_runtime_logs_nothing_captured">עדיין לא נתפס כלום. הרץ את האפליקציה המטולאת בטלפון, ואז שמור שוב</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">כדי להוריד קבצי pull request, נדרש אסימון גישה אישי (PAT) של GitHub עם היקף public_repo. צור PAT עם היקף public_repo ב-%1$s</string>
-    <string name="settings_github_pat_label">אסימון גישה אישי</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">אסימוני גישה</string>
+    <string name="settings_access_tokens_github_description">למקורות בקשות משיכה, מאגרים פרטיים וגבול קצב גבוה יותר ב-GitHub</string>
+    <string name="settings_access_tokens_gitlab_description">עבור מקורות במאגרי GitLab פרטיים</string>
+    <string name="settings_access_token_create">צור אסימון ב-%1$s</string>
+    <string name="settings_access_token_create_description">פותח את %1$s כאשר טווח ההרשאות %2$s כבר נבחר</string>
+    <string name="settings_access_token_checking">בודק מול %1$s…</string>
+    <string name="settings_access_token_account">מחובר ל-%1$s כ-%2$s</string>
+    <string name="settings_access_token_rejected">%1$s דחה את האסימון הזה. ייתכן שפג תוקפו או שבוטל</string>
+    <string name="settings_access_token_unreachable">לא ניתן היה להגיע ל-%1$s כדי לבדוק את האסימון הזה</string>
     <!-- App Info Dialog -->
     <string name="about_component">שולחן עבודה</string>
     <string name="about_version_patcher">מתקן v%1$s</string>
@@ -1023,6 +1010,9 @@
     <string name="supporters_become">הפוך לתומך</string>
     <string name="people_more">ועוד %1$s אנשים</string>
     <string name="people_unavailable">לא ניתן היה לטעון את הרשימה</string>
+    <string name="contributor_profile">פרופיל GitHub</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">העדכני ביותר</string>
     <string name="changelog_badge_prerelease">גרסת בטא</string>

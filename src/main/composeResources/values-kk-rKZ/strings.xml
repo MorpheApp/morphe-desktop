@@ -239,6 +239,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Барлық қолданбалар</string>
     <string name="home_filter_your_apps">Сіздің қолданбаларыңыз</string>
+    <string name="home_filter_pin_tooltip">Басты бетті осы бетте ашу</string>
+    <string name="home_filter_pinned_tooltip">Басты бет осы бетте ашылады</string>
+    <string name="home_filter_pin_description">Басты бетті %1$s бетінде ашу</string>
     <string name="home_banner_view">Көру</string>
     <string name="home_your_apps_install_ready">Орнатуға дайын</string>
     <string name="home_action_install_to_device">Құрылғыға орнату</string>
@@ -613,6 +616,7 @@
     <string name="source_error_github_pat_required">Pull request дереккөздерін жүктеу үшін GitHub PAT қажет</string>
     <string name="source_error_pr_no_artifact">Pull request үшін ешқандай артефакт табылмады</string>
     <string name="source_error_patcher_incompatible">Бұл дереккөз %1$s патчері үшін жасалған, бірақ Morphe %2$s нұсқасына %3$s патчері кіреді. Оны пайдалану үшін Morphe-ті жаңартыңыз</string>
+    <string name="source_error_bundle_linkage">Бұл дереккөз Morphe %1$s-пен жұмыс істемейді: %2$s жүктелмеді. Оның авторына жаңарту қажет болуы мүмкін</string>
     <string name="version_label_local">Жергілікті</string>
     <string name="add_source">Дереккөз қосу</string>
     <string name="source_sheet_title">Патч дереккөздері</string>
@@ -630,6 +634,8 @@
     <string name="sources_page_priority_hint">Басымдықты орнату үшін дереккөздерді сүйреңіз. Екі дереккөзде бір патч болса, кішірек сандар басымдыққа ие болады</string>
     <string name="sources_page_reloading">Дереккөздер қайта жүктелуде…</string>
     <string name="source_card_version">Нұсқасы</string>
+    <string name="source_card_refresh_tooltip">Қайта тексеру</string>
+    <string name="source_card_refresh_description">%1$s қайта тексеру</string>
     <string name="source_card_pull_request">Pull-запрос</string>
     <string name="source_card_pinned">Бекітілген</string>
     <string name="source_card_pinned_tip">Барлық нұсқаларда бекітілген</string>
@@ -705,13 +711,7 @@
     <string name="source_prerelease_title">Алдын ала шығарылатын патчтарды қосу?</string>
     <string name="source_prerelease_body">Алдын ала шығарылатын нұсқалар әлі де әзірленуде. Патчтар сәтсіз аяқталуы немесе қолданбаны бұзуы мүмкін, ал функциялар ескертусіз өзгеруі мүмкін</string>
     <string name="source_prerelease_confirm">Қосу</string>
-    <string name="patch_source_dialog_kind_repository">Қашықтағы</string>
     <string name="patch_source_dialog_kind_local">Жергілікті</string>
-    <string name="patch_source_dialog_valid_github">GitHub репозиторийі</string>
-    <string name="patch_source_dialog_valid_gitlab">GitLab репозиторийі</string>
-    <string name="patch_source_dialog_valid_codeberg">Codeberg репозиторийі</string>
-    <string name="patch_source_dialog_valid_json">JSON патч жинағы</string>
-    <string name="patch_source_dialog_valid_pr">%2$s сайтындағы %1$s # пул сұранысы. Әрқашан осы PR-дың соңғы нұсқасын қолданады</string>
     <string name="patch_source_dialog_builtin_note">Бұл — кіріктірілген патч дереккөзі. Оның атауы мен орналасқан жерін өзгерту мүмкін емес. Оның карточкасында тұрақты және алдын ала шығарылатын нұсқалардың арасында ауысыруға болады</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' жаңартылмады, себебі оның соңғы нұсқасына бұрынғы кілтпен қол қойылмаған</string>
@@ -721,30 +721,9 @@
     <string name="sources_signing_key_trust_title">Жаңа кілтке сену керек пе?</string>
     <string name="sources_signing_key_trusted">Сенімді кілт</string>
     <!-- Patch Source Dialogs -->
-    <string name="patch_source_dialog_local_file_label">Жергілікті файл</string>
-    <string name="patch_source_dialog_name_label">Аты</string>
-    <string name="patch_source_dialog_name_placeholder">Менің жеке патчтарым</string>
-    <string name="patch_source_dialog_repo_url_label">Дереккөз URL-мекенжайы</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo немесе example.com/patches-bundle.json</string>
-    <string name="patch_source_dialog_repo_hint">GitHub, GitLab, Codeberg, .json URL немесе morphe.software/add-source сілтемесі қолданылады</string>
-    <string name="patch_source_dialog_error_name_required">Атын көрсету қажет</string>
     <string name="patch_source_dialog_error_invalid_url">Дұрыс GitHub, GitLab, Codeberg немесе .json URL-мекенжайын енгізіңіз</string>
-    <string name="patch_source_dialog_error_invalid_file">Дұрыс .mpp файлын таңдаңыз</string>
-    <string name="patch_source_dialog_add_button">Қосу</string>
     <string name="patch_source_dialog_edit_title">Дереккөзді өңдеу</string>
-    <string name="patch_source_dialog_type_github_repo">GitHub репозиторийі</string>
-    <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
-    <string name="patch_source_dialog_type_gitlab_repo">GitLab репозиторийі</string>
-    <string name="patch_source_dialog_type_codeberg_repo">Codeberg репозиторийі</string>
-    <string name="patch_source_dialog_type_json_bundle">JSON патч жинағы</string>
-    <string name="patch_source_dialog_mpp_or_folder_label">.mpp файлы немесе папка</string>
-    <string name="patch_source_dialog_mpp_label">.mpp файлы</string>
-    <string name="patch_source_dialog_path_placeholder_dev">.mpp немесе папкаға жол</string>
-    <string name="patch_source_dialog_path_placeholder">.mpp файлына жол</string>
-    <string name="patch_source_dialog_file_button">Файл</string>
-    <string name="patch_source_dialog_picker_select_file">.mpp файлын таңдаңыз</string>
     <string name="patch_source_dialog_picker_select_folder">Папканы таңдаңыз (ең жаңа .mpp қолданылады)</string>
-    <string name="patch_source_dialog_folder_hint">Ішіндегі ең жаңа .mpp файлын әрқашан жүктеу үшін папканы таңдаңыз - бұл патчтарды қайта құру кезінде ыңғайлы</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB өшірулі</string>
     <string name="device_indicator_checking">Тексерілуде…</string>
@@ -1000,10 +979,16 @@
     <string name="settings_runtime_logs_failed_to_save">Журналдарды сақтау сәтсіз аяқталды</string>
     <string name="settings_runtime_logs_cleared_success">Құрылғыдағы журналдар тазаланды</string>
     <string name="settings_runtime_logs_nothing_captured">Әлі ештеңе тіркелген жоқ. Телефоныңызда патчтелген қолданбаны іске қосып, содан кейін қайта сақтаңыз</string>
-    <!-- Settings - GitHub PAT -->
-    <string name="settings_section_github_pat">GitHub PAT</string>
-    <string name="settings_github_pat_desc">Pull request артефакттарын жүктеу үшін public_repo ауқымы бар GitHub жеке қолжетімділік токені (PAT) қажет. %1$s бетінде public_repo ауқымы бар PAT жасаңыз</string>
-    <string name="settings_github_pat_label">Жеке қолжетімділік токені</string>
+    <!-- Settings - Access Tokens -->
+    <string name="settings_section_access_tokens">Қолжетімділік токендері</string>
+    <string name="settings_access_tokens_github_description">Pull-запрос дереккөздері, жеке репозиторийлер және жоғарырақ GitHub шектеуі үшін</string>
+    <string name="settings_access_tokens_gitlab_description">Жеке GitLab репозиторийлеріндегі дереккөздер үшін</string>
+    <string name="settings_access_token_create">%1$s сайтында токен жасаңыз</string>
+    <string name="settings_access_token_create_description">%1$s сайтына %2$s ауқымы алдын ала таңдалған күйімен öppіледі</string>
+    <string name="settings_access_token_checking">%1$s арқылы тексерілуде…</string>
+    <string name="settings_access_token_account">%1$s жүйесіне %2$s ретінде кірілді</string>
+    <string name="settings_access_token_rejected">%1$s бұл токенді қабылдамады. Ол мерзімі өткен немесе қайтарылған болуы мүмкін</string>
+    <string name="settings_access_token_unreachable">Бұл токенді тексеру үшін %1$s сайтына қосылу мүмкін болмады</string>
     <!-- App Info Dialog -->
     <string name="about_component">Жасөстелікнүкте</string>
     <string name="about_version_patcher">Patcher нұсқасы %1$s</string>
@@ -1023,6 +1008,9 @@
     <string name="supporters_become">Қолдаушы болу</string>
     <string name="people_more">Және тағы %1$s адам</string>
     <string name="people_unavailable">Тізімді жүктеу мүмкін болмады</string>
+    <string name="contributor_profile">GitHub профилі</string>
+    <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
+    <string name="contributor_months">%1$s – %2$s</string>
     <!-- Changelog Dialog -->
     <string name="changelog_badge_latest">Соңғы</string>
     <string name="changelog_badge_prerelease">Релиз алдындағы</string>

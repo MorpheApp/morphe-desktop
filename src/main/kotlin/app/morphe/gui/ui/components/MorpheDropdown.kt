@@ -28,16 +28,23 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -64,6 +71,7 @@ import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.gui.ui.theme.panelFill
 import app.morphe.morphe_desktop.generated.resources.*
+import kotlinx.coroutines.flow.drop
 import org.jetbrains.compose.resources.stringResource
 
 /** One entry in a [MorpheDropdown]. */
@@ -170,6 +178,27 @@ fun MorpheEditableDropdown(
 
     var typedText by remember { mutableStateOf<String?>(null) }
     val activeText = typedText ?: if (isPreset) "" else value
+    val textState = rememberTextFieldState()
+    val targetText = if (isFocused) activeText else ""
+    val currentIsFocused by rememberUpdatedState(isFocused)
+    val currentActiveText by rememberUpdatedState(activeText)
+    val currentOnValueChange by rememberUpdatedState(onValueChange)
+
+    LaunchedEffect(targetText) {
+        if (textState.text.toString() != targetText) {
+            textState.setTextAndPlaceCursorAtEnd(targetText)
+        }
+    }
+    LaunchedEffect(textState) {
+        snapshotFlow { textState.text.toString() }
+            .drop(1)
+            .collect { newText ->
+                if (currentIsFocused && newText != currentActiveText) {
+                    typedText = newText
+                    currentOnValueChange(newText)
+                }
+            }
+    }
 
     val fieldBorder by animateColorAsState(
         when {
@@ -214,12 +243,8 @@ fun MorpheEditableDropdown(
                 }
 
                 BasicTextField(
-                    value = if (isFocused) activeText else "",
-                    onValueChange = { newText ->
-                        typedText = newText
-                        onValueChange(newText)
-                    },
-                    singleLine = true,
+                    state = textState,
+                    lineLimits = TextFieldLineLimits.SingleLine,
                     enabled = enabled,
                     textStyle = MorpheTheme.typography.bodySmall.copy(
                         color = if (isFocused) MaterialTheme.colorScheme.onSurface else Color.Transparent,
@@ -234,9 +259,9 @@ fun MorpheEditableDropdown(
                                 typedText = null
                             }
                         },
-                    decorationBox = { innerTextField ->
+                    decorator = { innerTextField ->
                         if (isFocused) {
-                            if (activeText.isEmpty() && placeholder.isNotEmpty()) {
+                            if (textState.text.isEmpty() && placeholder.isNotEmpty()) {
                                 Text(
                                     text = placeholder,
                                     style = MorpheTheme.typography.bodySmall,
@@ -304,7 +329,8 @@ internal fun DropdownMenuPopup(
     val accents = MorpheTheme.colors
     val corner = MorpheTheme.shapes.medium
     val density = LocalDensity.current
-    var query by remember { mutableStateOf("") }
+    val queryState = rememberTextFieldState()
+    val query = queryState.text.toString()
     val listScroll = rememberScrollState()
 
     val shown = if (searchable && query.isNotBlank()) items.filter { it.label.contains(query.trim(), ignoreCase = true) } else items
@@ -322,7 +348,7 @@ internal fun DropdownMenuPopup(
             modifier = Modifier.width(with(density) { triggerWidth.toDp() }),
         ) {
             Column {
-                if (searchable) SearchField(query, accents.primary) { query = it }
+                if (searchable) SearchField(queryState, accents.primary)
                 Box(Modifier.heightIn(max = maxHeight)) {
                     Column(Modifier.verticalScroll(listScroll).padding(vertical = 4.dp)) {
                         if (shown.isEmpty()) {
@@ -418,18 +444,17 @@ internal fun DropdownMenuPopup(
 }
 
 @Composable
-private fun SearchField(query: String, accent: Color, onChange: (String) -> Unit) {
+private fun SearchField(state: TextFieldState, accent: Color) {
     Row(
         Modifier.fillMaxWidth().border(1.dp, accent.copy(alpha = 0.15f)).padding(horizontal = 10.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(MorpheIcons.Search, contentDescription = null, tint = accent.copy(alpha = 0.6f), modifier = Modifier.size(13.dp))
         Box(Modifier.weight(1f).padding(start = 6.dp), contentAlignment = Alignment.CenterStart) {
-            if (query.isEmpty()) Text(stringResource(Res.string.dropdown_search_placeholder), style = MorpheTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f))
+            if (state.text.isEmpty()) Text(stringResource(Res.string.dropdown_search_placeholder), style = MorpheTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f))
             BasicTextField(
-                value = query,
-                onValueChange = onChange,
-                singleLine = true,
+                state = state,
+                lineLimits = TextFieldLineLimits.SingleLine,
                 textStyle = MorpheTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurface),
                 cursorBrush = SolidColor(accent),
                 modifier = Modifier.fillMaxWidth(),

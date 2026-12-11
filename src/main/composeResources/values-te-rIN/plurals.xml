@@ -4,4 +4,5 @@
         <item quantity="one">%2$s లో %1$d లైన్ సేవ్ అయ్యింది </item>
         <item quantity="other">%2$s లో %1$d లైన్లు సేవ్ అయ్యాయి</item>
     </plurals>
+    <!-- Commits of a contributor in the period shown, the number already formatted -->
 </resources>
