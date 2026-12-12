@@ -94,7 +94,7 @@ private sealed interface StepPart {
 /** How far through its parts the step is, 0 for a step not made of any. */
 private fun PatchStep.fraction(appliedPatches: Int, totalPatches: Int, taskFractions: Map<PatcherTask, Float>): Float {
     val parts = parts ?: return 0f
-    return parts.entries.fold(0f) { sum, (part, share) ->
+    return parts.entries.fold(0f) { sum, [part, share] ->
         sum + share * when (part) {
             StepPart.Patches -> if (totalPatches > 0) appliedPatches.toFloat() / totalPatches else 0f
             is StepPart.Task -> taskFractions[part.task] ?: 0f

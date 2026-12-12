@@ -204,26 +204,26 @@ class BatchPatchCoordinator(
     /** Reopens a previously kept [savedQueue] into preflight if no run is currently open. */
     fun openSavedQueue(isSimpleMode: Boolean) {
         if (_state.value != null) return
-        val saved = _savedQueue.value ?: return
-        if (saved.targets.isEmpty()) return
+        (val targets, val excluded, val policy) = _savedQueue.value ?: return
+        if (targets.isEmpty()) return
         planJob?.cancel()
 
         _state.value = BatchRunState(
-            items = saved.targets.map { BatchPatchItem(target = it, appName = it.packageName) },
+            items = targets.map { BatchPatchItem(target = it, appName = it.packageName) },
             phase = BatchPhase.PLANNING,
-            policy = saved.policy,
-            planningProgress = BatchPlanningProgress(BatchPlanningStage.RESOLVING, 0, saved.targets.size),
+            policy = policy,
+            planningProgress = BatchPlanningProgress(BatchPlanningStage.RESOLVING, 0, targets.size),
             kept = true,
         )
 
         planJob = scope.launch {
-            val resolved = resolver.resolve(saved.targets, isSimpleMode).map { item ->
-                if (item.id in saved.excluded) item.excluded() else item
+            val resolved = resolver.resolve(targets, isSimpleMode).map { item ->
+                if (item.id in excluded) item.excluded() else item
             }
             _state.value = BatchRunState(
                 items = resolved,
                 phase = BatchPhase.PREFLIGHT,
-                policy = saved.policy,
+                policy = policy,
                 kept = true,
             )
             syncSavedQueue()
@@ -287,11 +287,11 @@ class BatchPatchCoordinator(
                     val latest = _state.value?.takeIf { it.phase == BatchPhase.PREFLIGHT } ?: return@launch
                     val existingById = latest.items.associateBy { it.id }
                     val latestFileByPkg = linkedMapOf<String, File>()
-                    inspectedPairs.forEach { (pkg, file) -> latestFileByPkg[pkg] = file }
+                    inspectedPairs.forEach { [pkg, file] -> latestFileByPkg[pkg] = file }
 
                     val updatedExisting = mutableMapOf<String, BatchPatchItem>()
                     val newTargets = mutableListOf<BatchTarget>()
-                    for ((pkg, file) in latestFileByPkg) {
+                    for ([pkg, file] in latestFileByPkg) {
                         val existing = existingById[pkg]
                         if (existing != null) {
                             val reattached = resolver.reattach(existing, file, isSimpleMode, preInspected = inspectedByPath)
@@ -380,7 +380,7 @@ class BatchPatchCoordinator(
             }
 
             val incomingTargets = inspectedPairs
-                .associate { (pkg, file) -> pkg to BatchTarget(pkg, file.absolutePath) }
+                .associate { [pkg, file] -> pkg to BatchTarget(pkg, file.absolutePath) }
                 .values.toList()
             val mergedById = linkedMapOf<String, BatchTarget>()
             baseTargets.forEach { mergedById[it.id] = it }
@@ -552,8 +552,8 @@ class BatchPatchCoordinator(
 
     /** Re-queues all unfinished (failed, cancelled, or skipped) items back into preflight. */
     fun retryUnfinished(isSimpleMode: Boolean) {
-        val current = _state.value?.takeIf { it.phase == BatchPhase.FINISHED } ?: return
-        val remaining = current.items.filter { it.state != BatchItemState.SUCCEEDED }
+        (val items, val policy) = _state.value?.takeIf { it.phase == BatchPhase.FINISHED } ?: return
+        val remaining = items.filter { it.state != BatchItemState.SUCCEEDED }
         if (remaining.isEmpty()) return
 
         planJob?.cancel()
@@ -561,7 +561,7 @@ class BatchPatchCoordinator(
             _state.value = BatchRunState(
                 items = remaining,
                 phase = BatchPhase.PLANNING,
-                policy = current.policy,
+                policy = policy,
                 kept = false,
             )
             val resolved = remaining.map { item ->
@@ -582,7 +582,7 @@ class BatchPatchCoordinator(
             _state.value = BatchRunState(
                 items = resolved,
                 phase = BatchPhase.PREFLIGHT,
-                policy = current.policy,
+                policy = policy,
                 kept = false,
             )
             syncSavedQueue()
@@ -670,10 +670,10 @@ class BatchPatchCoordinator(
 
     /** Installs or mounts a single succeeded item over ADB. */
     fun installItem(packageName: String) {
-        val current = _state.value ?: return
-        if (current.phase != BatchPhase.FINISHED || current.isInstallingBatch) return
-        val item = current.items.firstOrNull { it.id == packageName } ?: return
-        if (item.state != BatchItemState.SUCCEEDED || item.outputApkPath.isNullOrBlank()) return
+        (val phase, val isInstallingBatch, val items) = _state.value ?: return
+        if (phase != BatchPhase.FINISHED || isInstallingBatch) return
+        (val state, val outputApkPath) = items.firstOrNull { it.id == packageName } ?: return
+        if (state != BatchItemState.SUCCEEDED || outputApkPath.isNullOrBlank()) return
         launchInstallQueue(listOf(packageName))
     }
 
@@ -699,11 +699,11 @@ class BatchPatchCoordinator(
         }
 
         val stripStatus = computeStripLibsStatus(apkSource.architectures, engineCfg.keepArchitectures)
-        val sourcesSnapshot = activeBundles.map { bundle ->
+        val sourcesSnapshot = activeBundles.map { (val sourceId, val sourceName, val version, val patchFile) ->
             PatchedAppRecord.PatchedSourceSnapshot(
-                sourceId = bundle.sourceId,
-                sourceName = bundle.sourceName,
-                version = bundle.version ?: ApkOutputNaming.extractPatchesVersion(bundle.patchFile.name) ?: "unknown",
+                sourceId = sourceId,
+                sourceName = sourceName,
+                version = version ?: ApkOutputNaming.extractPatchesVersion(patchFile.name) ?: "unknown",
             )
         }
 
@@ -738,7 +738,7 @@ class BatchPatchCoordinator(
             ),
         )
 
-        val (initialUiState, cpuSampler, ioSampler) = buildInitialPatchingState(
+        val [initialUiState, cpuSampler, ioSampler] = buildInitialPatchingState(
             patchConfig = patchConfig,
             item = item,
             locale = locale,
@@ -820,7 +820,7 @@ class BatchPatchCoordinator(
                 ?: firstFailedPatch?.let { getString(Res.string.patching_error_failed_patches, it) }
                 ?: getString(Res.string.error_patching_unknown)
             val detail = engineResult.failureDetail
-                ?: engineResult.failedPatches.joinToString("\n\n") { "${it.name}: ${it.error}" }.ifBlank { null }
+                ?: engineResult.failedPatches.joinToString("\n\n") { (val name, val error) -> "$name: $error" }.ifBlank { null }
                 ?: shortReason
             updateItemAt(index) {
                 it.copy(
@@ -849,8 +849,8 @@ class BatchPatchCoordinator(
         val ramFreeInfo = "${formatFileSize(osBean.freeMemorySize, locale)} / ${formatFileSize(osBean.totalMemorySize, locale)}"
         val activeBundles = item.activeBundles.ifEmpty { item.bundles }
         val sourcesName = activeBundles.joinToString(", ") { PatchSourceNaming.sanitize(it.sourceName) }
-        val sourcesVersion = activeBundles.joinToString(", ") {
-            it.version ?: ApkOutputNaming.extractPatchesVersion(it.patchFile.name) ?: "?"
+        val sourcesVersion = activeBundles.joinToString(", ") { (val version, val patchFile) ->
+            version ?: ApkOutputNaming.extractPatchesVersion(patchFile.name) ?: "?"
         }
         val nativeLibs = if (patchConfig.architecturesToKeep.isNotEmpty()) {
             getString(Res.string.patching_banner_native_libs_kept)
@@ -939,11 +939,11 @@ class BatchPatchCoordinator(
                 bundle to patches
             }
             val declaredTypes = bundlePatches
-                .flatMap { (_, patches) -> patches }
-                .associate { patch -> patch.name to patch.options.associate { it.key to it.valueType } }
+                .flatMap { [_, patches] -> patches }
+                .associate { (val name, val options) -> name to options.associate { (val key, val valueType) -> key to valueType } }
             val groupedOptions = groupFlatOptionsToJson(item.patchOptionValues, declaredTypes)
 
-            for ((bundle, patches) in bundlePatches) {
+            for ([bundle, patches] in bundlePatches) {
                 val selectedIds = item.selectedByBundle[bundle.sourceName].orEmpty()
                 val enabled = patches.filter { it.uniqueId in selectedIds }.mapTo(mutableSetOf()) { it.name }
                 val disabled = patches.filterNot { it.uniqueId in selectedIds }.mapTo(mutableSetOf()) { it.name }

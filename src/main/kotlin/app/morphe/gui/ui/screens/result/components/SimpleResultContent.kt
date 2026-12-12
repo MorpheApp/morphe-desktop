@@ -43,7 +43,7 @@ internal fun SimpleResultContent(
     modifier: Modifier = Modifier,
 ) {
     val outputFile = remember(outputPath) { File(outputPath) }
-    val monitorState by DeviceMonitor.state.collectAsState()
+    (val devices, val selectedDevice, val isAdbAvailable) = DeviceMonitor.state.collectAsState().value
     val adbPreference = LocalAdbPreference.current
     val isAdbDisabledByUser = !adbPreference.enabled
     var isInstalling by remember { mutableStateOf(false) }
@@ -66,15 +66,16 @@ internal fun SimpleResultContent(
                 apkPath = outputPath,
                 deviceId = deviceId,
             )
-            result.fold(
-                onSuccess = {
+            result
+                .onSuccess {
                     installSuccess = true
-                    PatchedAppStore.shared.getAll()
+                    val record = PatchedAppStore.shared.getAll()
                         .firstOrNull { it.outputApkPath == outputPath }
-                        ?.let { adbManager.routeLinksAfterInstall(deviceId, it, engineConfigRepository.loadConfig()) }
-                },
-                onFailure = { installError = (it as? AdbException)?.getUserMessage() ?: it.message }
-            )
+                    if (record != null) {
+                        adbManager.routeLinksAfterInstall(deviceId, record, engineConfigRepository.loadConfig())
+                    }
+                }
+                .onFailure { installError = (it as? AdbException)?.getUserMessage() ?: it.message }
             isInstalling = false
         }
     }
@@ -89,16 +90,16 @@ internal fun SimpleResultContent(
         autoInstallEnabled,
         autoInstallTriggered,
         adbPreference.enabled,
-        monitorState.isAdbAvailable,
-        monitorState.selectedDevice?.id,
-        monitorState.selectedDevice?.isReady,
-        monitorState.devices,
+        isAdbAvailable,
+        selectedDevice?.id,
+        selectedDevice?.isReady,
+        devices,
     ) {
         if (!configLoaded || !autoInstallEnabled || autoInstallTriggered) return@LaunchedEffect
-        if (!adbPreference.enabled || monitorState.isAdbAvailable != true) return@LaunchedEffect
+        if (!adbPreference.enabled || isAdbAvailable != true) return@LaunchedEffect
         if (isInstalling || installSuccess) return@LaunchedEffect
-        val device = monitorState.selectedDevice?.takeIf { it.isReady }
-            ?: monitorState.devices.firstOrNull { it.isReady }
+        val device = selectedDevice?.takeIf { it.isReady }
+            ?: devices.firstOrNull { it.isReady }
             ?: return@LaunchedEffect
         autoInstallTriggered = true
         installOnDevice(device.id)
@@ -138,11 +139,10 @@ internal fun SimpleResultContent(
                         .fillMaxWidth(),
                     onClick = { adbPreference.onChange(true) }
                 )
-            } else if (monitorState.isAdbAvailable == true) {
+            } else if (isAdbAvailable == true) {
                 Spacer(modifier = Modifier.height(12.dp))
 
-                val readyDevices = monitorState.devices.filter { it.isReady }
-                val selectedDevice = monitorState.selectedDevice
+                val readyDevices = devices.filter { it.isReady }
 
                 when {
                     installSuccess -> {

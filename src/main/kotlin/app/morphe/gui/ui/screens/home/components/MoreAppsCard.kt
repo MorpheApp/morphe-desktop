@@ -39,7 +39,7 @@ internal fun MoreAppsCard(
     modifier: Modifier = Modifier,
     fill: MorpheFill? = LocalCardFills.current.globalFill,
 ) {
-    val cardColors = appCardColors()
+    (val title, val subtitle, val isMonochrome) = appCardColors()
 
     AppCard(
         modifier = modifier.fillMaxWidth(),
@@ -56,7 +56,7 @@ internal fun MoreAppsCard(
             MorpheAppAvatar(
                 name = stringResource(Res.string.home_more_apps_title),
                 size = MorpheAvatarSize.ROW,
-                onGradient = !cardColors.isMonochrome,
+                onGradient = !isMonochrome,
                 vectorIcon = MorpheIcons.Add,
             )
             Spacer(Modifier.width(10.dp))
@@ -64,7 +64,7 @@ internal fun MoreAppsCard(
                 Text(
                     text = stringResource(Res.string.home_more_apps_title),
                     style = MorpheTheme.typography.titleMedium.copy(
-                        color = cardColors.title,
+                        color = title,
                         fontWeight = FontWeight.Bold,
                     ),
                     maxLines = 1,
@@ -72,7 +72,7 @@ internal fun MoreAppsCard(
                 )
                 Text(
                     text = stringResource(Res.string.home_more_apps_subtitle),
-                    style = MorpheTheme.typography.labelSmall.copy(color = cardColors.subtitle),
+                    style = MorpheTheme.typography.labelSmall.copy(color = subtitle),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

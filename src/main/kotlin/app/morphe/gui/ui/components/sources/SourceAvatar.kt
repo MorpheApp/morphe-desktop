@@ -75,7 +75,7 @@ internal fun rememberSourceAvatar(source: PatchSource): SourceAvatarState {
     var state by remember(urls) { mutableStateOf(SourceAvatarState(null, null, 0f)) }
     LaunchedEffect(urls) {
         val bmp = AvatarLoader.loadFirstAvatar(urls, httpClient) ?: return@LaunchedEffect
-        val (hue, sat) = dominantHue(bmp) ?: (null to 0f)
+        val [hue, sat] = dominantHue(bmp) ?: (null to 0f)
         state = SourceAvatarState(bmp, hue, sat)
     }
     return state
@@ -83,13 +83,13 @@ internal fun rememberSourceAvatar(source: PatchSource): SourceAvatarState {
 
 @Composable
 internal fun sourceAccent(source: PatchSource, avatar: SourceAvatarState): Color {
-    val colors = MorpheTheme.colors
+    (val primary, val secondary) = MorpheTheme.colors
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     return when {
-        source.type == PatchSourceType.LOCAL -> colors.secondary
+        source.type == PatchSourceType.LOCAL -> secondary
         avatar.accentHue != null -> hueColor(avatar.accentHue, avatar.accentSaturation, dark)
         avatar.bitmap == null -> hueColor(hashHue(sourceOwner(source) ?: source.name), FALLBACK_SATURATION, dark)
-        else -> colors.primary
+        else -> primary
     }
 }
 
@@ -235,7 +235,7 @@ private fun dominantHue(bitmap: ImageBitmap): Pair<Float, Float>? {
                 val l = hsl[2]
                 if (s >= 0.3f && l in 0.15f..0.9f) {
                     val bucket = (hsl[0] / 20f).toInt() % 18
-                    val (n, sum) = buckets[bucket] ?: (0 to 0f)
+                    val [n, sum] = buckets[bucket] ?: (0 to 0f)
                     buckets[bucket] = (n + 1) to (sum + s)
                 }
             }

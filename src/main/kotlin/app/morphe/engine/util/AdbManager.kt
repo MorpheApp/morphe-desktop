@@ -156,9 +156,9 @@ class AdbManager {
 
             // Daemon is down. Spawn it.
             val process = ProcessBuilder(adb, "start-server")
-                .redirectErrorStream(true)
+                .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                .redirectError(ProcessBuilder.Redirect.DISCARD)
                 .start()
-            process.inputStream.bufferedReader().readText() // drain so the child exits cleanly
             val exitCode = process.waitFor()
             if (exitCode != 0) {
                 return@withContext Result.failure(
@@ -405,8 +405,8 @@ class AdbManager {
                     Logger.info("APK installed successfully")
                     Result.success(Unit)
                 } else {
-                    val errorInfo = parseInstallError(outputStr)
-                    Result.failure(AdbException(errorInfo.technicalMessage, errorInfo.errorCode, errorInfo.formatArgs))
+                    (val technicalMessage, val errorCode, val formatArgs) = parseInstallError(outputStr)
+                    Result.failure(AdbException(technicalMessage, errorCode, formatArgs))
                 }
             } catch (e: Exception) {
                 Logger.error("Error installing APK", e)
@@ -960,9 +960,9 @@ class AdbManager {
 
             try {
                 val crash = ProcessBuilder(adb, "-s", deviceId, "logcat", "-b", "crash", "-c")
-                    .redirectErrorStream(true)
+                    .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                    .redirectError(ProcessBuilder.Redirect.DISCARD)
                     .start()
-                crash.inputStream.bufferedReader().readText()
                 crash.waitFor()
             } catch (_: Exception) {}
 
@@ -1215,8 +1215,9 @@ class AdbManager {
         val adb = findAdb() ?: return@withContext false
         try {
             val process = ProcessBuilder(adb, "-s", deviceId, "pull", remotePath, localFile.absolutePath)
-                .redirectErrorStream(true).start()
-            process.inputStream.readBytes() // drain so the child exits cleanly
+                .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                .redirectError(ProcessBuilder.Redirect.DISCARD)
+                .start()
             process.waitFor() == 0 && localFile.isFile
         } catch (_: Exception) {
             false

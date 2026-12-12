@@ -44,15 +44,17 @@ import org.jetbrains.skia.Image
 fun launchGui(args: Array<String>) {
     Logger.init()
     SelfUpdater.cleanupUpdatesDirAsync()
-    runCatching { WorkspaceManager.reapStaleWorkspaces() }
+    try {
+        WorkspaceManager.reapStaleWorkspaces()
+    } catch (_: Exception) {}
 
     // Initialize native file dialogs before use.
     FileKit.init(appId = "app.morphe.desktop")
 
     // Use native look and feel for Swing fallbacks.
-    runCatching {
+    try {
         UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName())
-    }
+    } catch (_: Exception) {}
 
     // Disk/resource reads run here on the launcher thread, before the UI thread starts composing.
     val initialSimplifiedMode = when {
@@ -84,9 +86,9 @@ fun launchGui(args: Array<String>) {
     // Shutdown hook to kill ADB daemon if Morphe spawned it.
     remember {
         Runtime.getRuntime().addShutdownHook(Thread {
-            runCatching {
+            try {
                 runBlocking { DeviceMonitor.stopMonitoringAndKillIfOwned() }
-            }
+            } catch (_: Exception) {}
         })
     }
 

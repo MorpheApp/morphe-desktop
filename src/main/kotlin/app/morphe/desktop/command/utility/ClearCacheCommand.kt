@@ -73,12 +73,12 @@ internal object ClearCacheCommand : Callable<Int> {
                 buildString {
                     appendLine("Cache status:")
                     categories.forEach { category ->
-                        val stats = CacheManager.getDirectoryStats(category.dir)
-                        totalBytes += stats.bytes
-                        totalFiles += stats.fileCount
+                        (val bytes, val fileCount) = CacheManager.getDirectoryStats(category.dir)
+                        totalBytes += bytes
+                        totalFiles += fileCount
                         appendLine(
-                            "  ${category.label.padEnd(9)} ${formatFileSize(stats.bytes).padStart(9)}" +
-                                "  (${stats.fileCount} file${if (stats.fileCount == 1) "" else "s"})"
+                            "  ${category.label.padEnd(9)} ${formatFileSize(bytes).padStart(9)}" +
+                                "  ($fileCount file${if (fileCount == 1) "" else "s"})"
                         )
                     }
                     append("  ${"Total".padEnd(9)} ${formatFileSize(totalBytes).padStart(9)}  ($totalFiles file${if (totalFiles == 1) "" else "s"})")

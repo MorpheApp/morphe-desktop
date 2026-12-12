@@ -32,7 +32,7 @@ fun optionValueToJson(value: Any?): JsonElement = when (value) {
     is Iterable<*> -> buildJsonArray { value.forEach { add(optionValueToJson(it)) } }
     is Array<*> -> buildJsonArray { value.forEach { add(optionValueToJson(it)) } }
     is Map<*, *> -> buildJsonObject {
-        value.forEach { (k, v) ->
+        value.forEach { [k, v] ->
             require(k is String) {
                 "Map keys must be of type String for serialization, but found: ${k?.let { it::class }}"
             }
@@ -94,13 +94,13 @@ fun resolveFlatPatchOptions(
     val patchOptionTypes: Map<String, Map<String, KType>> = patches
         .filter { it.name != null }
         .associate { patch ->
-            patch.name!! to patch.options.mapValues { (_, opt) -> opt.type }
+            patch.name!! to patch.options.mapValues { [_, opt] -> opt.type }
         }
 
     return enabledPatches.associateWith { patchName ->
         flatOptions.filterKeys { it.startsWith("$patchName.") }
             .mapKeys { it.key.removePrefix("$patchName.") }
-            .map { (optKey, strValue) ->
+            .map { [optKey, strValue] ->
                 val kType = patchOptionTypes[patchName]?.get(optKey)
                 val coerced = if (kType != null) {
                     coerceOptionValue(kType, strValue) ?: strValue
@@ -120,7 +120,7 @@ fun groupFlatOptionsToJson(
     declaredTypes: Map<String, Map<String, KType?>> = emptyMap(),
 ): Map<String, Map<String, JsonElement>> {
     val grouped = mutableMapOf<String, MutableMap<String, JsonElement>>()
-    for ((compoundKey, value) in flatOptions) {
+    for ([compoundKey, value] in flatOptions) {
         val dotIdx = compoundKey.indexOf('.')
         if (dotIdx <= 0) continue
         val patchName = compoundKey.substring(0, dotIdx)

@@ -128,7 +128,7 @@ class PatchRepository(
     ): Result<Release?> =
         withContext(Dispatchers.IO) {
             val cached = cachedManifests[prerelease]
-                ?.takeIf { (fetchedAt, _) -> !forceRefresh && System.currentTimeMillis() - fetchedAt < CACHE_TTL_MS }
+                ?.takeIf { [fetchedAt, _] -> !forceRefresh && System.currentTimeMillis() - fetchedAt < CACHE_TTL_MS }
                 ?.second
             val failedAt = failedManifests[prerelease]
                 ?.takeIf { !forceRefresh && remoteSource !is JsonPatchSource && System.currentTimeMillis() - it < MANIFEST_FAILURE_TTL_MS }

@@ -84,7 +84,7 @@ fun ResultScreenContent(outputPath: String, isMount: Boolean = false) {
     val engineConfigRepository: EngineConfigRepository = koinInject()
 
     // ADB state from DeviceMonitor
-    val monitorState by DeviceMonitor.state.collectAsState()
+    (val devices, val selectedDevice, val isAdbAvailable) = DeviceMonitor.state.collectAsState().value
     val adbPreference = LocalAdbPreference.current
     val isAdbDisabledByUser = !adbPreference.enabled
     val installState = remember { AsyncActionState() }
@@ -98,11 +98,10 @@ fun ResultScreenContent(outputPath: String, isMount: Boolean = false) {
             runCatching { ApkInspector.inspect(outputFile)?.packageName }.getOrNull()
         }
     }
-    LaunchedEffect(monitorState.selectedDevice?.id, monitorState.selectedDevice?.isReady, outputPackage) {
-        val device = monitorState.selectedDevice
+    LaunchedEffect(selectedDevice?.id, selectedDevice?.isReady, outputPackage) {
         val pkg = outputPackage
-        alreadyInstalled = device != null && device.isReady && pkg != null &&
-            adbManager.listInstalledPackages(device.id).getOrNull()?.contains(pkg) == true
+        alreadyInstalled = selectedDevice != null && selectedDevice.isReady && pkg != null &&
+            adbManager.listInstalledPackages(selectedDevice.id).getOrNull()?.contains(pkg) == true
     }
 
     // Link-handling state loaded from the patched app recall record.
@@ -134,7 +133,7 @@ fun ResultScreenContent(outputPath: String, isMount: Boolean = false) {
     var autoInstallTriggered by rememberSaveable(outputPath) { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        val (config, scratchExists, scratchSize) = withContext(Dispatchers.IO) {
+        val [config, scratchExists, scratchSize] = withContext(Dispatchers.IO) {
             val cfg = engineConfigRepository.loadConfig()
             val exists = WorkspaceManager.hasScratchFiles()
             val size = if (exists) WorkspaceManager.getScratchSize() else 0L
@@ -159,7 +158,7 @@ fun ResultScreenContent(outputPath: String, isMount: Boolean = false) {
     }
 
     fun installViaAdb() {
-        val device = monitorState.selectedDevice ?: return
+        val device = selectedDevice ?: return
         scope.launch {
             installState.isRunning = true
             installState.error = null
@@ -186,7 +185,7 @@ fun ResultScreenContent(outputPath: String, isMount: Boolean = false) {
     }
 
     fun mountViaAdb() {
-        val device = monitorState.selectedDevice ?: return
+        val device = selectedDevice ?: return
         scope.launch {
             installState.isRunning = true
             installState.error = null
@@ -222,7 +221,7 @@ fun ResultScreenContent(outputPath: String, isMount: Boolean = false) {
     }
 
     fun unmountViaAdb() {
-        val device = monitorState.selectedDevice ?: return
+        val device = selectedDevice ?: return
         val pkg = outputPackage ?: return
         scope.launch {
             isUnmounting = true
@@ -249,7 +248,7 @@ fun ResultScreenContent(outputPath: String, isMount: Boolean = false) {
     }
 
     fun applyLinkHandling(enable: Boolean) {
-        val device = monitorState.selectedDevice ?: return
+        val device = selectedDevice ?: return
         val patched = outputPackage ?: return
         scope.launch {
             linkState.isRunning = true
@@ -284,14 +283,14 @@ fun ResultScreenContent(outputPath: String, isMount: Boolean = false) {
         autoInstallEnabled,
         autoInstallTriggered,
         adbPreference.enabled,
-        monitorState.selectedDevice?.id,
-        monitorState.selectedDevice?.isReady,
+        selectedDevice?.id,
+        selectedDevice?.isReady,
         outputPackage,
         isMount,
     ) {
         if (!configLoaded || !autoInstallEnabled || autoInstallTriggered) return@LaunchedEffect
         if (!adbPreference.enabled) return@LaunchedEffect
-        if (monitorState.selectedDevice?.isReady != true) return@LaunchedEffect
+        if (selectedDevice?.isReady != true) return@LaunchedEffect
         if (isMount && outputPackage == null) return@LaunchedEffect
         if (installState.isRunning || installState.isSuccess) return@LaunchedEffect
         autoInstallTriggered = true
@@ -340,10 +339,10 @@ fun ResultScreenContent(outputPath: String, isMount: Boolean = false) {
                         borderColor = borderColor,
                         onEnableClick = { adbPreference.onChange(true) }
                     )
-                } else if (monitorState.isAdbAvailable == true) {
+                } else if (isAdbAvailable == true) {
                     AdbInstallSection(
-                        devices = monitorState.devices,
-                        selectedDevice = monitorState.selectedDevice,
+                        devices = devices,
+                        selectedDevice = selectedDevice,
                         alreadyInstalled = alreadyInstalled,
                         isInstalling = installState.isRunning,
                         installProgress = installState.progress,
@@ -364,7 +363,7 @@ fun ResultScreenContent(outputPath: String, isMount: Boolean = false) {
                     )
 
                     // Link handling is only available once installed on a ready device.
-                    val device = monitorState.selectedDevice
+                    val device = selectedDevice
                     if (outputPackage != null && device?.isReady == true && (installState.isSuccess || alreadyInstalled)) {
                         LinkHandlingSection(
                             stockPackage = stockPackage?.takeIf { it != outputPackage },
@@ -403,7 +402,7 @@ fun ResultScreenContent(outputPath: String, isMount: Boolean = false) {
                 }
 
                 // Shown when ADB is enabled in settings but no ADB binary is available.
-                if (!isAdbDisabledByUser && monitorState.isAdbAvailable == false) {
+                if (!isAdbDisabledByUser && isAdbAvailable == false) {
                     Text(
                         text = stringResource(Res.string.result_adb_not_found_hint),
                         style = MorpheTheme.typography.labelSmall,

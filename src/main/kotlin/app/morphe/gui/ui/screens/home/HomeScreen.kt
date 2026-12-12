@@ -309,7 +309,7 @@ fun HomeScreenContent(
                         viewModel.resolvePatchFilesFor(record, overrides, chosenSource) { name, pct ->
                             patchPrepProgress = name to pct
                         }
-                            .onSuccess { (files, names) ->
+                            .onSuccess { [files, names] ->
                                 detailRecord = null
                                 if (isSimple) {
                                     val config = viewModel.createSimpleRepatchConfig(record, apkPath, files.map { File(it) }, chosenSource)
@@ -333,10 +333,10 @@ fun HomeScreenContent(
             onForget = { onForget(record.packageName) },
             onOpenFolder = {
                 coroutineScope.launch(Dispatchers.IO) {
-                    runCatching {
+                    try {
                         val parent = File(record.outputApkPath).parentFile
                         if (parent != null && parent.exists()) Desktop.getDesktop().open(parent)
-                    }
+                    } catch (_: Exception) {}
                 }
             },
             onInstall = { viewModel.installPatchedApp(record.packageName) },
@@ -368,10 +368,10 @@ fun HomeScreenContent(
             val patchSourcesForSelectedApk: List<String> = uiState.apkInfo?.let { info ->
                 val snapshot = resolvedSnapshot ?: return@let null
                 snapshot.patchesBySource.entries
-                    .filter { (_, patches) ->
+                    .filter { [_, patches] ->
                         patches.any { p -> p.compatiblePackages.any { it.name == info.packageName } }
                     }
-                    .mapNotNull { (sourceId, _) ->
+                    .mapNotNull { [sourceId, _] ->
                         allSources.firstOrNull { it.id == sourceId }?.name
                     }
             } ?: emptyList()
@@ -399,15 +399,15 @@ fun HomeScreenContent(
                 }
                 val app = SupportedAppCatalog.extractSupportedAppsFromMetadata(relevantPatches)
                     .firstOrNull { it.packageName == apk.packageName }
-                val resolution = if (app != null) {
+                (val status, val suggestedVersion, val requiredBuildCodes) = if (app != null) {
                     resolveVersionStatus(apk.versionName, app, apk.versionCode)
                 } else {
                     VersionResolution(VersionStatus.UNKNOWN, null)
                 }
                 apk.copy(
-                    versionStatus = resolution.status,
-                    suggestedVersion = resolution.suggestedVersion,
-                    requiredBuildCodes = resolution.requiredBuildCodes,
+                    versionStatus = status,
+                    suggestedVersion = suggestedVersion,
+                    requiredBuildCodes = requiredBuildCodes,
                     isUnsupportedApp = app == null,
                     formFactor = app?.formFactor ?: apk.formFactor,
                 )
@@ -472,9 +472,9 @@ fun HomeScreenContent(
             val sourceNamesByPackage: Map<String, List<String>> = if (resolvedSnapshot == null) {
                 emptyMap()
             } else {
-                val sourceIdToName = allSources.associate { it.id to it.name }
+                val sourceIdToName = allSources.associate { (val id, val name) -> id to name }
                 val accum = mutableMapOf<String, MutableList<String>>()
-                resolvedSnapshot.patchesBySource.forEach { (sourceId, patches) ->
+                resolvedSnapshot.patchesBySource.forEach { [sourceId, patches] ->
                     val name = sourceIdToName[sourceId] ?: return@forEach
                     val packages = patches.flatMap { it.compatiblePackages.map { p -> p.name } }
                         .filter { it.isNotBlank() }

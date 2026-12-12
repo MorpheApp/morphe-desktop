@@ -90,7 +90,7 @@ fun Option<*>.toPatchOption(): PatchOption {
         else -> null
     }
     val recommendedSize = when (this) {
-        is ImageOption -> this.recommendedSize?.let { ImageSize(it.width, it.height) }
+        is ImageOption -> this.recommendedSize?.let { (val width, val height) -> ImageSize(width, height) }
         else -> null
     }
     val sliderBounds = when (this) {

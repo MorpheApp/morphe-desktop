@@ -98,7 +98,7 @@ fun MorpheChannelSwitch(
             listOf(
                 Triple(false, Res.string.version_label_stable, stableCount),
                 Triple(true, Res.string.version_label_prerelease, preReleaseCount),
-            ).forEach { (pre, label, count) ->
+            ).forEach { [pre, label, count] ->
                 val selected = preRelease == pre
                 val hover = remember { MutableInteractionSource() }
                 val hovered by hover.collectIsHoveredAsState()

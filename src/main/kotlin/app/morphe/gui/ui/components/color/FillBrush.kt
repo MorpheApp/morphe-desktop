@@ -22,7 +22,7 @@ fun MorpheFill.toBrush(size: Size): Brush? = when (this) {
     is MorpheFill.Accent -> null
     is MorpheFill.Gradient -> {
         val ordered = stops.sortedBy { it.position }
-        val colorStops = ordered.map { it.position.coerceIn(0f, 1f) to Color(it.argb) }.toTypedArray()
+        val colorStops = ordered.map { (val position, val argb) -> position.coerceIn(0f, 1f) to Color(argb) }.toTypedArray()
         when {
             colorStops.isEmpty() -> solidColorBrush(Color.Transparent)
             colorStops.size == 1 -> solidColorBrush(colorStops[0].second)
@@ -36,7 +36,7 @@ fun MorpheFill.toBrush(size: Size): Brush? = when (this) {
                 center = size.center,
             )
             else -> {
-                val (start, end) = linearEndpoints(angleDeg, size)
+                val [start, end] = linearEndpoints(angleDeg, size)
                 Brush.linearGradient(colorStops = colorStops, start = start, end = end)
             }
         }
@@ -56,8 +56,8 @@ private fun rotatedStops(
     val seam = sampleAt(stops, split)
     val rotated = ArrayList<Pair<Float, Color>>(stops.size + 2)
     rotated.add(0f to seam)
-    stops.filter { it.first >= split }.forEach { rotated.add(it.first - split to it.second) }
-    stops.filter { it.first < split }.forEach { rotated.add(it.first + shift to it.second) }
+    stops.filter { it.first >= split }.forEach { [pos, col] -> rotated.add(pos - split to col) }
+    stops.filter { it.first < split }.forEach { [pos, col] -> rotated.add(pos + shift to col) }
     rotated.add(1f to seam)
     return rotated.toTypedArray()
 }
@@ -66,8 +66,8 @@ private fun sampleAt(stops: Array<Pair<Float, Color>>, at: Float): Color {
     if (at <= stops.first().first) return stops.first().second
     if (at >= stops.last().first) return stops.last().second
     for (i in 0 until stops.size - 1) {
-        val (p0, c0) = stops[i]
-        val (p1, c1) = stops[i + 1]
+        val [p0, c0] = stops[i]
+        val [p1, c1] = stops[i + 1]
         if (at in p0..p1) {
             val f = if (p1 == p0) 0f else (at - p0) / (p1 - p0)
             return lerp(c0, c1, f)

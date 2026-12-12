@@ -113,19 +113,19 @@ internal fun SupportedAppsListPane(
 
     val matching = remember(searchQuery, supportedApps) {
         if (searchQuery.isBlank()) supportedApps
-        else supportedApps.filter {
-            it.displayName.contains(searchQuery, ignoreCase = true) ||
-            it.packageName.contains(searchQuery, ignoreCase = true)
+        else supportedApps.filter { (val packageName, val displayName) ->
+            displayName.contains(searchQuery, ignoreCase = true) ||
+            packageName.contains(searchQuery, ignoreCase = true)
         }
     }
     val installedPackages = remember(deviceAppInfo) {
         deviceAppInfo.filterValues { it.installed }.keys
     }
     val patchedAtByPackage = remember(patchedRecords) {
-        patchedRecords.associate { it.packageName to it.patchedAt }
+        patchedRecords.associate { (val packageName, val patchedAt) -> packageName to patchedAt }
     }
     val inputApkByPackage = remember(patchedRecords) {
-        patchedRecords.associate { it.packageName to File(it.inputApkPath) }
+        patchedRecords.associate { (val packageName, val inputApkPath) -> packageName to File(inputApkPath) }
     }
     val deviceId = DeviceMonitor.state.collectAsState().value.selectedDevice?.takeIf { it.isReady }?.id
     val order = remember(sortMode) { sortMode.comparator() }
@@ -136,9 +136,9 @@ internal fun SupportedAppsListPane(
     }
     val matchingRecords = remember(searchQuery, patchedRecords) {
         if (searchQuery.isBlank()) patchedRecords
-        else patchedRecords.filter {
-            it.displayName.contains(searchQuery, ignoreCase = true) ||
-            it.packageName.contains(searchQuery, ignoreCase = true)
+        else patchedRecords.filter { (val packageName, val displayName) ->
+            displayName.contains(searchQuery, ignoreCase = true) ||
+            packageName.contains(searchQuery, ignoreCase = true)
         }
     }
     val filteredRecords = remember(matchingRecords, order, patchedStates, installedPackages) {
@@ -235,8 +235,8 @@ internal fun SupportedAppsListPane(
                 patchedStates = patchedStates,
                 deviceAppInfo = deviceAppInfo,
                 updateInfoByPackage = updateInfoByPackage,
-                appIconColorByPackage = supportedApps.associate { it.packageName to (it.appIconColor ?: "") }.filterValues { it.isNotEmpty() },
-                formFactorByPackage = supportedApps.mapNotNull { app -> app.formFactor?.let { app.packageName to it } }.toMap(),
+                appIconColorByPackage = supportedApps.associate { (val packageName, val appIconColor) -> packageName to (appIconColor ?: "") }.filterValues { it.isNotEmpty() },
+                formFactorByPackage = supportedApps.mapNotNull { (val packageName, val formFactor) -> formFactor?.let { packageName to it } }.toMap(),
                 onShowDetail = onShowDetail,
                 selectionMode = isSelecting,
                 selectedPackages = selectedPackages,

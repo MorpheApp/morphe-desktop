@@ -37,17 +37,17 @@ internal fun VersionWarningDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val warningContent = resolveVersionWarningContent(
+    (val title, val message, val colorType) = resolveVersionWarningContent(
         versionStatus = versionStatus,
         currentVersion = currentVersion,
         requiredBuildCodes = requiredBuildCodes,
         currentBuildCode = currentBuildCode,
     )
-    val warnColor = warningContent.colorType.toColor()
+    val warnColor = colorType.toColor()
 
     MorpheDialog(
         onDismiss = onDismiss,
-        title = warningContent.title,
+        title = title,
         icon = MorpheIcons.Warning,
         accent = warnColor,
         actions = {
@@ -59,7 +59,7 @@ internal fun VersionWarningDialog(
             )
         },
     ) {
-        MorpheDialogText(warningContent.message)
+        MorpheDialogText(message)
     }
 }
 

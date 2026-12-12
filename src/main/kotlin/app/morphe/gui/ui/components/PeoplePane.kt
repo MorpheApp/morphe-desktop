@@ -283,7 +283,7 @@ fun PeoplePane(
     }
     val shownPlaces = remember { ShownPlaces() }
     SideEffect {
-        shownPlaces.places = persons.orEmpty().withIndex().associate { (place, person) -> person.url to place }
+        shownPlaces.places = persons.orEmpty().withIndex().associate { [place, person] -> person.url to place }
     }
     val periodChange = remember(period) { PeriodChange(shownPlaces.places) }
 
@@ -1007,7 +1007,7 @@ private data class ArrowCardShape(
 
             val x = arrowX.coerceIn(radius + half, size.width - radius - half)
             // The base overlaps the card a little, so no seam shows where the two meet.
-            val (edge, overlap, tip) = if (below) {
+            val [edge, overlap, tip] = if (below) {
                 Triple(0f, 1f, -depth)
             } else {
                 Triple(size.height, size.height - 1f, size.height + depth)
@@ -1260,7 +1260,7 @@ private fun ContributionHeader(
 ) {
     val locale = currentLocale()
     val months = monthRange(contribution.first, contribution.latest, locale)
-        ?.let { (first, latest) ->
+        ?.let { [first, latest] ->
             if (latest == null) first else stringResource(Res.string.contributor_months, first, latest)
         }
     val commits = pluralStringResource(

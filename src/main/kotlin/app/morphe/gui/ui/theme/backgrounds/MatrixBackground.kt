@@ -69,7 +69,7 @@ private val ATLAS_CHARS: List<Char> =
     (RANDOM_GLYPHS + PHRASES.flatMap { it.toList() }).filter { it != ' ' }.distinct()
 
 private val ATLAS_INDEX: Map<Char, Int> =
-    ATLAS_CHARS.withIndex().associate { (index, char) -> char to index }
+    ATLAS_CHARS.withIndex().associate { [index, char] -> char to index }
 
 private val RANDOM_GLYPH_INDICES: IntArray =
     RANDOM_GLYPHS.map { ATLAS_INDEX.getValue(it) }.toIntArray()
@@ -107,7 +107,7 @@ fun MatrixBackground(
 
     val maxAlpha = if (isDarkTheme) 0.85f else 0.5f
 
-    val parallaxState = LocalParallaxState.current
+    (val tiltXState = tiltX, val tiltYState = tiltY) = LocalParallaxState.current
 
     val density = LocalDensity.current
     val glyphPx = with(density) { GLYPH_SIZE.toPx() }
@@ -166,8 +166,8 @@ fun MatrixBackground(
         }
 
         Canvas(modifier = Modifier.fillMaxSize().graphicsLayer()) {
-            val tiltX = if (enableParallax) parallaxState.tiltX.value else 0f
-            val tiltY = if (enableParallax) parallaxState.tiltY.value else 0f
+            val tiltX = if (enableParallax) tiltXState.value else 0f
+            val tiltY = if (enableParallax) tiltYState.value else 0f
             val globalTime = animatedTime.value % CYCLE_MS
             val burst = burstProgress.value
 

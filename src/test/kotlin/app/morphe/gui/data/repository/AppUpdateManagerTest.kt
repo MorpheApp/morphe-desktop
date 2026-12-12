@@ -130,11 +130,11 @@ class AppUpdateManagerTest {
             exitFallback = {},
         )
         failDownloadManager.startUpdate(sampleInfo(), isPatchingProvider = { false }, onExitApplication = {})
-        val downloadFailed = assertIs<AppUpdateState.Failed>(
+        (val message, val staged) = assertIs<AppUpdateState.Failed>(
             awaitState(failDownloadManager) { it is AppUpdateState.Failed }
         )
-        assertNull(downloadFailed.staged)
-        assertTrue(downloadFailed.message.contains("Network unreachable"))
+        assertNull(staged)
+        assertTrue(message.contains("Network unreachable"))
 
         failDownloadManager.clearError()
         assertIs<AppUpdateState.Idle>(failDownloadManager.state.value)

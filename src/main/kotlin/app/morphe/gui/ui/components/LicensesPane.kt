@@ -84,11 +84,13 @@ internal fun LicensesPane(
         if (searchQuery.isBlank()) all
         else {
             val q = searchQuery.trim().lowercase()
-            all.filter { lib ->
-                lib.name.lowercase().contains(q) ||
-                    lib.uniqueId.lowercase().contains(q) ||
-                    (lib.description?.lowercase()?.contains(q) == true) ||
-                    lib.licenses.any { it.name.lowercase().contains(q) || (it.spdxId?.lowercase()?.contains(q) == true) }
+            all.filter { (val uniqueId, val name, val description, val licenses) ->
+                name.lowercase().contains(q) ||
+                    uniqueId.lowercase().contains(q) ||
+                    (description?.lowercase()?.contains(q) == true) ||
+                    licenses.any { (val licenseName = name, val spdxId) ->
+                        licenseName.lowercase().contains(q) || (spdxId?.lowercase()?.contains(q) == true)
+                    }
             }
         }
     }
@@ -433,7 +435,7 @@ private fun EmptyHint(text: String, isError: Boolean) {
 }
 
 /** Morphe project warranty notice text required by GPLv3 §7b. */
-private val MORPHE_NOTICE = """
+private const val MORPHE_NOTICE = """
     Morphe NOTICE
 
     https://github.com/MorpheApp/morphe-desktop

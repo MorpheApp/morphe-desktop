@@ -172,11 +172,11 @@ fun MorpheBadge(
     strikethrough: Boolean = false,
     onGradient: Boolean = false,
 ) {
-    val typography = MorpheTheme.typography
+    (val codeSmall, val titleSmall, val labelSmall) = MorpheTheme.typography
     val baseStyle = when {
-        isCode -> typography.codeSmall
-        size == MorpheBadgeSize.LARGE -> typography.titleSmall.copy(fontWeight = FontWeight.Bold, fontSize = 16.sp)
-        else -> typography.labelSmall
+        isCode -> codeSmall
+        size == MorpheBadgeSize.LARGE -> titleSmall.copy(fontWeight = FontWeight.Bold, fontSize = 16.sp)
+        else -> labelSmall
     }
     val textStyle = if (strikethrough) baseStyle.copy(textDecoration = TextDecoration.LineThrough) else baseStyle
 

@@ -33,7 +33,7 @@ class AccessTokensTest {
         extraHeaders: Map<String, String> = emptyMap(),
     ) {
         responseHeaders.add("Content-Type", contentType)
-        extraHeaders.forEach { (k, v) -> responseHeaders.add(k, v) }
+        extraHeaders.forEach { [k, v] -> responseHeaders.add(k, v) }
         sendResponseHeaders(status, if (requestMethod == "HEAD" || status in 300..399) -1 else body.size.toLong())
         if (requestMethod != "HEAD" && status !in 300..399) {
             responseBody.use { it.write(body) }

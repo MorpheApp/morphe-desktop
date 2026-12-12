@@ -167,9 +167,9 @@ object ChangelogParser {
     ): List<ChangelogEntry> {
         if (installedVersion == null) return entries
         val installedDate = findVersion(entries, installedVersion)?.date
-        return entries.filter { entry ->
-            isNewerVersion(entry.version, installedVersion) &&
-                (installedDate == null || entry.date == null || entry.date >= installedDate)
+        return entries.filter { (val version, val date) ->
+            isNewerVersion(version, installedVersion) &&
+                (installedDate == null || date == null || date >= installedDate)
         }
     }
 
@@ -181,7 +181,7 @@ object ChangelogParser {
         if (appNames.isEmpty()) return false
         val newerEntries = entriesNewerThan(entries, installedVersion)
         return newerEntries.any { entry ->
-            entry.scopedBullets.any { (scope, bullets) ->
+            entry.scopedBullets.any { [scope, bullets] ->
                 val scopeMatches = appNames.any { name ->
                     scope.equals(name, ignoreCase = true) ||
                         scope.startsWith("$name - ", ignoreCase = true)

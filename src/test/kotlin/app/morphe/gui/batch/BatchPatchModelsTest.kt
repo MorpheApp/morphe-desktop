@@ -44,9 +44,9 @@ class BatchPatchModelsTest {
         assertEquals(BatchItemState.EXCLUDED, excluded.state)
         assertEquals(BatchItemState.VERSION_MISMATCH, excluded.restoreState)
 
-        val included = excluded.included()
-        assertEquals(BatchItemState.VERSION_MISMATCH, included.state)
-        assertNull(included.restoreState)
+        (val state, val restoreState) = excluded.included()
+        assertEquals(BatchItemState.VERSION_MISMATCH, state)
+        assertNull(restoreState)
     }
 
     @Test

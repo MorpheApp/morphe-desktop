@@ -98,7 +98,7 @@ val appModule = module {
             params.get(),
             params.get(),
             params.get(),
-            sourceIdsByName = enabledSources.associate { it.name to it.id },
+            sourceIdsByName = enabledSources.associate { (val name, val id) -> name to id },
             enabledSources = enabledSources,
             initialUseMount = params.get(),
         )

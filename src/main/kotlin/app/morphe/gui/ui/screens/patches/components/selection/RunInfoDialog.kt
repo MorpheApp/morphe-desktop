@@ -61,27 +61,27 @@ internal fun RunInfoDialog(info: RunInfo, onDismiss: () -> Unit) {
                 label = stringResource(Res.string.patch_selection_run_info_bundles_group),
                 color = primaryColor,
             ) {
-                info.bundles.forEach { bundle ->
+                info.bundles.forEach { (val name, val version, val fileName) ->
                     RunInfoHeadline(
-                        name = bundle.name,
-                        version = bundle.version?.let { "v${it.removePrefix("v")}" },
+                        name = name,
+                        version = version?.let { "v${it.removePrefix("v")}" },
                         accent = primaryColor,
                     )
-                    RunInfoDetail(bundle.fileName)
+                    RunInfoDetail(fileName)
                 }
                 if (info.bundles.isEmpty()) RunInfoDetail(stringResource(Res.string.patch_selection_run_info_no_bundles))
             }
 
-            info.developerOptions?.let { dev ->
+            info.developerOptions?.let { (val validateFingerprints, val verifyWithSdk, val sdkPath) ->
                 RunInfoGroup(
                     label = stringResource(Res.string.patch_selection_run_info_dev_group),
                     color = primaryColor,
                 ) {
-                    val validateText = if (dev.validateFingerprints) stringResource(Res.string.on) else stringResource(Res.string.off)
+                    val validateText = if (validateFingerprints) stringResource(Res.string.on) else stringResource(Res.string.off)
                     RunInfoDetail(stringResource(Res.string.patch_selection_run_info_validate, validateText))
                     val sdkText = when {
-                        !dev.verifyWithSdk -> stringResource(Res.string.off)
-                        dev.sdkPath != null -> "${stringResource(Res.string.on)} (${dev.sdkPath})"
+                        !verifyWithSdk -> stringResource(Res.string.off)
+                        sdkPath != null -> "${stringResource(Res.string.on)} ($sdkPath)"
                         else -> stringResource(Res.string.on)
                     }
                     RunInfoDetail(stringResource(Res.string.patch_selection_run_info_verify_sdk, sdkText))

@@ -213,7 +213,9 @@ data class BatchRunState(
     val hasOutcome: Boolean get() = phase == BatchPhase.FINISHED && (succeeded > 0 || failed > 0)
     val wasStopped: Boolean get() = items.any { it.state == BatchItemState.CANCELLED }
     val patchedItems: List<BatchPatchItem>
-        get() = items.filter { it.state == BatchItemState.SUCCEEDED && !it.outputApkPath.isNullOrBlank() }
+        get() = items.filter { (val state, val outputApkPath) ->
+            state == BatchItemState.SUCCEEDED && !outputApkPath.isNullOrBlank()
+        }
     val uninstalledPatchedItems: List<BatchPatchItem>
         get() = patchedItems.filter { it.installOutcome != BatchInstallOutcome.INSTALLED }
     val isPending: Boolean get() = phase == BatchPhase.PLANNING || phase == BatchPhase.PREFLIGHT

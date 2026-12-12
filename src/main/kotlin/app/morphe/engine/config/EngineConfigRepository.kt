@@ -157,7 +157,7 @@ internal fun mergeAndSaveJsonObject(
         } else JsonObject(emptyMap())
 
         val mergedMap = existingObj.toMutableMap()
-        newEntries.forEach { (k, v) -> mergedMap[k] = v }
+        newEntries.forEach { [k, v] -> mergedMap[k] = v }
         val mergedJson = json.encodeToString(JsonObject.serializer(), JsonObject(mergedMap))
 
         configFile.parentFile?.mkdirs()

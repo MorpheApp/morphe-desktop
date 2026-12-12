@@ -381,7 +381,7 @@ private fun ItemStatusBadges(item: BatchPatchItem) {
             null -> Unit
         }
 
-        val (stateLabel, stateTone) = when (item.state) {
+        val [stateLabel, stateTone] = when (item.state) {
             BatchItemState.READY -> stringResource(Res.string.status_ready) to MorpheBadgeTone.Success
             BatchItemState.NEEDS_APK -> stringResource(Res.string.batch_patch_state_needs_apk) to MorpheBadgeTone.Warning
             BatchItemState.VERSION_MISMATCH -> stringResource(Res.string.version_status_unsupported) to MorpheBadgeTone.Warning

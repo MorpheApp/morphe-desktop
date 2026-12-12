@@ -142,7 +142,7 @@ internal object ListPatchesCommand : Runnable {
         }
 
         fun IndexedValue<Patch>.buildString() =
-            let { (index, patch) ->
+            let { [index, patch] ->
                 buildString {
                     if (withIndex) appendLine("Index: $index")
 
@@ -166,7 +166,7 @@ internal object ListPatchesCommand : Runnable {
                         if (packages.isNotEmpty()) {
                             appendLine("\nCompatible packages:")
                             append(
-                                packages.joinToString("\n") { (name, formFactor, versions) ->
+                                packages.joinToString("\n") { (val name = packageName, val formFactor, val versions) ->
                                     buildString {
                                         val displayName = name ?: "(universal)"
                                         append("\tPackage name: $displayName")
@@ -209,7 +209,7 @@ internal object ListPatchesCommand : Runnable {
         val patches = PatchBundleLoader.loadFlat(patchesFiles).withIndex().toList()
 
         val filtered = packageName?.let { name ->
-            patches.filter { (_, patch) ->
+            patches.filter { [_, patch] ->
                 patch.isCompatibleWith(
                     packageName = name,
                     includeExperimental = includeExperimental,

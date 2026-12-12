@@ -236,7 +236,7 @@ internal fun AccessTokensSection(
                         enabled = enabled && !anyChecking && hasUnsavedChanges,
                         onClick = {
                             scope.launch {
-                                val turnedDown = forms.entries.firstOrNull { (host, hostForm) ->
+                                val turnedDown = forms.entries.firstOrNull { [host, hostForm] ->
                                     hostForm.verdict { tokens.check(http, host, it) } == TokenCheck.Rejected
                                 }
                                 if (turnedDown != null) shownHost = turnedDown.key
@@ -254,7 +254,7 @@ internal fun AccessTokensSection(
                             onClick = {
                                 scope.launch {
                                     val hostToRemove = shownHost
-                                    store(forms.mapValues { (host, hostForm) -> if (host == hostToRemove) "" else hostForm.saved })
+                                    store(forms.mapValues { [host, hostForm] -> if (host == hostToRemove) "" else hostForm.saved })
                                 }
                             },
                         )

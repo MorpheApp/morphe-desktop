@@ -191,8 +191,21 @@ fun SourcesPage(
                                 onEdit = { editingSource = source },
                                 onRemove = if (source.deletable) ({ removingSource = source }) else null,
                                 onOpenPatches = onOpenPatches?.let { open -> { open(id) } },
-                                onOpenPullRequest = { source.url?.let { runCatching { uriHandler.openUri(it) } } },
-                                onReportIssue = issuesUrl?.let { url -> { runCatching { uriHandler.openUri(url) } } },
+                                onOpenPullRequest = {
+                                    val url = source.url
+                                    if (url != null) {
+                                        try {
+                                            uriHandler.openUri(url)
+                                        } catch (_: Exception) {}
+                                    }
+                                },
+                                onReportIssue = issuesUrl?.let { url ->
+                                    {
+                                        try {
+                                            uriHandler.openUri(url)
+                                        } catch (_: Exception) {}
+                                    }
+                                },
                                 onFollowLatest = { onFollowLatest(source) },
                                 onRetry = onRefresh,
                                 onRefresh = { onRefreshSource(id) },
@@ -232,7 +245,7 @@ fun SourcesPage(
                                                 if (draggingId != id) return@detectDragGestures
                                                 change.consume()
                                                 pointer += amount
-                                                val target = slots.entries.firstOrNull { (otherId, rect) ->
+                                                val target = slots.entries.firstOrNull { [otherId, rect] ->
                                                     otherId != id && otherId in workingOrder && rect.contains(pointer)
                                                 }?.key ?: return@detectDragGestures
                                                 val from = workingOrder.indexOf(id)
@@ -254,9 +267,9 @@ fun SourcesPage(
                                     .zIndex(if (isDragging) 1f else 0f)
                                     .graphicsLayer {
                                         if (isDragging) {
-                                            val slot = slots[id] ?: return@graphicsLayer
-                                            translationX = pointer.x - grab.x - slot.left
-                                            translationY = pointer.y - grab.y - slot.top
+                                            (val left, val top) = slots[id] ?: return@graphicsLayer
+                                            translationX = pointer.x - grab.x - left
+                                            translationY = pointer.y - grab.y - top
                                             scaleX = 1.02f
                                             scaleY = 1.02f
                                             shadowElevation = 24f
@@ -341,12 +354,12 @@ fun SourcesPage(
         }
     }
 
-    removingSource?.let { src ->
+    removingSource?.let { (val id, val name) ->
         MorpheDialog(
             onDismiss = { removingSource = null },
             icon = MorpheIcons.Delete,
             accent = MorpheTheme.colors.danger,
-            title = stringResource(Res.string.source_remove_title, src.name),
+            title = stringResource(Res.string.source_remove_title, name),
             content = { MorpheDialogText(stringResource(Res.string.source_remove_body)) },
             actions = {
                 MorpheDialogActions(
@@ -354,7 +367,7 @@ fun SourcesPage(
                     confirmVariant = MorpheButtonVariant.DANGER,
                     onDismiss = { removingSource = null },
                     onConfirm = {
-                        onRemove(src.id)
+                        onRemove(id)
                         removingSource = null
                     },
                 )
@@ -513,8 +526,8 @@ private fun DeveloperMppExclusionsSection(enabled: Boolean) {
         engineConfigRepository.loadConfig()
     }
 
-    val currentConfig = config ?: return
-    if (!currentConfig.developerOptions) return
+    (val developerOptions, val excludedMppPatterns) = config ?: return
+    if (!developerOptions) return
 
     val scheme = MaterialTheme.colorScheme
     val shape = MorpheTheme.shapes.large
@@ -544,7 +557,7 @@ private fun DeveloperMppExclusionsSection(enabled: Boolean) {
             )
         }
         ExcludedPatternsEditor(
-            patterns = currentConfig.excludedMppPatterns,
+            patterns = excludedMppPatterns,
             onChange = { next -> scope.launch { engineConfigRepository.setExcludedMppPatterns(next) } },
             enabled = enabled,
             modifier = Modifier.weight(0.55f),

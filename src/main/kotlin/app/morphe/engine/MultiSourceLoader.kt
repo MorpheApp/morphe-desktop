@@ -78,7 +78,7 @@ object MultiSourceLoader {
         // Deduplicate identical patches while tracking all contributing sources.
         val allPatches = loaded.flatMap { it.patches }.toSet()
         val patchToSourceIds: Map<Patch, Set<String>> = loaded
-            .flatMap { src -> src.patches.map { it to src.sourceId } }
+            .flatMap { (val sourceId, val patches) -> patches.map { it to sourceId } }
             .groupBy({ it.first }, { it.second })
             .mapValues { it.value.toSet() }
 

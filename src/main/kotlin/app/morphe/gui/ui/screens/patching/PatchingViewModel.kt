@@ -68,8 +68,8 @@ class PatchingSessionTracker {
         isMount: Boolean = false,
         hasAutoNavigated: Boolean = false,
     ) {
-        _state.update { current ->
-            val settled = hasAutoNavigated || (current.runId == runId && current.hasAutoNavigated)
+        _state.update { (val currentRunId = runId, val currentHasAutoNavigated = hasAutoNavigated) ->
+            val settled = hasAutoNavigated || (currentRunId == runId && currentHasAutoNavigated)
             PatchingSessionSnapshot(
                 runId = runId,
                 status = status,
@@ -132,19 +132,19 @@ class PatchingViewModel(
 
     init {
         viewModelScope.launch {
-            uiState.collect { state ->
+            uiState.collect { (val status, val outputPath, val hasAutoNavigated) ->
                 sessionTracker.update(
                     runId = runId,
-                    status = state.status,
-                    outputPath = state.outputPath,
+                    status = status,
+                    outputPath = outputPath,
                     isMount = config.mount,
-                    hasAutoNavigated = state.hasAutoNavigated,
+                    hasAutoNavigated = hasAutoNavigated,
                 )
             }
         }
         viewModelScope.launch {
-            sessionTracker.state.collect { snapshot ->
-                if (snapshot.runId == runId && snapshot.hasAutoNavigated && !_uiState.value.hasAutoNavigated) {
+            sessionTracker.state.collect { (val snapshotRunId = runId, val hasAutoNavigated) ->
+                if (snapshotRunId == runId && hasAutoNavigated && !_uiState.value.hasAutoNavigated) {
                     _uiState.update { it.copy(hasAutoNavigated = true) }
                 }
             }
@@ -189,10 +189,10 @@ class PatchingViewModel(
         patchingJob = viewModelScope.launch {
             isCancelledByUser = false
             var locale = Locale.getDefault()
-            val (preparingState, cpuSampler, ioSampler) = withContext(Dispatchers.IO) {
-                val appConfig = configRepository.loadConfig()
-                allConfiguredSources = appConfig.patchSource
-                val loc = FormatUtils.resolveLocale(appConfig.language)
+            val [preparingState, cpuSampler, ioSampler] = withContext(Dispatchers.IO) {
+                (val language, val patchSource) = configRepository.loadConfig()
+                allConfiguredSources = patchSource
+                val loc = FormatUtils.resolveLocale(language)
                 locale = loc
                 val osName = System.getProperty("os.name") ?: "Unknown OS"
                 val osArch = System.getProperty("os.arch") ?: "Unknown Arch"
@@ -467,9 +467,9 @@ data class PatchingUiState(
 }
 
 internal suspend fun resolveStepFailureMessage(result: PatchEngine.Result): String? {
-    return result.stepResults.lastOrNull { !it.success && it.error != null }?.let {
-        val stepDisplay = it.step.name.lowercase().replaceFirstChar { c -> c.uppercase() }
-        getString(Res.string.error_step_failed, stepDisplay, it.error ?: "")
+    return result.stepResults.lastOrNull { (val success, val error) -> !success && error != null }?.let { (val step, val error) ->
+        val stepDisplay = step.name.lowercase().replaceFirstChar { c -> c.uppercase() }
+        getString(Res.string.error_step_failed, stepDisplay, error ?: "")
     }
 }
 
@@ -493,7 +493,9 @@ class IoUsageSampler {
         var totalWrite = 0L
 
         for (disk in diskStores) {
-            runCatching { disk.updateAttributes() }
+            try {
+                disk.updateAttributes()
+            } catch (_: Exception) {}
             totalRead += disk.readBytes
             totalWrite += disk.writeBytes
         }

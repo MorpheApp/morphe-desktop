@@ -142,7 +142,7 @@ private fun Hero(
     base: BundleContents?,
     actions: VersionDetailActions,
 ) {
-    val typography = MorpheTheme.typography
+    (val codeSmall, val material) = MorpheTheme.typography
     BoxWithConstraints {
         val compact = maxWidth < HeroCompactWidth
         Column(verticalArrangement = Arrangement.spacedBy(HeroLineGap)) {
@@ -152,7 +152,7 @@ private fun Hero(
             ) {
                 Text(
                     text = release.tagName,
-                    style = typography.material.displayLarge.copy(fontFamily = typography.codeSmall.fontFamily),
+                    style = material.displayLarge.copy(fontFamily = codeSmall.fontFamily),
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 if (release.tagName in state.cachedReleaseVersions) {

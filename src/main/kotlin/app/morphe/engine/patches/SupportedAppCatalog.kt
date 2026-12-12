@@ -26,33 +26,33 @@ object SupportedAppCatalog {
     /** Converts a library [Patch] to a [PatchMetadata] model. */
     fun Patch.toMetadata(): PatchMetadata {
         val compatiblePackages: List<CompatiblePackage> = this.compatibility
-            ?.mapNotNull { compatibility ->
-                val packageName = compatibility.packageName ?: return@mapNotNull null
-                val (experimental, stable) = compatibility.targets.partition { it.isExperimental }
+            ?.mapNotNull { (val packageName, val displayName = name, val targets, val appIconColor, val formFactor) ->
+                if (packageName == null) return@mapNotNull null
+                val [experimental, stable] = targets.partition { it.isExperimental }
                 CompatiblePackage(
                     name = packageName,
-                    displayName = compatibility.name,
+                    displayName = displayName,
                     versions = stable.mapNotNull { it.version },
                     experimentalVersions = experimental.mapNotNull { it.version },
-                    appIconColor = compatibility.appIconColor
+                    appIconColor = appIconColor
                         ?.let { "#%06X".format(it and 0xFFFFFF) },
-                    versionBuildCodes = compatibility.targets
-                        .mapNotNull { target ->
-                            val version = target.version ?: return@mapNotNull null
-                            version to target.versionCodes?.values?.toSet().orEmpty()
+                    versionBuildCodes = targets
+                        .mapNotNull { (val version, val versionCodes) ->
+                            if (version == null) return@mapNotNull null
+                            version to versionCodes?.values?.toSet().orEmpty()
                         }
                         .groupBy({ it.first }, { it.second })
-                        .mapValues { (_, sets) ->
+                        .mapValues { [_, sets] ->
                             if (sets.any { it.isEmpty() }) emptySet() else sets.flatten().toSet()
                         },
-                    versionAbiBuildCodes = compatibility.targets
-                        .mapNotNull { target ->
-                            val version = target.version ?: return@mapNotNull null
-                            val codes = target.versionCodes?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+                    versionAbiBuildCodes = targets
+                        .mapNotNull { (val version, val versionCodes) ->
+                            if (version == null) return@mapNotNull null
+                            val codes = versionCodes?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
                             version to codes
                         }
                         .toMap(),
-                    formFactor = compatibility.formFactor,
+                    formFactor = formFactor,
                 )
             }
             ?: emptyList()
@@ -81,21 +81,21 @@ object SupportedAppCatalog {
         val packageAbiBuildCodes = mutableMapOf<String, MutableMap<String, Map<SupportedAbi, Int>>>()
         val packageFormFactors = mutableMapOf<String, FormFactor>()
 
-        for ((_, _, compatiblePackages) in patches) {
+        for (patch in patches) {
             for ((
-                packageName,
-                displayName,
-                versions,
-                experimentalVersions,
-                appIconColor,
-                versionBuildCodes,
-                versionAbiBuildCodes,
-                formFactor,
-            ) in compatiblePackages) {
+                val packageName = name,
+                val displayName,
+                val versions,
+                val experimentalVersions,
+                val appIconColor,
+                val versionBuildCodes,
+                val versionAbiBuildCodes,
+                val formFactor,
+            ) in patch.compatiblePackages) {
                 if (packageName.isNotBlank()) {
                     // The first patch that declares them names the build of each ABI and the form factor
                     val abiCodes = packageAbiBuildCodes.getOrPut(packageName) { mutableMapOf() }
-                    versionAbiBuildCodes.forEach { (version, codes) -> abiCodes.putIfAbsent(version, codes) }
+                    versionAbiBuildCodes.forEach { [version, codes] -> abiCodes.putIfAbsent(version, codes) }
                     formFactor?.let { packageFormFactors.putIfAbsent(packageName, it) }
                     packageVersionsMap.getOrPut(packageName) { mutableSetOf() }
                         .addAll(versions)
@@ -109,7 +109,7 @@ object SupportedAppCatalog {
                         ?.let { packageIconColors.putIfAbsent(packageName, it) }
                     if (versionBuildCodes.isNotEmpty()) {
                         val perVersion = packageBuildCodes.getOrPut(packageName) { mutableMapOf() }
-                        versionBuildCodes.forEach { (version, codes) ->
+                        versionBuildCodes.forEach { [version, codes] ->
                             val existing = perVersion[version]
                             when {
                                 codes.isEmpty() -> perVersion[version] = mutableSetOf()
@@ -123,7 +123,7 @@ object SupportedAppCatalog {
             }
         }
 
-        return packageVersionsMap.map { (packageName, versions) ->
+        return packageVersionsMap.map { [packageName, versions] ->
             val versionList = versions.toList().sortedWith { a, b -> compareVersions(b, a) }
             val experimentalList = (packageExperimentalMap[packageName] ?: emptySet())
                 .minus(versions)
@@ -141,7 +141,7 @@ object SupportedAppCatalog {
                 recommendedVersion = recommendedVersion,
                 appIconColor = packageIconColors[packageName],
                 versionBuildCodes = packageBuildCodes[packageName]
-                    ?.mapValues { (_, codes) -> codes.toSet() }
+                    ?.mapValues { [_, codes] -> codes.toSet() }
                     .orEmpty(),
                 versionAbiBuildCodes = packageAbiBuildCodes[packageName].orEmpty(),
                 formFactor = packageFormFactors[packageName],
@@ -157,9 +157,9 @@ object SupportedAppCatalog {
     fun extractFormFactors(patches: Iterable<Patch>): Map<String, FormFactor> = buildMap {
         for (patch in patches) {
             val compat = patch.compatibility ?: continue
-            for (entry in compat) {
-                val packageName = entry.packageName ?: continue
-                entry.formFactor?.let { putIfAbsent(packageName, it) }
+            for ((val packageName, val formFactor) in compat) {
+                if (packageName == null) continue
+                formFactor?.let { putIfAbsent(packageName, it) }
             }
         }
     }

@@ -323,7 +323,7 @@ internal fun PatchOptionEditor(
                         ?: value.ifBlank { option.default ?: stringResource(Res.string.select_folder) }
                     MorpheDropdown(
                         label = currentLabel,
-                        items = presets.map { (presetKey, presetVal) ->
+                        items = presets.map { [presetKey, presetVal] ->
                             val v = presetVal?.toString() ?: ""
                             MorpheDropdownItem(label = presetKey) {
                                 onValueChange(v)
@@ -360,7 +360,7 @@ internal fun PatchOptionEditor(
                     displayLabel = currentLabel,
                     placeholder = cutValue,
                     isPreset = matchedEntry != null,
-                    items = presets.map { (presetKey, presetVal) ->
+                    items = presets.map { [presetKey, presetVal] ->
                         val v = presetVal?.toString() ?: ""
                         MorpheDropdownItem(label = presetKey) {
                             onValueChange(v)

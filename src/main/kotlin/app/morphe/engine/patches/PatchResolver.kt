@@ -197,9 +197,9 @@ object PatchResolver {
     ): File {
         if (entry.exists()) {
             if (entry.isDirectory) {
-                val res = resolveLocal(entry.path)
-                val file = res.patchFile
-                    ?: throw IllegalArgumentException(res.error?.message ?: "No .mpp file found in ${entry.path}")
+                (val patchFile, val error) = resolveLocal(entry.path)
+                val file = patchFile
+                    ?: throw IllegalArgumentException(error?.message ?: "No .mpp file found in ${entry.path}")
                 Logger.info("Resolved local directory ${entry.path} to ${file.absolutePath}")
                 return file
             }
@@ -212,24 +212,24 @@ object PatchResolver {
 
         val source = parsed.instantiate(httpClient)
         val repo = PatchRepository(source)
-        val res = resolveRemote(
+        (val patchFile, val resolvedVersion, val isOffline, val error) = resolveRemote(
             repo = repo,
             usePreRelease = prerelease || parsed.defaultPreRelease,
             pinnedTag = parsed.pinnedTag,
             strictPin = parsed.pinnedTag != null,
         )
 
-        val resolvedFile = res.patchFile
+        val resolvedFile = patchFile
             ?: throw IllegalArgumentException(
-                res.error?.message ?: "Failed to resolve patches from ${parsed.canonicalUrl}"
+                error?.message ?: "Failed to resolve patches from ${parsed.canonicalUrl}"
             )
 
-        if (res.isOffline) {
+        if (isOffline) {
             Logger.warn(
-                "Offline or rate-limited, using cached patch file at ${resolvedFile.absolutePath} (${res.resolvedVersion ?: resolvedFile.name})"
+                "Offline or rate-limited, using cached patch file at ${resolvedFile.absolutePath} (${resolvedVersion ?: resolvedFile.name})"
             )
         } else {
-            Logger.info("Resolved patches (${res.resolvedVersion ?: resolvedFile.name}) at ${resolvedFile.absolutePath}")
+            Logger.info("Resolved patches (${resolvedVersion ?: resolvedFile.name}) at ${resolvedFile.absolutePath}")
         }
         return resolvedFile
     }

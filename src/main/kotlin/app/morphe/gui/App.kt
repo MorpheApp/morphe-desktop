@@ -241,7 +241,7 @@ private fun appContent(
     val batchState by batchPatchCoordinator.state.collectAsState()
     val scope = rememberCoroutineScope()
     val enableParallaxState = remember { mutableStateOf(true) }
-    val (parallaxState, parallaxMod) = rememberParallaxState(
+    val [parallaxState, parallaxMod] = rememberParallaxState(
         enableParallax = enableParallaxState.value,
         coroutineScope = scope
     )
@@ -515,8 +515,8 @@ private fun appContent(
                                                 }
                                             }
                                             composable<ResultScreenRoute> { backStackEntry ->
-                                                val route = backStackEntry.toRoute<ResultScreenRoute>()
-                                                ResultScreen(outputPath = route.outputPath, isMount = route.isMount)
+                                                (val outputPath, val isMount) = backStackEntry.toRoute<ResultScreenRoute>()
+                                                ResultScreen(outputPath = outputPath, isMount = isMount)
                                             }
                                             composable<BatchPatcherScreenRoute> {
                                                 BatchPatcherScreen()
@@ -533,28 +533,28 @@ private fun appContent(
                                                         val cameFromPatching = navController.previousBackStackEntry
                                                             ?.destination
                                                             ?.hasRoute<PatchingScreenRoute>() == true
-                                                        val session = patchingSessionTracker.state.value
-                                                        val completedOutput = session.outputPath
+                                                        (val runId, val status, val completedOutput = outputPath, val isMount, val hasAutoNavigated) =
+                                                            patchingSessionTracker.state.value
                                                         when {
                                                             cameFromPatching &&
-                                                                session.status == PatchingStatus.COMPLETED &&
-                                                                !session.hasAutoNavigated &&
+                                                                status == PatchingStatus.COMPLETED &&
+                                                                !hasAutoNavigated &&
                                                                 completedOutput != null -> {
-                                                                patchingSessionTracker.markAutoNavigated(session.runId)
+                                                                patchingSessionTracker.markAutoNavigated(runId)
                                                                 navController.navigate(
                                                                     ResultScreenRoute(
                                                                         outputPath = completedOutput,
-                                                                        isMount = session.isMount,
+                                                                        isMount = isMount,
                                                                     )
                                                                 ) {
                                                                     popUpTo<SettingsScreenRoute> { inclusive = true }
                                                                 }
                                                             }
                                                             cameFromPatching &&
-                                                                (session.status == PatchingStatus.FAILED ||
-                                                                    session.status == PatchingStatus.CANCELLED) &&
-                                                                !session.hasAutoNavigated -> {
-                                                                patchingSessionTracker.markAutoNavigated(session.runId)
+                                                                (status == PatchingStatus.FAILED ||
+                                                                    status == PatchingStatus.CANCELLED) &&
+                                                                !hasAutoNavigated -> {
+                                                                patchingSessionTracker.markAutoNavigated(runId)
                                                                 navController.popBackStack()
                                                             }
                                                             else -> navController.popBackStack()

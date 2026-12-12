@@ -36,10 +36,10 @@ class SupportedAppCatalogTest {
 
     @Test
     fun `supported versions are listed newest first`() {
-        val app = appWith(listOf("9.40.51", "10.1.0", "10.0.2"))
+        (val supportedVersions, val recommendedVersion) = appWith(listOf("9.40.51", "10.1.0", "10.0.2"))
 
-        assertEquals(listOf("10.1.0", "10.0.2", "9.40.51"), app.supportedVersions)
-        assertEquals("10.1.0", app.recommendedVersion)
+        assertEquals(listOf("10.1.0", "10.0.2", "9.40.51"), supportedVersions)
+        assertEquals("10.1.0", recommendedVersion)
     }
 
     @Test

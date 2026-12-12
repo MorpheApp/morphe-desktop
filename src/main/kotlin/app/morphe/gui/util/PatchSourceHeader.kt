@@ -24,7 +24,7 @@ val LocalPatchSourceHeader = staticCompositionLocalOf<(packageName: String) -> P
 
 /** Headers naming [sources] and their resolved versions, or null when there are none. */
 fun patchSourceHeaders(sources: List<Pair<PatchSource, String?>>): PatchSourceHeaders? {
-    val named = sources.map { (source, version) -> source.patchSourceEntry() to version }
+    val named = sources.map { [source, version] -> source.patchSourceEntry() to version }
         .distinctBy { it.first }.take(MAX_PATCH_SOURCES)
     if (named.isEmpty()) return null
     return PatchSourceHeaders(

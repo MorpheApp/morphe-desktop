@@ -36,7 +36,7 @@ fun MeshBackground(
 
     val coroutineScope = rememberCoroutineScope()
 
-    val parallaxState = LocalParallaxState.current
+    (val tiltXState = tiltX, val tiltYState = tiltY) = LocalParallaxState.current
 
     val meshNodes = remember { generateMeshGrid() }
 
@@ -63,8 +63,8 @@ fun MeshBackground(
     Canvas(modifier = modifier.fillMaxSize()) {
         val width = size.width
         val height = size.height
-        val tiltX = if (enableParallax) parallaxState.tiltX.value else 0f
-        val tiltY = if (enableParallax) parallaxState.tiltY.value else 0f
+        val tiltX = if (enableParallax) tiltXState.value else 0f
+        val tiltY = if (enableParallax) tiltYState.value else 0f
         val rp = rippleProgress.value
 
         val rows = 12

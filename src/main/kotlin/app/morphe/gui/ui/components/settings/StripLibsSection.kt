@@ -29,7 +29,7 @@ internal fun StripLibsSection(
     forceShowAll: Boolean = false,
 ) {
     val descText = stringResource(Res.string.settings_strip_libs_desc)
-    val archDescriptions = STRIP_LIBS_ARCHS.map { (arch, descRes) -> arch to stringResource(descRes) }
+    val archDescriptions = STRIP_LIBS_ARCHS.map { [arch, descRes] -> arch to stringResource(descRes) }
     val showAll = forceShowAll || searchQuery.isBlank()
 
     SettingsGroup {
@@ -40,7 +40,7 @@ internal fun StripLibsSection(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        archDescriptions.forEach { (arch, desc) ->
+        archDescriptions.forEach { [arch, desc] ->
             val checked = arch in keepArchitectures
             toggleItem(
                 key = arch,

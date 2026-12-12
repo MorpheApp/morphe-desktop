@@ -26,7 +26,7 @@ class SeenPatchesRepository {
         if (!f.exists()) return mutableMapOf()
         return runCatching {
             json.decodeFromString<Map<String, Map<String, List<String>>>>(f.readText())
-                .mapValues { (_, v) -> v.toMutableMap() }
+                .mapValues { [_, v] -> v.toMutableMap() }
                 .toMutableMap()
         }.getOrElse {
             Logger.warn("Could not read seen-patches.json, starting empty")

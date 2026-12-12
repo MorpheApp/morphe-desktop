@@ -219,11 +219,11 @@ fun AboutPane(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {
-                                    row.forEach { link ->
+                                    row.forEach { (val titleRes, val icon, val url) ->
                                         AboutTile(
-                                            title = stringResource(link.titleRes),
-                                            icon = link.icon,
-                                            onClick = { uriHandler.openUri(link.url) },
+                                            title = stringResource(titleRes),
+                                            icon = icon,
+                                            onClick = { uriHandler.openUri(url) },
                                             modifier = Modifier.weight(1f),
                                         )
                                     }

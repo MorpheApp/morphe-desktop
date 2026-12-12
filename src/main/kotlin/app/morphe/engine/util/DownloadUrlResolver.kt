@@ -70,9 +70,9 @@ object DownloadUrlResolver {
             connection.readTimeout = 8_000
             if (url.startsWith("$MORPHE_API_URL/")) {
                 connection.setRequestProperty("User-Agent", MORPHE_USER_AGENT)
-                patchSources?.let {
-                    connection.setRequestProperty(PATCH_SOURCE_HEADER, it.sources)
-                    connection.setRequestProperty(PATCH_SOURCE_VERSION_HEADER, it.versions)
+                patchSources?.let { (val sources, val versions) ->
+                    connection.setRequestProperty(PATCH_SOURCE_HEADER, sources)
+                    connection.setRequestProperty(PATCH_SOURCE_VERSION_HEADER, versions)
                 }
             }
 

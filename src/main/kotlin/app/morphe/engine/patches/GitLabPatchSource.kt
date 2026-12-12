@@ -127,8 +127,8 @@ class GitLabPatchSource(
             }
         }
 
-        return rawReleases.map { raw ->
-            val releaseAssets = raw.assets.map { (assetName, downloadUrl) ->
+        return rawReleases.map { (val tagName, val name, val publishedAt, val assets, val description) ->
+            val releaseAssets = assets.map { [assetName, downloadUrl] ->
                 ReleaseAsset(
                     name = assetName,
                     downloadUrl = downloadUrl,
@@ -136,13 +136,13 @@ class GitLabPatchSource(
                 )
             }
             Release(
-                tagName = raw.tagName,
-                name = raw.name,
+                tagName = tagName,
+                name = name,
                 // GitLab omits prerelease flag; resolved via tag patterns.
                 isPrerelease = false,
-                publishedAt = raw.publishedAt,
+                publishedAt = publishedAt,
                 assets = releaseAssets,
-                body = raw.description,
+                body = description,
             )
         }
     }

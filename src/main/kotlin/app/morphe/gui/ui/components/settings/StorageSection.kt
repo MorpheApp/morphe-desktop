@@ -250,8 +250,8 @@ internal fun StorageSection(
         )
     }
 
-    categoryConfirm?.let { item ->
-        val (titleRes, messageRes) = when (item.type) {
+    categoryConfirm?.let { (val type, val title) ->
+        val [titleRes, messageRes] = when (type) {
             CacheManager.Category.PATCHES -> Res.string.settings_cache_confirm_patches_title to Res.string.settings_cache_confirm_patches_message
             CacheManager.Category.LOGS -> Res.string.settings_cache_confirm_logs_title to Res.string.settings_cache_confirm_logs_message
             CacheManager.Category.TEMP -> Res.string.settings_cache_confirm_temp_title to Res.string.settings_cache_confirm_temp_message
@@ -276,8 +276,8 @@ internal fun StorageSection(
                         scope.launch {
                             withContext(NonCancellable) {
                                 val result = withContext(Dispatchers.IO) {
-                                    val r = item.type.clear()
-                                    when (item.type) {
+                                    val r = type.clear()
+                                    when (type) {
                                         CacheManager.Category.PATCHES -> {
                                             patchSourceManager.notifyCacheCleared()
                                             onCacheCleared()
@@ -291,11 +291,11 @@ internal fun StorageSection(
                                 }
                                 val ok = result.failedFiles == 0
                                 if (ok) {
-                                    clearedCategory = item.title
+                                    clearedCategory = title
                                     failedCategory = null
                                 } else {
                                     clearedCategory = null
-                                    failedCategory = item.title
+                                    failedCategory = title
                                 }
                                 allCleared = false
                                 allClearFailed = false

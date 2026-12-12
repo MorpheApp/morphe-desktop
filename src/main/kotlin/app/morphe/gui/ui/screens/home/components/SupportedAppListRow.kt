@@ -61,8 +61,7 @@ fun SupportedAppListRow(
     isSelected: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
-    val cardColors = appCardColors()
-    val chipInk = cardColors.chipInk
+    (val title, val subtitle, val chipInk, val isMonochrome) = appCardColors()
     val latestExperimental = app.experimentalVersions.firstOrNull()
 
     val cardFills = LocalCardFills.current
@@ -91,13 +90,13 @@ fun SupportedAppListRow(
                     checked = isSelected,
                     onCheckedChange = null,
                     colors = CheckboxDefaults.colors(
-                        checkedColor = if (cardColors.isMonochrome) MorpheTheme.colors.primary else Color.White,
-                        checkmarkColor = if (cardColors.isMonochrome) {
+                        checkedColor = if (isMonochrome) MorpheTheme.colors.primary else Color.White,
+                        checkmarkColor = if (isMonochrome) {
                             MorpheTheme.colors.primary.contrastingForeground()
                         } else {
                             Color.Black
                         },
-                        uncheckedColor = cardColors.subtitle,
+                        uncheckedColor = subtitle,
                     ),
                     modifier = Modifier.size(20.dp),
                 )
@@ -106,7 +105,7 @@ fun SupportedAppListRow(
             MorpheAppAvatar(
                 name = app.displayName,
                 size = MorpheAvatarSize.ROW,
-                onGradient = !cardColors.isMonochrome,
+                onGradient = !isMonochrome,
                 icon = icon,
             )
             Spacer(Modifier.width(10.dp))
@@ -117,7 +116,7 @@ fun SupportedAppListRow(
                 ) {
                     Text(
                         text = app.displayName,
-                        style = MorpheTheme.typography.titleMedium.copy(color = cardColors.title),
+                        style = MorpheTheme.typography.titleMedium.copy(color = title),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
@@ -126,7 +125,7 @@ fun SupportedAppListRow(
                 }
                 Text(
                     text = app.packageName,
-                    style = MorpheTheme.typography.labelSmall.copy(color = cardColors.subtitle),
+                    style = MorpheTheme.typography.labelSmall.copy(color = subtitle),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -177,8 +176,8 @@ fun SupportedAppListRow(
                 deviceInfo?.let {
                     DeviceLine(
                         info = it,
-                        mutedColor = if (cardColors.isMonochrome) cardColors.subtitle else Color.White.copy(alpha = 0.5f),
-                        activeColor = if (cardColors.isMonochrome) cardColors.title else Color.White,
+                        mutedColor = if (isMonochrome) subtitle else Color.White.copy(alpha = 0.5f),
+                        activeColor = if (isMonochrome) title else Color.White,
                         modifier = Modifier.padding(top = 6.dp),
                     )
                 }

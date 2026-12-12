@@ -156,8 +156,8 @@ internal fun AppearanceSection(
     if (!visibility.any) return
 
     var showAccentPicker by remember { mutableStateOf(false) }
-    val cardFills = LocalCardFills.current
-    val currentLanguageOption = remember(settings.language) {
+    (val fills, val globalFill, val onClearAll, val requestEditGlobal) = LocalCardFills.current
+    (val code, val displayName, val flag) = remember(settings.language) {
         languageRepository.getLanguageByCode(settings.language, settings.language)
     }
 
@@ -167,11 +167,11 @@ internal fun AppearanceSection(
                 title = stringResource(Res.string.settings_section_language),
                 icon = MorpheIcons.Language,
             ) {
-                val isSystem = currentLanguageOption.code == LanguageRepository.SYSTEM_CODE
+                val isSystem = code == LanguageRepository.SYSTEM_CODE
                 val languageDisplay = if (isSystem) {
                     stringResource(Res.string.settings_theme_system)
                 } else {
-                    currentLanguageOption.displayName
+                    displayName
                 }
 
                 SettingsGroup {
@@ -186,7 +186,7 @@ internal fun AppearanceSection(
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
-                                    text = currentLanguageOption.flag,
+                                    text = flag,
                                     fontSize = 18.sp,
                                     lineHeight = 18.sp,
                                 )
@@ -359,7 +359,7 @@ internal fun AppearanceSection(
                                 AppCard(
                                     modifier = Modifier.width(72.dp).height(MorpheTheme.dimens.chipHeight),
                                     cornerRadius = MorpheTheme.shapes.smallDp,
-                                    fill = cardFills.globalFill,
+                                    fill = globalFill,
                                     interactive = false,
                                 ) {}
                                 Column(
@@ -382,25 +382,25 @@ internal fun AppearanceSection(
                                         label = stringResource(Res.string.customize),
                                         variant = MorpheButtonVariant.OUTLINED,
                                         size = MorpheButtonSize.COMPACT,
-                                        onClick = { cardFills.requestEditGlobal() },
+                                        onClick = { requestEditGlobal() },
                                     )
-                                    if (cardFills.globalFill != null || cardFills.fills.isNotEmpty()) {
+                                    if (globalFill != null || fills.isNotEmpty()) {
                                         MorpheButton(
                                             label = stringResource(Res.string.settings_dialog_reset_button),
                                             variant = MorpheButtonVariant.GHOST,
                                             size = MorpheButtonSize.COMPACT,
-                                            onClick = { cardFills.onClearAll() },
+                                            onClick = { onClearAll() },
                                         )
                                     }
                                 }
                             }
 
-                            if (cardFills.fills.isNotEmpty()) {
+                            if (fills.isNotEmpty()) {
                                 Text(
                                     text = pluralStringResource(
                                         Res.plurals.settings_app_cards_override_count,
-                                        cardFills.fills.size,
-                                        cardFills.fills.size,
+                                        fills.size,
+                                        fills.size,
                                     ),
                                     style = MorpheTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,

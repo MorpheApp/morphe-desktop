@@ -187,9 +187,9 @@ internal fun PatchListItem(
 
                     if (patch.compatiblePackages.isNotEmpty()) {
                         val genericSegments = setOf("com", "org", "net", "android", "google", "apps", "app", "www")
-                        patch.compatiblePackages.take(2).forEach { pkg ->
-                            val displayName = pkg.displayName?.takeIf { it.isNotBlank() } ?: run {
-                                val meaningful = pkg.name.split(".").filter { it !in genericSegments }
+                        patch.compatiblePackages.take(2).forEach { (val name, val rawDisplayName = displayName) ->
+                            val displayName = rawDisplayName?.takeIf { it.isNotBlank() } ?: run {
+                                val meaningful = name.split(".").filter { it !in genericSegments }
                                 meaningful.takeLast(2).joinToString(" ")
                                     .replaceFirstChar { it.uppercase() }
                             }

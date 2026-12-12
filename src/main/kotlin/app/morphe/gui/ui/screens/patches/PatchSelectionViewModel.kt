@@ -171,7 +171,7 @@ class PatchSelectionViewModel(
                     val rawBundles = loadedBundles.zip(buildPatches) { bundle, patches ->
                         if (patches === bundle.patches) bundle else bundle.copy(patches = patches)
                     }
-                    otherBuildPatchesByBundle = loadedBundles.zip(rawBundles).associate { (loaded, narrowed) ->
+                    otherBuildPatchesByBundle = loadedBundles.zip(rawBundles).associate { [loaded, narrowed] ->
                         loaded.bundleId to loaded.patches.mapTo(mutableSetOf()) { it.name } -
                             narrowed.patches.mapTo(mutableSetOf()) { it.name }
                     }
@@ -213,7 +213,7 @@ class PatchSelectionViewModel(
                             if (saved != null) {
                                 val byName = patches.associateBy { it.name }
                                 val selected = saved.patches
-                                    .filter { (_, entry) -> entry.enabled }
+                                    .filter { [_, entry] -> entry.enabled }
                                     .keys
                                     .mapNotNull { byName[it]?.uniqueId }
                                     .toSet()
@@ -243,8 +243,8 @@ class PatchSelectionViewModel(
                                 }
 
                                 // Restore saved option values.
-                                for ((patchName, entry) in saved.patches) {
-                                    for ((optKey, jsonValue) in entry.options) {
+                                for ([patchName, entry] in saved.patches) {
+                                    for ([optKey, jsonValue] in entry.options) {
                                         val optValue = optionValueFromJson(jsonValue)
                                         // Discard custom icon path if the target folder no longer exists.
                                         if (optKey.equals("customIcon", ignoreCase = true) &&
@@ -328,7 +328,7 @@ class PatchSelectionViewModel(
             }
         }.awaitAll()
 
-        val bundles: List<BundlePatches> = perFile.mapNotNull { (idx, path, result) ->
+        val bundles: List<BundlePatches> = perFile.mapNotNull { [idx, path, result] ->
             val patches = result.getOrNull() ?: return@mapNotNull null
             val file = File(path)
             val displayName = patchSourceNames.getOrNull(idx)
@@ -355,7 +355,7 @@ class PatchSelectionViewModel(
         }
 
         if (bundles.isEmpty()) {
-            val firstError = perFile.firstNotNullOfOrNull { (_, _, r) -> r.exceptionOrNull() }
+            val firstError = perFile.firstNotNullOfOrNull { [_, _, r] -> r.exceptionOrNull() }
             return@withContext if (firstError != null) Result.failure(firstError)
                                   else Result.success(emptyList())
         }
@@ -368,7 +368,7 @@ class PatchSelectionViewModel(
     fun togglePatch(patchId: String) {
         val state = _uiState.value
         val newMap = state.selectedByBundle.toMutableMap()
-        for ((bundleId, _, patches) in state.bundles) {
+        for ((val bundleId, val patches) in state.bundles) {
             if (patches.none { it.uniqueId == patchId }) continue
             val cur = newMap[bundleId].orEmpty()
             newMap[bundleId] = if (patchId in cur) cur - patchId else cur + patchId
@@ -380,8 +380,8 @@ class PatchSelectionViewModel(
     fun selectAll() {
         val state = _uiState.value
         _uiState.value = state.copy(
-            selectedByBundle = state.bundles.associate { bundle ->
-                bundle.bundleId to bundle.patches.map { it.uniqueId }.toSet()
+            selectedByBundle = state.bundles.associate { (val bundleId, val patches) ->
+                bundleId to patches.map { it.uniqueId }.toSet()
             }
         )
     }
@@ -405,7 +405,7 @@ class PatchSelectionViewModel(
         val installerType = if (newRootMode) InstallerType.MOUNT else InstallerType.STANDARD
         val currentSelected = _uiState.value.selectedByBundle.toMutableMap()
 
-        for ((bundleId, _, patches) in _uiState.value.bundles) {
+        for ((val bundleId, val patches) in _uiState.value.bundles) {
             val selected = currentSelected[bundleId].orEmpty().toMutableSet()
             for (patch in patches) {
                 when (patch.lockState(installerType)) {
@@ -586,16 +586,16 @@ class PatchSelectionViewModel(
 
     /** Persists current patch selections and option values for each bundle. */
     private fun saveCurrentSelection() {
-        val state = _uiState.value
+        (val bundles, val selectedByBundle, val patchOptionValues) = _uiState.value
         // Group option values by patch name.
-        val declaredTypes = state.bundles
+        val declaredTypes = bundles
             .flatMap { it.patches }
-            .associate { patch -> patch.name to patch.options.associate { it.key to it.valueType } }
-        val groupedOptions = groupFlatOptionsToJson(state.patchOptionValues, declaredTypes)
+            .associate { (val name, val options) -> name to options.associate { (val key, val valueType) -> key to valueType } }
+        val groupedOptions = groupFlatOptionsToJson(patchOptionValues, declaredTypes)
 
         viewModelScope.launch(Dispatchers.IO) {
-            for ((bundleId, bundleName, patches) in state.bundles) {
-                val selected = state.selectedByBundle[bundleId].orEmpty()
+            for ((bundleId, bundleName, patches) in bundles) {
+                val selected = selectedByBundle[bundleId].orEmpty()
                 val enabledNames = patches
                     .filter { selected.contains(it.uniqueId) }
                     .map { it.name }
@@ -625,7 +625,7 @@ class PatchSelectionViewModel(
             withContext(Dispatchers.Main) {
                 _uiState.value = _uiState.value.copy(
                     hasSavedSelection = true,
-                    savedSelectedByBundle = state.selectedByBundle,
+                    savedSelectedByBundle = selectedByBundle,
                 )
             }
         }
@@ -633,11 +633,11 @@ class PatchSelectionViewModel(
 
     fun createPatchConfig(continueOnError: Boolean = false): PatchEngine.Config {
         saveCurrentSelection()
-        val state = _uiState.value
+        (val bundles, val selectedByBundle, val stripLibsStatus, val isRootMode) = _uiState.value
 
         // Name the output after the first bundle with selected patches, not the first enabled source.
-        val namingPatchesFilePath = state.bundles
-            .firstOrNull { state.selectedByBundle[it.bundleId].orEmpty().isNotEmpty() }
+        val namingPatchesFilePath = bundles
+            .firstOrNull { selectedByBundle[it.bundleId].orEmpty().isNotEmpty() }
             ?.patchesFilePath
             ?: actualPatchesFilePath
 
@@ -653,13 +653,13 @@ class PatchSelectionViewModel(
         )
 
         // Flatten selections across bundles for patch engine execution.
-        val (selectedPatchNames, disabledPatchNames) = flattenSelection()
+        val [selectedPatchNames, disabledPatchNames] = flattenSelection()
 
-        val keepArches = state.stripLibsStatus.architecturesToKeep()
+        val keepArches = stripLibsStatus.architecturesToKeep()
 
         // Capture selection and source snapshots for history tracking.
-        val selectionByBundle = state.bundles.associate { bundle ->
-            bundle.bundleName to state.selectedByBundle[bundle.bundleId].orEmpty()
+        val selectionByBundle = bundles.associate { (val bundleId, val bundleName) ->
+            bundleName to selectedByBundle[bundleId].orEmpty()
         }
         val fullSourcesSnapshot = actualPatchesFilePaths.mapIndexed { i, path ->
             val file = File(path)
@@ -686,8 +686,8 @@ class PatchSelectionViewModel(
             enabledPatches = selectedPatchNames.toSet(),
             disabledPatches = disabledPatchNames.toSet(),
             flatPatchOptions = _uiState.value.patchOptionValues,
-            unsigned = state.isRootMode,
-            mount = state.isRootMode,
+            unsigned = isRootMode,
+            mount = isRootMode,
             exclusiveMode = true,
             forceCompatibility = true,
             architecturesToKeep = keepArches,
@@ -709,27 +709,27 @@ class PatchSelectionViewModel(
 
     /** Captures current selections, options, and root-mount choice for batch editing without persisting to disk. */
     fun captureBatchEditSnapshot(): BatchSelectionEditResult {
-        val state = _uiState.value
-        val (enabled, disabled) = flattenSelection()
-        val selectedByBundleName = state.bundles.associate { bundle ->
-            bundle.bundleName to state.selectedByBundle[bundle.bundleId].orEmpty()
+        (val bundles, val selectedByBundle, val patchOptionValues, val isRootMode) = _uiState.value
+        val [enabled, disabled] = flattenSelection()
+        val selectedByBundleName = bundles.associate { (val bundleId, val bundleName) ->
+            bundleName to selectedByBundle[bundleId].orEmpty()
         }
         return BatchSelectionEditResult(
             selectedByBundle = selectedByBundleName,
             enabledPatchNames = enabled.toSet(),
             disabledPatchNames = disabled.toSet(),
-            patchOptionValues = state.patchOptionValues,
-            useMount = state.isRootMode,
+            patchOptionValues = patchOptionValues,
+            useMount = isRootMode,
         )
     }
 
     /** Flattens per-bundle patch selections into enabled and disabled patch name lists. */
     private fun flattenSelection(): Pair<List<String>, List<String>> {
-        val state = _uiState.value
+        (val bundles, val selectedByBundle) = _uiState.value
         val selected = mutableSetOf<String>()
         val disabled = mutableSetOf<String>()
-        for ((bundleId, _, patches) in state.bundles) {
-            val bundleSelected = state.selectedByBundle[bundleId].orEmpty()
+        for ((val bundleId, val patches) in bundles) {
+            val bundleSelected = selectedByBundle[bundleId].orEmpty()
             for (patch in patches) {
                 if (patch.uniqueId in bundleSelected) selected.add(patch.name)
                 else disabled.add(patch.name)
@@ -785,16 +785,16 @@ class PatchSelectionViewModel(
             appVersion = apkVersion,
         ).name
 
-        val state = uiState.value
+        (val bundles, val selectedByBundle, val patchOptionValues, val defaultsByBundle, val isRootMode) = uiState.value
 
         // Collect selected and default-enabled patch names.
         val selectedPatchNames = mutableSetOf<String>()
         val defaultEnabledPatchNames = mutableSetOf<String>()
         val allCompatiblePatches = mutableMapOf<String, PatchMetadata>()
 
-        for ((bundleId, _, patches) in state.bundles) {
-            val bundleSelected = state.selectedByBundle[bundleId].orEmpty()
-            val bundleDefaults = state.defaultsByBundle[bundleId]
+        for ((val bundleId, val patches) in bundles) {
+            val bundleSelected = selectedByBundle[bundleId].orEmpty()
+            val bundleDefaults = defaultsByBundle[bundleId]
                 ?: computeBundleDefaults(BundlePatches(bundleId, "", patches), true)
 
             for (patch in patches) {
@@ -816,9 +816,9 @@ class PatchSelectionViewModel(
         // Collect customized patch options.
         val customOptionsByPatch = mutableMapOf<String, MutableList<Pair<String, String>>>()
         for (patchName in selectedPatchNames) {
-            val patch = allCompatiblePatches[patchName] ?: continue
-            for ((key, _, _, _, default) in patch.options) {
-                val customVal = state.patchOptionValues["${patch.name}.$key"]
+            (val name, val options) = allCompatiblePatches[patchName] ?: continue
+            for ((val key, val default) in options) {
+                val customVal = patchOptionValues["$name.$key"]
                 if (!customVal.isNullOrBlank() && customVal != default) {
                     customOptionsByPatch.getOrPut(patchName) { mutableListOf() }
                         .add(key to customVal)
@@ -842,12 +842,12 @@ class PatchSelectionViewModel(
 
         val patchEntries = if (useExclusive) {
             selectedPatchNames.sorted().map { patchName ->
-                val opts = customOptionsByPatch[patchName]?.joinToString(" ") { (k, v) -> formatOptionArg(k, v) }
+                val opts = customOptionsByPatch[patchName]?.joinToString(" ") { [k, v] -> formatOptionArg(k, v) }
                 if (opts.isNullOrBlank()) "-e \"$patchName\"" else "-e \"$patchName\" $opts"
             }
         } else {
             val enabled = deltaEnabledEntries.map { patchName ->
-                val opts = customOptionsByPatch[patchName]?.joinToString(" ") { (k, v) -> formatOptionArg(k, v) }
+                val opts = customOptionsByPatch[patchName]?.joinToString(" ") { [k, v] -> formatOptionArg(k, v) }
                 if (opts.isNullOrBlank()) "-e \"$patchName\"" else "-e \"$patchName\" $opts"
             }
             val disabled = deltaDisabledEntries.map { patchName ->
@@ -869,7 +869,7 @@ class PatchSelectionViewModel(
                 }
                 appendLine("  -o $outputFileName \\")
                 appendLine("  --force \\")
-                if (state.isRootMode) appendLine("  --mount \\")
+                if (isRootMode) appendLine("  --mount \\")
                 if (continueOnError) appendLine("  --continue-on-error \\")
                 if (useExclusive) appendLine("  --exclusive \\")
                 striplibsArg?.let { appendLine("  --striplibs $it \\") }
@@ -909,7 +909,7 @@ class PatchSelectionViewModel(
             }
             parts.add("-o $outputFileName")
             parts.add("--force")
-            if (state.isRootMode) parts.add("--mount")
+            if (isRootMode) parts.add("--mount")
             if (continueOnError) parts.add("--continue-on-error")
             if (useExclusive) parts.add("--exclusive")
             striplibsArg?.let { parts.add("--striplibs $it") }
@@ -946,9 +946,9 @@ class PatchSelectionViewModel(
     /** Downloads missing patches file or resolves local path. */
     private suspend fun downloadMissingPatches(expectedFilename: String): Result<File> {
         if (localPatchFilePath != null) {
-            val localRes = PatchResolver.resolveLocal(localPatchFilePath)
-            return localRes.patchFile?.let { Result.success(it) }
-                ?: Result.failure(Exception(localRes.error?.message ?: "Local patch file not found"))
+            (val patchFile, val error) = PatchResolver.resolveLocal(localPatchFilePath)
+            return patchFile?.let { Result.success(it) }
+                ?: Result.failure(Exception(error?.message ?: "Local patch file not found"))
         }
 
         val expectedVersion = expectedFilename.substringBefore("__").takeIf { expectedFilename.contains("__") }
@@ -956,14 +956,14 @@ class PatchSelectionViewModel(
 
         Logger.info("Looking for patches version: ${expectedVersion ?: "latest"}")
 
-        val remoteRes = PatchResolver.resolveRemote(
+        (val patchFile, val error) = PatchResolver.resolveRemote(
             repo = patchRepository,
             usePreRelease = expectedVersion?.contains("dev", ignoreCase = true) == true,
             pinnedTag = expectedVersion,
             strictPin = false,
         )
-        return remoteRes.patchFile?.let { Result.success(it) }
-            ?: Result.failure(Exception(remoteRes.error?.message ?: "No suitable release found"))
+        return patchFile?.let { Result.success(it) }
+            ?: Result.failure(Exception(error?.message ?: "No suitable release found"))
     }
 }
 

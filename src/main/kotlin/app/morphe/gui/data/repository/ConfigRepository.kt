@@ -192,7 +192,7 @@ open class ConfigRepository {
         }
         if (legacyTags.isEmpty()) return emptyMap()
 
-        val migrated = legacyTags.mapValues { (_, tag) ->
+        val migrated = legacyTags.mapValues { [_, tag] ->
             val mode = if (tag.isDevTag()) FollowMode.FOLLOW_DEV else FollowMode.FOLLOW_STABLE
             SourceVersionPref(mode = mode)
         }
@@ -256,8 +256,8 @@ open class ConfigRepository {
 
     /** Returns the currently active patch source. */
     suspend fun getActivePatchSource(): PatchSource {
-        val config = loadConfig()
-        return config.patchSource.find { it.id == config.activePatchSourceId }
+        (val patchSource, val activePatchSourceId) = loadConfig()
+        return patchSource.find { it.id == activePatchSourceId }
             ?: DEFAULT_PATCH_SOURCE
     }
 

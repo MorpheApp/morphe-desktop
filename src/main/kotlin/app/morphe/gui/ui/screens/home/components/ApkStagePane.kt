@@ -128,7 +128,7 @@ internal fun ApkSelectedSection(
     onSelectPatchSource: ((String) -> Unit)? = null,
     isSimple: Boolean = false,
 ) {
-    val accents = MorpheTheme.colors
+    (val primary, val warning) = MorpheTheme.colors
     val statusColorType = resolveStatusColorType(apkInfo.versionStatus, apkInfo.checksumStatus)
     
     val showWarning = apkInfo.versionStatus == VersionStatus.EXPERIMENTAL ||
@@ -136,8 +136,8 @@ internal fun ApkSelectedSection(
                       apkInfo.versionStatus == VersionStatus.UNSUPPORTED
     val isWarningState = showWarning || apkInfo.isUnsupportedApp || apkInfo.hasLimitedInfo
     val buttonColor = if (isWarningState) {
-        if (statusColorType == StatusColorType.PRIMARY) accents.warning else statusColorType.toColor()
-    } else accents.primary
+        if (statusColorType == StatusColorType.PRIMARY) warning else statusColorType.toColor()
+    } else primary
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,

@@ -60,7 +60,9 @@ object CustomSwatches {
     private fun save() {
         val snapshot = colors.toList()
         CoroutineScope(Dispatchers.IO).launch {
-            runCatching { file.writeText(json.encodeToString(snapshot)) }
+            try {
+                file.writeText(json.encodeToString(snapshot))
+            } catch (_: Exception) {}
         }
     }
 }

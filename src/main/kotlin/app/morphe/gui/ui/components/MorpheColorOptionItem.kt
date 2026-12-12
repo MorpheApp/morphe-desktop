@@ -227,7 +227,7 @@ fun MorpheColorOptionItem(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                presets.forEach { (label, presetVal) ->
+                presets.forEach { [label, presetVal] ->
                     val presetStr = presetVal?.toString() ?: return@forEach
                     val presetIsMaterialYou = isMaterialYouColor(presetStr) || isMaterialYouColor(label)
                     val presetColor = parseColorString(presetStr)

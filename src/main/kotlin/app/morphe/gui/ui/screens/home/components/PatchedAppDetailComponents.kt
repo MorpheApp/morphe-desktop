@@ -450,8 +450,8 @@ internal fun RowScope.StatCell(
 /** Update hint row with accent or warning coloring based on recommendation level. */
 @Composable
 internal fun UpdateHint(text: String, recommended: Boolean = false) {
-    val accents = MorpheTheme.colors
-    val color = if (recommended) accents.warning else accents.primary
+    (val primary, val warning) = MorpheTheme.colors
+    val color = if (recommended) warning else primary
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),

@@ -114,7 +114,7 @@ class AccessTokens(
         .distinctUntilChanged()
 
     val rejectedHosts: Flow<Set<TokenHost>> = combine(savedTokens, rejected) { saved, rejected ->
-        saved.filter { (host, token) -> token.isNotBlank() && token == rejected[host] }.keys
+        saved.filter { [host, token] -> token.isNotBlank() && token == rejected[host] }.keys
     }
 
     /** Returns the token for [host] (config first, then env vars), or null if blank or rejected. */
@@ -175,17 +175,17 @@ class AccessTokens(
         urlRewriter: (String) -> String = { it },
     ): T {
         val targetUrl = urlRewriter(url)
-        val route = routeFor(url) ?: return http.request(targetUrl)
-        val routedUrl = urlRewriter(route.url)
-        if (route.host.tokenFirst) {
-            return request(http, route.host, routedUrl, anonymousUrl = targetUrl)
+        (val host, val token, val routeUrl = url) = routeFor(url) ?: return http.request(targetUrl)
+        val routedUrl = urlRewriter(routeUrl)
+        if (host.tokenFirst) {
+            return request(http, host, routedUrl, anonymousUrl = targetUrl)
         }
 
         return try {
             http.request(targetUrl)
         } catch (e: HttpService.HttpException) {
             if (e.status != HttpStatusCode.NotFound) throw e
-            http.request(routedUrl) { bearerAuth(route.token) }
+            http.request(routedUrl) { bearerAuth(token) }
         }
     }
 
@@ -241,7 +241,7 @@ class AccessTokens(
         urlRewriter: (String) -> String,
     ): String? {
         val match = githubReleaseAssetRegex.matchEntire(downloadUrl) ?: return null
-        val (owner, repo, tag, fileName) = match.destructured
+        val [owner, repo, tag, fileName] = match.destructured
         val decodedFileName = runCatching {
             URLDecoder.decode(fileName, StandardCharsets.UTF_8)
         }.getOrDefault(fileName)

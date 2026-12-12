@@ -97,7 +97,7 @@ internal class ListCompatibleVersions : Runnable {
 
             fun buildPatchesCountString(count: Int) = if (count == 1) "1 patch" else "$count patches"
 
-            return entries.joinToString("\n") { (version, count) ->
+            return entries.joinToString("\n") { [version, count] ->
                 val versionCodesStr = getVersionCodesString(packageName, version)
                 "$version$versionCodesStr (${buildPatchesCountString(count)})"
             }
@@ -107,7 +107,7 @@ internal class ListCompatibleVersions : Runnable {
 
         fun buildString(entry: Map.Entry<String, VersionMap>) =
             buildString {
-                val (name, versions) = entry
+                val [name, versions] = entry
                 appendLine("Package name: $name")
                 formFactors[name]?.displayLabel()?.let { appendLine("Form factor: $it") }
                 appendLine("Most common compatible versions:")

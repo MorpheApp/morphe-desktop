@@ -44,8 +44,8 @@ fun FormFactorBadge(
     modifier: Modifier = Modifier,
     onGradient: Boolean = false,
 ) {
-    val mark = formFactor.toMark() ?: return
-    val label = stringResource(mark.labelRes)
+    (val icon, val labelRes) = formFactor.toMark() ?: return
+    val label = stringResource(labelRes)
     val useWhiteOnGradient = onGradient && LocalThemeState.current.style != ThemeStyle.MONOCHROME
 
     MorpheTooltip(
@@ -59,7 +59,7 @@ fun FormFactorBadge(
             onGradient = false,
         ) {
             Icon(
-                imageVector = mark.icon,
+                imageVector = icon,
                 contentDescription = null,
                 tint = LocalContentColor.current,
                 modifier = Modifier.size(MorpheTheme.dimens.iconMedium),

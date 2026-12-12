@@ -30,7 +30,7 @@ fun Patch.versionCodesFor(
     return compat
         .filter { packageName == null || it.packageName == null || it.packageName == packageName }
         .flatMap { it.targets }
-        .find { it.version == versionName && !it.versionCodes.isNullOrEmpty() }
+        .find { (val version, val versionCodes) -> version == versionName && !versionCodes.isNullOrEmpty() }
         ?.versionCodes
 }
 
@@ -47,12 +47,12 @@ fun Patch.isCompatibleWith(
 ): Boolean {
     val compat = compatibility ?: return includeUniversalPatches
 
-    return compat.any { entry ->
+    return compat.any { (val entryPackage = packageName, val targets) ->
         when {
-            entry.packageName == null -> includeUniversalPatches
-            entry.packageName != packageName -> false
+            entryPackage == null -> includeUniversalPatches
+            entryPackage != packageName -> false
             else -> {
-                entry.targets.any { target ->
+                targets.any { target ->
                     includeExperimental || !target.isExperimental
                 }
             }
@@ -65,13 +65,13 @@ fun Patch.compatibleVersionsForDisplay(
 ): List<CompatiblePackageDisplay> {
     val compat = compatibility ?: return emptyList()
 
-    return compat.map { entry ->
-        val versions = entry.targets
+    return compat.map { (val packageName, val formFactor, val targets) ->
+        val versions = targets
             .filter { includeExperimental || !it.isExperimental }
             .mapNotNull { it.version }
         CompatiblePackageDisplay(
-            packageName = entry.packageName,
-            formFactor = entry.formFactor,
+            packageName = packageName,
+            formFactor = formFactor,
             versions = versions,
         )
     }

@@ -264,7 +264,7 @@ fun PatchSelectionScreenContent(
                             states.flatMap { listOf(it.firstVisibleItemIndex, it.firstVisibleItemScrollOffset) }
                         },
                         restore = { saved ->
-                            saved.chunked(2).map { (index, offset) -> LazyListState(index, offset) }
+                            saved.chunked(2).map { [index, offset] -> LazyListState(index, offset) }
                         }
                     )
                 ) {

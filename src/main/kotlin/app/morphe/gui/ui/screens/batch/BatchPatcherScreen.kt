@@ -128,12 +128,12 @@ fun BatchPatcherScreen() {
 
     val state by coordinator.state.collectAsState()
     val savedQueue by coordinator.savedQueue.collectAsState()
-    val monitorState by DeviceMonitor.state.collectAsState()
+    (val devices, val selectedDevice, val isAdbAvailable) = DeviceMonitor.state.collectAsState().value
 
     val isSimpleMode = modeState.isSimple
-    val selectedReadyDevice = monitorState.selectedDevice?.takeIf { it.isReady }
-        ?: monitorState.devices.firstOrNull { it.isReady }
-    val canInstallOnDevice = adbPreference.enabled && monitorState.isAdbAvailable == true && selectedReadyDevice != null
+    val selectedReadyDevice = selectedDevice?.takeIf { it.isReady }
+        ?: devices.firstOrNull { it.isReady }
+    val canInstallOnDevice = adbPreference.enabled && isAdbAvailable == true && selectedReadyDevice != null
 
     var isDragHovering by remember { mutableStateOf(false) }
     var showStopDialog by remember { mutableStateOf(false) }
@@ -464,12 +464,12 @@ fun BatchPatcherScreen() {
         }
     }
 
-    errorDialogItem?.let { failedItem ->
-        val detail = failedItem.failureDetail ?: failedItem.message.orEmpty()
+    errorDialogItem?.let { (val appName, val message, val failureDetail, val failedPatch) ->
+        val detail = failureDetail ?: message.orEmpty()
         MorpheDialog(
             onDismiss = { errorDialogItem = null },
-            title = stringResource(Res.string.batch_patch_dialog_error_title, failedItem.appName),
-            subtitle = failedItem.failedPatch?.let { stringResource(Res.string.batch_patch_detail_failed_patch, it) },
+            title = stringResource(Res.string.batch_patch_dialog_error_title, appName),
+            subtitle = failedPatch?.let { stringResource(Res.string.batch_patch_detail_failed_patch, it) },
             icon = MorpheIcons.Error,
             accent = MorpheTheme.colors.danger,
             maxWidth = 600.dp,
