@@ -28,6 +28,7 @@ import app.morphe.gui.ui.screens.patches.PatchSelectionViewModel
 import app.morphe.gui.ui.screens.patches.PatchesViewModel
 import app.morphe.gui.ui.screens.patching.PatchingSessionTracker
 import app.morphe.gui.ui.screens.patching.PatchingViewModel
+import app.morphe.gui.ui.screens.result.ResultViewModel
 import kotlinx.serialization.json.Json
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -108,6 +109,16 @@ val appModule = module {
             params.get(),
             get(),
             sessionTracker = get(),
+        )
+    }
+    viewModel { params ->
+        ResultViewModel(
+            outputPath = params[0],
+            isMount = params[1],
+            patchDuration = params[2],
+            adbEnabled = params[3],
+            adbManager = get(),
+            engineConfigRepository = get(),
         )
     }
 }
