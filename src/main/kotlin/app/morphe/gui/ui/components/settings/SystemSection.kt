@@ -87,6 +87,7 @@ internal fun SystemSettings(
             )
             actionItem(
                 key = "changelog",
+                icon = MorpheIcons.Article,
                 title = stringResource(Res.string.settings_about_changelogs_title),
                 description = stringResource(Res.string.settings_about_changelogs_desc),
                 keywords = listOf("what's new", "release notes"),
@@ -94,6 +95,7 @@ internal fun SystemSettings(
             )
             actionItem(
                 key = "documentation",
+                icon = MorpheIcons.MenuBook,
                 title = stringResource(Res.string.settings_about_documentation_title),
                 description = stringResource(Res.string.settings_about_documentation_desc),
                 keywords = listOf("docs", "help", "guide"),
@@ -109,6 +111,7 @@ internal fun SystemSettings(
             )
             actionItem(
                 key = "licenses",
+                icon = MorpheIcons.Description,
                 title = stringResource(Res.string.settings_about_licenses_title),
                 description = stringResource(Res.string.settings_about_licenses_desc),
                 keywords = listOf("open source", "third party"),
@@ -122,6 +125,7 @@ internal fun SystemSettings(
         SettingsGroup {
             choiceItem(
                 key = "update_channel",
+                icon = MorpheIcons.Update,
                 title = stringResource(Res.string.settings_channel_label),
                 description = when (channel) {
                     UpdateChannelPreference.STABLE -> stringResource(Res.string.settings_channel_desc_stable)
@@ -148,6 +152,7 @@ internal fun SystemSettings(
         SettingsGroup {
             toggleItem(
                 key = "app_icons",
+                icon = MorpheIcons.Image,
                 title = stringResource(Res.string.settings_toggle_app_icons_label),
                 description = stringResource(Res.string.settings_toggle_app_icons_desc),
                 keywords = listOf("icons", "play store", "privacy"),
@@ -163,6 +168,7 @@ internal fun SystemSettings(
         SettingsGroup {
             toggleItem(
                 key = "auto_cleanup",
+                icon = MorpheIcons.DeleteSweep,
                 title = stringResource(Res.string.settings_toggle_auto_cleanup_label),
                 description = stringResource(Res.string.settings_toggle_auto_cleanup_desc),
                 keywords = listOf("temp", "temporary", "cleanup"),
@@ -172,6 +178,7 @@ internal fun SystemSettings(
             )
             choiceItem(
                 key = "original_apks",
+                icon = MorpheIcons.Save,
                 title = stringResource(Res.string.settings_original_apks_mode_label),
                 description = when (originals) {
                     SaveOriginalApk.COPY -> stringResource(Res.string.settings_original_apks_mode_desc_copy)
@@ -179,7 +186,7 @@ internal fun SystemSettings(
                     null -> stringResource(Res.string.settings_original_apks_mode_desc_off)
                 },
                 keywords = listOf("original", "backup", "repatch"),
-                segments = listOf<MorpheSegment<SaveOriginalApk?>>(
+                segments = listOf(
                     MorpheSegment(SaveOriginalApk.COPY, stringResource(Res.string.settings_original_apks_mode_copy)),
                     MorpheSegment(SaveOriginalApk.MOVE, stringResource(Res.string.settings_original_apks_mode_move)),
                     MorpheSegment(null, stringResource(Res.string.off)),
@@ -208,6 +215,7 @@ internal fun SystemSettings(
         SettingsGroup {
             toggleItem(
                 key = "auto_start_adb",
+                icon = MorpheIcons.ADB,
                 title = stringResource(Res.string.settings_toggle_auto_start_adb_label),
                 description = stringResource(Res.string.settings_toggle_auto_start_adb_desc),
                 keywords = listOf("adb", "device", "daemon"),
@@ -234,6 +242,7 @@ internal fun SystemSettings(
             toggleItem(
                 key = "auto_install",
                 child = true,
+                icon = MorpheIcons.InstallMobile,
                 title = stringResource(Res.string.settings_toggle_auto_install_label),
                 description = stringResource(Res.string.settings_toggle_auto_install_desc),
                 disabledDescription = needsAdb,
@@ -245,6 +254,7 @@ internal fun SystemSettings(
             choiceItem(
                 key = "delete_after_install",
                 child = true,
+                icon = MorpheIcons.Delete,
                 title = stringResource(Res.string.settings_delete_apk_title),
                 description = if (!adbOn) needsAdb else when (config.deleteApkAfterInstall) {
                     DeleteApkAfterInstall.KEEP -> stringResource(Res.string.settings_delete_apk_desc_keep)
@@ -265,6 +275,7 @@ internal fun SystemSettings(
             choiceItem(
                 key = "foreign_key",
                 child = true,
+                icon = MorpheIcons.Key,
                 title = stringResource(Res.string.settings_foreign_key_title),
                 description = if (!adbOn) needsAdb else when (config.foreignKeyAction) {
                     ForeignKeyAction.ASK -> stringResource(Res.string.settings_foreign_key_desc_ask)
@@ -295,21 +306,22 @@ internal fun SystemSettings(
         id = SettingsSectionId.NOTIFICATIONS,
         subtitle = stringResource(Res.string.settings_notifications_subtitle),
     ) {
-        val notifications = settings.notifications
+        (val enabled, val patchingFinished, val installFinished, val playSound) = settings.notifications
         SettingsGroup {
             toggleItem(
                 key = "notifications",
+                icon = MorpheIcons.NewReleases,
                 title = stringResource(Res.string.settings_notifications_title),
                 description = stringResource(Res.string.settings_notifications_desc),
                 keywords = listOf("notify", "alert", "background", "tray"),
-                checked = notifications.enabled,
+                checked = enabled,
                 defaultChecked = true,
                 detail = {
                     MorpheButton(
                         label = stringResource(Res.string.settings_notifications_test),
                         variant = MorpheButtonVariant.GHOST,
                         size = MorpheButtonSize.COMPACT,
-                        enabled = notifications.enabled,
+                        enabled = enabled,
                         onClick = { scope.launch { AppNotifier.sendTest() } },
                     )
                 },
@@ -317,31 +329,34 @@ internal fun SystemSettings(
             )
             toggleItem(
                 key = "notify_patching",
-                visible = notifications.enabled,
+                visible = enabled,
                 child = true,
+                icon = MorpheIcons.DeployedCode,
                 title = stringResource(Res.string.settings_notifications_patching_title),
                 description = stringResource(Res.string.settings_notifications_patching_desc),
-                checked = notifications.patchingFinished,
+                checked = patchingFinished,
                 defaultChecked = true,
                 onCheckedChange = { on -> settings.updateNotifications { it.copy(patchingFinished = on) } },
             )
             toggleItem(
                 key = "notify_install",
-                visible = notifications.enabled,
+                visible = enabled,
                 child = true,
+                icon = MorpheIcons.InstallMobile,
                 title = stringResource(Res.string.settings_notifications_install_title),
                 description = stringResource(Res.string.settings_notifications_install_desc),
-                checked = notifications.installFinished,
+                checked = installFinished,
                 defaultChecked = true,
                 onCheckedChange = { on -> settings.updateNotifications { it.copy(installFinished = on) } },
             )
             toggleItem(
                 key = "notify_sound",
-                visible = notifications.enabled,
+                visible = enabled,
                 child = true,
+                icon = MorpheIcons.AutoAwesome,
                 title = stringResource(Res.string.settings_notifications_sound_title),
                 description = stringResource(Res.string.settings_notifications_sound_desc),
-                checked = notifications.playSound,
+                checked = playSound,
                 defaultChecked = false,
                 onCheckedChange = { on -> settings.updateNotifications { it.copy(playSound = on) } },
             )
@@ -353,6 +368,7 @@ internal fun SystemSettings(
         SettingsGroup {
             actionItem(
                 key = "storage",
+                icon = MorpheIcons.DeleteSweep,
                 title = stringResource(Res.string.settings_section_storage),
                 description = when {
                     storage.totalBytes == null -> null

@@ -572,7 +572,7 @@ private fun appContent(
                                                                         isMount = isMount,
                                                                     )
                                                                 ) {
-                                                                    popUpTo<SettingsScreenRoute> { inclusive = true }
+                                                                    popUpTo<HomeScreenRoute> { inclusive = false }
                                                                 }
                                                             }
                                                             cameFromPatching &&

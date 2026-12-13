@@ -35,8 +35,9 @@ import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
-private const val TOAST_DURATION_MS = 2200L
+private val TOAST_DURATION = 2200.milliseconds
 
 /** Holds the short message a [MorpheToastHost] shows. */
 @Stable
@@ -68,7 +69,7 @@ fun MorpheToastHost(
     val reducedMotion = LocalReducedMotion.current
     LaunchedEffect(state.shown) {
         if (state.message == null) return@LaunchedEffect
-        delay(TOAST_DURATION_MS)
+        delay(TOAST_DURATION)
         state.dismiss()
     }
     var last by remember { mutableStateOf("") }

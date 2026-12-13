@@ -13,8 +13,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -45,6 +44,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -80,6 +80,8 @@ import org.koin.compose.koinInject
 
 private val ThemeCardWidth = 132.dp
 private val ThemeCardPreviewHeight = 76.dp
+private val ThemeCardWidePreviewHeight = 84.dp
+private val ThemeCardWideThreshold = 520.dp
 private val PickerOffset = 46.dp
 
 /** Appearance: theme, accent, effects, motion, app cards and language. */
@@ -89,7 +91,41 @@ internal fun AppearanceSettings(
     onOpenLanguage: () -> Unit,
     languageRepository: LanguageRepository = koinInject(),
 ) {
-    val themeState = settings.themeState
+    (val current, val style) = settings.themeState
+    (val code, val displayName, val flag) = remember(settings.language) {
+        languageRepository.getLanguageByCode(settings.language, settings.language)
+    }
+    val languageName = if (code == LanguageRepository.SYSTEM_CODE) {
+        stringResource(Res.string.settings_theme_system)
+    } else {
+        displayName
+    }
+
+    SettingsSection(id = SettingsSectionId.LANGUAGE) {
+        SettingsGroup {
+            actionItem(
+                key = "language",
+                title = stringResource(Res.string.settings_language_display_title),
+                description = stringResource(Res.string.settings_language_display_desc),
+                keywords = listOf("locale", "translation", "crowdin", languageName),
+                onClick = onOpenLanguage,
+                leading = { Text(text = flag, fontSize = 18.sp) },
+                trailing = {
+                    Text(
+                        text = languageName,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Icon(
+                        imageVector = MorpheIcons.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp).autoMirrored(),
+                    )
+                },
+            )
+        }
+    }
 
     SettingsSection(
         id = SettingsSectionId.THEME,
@@ -100,20 +136,21 @@ internal fun AppearanceSettings(
                 key = "theme_mode",
                 title = stringResource(Res.string.settings_appearance_theme_mode),
                 keywords = ThemePreference.entries.map { it.label() } + listOf("light", "dark", "black", "amoled"),
-                changed = themeState.current != ThemePreference.SYSTEM,
+                changed = current != ThemePreference.SYSTEM,
                 onReset = { settings.setThemePreference(ThemePreference.SYSTEM) },
             ) {
                 ThemeModePicker(
-                    selected = themeState.current,
+                    selected = current,
                     onSelect = settings::setThemePreference,
                 )
             }
             choiceItem(
                 key = "color_style",
+                icon = MorpheIcons.ColorLens,
                 title = stringResource(Res.string.settings_appearance_color_style),
                 description = stringResource(Res.string.settings_appearance_color_style_description),
                 segments = ThemeStyle.entries.map { MorpheSegment(it, it.label()) },
-                selected = themeState.style,
+                selected = style,
                 default = ThemeStyle.MORPHE,
                 onSelect = settings::setThemeStyle,
             )
@@ -149,6 +186,7 @@ internal fun AppearanceSettings(
         SettingsGroup {
             toggleItem(
                 key = "sharp_corners",
+                icon = MorpheIcons.RoundedCorner,
                 title = stringResource(Res.string.settings_toggle_sharp_corners_label),
                 description = stringResource(Res.string.settings_toggle_sharp_corners_desc),
                 keywords = listOf("square", "radius", "rounded"),
@@ -158,6 +196,7 @@ internal fun AppearanceSettings(
             )
             toggleItem(
                 key = "outlines",
+                icon = MorpheIcons.BorderStyle,
                 title = stringResource(Res.string.settings_toggle_outlines_label),
                 description = stringResource(Res.string.settings_toggle_outlines_desc),
                 keywords = listOf("border", "edge"),
@@ -167,6 +206,7 @@ internal fun AppearanceSettings(
             )
             dropdownItem(
                 key = "background",
+                icon = MorpheIcons.Wallpaper,
                 title = stringResource(Res.string.settings_appearance_background_animation),
                 description = stringResource(Res.string.settings_appearance_background_animation_description),
                 changed = settings.backgroundType != BackgroundType.CIRCLES,
@@ -187,6 +227,7 @@ internal fun AppearanceSettings(
                 key = "parallax",
                 visible = settings.backgroundType != BackgroundType.NONE,
                 child = true,
+                icon = MorpheIcons.Mouse,
                 title = stringResource(Res.string.settings_toggle_parallax_label),
                 description = stringResource(Res.string.settings_toggle_parallax_desc),
                 keywords = listOf("mouse"),
@@ -205,6 +246,7 @@ internal fun AppearanceSettings(
         SettingsGroup {
             choiceItem(
                 key = "motion",
+                icon = MorpheIcons.AutoAwesome,
                 title = stringResource(Res.string.settings_motion_title),
                 description = when (settings.motionPreference) {
                     MotionPreference.SYSTEM -> stringResource(
@@ -227,38 +269,40 @@ internal fun AppearanceSettings(
         }
     }
 
-    val cardFills = LocalCardFills.current
+    (val globalFill, val fills, val requestEditGlobal, val onClearAll) = LocalCardFills.current
     SettingsSection(id = SettingsSectionId.APP_CARDS) {
         SettingsGroup {
             actionItem(
                 key = "card_fill",
-                visible = themeState.style != ThemeStyle.MONOCHROME,
+                visible = style != ThemeStyle.MONOCHROME,
+                icon = MorpheIcons.Gradient,
                 title = stringResource(Res.string.settings_app_cards_color_all),
-                description = if (cardFills.fills.isNotEmpty()) {
-                    pluralStringResource(Res.plurals.settings_app_cards_override_count, cardFills.fills.size, cardFills.fills.size)
+                description = if (fills.isNotEmpty()) {
+                    pluralStringResource(Res.plurals.settings_app_cards_override_count, fills.size, fills.size)
                 } else {
                     stringResource(Res.string.settings_app_cards_color_all_desc)
                 },
                 keywords = listOf("card", "fill", "gradient", "color"),
-                changed = cardFills.globalFill != null || cardFills.fills.isNotEmpty(),
-                onReset = cardFills.onClearAll,
+                changed = globalFill != null || fills.isNotEmpty(),
+                onReset = onClearAll,
                 trailing = {
                     AppCard(
                         modifier = Modifier.width(72.dp).height(MorpheTheme.dimens.chipHeight),
                         cornerRadius = MorpheTheme.shapes.smallDp,
-                        fill = cardFills.globalFill,
+                        fill = globalFill,
                         interactive = false,
                     ) {}
                     MorpheButton(
                         label = stringResource(Res.string.customize),
                         variant = MorpheButtonVariant.OUTLINED,
                         size = MorpheButtonSize.COMPACT,
-                        onClick = cardFills.requestEditGlobal,
+                        onClick = requestEditGlobal,
                     )
                 },
             )
             toggleItem(
                 key = "more_apps",
+                icon = MorpheIcons.Apps,
                 title = stringResource(Res.string.settings_appearance_more_apps_card),
                 description = stringResource(Res.string.settings_appearance_more_apps_card_description),
                 keywords = listOf("community"),
@@ -268,59 +312,43 @@ internal fun AppearanceSettings(
             )
         }
     }
-
-    val language = remember(settings.language) {
-        languageRepository.getLanguageByCode(settings.language, settings.language)
-    }
-    val languageName = if (language.code == LanguageRepository.SYSTEM_CODE) {
-        stringResource(Res.string.settings_theme_system)
-    } else {
-        language.displayName
-    }
-    SettingsSection(id = SettingsSectionId.LANGUAGE) {
-        SettingsGroup {
-            actionItem(
-                key = "language",
-                title = stringResource(Res.string.settings_language_display_title),
-                description = stringResource(Res.string.settings_language_display_desc),
-                keywords = listOf("locale", "translation", "crowdin", languageName),
-                onClick = onOpenLanguage,
-                trailing = {
-                    Text(text = language.flag, fontSize = 16.sp)
-                    Text(
-                        text = languageName,
-                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    Icon(
-                        imageVector = MorpheIcons.KeyboardArrowRight,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp).autoMirrored(),
-                    )
-                },
-            )
-        }
-    }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ThemeModePicker(
     selected: ThemePreference,
     onSelect: (ThemePreference) -> Unit,
 ) {
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-        modifier = Modifier.padding(top = 2.dp),
-    ) {
-        ThemeModeOrder.forEach { preference ->
-            ThemeModeCard(
-                preference = preference,
-                selected = preference == selected,
-                onClick = { onSelect(preference) },
-            )
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth().padding(top = 2.dp)) {
+        if (maxWidth >= ThemeCardWideThreshold) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                ThemeModeOrder.forEach { preference ->
+                    ThemeModeCard(
+                        preference = preference,
+                        selected = preference == selected,
+                        onClick = { onSelect(preference) },
+                        modifier = Modifier.weight(1f),
+                        previewHeight = ThemeCardWidePreviewHeight,
+                    )
+                }
+            }
+        } else {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                ThemeModeOrder.forEach { preference ->
+                    ThemeModeCard(
+                        preference = preference,
+                        selected = preference == selected,
+                        onClick = { onSelect(preference) },
+                        modifier = Modifier.width(ThemeCardWidth),
+                    )
+                }
+            }
         }
     }
 }
@@ -338,6 +366,8 @@ private fun ThemeModeCard(
     preference: ThemePreference,
     selected: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    previewHeight: Dp = ThemeCardPreviewHeight,
 ) {
     val primary = MorpheTheme.colors.primary
     val hover = remember { MutableInteractionSource() }
@@ -353,8 +383,7 @@ private fun ThemeModeCard(
     )
     val shape = MorpheTheme.shapes.small
     Column(
-        modifier = Modifier
-            .width(ThemeCardWidth)
+        modifier = modifier
             .hoverable(hover)
             .handCursor()
             .clickable(interactionSource = hover, indication = null, role = Role.RadioButton, onClick = onClick)
@@ -364,7 +393,7 @@ private fun ThemeModeCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(ThemeCardPreviewHeight)
+                .height(previewHeight)
                 .clip(shape)
                 .outlineBorder(ring, shape, if (selected) 2.dp else 1.dp, enabled = true),
         ) {
@@ -406,7 +435,6 @@ private fun ThemeSamplePane(sample: ThemeSample, accent: Color, modifier: Modifi
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AccentPicker(settings: SettingsStateHolder) {
     var showPicker by remember { mutableStateOf(false) }
@@ -422,7 +450,7 @@ private fun AccentPicker(settings: SettingsStateHolder) {
     }
 
     FlowRow(
-        modifier = Modifier.widthIn(max = 560.dp),
+        modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {

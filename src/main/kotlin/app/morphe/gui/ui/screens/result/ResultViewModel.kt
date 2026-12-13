@@ -31,6 +31,7 @@ import app.morphe.engine.workspace.WorkspaceManager
 import app.morphe.gui.util.AppNotifier
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.getUserMessage
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -209,16 +210,16 @@ class ResultViewModel(
     init {
         viewModelScope.launch {
             load()
-            DeviceMonitor.state.collect { monitor ->
+            DeviceMonitor.state.collect { (val devices, val selectedDevice, val isAdbAvailable) ->
                 _state.update { current ->
-                    val readyIds = monitor.devices.filter { it.isReady }.map { it.id }.toSet()
+                    val readyIds = devices.filter { it.isReady }.map { it.id }.toSet()
                     val picks = current.picks.intersect(readyIds).ifEmpty {
-                        listOfNotNull(monitor.selectedDevice?.id?.takeIf { it in readyIds } ?: readyIds.firstOrNull()).toSet()
+                        listOfNotNull(selectedDevice?.id?.takeIf { it in readyIds } ?: readyIds.firstOrNull()).toSet()
                     }
                     current.copy(
-                        devices = monitor.devices,
-                        selectedId = monitor.selectedDevice?.id,
-                        adbAvailable = monitor.isAdbAvailable,
+                        devices = devices,
+                        selectedId = selectedDevice?.id,
+                        adbAvailable = isAdbAvailable,
                         picks = picks,
                     )
                 }
@@ -248,7 +249,9 @@ class ResultViewModel(
             }
         }
         val app = withContext(Dispatchers.IO) { readApp(File(outputPath), config) }
-        ourSignatureIds = runCatching { KeystoreService.shared.getKnownSignatureIds() }.getOrDefault(emptySet())
+        ourSignatureIds = runCatching { KeystoreService.shared.getKnownSignatureIds() }
+            .onFailure { if (it is CancellationException) throw it }
+            .getOrDefault(emptySet())
         _state.update {
             it.copy(
                 app = app,
@@ -262,7 +265,9 @@ class ResultViewModel(
     }
 
     private suspend fun readApp(file: File, config: EngineConfig): ResultApp {
-        val record = runCatching { PatchedAppStore.shared.getAll() }.getOrDefault(emptyList())
+        val record = runCatching { PatchedAppStore.shared.getAll() }
+            .onFailure { if (it is CancellationException) throw it }
+            .getOrDefault(emptyList())
             .firstOrNull { it.outputApkPath == file.path || it.outputApkPath == file.absolutePath }
         val inspected = runCatching { ApkInspector.inspect(file) }.getOrNull()
         val signing = config.signingKeyStoreDetails()
@@ -279,7 +284,7 @@ class ResultViewModel(
             version = record?.apkVersion ?: inspected?.versionName,
             sizeBytes = file.length(),
             patchCount = record?.patchSelectionByBundle?.values?.sumOf { it.size },
-            patchSources = record?.sourcesSnapshot?.joinToString(", ") { "${it.sourceName} ${it.version}" }?.ifBlank { null },
+            patchSources = record?.sourcesSnapshot?.joinToString(", ") { (val sourceName, val version) -> "$sourceName $version" }?.ifBlank { null },
             defaultKey = config.keystorePath == null,
             keyFingerprint = fingerprint,
             originalKept = OriginalApkStore.shared.findFor(record?.packageName ?: packageName) != null,
@@ -311,7 +316,7 @@ class ResultViewModel(
             else PhoneCheck.MountVersionMismatch(stockVersion)
         }
         if (app.packageName in installed) {
-            val (version, signatureId) = adbManager.getInstalledPackageInfo(device.id, app.packageName) ?: (null to null)
+            val [version, signatureId] = adbManager.getInstalledPackageInfo(device.id, app.packageName) ?: (null to null)
             return when {
                 signatureId == null || ourSignatureIds.isEmpty() -> PhoneCheck.Installed(version)
                 signatureId in ourSignatureIds -> PhoneCheck.Update(version)
@@ -362,7 +367,7 @@ class ResultViewModel(
         val config = current.config
         val links = if (current.isMount) null else LinkTargets(app.packageName, app.stockPackage)
         val runs = targets.map { device ->
-            val failedOnKey = current.run?.devices?.any { it.deviceId == device.id && it.failure?.kind == FailureKind.OTHER_KEY } == true
+            val failedOnKey = current.run?.devices?.any { (val deviceId, val failure) -> deviceId == device.id && failure?.kind == FailureKind.OTHER_KEY } == true
             val replacing = replace && (current.checks[device.id] is PhoneCheck.OtherKey || failedOnKey)
             DeviceRun(device.id, device.displayName, plannedSteps(current, device, config, replacing, links))
         }
@@ -500,13 +505,13 @@ class ResultViewModel(
     }
 
     fun openOnPhone() {
-        val current = _state.value
-        val app = current.app ?: return
-        val installedOn = current.run?.devices?.filter { it.status == RunStatus.DONE }.orEmpty()
+        (val app, val run) = _state.value
+        if (app == null) return
+        val installedOn = run?.devices?.filter { it.status == RunStatus.DONE }.orEmpty()
         viewModelScope.launch {
-            installedOn.forEach { run ->
-                adbManager.launchApp(run.deviceId, app.packageName).fold(
-                    onSuccess = { _notices.send(ResultNotice.Opened(run.deviceName)) },
+            installedOn.forEach { (val deviceId, val deviceName) ->
+                adbManager.launchApp(deviceId, app.packageName).fold(
+                    onSuccess = { _notices.send(ResultNotice.Opened(deviceName)) },
                     onFailure = { _notices.send(ResultNotice.OpenFailed((it as? AdbException)?.getUserMessage() ?: it.message.orEmpty())) },
                 )
             }
@@ -514,13 +519,13 @@ class ResultViewModel(
     }
 
     fun unmount() {
-        val current = _state.value
-        val app = current.app ?: return
-        val mountedOn = current.run?.devices?.filter { it.status == RunStatus.DONE }.orEmpty()
+        (val app, val run) = _state.value
+        if (app == null) return
+        val mountedOn = run?.devices?.filter { it.status == RunStatus.DONE }.orEmpty()
         viewModelScope.launch {
-            mountedOn.forEach { run ->
-                adbManager.unmountApk(app.packageName, run.deviceId).fold(
-                    onSuccess = { _notices.send(ResultNotice.Unmounted(run.deviceName)) },
+            mountedOn.forEach { (val deviceId, val deviceName) ->
+                adbManager.unmountApk(app.packageName, deviceId).fold(
+                    onSuccess = { _notices.send(ResultNotice.Unmounted(deviceName)) },
                     onFailure = { _notices.send(ResultNotice.ActionFailed((it as? AdbException)?.getUserMessage() ?: it.message.orEmpty())) },
                 )
             }
@@ -541,17 +546,17 @@ class ResultViewModel(
 
     /** Routes the app's web links to it on the phones it's on, or with [enable] false, gives them back. */
     fun setLinks(enable: Boolean) {
-        val current = _state.value
-        val app = current.app ?: return
-        val on = current.run?.devices?.filter { it.status == RunStatus.DONE }.orEmpty()
-        if (on.isEmpty() || current.links == LinkStatus.RUNNING) return
+        (val app, val config, val run, val links) = _state.value
+        (val packageName, val stockPackage) = app ?: return
+        val on = run?.devices?.filter { it.status == RunStatus.DONE }.orEmpty()
+        if (on.isEmpty() || links == LinkStatus.RUNNING) return
         _state.update { it.copy(links = LinkStatus.RUNNING) }
         viewModelScope.launch {
-            val results = on.map { run ->
+            val results = on.map { deviceRun ->
                 adbManager.setLinkHandling(
-                    deviceId = run.deviceId,
-                    patchedPackage = app.packageName,
-                    stockPackage = if (current.config.disableStockLinksAfterInstall) app.stockPackage else null,
+                    deviceId = deviceRun.deviceId,
+                    patchedPackage = packageName,
+                    stockPackage = if (config.disableStockLinksAfterInstall) stockPackage else null,
                     enable = enable,
                 )
             }

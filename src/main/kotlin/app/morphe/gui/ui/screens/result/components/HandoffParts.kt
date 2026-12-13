@@ -50,7 +50,6 @@ import app.morphe.gui.ui.components.MorpheChoiceChip
 import app.morphe.gui.ui.components.MorpheIconButton
 import app.morphe.gui.ui.components.MorpheIconButtonSize
 import app.morphe.gui.ui.components.MorpheIconButtonVariant
-import app.morphe.gui.ui.components.MorpheKeyHint
 import app.morphe.gui.ui.components.MorphePanel
 import app.morphe.gui.ui.components.MorpheProgressRing
 import app.morphe.gui.ui.components.MorpheTooltip
@@ -102,28 +101,28 @@ internal fun HandoffAlsoRow(
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = stringResource(Res.string.handoff_also).uppercase(),
-                style = MorpheTheme.typography.codeExtraSmall.copy(fontWeight = FontWeight.Medium, letterSpacing = 0.12.em),
+                text = stringResource(Res.string.handoff_also),
+                style = MorpheTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText),
                 modifier = Modifier.padding(end = 4.dp),
             )
-            items.forEachIndexed { index, item ->
-                MorpheTooltip(text = item.hint, modifier = Modifier.staggeredEntrance(index, stepMillis = 70L, startMillis = 600L)) {
+            items.forEachIndexed { index, (val text, val hint, val status, val dim, val action, val onClick) ->
+                MorpheTooltip(text = hint, modifier = Modifier.staggeredEntrance(index, stepMillis = 70L, startMillis = 600L)) {
                     MorpheChoiceChip(
-                        text = item.text,
+                        text = text,
                         dense = true,
-                        modifier = Modifier.alpha(if (item.dim) 0.8f else 1f),
-                        leadingContent = { AlsoGlyph(item.status) },
-                        trailingContent = item.action?.let { action ->
+                        modifier = Modifier.alpha(if (dim) 0.8f else 1f),
+                        leadingContent = { AlsoGlyph(status) },
+                        trailingContent = action?.let { label ->
                             {
                                 Text(
-                                    text = "· $action",
+                                    text = "· $label",
                                     style = MorpheTheme.typography.labelMedium,
                                     color = MorpheTheme.colors.primary,
                                 )
                             }
                         },
-                        onClick = item.onClick,
+                        onClick = onClick,
                     )
                 }
             }
@@ -217,26 +216,26 @@ internal fun HandoffDevicePicker(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.width(220.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        devices.forEach { device ->
-            MorpheTooltip(text = device.hint.orEmpty(), enabled = device.hint != null) {
+        devices.forEach { (val id, val name, val status, val ready, val chosen, val hint) ->
+            MorpheTooltip(text = hint.orEmpty(), enabled = hint != null) {
                 MorpheChoiceChip(
-                    text = device.name,
-                    active = device.chosen,
+                    text = name,
+                    active = chosen,
                     dense = true,
-                    enabled = device.ready,
+                    enabled = ready,
                     modifier = Modifier.fillMaxWidth(),
                     leadingContent = {
                         if (multi) {
                             Icon(
-                                imageVector = if (device.chosen) MorpheIcons.CheckCircle else MorpheIcons.RadioButtonUnchecked,
+                                imageVector = if (chosen) MorpheIcons.CheckCircle else MorpheIcons.RadioButtonUnchecked,
                                 contentDescription = null,
-                                tint = if (device.chosen) MorpheTheme.colors.primary else MaterialTheme.colorScheme.outlineVariant,
+                                tint = if (chosen) MorpheTheme.colors.primary else MaterialTheme.colorScheme.outlineVariant,
                                 modifier = Modifier.size(14.dp),
                             )
                         } else {
                             Box(
                                 Modifier.size(8.dp).background(
-                                    if (device.ready) MorpheTheme.colors.secondary else MorpheTheme.colors.warning,
+                                    if (ready) MorpheTheme.colors.secondary else MorpheTheme.colors.warning,
                                     CircleShape,
                                 ),
                             )
@@ -244,12 +243,12 @@ internal fun HandoffDevicePicker(
                     },
                     trailingContent = {
                         Text(
-                            text = device.status,
-                            style = MorpheTheme.typography.codeExtraSmall,
+                            text = status,
+                            style = MorpheTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText),
                         )
                     },
-                    onClick = { onPick(device.id) },
+                    onClick = { onPick(id) },
                 )
             }
         }
@@ -298,8 +297,8 @@ internal fun RunLogDrawer(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = title.uppercase(),
-                    style = MorpheTheme.typography.codeSmall.copy(fontWeight = FontWeight.Medium, letterSpacing = 0.08.em),
+                    text = title,
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                 )
@@ -360,10 +359,9 @@ private fun RunLogRow(line: RunLogLine, modifier: Modifier = Modifier) {
     }
 }
 
-/** The bottom bar: keyboard shortcuts on the left, Patch another on the right. */
+/** The bottom bar with the Patch another button. */
 @Composable
 internal fun HandoffFooter(
-    shortcuts: List<Pair<String, String>>,
     patchAnotherFirst: Boolean,
     onPatchAnother: () -> Unit,
     modifier: Modifier = Modifier,
@@ -375,18 +373,7 @@ internal fun HandoffFooter(
             .drawBehind { drawLine(rule, Offset.Zero, Offset(size.width, 0f), 1.dp.toPx()) }
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        shortcuts.forEach { (key, label) ->
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                MorpheKeyHint(key)
-                Text(
-                    text = label,
-                    style = MorpheTheme.typography.codeSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText),
-                )
-            }
-        }
         Spacer(Modifier.weight(1f))
         MorpheButton(
             label = stringResource(Res.string.result_screen_patch_another_button),

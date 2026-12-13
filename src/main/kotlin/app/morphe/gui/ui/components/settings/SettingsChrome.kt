@@ -24,6 +24,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -40,6 +41,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -51,15 +53,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -78,13 +73,12 @@ import app.morphe.gui.ui.components.MorpheBannerTone
 import app.morphe.gui.ui.components.MorpheButton
 import app.morphe.gui.ui.components.MorpheButtonSize
 import app.morphe.gui.ui.components.MorpheButtonVariant
-import app.morphe.gui.ui.components.MorpheKeyHint
 import app.morphe.gui.ui.components.SlimSearchField
 import app.morphe.gui.ui.components.handCursor
-import app.morphe.gui.ui.components.shortcutLabel
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.engine.util.formatFileSize
 import app.morphe.gui.util.currentLocale
 import app.morphe.morphe_desktop.generated.resources.*
@@ -101,45 +95,25 @@ private val CHAPTER_SLIDE = 6.dp
 private const val ACTIVE_RIBBON_ALPHA = 0.10f
 private const val FINGERPRINT_EDGE = 5
 
-/** The big category title at the top of the settings page, under a "settings /" crumb. */
+/** Compact category title at the top of the settings page, matching the rest of Morphe. */
 @Composable
-fun SettingsHero(
+fun SettingsCategoryHeader(
     category: SettingsCategory,
     modifier: Modifier = Modifier,
     trailing: (@Composable () -> Unit)? = null,
 ) {
-    Column(modifier = modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(bottom = 22.dp),
-            verticalAlignment = Alignment.Bottom,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(Res.string.settings_crumb),
-                    style = MorpheTheme.typography.codeSmall.copy(fontWeight = FontWeight.Medium),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText),
-                )
-                Spacer(Modifier.height(12.dp))
-                Text(
-                    text = stringResource(category.titleRes),
-                    style = MaterialTheme.typography.displayLarge.copy(
-                        fontSize = 54.sp,
-                        lineHeight = 54.sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = (-1.8).sp,
-                    ),
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                Spacer(Modifier.height(12.dp))
-                Text(
-                    text = stringResource(category.descriptionRes),
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            trailing?.invoke()
-        }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(rememberSettingsCardBorderColor()))
+    Row(
+        modifier = modifier.fillMaxWidth().padding(bottom = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            text = stringResource(category.titleRes),
+            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f),
+        )
+        trailing?.invoke()
     }
 }
 
@@ -198,7 +172,6 @@ fun SettingsSidebar(
     health: SettingsHealth,
     status: SettingsStatus,
     storage: SettingsStorageState,
-    searchFocus: FocusRequester,
     onOpenStorage: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -209,18 +182,20 @@ fun SettingsSidebar(
             .background(MaterialTheme.colorScheme.surfaceContainerLowest.copy(alpha = 0.6f))
             .padding(top = 18.dp, bottom = 16.dp),
     ) {
-        SettingsSearchField(state, searchFocus, Modifier.padding(horizontal = 16.dp))
+        SettingsSearchField(state, Modifier.padding(horizontal = 16.dp))
         Spacer(Modifier.height(10.dp))
         Column(
-            modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            SettingsCategory.entries.forEachIndexed { index, category ->
+            SettingsCategory.entries.forEach { category ->
                 SettingsCategoryEntry(
                     category = category,
-                    number = index + 1,
                     state = state,
                     health = health,
-                    first = index == 0,
                 )
             }
         }
@@ -234,58 +209,46 @@ fun SettingsSidebar(
     }
 }
 
-/** The settings search, with ↑↓ to move through matches and Enter to open one. */
+/** The settings search field. */
 @Composable
 fun SettingsSearchField(
     state: SettingsPageState,
-    focusRequester: FocusRequester,
     modifier: Modifier = Modifier,
 ) {
     SlimSearchField(
         value = state.query,
-        onValueChange = {
-            state.query = it
-            state.searchCursor = 0
-        },
+        onValueChange = { state.query = it },
         placeholder = stringResource(Res.string.settings_search_placeholder),
-        modifier = modifier
-            .fillMaxWidth()
-            .focusRequester(focusRequester)
-            .onPreviewKeyEvent { event ->
-                if (event.type != KeyEventType.KeyDown || !state.isSearching) return@onPreviewKeyEvent false
-                when (event.key) {
-                    Key.DirectionDown -> { state.moveSearchCursor(1); true }
-                    Key.DirectionUp -> { state.moveSearchCursor(-1); true }
-                    Key.Enter, Key.NumPadEnter -> {
-                        state.searchHits.getOrNull(state.searchCursor)?.let(state::openHit)
-                        true
-                    }
-                    Key.Escape -> { state.query = ""; true }
-                    else -> false
-                }
-            },
-        trailing = if (state.query.isEmpty()) {
-            { MorpheKeyHint(shortcutLabel("K")) }
-        } else {
-            null
-        },
+        modifier = modifier.fillMaxWidth(),
     )
 }
 
 @Composable
 private fun SettingsCategoryEntry(
     category: SettingsCategory,
-    number: Int,
     state: SettingsPageState,
     health: SettingsHealth,
-    first: Boolean,
 ) {
     val selected = !state.isSearching && state.category == category
     val hover = remember { MutableInteractionSource() }
     val hovered by hover.collectIsHoveredAsState()
+    val pressed by hover.collectIsPressedAsState()
+    val colors = MorpheTheme.colors
     val onSurface = MaterialTheme.colorScheme.onSurface
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
-    val labelColor by animateColorAsState(if (selected || hovered) onSurface else muted, MorpheMotion.fastTween(), label = "categoryLabel")
+    val shape = RoundedCornerShape(
+        if (MorpheTheme.corners.isSharp) MorpheTheme.corners.small else MorpheTheme.corners.medium,
+    )
+    val targetBg = when {
+        selected && pressed -> colors.primary.copy(alpha = 0.22f)
+        selected && hovered -> colors.primary.copy(alpha = 0.18f)
+        selected -> colors.primary.copy(alpha = MorpheTheme.alphas.active)
+        pressed -> onSurface.copy(alpha = 0.10f)
+        hovered -> onSurface.copy(alpha = 0.06f)
+        else -> Color.Transparent
+    }
+    val bgColor by animateColorAsState(targetBg, MorpheMotion.fastTween(), label = "categoryPillBg")
+    val contentColor = if (selected) colors.primary else muted
     val reducedMotion = LocalReducedMotion.current
     val chevron by animateFloatAsState(
         targetValue = if (selected) 90f else 0f,
@@ -294,52 +257,55 @@ private fun SettingsCategoryEntry(
     )
     val slideOffset = with(LocalDensity.current) { CHAPTER_SLIDE.roundToPx() }
     val hits = if (state.isSearching) state.searchHits.count { it.section.category == category } else 0
-    val rule = settingsRuleColor()
 
     Column(Modifier.fillMaxWidth()) {
-        if (!first) Box(Modifier.fillMaxWidth().height(1.dp).background(rule))
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .clip(shape)
+                .background(bgColor)
+                .outlineBorder(
+                    color = colors.primary.copy(alpha = 0.28f),
+                    shape = shape,
+                    enabled = selected && MorpheTheme.outlines,
+                )
                 .hoverable(hover)
                 .handCursor()
                 .clickable(interactionSource = hover, indication = null, role = Role.Tab) { state.open(category) }
                 .semantics { this.selected = selected }
-                .padding(start = 20.dp, end = 18.dp, top = 14.dp, bottom = 14.dp),
+                .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(
-                    text = stringResource(category.titleRes),
-                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.2).sp),
-                    color = labelColor,
-                )
-                AnimatedVisibility(
-                    visible = !selected && !state.isSearching,
-                    enter = if (reducedMotion) EnterTransition.None else {
-                        expandVertically(MorpheMotion.revealTween(MorpheMotion.DURATION_REVEAL_SHORT), expandFrom = Alignment.Top) +
-                            fadeIn(MorpheMotion.mediumTween())
-                    },
-                    exit = if (reducedMotion) ExitTransition.None else {
-                        shrinkVertically(MorpheMotion.revealTween(MorpheMotion.DURATION_REVEAL_SHORT), shrinkTowards = Alignment.Top) +
-                            fadeOut(MorpheMotion.fastTween())
-                    },
-                ) {
-                    Text(
-                        text = stringResource(category.descriptionRes),
-                        style = MorpheTheme.typography.bodySmall,
-                        color = muted.copy(alpha = MorpheTheme.alphas.secondaryText),
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
+            Box(
+                modifier = Modifier
+                    .width(3.dp)
+                    .height(16.dp)
+                    .background(
+                        color = if (selected) colors.primary else Color.Transparent,
+                        shape = RoundedCornerShape(2.dp),
+                    ),
+            )
+            Icon(
+                imageVector = category.icon,
+                contentDescription = null,
+                tint = contentColor,
+                modifier = Modifier.size(18.dp),
+            )
+            Text(
+                text = stringResource(category.titleRes),
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                ),
+                color = if (selected) onSurface else contentColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
             when {
                 state.isSearching -> if (hits > 0) {
                     MorpheBadge(text = "$hits", tone = MorpheBadgeTone.Primary)
                 }
-                hovered && !selected -> MorpheKeyHint(shortcutLabel("$number"))
                 else -> Icon(
                     imageVector = MorpheIcons.KeyboardArrowRight,
                     contentDescription = null,
@@ -355,7 +321,7 @@ private fun SettingsCategoryEntry(
                 shrinkVertically(MorpheMotion.revealTween(), shrinkTowards = Alignment.Top) + fadeOut(MorpheMotion.mediumTween())
             },
         ) {
-            Column(Modifier.fillMaxWidth().padding(start = 24.dp, bottom = 12.dp)) {
+            Column(Modifier.fillMaxWidth().padding(start = 18.dp, top = 4.dp, bottom = 6.dp)) {
                 category.sections.forEachIndexed { index, section ->
                     val delay = CHAPTER_REVEAL_DELAY + index * MorpheMotion.REVEAL_STAGGER
                     SettingsChapterLink(
@@ -481,7 +447,7 @@ private fun SettingsStatusFooter(
     storage: SettingsStorageState,
     onOpenStorage: () -> Unit,
 ) {
-    val colors = MorpheTheme.colors
+    (val primary, val success, val warning, val danger) = MorpheTheme.colors
     val rule = settingsRuleColor()
     Column(Modifier.fillMaxWidth()) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(rule))
@@ -492,20 +458,20 @@ private fun SettingsStatusFooter(
             val problems = health.problems.sortedBy { it.section.ordinal }
             if (problems.isNotEmpty()) {
                 FooterLine(onClick = { state.jumpTo(problems.first().section) }) { _ ->
-                    StatusDot(colors.danger)
+                    StatusDot(danger)
                     Text(
                         text = pluralStringResource(Res.plurals.settings_problems_count, problems.size, problems.size),
                         style = footerStyle(),
-                        color = colors.danger,
+                        color = danger,
                     )
                 }
             }
             FooterLine(onClick = { state.jumpTo(SettingsSectionId.ABOUT) }) { _ ->
                 FooterKey(stringResource(Res.string.settings_footer_app))
-                Text(status.version, style = footerStyle(FontWeight.Medium), color = colors.primary, modifier = Modifier.weight(1f), maxLines = 1)
+                Text(status.version, style = footerStyle(FontWeight.Medium), color = primary, modifier = Modifier.weight(1f), maxLines = 1)
                 when (status.update) {
-                    is AppUpdateCheck.Available -> FooterState(stringResource(Res.string.settings_footer_update), colors.warning)
-                    AppUpdateCheck.UpToDate -> FooterState(stringResource(Res.string.settings_footer_latest), colors.success)
+                    is AppUpdateCheck.Available -> FooterState(stringResource(Res.string.settings_footer_update), warning)
+                    AppUpdateCheck.UpToDate -> FooterState(stringResource(Res.string.settings_footer_latest), success)
                     else -> Unit
                 }
             }
@@ -515,8 +481,8 @@ private fun SettingsStatusFooter(
                 FooterState(
                     text = stringResource(Res.string.settings_footer_adb),
                     color = when {
-                        SettingsProblem.ADB_NOT_FOUND in health -> colors.danger
-                        status.adbRunning -> colors.success
+                        SettingsProblem.ADB_NOT_FOUND in health -> danger
+                        status.adbRunning -> success
                         else -> rule
                     },
                 )
@@ -534,7 +500,7 @@ private fun SettingsStatusFooter(
                 FooterValue(
                     text = signingKeyLabel(health),
                     hovered = hovered,
-                    color = if (SettingsProblem.KEYSTORE_LOCKED in health) colors.danger else null,
+                    color = if (SettingsProblem.KEYSTORE_LOCKED in health) danger else null,
                 )
             }
         }
@@ -551,7 +517,7 @@ private fun signingKeyLabel(health: SettingsHealth): String {
 
 @Composable
 private fun footerStyle(weight: FontWeight = FontWeight.Normal) =
-    MorpheTheme.typography.codeExtraSmall.copy(fontSize = 11.sp, fontWeight = weight)
+    MorpheTheme.typography.labelSmall.copy(fontWeight = weight)
 
 @Composable
 private fun FooterLine(onClick: () -> Unit, content: @Composable RowScope.(hovered: Boolean) -> Unit) {
@@ -603,7 +569,7 @@ private fun FooterKey(text: String) {
         text = text,
         style = footerStyle(),
         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.tertiaryText),
-        modifier = Modifier.width(44.dp),
+        modifier = Modifier.width(48.dp),
     )
 }
 

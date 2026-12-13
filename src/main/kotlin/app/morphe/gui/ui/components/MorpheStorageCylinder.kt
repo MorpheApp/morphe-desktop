@@ -133,12 +133,12 @@ private class CylinderGeometry(canvasWidth: Float, pad: Float, val w: Float, val
     fun segmentAt(position: Offset, fractions: List<Float>): Int? {
         if (position.x !in x0..x1) return null
         val stack = stack(fractions)
-        val (topIndex, lidY, _) = stack.lastOrNull() ?: return null
+        val [topIndex, lidY, _] = stack.lastOrNull() ?: return null
         val nx = (position.x - cx) / rx
         val ny = (position.y - lidY) / ry
         if (nx * nx + ny * ny <= 1f) return topIndex
         val curve = ry * sqrt((1f - nx * nx).coerceAtLeast(0f))
-        return stack.firstOrNull { (_, yTop, yBottom) -> position.y in (yTop + curve)..(yBottom + curve) }?.first
+        return stack.firstOrNull { [_, yTop, yBottom] -> position.y in (yTop + curve)..(yBottom + curve) }?.first
     }
 }
 
@@ -175,7 +175,7 @@ private fun DrawScope.drawCylinder(
     drawOval(glass.copy(alpha = 0.16f), topLeft = g.ellipse(g.top).topLeft, size = g.ellipse(g.top).size, style = Stroke(1f))
 
     val stack = g.stack(fractions)
-    stack.forEach { (index, yTop, yBottom) ->
+    stack.forEach { [index, yTop, yBottom] ->
         val alpha = alphaOf(index)
         val band = g.band(yTop, yBottom)
         drawPath(band, segments[index].color, alpha = alpha)
@@ -190,12 +190,12 @@ private fun DrawScope.drawCylinder(
             style = Stroke(1f),
         )
     }
-    stack.firstOrNull { it.first == highlighted }?.let { (index, yTop, yBottom) ->
+    stack.firstOrNull { it.first == highlighted }?.let { [index, yTop, yBottom] ->
         val band = g.band(yTop, yBottom)
         drawPath(band, Color.White, alpha = HIGHLIGHT_LIFT)
         drawPath(band, lerp(segments[index].color, Color.White, 0.45f), style = Stroke(HIGHLIGHT_STROKE.toPx()))
     }
-    stack.lastOrNull()?.let { (index, yTop, _) ->
+    stack.lastOrNull()?.let { [index, yTop, _] ->
         val alpha = alphaOf(index)
         val lid = g.ellipse(yTop)
         drawOval(lerp(segments[index].color, Color.White, 0.28f), lid.topLeft, lid.size, alpha = alpha)

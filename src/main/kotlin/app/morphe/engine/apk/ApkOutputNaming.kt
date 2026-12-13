@@ -73,10 +73,6 @@ object ApkOutputNaming {
     fun resolveAppDisplayName(apkFile: File): String? =
         ApkInspector.inspect(apkFile)?.applicationLabel?.takeIf { it.isNotBlank() }
 
-    /** Reads `versionName` from the APK or bundle manifest. */
-    fun resolveAppVersion(apkFile: File): String? =
-        ApkInspector.inspect(apkFile)?.versionName?.takeIf { it.isNotBlank() }
-
     /** How patched APKs are named and where under the output folder they go. */
     data class Format(
         val pattern: String = DEFAULT_PATTERN,
@@ -128,7 +124,7 @@ object ApkOutputNaming {
         val kept = parts.toMutableList()
         var i = 0
         while (i < kept.size) {
-            val (text, isToken) = kept[i]
+            val [text, isToken] = kept[i]
             if (isToken && text.isBlank()) {
                 kept.removeAt(i)
                 when {

@@ -27,10 +27,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -50,6 +48,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -57,22 +56,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.morphe.gui.LocalIsPatching
 import app.morphe.gui.ui.components.MorpheBadge
 import app.morphe.gui.ui.components.MorpheBadgeTone
@@ -96,9 +93,6 @@ import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 
 /** Returns true if every whitespace-separated word in [query] appears in [texts] (case-insensitive). */
-fun matchesSettingQuery(query: String, vararg texts: String): Boolean =
-    matchesSettingQuery(query, texts.asList())
-
 fun matchesSettingQuery(query: String, texts: List<String>): Boolean {
     val tokens = query.trim().lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
     if (tokens.isEmpty()) return true
@@ -116,21 +110,15 @@ val LocalSettingsLocked = compositionLocalOf { false }
 internal class SettingsSectionInfo(
     val id: SettingsSectionId?,
     val title: String,
+    val icon: ImageVector?,
     val matches: MutableMap<Any, Int>,
 )
 
 internal val LocalSettingsSection = staticCompositionLocalOf<SettingsSectionInfo?> { null }
 
-private val RowStartPadding = 28.dp
-private val ChildStartPadding = 54.dp
-private val RowVerticalPadding = 18.dp
-private val WrapControlsBelow = 560.dp
-private val DescriptionMaxWidth = 480.dp
-private val SectionGap = 56.dp
+private val WrapControlsBelow = 480.dp
+private val SectionGap = 22.dp
 private const val RULE_ALPHA = 0.55f
-private const val HOVER_ALPHA = 0.028f
-private const val GLOW_ALPHA = 0.14f
-private const val PROBLEM_TINT_ALPHA = 0.05f
 
 @Composable
 internal fun settingsRuleColor(): Color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = RULE_ALPHA)
@@ -164,6 +152,7 @@ internal fun rememberSegmentShape(position: SegmentPosition): Shape {
 
 // endregion
 
+@PublishedApi
 internal data class SegmentEntry(
     val key: Any?,
     val visible: Boolean,
@@ -181,11 +170,12 @@ internal data class SettingsRowMeta(
 )
 
 /**
- * Builds the rows of a [SettingsGroup]. Rows filter themselves against the search, show a dot when
- * they differ from their default (which turns into a reset button on hover), and dim inside a
- * section that's locked while patching.
+ * Builds the rows of a [SettingsGroup]. Rows filter themselves against the search, render inside
+ * stacked [SettingsSegmentCard]s, offer a hover-to-reset action when off their default, and dim
+ * inside a section that's locked while patching.
  */
 class SettingsGroupBuilder {
+    @PublishedApi
     internal val entries = mutableListOf<SegmentEntry>()
 
     /** A raw card, stacked with rounded group corners. For lists that aren't settings. */
@@ -201,6 +191,7 @@ class SettingsGroupBuilder {
     fun blockItem(
         key: Any? = null,
         visible: Boolean = true,
+        icon: ImageVector? = null,
         title: String = "",
         keywords: List<String> = emptyList(),
         child: Boolean = false,
@@ -211,8 +202,9 @@ class SettingsGroupBuilder {
         onClick: (() -> Unit)? = null,
         content: @Composable ColumnScope.() -> Unit,
     ) {
-        row(key, visible, SettingsRowMeta(title, keywords + title, changed)) {
+        row(key, visible, SettingsRowMeta(title, keywords + title, changed)) { shape ->
             SettingsRow(
+                shape = shape,
                 child = child,
                 changed = changed,
                 onReset = onReset,
@@ -220,6 +212,7 @@ class SettingsGroupBuilder {
                 enabled = enabled,
                 onClick = onClick,
                 role = if (onClick != null) Role.Button else null,
+                leading = icon?.let { { SettingsRowIcon(it) } },
                 content = content,
             )
         }
@@ -228,6 +221,7 @@ class SettingsGroupBuilder {
     fun toggleItem(
         key: Any? = null,
         visible: Boolean = true,
+        icon: ImageVector? = null,
         title: String,
         description: String? = null,
         disabledDescription: String? = null,
@@ -241,8 +235,9 @@ class SettingsGroupBuilder {
         onCheckedChange: (Boolean) -> Unit,
     ) {
         val changed = defaultChecked != null && checked != defaultChecked
-        row(key, visible, SettingsRowMeta(title, listOfNotNull(title, description) + keywords, changed)) {
+        row(key, visible, SettingsRowMeta(title, listOfNotNull(title, description) + keywords, changed)) { shape ->
             SettingsRow(
+                shape = shape,
                 child = child,
                 changed = changed,
                 onReset = defaultChecked?.let { default -> { onCheckedChange(default) } },
@@ -250,8 +245,9 @@ class SettingsGroupBuilder {
                 enabled = enabled,
                 onClick = { onCheckedChange(!checked) },
                 role = Role.Switch,
+                leading = icon?.let { { SettingsRowIcon(it) } },
                 trailing = {
-                    SettingsSwitch(
+                    MorpheSwitch(
                         checked = checked,
                         onCheckedChange = onCheckedChange,
                         enabled = enabled && !LocalSettingsLocked.current,
@@ -267,6 +263,7 @@ class SettingsGroupBuilder {
     fun actionItem(
         key: Any? = null,
         visible: Boolean = true,
+        icon: ImageVector? = null,
         title: String,
         description: String? = null,
         keywords: List<String> = emptyList(),
@@ -280,8 +277,10 @@ class SettingsGroupBuilder {
         detail: (@Composable ColumnScope.() -> Unit)? = null,
         trailing: (@Composable RowScope.() -> Unit)? = null,
     ) {
-        row(key, visible, SettingsRowMeta(title, listOfNotNull(title, description) + keywords, changed)) {
+        val resolvedLeading = leading ?: icon?.let { { SettingsRowIcon(it) } }
+        row(key, visible, SettingsRowMeta(title, listOfNotNull(title, description) + keywords, changed)) { shape ->
             SettingsRow(
+                shape = shape,
                 child = child,
                 changed = changed,
                 onReset = onReset,
@@ -289,7 +288,7 @@ class SettingsGroupBuilder {
                 enabled = enabled,
                 onClick = onClick,
                 role = if (onClick != null) Role.Button else null,
-                leading = leading,
+                leading = resolvedLeading,
                 trailing = trailing ?: onClick?.let {
                     {
                         Icon(
@@ -308,8 +307,9 @@ class SettingsGroupBuilder {
     }
 
     fun dropdownItem(
-        key: Any? = null,
+        @Suppress("SameParameterValue") key: Any? = null,
         visible: Boolean = true,
+        icon: ImageVector? = null,
         title: String,
         description: String? = null,
         keywords: List<String> = emptyList(),
@@ -327,6 +327,7 @@ class SettingsGroupBuilder {
         actionItem(
             key = key,
             visible = visible,
+            icon = icon,
             title = title,
             description = description,
             keywords = keywords + items.map { it.label },
@@ -352,6 +353,7 @@ class SettingsGroupBuilder {
     fun <T> choiceItem(
         key: Any? = null,
         visible: Boolean = true,
+        icon: ImageVector? = null,
         title: String,
         description: String? = null,
         descriptionColor: Color? = null,
@@ -366,13 +368,21 @@ class SettingsGroupBuilder {
         onSelect: (T) -> Unit,
     ) {
         val changed = default != null && selected != default
-        row(key, visible, SettingsRowMeta(title, listOfNotNull(title, description) + keywords + segments.map { it.label }, changed)) {
+        val searchTexts = buildList {
+            add(title)
+            if (description != null) add(description)
+            addAll(keywords)
+            segments.mapTo(this) { it.label }
+        }
+        row(key, visible, SettingsRowMeta(title, searchTexts, changed)) { shape ->
             SettingsRow(
+                shape = shape,
                 child = child,
                 changed = changed,
                 onReset = default?.let { value -> { onSelect(value) } },
                 problem = problem,
                 enabled = enabled,
+                leading = icon?.let { { SettingsRowIcon(it) } },
                 trailing = {
                     MorpheSegmentedControl(
                         segments = segments,
@@ -392,15 +402,15 @@ class SettingsGroupBuilder {
         key: Any?,
         visible: Boolean,
         meta: SettingsRowMeta,
-        content: @Composable () -> Unit,
+        content: @Composable (Shape) -> Unit,
     ) {
-        entries.add(SegmentEntry(key = key ?: meta.title, visible = visible, row = meta, content = { content() }))
+        entries.add(SegmentEntry(key = key ?: meta.title, visible = visible, row = meta, content = content))
     }
 }
 
-/** Stacks rows; settings rows are ruled lines, raw [SettingsGroupBuilder.item] cards keep rounded corners. */
+/** Stacks rows inside segmented rounded cards. */
 @Composable
-fun SettingsGroup(
+inline fun SettingsGroup(
     modifier: Modifier = Modifier,
     builder: @Composable SettingsGroupBuilder.() -> Unit,
 ) {
@@ -410,6 +420,7 @@ fun SettingsGroup(
 }
 
 @Composable
+@PublishedApi
 internal fun SettingsGroupContent(
     entries: List<SegmentEntry>,
     modifier: Modifier = Modifier,
@@ -419,8 +430,8 @@ internal fun SettingsGroupContent(
     val page = LocalSettingsPageState.current
     val corpusPrefix = listOfNotNull(section?.title)
 
-    val shown = entries.map { entry ->
-        entry.visible && (query.isBlank() || entry.row == null || matchesSettingQuery(query, corpusPrefix + entry.row.searchTexts))
+    val shown = entries.map { (val visible, val row) ->
+        visible && (query.isBlank() || row == null || matchesSettingQuery(query, corpusPrefix + row.searchTexts))
     }
     val groupKey = remember { Any() }
     if (section != null) {
@@ -429,46 +440,40 @@ internal fun SettingsGroupContent(
         DisposableEffect(section) { onDispose { section.matches.remove(groupKey) } }
     }
 
-    val firstCard = entries.indices.firstOrNull { shown[it] && entries[it].row == null }
-    val lastCard = entries.indices.lastOrNull { shown[it] && entries[it].row == null }
+    val firstVisible = entries.indices.firstOrNull { shown[it] }
+    val lastVisible = entries.indices.lastOrNull { shown[it] }
 
     Column(modifier = modifier.fillMaxWidth()) {
         entries.forEachIndexed { index, entry ->
-            val meta = entry.row
-            val rowKey = if (meta != null && section?.id != null) "${section.id.name}:${entry.key}" else null
-            if (meta != null && rowKey != null && page != null && section?.id != null) {
-                val sectionId = section.id
-                SideEffect {
-                    page.setChanged(rowKey, sectionId, entry.visible && meta.changed)
-                    page.setHit(SettingsSearchHit(rowKey, sectionId, meta.title), page.isSearching && shown[index])
+            key(entry.key ?: index) {
+                val meta = entry.row
+                val rowKey = if (meta != null && section?.id != null) "${section.id.name}:${entry.key}" else null
+                if (meta != null && rowKey != null && page != null && section?.id != null) {
+                    val sectionId = section.id
+                    SideEffect {
+                        page.setChanged(rowKey, sectionId, entry.visible && meta.changed)
+                        page.setHit(SettingsSearchHit(rowKey, sectionId, meta.title), page.isSearching && shown[index])
+                    }
+                    DisposableEffect(rowKey) { onDispose { page.forgetRow(rowKey) } }
                 }
-                DisposableEffect(rowKey) { onDispose { page.forgetRow(rowKey) } }
-            }
 
-            val shape = if (meta == null) {
-                rememberSegmentShape(
-                    when {
-                        index == firstCard && index == lastCard -> SegmentPosition.SINGLE
-                        index == firstCard -> SegmentPosition.FIRST
-                        index == lastCard -> SegmentPosition.LAST
+                val shape = rememberSegmentShape(
+                    when (index) {
+                        firstVisible -> if (index == lastVisible) SegmentPosition.SINGLE else SegmentPosition.FIRST
+                        lastVisible -> SegmentPosition.LAST
                         else -> SegmentPosition.MIDDLE
                     },
                 )
-            } else {
-                RoundedCornerShape(0.dp)
-            }
 
-            AnimatedVisibility(
-                visible = shown[index],
-                enter = expandVertically(MorpheMotion.mediumTween()) + fadeIn(MorpheMotion.fastTween()),
-                exit = shrinkVertically(MorpheMotion.mediumTween()) + fadeOut(MorpheMotion.fastTween()),
-            ) {
-                val tracked = if (rowKey != null && page != null) with(page) { Modifier.trackRow(rowKey) } else Modifier
-                Column(modifier = tracked.fillMaxWidth()) {
-                    if (meta == null && firstCard != null && index > firstCard) {
-                        Spacer(modifier = Modifier.height(2.dp))
-                    }
-                    CompositionLocalProvider(LocalSettingsRowKey provides rowKey) {
+                AnimatedVisibility(
+                    visible = shown[index],
+                    enter = expandVertically(MorpheMotion.mediumTween()) + fadeIn(MorpheMotion.fastTween()),
+                    exit = shrinkVertically(MorpheMotion.mediumTween()) + fadeOut(MorpheMotion.fastTween()),
+                ) {
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        if (firstVisible != null && index > firstVisible) {
+                            Spacer(modifier = Modifier.height(2.dp))
+                        }
                         entry.content(shape)
                     }
                 }
@@ -477,15 +482,15 @@ internal fun SettingsGroupContent(
     }
 }
 
-internal val LocalSettingsRowKey = staticCompositionLocalOf<String?> { null }
-
 /**
- * One ruled settings row: text on the left, a control on the right (under the text when narrow),
- * a dot in the margin when it differs from its default, and a red edge when [problem] is set.
+ * One settings row inside a [SettingsSegmentCard]: optional leading icon, text on the left,
+ * a control on the right (wrapping underneath when narrow), hover-to-reset when [changed] is
+ * true, and a danger accent when [problem] is set.
  */
 @Composable
 fun SettingsRow(
     modifier: Modifier = Modifier,
+    shape: Shape = RoundedCornerShape(if (MorpheTheme.corners.isSharp) 2.dp else 14.dp),
     child: Boolean = false,
     changed: Boolean = false,
     onReset: (() -> Unit)? = null,
@@ -499,127 +504,129 @@ fun SettingsRow(
 ) {
     val locked = LocalSettingsLocked.current
     val active = enabled && !locked
-    val page = LocalSettingsPageState.current
-    val rowKey = LocalSettingsRowKey.current
-    val glowing = rowKey != null && page?.glowingRow == rowKey
     val interactionSource = remember { MutableInteractionSource() }
     val hovered by interactionSource.collectIsHoveredAsState()
-    val colors = MorpheTheme.colors
-    val onSurface = MaterialTheme.colorScheme.onSurface
+    (val primary, val danger) = MorpheTheme.colors
 
-    val glow by animateColorAsState(
-        targetValue = if (glowing) colors.primary.copy(alpha = GLOW_ALPHA) else Color.Transparent,
-        animationSpec = MorpheMotion.mediumTween(),
-        label = "settingsRowGlow",
-    )
-    val hoverBrush = Brush.horizontalGradient(
-        0f to Color.Transparent,
-        0.25f to onSurface.copy(alpha = HOVER_ALPHA),
-        0.75f to onSurface.copy(alpha = HOVER_ALPHA),
-        1f to Color.Transparent,
-    )
-    val rule = settingsRuleColor()
-
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(glow)
-            .then(if (problem != null) Modifier.background(colors.danger.copy(alpha = PROBLEM_TINT_ALPHA)) else Modifier)
-            .then(if (hovered && active) Modifier.background(hoverBrush) else Modifier)
-            .hoverable(interactionSource)
-            .then(
-                if (onClick != null && active) {
-                    Modifier
-                        .handCursor()
-                        .clickable(interactionSource = interactionSource, indication = null, role = role, onClick = onClick)
-                } else {
-                    Modifier
-                }
-            ),
+    SettingsSegmentCard(
+        shape = shape,
+        modifier = modifier,
+        enabled = active,
+        problem = problem != null,
+        interactionSource = interactionSource,
+        onClick = onClick,
+        role = role,
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
     ) {
-        BoxWithConstraints(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = if (child) ChildStartPadding else RowStartPadding, top = RowVerticalPadding, bottom = RowVerticalPadding, end = 4.dp),
-        ) {
-            val wrap = maxWidth < WrapControlsBelow
-            val body: @Composable () -> Unit = {
-                Column(
-                    modifier = Modifier.alpha(if (active) 1f else MorpheTheme.alphas.disabled),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    content()
-                    if (problem != null) {
-                        Text(
-                            text = problem,
-                            style = MorpheTheme.typography.bodySmall,
-                            color = colors.danger,
-                            modifier = Modifier.widthIn(max = DescriptionMaxWidth),
-                        )
-                    }
+        val showReset = changed && hovered && active && onReset != null
+        val resetControl: @Composable () -> Unit = {
+            if (showReset) {
+                MorpheTooltip(text = stringResource(Res.string.settings_reset_to_default)) {
+                    MorpheIconButton(
+                        icon = MorpheIcons.Undo,
+                        contentDescription = stringResource(Res.string.settings_reset_to_default),
+                        size = MorpheIconButtonSize.DEFAULT,
+                        variant = MorpheIconButtonVariant.SURFACE,
+                        iconSize = 18.dp,
+                        onClick = onReset,
+                    )
                 }
             }
+        }
+        val childDot: @Composable () -> Unit = {
+            if (child) {
+                Box(
+                    modifier = Modifier.width(16.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(6.dp)
+                            .clip(CircleShape)
+                            .background(primary.copy(alpha = 0.6f)),
+                    )
+                }
+            }
+        }
+        val body: @Composable () -> Unit = {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                content()
+                if (problem != null) {
+                    Text(
+                        text = problem,
+                        style = MorpheTheme.typography.bodySmall,
+                        color = danger,
+                    )
+                }
+            }
+        }
+
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            val wrap = maxWidth < WrapControlsBelow
             if (wrap) {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        childDot()
                         leading?.invoke()
                         Box(Modifier.weight(1f)) { body() }
+                        if (trailing == null) resetControl()
                     }
                     if (trailing != null) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), content = trailing)
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            resetControl()
+                            trailing()
+                        }
                     }
                 }
             } else {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(28.dp),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     Row(
                         modifier = Modifier.weight(1f),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(14.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
+                        childDot()
                         leading?.invoke()
                         Box(Modifier.weight(1f)) { body() }
                     }
-                    if (trailing != null) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), content = trailing)
+                    if (trailing != null || showReset) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            resetControl()
+                            trailing?.invoke(this)
+                        }
                     }
                 }
             }
         }
-
-        if (child) {
-            Text(
-                text = "└",
-                style = MorpheTheme.typography.codeSmall,
-                color = rule,
-                modifier = Modifier.padding(start = 32.dp, top = 19.dp),
-            )
-        }
-        if (problem != null) {
-            Box(Modifier.matchParentSize()) {
-                Box(Modifier.width(2.dp).fillMaxHeight().background(colors.danger))
-            }
-        }
-        if (changed) {
-            SettingsChangedMark(
-                hovered = hovered,
-                onReset = onReset?.takeIf { active },
-                modifier = Modifier.padding(start = if (child) 26.dp else 0.dp, top = 20.dp),
-            )
-        }
-        Box(
-            Modifier
-                .align(Alignment.BottomStart)
-                .fillMaxWidth()
-                .height(1.dp)
-                .background(rule),
-        )
     }
 }
 
-/** Title and description of a settings row, in the Ledger type scale. */
+@Composable
+private fun SettingsRowIcon(
+    icon: ImageVector,
+    tint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+) {
+    Icon(
+        imageVector = icon,
+        contentDescription = null,
+        tint = tint,
+        modifier = Modifier.size(20.dp),
+    )
+}
+
+/** Title and description of a settings row. */
 @Composable
 fun SettingsRowText(
     title: String,
@@ -627,19 +634,18 @@ fun SettingsRowText(
     overrideDescription: String? = null,
     descriptionColor: Color? = null,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             text = title,
-            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium, fontSize = 15.sp, lineHeight = 21.sp),
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
             color = MaterialTheme.colorScheme.onSurface,
         )
         val shownDescription = overrideDescription ?: description
         if (!shownDescription.isNullOrBlank()) {
             Text(
                 text = shownDescription,
-                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp, lineHeight = 19.sp),
+                style = MaterialTheme.typography.bodySmall,
                 color = descriptionColor ?: MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.widthIn(max = DescriptionMaxWidth),
             )
         }
     }
@@ -653,14 +659,21 @@ fun SettingsPathText(
     problem: Boolean = false,
     note: String? = null,
 ) {
-    val shape = MorpheTheme.shapes.extraSmall
+    val shape = MorpheTheme.shapes.small
     Row(
         modifier = modifier
             .padding(top = 6.dp)
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-            .outlineBorder(if (problem) MorpheTheme.colors.danger.copy(alpha = 0.5f) else settingsRuleColor(), shape)
-            .padding(horizontal = 8.dp, vertical = 4.dp),
+            .background(
+                if (problem) MorpheTheme.colors.danger.copy(alpha = 0.08f)
+                else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+            )
+            .outlineBorder(
+                if (problem) MorpheTheme.colors.danger.copy(alpha = 0.55f)
+                else rememberSettingsCardBorderColor().copy(alpha = 0.7f),
+                shape,
+            )
+            .padding(horizontal = 10.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.Top,
     ) {
@@ -691,75 +704,18 @@ private fun String.wrappableAtSeparators(): String =
         }
     }
 
-/** The house switch with an "on"/"off" label beside it, as settings rows show it. */
-@Composable
-fun SettingsSwitch(
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-    enabled: Boolean = true,
-) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(
-            text = stringResource(if (checked) Res.string.on else Res.string.off).lowercase(),
-            style = MorpheTheme.typography.codeSmall.copy(fontWeight = FontWeight.Medium, letterSpacing = 0.4.sp),
-            color = if (checked && enabled) MorpheTheme.colors.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText),
-        )
-        MorpheSwitch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled)
-    }
-}
-
-@Composable
-private fun SettingsChangedMark(
-    hovered: Boolean,
-    onReset: (() -> Unit)?,
-    modifier: Modifier = Modifier,
-) {
-    val primary = MorpheTheme.colors.primary
-    Box(modifier = modifier.width(18.dp).height(18.dp).offset(x = 3.dp), contentAlignment = Alignment.Center) {
-        if (hovered && onReset != null) {
-            MorpheTooltip(text = stringResource(Res.string.settings_reset_to_default)) {
-                Box(
-                    modifier = Modifier
-                        .size(18.dp)
-                        .clip(CircleShape)
-                        .background(primary)
-                        .handCursor()
-                        .clickable(role = Role.Button, onClick = onReset),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        imageVector = MorpheIcons.Undo,
-                        contentDescription = stringResource(Res.string.settings_reset_to_default),
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(12.dp),
-                    )
-                }
-            }
-        } else {
-            Box(
-                Modifier
-                    .size(12.dp)
-                    .clip(CircleShape)
-                    .background(primary.copy(alpha = 0.15f)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Box(Modifier.size(6.dp).clip(CircleShape).background(primary))
-            }
-        }
-    }
-}
-
-/** A titled block of settings rows, with a ruled header in the Ledger style. */
+/** A titled block of settings rows, with a compact icon header matching Morphe cards. */
 @Composable
 fun SettingsSection(
     title: String,
     modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
     subtitle: String? = null,
     trailing: (@Composable RowScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val matches = remember { mutableStateMapOf<Any, Int>() }
-    val info = remember(title) { SettingsSectionInfo(id = null, title = title, matches = matches) }
+    val info = remember(title, icon) { SettingsSectionInfo(id = null, title = title, icon = icon, matches = matches) }
     SettingsSectionLayout(info, modifier, subtitle, trailing, content)
 }
 
@@ -774,7 +730,7 @@ fun SettingsSection(
 ) {
     val title = stringResource(id.titleRes)
     val matches = remember { mutableStateMapOf<Any, Int>() }
-    val info = remember(id, title) { SettingsSectionInfo(id = id, title = title, matches = matches) }
+    val info = remember(id, title) { SettingsSectionInfo(id = id, title = title, icon = id.icon, matches = matches) }
     val isPatching by LocalIsPatching.current
     val locked = id.lockedWhilePatching && isPatching
     val page = LocalSettingsPageState.current
@@ -812,7 +768,6 @@ private fun SettingsSectionLayout(
 ) {
     val query = LocalSettingsSearchQuery.current
     val visible = query.isBlank() || info.matches.values.sum() > 0
-    val ruleHi = rememberSettingsCardBorderColor()
     CompositionLocalProvider(LocalSettingsSection provides info) {
         Column(
             modifier = modifier
@@ -824,15 +779,23 @@ private fun SettingsSectionLayout(
                     modifier = Modifier
                         .fillMaxWidth()
                         .semantics { heading() }
-                        .padding(bottom = 12.dp),
+                        .padding(start = 2.dp, bottom = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
+                    if (info.icon != null) {
+                        Icon(
+                            imageVector = info.icon,
+                            contentDescription = null,
+                            tint = MorpheTheme.colors.primary,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
                     Text(
                         text = info.title,
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 21.sp, letterSpacing = (-0.3).sp),
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.weight(1f).alignByBaseline(),
+                        modifier = Modifier.weight(1f),
                     )
                     trailing?.invoke(this)
                     if (!subtitle.isNullOrBlank()) {
@@ -843,11 +806,10 @@ private fun SettingsSectionLayout(
                             textAlign = TextAlign.End,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.widthIn(max = SubtitleMaxWidth).alignByBaseline(),
+                            modifier = Modifier.widthIn(max = SubtitleMaxWidth),
                         )
                     }
                 }
-                Box(Modifier.fillMaxWidth().height(1.dp).background(ruleHi))
             }
             content()
         }
@@ -887,23 +849,27 @@ internal fun Color.raisedAgainst(
 internal fun rememberSettingsCardBorderColor(): Color =
     MaterialTheme.colorScheme.outlineVariant.raisedAgainst(MaterialTheme.colorScheme.background)
 
-/** A rounded card for grouped content outside the settings rows (About, Licenses, batch pickers). */
+/** A rounded card for grouped content and settings rows. */
 @Composable
 fun SettingsSegmentCard(
     shape: Shape = RoundedCornerShape(if (MorpheTheme.corners.isSharp) 2.dp else 14.dp),
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    problem: Boolean = false,
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     onClick: (() -> Unit)? = null,
     role: Role? = null,
     contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val interactionSource = remember { MutableInteractionSource() }
     val isHovered by interactionSource.collectIsHoveredAsState()
     val isPressed by interactionSource.collectIsPressedAsState()
     val interactive = onClick != null && enabled
+    val danger = MorpheTheme.colors.danger
 
-    val baseContainer = MaterialTheme.colorScheme.surfaceColorAtElevation(3.dp)
+    val baseContainer = MaterialTheme.colorScheme.surfaceColorAtElevation(3.dp).let {
+        if (problem) lerp(it, danger, 0.06f) else it
+    }
     val targetContainer = when {
         !interactive -> baseContainer
         isPressed -> MaterialTheme.colorScheme.surfaceColorAtElevation(8.dp)
@@ -912,7 +878,7 @@ fun SettingsSegmentCard(
     }
     val containerColor by animateColorAsState(targetContainer, MorpheMotion.fastTween(), label = "segmentContainer")
 
-    val baseBorder = rememberSettingsCardBorderColor()
+    val baseBorder = if (problem) danger.copy(alpha = 0.65f) else rememberSettingsCardBorderColor()
     val targetBorder = when {
         !interactive -> baseBorder
         isPressed -> lerp(baseBorder, MorpheTheme.colors.primary, 0.55f)
@@ -925,10 +891,10 @@ fun SettingsSegmentCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
+            .hoverable(interactionSource)
             .then(
                 if (interactive) {
                     Modifier
-                        .hoverable(interactionSource)
                         .handCursor()
                         .clickable(interactionSource = interactionSource, indication = null, role = role, onClick = onClick)
                 } else {

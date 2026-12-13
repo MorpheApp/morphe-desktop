@@ -63,7 +63,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
@@ -77,7 +76,7 @@ private const val FLY_MILLIS = 1500
 private const val RAIL_MILLIS = 500
 private const val SLOT_INDEX = 5
 
-/** A small uppercase caption over each end of the handoff, like "On this computer". */
+/** A small caption over each end of the handoff, like "On this computer". */
 @Composable
 internal fun HandoffEndLabel(icon: ImageVector, text: String, modifier: Modifier = Modifier) {
     Row(
@@ -92,8 +91,8 @@ internal fun HandoffEndLabel(icon: ImageVector, text: String, modifier: Modifier
             modifier = Modifier.size(13.dp),
         )
         Text(
-            text = text.uppercase(),
-            style = MorpheTheme.typography.codeExtraSmall.copy(fontWeight = FontWeight.Medium, letterSpacing = 0.13.em),
+            text = text,
+            style = MorpheTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText),
         )
     }
@@ -313,9 +312,9 @@ internal fun HandoffPhone(
                 if (!reducedMotion) {
                     shake.animateTo(0f, keyframes {
                         durationMillis = 400
-                        -5f at 100
+                        (-5f) at 100
                         4f at 200
-                        -2f at 300
+                        (-2f) at 300
                     })
                 }
             }

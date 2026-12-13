@@ -7,11 +7,12 @@ package app.morphe.gui.ui.components.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.setValue
@@ -21,7 +22,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.apk.AndroidArchitectures
 import app.morphe.engine.apk.ApkOutputNaming
@@ -34,6 +37,7 @@ import app.morphe.gui.ui.components.MorpheChoiceChip
 import app.morphe.gui.ui.components.MorpheSegment
 import app.morphe.gui.ui.components.SettingsStateHolder
 import app.morphe.gui.ui.components.SlimTextField
+import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.morphe_desktop.generated.resources.*
@@ -43,8 +47,9 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import java.time.LocalDate
+import kotlin.time.Duration.Companion.milliseconds
 
-private const val PATTERN_SAVE_DEBOUNCE_MS = 400L
+private val PATTERN_SAVE_DEBOUNCE = 400.milliseconds
 
 /** Supported target architectures for library stripping, with what runs them. */
 internal val STRIP_LIBS_ARCHS = listOf(
@@ -87,6 +92,7 @@ internal fun AdvancedSettings(
         SettingsGroup {
             toggleItem(
                 key = "expert_mode",
+                icon = MorpheIcons.Psychology,
                 title = stringResource(Res.string.settings_toggle_expert_mode_label),
                 description = stringResource(Res.string.settings_toggle_expert_mode_desc),
                 disabledDescription = stringResource(Res.string.settings_expert_mode_disabled_in_flow),
@@ -117,6 +123,7 @@ internal fun AdvancedSettings(
         SettingsGroup {
             choiceItem(
                 key = "save_to",
+                icon = MorpheIcons.FolderOpen,
                 title = stringResource(Res.string.settings_output_save_to_title),
                 description = stringResource(Res.string.settings_output_save_to_desc),
                 keywords = listOf("output", "folder", "directory", "location"),
@@ -128,13 +135,22 @@ internal fun AdvancedSettings(
                 default = false,
                 problem = if (folderMissing) stringResource(SettingsProblem.OUTPUT_FOLDER_MISSING.messageRes) else null,
                 detail = {
+                    val resolvedPath = customDir?.let { config.resolvedDefaultOutputDirectory()?.absolutePath ?: it }
+                    val storablePath = customDir?.let(PortablePaths::storableForm)
                     SettingsPathText(
-                        path = customDir?.let { config.resolvedDefaultOutputDirectory()?.absolutePath ?: it }
-                            ?: stringResource(Res.string.settings_output_save_to_apk_folder_path),
+                        path = storablePath ?: stringResource(Res.string.settings_output_save_to_apk_folder_path),
                         problem = folderMissing,
                     )
                     if (customDir != null) {
-                        StoredPathResolutionText(customDir)
+                        if (storablePath != null && resolvedPath != null && storablePath != resolvedPath) {
+                            Text(
+                                text = stringResource(Res.string.settings_dialog_resolves_to_message, resolvedPath),
+                                style = MorpheTheme.typography.labelExtraSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                         MorpheButton(
                             label = stringResource(Res.string.settings_output_choose_another),
                             variant = MorpheButtonVariant.GHOST,
@@ -148,6 +164,7 @@ internal fun AdvancedSettings(
             )
             toggleItem(
                 key = "folder_per_app",
+                icon = MorpheIcons.Folder,
                 title = stringResource(Res.string.settings_output_folder_per_app_title),
                 description = stringResource(Res.string.settings_output_folder_per_app_desc),
                 keywords = listOf("subfolder"),
@@ -178,6 +195,7 @@ internal fun AdvancedSettings(
         SettingsGroup {
             toggleItem(
                 key = "route_links",
+                icon = MorpheIcons.Route,
                 title = stringResource(Res.string.settings_toggle_route_links_label),
                 description = stringResource(Res.string.settings_toggle_route_links_desc),
                 keywords = listOf("links", "browser", "open by default"),
@@ -189,6 +207,7 @@ internal fun AdvancedSettings(
                 key = "disable_stock_links",
                 visible = config.autoRouteLinksAfterInstall,
                 child = true,
+                icon = MorpheIcons.LinkOff,
                 title = stringResource(Res.string.settings_toggle_disable_stock_links_label),
                 description = stringResource(Res.string.settings_toggle_disable_stock_links_desc),
                 checked = config.disableStockLinksAfterInstall,
@@ -211,11 +230,22 @@ internal fun AdvancedSettings(
                 onReset = settings::resetKeystore,
                 problem = if (SettingsProblem.KEYSTORE_LOCKED in health) stringResource(SettingsProblem.KEYSTORE_LOCKED.messageRes) else null,
             ) {
-                SettingsRowText(
-                    title = stringResource(Res.string.settings_signing_keystore_title),
-                    description = stringResource(Res.string.settings_signing_same_key_note),
-                )
-                Column(Modifier.padding(top = 12.dp).widthIn(max = 620.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Icon(
+                        imageVector = MorpheIcons.Key,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(20.dp),
+                    )
+                    SettingsRowText(
+                        title = stringResource(Res.string.settings_signing_keystore_title),
+                        description = stringResource(Res.string.settings_signing_same_key_note),
+                    )
+                }
+                Column(Modifier.padding(top = 12.dp).fillMaxWidth()) {
                     SigningSection(
                         keystorePath = config.keystorePath,
                         keystorePassword = config.keystorePassword,
@@ -240,10 +270,11 @@ internal fun AdvancedSettings(
         subtitle = stringResource(Res.string.settings_strip_libs_subtitle),
     ) {
         SettingsGroup {
-            STRIP_LIBS_ARCHS.forEach { (arch, descriptionRes) ->
+            STRIP_LIBS_ARCHS.forEach { [arch, descriptionRes] ->
                 val keep = arch in config.keepArchitectures
                 toggleItem(
                     key = arch,
+                    icon = MorpheIcons.LayersClear,
                     title = arch,
                     description = stringResource(descriptionRes),
                     keywords = listOf("abi", "architecture", "native libraries"),
@@ -265,6 +296,7 @@ internal fun AdvancedSettings(
         SettingsGroup {
             toggleItem(
                 key = "developer_options",
+                icon = MorpheIcons.CodeXml,
                 title = stringResource(Res.string.settings_toggle_developer_options_label),
                 description = stringResource(Res.string.settings_toggle_developer_options_desc),
                 checked = config.developerOptions,
@@ -275,6 +307,7 @@ internal fun AdvancedSettings(
                 key = "validate_fingerprints",
                 visible = config.developerOptions,
                 child = true,
+                icon = MorpheIcons.CheckCircle,
                 title = stringResource(Res.string.settings_dev_validate_label),
                 description = stringResource(Res.string.settings_dev_validate_desc),
                 keywords = listOf("fingerprint", "match"),
@@ -286,6 +319,7 @@ internal fun AdvancedSettings(
                 key = "verify_sdk",
                 visible = config.developerOptions,
                 child = true,
+                icon = MorpheIcons.Verified,
                 title = stringResource(Res.string.settings_dev_verify_sdk_label),
                 description = stringResource(Res.string.settings_dev_verify_sdk_desc),
                 keywords = listOf("d8", "zipalign"),
@@ -300,6 +334,7 @@ internal fun AdvancedSettings(
                 key = "sdk_path",
                 visible = config.developerOptions && config.verifyWithSdk,
                 child = true,
+                icon = MorpheIcons.FolderOpen,
                 title = stringResource(Res.string.settings_dev_sdk_path_label),
                 keywords = listOf("android sdk", "build tools"),
                 changed = customSdk != null,
@@ -363,7 +398,6 @@ internal fun AdvancedSettings(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FileNamePatternEditor(
     pattern: String,
@@ -373,7 +407,7 @@ private fun FileNamePatternEditor(
     var draft by remember(pattern) { mutableStateOf(pattern) }
     LaunchedEffect(draft) {
         if (draft == pattern) return@LaunchedEffect
-        delay(PATTERN_SAVE_DEBOUNCE_MS)
+        delay(PATTERN_SAVE_DEBOUNCE)
         onChange(draft)
     }
     val locked = LocalSettingsLocked.current
@@ -383,17 +417,28 @@ private fun FileNamePatternEditor(
         .toList()
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        SettingsRowText(
-            title = stringResource(Res.string.settings_file_name_title),
-            description = stringResource(Res.string.settings_file_name_desc),
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Icon(
+                imageVector = MorpheIcons.Edit,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(20.dp),
+            )
+            SettingsRowText(
+                title = stringResource(Res.string.settings_file_name_title),
+                description = stringResource(Res.string.settings_file_name_desc),
+            )
+        }
         SlimTextField(
             value = draft,
             onValueChange = { draft = it },
             placeholder = ApkOutputNaming.DEFAULT_PATTERN,
             enabled = !locked,
             isError = unknown.isNotEmpty(),
-            modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth(),
             trailing = {
                 Text(
                     text = ".${ApkOutputNaming.EXTENSION}",

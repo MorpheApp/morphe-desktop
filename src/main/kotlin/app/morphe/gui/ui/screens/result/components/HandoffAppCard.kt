@@ -158,7 +158,7 @@ internal fun HandoffAppCard(
             if (goneNote != null) {
                 Text(
                     text = goneNote,
-                    style = MorpheTheme.typography.codeSmall,
+                    style = MorpheTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText),
                 )
             } else {
@@ -187,8 +187,8 @@ internal fun HandoffAppCard(
 private fun Fact(label: String, value: String, mono: Boolean = false, struck: Boolean = false) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
-            text = label.uppercase(),
-            style = MorpheTheme.typography.codeExtraSmall,
+            text = label,
+            style = MorpheTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText),
             modifier = Modifier.width(72.dp),
         )

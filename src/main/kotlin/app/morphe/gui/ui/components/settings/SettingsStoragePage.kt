@@ -12,6 +12,7 @@ import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -126,7 +127,7 @@ class SettingsStorageState internal constructor(private val scope: CoroutineScop
 
     fun refresh() {
         scope.launch {
-            val (fresh, free) = withContext(Dispatchers.IO) {
+            val [fresh, free] = withContext(Dispatchers.IO) {
                 CacheManager.Category.entries.associateWith { CacheManager.getDirectoryStats(it.dir) } to
                     MorpheData.root.usableSpace
             }
@@ -181,6 +182,10 @@ fun SettingsStorageBar(storage: SettingsStorageState, modifier: Modifier = Modif
     }
 }
 
+/** Stacked cylinder segments for [SettingsStorageState], bottom to top. */
+internal fun SettingsStorageState.cylinderSegments(): List<MorpheStorageSegment> =
+    CacheKind.entries.map { MorpheStorageSegment(bytesOf(it.category).toFloat(), it.color) }
+
 /** System → Storage & cache: what Morphe keeps on disk, and buttons to clear each part. */
 @Composable
 fun SettingsStoragePage(
@@ -228,43 +233,48 @@ fun SettingsStoragePage(
             },
         )
 
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(vertical = 28.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(48.dp),
+        SettingsSegmentCard(
+            modifier = Modifier.padding(top = 4.dp, bottom = 20.dp),
+            contentPadding = PaddingValues(horizontal = 24.dp, vertical = 20.dp),
         ) {
-            MorpheStorageCylinder(
-                segments = CacheKind.entries.map { MorpheStorageSegment(storage.bytesOf(it.category).toFloat(), it.color) },
-                contentDescription = stringResource(Res.string.settings_storage_chart_description),
-                highlighted = highlighted?.ordinal,
-                onHover = { index, _ -> highlighted = index?.let { CacheKind.entries[it] } },
-            )
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        text = total?.let { formatFileSize(it, locale) } ?: "…",
-                        style = MorpheTheme.typography.codeSmall.copy(fontSize = 34.sp, fontWeight = FontWeight.SemiBold),
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    Text(
-                        text = storage.freeBytes?.let {
-                            stringResource(Res.string.settings_storage_used_free, formatFileSize(it, locale))
-                        } ?: stringResource(Res.string.settings_storage_used),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Column {
-                    CacheKind.entries.forEach { kind ->
-                        StorageLegendRow(
-                            kind = kind,
-                            bytes = storage.bytesOf(kind.category),
-                            total = total ?: 0L,
-                            highlighted = highlighted == kind,
-                            onHover = { hovering ->
-                                highlighted = if (hovering) kind else highlighted.takeIf { it != kind }
-                            },
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(36.dp),
+            ) {
+                MorpheStorageCylinder(
+                    segments = storage.cylinderSegments(),
+                    contentDescription = stringResource(Res.string.settings_storage_chart_description),
+                    highlighted = highlighted?.ordinal,
+                    onHover = { index, _ -> highlighted = index?.let { CacheKind.entries[it] } },
+                )
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            text = total?.let { formatFileSize(it, locale) } ?: "…",
+                            style = MorpheTheme.typography.codeSmall.copy(fontSize = 34.sp, fontWeight = FontWeight.SemiBold),
+                            color = MaterialTheme.colorScheme.onSurface,
                         )
+                        Text(
+                            text = storage.freeBytes?.let {
+                                stringResource(Res.string.settings_storage_used_free, formatFileSize(it, locale))
+                            } ?: stringResource(Res.string.settings_storage_used),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Column {
+                        CacheKind.entries.forEach { kind ->
+                            StorageLegendRow(
+                                kind = kind,
+                                bytes = storage.bytesOf(kind.category),
+                                total = total ?: 0L,
+                                highlighted = highlighted == kind,
+                                onHover = { hovering ->
+                                    highlighted = if (hovering) kind else highlighted.takeIf { it != kind }
+                                },
+                            )
+                        }
                     }
                 }
             }
@@ -272,6 +282,7 @@ fun SettingsStoragePage(
 
         SettingsSection(
             title = stringResource(Res.string.settings_storage_caches),
+            icon = MorpheIcons.DeleteSweep,
             subtitle = stringResource(Res.string.settings_storage_caches_subtitle),
         ) {
             SettingsGroup {
@@ -311,6 +322,7 @@ fun SettingsStoragePage(
                     key = "clear_all",
                     title = stringResource(Res.string.settings_cache_clear_all_title),
                     description = stringResource(Res.string.settings_storage_clear_all_desc),
+                    leading = { ClearAllSwatch() },
                     trailing = {
                         SizeText(formatFileSize(total ?: 0L, locale))
                         MorpheButton(
@@ -399,6 +411,20 @@ private fun CacheSwatch(kind: CacheKind) {
         contentAlignment = Alignment.Center,
     ) {
         Icon(kind.icon, contentDescription = null, tint = kind.color, modifier = Modifier.size(17.dp))
+    }
+}
+
+@Composable
+private fun ClearAllSwatch() {
+    val danger = MorpheTheme.colors.danger
+    Box(
+        modifier = Modifier
+            .size(34.dp)
+            .clip(MorpheTheme.shapes.small)
+            .background(danger.copy(alpha = 0.14f)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(MorpheIcons.DeleteSweep, contentDescription = null, tint = danger, modifier = Modifier.size(17.dp))
     }
 }
 

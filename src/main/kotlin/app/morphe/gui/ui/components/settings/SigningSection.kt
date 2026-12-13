@@ -257,7 +257,6 @@ internal fun SigningSection(
             Spacer(Modifier.height(6.dp))
             MorpheButton(
                 onClick = {
-                    val file = keystoreFile
                     verifyResult = null
                     verifySuccess = false
                     isVerifying = true
@@ -265,7 +264,7 @@ internal fun SigningSection(
                         try {
                             val result = withContext(Dispatchers.IO) {
                                 KeystoreService.shared.inspectKeystore(
-                                    file,
+                                    keystoreFile,
                                     localPassword.ifEmpty { null },
                                     localAlias.ifEmpty { DEFAULT_KEYSTORE_ALIAS },
                                     localEntryPassword
@@ -451,17 +450,16 @@ internal fun SigningSection(
                 label = stringResource(Res.string.settings_signing_export_button),
                 icon = MorpheIcons.Share,
                 onClick = {
-                    val sourceFile = keystoreFile
-                    if (!sourceFile.exists()) return@MorpheButton
+                    if (!keystoreFile.exists()) return@MorpheButton
                     scope.launch {
                         val dest = MorpheFilePicker.saveFile(
                             title = getString(Res.string.settings_signing_picker_export_title),
-                            baseName = sourceFile.nameWithoutExtension,
+                            baseName = keystoreFile.nameWithoutExtension,
                             extension = "p12",
                         ) ?: return@launch
                         try {
                             val details = ApkUtils.KeyStoreDetails(
-                                sourceFile,
+                                keystoreFile,
                                 localPassword.ifEmpty { null },
                                 localAlias.ifEmpty { DEFAULT_KEYSTORE_ALIAS },
                                 localEntryPassword,

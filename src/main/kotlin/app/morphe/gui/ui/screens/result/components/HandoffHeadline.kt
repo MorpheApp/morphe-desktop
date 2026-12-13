@@ -12,8 +12,8 @@ import org.jetbrains.skia.ImageFilter
 import org.jetbrains.skia.BlendMode
 import kotlinx.coroutines.delay
 import androidx.compose.ui.unit.offset
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.layout.layout
+import kotlin.time.Duration.Companion.milliseconds
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.asComposeRenderEffect
@@ -73,7 +73,7 @@ private const val POWER_MILLIS = 1100
 private const val POWER_TOTAL = POWER_START + POWER_SPREAD + POWER_MILLIS
 private const val FAILING_MILLIS = 3200
 private const val HUM_MILLIS = 1100
-private const val BUZZ_DELAY = 1150L
+private val BuzzDelay = 1150.milliseconds
 private const val BUZZ_MILLIS = 500
 private const val BUZZ_ALPHA = 0.7f
 private const val HUM_DIM = 0.72f
@@ -144,31 +144,29 @@ internal fun HandoffHeadline(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             MorpheBadge(
-                text = stringResource(Res.string.handoff_step_patched).uppercase(),
+                text = stringResource(Res.string.handoff_step_patched),
                 tone = MorpheBadgeTone.Success,
                 variant = MorpheBadgeVariant.OUTLINED,
-                isCode = true,
             )
             Text(
                 text = "→",
-                style = MorpheTheme.typography.codeSmall,
+                style = MorpheTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.outlineVariant,
             )
             AnimatedContent(
                 targetState = tag to tagTone,
                 transitionSpec = { fadeIn(MorpheMotion.mediumTween()) togetherWith fadeOut(MorpheMotion.fastTween()) },
-            ) { (text, tone) ->
+            ) { [text, tone] ->
                 MorpheBadge(
-                    text = text.uppercase(),
+                    text = text,
                     tone = tone,
                     variant = MorpheBadgeVariant.OUTLINED,
-                    isCode = true,
                 )
             }
             if (meta != null) {
                 Text(
                     text = "· $meta",
-                    style = MorpheTheme.typography.codeSmall,
+                    style = MorpheTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText),
                 )
             }
@@ -241,7 +239,7 @@ private fun NeonHeadline(
     }
     LaunchedEffect(accent, mood) {
         if (mood != NeonMood.BUZZ || reducedMotion) return@LaunchedEffect
-        delay(BUZZ_DELAY)
+        delay(BuzzDelay)
         buzz.snapTo(BUZZ_ALPHA)
         buzz.animateTo(0f, tween(BUZZ_MILLIS))
     }
@@ -285,7 +283,7 @@ private fun NeonHeadline(
     }
     val outline = remember(density) { tubeOutline(with(density) { TubeWidth.toPx() }) }
     val glow = remember(density, tube) {
-        GlowLayers.fold(outline) { inner, (radius, strength) ->
+        GlowLayers.fold(outline) { inner, [radius, strength] ->
             val sigma = with(density) { radius.toPx() }
             ImageFilter.makeDropShadow(0f, 0f, sigma, sigma, tube.copy(alpha = strength).toArgb(), inner, null)
         }
@@ -298,12 +296,12 @@ private fun NeonHeadline(
         Text(
             text = unlit,
             style = style,
-            modifier = Modifier.matchParentSize().bleed(GlowBleed).graphicsLayer { renderEffect = outlineEffect }.padding(GlowBleed),
+            modifier = Modifier.matchParentSize().bleed().graphicsLayer { renderEffect = outlineEffect }.padding(GlowBleed),
         )
         Text(
             text = lighted,
             style = style,
-            modifier = Modifier.matchParentSize().bleed(GlowBleed).graphicsLayer {
+            modifier = Modifier.matchParentSize().bleed().graphicsLayer {
                 renderEffect = glowEffect
                 alpha = if (mood == NeonMood.HUM && !reducedMotion) hum.value else 1f
             }.padding(GlowBleed),
@@ -312,7 +310,7 @@ private fun NeonHeadline(
             Text(
                 text = lighted,
                 style = style,
-                modifier = Modifier.matchParentSize().bleed(GlowBleed).graphicsLayer {
+                modifier = Modifier.matchParentSize().bleed().graphicsLayer {
                     renderEffect = glowEffect
                     alpha = buzz.value
                 }.padding(GlowBleed),
@@ -333,9 +331,9 @@ private fun letterDelay(index: Int): Float {
 private fun switchedOn(switches: FloatArray, at: Float): Boolean =
     at >= 0f && switches.count { at >= it } % 2 == 1
 
-/** Lets the content draw [margin] past its bounds on every side without taking up the extra space. */
-private fun Modifier.bleed(margin: Dp): Modifier = layout { measurable, constraints ->
-    val px = margin.roundToPx()
+/** Lets the content draw [GlowBleed] past its bounds on every side without taking up the extra space. */
+private fun Modifier.bleed(): Modifier = layout { measurable, constraints ->
+    val px = GlowBleed.roundToPx()
     val placeable = measurable.measure(constraints.offset(px * 2, px * 2))
     layout(placeable.width - px * 2, placeable.height - px * 2) { placeable.place(-px, -px) }
 }

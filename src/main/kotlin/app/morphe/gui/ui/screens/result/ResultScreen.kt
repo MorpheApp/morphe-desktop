@@ -7,7 +7,6 @@ package app.morphe.gui.ui.screens.result
 
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -35,20 +34,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.isAltPressed
-import androidx.compose.ui.input.key.isCtrlPressed
-import androidx.compose.ui.input.key.isMetaPressed
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.config.DeleteApkAfterInstall
+import app.morphe.engine.util.Logger
 import app.morphe.engine.util.formatFileSize
 import app.morphe.gui.HomeScreenRoute
 import app.morphe.gui.LocalAdbPreference
@@ -58,10 +48,8 @@ import app.morphe.gui.SettingsScreenRoute
 import app.morphe.gui.ui.components.MorpheBadgeTone
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.components.MorpheToastHost
-import app.morphe.gui.ui.components.isShortcutPressed
 import app.morphe.gui.ui.components.rememberMorpheToastState
 import app.morphe.gui.ui.components.settings.SettingsSectionId
-import app.morphe.gui.ui.components.shortcutLabel
 import app.morphe.gui.ui.components.staggeredEntrance
 import app.morphe.gui.ui.screens.home.components.SimpleTopBar
 import app.morphe.gui.ui.screens.result.components.AlsoItem
@@ -121,12 +109,10 @@ fun ResultScreen(
     val clipboard = LocalClipboard.current
     val toast = rememberMorpheToastState()
     var logOpen by remember { mutableStateOf(false) }
-    val focus = remember { FocusRequester() }
     val file = remember(outputPath) { File(outputPath) }
     val appName = state.app?.name ?: file.nameWithoutExtension
     val locale = currentLocale()
 
-    LaunchedEffect(Unit) { focus.requestFocus() }
     LaunchedEffect(viewModel) {
         viewModel.notices.collect { notice ->
             toast.show(
@@ -152,7 +138,11 @@ fun ResultScreen(
     fun openFolder() {
         scope.launch(Dispatchers.IO) {
             val folder = file.parentFile ?: return@launch
-            runCatching { if (folder.isDirectory && Desktop.isDesktopSupported()) Desktop.getDesktop().open(folder) }
+            try {
+                if (folder.isDirectory && Desktop.isDesktopSupported()) Desktop.getDesktop().open(folder)
+            } catch (e: Exception) {
+                Logger.error("Failed to open ${folder.path}", e)
+            }
         }
     }
     fun goHome() {
@@ -160,18 +150,6 @@ fun ResultScreen(
     }
     fun openSettings(section: SettingsSectionId) {
         navController.navigate(SettingsScreenRoute(section.name)) { launchSingleTop = true }
-    }
-    fun primaryAction() {
-        val current = viewModel.state.value
-        val otherKey = current.otherKeyTarget != null ||
-            current.run?.devices?.any { it.failure?.kind == FailureKind.OTHER_KEY } == true
-        val canAct = current.apkExists && (current.phase == HandoffPhase.READY || current.phase == HandoffPhase.FAILED)
-        when {
-            !canAct -> Unit
-            otherKey && current.confirmingReplace -> viewModel.install(replace = true)
-            otherKey -> viewModel.askToReplace(true)
-            else -> viewModel.install()
-        }
     }
 
     val actions = HandoffActions(
@@ -207,35 +185,11 @@ fun ResultScreen(
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .background(screenScrim)
-            .focusRequester(focus)
-            .focusable()
-            .onPreviewKeyEvent { event ->
-                if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                val plain = !event.isCtrlPressed && !event.isMetaPressed && !event.isAltPressed
-                when {
-                    event.key == Key.Enter || event.key == Key.NumPadEnter -> { primaryAction(); true }
-                    event.key == Key.Escape -> {
-                        when {
-                            logOpen -> logOpen = false
-                            viewModel.state.value.confirmingReplace -> viewModel.askToReplace(false)
-                            else -> return@onPreviewKeyEvent false
-                        }
-                        true
-                    }
-                    plain && event.key == Key.L && !simple -> { logOpen = !logOpen; true }
-                    event.isShortcutPressed && event.key == Key.O -> { openFolder(); true }
-                    event.isShortcutPressed && event.key == Key.C && state.apkExists -> {
-                        copy(outputPath, Res.string.handoff_toast_copied_path); true
-                    }
-                    event.isShortcutPressed && event.key == Key.N -> { goHome(); true }
-                    else -> false
-                }
-            },
+            .background(screenScrim),
     ) {
         val compact = maxWidth < CompactWidth
         Column(Modifier.fillMaxSize()) {
-        SimpleTopBar(title = appName, onBack = { navController.popBackStack() })
+        SimpleTopBar(title = appName, onBack = ::goHome)
 
         BoxWithConstraints(modifier = Modifier.fillMaxWidth().weight(1f)) {
             val bodyHeight = maxHeight
@@ -334,13 +288,6 @@ fun ResultScreen(
         }
 
         HandoffFooter(
-            shortcuts = if (compact) emptyList() else buildList {
-                if (state.apkExists && (phase == HandoffPhase.READY || phase == HandoffPhase.FAILED)) add("↵" to stringResource(Res.string.handoff_key_install))
-                add(shortcutLabel("O") to stringResource(Res.string.handoff_key_open_folder))
-                if (state.apkExists) add(shortcutLabel("C") to stringResource(Res.string.handoff_key_copy_path))
-                if (!simple) add("L" to stringResource(Res.string.handoff_key_run_log))
-                add(shortcutLabel("N") to stringResource(Res.string.handoff_key_patch_another))
-            },
             patchAnotherFirst = done || off || !state.apkExists,
             onPatchAnother = ::goHome,
         )
@@ -429,7 +376,7 @@ private fun Headline(state: ResultUiState, appName: String, simple: Boolean, com
             accent = stringResource(Res.string.handoff_word_patched)
             accentTone = MorpheBadgeTone.Primary
             val first = stringResource(Res.string.handoff_lede_other_key, otherKey.displayName, appName)
-            lede = if (state.config.autoInstallAfterPatching) "$first ${stringResource(Res.string.handoff_lede_auto_waited)}" else first
+            lede = if (state.config.autoInstallAfterPatching) "$first. ${stringResource(Res.string.handoff_lede_auto_waited)}" else first
             emphasis = listOf(otherKey.displayName)
         }
         else -> {
@@ -438,7 +385,7 @@ private fun Headline(state: ResultUiState, appName: String, simple: Boolean, com
             accentTone = MorpheBadgeTone.Primary
             val updating = state.targets.firstOrNull { state.checks[it.id] is PhoneCheck.Update }
             val first = stringResource(if (targetNames.size > 1) Res.string.handoff_lede_ready_many else Res.string.handoff_lede_ready)
-            lede = if (updating != null) "$first ${stringResource(Res.string.handoff_lede_update, appName, updating.displayName)}" else first
+            lede = if (updating != null) "$first. ${stringResource(Res.string.handoff_lede_update, appName, updating.displayName)}" else first
             emphasis = listOfNotNull(updating?.displayName)
         }
     }
@@ -481,9 +428,9 @@ private fun AppCard(
         icon = icon,
         subtitle = listOfNotNull(app?.version, size).joinToString(" · "),
         patches = app?.patchCount?.let { count -> listOfNotNull(count.toString(), app.patchSources).joinToString(" · ") },
-        signedWith = app?.let {
-            val key = stringResource(if (it.defaultKey) Res.string.handoff_key_default else Res.string.handoff_key_custom)
-            listOfNotNull(key, it.keyFingerprint?.let(::shortFingerprint)).joinToString(" · ")
+        signedWith = app?.let { (val defaultKey, val keyFingerprint) ->
+            val key = stringResource(if (defaultKey) Res.string.handoff_key_default else Res.string.handoff_key_custom)
+            listOfNotNull(key, keyFingerprint?.let(::shortFingerprint)).joinToString(" · ")
         },
         fileName = file.name,
         filePath = file.path,
@@ -551,7 +498,7 @@ private fun alsoItems(
         )
     }
 
-    val replaced = state.run?.devices?.any { run -> run.steps.any { it.step == HandoffStep.REPLACE_OLD && it.state == StepState.DONE } } == true
+    val replaced = state.run?.devices?.any { run -> run.steps.any { (val step, val stepState = state) -> step == HandoffStep.REPLACE_OLD && stepState == StepState.DONE } } == true
     if (replaced || (installing && state.run?.replacing == true)) {
         add(AlsoItem("replaced", stringResource(Res.string.handoff_old_replaced, appName), stringResource(Res.string.handoff_old_replaced_hint), if (replaced) AlsoStatus.OK else AlsoStatus.WAIT, onClick = go(SettingsSectionId.SIGNING)))
     }
@@ -613,7 +560,7 @@ private fun runLog(state: ResultUiState, appName: String, locale: java.util.Loca
             HandoffPhase.READY -> {
                 state.targets.forEach { device ->
                     val check = state.checks[device.id] ?: return@forEach
-                    val (text, tone) = phoneCheckText(check, appName, app?.version)
+                    val [text, tone] = phoneCheckText(check, appName, app?.version)
                     add(RunLogLine("", stringResource(Res.string.handoff_log_check), "${device.displayName} · $text", if (tone == MorpheBadgeTone.Warning) warn else ok, if (tone == MorpheBadgeTone.Warning) LogLineState.WARN else LogLineState.OK))
                 }
                 add(RunLogLine("", "", stringResource(Res.string.handoff_log_waiting_you), "", LogLineState.WAITING))
@@ -621,12 +568,12 @@ private fun runLog(state: ResultUiState, appName: String, locale: java.util.Loca
             else -> Unit
         }
 
-        val run = state.run ?: return@buildList
+        (val devices, val delete) = state.run ?: return@buildList
         val pkg = app?.packageName.orEmpty()
-        run.devices.forEach { device ->
-            device.steps.forEach { step ->
+        devices.forEach { (val deviceName, val steps, val deviceFailure = failure, val output) ->
+            steps.forEach { (val step, val stepState = state, val at) ->
                 val verb = stringResource(
-                    when (step.step) {
+                    when (step) {
                         HandoffStep.REPLACE_OLD -> Res.string.handoff_log_uninstall
                         HandoffStep.INSTALL -> Res.string.handoff_log_install
                         HandoffStep.UPDATE -> Res.string.handoff_log_update
@@ -635,45 +582,45 @@ private fun runLog(state: ResultUiState, appName: String, locale: java.util.Loca
                         HandoffStep.DELETE_APK -> Res.string.handoff_log_delete
                     },
                 )
-                val text = when (step.step) {
+                val text = when (step) {
                     HandoffStep.REPLACE_OLD -> stringResource(Res.string.handoff_log_uninstall_text, pkg)
                     HandoffStep.INSTALL, HandoffStep.UPDATE -> stringResource(Res.string.handoff_log_install_text, pkg)
                     HandoffStep.MOUNT -> stringResource(Res.string.handoff_log_mount_text, appName)
                     HandoffStep.ROUTE_LINKS -> stringResource(Res.string.handoff_log_links_text, appName)
                     HandoffStep.DELETE_APK -> file.name
                 }
-                val failure = device.failure?.takeIf { step.state == StepState.FAILED }
+                val failure = deviceFailure?.takeIf { stepState == StepState.FAILED }
                 add(
                     RunLogLine(
-                        time = time(step.at),
+                        time = time(at),
                         verb = verb,
-                        text = if (run.devices.size > 1) "${device.deviceName} · ${failure?.raw ?: text}" else failure?.raw ?: text,
-                        result = when (step.state) {
+                        text = if (devices.size > 1) "$deviceName · ${failure?.raw ?: text}" else failure?.raw ?: text,
+                        result = when (stepState) {
                             StepState.QUEUED -> queued
-                            StepState.RUNNING -> device.output.takeIf { it.isNotBlank() && step.step != HandoffStep.ROUTE_LINKS } ?: running
+                            StepState.RUNNING -> output.takeIf { it.isNotBlank() && step != HandoffStep.ROUTE_LINKS } ?: running
                             StepState.DONE -> ok
                             StepState.FAILED -> failed
                             StepState.SKIPPED -> skipped
                         },
-                        state = step.state.toLogState(),
+                        state = stepState.toLogState(),
                     ),
                 )
             }
         }
-        run.delete?.let { step ->
+        delete?.let { (val stepState = state, val at) ->
             add(
                 RunLogLine(
-                    time = time(step.at),
+                    time = time(at),
                     verb = stringResource(Res.string.handoff_log_delete),
                     text = file.name,
-                    result = when (step.state) {
+                    result = when (stepState) {
                         StepState.QUEUED -> queued
                         StepState.RUNNING -> running
                         StepState.DONE -> ok
                         StepState.FAILED -> failed
                         StepState.SKIPPED -> stringResource(Res.string.handoff_log_kept)
                     },
-                    state = step.state.toLogState(),
+                    state = stepState.toLogState(),
                 ),
             )
         }

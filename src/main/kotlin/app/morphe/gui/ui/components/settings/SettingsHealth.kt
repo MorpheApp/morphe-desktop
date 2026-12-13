@@ -27,8 +27,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.StringResource
 import org.koin.compose.koinInject
+import kotlin.time.Duration.Companion.milliseconds
 
-private const val TOKEN_CHECK_DEBOUNCE_MS = 800L
+private val TOKEN_CHECK_DEBOUNCE = 800.milliseconds
 
 /** Something in the settings that would make patching or installing fail. */
 enum class SettingsProblem(
@@ -93,7 +94,7 @@ fun rememberSettingsHealth(settings: SettingsStateHolder): SettingsHealth {
             gitHubToken = null
             return@LaunchedEffect
         }
-        delay(TOKEN_CHECK_DEBOUNCE_MS)
+        delay(TOKEN_CHECK_DEBOUNCE)
         gitHubToken = httpClient.checkGitHubToken(pat)
     }
 

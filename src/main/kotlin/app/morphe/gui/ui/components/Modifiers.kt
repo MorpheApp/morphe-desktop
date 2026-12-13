@@ -20,6 +20,7 @@ import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheMotion
 import java.awt.Cursor
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 private val dragPointerIcon: PointerIcon by lazy {
     PointerIcon(Cursor.getPredefinedCursor(Cursor.MOVE_CURSOR))
@@ -40,7 +41,7 @@ fun Modifier.staggeredEntrance(index: Int, stepMillis: Long = 40L, startMillis: 
     val reducedMotion = LocalReducedMotion.current
     val progress = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
-        delay(startMillis + index * stepMillis)
+        delay((startMillis + index * stepMillis).milliseconds)
         if (reducedMotion) {
             progress.animateTo(1f, MorpheMotion.mediumTween())
         } else {

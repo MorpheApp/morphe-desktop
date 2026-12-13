@@ -12,12 +12,11 @@ import org.jetbrains.compose.resources.StringResource
 
 enum class SettingsCategory(
     val titleRes: StringResource,
-    val descriptionRes: StringResource,
     val icon: ImageVector,
 ) {
-    APPEARANCE(Res.string.settings_nav_appearance, Res.string.settings_category_appearance_desc, MorpheIcons.Palette),
-    ADVANCED(Res.string.settings_nav_advanced, Res.string.settings_category_advanced_desc, MorpheIcons.Tune),
-    SYSTEM(Res.string.settings_nav_system, Res.string.settings_category_system_desc, MorpheIcons.Monitor);
+    APPEARANCE(Res.string.settings_nav_appearance, MorpheIcons.Palette),
+    ADVANCED(Res.string.settings_nav_advanced, MorpheIcons.Tune),
+    SYSTEM(Res.string.settings_nav_system, MorpheIcons.Monitor);
 
     val sections: List<SettingsSectionId>
         get() = SettingsSectionId.entries.filter { it.category == this }
@@ -30,29 +29,30 @@ enum class SettingsCategory(
 enum class SettingsSectionId(
     val category: SettingsCategory,
     val titleRes: StringResource,
+    val icon: ImageVector,
     val lockedWhilePatching: Boolean = false,
 ) {
-    THEME(SettingsCategory.APPEARANCE, Res.string.settings_section_theme),
-    ACCENT(SettingsCategory.APPEARANCE, Res.string.settings_section_accent_color),
-    EFFECTS(SettingsCategory.APPEARANCE, Res.string.settings_section_effects),
-    MOTION(SettingsCategory.APPEARANCE, Res.string.settings_section_motion),
-    APP_CARDS(SettingsCategory.APPEARANCE, Res.string.settings_section_app_cards),
-    LANGUAGE(SettingsCategory.APPEARANCE, Res.string.settings_section_language),
+    LANGUAGE(SettingsCategory.APPEARANCE, Res.string.settings_section_language, MorpheIcons.Language),
+    THEME(SettingsCategory.APPEARANCE, Res.string.settings_section_theme, MorpheIcons.Palette),
+    ACCENT(SettingsCategory.APPEARANCE, Res.string.settings_section_accent_color, MorpheIcons.ColorLens),
+    EFFECTS(SettingsCategory.APPEARANCE, Res.string.settings_section_effects, MorpheIcons.AutoAwesome),
+    MOTION(SettingsCategory.APPEARANCE, Res.string.settings_section_motion, MorpheIcons.Tune),
+    APP_CARDS(SettingsCategory.APPEARANCE, Res.string.settings_section_app_cards, MorpheIcons.Gradient),
 
-    PATCHING(SettingsCategory.ADVANCED, Res.string.settings_section_patching, lockedWhilePatching = true),
-    OUTPUT_FILE(SettingsCategory.ADVANCED, Res.string.settings_section_output_file, lockedWhilePatching = true),
-    AFTER_INSTALL(SettingsCategory.ADVANCED, Res.string.settings_section_after_install, lockedWhilePatching = true),
-    SIGNING(SettingsCategory.ADVANCED, Res.string.settings_section_signing, lockedWhilePatching = true),
-    STRIP_LIBS(SettingsCategory.ADVANCED, Res.string.settings_section_strip_libs, lockedWhilePatching = true),
-    DEVELOPER(SettingsCategory.ADVANCED, Res.string.settings_section_developer, lockedWhilePatching = true),
-    DIAGNOSTICS(SettingsCategory.ADVANCED, Res.string.settings_section_diagnostics),
-    ACCESS_TOKENS(SettingsCategory.ADVANCED, Res.string.settings_section_access_tokens, lockedWhilePatching = true),
+    PATCHING(SettingsCategory.ADVANCED, Res.string.settings_section_patching, MorpheIcons.Psychology, lockedWhilePatching = true),
+    OUTPUT_FILE(SettingsCategory.ADVANCED, Res.string.settings_section_output_file, MorpheIcons.FolderOpen, lockedWhilePatching = true),
+    AFTER_INSTALL(SettingsCategory.ADVANCED, Res.string.settings_section_after_install, MorpheIcons.Route, lockedWhilePatching = true),
+    SIGNING(SettingsCategory.ADVANCED, Res.string.settings_section_signing, MorpheIcons.Key, lockedWhilePatching = true),
+    STRIP_LIBS(SettingsCategory.ADVANCED, Res.string.settings_section_strip_libs, MorpheIcons.LayersClear, lockedWhilePatching = true),
+    DEVELOPER(SettingsCategory.ADVANCED, Res.string.settings_section_developer, MorpheIcons.CodeXml, lockedWhilePatching = true),
+    DIAGNOSTICS(SettingsCategory.ADVANCED, Res.string.settings_section_diagnostics, MorpheIcons.BugReport),
+    ACCESS_TOKENS(SettingsCategory.ADVANCED, Res.string.settings_section_access_tokens, MorpheIcons.Key, lockedWhilePatching = true),
 
-    ABOUT(SettingsCategory.SYSTEM, Res.string.settings_section_about),
-    UPDATES(SettingsCategory.SYSTEM, Res.string.settings_section_updates, lockedWhilePatching = true),
-    NETWORK(SettingsCategory.SYSTEM, Res.string.settings_section_network),
-    FILES(SettingsCategory.SYSTEM, Res.string.settings_section_files, lockedWhilePatching = true),
-    ADB(SettingsCategory.SYSTEM, Res.string.settings_section_adb_install, lockedWhilePatching = true),
-    NOTIFICATIONS(SettingsCategory.SYSTEM, Res.string.settings_section_notifications),
-    STORAGE(SettingsCategory.SYSTEM, Res.string.settings_section_storage),
+    ABOUT(SettingsCategory.SYSTEM, Res.string.settings_section_about, MorpheIcons.Info),
+    UPDATES(SettingsCategory.SYSTEM, Res.string.settings_section_updates, MorpheIcons.Update, lockedWhilePatching = true),
+    NETWORK(SettingsCategory.SYSTEM, Res.string.settings_section_network, MorpheIcons.Public),
+    FILES(SettingsCategory.SYSTEM, Res.string.settings_section_files, MorpheIcons.Save, lockedWhilePatching = true),
+    ADB(SettingsCategory.SYSTEM, Res.string.settings_section_adb_install, MorpheIcons.ADB, lockedWhilePatching = true),
+    NOTIFICATIONS(SettingsCategory.SYSTEM, Res.string.settings_section_notifications, MorpheIcons.NewReleases),
+    STORAGE(SettingsCategory.SYSTEM, Res.string.settings_section_storage, MorpheIcons.DeleteSweep),
 }

@@ -54,7 +54,6 @@ import app.morphe.gui.ui.components.MorpheBadgeTone
 import app.morphe.gui.ui.components.MorpheButton
 import app.morphe.gui.ui.components.MorpheButtonSize
 import app.morphe.gui.ui.components.MorpheButtonVariant
-import app.morphe.gui.ui.components.MorpheKeyHint
 import app.morphe.gui.ui.components.MorphePanel
 import app.morphe.gui.ui.components.MorpheProgressRing
 import app.morphe.gui.ui.components.settings.SettingsSectionId
@@ -137,7 +136,6 @@ private fun MainButton(
     onClick: () -> Unit,
     icon: ImageVector? = null,
     color: Color? = null,
-    showEnter: Boolean = true,
 ) {
     MorpheButton(
         onClick = onClick,
@@ -148,7 +146,6 @@ private fun MainButton(
     ) {
         if (icon != null) Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
         Text(text = label, style = MorpheTheme.typography.labelLarge.copy(fontSize = 15.sp, fontWeight = FontWeight.SemiBold))
-        if (showEnter) MorpheKeyHint("↵")
     }
 }
 
@@ -358,13 +355,13 @@ internal fun stepLabel(step: HandoffStep, appName: String): String = when (step)
 
 @Composable
 private fun Installing(state: ResultUiState, appName: String) {
-    val run = state.run ?: return
-    val perDevice = run.devices.map { it to it.withDelete(run.delete) }
+    (val devices, val auto, val delete) = state.run ?: return
+    val perDevice = devices.map { it to it.withDelete(delete) }
     val overall = perDevice.map { it.second.progress() }.average().toFloat()
     MorpheProgressRing(progress = overall, size = 76.dp, strokeWidth = 5.dp) {
         Text(
             text = "${(overall * 100).toInt()}%",
-            style = MorpheTheme.typography.codeSmall.copy(fontSize = 15.sp, fontWeight = FontWeight.SemiBold),
+            style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp, fontWeight = FontWeight.SemiBold),
             color = MaterialTheme.colorScheme.onSurface,
         )
     }
@@ -374,26 +371,26 @@ private fun Installing(state: ResultUiState, appName: String) {
         current?.let {
             Text(
                 text = stepLabel(it.step, appName),
-                style = MorpheTheme.typography.codeSmall.copy(fontWeight = FontWeight.Medium, fontSize = 13.sp),
+                style = MorpheTheme.typography.labelMedium.copy(fontSize = 13.sp),
                 color = MorpheTheme.colors.primary,
             )
         }
         StepDots(steps)
     } else {
-        perDevice.forEach { (device, steps) ->
+        perDevice.forEach { [device, steps] ->
             val current = steps.firstOrNull { it.state == StepState.RUNNING }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(device.deviceName, style = MorpheTheme.typography.codeSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text("·", style = MorpheTheme.typography.codeSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(device.deviceName, style = MorpheTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("·", style = MorpheTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 when {
-                    device.status == RunStatus.DONE -> Text(stringResource(Res.string.handoff_done), style = MorpheTheme.typography.codeSmall, color = MorpheTheme.colors.secondary)
-                    current != null -> Text(stepLabel(current.step, appName), style = MorpheTheme.typography.codeSmall, color = MorpheTheme.colors.primary)
-                    else -> Text(stringResource(Res.string.handoff_queued), style = MorpheTheme.typography.codeSmall, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText))
+                    device.status == RunStatus.DONE -> Text(stringResource(Res.string.handoff_done), style = MorpheTheme.typography.bodySmall, color = MorpheTheme.colors.secondary)
+                    current != null -> Text(stepLabel(current.step, appName), style = MorpheTheme.typography.bodySmall, color = MorpheTheme.colors.primary)
+                    else -> Text(stringResource(Res.string.handoff_queued), style = MorpheTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText))
                 }
             }
         }
     }
-    if (run.auto) Caption(stringResource(Res.string.handoff_started_by_auto))
+    if (auto) Caption(stringResource(Res.string.handoff_started_by_auto))
 }
 
 @Composable
@@ -475,27 +472,27 @@ private fun Installed(state: ResultUiState, appName: String, actions: HandoffAct
 @Composable
 private fun Failed(state: ResultUiState, appName: String, simple: Boolean, actions: HandoffActions) {
     val run = state.run ?: return
-    val bad = run.devices.firstOrNull { it.status == RunStatus.FAILED } ?: return
-    val failure = bad.failure ?: return
+    (val deviceName, val failure) = run.devices.firstOrNull { it.status == RunStatus.FAILED } ?: return
+    (val kind, val message, val raw) = failure ?: return
     val good = run.devices.firstOrNull { it.status == RunStatus.DONE }
     if (good != null) {
         Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Text("✓ ${good.deviceName}", style = MorpheTheme.typography.codeSmall.copy(fontWeight = FontWeight.Medium), color = MorpheTheme.colors.secondary)
-            Text("✗ ${bad.deviceName}", style = MorpheTheme.typography.codeSmall.copy(fontWeight = FontWeight.Medium), color = MorpheTheme.colors.danger)
+            Text("✓ ${good.deviceName}", style = MorpheTheme.typography.labelMedium, color = MorpheTheme.colors.secondary)
+            Text("✗ $deviceName", style = MorpheTheme.typography.labelMedium, color = MorpheTheme.colors.danger)
         }
     }
-    val (title, description) = when (failure.kind) {
-        FailureKind.OTHER_KEY -> stringResource(Res.string.handoff_fail_other_key_title, appName, bad.deviceName) to stringResource(Res.string.handoff_fail_other_key_desc)
+    val [title, description] = when (kind) {
+        FailureKind.OTHER_KEY -> stringResource(Res.string.handoff_fail_other_key_title, appName, deviceName) to stringResource(Res.string.handoff_fail_other_key_desc)
         FailureKind.VERSION_MISMATCH -> stringResource(Res.string.handoff_fail_version_title, appName) to stringResource(Res.string.handoff_fail_version_desc)
         FailureKind.NO_STOCK_APP -> stringResource(Res.string.handoff_fail_no_stock_title, appName) to stringResource(Res.string.handoff_fail_no_stock_desc)
-        FailureKind.NO_SPACE -> stringResource(Res.string.handoff_fail_space_title, bad.deviceName) to stringResource(Res.string.handoff_fail_space_desc)
-        FailureKind.OTHER -> stringResource(Res.string.handoff_fail_title, bad.deviceName) to failure.message
+        FailureKind.NO_SPACE -> stringResource(Res.string.handoff_fail_space_title, deviceName) to stringResource(Res.string.handoff_fail_space_desc)
+        FailureKind.OTHER -> stringResource(Res.string.handoff_fail_title, deviceName) to message
     }
     Title(title, MorpheTheme.colors.danger)
     Caption(description)
-    if (!simple && failure.raw.isNotBlank() && failure.raw != description) {
+    if (!simple && raw.isNotBlank() && raw != description) {
         Text(
-            text = failure.raw,
+            text = raw,
             style = MorpheTheme.typography.codeExtraSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText),
             textAlign = TextAlign.Center,
@@ -505,16 +502,16 @@ private fun Failed(state: ResultUiState, appName: String, simple: Boolean, actio
         )
     }
     when {
-        !state.apkExists -> MainButton(stringResource(Res.string.handoff_patch_again), icon = MorpheIcons.Refresh, onClick = actions.patchAgain, showEnter = false)
-        failure.kind == FailureKind.OTHER_KEY -> ReplaceAndInstall(state.confirmingReplace, appName, bad.deviceName, actions)
+        !state.apkExists -> MainButton(stringResource(Res.string.handoff_patch_again), icon = MorpheIcons.Refresh, onClick = actions.patchAgain)
+        kind == FailureKind.OTHER_KEY -> ReplaceAndInstall(state.confirmingReplace, appName, deviceName, actions)
         else -> MainButton(
-            label = if (state.partial) stringResource(Res.string.handoff_try_again_on, bad.deviceName) else stringResource(Res.string.handoff_try_again),
+            label = if (state.partial) stringResource(Res.string.handoff_try_again_on, deviceName) else stringResource(Res.string.handoff_try_again),
             onClick = { actions.install(false) },
         )
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
-        LinkButton(stringResource(Res.string.handoff_copy_error)) { actions.copyError(failure.raw.ifBlank { failure.message }) }
-        if (failure.kind == FailureKind.OTHER_KEY) {
+        LinkButton(stringResource(Res.string.handoff_copy_error)) { actions.copyError(raw.ifBlank { message }) }
+        if (kind == FailureKind.OTHER_KEY) {
             LinkButton(stringResource(Res.string.handoff_signing_settings)) { actions.openSettings(SettingsSectionId.SIGNING) }
         }
     }
@@ -584,23 +581,23 @@ internal fun HandoffPhones(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        val phones: @Composable (Shown) -> Unit = { phone ->
+        val phones: @Composable (Shown) -> Unit = { (val id, val name, val lane, val run) ->
             val label = when {
-                phone.lane == HandoffLane.OFF -> stringResource(Res.string.handoff_no_phone)
-                state.isMount -> stringResource(Res.string.handoff_on_phone_root, phone.name)
-                else -> stringResource(Res.string.handoff_on_phone, phone.name)
+                lane == HandoffLane.OFF -> stringResource(Res.string.handoff_no_phone)
+                state.isMount -> stringResource(Res.string.handoff_on_phone_root, name)
+                else -> stringResource(Res.string.handoff_on_phone, name)
             }
-            val check = state.checks[phone.id]
+            val check = state.checks[id]
                 ?.takeIf { state.phase == HandoffPhase.READY }
                 ?.let { phoneCheckText(it, appName, state.app?.version) }
                 ?.takeIf { !simple || it.second == MorpheBadgeTone.Warning }
             val phoneView: @Composable () -> Unit = {
                 HandoffPhone(
-                    lane = phone.lane,
+                    lane = lane,
                     icon = icon,
                     iconColor = iconColor,
                     size = phoneSize,
-                    description = stringResource(Res.string.handoff_phone_description, phone.name.ifEmpty { label }),
+                    description = stringResource(Res.string.handoff_phone_description, name.ifEmpty { label }),
                 )
             }
             if (many) {
@@ -608,14 +605,14 @@ internal fun HandoffPhones(
                     phoneView()
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.weight(1f, fill = false)) {
                         HandoffEndLabel(MorpheIcons.PhoneAndroid, label)
-                        phone.run?.let { PhoneRunStatus(it, state) }
-                        check?.let { (text, tone) -> HandoffPhoneCheck(text, tone, maxWidth = 200.dp) }
+                        run?.let { PhoneRunStatus(it, state) }
+                        check?.let { [text, tone] -> HandoffPhoneCheck(text, tone, maxWidth = 200.dp) }
                     }
                 }
             } else {
                 HandoffEndLabel(MorpheIcons.PhoneAndroid, label)
                 phoneView()
-                check?.let { (text, tone) -> HandoffPhoneCheck(text, tone) }
+                check?.let { [text, tone] -> HandoffPhoneCheck(text, tone) }
             }
         }
         shown.forEach { phones(it) }
@@ -647,7 +644,7 @@ internal fun HandoffPhones(
 
 @Composable
 private fun PhoneRunStatus(run: DeviceRun, state: ResultUiState) {
-    val style = MorpheTheme.typography.codeExtraSmall.copy(fontWeight = FontWeight.Medium, fontSize = 11.sp)
+    val style = MorpheTheme.typography.labelSmall
     when (run.status) {
         RunStatus.RUNNING -> {
             val steps = run.withDelete(state.run?.delete)

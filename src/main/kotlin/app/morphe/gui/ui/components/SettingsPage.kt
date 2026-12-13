@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
@@ -44,12 +43,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -63,7 +56,7 @@ import app.morphe.gui.ui.components.settings.LocalSettingsHealth
 import app.morphe.gui.ui.components.settings.LocalSettingsPageState
 import app.morphe.gui.ui.components.settings.LocalSettingsSearchQuery
 import app.morphe.gui.ui.components.settings.SettingsCategory
-import app.morphe.gui.ui.components.settings.SettingsHero
+import app.morphe.gui.ui.components.settings.SettingsCategoryHeader
 import app.morphe.gui.ui.components.settings.SettingsLivePreview
 import app.morphe.gui.ui.components.settings.SettingsSectionId
 import app.morphe.gui.ui.components.settings.SettingsLockBanner
@@ -74,6 +67,7 @@ import app.morphe.gui.ui.components.settings.SettingsSearchField
 import app.morphe.gui.ui.components.settings.SettingsSidebar
 import app.morphe.gui.ui.components.settings.SettingsStatus
 import app.morphe.gui.ui.components.settings.SettingsStoragePage
+import app.morphe.gui.ui.components.settings.SettingsStoragePreview
 import app.morphe.gui.ui.components.settings.SettingsStorageState
 import app.morphe.gui.ui.components.settings.SystemSettings
 import app.morphe.gui.ui.components.settings.rememberSettingsCardBorderColor
@@ -95,15 +89,15 @@ import org.koin.compose.koinInject
 private enum class SettingsSubView { NONE, LANGUAGE, ABOUT, CHANGELOG, LICENSES, STORAGE }
 
 private enum class SettingsLayout(val contentPadding: Dp) {
-    WIDE(48.dp),
-    MEDIUM(36.dp),
-    NARROW(20.dp),
+    WIDE(24.dp),
+    MEDIUM(24.dp),
+    NARROW(16.dp),
 }
 
 private val WideBreakpoint = 1180.dp
 private val NarrowBreakpoint = 820.dp
-private val ContentMaxWidth = 1040.dp
 private val PanelWidth = 300.dp
+private val PanelHorizontalPadding = 20.dp
 private val PanelVerticalPadding = 24.dp
 
 @Composable
@@ -131,8 +125,7 @@ fun SettingsPage(
     val health = rememberSettingsHealth(settings)
     val storage = rememberSettingsStorageState()
     val status = rememberSettingsStatus(settings, storage)
-    val searchFocus = remember { FocusRequester() }
-    val session by koinInject<PatchingSessionTracker>().state.collectAsState()
+    (val appName, val progress) = koinInject<PatchingSessionTracker>().state.collectAsState().value
 
     LaunchedEffect(openChangelogToken) {
         if (openChangelogToken > 0) {
@@ -168,28 +161,7 @@ fun SettingsPage(
         LocalSettingsHealth provides health,
     ) {
         Column(
-            modifier = modifier
-                .fillMaxSize()
-                .onPreviewKeyEvent { event ->
-                    if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                    when {
-                        event.isShortcutPressed && event.key == Key.K -> {
-                            subView = SettingsSubView.NONE
-                            searchFocus.requestFocus()
-                            true
-                        }
-                        event.isShortcutPressed && event.key in CategoryKeys -> {
-                            subView = SettingsSubView.NONE
-                            page.open(SettingsCategory.entries[CategoryKeys.indexOf(event.key)])
-                            true
-                        }
-                        event.key == Key.Escape && subView != SettingsSubView.NONE -> {
-                            subView = SettingsSubView.NONE
-                            true
-                        }
-                        else -> false
-                    }
-                },
+            modifier = modifier.fillMaxSize(),
         ) {
             if (showBackHeader) {
                 key(currentLanguage) {
@@ -202,8 +174,8 @@ fun SettingsPage(
             }
             if (isPatching) {
                 SettingsLockBanner(
-                    appName = session.appName,
-                    progress = session.progress,
+                    appName = appName,
+                    progress = progress,
                     onViewProgress = if (showBackHeader) onBack else null,
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
                 )
@@ -223,7 +195,6 @@ fun SettingsPage(
                                 health = health,
                                 status = status,
                                 storage = storage,
-                                searchFocus = searchFocus,
                                 onOpenStorage = { subView = SettingsSubView.STORAGE },
                             )
                         }
@@ -243,7 +214,6 @@ fun SettingsPage(
                                 layout = layout,
                                 storage = storage,
                                 update = status.update,
-                                searchFocus = searchFocus,
                                 lockExpertMode = showBackHeader,
                                 onOpen = { subView = it },
                             )
@@ -255,8 +225,6 @@ fun SettingsPage(
     }
 }
 
-private val CategoryKeys = listOf(Key.One, Key.Two, Key.Three)
-
 @Composable
 private fun SettingsSubViewContent(
     target: SettingsSubView,
@@ -264,7 +232,6 @@ private fun SettingsSubViewContent(
     layout: SettingsLayout,
     storage: SettingsStorageState,
     update: AppUpdateCheck?,
-    searchFocus: FocusRequester,
     lockExpertMode: Boolean,
     onOpen: (SettingsSubView) -> Unit,
 ) {
@@ -299,7 +266,7 @@ private fun SettingsSubViewContent(
         SettingsSubView.NONE -> Row(Modifier.fillMaxSize()) {
             SettingsScrollArea(page = page, layout = layout, modifier = Modifier.weight(1f)) {
                 if (layout == SettingsLayout.NARROW) {
-                    NarrowNavigation(page, searchFocus)
+                    NarrowNavigation(page)
                 }
                 SettingsBody(
                     page = page,
@@ -309,12 +276,16 @@ private fun SettingsSubViewContent(
                     onOpen = onOpen,
                 )
             }
-            if (layout == SettingsLayout.WIDE && !page.isSearching && page.category != SettingsCategory.SYSTEM) {
-                SettingsSidePanel(layout) {
+            if (layout == SettingsLayout.WIDE && !page.isSearching) {
+                SettingsSidePanel {
                     when (page.category) {
                         SettingsCategory.APPEARANCE -> SettingsLivePreview()
                         SettingsCategory.ADVANCED -> SettingsNextPatch()
-                        SettingsCategory.SYSTEM -> Unit
+                        SettingsCategory.SYSTEM -> SettingsStoragePreview(
+                            storage = storage,
+                            health = LocalSettingsHealth.current,
+                            onOpenStorage = { onOpen(SettingsSubView.STORAGE) },
+                        )
                     }
                 }
             }
@@ -323,10 +294,10 @@ private fun SettingsSubViewContent(
 }
 
 @Composable
-private fun SettingsSidePanel(layout: SettingsLayout, content: @Composable () -> Unit) {
+private fun SettingsSidePanel(content: @Composable () -> Unit) {
     BoxWithConstraints(
         modifier = Modifier
-            .width(PanelWidth + layout.contentPadding * 2)
+            .width(PanelWidth + PanelHorizontalPadding * 2)
             .fillMaxHeight(),
     ) {
         Column(
@@ -334,7 +305,7 @@ private fun SettingsSidePanel(layout: SettingsLayout, content: @Composable () ->
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .heightIn(min = maxHeight)
-                .padding(horizontal = layout.contentPadding, vertical = PanelVerticalPadding),
+                .padding(horizontal = PanelHorizontalPadding, vertical = PanelVerticalPadding),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -389,7 +360,7 @@ private fun SettingsBody(
         }
         if (hits.isEmpty()) SettingsNoResults(page.query)
     } else {
-        SettingsHero(
+        SettingsCategoryHeader(
             category = page.category,
             trailing = if (page.category == SettingsCategory.APPEARANCE &&
                 SettingsCategory.APPEARANCE.sections.any(page::isChanged)
@@ -407,18 +378,17 @@ private fun SettingsBody(
                 null
             },
         )
-        Spacer(Modifier.height(40.dp))
         category(page.category)
     }
 }
 
 @Composable
-private fun NarrowNavigation(page: SettingsPageState, searchFocus: FocusRequester) {
+private fun NarrowNavigation(page: SettingsPageState) {
     Column(
         modifier = Modifier.fillMaxWidth().padding(bottom = 28.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        SettingsSearchField(page, searchFocus)
+        SettingsSearchField(page)
         MorpheSegmentedControl(
             segments = SettingsCategory.entries.map { MorpheSegment(it, stringResource(it.titleRes)) },
             selected = page.category,
@@ -442,12 +412,11 @@ private fun SettingsScrollArea(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scroll)
-                .padding(horizontal = layout.contentPadding, vertical = 36.dp),
+                .padding(horizontal = layout.contentPadding, vertical = 24.dp),
             contentAlignment = Alignment.TopStart,
         ) {
             Column(
                 modifier = Modifier
-                    .widthIn(max = ContentMaxWidth)
                     .fillMaxWidth()
                     .onPlaced { coordinates -> page?.content = coordinates },
             ) {
@@ -482,12 +451,12 @@ private fun rememberSettingsStatus(settings: SettingsStateHolder, storage: Setti
     val update by produceState<AppUpdateCheck?>(null, settings.updateChannelRefreshTick) {
         value = updateCheckRepository.checkUpdate()
     }
-    val monitor by DeviceMonitor.state.collectAsState()
+    (val selectedDevice, val isAdbAvailable) = DeviceMonitor.state.collectAsState().value
     return SettingsStatus(
         version = AppConstants.APP_VERSION,
         update = update,
-        deviceName = monitor.selectedDevice?.displayName,
-        adbRunning = settings.autoStartAdb && monitor.isAdbAvailable == true,
+        deviceName = selectedDevice?.displayName,
+        adbRunning = settings.autoStartAdb && isAdbAvailable == true,
         cacheBytes = storage.totalBytes,
     )
 }

@@ -25,15 +25,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 private const val SCROLL_SPY_OFFSET_PX = 96
 private const val JUMP_MARGIN_PX = 24
-private const val GLOW_MILLIS = 1_800L
 
 /** A setting that matched the search, in the order it appears on the page. */
 @Immutable
@@ -45,8 +42,8 @@ data class SettingsSearchHit(
 
 /**
  * State shared by the settings page and its rows: the open category, the search, where each
- * section and row sits (for the sidebar's scroll-spy and for jumping), which rows differ from their
- * default, and which row is glowing after a jump.
+ * section sits (for the sidebar's scroll-spy and for jumping), and which rows differ from their
+ * default.
  */
 @Stable
 class SettingsPageState internal constructor(
@@ -56,9 +53,6 @@ class SettingsPageState internal constructor(
 ) {
     var category by mutableStateOf(initialCategory)
     var query by mutableStateOf("")
-    var searchCursor by mutableStateOf(0)
-    var glowingRow by mutableStateOf<String?>(null)
-        private set
 
     /** Bumped every time the user goes somewhere on the page, so open sub-pages know to close. */
     var navigations by mutableIntStateOf(0)
@@ -66,18 +60,14 @@ class SettingsPageState internal constructor(
 
     internal var content: LayoutCoordinates? = null
     private val sectionTops = mutableStateMapOf<SettingsSectionId, Int>()
-    private val rowTops = mutableStateMapOf<String, Int>()
     private val changedRows = mutableStateMapOf<String, SettingsSectionId>()
     private val hits = mutableStateMapOf<String, SettingsSearchHit>()
-    private var glowJob: Job? = null
     private var pinnedSection by mutableStateOf<SettingsSectionId?>(null)
     private var pinnedScroll by mutableStateOf<Int?>(null)
 
     val isSearching: Boolean get() = query.isNotBlank()
 
-    val searchHits: List<SettingsSearchHit> by derivedStateOf {
-        hits.values.sortedBy { rowTops[it.key] ?: Int.MAX_VALUE }
-    }
+    val searchHits: List<SettingsSearchHit> by derivedStateOf { hits.values.toList() }
 
     val activeSection: SettingsSectionId? by derivedStateOf {
         val pinned = pinnedSection
@@ -120,44 +110,8 @@ class SettingsPageState internal constructor(
         }
     }
 
-    fun openHit(hit: SettingsSearchHit) {
-        navigations++
-        pinnedSection = hit.section
-        pinnedScroll = null
-        query = ""
-        category = hit.section.category
-        scope.launch {
-            try {
-                val top = snapshotFlow { rowTops[hit.key] }.filterNotNull().first()
-                scroll.animateScrollTo((top - SCROLL_SPY_OFFSET_PX).coerceAtLeast(0))
-            } finally {
-                pinnedScroll = scroll.value
-            }
-            glow(hit.key)
-        }
-    }
-
-    fun moveSearchCursor(delta: Int) {
-        val count = searchHits.size
-        if (count == 0) return
-        searchCursor = (searchCursor + delta).mod(count)
-    }
-
-    private fun glow(key: String) {
-        glowJob?.cancel()
-        glowingRow = key
-        glowJob = scope.launch {
-            delay(GLOW_MILLIS)
-            if (glowingRow == key) glowingRow = null
-        }
-    }
-
     internal fun Modifier.trackSection(id: SettingsSectionId): Modifier = onPlaced { coordinates ->
         contentY(coordinates)?.let { if (sectionTops[id] != it) sectionTops[id] = it }
-    }
-
-    internal fun Modifier.trackRow(key: String): Modifier = onPlaced { coordinates ->
-        contentY(coordinates)?.let { if (rowTops[key] != it) rowTops[key] = it }
     }
 
     internal fun forgetSection(id: SettingsSectionId) {
@@ -165,7 +119,6 @@ class SettingsPageState internal constructor(
     }
 
     internal fun forgetRow(key: String) {
-        rowTops.remove(key)
         changedRows.remove(key)
         hits.remove(key)
     }

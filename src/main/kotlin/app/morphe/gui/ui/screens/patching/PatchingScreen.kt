@@ -91,7 +91,9 @@ fun PatchingScreenContent(viewModel: PatchingViewModel) {
                     isMount = viewModel.getConfig().mount,
                     patchDuration = uiState.elapsedSec,
                 )
-            )
+            ) {
+                popUpTo<HomeScreenRoute> { inclusive = false }
+            }
         } else if ((uiState.status == PatchingStatus.FAILED || uiState.status == PatchingStatus.CANCELLED) && !uiState.hasAutoNavigated) {
             delay(1500.milliseconds)
             viewModel.markAutoNavigated()
