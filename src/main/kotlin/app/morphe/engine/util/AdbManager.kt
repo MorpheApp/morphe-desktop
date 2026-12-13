@@ -376,6 +376,8 @@ class AdbManager {
                 mutableListOf(adb, "-s", targetDevice.id, "install", "-r")
             }
             if (allowDowngrade) command.add("-d") // Allow downgrade
+            command.add("--user") // Primary user only; without it the app also lands in every other user and profile
+            command.add("0")
             if (withInstaller && !effectiveInstaller.isNullOrBlank()) {
                 command.add("-i") // Record installer source (blocks Play auto-update)
                 command.add(effectiveInstaller)
@@ -1355,7 +1357,9 @@ class AdbManager {
                 )
             output.contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE") ->
                 InstallErrorInfo(
-                    "Update is incompatible with currently installed version (INSTALL_FAILED_UPDATE_INCOMPATIBLE)",
+                    "Update is incompatible with currently installed version (INSTALL_FAILED_UPDATE_INCOMPATIBLE). " +
+                        "The app may still be installed in another user or profile (e.g. work profile, Private Space, " +
+                        "Secure Folder): remove it from all of them with 'adb uninstall <package>' and try again",
                     AdbErrorCode.INSTALL_UPDATE_INCOMPATIBLE,
                 )
             output.contains("INSTALL_FAILED_USER_RESTRICTED") ->
