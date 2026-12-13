@@ -36,8 +36,10 @@ import app.morphe.gui.ui.screens.patching.CpuUsageSampler
 import app.morphe.gui.ui.screens.patching.IoUsageSampler
 import app.morphe.gui.ui.screens.patching.LogEntry
 import app.morphe.gui.ui.screens.patching.LogLevel
+import app.morphe.gui.ui.screens.patching.PatchRunReport
 import app.morphe.gui.ui.screens.patching.PatchingStatus
 import app.morphe.gui.ui.screens.patching.PatchingUiState
+import app.morphe.gui.ui.screens.patching.formatElapsedDuration
 import app.morphe.gui.ui.screens.patching.resolveStepFailureMessage
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.FormatUtils
@@ -579,6 +581,7 @@ class BatchPatchCoordinator(
                     historyRecord = null,
                     installOutcome = null,
                     installMessage = null,
+                    report = null,
                 )
                 resolver.refresh(cleanItem, isSimpleMode)
             }
@@ -753,11 +756,13 @@ class BatchPatchCoordinator(
                 activeIndex = index,
                 activePatchingState = initialUiState.copy(status = PatchingStatus.PATCHING),
                 items = current.items.mapIndexed { i, it ->
-                    if (i == index) it.copy(state = BatchItemState.RUNNING, message = null, failureDetail = null, failedPatch = null)
+                    if (i == index) it.copy(state = BatchItemState.RUNNING, message = null, failureDetail = null, failedPatch = null, report = null)
                     else it
                 },
             )
         }
+
+        val startTime = System.currentTimeMillis()
 
         val telemetryJob = scope.launch(Dispatchers.Default) {
             while (true) {
@@ -787,11 +792,20 @@ class BatchPatchCoordinator(
             throw e
         } catch (t: Throwable) {
             Logger.error("Batch patching failed for ${item.packageName}", t)
+            val errMsg = t.message ?: t::class.simpleName ?: "Unknown error"
+            val failedUiState = (_state.value?.activePatchingState ?: initialUiState).let { current ->
+                current.copy(
+                    status = PatchingStatus.FAILED,
+                    error = t.stackTraceToString(),
+                    logs = current.logs + LogEntry("Patching error: $errMsg", LogLevel.ERROR),
+                )
+            }
             updateItemAt(index) {
                 it.copy(
                     state = BatchItemState.FAILED,
-                    message = t.message ?: t::class.simpleName,
+                    message = errMsg,
                     failureDetail = t.stackTraceToString(),
+                    report = PatchRunReport(outputPath = outputFile.absolutePath, uiState = failedUiState),
                 )
             }
             return
@@ -803,6 +817,16 @@ class BatchPatchCoordinator(
             if (!isSimpleMode || item.selectedByHand) {
                 persistItemPreferences(item)
             }
+            val elapsedMs = System.currentTimeMillis() - startTime
+            val outputApkFile = File(engineResult.outputPath)
+            val outSizeMb = if (outputApkFile.exists()) formatFileSize(outputApkFile.length(), locale) else "?"
+            val completedUiState = (_state.value?.activePatchingState ?: initialUiState).copy(
+                status = PatchingStatus.COMPLETED,
+                progress = 1f,
+                outputPath = engineResult.outputPath,
+                outputSizeMb = outSizeMb,
+                elapsedSec = formatElapsedDuration(elapsedMs),
+            )
             val outputPkg = engineResult.historyRecord?.installedPackageName
                 ?: engineResult.packageName.ifBlank { item.packageName }
             updateItemAt(index) {
@@ -814,9 +838,10 @@ class BatchPatchCoordinator(
                     message = null,
                     failureDetail = null,
                     failedPatch = null,
+                    report = PatchRunReport(outputPath = engineResult.outputPath, uiState = completedUiState),
                 )
             }
-            updateActivePatchingState { it.copy(status = PatchingStatus.COMPLETED, progress = 1f, outputPath = engineResult.outputPath) }
+            updateActivePatchingState { completedUiState }
         } else {
             val firstFailedPatch = engineResult.failedPatches.firstOrNull()?.name
             val shortReason = resolveStepFailureMessage(engineResult)
@@ -826,12 +851,20 @@ class BatchPatchCoordinator(
             val detail = engineResult.failureDetail
                 ?: engineResult.failedPatches.joinToString("\n\n") { (val name, val error) -> "$name: $error" }.ifBlank { null }
                 ?: shortReason
+            val failedUiState = (_state.value?.activePatchingState ?: initialUiState).let { current ->
+                current.copy(
+                    status = PatchingStatus.FAILED,
+                    error = detail,
+                    logs = current.logs + LogEntry("Patching failed: ${engineResult.failureReason ?: shortReason}", LogLevel.ERROR),
+                )
+            }
             updateItemAt(index) {
                 it.copy(
                     state = BatchItemState.FAILED,
                     message = shortReason,
                     failureDetail = detail,
                     failedPatch = firstFailedPatch,
+                    report = PatchRunReport(outputPath = outputFile.absolutePath, uiState = failedUiState),
                 )
             }
         }

@@ -52,6 +52,8 @@ import app.morphe.gui.ui.components.rememberMorpheToastState
 import app.morphe.gui.ui.components.settings.SettingsSectionId
 import app.morphe.gui.ui.components.staggeredEntrance
 import app.morphe.gui.ui.screens.home.components.SimpleTopBar
+import app.morphe.gui.ui.screens.patching.PatchingSessionTracker
+import app.morphe.gui.ui.screens.patching.components.PatchRunReportDialog
 import app.morphe.gui.ui.screens.result.components.AlsoItem
 import app.morphe.gui.ui.screens.result.components.AlsoStatus
 import app.morphe.gui.ui.screens.result.components.HandoffActions
@@ -80,6 +82,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 import java.awt.Desktop
@@ -102,13 +105,16 @@ fun ResultScreen(
     val adbPreference = LocalAdbPreference.current
     val simple = LocalModeState.current.isSimple
     val viewModel: ResultViewModel = koinViewModel { parametersOf(outputPath, isMount, patchDuration, adbPreference.enabled) }
+    val sessionTracker: PatchingSessionTracker = koinInject()
     LaunchedEffect(adbPreference.enabled) { viewModel.setAdbEnabled(adbPreference.enabled) }
     val state by viewModel.state.collectAsState()
+    val report = remember(outputPath) { sessionTracker.reportFor(outputPath) }
 
     val scope = rememberCoroutineScope()
     val clipboard = LocalClipboard.current
     val toast = rememberMorpheToastState()
     var logOpen by remember { mutableStateOf(false) }
+    var reportOpen by remember { mutableStateOf(false) }
     val file = remember(outputPath) { File(outputPath) }
     val appName = state.app?.name ?: file.nameWithoutExtension
     val locale = currentLocale()
@@ -290,8 +296,20 @@ fun ResultScreen(
         HandoffFooter(
             patchAnotherFirst = done || off || !state.apkExists,
             onPatchAnother = ::goHome,
+            hasReport = report != null,
+            warningCount = report?.warnings?.size ?: 0,
+            onOpenReport = { reportOpen = true },
         )
         }
+    }
+
+    if (reportOpen && report != null) {
+        PatchRunReportDialog(
+            appName = appName,
+            report = report,
+            onCopy = { copy(it, Res.string.patcher_report_copied) },
+            onDismiss = { reportOpen = false },
+        )
     }
 }
 

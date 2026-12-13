@@ -55,6 +55,7 @@ import app.morphe.gui.ui.components.MorpheProgressRing
 import app.morphe.gui.ui.components.MorpheTooltip
 import app.morphe.gui.ui.components.staggeredEntrance
 import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.screens.patching.components.PatchingReportButton
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineStroke
@@ -359,12 +360,15 @@ private fun RunLogRow(line: RunLogLine, modifier: Modifier = Modifier) {
     }
 }
 
-/** The bottom bar with the Patch another button. */
+/** The bottom bar with the optional Patching report and Patch another buttons. */
 @Composable
 internal fun HandoffFooter(
     patchAnotherFirst: Boolean,
     onPatchAnother: () -> Unit,
     modifier: Modifier = Modifier,
+    hasReport: Boolean = false,
+    warningCount: Int = 0,
+    onOpenReport: (() -> Unit)? = null,
 ) {
     val rule = MaterialTheme.colorScheme.outlineVariant
     Row(
@@ -374,6 +378,12 @@ internal fun HandoffFooter(
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (hasReport && onOpenReport != null) {
+            PatchingReportButton(
+                warningCount = warningCount,
+                onClick = onOpenReport,
+            )
+        }
         Spacer(Modifier.weight(1f))
         MorpheButton(
             label = stringResource(Res.string.result_screen_patch_another_button),

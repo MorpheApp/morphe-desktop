@@ -48,6 +48,10 @@
         <item quantity="one">%1$d core</item>
         <item quantity="other">%1$d cores</item>
     </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d warning</item>
+        <item quantity="other">%1$d warnings</item>
+    </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d change</item>
         <item quantity="other">%1$d changes</item>

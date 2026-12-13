@@ -96,6 +96,7 @@ import app.morphe.gui.ui.screens.batch.components.BatchPolicyCard
 import app.morphe.gui.ui.screens.batch.components.BatchRunningContent
 import app.morphe.gui.ui.screens.home.components.FullScreenDropZone
 import app.morphe.gui.ui.screens.patching.components.ExpertLinearProgressBar
+import app.morphe.gui.ui.screens.patching.components.PatchRunReportDialog
 import app.morphe.gui.ui.theme.Animations
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.panelFill
@@ -140,6 +141,7 @@ fun BatchPatcherScreen() {
     var showLeaveDialog by remember { mutableStateOf(false) }
     var showClearDialog by remember { mutableStateOf(false) }
     var errorDialogItem by remember { mutableStateOf<BatchPatchItem?>(null) }
+    var reportDialogItem by remember { mutableStateOf<BatchPatchItem?>(null) }
     var sourcePickerItem by remember { mutableStateOf<BatchPatchItem?>(null) }
     var snackbarError by remember { mutableStateOf<String?>(null) }
     var hadActiveState by remember { mutableStateOf(state != null) }
@@ -335,6 +337,7 @@ fun BatchPatcherScreen() {
                                 onInstallItem = { item -> coordinator.installItem(item.id) },
                                 onOpenFolder = { item -> item.outputApkPath?.let { openInFolder(File(it)) } },
                                 onViewError = { item -> errorDialogItem = item },
+                                onViewReport = { item -> reportDialogItem = item },
                             )
                         }
                     }
@@ -521,6 +524,19 @@ fun BatchPatcherScreen() {
                     }
                 }
             }
+        }
+    }
+
+    reportDialogItem?.let { (val appName, val report) ->
+        if (report != null) {
+            PatchRunReportDialog(
+                appName = appName,
+                report = report,
+                onCopy = { text ->
+                    Toolkit.getDefaultToolkit().systemClipboard.setContents(StringSelection(text), null)
+                },
+                onDismiss = { reportDialogItem = null },
+            )
         }
     }
 
@@ -744,6 +760,7 @@ private fun BatchFinishedView(
     onInstallItem: (BatchPatchItem) -> Unit,
     onOpenFolder: (BatchPatchItem) -> Unit,
     onViewError: (BatchPatchItem) -> Unit,
+    onViewReport: (BatchPatchItem) -> Unit,
 ) {
     val gridState = rememberLazyGridState()
 
@@ -804,6 +821,7 @@ private fun BatchFinishedView(
                     onInstallItem = { onInstallItem(item) },
                     onOpenFolder = { onOpenFolder(item) },
                     onViewError = { onViewError(item) },
+                    onViewReport = { onViewReport(item) },
                 )
             }
 
