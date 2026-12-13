@@ -78,6 +78,9 @@ object ApkOutputNaming {
     /**
      * Computes output APK path:
      * `<base>/<appName>/<appName>-<version>[-patches-<patchesVersion>].apk`
+     *
+     * Creates the `<base>/<appName>` folder unless [createOutputDir] is false, for callers that only
+     * need the name and must not leave a folder behind.
      */
     fun outputApkPath(
         inputApk: File,
@@ -85,13 +88,14 @@ object ApkOutputNaming {
         baseOutputDir: File? = null,
         appDisplayName: String? = null,
         appVersion: String? = null,
+        createOutputDir: Boolean = true,
     ): File {
         val appFolderName = (appDisplayName ?: inputApk.nameWithoutExtension)
             .replace(appFolderNameUnsafeRegex, "-")
         val base = baseOutputDir
             ?: inputApk.absoluteFile.parentFile
             ?: File("").absoluteFile
-        val outputDir = File(base, appFolderName).also { it.mkdirs() }
+        val outputDir = File(base, appFolderName).also { if (createOutputDir) it.mkdirs() }
         // Prefer caller-provided version, then manifest, then filename fallback.
         val version = sanitizeForFilename(
             appVersion?.takeIf { it.isUsableVersion() }
