@@ -1,3 +1,13 @@
+## [2.7.1-dev.5](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.1-dev.4...v2.7.1-dev.5) (2026-12-13)
+
+
+### Bug Fixes
+
+* Collapse hidden pin space and align patching action buttons ([f054b9c](https://github.com/MorpheApp/morphe-desktop/commit/f054b9ca6e56533099f30202a1766b5c2bd85415))
+* Install only for the main user and mention other profiles on signature mismatch ([#496](https://github.com/MorpheApp/morphe-desktop/issues/496)) ([a6d6474](https://github.com/MorpheApp/morphe-desktop/commit/a6d6474c439298c91833fedf97101697350f4062))
+* Show renamed apps by their patched name in Your apps ([fe3503a](https://github.com/MorpheApp/morphe-desktop/commit/fe3503a153201cd6d6fe05517c2b9d18bcde9ba4))
+* Stop logging cancelled release lookups as fetch errors ([a3cee5f](https://github.com/MorpheApp/morphe-desktop/commit/a3cee5f5471c74489cc92d26af07b16885992c17))
+
 ## [2.7.1-dev.4](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.1-dev.3...v2.7.1-dev.4) (2026-12-13)
 
 
