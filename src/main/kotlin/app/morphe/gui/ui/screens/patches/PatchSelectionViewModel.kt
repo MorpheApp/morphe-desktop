@@ -783,6 +783,7 @@ class PatchSelectionViewModel(
             patchesFile = primaryPatchesFile,
             appDisplayName = apkName,
             appVersion = apkVersion,
+            createOutputDir = false,
         ).name
 
         (val bundles, val selectedByBundle, val patchOptionValues, val defaultsByBundle, val isRootMode) = uiState.value
