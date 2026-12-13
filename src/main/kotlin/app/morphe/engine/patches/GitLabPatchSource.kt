@@ -59,6 +59,8 @@ class GitLabPatchSource(
             val releases = parseReleases(raw)
             Logger.info("GitLab: fetched ${releases.size} releases from $repoPath")
             Result.success(releases)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Logger.warn("GitLab releases fetch error for $repoPath: ${e.message}")
             Result.failure(e)

@@ -14,6 +14,7 @@ import app.morphe.engine.network.TokenHost
 import app.morphe.engine.util.Logger
 import io.ktor.http.HttpStatusCode
 import java.io.File
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -37,6 +38,8 @@ class PullRequestPatchSource(
             val release = resolvePrRelease()
             cachedRelease = release
             Result.success(listOf(release))
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Result.failure(e)
         }
@@ -48,6 +51,8 @@ class PullRequestPatchSource(
             val release = resolvePrRelease()
             cachedRelease = release
             Result.success(release)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Result.failure(e)
         }
@@ -115,6 +120,8 @@ class PullRequestPatchSource(
             }
             Logger.info("GitHub PR: downloaded ${file.length()} bytes to ${file.absolutePath}")
             Result.success(file)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Result.failure(e)
         }
