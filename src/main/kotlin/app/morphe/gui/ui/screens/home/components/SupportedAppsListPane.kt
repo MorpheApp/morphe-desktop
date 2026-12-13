@@ -124,6 +124,11 @@ internal fun SupportedAppsListPane(
     val patchedAtByPackage = remember(patchedRecords) {
         patchedRecords.associate { (val packageName, val patchedAt) -> packageName to patchedAt }
     }
+    val patchedLabelByPackage = remember(patchedRecords) {
+        patchedRecords.mapNotNull { (val packageName, val appLabel) ->
+            appLabel?.takeIf { it.isNotBlank() }?.let { packageName to it }
+        }.toMap()
+    }
     val inputApkByPackage = remember(patchedRecords) {
         patchedRecords.associate { (val packageName, val inputApkPath) -> packageName to File(inputApkPath) }
     }
@@ -136,7 +141,8 @@ internal fun SupportedAppsListPane(
     }
     val matchingRecords = remember(searchQuery, patchedRecords) {
         if (searchQuery.isBlank()) patchedRecords
-        else patchedRecords.filter { (val packageName, val displayName) ->
+        else patchedRecords.filter { (val packageName, val displayName, val installedAppName) ->
+            installedAppName.contains(searchQuery, ignoreCase = true) ||
             displayName.contains(searchQuery, ignoreCase = true) ||
             packageName.contains(searchQuery, ignoreCase = true)
         }
@@ -332,6 +338,7 @@ internal fun SupportedAppsListPane(
                                 patchSourceNames = sourceNamesByPackage[app.packageName] ?: emptyList(),
                                 patchedState = patchedStates[app.packageName] ?: PatchedAppState.NEVER_PATCHED,
                                 deviceInfo = deviceAppInfo[app.packageName],
+                                patchedLabel = patchedLabelByPackage[app.packageName],
                                 icon = rememberAppIcon(
                                     listOfNotNull(
                                         selectedApk?.takeIf { it.packageName == app.packageName }?.let { AppIconSource.Apk(File(it.filePath)) },

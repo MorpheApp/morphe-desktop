@@ -652,7 +652,7 @@ fun PatchedAppDetailDialog(
                             onClick = {
                                 cardFills.requestEdit(
                                     record.packageName,
-                                    record.displayName,
+                                    record.installedAppName,
                                     supportedApp?.appIconColor,
                                 )
                             },

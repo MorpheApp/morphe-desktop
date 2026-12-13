@@ -15,6 +15,7 @@ data class PatchedAppRecord(
     /** Package name after patching if renamed by a patch. Null if unchanged. */
     val currentPackageName: String? = null,
     val displayName: String,
+    val appLabel: String? = null,
     val apkVersion: String,
     val apkVersionCode: Int? = null,
     val formFactor: FormFactor? = null,
@@ -39,6 +40,7 @@ data class PatchedAppRecord(
     val patchedWithMorpheVersion: String,
 ) {
     val installedPackageName: String get() = currentPackageName?.takeIf { it.isNotBlank() } ?: packageName
+    val installedAppName: String get() = appLabel?.takeIf { it.isNotBlank() } ?: displayName
 
     @Serializable
     data class PatchedSourceSnapshot(

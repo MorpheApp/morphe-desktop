@@ -699,6 +699,7 @@ object PatchEngine {
                             displayName = config.appDisplayName?.takeIf { it.isNotBlank() }
                                 ?: config.historyMetadata?.displayName?.takeIf { it.isNotBlank() }
                                 ?: packageName,
+                            appLabel = manifest?.applicationLabel?.takeIf { it.isNotBlank() },
                             apkVersion = manifest?.versionName?.takeIf { it.isNotBlank() } ?: packageVersion,
                             apkVersionCode = manifest?.versionCode,
                             formFactor = resolvedFormFactor,

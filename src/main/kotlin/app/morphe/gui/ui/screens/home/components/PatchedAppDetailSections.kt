@@ -90,7 +90,7 @@ internal fun IdentityBand(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             MorpheAppAvatar(
-                name = record.displayName,
+                name = record.installedAppName,
                 size = MorpheAvatarSize.ROW,
                 onGradient = false,
                 icon = rememberPatchedAppIcon(record, deviceInfo),
@@ -102,7 +102,7 @@ internal fun IdentityBand(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Text(
-                        text = record.displayName,
+                        text = record.installedAppName,
                         style = MorpheTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,

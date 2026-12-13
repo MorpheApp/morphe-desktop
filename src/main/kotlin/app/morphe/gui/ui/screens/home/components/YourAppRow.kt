@@ -89,7 +89,7 @@ fun YourAppRow(
         onClick = onClick,
         onCustomise = if (selectionMode) null else {
             {
-                cardFills.requestEdit(record.packageName, record.displayName, appIconColorHex)
+                cardFills.requestEdit(record.packageName, record.installedAppName, appIconColorHex)
             }
         },
     ) {
@@ -117,7 +117,7 @@ fun YourAppRow(
                 Spacer(Modifier.width(10.dp))
             }
             MorpheAppAvatar(
-                name = record.displayName,
+                name = record.installedAppName,
                 size = MorpheAvatarSize.MEDIUM,
                 onGradient = !isMonochrome,
                 icon = rememberPatchedAppIcon(record, deviceInfo),
@@ -132,7 +132,7 @@ fun YourAppRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Text(
-                        text = record.displayName,
+                        text = record.installedAppName,
                         style = MorpheTheme.typography.titleSmall.copy(color = title),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

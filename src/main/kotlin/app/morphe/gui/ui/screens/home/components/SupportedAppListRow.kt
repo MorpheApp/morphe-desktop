@@ -56,6 +56,7 @@ fun SupportedAppListRow(
     patchedState: PatchedAppState = PatchedAppState.NEVER_PATCHED,
     /** Device installation status and version information, if available. */
     deviceInfo: DeviceAppInfo? = null,
+    patchedLabel: String? = null,
     icon: AppIconState = AppIconState(),
     selectionMode: Boolean = false,
     isSelected: Boolean = false,
@@ -63,6 +64,9 @@ fun SupportedAppListRow(
 ) {
     (val title, val subtitle, val chipInk, val isMonochrome) = appCardColors()
     val latestExperimental = app.experimentalVersions.firstOrNull()
+    val patchedAsHint = patchedLabel
+        ?.takeUnless { it.equals(app.displayName, ignoreCase = true) }
+        ?.let { stringResource(Res.string.home_app_row_patched_as, it) }
 
     val cardFills = LocalCardFills.current
 
@@ -124,7 +128,7 @@ fun SupportedAppListRow(
                     FormFactorBadge(formFactor = app.formFactor, onGradient = true)
                 }
                 Text(
-                    text = app.packageName,
+                    text = listOfNotNull(app.packageName, patchedAsHint).joinToString(" · "),
                     style = MorpheTheme.typography.labelSmall.copy(color = subtitle),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

@@ -230,6 +230,7 @@
     <string name="home_app_row_on_device_with_version">On device · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">On device · not Morphe-signed</string>
     <string name="home_app_row_on_device_with_version_not_signed">On device · v%1$s · not Morphe-signed</string>
+    <string name="home_app_row_patched_as">Patched as %1$s</string>
     <string name="home_app_row_update_available_badge">Update available</string>
     <string name="home_app_row_modified_badge">Modified</string>
     <string name="home_app_row_apk_missing_badge">APK missing</string>
