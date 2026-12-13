@@ -793,10 +793,13 @@ class BatchPatchCoordinator(
         } catch (t: Throwable) {
             Logger.error("Batch patching failed for ${item.packageName}", t)
             val errMsg = t.message ?: t::class.simpleName ?: "Unknown error"
+            val elapsed = formatElapsedDuration(System.currentTimeMillis() - startTime)
             val failedUiState = (_state.value?.activePatchingState ?: initialUiState).let { current ->
                 current.copy(
                     status = PatchingStatus.FAILED,
                     error = t.stackTraceToString(),
+                    packageName = item.packageName,
+                    elapsedSec = elapsed,
                     logs = current.logs + LogEntry("Patching error: $errMsg", LogLevel.ERROR),
                 )
             }
@@ -851,10 +854,14 @@ class BatchPatchCoordinator(
             val detail = engineResult.failureDetail
                 ?: engineResult.failedPatches.joinToString("\n\n") { (val name, val error) -> "$name: $error" }.ifBlank { null }
                 ?: shortReason
+            val elapsed = formatElapsedDuration(System.currentTimeMillis() - startTime)
             val failedUiState = (_state.value?.activePatchingState ?: initialUiState).let { current ->
                 current.copy(
                     status = PatchingStatus.FAILED,
                     error = detail,
+                    failedPatch = firstFailedPatch,
+                    packageName = engineResult.packageName.ifBlank { item.packageName },
+                    elapsedSec = elapsed,
                     logs = current.logs + LogEntry("Patching failed: ${engineResult.failureReason ?: shortReason}", LogLevel.ERROR),
                 )
             }

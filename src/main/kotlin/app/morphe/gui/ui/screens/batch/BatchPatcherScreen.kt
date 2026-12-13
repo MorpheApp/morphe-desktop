@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -32,10 +31,7 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
@@ -84,7 +80,6 @@ import app.morphe.gui.ui.components.MorpheDialogActions
 import app.morphe.gui.ui.components.MorpheDialogSurface
 import app.morphe.gui.ui.components.MorpheDialogText
 import app.morphe.gui.ui.components.MorpheErrorBar
-import app.morphe.gui.ui.components.MorphePanel
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.components.settings.SettingsGroup
 import app.morphe.gui.ui.components.settings.SettingsSegmentCard
@@ -96,10 +91,11 @@ import app.morphe.gui.ui.screens.batch.components.BatchPolicyCard
 import app.morphe.gui.ui.screens.batch.components.BatchRunningContent
 import app.morphe.gui.ui.screens.home.components.FullScreenDropZone
 import app.morphe.gui.ui.screens.patching.components.ExpertLinearProgressBar
+import app.morphe.gui.ui.screens.patching.components.PatchErrorDialog
 import app.morphe.gui.ui.screens.patching.components.PatchRunReportDialog
+import app.morphe.gui.ui.screens.patching.components.patchErrorDiagnosticsFromBatch
 import app.morphe.gui.ui.theme.Animations
 import app.morphe.gui.ui.theme.MorpheTheme
-import app.morphe.gui.ui.theme.panelFill
 import app.morphe.gui.ui.theme.screenScrim
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.MorpheFilePicker
@@ -468,63 +464,16 @@ fun BatchPatcherScreen() {
         }
     }
 
-    errorDialogItem?.let { (val appName, val message, val failureDetail, val failedPatch) ->
-        val detail = failureDetail ?: message.orEmpty()
-        MorpheDialog(
-            onDismiss = { errorDialogItem = null },
-            title = stringResource(Res.string.batch_patch_dialog_error_title, appName),
-            subtitle = failedPatch?.let { stringResource(Res.string.batch_patch_detail_failed_patch, it) },
-            icon = MorpheIcons.Error,
-            accent = MorpheTheme.colors.danger,
-            maxWidth = 600.dp,
-            actions = {
-                MorpheButton(
-                    label = stringResource(Res.string.copy),
-                    icon = MorpheIcons.ContentCopy,
-                    variant = MorpheButtonVariant.OUTLINED,
-                    onClick = {
-                        Toolkit.getDefaultToolkit().systemClipboard.setContents(StringSelection(detail), null)
-                    },
-                )
-                MorpheButton(
-                    label = stringResource(Res.string.close),
-                    variant = MorpheButtonVariant.PRIMARY,
-                    onClick = { errorDialogItem = null },
-                )
+    errorDialogItem?.let { item ->
+        val detail = item.failureDetail ?: item.message.orEmpty()
+        PatchErrorDialog(
+            diagnostics = patchErrorDiagnosticsFromBatch(item),
+            errorMessage = detail,
+            onCopy = { text ->
+                Toolkit.getDefaultToolkit().systemClipboard.setContents(StringSelection(text), null)
             },
-        ) {
-            val scrollState = rememberScrollState()
-            MorphePanel(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 320.dp),
-                color = panelFill,
-            ) {
-                Box(modifier = Modifier.fillMaxWidth()) {
-                    SelectionContainer {
-                        Text(
-                            text = detail,
-                            style = MorpheTheme.typography.codeSmall,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .verticalScroll(scrollState)
-                                .padding(12.dp),
-                        )
-                    }
-                    Box(
-                        modifier = Modifier.matchParentSize(),
-                        contentAlignment = Alignment.CenterEnd,
-                    ) {
-                        VerticalScrollbar(
-                            modifier = Modifier.fillMaxHeight(),
-                            adapter = rememberScrollbarAdapter(scrollState),
-                            style = MorpheScrollbarStyle(),
-                        )
-                    }
-                }
-            }
-        }
+            onDismiss = { errorDialogItem = null },
+        )
     }
 
     reportDialogItem?.let { (val appName, val report) ->

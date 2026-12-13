@@ -69,7 +69,6 @@ import app.morphe.gui.ui.screens.result.components.NeonMood
 import app.morphe.gui.ui.screens.result.components.RunLogDrawer
 import app.morphe.gui.ui.screens.result.components.RunLogLine
 import app.morphe.gui.ui.screens.result.components.emphasized
-import app.morphe.gui.ui.screens.result.components.joinedNames
 import app.morphe.gui.ui.screens.result.components.lanes
 import app.morphe.gui.ui.screens.result.components.phoneCheckText
 import app.morphe.gui.ui.theme.MorpheTheme
@@ -81,6 +80,7 @@ import app.morphe.morphe_desktop.generated.resources.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -324,7 +324,7 @@ private fun Headline(state: ResultUiState, appName: String, simple: Boolean, com
     val otherKey = state.otherKeyTarget
 
     val tag: Pair<String, MorpheBadgeTone>
-    val accent: String
+    val headline: String
     val accentTone: MorpheBadgeTone
     val lede: String
     val emphasis: List<String>
@@ -337,73 +337,80 @@ private fun Headline(state: ResultUiState, appName: String, simple: Boolean, com
                     else -> Res.string.handoff_tag_installing
                 },
             ) to MorpheBadgeTone.Primary
-            accent = stringResource(Res.string.handoff_word_on_its_way)
+            headline = stringResource(Res.string.handoff_headline_installing, appName)
             accentTone = MorpheBadgeTone.Primary
-            val names = joinedNames(runNames)
-            lede = stringResource(if (runNames.size > 1) Res.string.handoff_lede_installing_many else Res.string.handoff_lede_installing, names)
+            val names = runNames.joinToString(", ")
+            lede = pluralStringResource(Res.plurals.handoff_lede_installing, runNames.size.coerceAtLeast(1), names)
             emphasis = runNames
         }
         phase == HandoffPhase.INSTALLED -> {
             tag = stringResource(Res.string.handoff_tag_done) to MorpheBadgeTone.Success
-            accent = stringResource(if (state.isMount) Res.string.handoff_word_mounted else Res.string.handoff_word_installed)
+            headline = stringResource(if (state.isMount) Res.string.handoff_headline_mounted else Res.string.handoff_headline_installed, appName)
             accentTone = MorpheBadgeTone.Success
-            lede = when {
-                doneNames.size > 1 -> stringResource(Res.string.handoff_lede_installed_many, joinedNames(doneNames))
-                state.isMount -> stringResource(Res.string.handoff_lede_mounted, doneNames.firstOrNull().orEmpty())
-                else -> stringResource(Res.string.handoff_lede_installed, doneNames.firstOrNull().orEmpty())
+            lede = if (state.isMount && doneNames.size <= 1) {
+                stringResource(Res.string.handoff_lede_mounted, doneNames.firstOrNull().orEmpty())
+            } else {
+                pluralStringResource(Res.plurals.handoff_lede_installed, doneNames.size.coerceAtLeast(1), doneNames.joinToString(", "))
             }
             emphasis = doneNames
         }
         phase == HandoffPhase.FAILED && state.partial -> {
             tag = stringResource(Res.string.handoff_tag_half_done) to MorpheBadgeTone.Error
-            accent = stringResource(Res.string.handoff_word_partial, doneNames.size, runNames.size)
+            headline = pluralStringResource(Res.plurals.handoff_headline_partial, runNames.size.coerceAtLeast(1), appName, doneNames.size, runNames.size)
             accentTone = MorpheBadgeTone.Error
-            lede = stringResource(Res.string.handoff_lede_partial, joinedNames(doneNames), joinedNames(failedNames))
+            lede = stringResource(Res.string.handoff_lede_partial, doneNames.joinToString(", "), failedNames.joinToString(", "))
             emphasis = doneNames + failedNames
         }
         phase == HandoffPhase.FAILED -> {
             tag = stringResource(Res.string.handoff_tag_failed) to MorpheBadgeTone.Error
-            accent = stringResource(if (state.isMount) Res.string.handoff_word_not_mounted else Res.string.handoff_word_not_installed)
+            headline = stringResource(if (state.isMount) Res.string.handoff_headline_not_mounted else Res.string.handoff_headline_not_installed, appName)
             accentTone = MorpheBadgeTone.Error
             lede = stringResource(if (state.apkExists) Res.string.handoff_lede_failed else Res.string.handoff_lede_failed_deleted)
             emphasis = emptyList()
         }
         phase == HandoffPhase.NO_DEVICE -> {
             tag = stringResource(Res.string.handoff_tag_waiting) to MorpheBadgeTone.Neutral
-            accent = stringResource(Res.string.handoff_word_patched)
+            headline = stringResource(Res.string.handoff_headline_patched, appName)
             accentTone = MorpheBadgeTone.Primary
             lede = stringResource(if (state.config.autoInstallAfterPatching) Res.string.handoff_lede_no_device_auto else Res.string.handoff_lede_no_device)
             emphasis = emptyList()
         }
         phase == HandoffPhase.ADB_OFF -> {
             tag = stringResource(Res.string.handoff_tag_adb_off) to MorpheBadgeTone.Neutral
-            accent = stringResource(Res.string.handoff_word_patched)
+            headline = stringResource(Res.string.handoff_headline_patched, appName)
             accentTone = MorpheBadgeTone.Primary
             lede = stringResource(if (state.adbEnabled) Res.string.handoff_lede_adb_missing else Res.string.handoff_lede_adb_off)
             emphasis = emptyList()
         }
         !state.apkExists -> {
             tag = stringResource(Res.string.handoff_tag_install) to MorpheBadgeTone.Neutral
-            accent = stringResource(Res.string.handoff_word_patched)
+            headline = stringResource(Res.string.handoff_headline_patched, appName)
             accentTone = MorpheBadgeTone.Primary
             lede = stringResource(Res.string.handoff_lede_apk_gone)
             emphasis = emptyList()
         }
         otherKey != null -> {
             tag = stringResource(Res.string.handoff_tag_one_thing) to MorpheBadgeTone.Warning
-            accent = stringResource(Res.string.handoff_word_patched)
+            headline = stringResource(Res.string.handoff_headline_patched, appName)
             accentTone = MorpheBadgeTone.Primary
-            val first = stringResource(Res.string.handoff_lede_other_key, otherKey.displayName, appName)
-            lede = if (state.config.autoInstallAfterPatching) "$first. ${stringResource(Res.string.handoff_lede_auto_waited)}" else first
+            lede = stringResource(
+                if (state.config.autoInstallAfterPatching) Res.string.handoff_lede_other_key_auto else Res.string.handoff_lede_other_key,
+                otherKey.displayName,
+                appName,
+            )
             emphasis = listOf(otherKey.displayName)
         }
         else -> {
             tag = stringResource(Res.string.handoff_tag_install) to MorpheBadgeTone.Primary
-            accent = stringResource(Res.string.handoff_word_patched)
+            headline = stringResource(Res.string.handoff_headline_patched, appName)
             accentTone = MorpheBadgeTone.Primary
             val updating = state.targets.firstOrNull { state.checks[it.id] is PhoneCheck.Update }
-            val first = stringResource(if (targetNames.size > 1) Res.string.handoff_lede_ready_many else Res.string.handoff_lede_ready)
-            lede = if (updating != null) "$first. ${stringResource(Res.string.handoff_lede_update, appName, updating.displayName)}" else first
+            val targetCount = targetNames.size.coerceAtLeast(1)
+            lede = if (updating == null) {
+                pluralStringResource(Res.plurals.handoff_lede_ready, targetCount)
+            } else {
+                pluralStringResource(Res.plurals.handoff_lede_ready_update, targetCount, appName, updating.displayName)
+            }
             emphasis = listOfNotNull(updating?.displayName)
         }
     }
@@ -412,8 +419,7 @@ private fun Headline(state: ResultUiState, appName: String, simple: Boolean, com
         tag = tag.first,
         tagTone = tag.second,
         meta = state.patchDuration?.takeIf { !simple && !compact }?.let { stringResource(Res.string.handoff_meta_took, it) },
-        appName = appName,
-        accent = accent,
+        headline = headline,
         accentTone = accentTone,
         mood = when (phase) {
             HandoffPhase.INSTALLING -> NeonMood.HUM

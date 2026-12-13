@@ -112,6 +112,27 @@
         <item quantity="one">%1$d device</item>
         <item quantity="other">%1$d devices</item>
     </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s is **on %2$d of %3$d device.**</item>
+        <item quantity="other">%1$s is **on %2$d of %3$d devices.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Ready to install on your device</item>
+        <item quantity="other">Ready to install on your devices</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Ready to install on your device. %1$s on %2$s will be updated in place and keeps app data</item>
+        <item quantity="other">Ready to install on your devices. %1$s on %2$s will be updated in place and keeps app data</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Installing to %1$s. Keep the device connected</item>
+        <item quantity="other">Installing to %1$s. Keep the devices connected</item>
+    </plurals>
+    <plurals name="handoff_lede_installed">
+        <item quantity="one">Installed on %1$s and ready to open</item>
+        <item quantity="other">Installed on %1$s and ready to open</item>
+    </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>

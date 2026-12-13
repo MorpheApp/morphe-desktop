@@ -6,7 +6,12 @@
 package app.morphe.gui.ui.screens.patching.components
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -20,7 +25,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -43,12 +47,21 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.IntrinsicMeasurable
+import androidx.compose.ui.layout.IntrinsicMeasureScope
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.LayoutModifier
+import androidx.compose.ui.layout.Measurable
+import androidx.compose.ui.layout.MeasureResult
+import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.lerp
 import app.morphe.gui.ui.components.MorpheBadge
 import app.morphe.gui.ui.components.MorpheBadgeTone
 import app.morphe.gui.ui.components.MorpheButton
@@ -132,8 +145,8 @@ fun PatchRunReportDialog(
     val locale = currentLocale()
     val warningsScrollState = rememberScrollState()
     val logsScrollState = rememberScrollState()
-    var warningsExpanded by remember(report) { mutableStateOf(true) }
-    var logsExpanded by remember(report) { mutableStateOf(true) }
+    val warningsExpanded = remember(report) { MutableTransitionState(true) }
+    val logsExpanded = remember(report) { MutableTransitionState(true) }
     var copied by remember(report) { mutableStateOf(false) }
 
     MorpheDialog(
@@ -161,45 +174,38 @@ fun PatchRunReportDialog(
             )
         },
     ) {
-        Column(
+        FoldingCardStack(
+            fillExpanded = logsExpanded,
+            upperShare = 0.42f,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(reportHeight),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             if (hasWarnings) {
-                val warningsModifier = if (!logsExpanded && warningsExpanded) {
-                    Modifier.fillMaxWidth().weight(1f)
-                } else {
-                    Modifier.fillMaxWidth()
-                }
                 ReportSectionCard(
                     title = stringResource(Res.string.patcher_report_warnings),
                     icon = MorpheIcons.Warning,
                     iconTint = MorpheTheme.colors.warning,
-                    expanded = warningsExpanded,
+                    expandedState = warningsExpanded,
                     foldable = true,
-                    onToggle = { warningsExpanded = !warningsExpanded },
                     trailing = {
                         MorpheBadge(
                             text = report.warnings.size.toString(),
                             tone = MorpheBadgeTone.Warning,
                         )
                     },
-                    modifier = warningsModifier,
                 ) {
-                    val bodyModifier = if (logsExpanded) {
-                        Modifier.fillMaxWidth().heightIn(max = reportHeight * 0.42f)
-                    } else {
-                        Modifier.fillMaxSize()
-                    }
-                    Box(modifier = bodyModifier) {
+                    Box(modifier = Modifier.fillMaxWidth()) {
                         SelectionContainer {
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .verticalScroll(warningsScrollState)
-                                    .padding(vertical = 8.dp),
+                                    .padding(
+                                        top = 8.dp,
+                                        bottom = 8.dp,
+                                        end = if (warningsScrollState.maxValue > 0) 12.dp else 0.dp,
+                                    ),
                             ) {
                                 val widestNumber = report.warnings.size.toString()
                                 report.warnings.forEachIndexed { index, warning ->
@@ -211,31 +217,30 @@ fun PatchRunReportDialog(
                                 }
                             }
                         }
-                        VerticalScrollbar(
-                            modifier = Modifier
-                                .align(Alignment.CenterEnd)
-                                .fillMaxHeight()
-                                .padding(vertical = 4.dp, horizontal = 2.dp),
-                            adapter = rememberScrollbarAdapter(warningsScrollState),
-                            style = MorpheScrollbarStyle(),
-                        )
+                        if (warningsScrollState.maxValue > 0) {
+                            Box(
+                                modifier = Modifier.matchParentSize(),
+                                contentAlignment = Alignment.CenterEnd,
+                            ) {
+                                VerticalScrollbar(
+                                    modifier = Modifier
+                                        .fillMaxHeight()
+                                        .padding(vertical = 4.dp, horizontal = 2.dp),
+                                    adapter = rememberScrollbarAdapter(warningsScrollState),
+                                    style = MorpheScrollbarStyle(),
+                                )
+                            }
+                        }
                     }
                 }
             }
 
-            val logsModifier = if (logsExpanded) {
-                Modifier.fillMaxWidth().weight(1f)
-            } else {
-                Modifier.fillMaxWidth()
-            }
             ReportSectionCard(
                 title = stringResource(Res.string.patcher_report_logs),
                 icon = MorpheIcons.Article,
                 iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
-                expanded = logsExpanded,
+                expandedState = logsExpanded,
                 foldable = hasWarnings,
-                onToggle = { logsExpanded = !logsExpanded },
-                modifier = logsModifier,
             ) {
                 Box(modifier = Modifier.fillMaxSize()) {
                     SelectionContainer(modifier = Modifier.fillMaxSize()) {
@@ -267,26 +272,75 @@ fun PatchRunReportDialog(
                     )
                 }
             }
+        }
+    }
+}
 
-            if (!warningsExpanded && !logsExpanded) {
-                Spacer(Modifier.weight(1f))
-            }
+private object FoldsToNothing : LayoutModifier {
+    override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
+        val placeable = measurable.measure(constraints)
+        return layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+    }
+
+    override fun IntrinsicMeasureScope.minIntrinsicHeight(measurable: IntrinsicMeasurable, width: Int) = 0
+}
+
+/**
+ * Lays out one or two [ReportSectionCard]s within a bounded height so folding or unfolding the
+ * lower card animates both the card container and its contents in lockstep while the upper card
+ * smoothly yields or reclaims room.
+ */
+@Composable
+internal fun FoldingCardStack(
+    fillExpanded: MutableTransitionState<Boolean>,
+    upperShare: Float,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    val fills = fillExpanded.targetState
+    val fillOpen by animateFloatAsState(
+        targetValue = if (fills) 1f else 0f,
+        animationSpec = MorpheMotion.mediumTween(),
+    )
+
+    Layout(content = content, modifier = modifier) { measurables, constraints ->
+        require(measurables.size in 1..2) { "FoldingCardStack expects 1 or 2 cards" }
+        val fill = measurables.last()
+        val upper = measurables.first().takeIf { measurables.size == 2 }
+        val height = constraints.maxHeight
+        val gap = 10.dp.roundToPx()
+        val cards = constraints.copy(minHeight = 0)
+
+        val upperPlaceable = upper?.let {
+            val folded = fill.minIntrinsicHeight(constraints.maxWidth)
+            val closedLimit = (height - gap - folded).coerceAtLeast(0).toFloat()
+            val openLimit = height * upperShare
+            val limit = lerp(closedLimit, openLimit, fillOpen).toInt().coerceAtLeast(0)
+            it.measure(cards.copy(maxHeight = limit))
+        }
+        val fillTop = upperPlaceable?.let { it.height + gap } ?: 0
+        val room = (height - fillTop).coerceAtLeast(0)
+        val fillPlaceable = fill.measure(cards.copy(minHeight = 0, maxHeight = room))
+
+        layout(constraints.maxWidth, height) {
+            upperPlaceable?.place(0, 0)
+            fillPlaceable.place(0, fillTop)
         }
     }
 }
 
 @Composable
-private fun ReportSectionCard(
+internal fun ReportSectionCard(
     title: String,
     icon: ImageVector,
     iconTint: Color,
-    expanded: Boolean,
+    expandedState: MutableTransitionState<Boolean>,
     foldable: Boolean,
-    onToggle: () -> Unit,
     modifier: Modifier = Modifier,
     trailing: (@Composable RowScope.() -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
+    val expanded = expandedState.targetState
     val chevronRotation by animateFloatAsState(
         targetValue = if (expanded) 180f else 0f,
         animationSpec = MorpheMotion.fastTween(),
@@ -299,8 +353,13 @@ private fun ReportSectionCard(
             val headerModifier = Modifier
                 .fillMaxWidth()
                 .then(
-                    if (foldable) Modifier.clickable(role = Role.Button, onClick = onToggle)
-                    else Modifier,
+                    if (foldable) {
+                        Modifier.clickable(role = Role.Button) {
+                            expandedState.targetState = !expanded
+                        }
+                    } else {
+                        Modifier
+                    },
                 )
                 .padding(horizontal = 14.dp, vertical = 10.dp)
             Row(
@@ -334,7 +393,14 @@ private fun ReportSectionCard(
                     )
                 }
             }
-            AnimatedVisibility(visible = expanded) {
+            AnimatedVisibility(
+                visibleState = expandedState,
+                modifier = FoldsToNothing,
+                enter = expandVertically(animationSpec = MorpheMotion.mediumTween()) +
+                    fadeIn(animationSpec = MorpheMotion.mediumTween()),
+                exit = shrinkVertically(animationSpec = MorpheMotion.mediumTween()) +
+                    fadeOut(animationSpec = MorpheMotion.fastTween()),
+            ) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     HorizontalDivider(
                         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),

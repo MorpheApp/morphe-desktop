@@ -196,17 +196,17 @@ private fun Ready(state: ResultUiState, simple: Boolean, actions: HandoffActions
         many -> Caption(stringResource(Res.string.handoff_many_caption))
     }
     if (!simple && !state.isMount) {
-        val after = buildList {
-            if (state.config.autoRouteLinksAfterInstall) add(stringResource(Res.string.handoff_after_links))
-            when (state.config.deleteApkAfterInstall) {
-                DeleteApkAfterInstall.KEEP -> Unit
-                DeleteApkAfterInstall.AFTER_SUCCESS -> add(stringResource(Res.string.handoff_after_delete))
-                DeleteApkAfterInstall.ALWAYS -> add(stringResource(Res.string.handoff_after_delete_always))
-            }
+        val afterRes = when (state.config.autoRouteLinksAfterInstall to state.config.deleteApkAfterInstall) {
+            true to DeleteApkAfterInstall.KEEP -> Res.string.handoff_after_links
+            false to DeleteApkAfterInstall.AFTER_SUCCESS -> Res.string.handoff_after_delete
+            false to DeleteApkAfterInstall.ALWAYS -> Res.string.handoff_after_delete_always
+            true to DeleteApkAfterInstall.AFTER_SUCCESS -> Res.string.handoff_after_links_and_delete
+            true to DeleteApkAfterInstall.ALWAYS -> Res.string.handoff_after_links_and_delete_always
+            else -> null
         }
-        if (after.isNotEmpty()) {
+        if (afterRes != null) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Caption(stringResource(Res.string.handoff_after, joinedNames(after)))
+                Caption(stringResource(afterRes))
                 LinkButton(stringResource(Res.string.handoff_change)) { actions.openSettings(SettingsSectionId.AFTER_INSTALL) }
             }
         }
@@ -447,7 +447,7 @@ private fun Installed(state: ResultUiState, appName: String, actions: HandoffAct
     Caption(
         when {
             state.isMount -> stringResource(Res.string.handoff_mounted_caption)
-            names.size > 1 -> joinedNames(names)
+            names.size > 1 -> names.joinToString(", ")
             state.links == LinkStatus.ROUTED -> stringResource(Res.string.handoff_installed_caption_links, appName)
             else -> stringResource(Res.string.handoff_installed_caption)
         },
@@ -656,7 +656,7 @@ private fun PhoneRunStatus(run: DeviceRun, state: ResultUiState) {
             )
         }
         RunStatus.DONE -> Text(
-            text = "✓ " + stringResource(Res.string.handoff_done),
+            text = stringResource(Res.string.handoff_done),
             style = style,
             color = MorpheTheme.colors.secondary,
         )

@@ -29,7 +29,9 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
@@ -48,6 +50,7 @@ import app.morphe.gui.util.AppIconState
 import app.morphe.morphe_desktop.generated.resources.Res
 import app.morphe.morphe_desktop.generated.resources.handoff_copy_path
 import app.morphe.morphe_desktop.generated.resources.handoff_fact_file
+import app.morphe.morphe_desktop.generated.resources.handoff_fact_package
 import app.morphe.morphe_desktop.generated.resources.handoff_fact_patches
 import app.morphe.morphe_desktop.generated.resources.handoff_fact_signed
 import app.morphe.morphe_desktop.generated.resources.handoff_on_this_computer
@@ -67,9 +70,13 @@ internal fun HandoffAppCard(
     goneNote: String?,
     sent: Boolean,
     showFacts: Boolean,
-    onOpenFolder: () -> Unit,
-    onCopyPath: () -> Unit,
+    onOpenFolder: () -> Unit = {},
+    onCopyPath: () -> Unit = {},
     modifier: Modifier = Modifier,
+    badgeIcon: ImageVector = MorpheIcons.Check,
+    badgeColor: Color = MorpheTheme.colors.secondary,
+    packageName: String? = null,
+    showFileActions: Boolean = true,
 ) {
     val outline = MaterialTheme.colorScheme.outlineVariant
     val shape = MorpheTheme.shapes.large
@@ -105,11 +112,11 @@ internal fun HandoffAppCard(
                             .size(20.dp)
                             .background(MaterialTheme.colorScheme.surface, CircleShape)
                             .padding(2.5.dp)
-                            .background(MorpheTheme.colors.secondary, CircleShape),
+                            .background(badgeColor, CircleShape),
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            imageVector = MorpheIcons.Check,
+                            imageVector = badgeIcon,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.surface,
                             modifier = Modifier.size(11.dp),
@@ -148,6 +155,9 @@ internal fun HandoffAppCard(
                         .padding(top = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
+                    packageName?.takeIf { it.isNotBlank() }?.let {
+                        Fact(stringResource(Res.string.handoff_fact_package), it, mono = true)
+                    }
                     patches?.let { Fact(stringResource(Res.string.handoff_fact_patches), it) }
                     signedWith?.let { Fact(stringResource(Res.string.handoff_fact_signed), it) }
                     MorpheTooltip(text = filePath) {
@@ -161,7 +171,7 @@ internal fun HandoffAppCard(
                     style = MorpheTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText),
                 )
-            } else {
+            } else if (showFileActions) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     MorpheButton(
                         label = stringResource(Res.string.handoff_open_folder),

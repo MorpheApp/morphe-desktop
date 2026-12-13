@@ -36,6 +36,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -83,8 +84,10 @@ data class AlsoItem(
 @Composable
 internal fun HandoffAlsoRow(
     items: List<AlsoItem>,
-    onRunLog: () -> Unit,
+    onRunLog: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    trailingActionLabel: String? = null,
+    trailingActionIcon: ImageVector = MorpheIcons.Article,
 ) {
     val rule = MaterialTheme.colorScheme.outlineVariant
     Row(
@@ -128,13 +131,15 @@ internal fun HandoffAlsoRow(
                 }
             }
         }
-        MorpheButton(
-            label = stringResource(Res.string.handoff_run_log),
-            icon = MorpheIcons.Article,
-            variant = MorpheButtonVariant.OUTLINED,
-            size = MorpheButtonSize.COMPACT,
-            onClick = onRunLog,
-        )
+        if (onRunLog != null) {
+            MorpheButton(
+                label = trailingActionLabel ?: stringResource(Res.string.handoff_run_log),
+                icon = trailingActionIcon,
+                variant = MorpheButtonVariant.OUTLINED,
+                size = MorpheButtonSize.COMPACT,
+                onClick = onRunLog,
+            )
+        }
     }
 }
 
@@ -369,6 +374,7 @@ internal fun HandoffFooter(
     hasReport: Boolean = false,
     warningCount: Int = 0,
     onOpenReport: (() -> Unit)? = null,
+    primaryLabel: String? = null,
 ) {
     val rule = MaterialTheme.colorScheme.outlineVariant
     Row(
@@ -386,7 +392,7 @@ internal fun HandoffFooter(
         }
         Spacer(Modifier.weight(1f))
         MorpheButton(
-            label = stringResource(Res.string.result_screen_patch_another_button),
+            label = primaryLabel ?: stringResource(Res.string.result_screen_patch_another_button),
             variant = if (patchAnotherFirst) MorpheButtonVariant.FILLED else MorpheButtonVariant.OUTLINED,
             onClick = onPatchAnother,
         )

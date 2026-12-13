@@ -282,6 +282,7 @@ class PatchingViewModel(
 
     private var patchingJob: Job? = null
     @Volatile private var isCancelledByUser = false
+    @Volatile private var runStartTimeMs: Long = 0L
     private val recordedLogs = Collections.synchronizedList(ArrayList<LogEntry>())
 
     fun markAutoNavigated() {
@@ -301,6 +302,7 @@ class PatchingViewModel(
 
         patchingJob = viewModelScope.launch {
             isCancelledByUser = false
+            runStartTimeMs = System.currentTimeMillis()
             var locale = Locale.getDefault()
             val [preparingState, cpuSampler, ioSampler] = withContext(Dispatchers.IO) {
                 (val language, val patchSource) = configRepository.loadConfig()
@@ -312,9 +314,11 @@ class PatchingViewModel(
                 val maxMemoryMb = (Runtime.getRuntime().maxMemory() / (1024 * 1024)).toInt()
                 val inputApkFile = config.inputApk
                 val apkSizeMb = if (inputApkFile.exists()) formatFileSize(inputApkFile.length(), loc) else "?"
-                
+                val apkInspection = ApkInspector.inspect(inputApkFile)
+                val packageName = config.historyMetadata?.originalPackageName ?: apkInspection?.packageName
+
                 val appVersion = config.historyMetadata?.appVersion
-                    ?: ApkInspector.inspect(inputApkFile)?.versionName
+                    ?: apkInspection?.versionName
                     ?: initialAppVersion
                 val sourcesSnapshot = config.historyMetadata?.sourcesSnapshot
                 val patchesSourceName = when {
@@ -351,6 +355,7 @@ class PatchingViewModel(
                         totalPatches = config.enabledPatches.size,
                         androidVersion = osName,
                         deviceManufacturer = osArch,
+                        packageName = packageName,
                         appVersion = appVersion,
                         patchesSourceName = patchesSourceName,
                         patchesVersion = patchesVersion,
@@ -370,6 +375,7 @@ class PatchingViewModel(
             _uiState.value = preparingState
             
             val startTime = System.currentTimeMillis()
+            runStartTimeMs = startTime
 
             val memoryJob = launch(Dispatchers.Default) {
                 while (true) {
@@ -424,10 +430,21 @@ class PatchingViewModel(
             } catch (e: Throwable) {
                 if (isCancelledByUser || _uiState.value.status == PatchingStatus.CANCELLED) return@launch
                 addLog("Patching error: ${e.message ?: "unknown error"}", LogLevel.ERROR)
-                _uiState.update { it.copy(
+                val elapsed = formatElapsedDuration(System.currentTimeMillis() - startTime)
+                val snapshotLogs = synchronized(recordedLogs) { recordedLogs.toList() }
+                val failedState = _uiState.value.copy(
                     status = PatchingStatus.FAILED,
-                    error = e.stackTraceToString()
-                ) }
+                    error = e.stackTraceToString(),
+                    elapsedSec = elapsed,
+                    logs = snapshotLogs,
+                )
+                _uiState.value = failedState
+                sessionTracker.recordReport(
+                    PatchRunReport(
+                        outputPath = config.outputApk?.absolutePath ?: config.inputApk.absolutePath,
+                        uiState = failedState,
+                    )
+                )
                 Logger.error("Patching error", e)
                 return@launch
             } finally {
@@ -462,15 +479,31 @@ class PatchingViewModel(
                 Logger.info("Patching completed: ${engineResult.outputPath}")
                 AppNotifier.patchingFinished(appName(), success = true)
             } else {
+                val firstFailedPatch = engineResult.failedPatches.firstOrNull()?.name
                 val reason = engineResult.failureDetail
                     ?: resolveStepFailureMessage(engineResult)
                     ?: if (engineResult.failedPatches.isNotEmpty())
                         getString(Res.string.patching_error_failed_patches, engineResult.failedPatches.joinToString(", ") { it.name })
                     else getString(Res.string.error_patching_unknown)
                 addLog("Patching failed: ${engineResult.failureReason ?: "Unknown reason"}", LogLevel.ERROR)
-                _uiState.value = _uiState.value.copy(
+                val elapsed = formatElapsedDuration(System.currentTimeMillis() - startTime)
+                val snapshotLogs = synchronized(recordedLogs) { recordedLogs.toList() }
+                val failedState = _uiState.value.copy(
                     status = PatchingStatus.FAILED,
                     error = reason,
+                    failedPatch = firstFailedPatch,
+                    packageName = engineResult.packageName.ifBlank { null } ?: _uiState.value.packageName,
+                    elapsedSec = elapsed,
+                    logs = snapshotLogs,
+                )
+                _uiState.value = failedState
+                sessionTracker.recordReport(
+                    PatchRunReport(
+                        outputPath = engineResult.outputPath.ifBlank {
+                            config.outputApk?.absolutePath ?: config.inputApk.absolutePath
+                        },
+                        uiState = failedState,
+                    )
                 )
                 AppNotifier.patchingFinished(appName(), success = false)
             }
@@ -482,7 +515,8 @@ class PatchingViewModel(
 
     fun cancelPatching() {
         isCancelledByUser = true
-        _uiState.update { it.copy(status = PatchingStatus.CANCELLED) }
+        val elapsed = runStartTimeMs.takeIf { it > 0L }?.let { formatElapsedDuration(System.currentTimeMillis() - it) }
+        _uiState.update { it.copy(status = PatchingStatus.CANCELLED, elapsedSec = elapsed ?: it.elapsedSec) }
         patchingJob?.cancel()
         patchingJob = null
         addLog("Patching cancelled by user", LogLevel.WARNING)
@@ -562,6 +596,8 @@ data class PatchingUiState(
     val logs: List<LogEntry> = emptyList(),
     val outputPath: String? = null,
     val error: String? = null,
+    val failedPatch: String? = null,
+    val packageName: String? = null,
     val progress: Float = 0f,
     val patchedCount: Int = 0,
     val totalPatches: Int = 0,

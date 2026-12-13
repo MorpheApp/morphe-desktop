@@ -62,8 +62,6 @@ import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.morphe_desktop.generated.resources.Res
-import app.morphe.morphe_desktop.generated.resources.handoff_and
-import app.morphe.morphe_desktop.generated.resources.handoff_headline
 import app.morphe.morphe_desktop.generated.resources.handoff_step_patched
 import org.jetbrains.compose.resources.stringResource
 
@@ -113,30 +111,47 @@ internal fun emphasized(text: String, vararg parts: String?): AnnotatedString {
     }
 }
 
-/** "Pixel 8", "Pixel 8 and Galaxy S21", "A, B and C". */
-@Composable
-internal fun joinedNames(names: List<String>): String = when (names.size) {
-    0 -> ""
-    1 -> names.single()
-    else -> stringResource(Res.string.handoff_and, names.dropLast(1).joinToString(", "), names.last())
+/** Parsed headline text plus the optional character range rendered as a neon tube. */
+internal data class NeonHeadlineParts(
+    val text: String,
+    val accentRange: IntRange? = null,
+)
+
+/** Splits a localized headline template with `**...**` neon markers into plain text and accent span. */
+internal fun parseNeonHeadline(raw: String): NeonHeadlineParts {
+    val open = raw.indexOf("**")
+    val close = if (open >= 0) raw.indexOf("**", startIndex = open + 2) else -1
+    if (open < 0 || close < 0) {
+        return NeonHeadlineParts(text = raw.replace("**", ""), accentRange = null)
+    }
+    val before = raw.substring(0, open)
+    val inside = raw.substring(open + 2, close)
+    val after = raw.substring(close + 2)
+    val plain = before + inside + after
+    if (inside.isEmpty()) {
+        return NeonHeadlineParts(text = plain, accentRange = null)
+    }
+    return NeonHeadlineParts(text = plain, accentRange = open until (open + inside.length))
 }
 
 /**
- * The top of the handoff: "✓ Step 1 · Patched → [tag]", then "[appName] is [accent]" with the
- * accent as a neon tube outline that flickers on whenever it changes, and a [lede] under it.
+ * The top of the handoff: "✓ Step 1 · Patched → [tag]", then a full localized [headline] whose
+ * `**...**` segment glows as a neon tube outline that flickers on whenever it changes, and a [lede]
+ * under it.
  */
 @Composable
 internal fun HandoffHeadline(
-    tag: String,
-    tagTone: MorpheBadgeTone,
+    tag: String?,
+    tagTone: MorpheBadgeTone = MorpheBadgeTone.Neutral,
     meta: String?,
-    appName: String,
-    accent: String,
+    headline: String,
     accentTone: MorpheBadgeTone,
     mood: NeonMood,
     lede: AnnotatedString,
     compact: Boolean,
     modifier: Modifier = Modifier,
+    stepOneText: String? = null,
+    stepOneTone: MorpheBadgeTone = MorpheBadgeTone.Success,
 ) {
     Column(modifier = modifier) {
         Row(
@@ -144,24 +159,26 @@ internal fun HandoffHeadline(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             MorpheBadge(
-                text = stringResource(Res.string.handoff_step_patched),
-                tone = MorpheBadgeTone.Success,
+                text = stepOneText ?: stringResource(Res.string.handoff_step_patched),
+                tone = stepOneTone,
                 variant = MorpheBadgeVariant.OUTLINED,
             )
-            Text(
-                text = "→",
-                style = MorpheTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.outlineVariant,
-            )
-            AnimatedContent(
-                targetState = tag to tagTone,
-                transitionSpec = { fadeIn(MorpheMotion.mediumTween()) togetherWith fadeOut(MorpheMotion.fastTween()) },
-            ) { [text, tone] ->
-                MorpheBadge(
-                    text = text,
-                    tone = tone,
-                    variant = MorpheBadgeVariant.OUTLINED,
+            if (tag != null) {
+                Text(
+                    text = "→",
+                    style = MorpheTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.outlineVariant,
                 )
+                AnimatedContent(
+                    targetState = tag to tagTone,
+                    transitionSpec = { fadeIn(MorpheMotion.mediumTween()) togetherWith fadeOut(MorpheMotion.fastTween()) },
+                ) { [text, tone] ->
+                    MorpheBadge(
+                        text = text,
+                        tone = tone,
+                        variant = MorpheBadgeVariant.OUTLINED,
+                    )
+                }
             }
             if (meta != null) {
                 Text(
@@ -172,9 +189,9 @@ internal fun HandoffHeadline(
             }
         }
         Spacer(Modifier.height(12.dp))
+        val parts = remember(headline) { parseNeonHeadline(headline) }
         NeonHeadline(
-            text = stringResource(Res.string.handoff_headline, appName, accent),
-            accent = accent,
+            parts = parts,
             tube = accentTone.content,
             mood = mood,
             compact = compact,
@@ -194,14 +211,13 @@ internal fun HandoffHeadline(
 }
 
 /**
- * [text] with [accent] drawn as a lit neon tube: a clean outline traced around each letter's
- * shape, glowing in [tube]. Each letter flickers on in turn when [accent] changes, over an unlit
- * tube that stays visible underneath.
+ * [parts] with its `accentRange` drawn as a lit neon tube: a clean outline traced around each
+ * letter's shape, glowing in [tube]. Each letter flickers on in turn when the highlighted span
+ * changes, over an unlit tube that stays visible underneath.
  */
 @Composable
 private fun NeonHeadline(
-    text: String,
-    accent: String,
+    parts: NeonHeadlineParts,
     tube: Color,
     mood: NeonMood,
     compact: Boolean,
@@ -215,12 +231,15 @@ private fun NeonHeadline(
         letterSpacing = (-0.04).em,
         color = MaterialTheme.colorScheme.onSurface,
     )
-    val start = text.lastIndexOf(accent)
-    if (start < 0 || accent.isEmpty()) {
+    val text = parts.text
+    val range = parts.accentRange
+    if (range == null || range.isEmpty()) {
         Text(text = text, style = style, modifier = Modifier.semantics { heading() })
         return
     }
-    val end = start + accent.length
+    val start = range.first
+    val end = range.last + 1
+    val accent = text.substring(start, end)
     val core = lerp(tube, Color.White, CORE_WHITENESS)
     val dead = MaterialTheme.colorScheme.onSurface.copy(alpha = DEAD_TUBE_ALPHA)
     val failingAt = if (mood == NeonMood.FAILING) accent.indexOfLast { it.isLetter() }.let { if (it > 0) it - 1 else it } else -1
@@ -267,17 +286,17 @@ private fun NeonHeadline(
     val unlit = remember(text, start, end, dead) {
         buildAnnotatedString {
             append(text)
-            addStyle(hidden, 0, start)
+            if (start > 0) addStyle(hidden, 0, start)
             addStyle(spaced.merge(SpanStyle(color = dead)), start, end)
-            addStyle(hidden, end, text.length)
+            if (end < text.length) addStyle(hidden, end, text.length)
         }
     }
     val lighted = remember(text, start, end, core, lit) {
         buildAnnotatedString {
             append(text)
-            addStyle(hidden, 0, start)
+            if (start > 0) addStyle(hidden, 0, start)
             addStyle(spaced.merge(hidden), start, end)
-            addStyle(hidden, end, text.length)
+            if (end < text.length) addStyle(hidden, end, text.length)
             lit.forEachIndexed { i, on -> if (on) addStyle(SpanStyle(color = core), start + i, start + i + 1) }
         }
     }
