@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Spațiu de stocare insuficient pe dispozitiv</string>
     <string name="adb_error_invalid_apk">Fișier APK nevalid</string>
     <string name="adb_error_no_certificates">APK-ul nu este semnat corect</string>
-    <string name="adb_error_update_incompatible">Actualizare incompatibilă, semnăturile nu se potrivesc. Dezinstalează mai întâi aplicația existentă</string>
+    <string name="adb_error_update_incompatible">Actualizare incompatibilă, semnăturile nu coincid. Dezinstalați mai întâi aplicația existentă de la fiecare utilizator și profil (de ex. profil de lucru, Spațiu privat, Folder securizat)</string>
     <string name="adb_error_user_restricted">Instalarea este restricționată de setările utilizatorului</string>
     <string name="adb_error_verification_failure">Verificarea pachetului a eșuat</string>
     <string name="adb_error_generic">Instalarea a eșuat: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Pe dispozitiv · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Pe dispozitiv · nesemnat Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">Pe dispozitiv · v%1$s · nesemnat Morphe</string>
+    <string name="home_app_row_patched_as">Patch-uit ca %1$s</string>
     <string name="home_app_row_update_available_badge">Actualizare disponibilă</string>
     <string name="home_app_row_modified_badge">Modificat</string>
     <string name="home_app_row_apk_missing_badge">APK lipsă</string>

@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Nie genoeg stoorspasie op toestel nie</string>
     <string name="adb_error_invalid_apk">Ongeldige APK-lêer</string>
     <string name="adb_error_no_certificates">APK is nie behoorlik geteken nie</string>
-    <string name="adb_error_update_incompatible">Onversoenbare opdatering, handtekeninge stem nie ooreen nie. Deïnstalleer eers die bestaande app</string>
+    <string name="adb_error_update_incompatible">Onverenigbare opdatering, handtekeninge stem nie ooreen nie. Deïnstalleer eers die bestaande toepassing vanaf elke gebruiker en profiel (bv. werkpofiel, Privaat Ruimte, Veilige Folder)</string>
     <string name="adb_error_user_restricted">Installasie beperk deur gebruiker se instellings</string>
     <string name="adb_error_verification_failure">Pakketverifikasie het misluk</string>
     <string name="adb_error_generic">Installasie het misluk: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Op toestel · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Op toestel · nie Morphe-geteken nie</string>
     <string name="home_app_row_on_device_with_version_not_signed">Op toestel · v%1$s · nie Morphe-geteken nie</string>
+    <string name="home_app_row_patched_as">Gepleister as %1$s</string>
     <string name="home_app_row_update_available_badge">Opdatering beskikbaar</string>
     <string name="home_app_row_modified_badge">Gewysig</string>
     <string name="home_app_row_apk_missing_badge">APK ontbreek</string>

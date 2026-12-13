@@ -129,7 +129,7 @@
     <string name="adb_error_storage">მოწყობილობაზე არ არის საკმარისი თავისუფალი ადგილი</string>
     <string name="adb_error_invalid_apk">არასწორი APK ფაილი</string>
     <string name="adb_error_no_certificates">APK არ არის სათანადოდ ხელმოწერილი</string>
-    <string name="adb_error_update_incompatible">შეუსაბამო განახლება, ხელმოწერები არ ემთხვევა. ჯერ წაშალეთ არსებული აპლიკაცია</string>
+    <string name="adb_error_update_incompatible">შეუსაბამო განახლება, ხელმოწერები არ ემთხვევა. ჯერ წაშალეთ არსებული აპლიკაცია ყველა მომხმარებლისა და პროფილისგან (მაგ. სამუშაო პროფილი, Private Space, Secure Folder)</string>
     <string name="adb_error_user_restricted">ინსტალაცია შეზღუდულია მომხმარებლის პარამეტრებით</string>
     <string name="adb_error_verification_failure">პაკეტის ვერიფიკაცია ჩაიშალა</string>
     <string name="adb_error_generic">ინსტალაცია ჩაიშალა: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">მოწყობილობაზეა · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">მოწყობილობაზე · არ არის Morphe-ზე ხელმოწერილი</string>
     <string name="home_app_row_on_device_with_version_not_signed">მოწყობილობაზე · v%1$s · არ არის Morphe-ზე ხელმოწერილი</string>
+    <string name="home_app_row_patched_as">გასწორებულია როგორც %1$s</string>
     <string name="home_app_row_update_available_badge">ხელმისაწვდომია განახლება</string>
     <string name="home_app_row_modified_badge">შეცვლილია</string>
     <string name="home_app_row_apk_missing_badge">APK ფაილი აკლია</string>

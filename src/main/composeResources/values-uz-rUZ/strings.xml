@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Qurilmada yetarli xotira joyi yo'q</string>
     <string name="adb_error_invalid_apk">Noto'g'ri APK fayli</string>
     <string name="adb_error_no_certificates">APK to'g'ri imzolanmagan</string>
-    <string name="adb_error_update_incompatible">Mos kelmaydigan yangilanish, imzolar mos kelmaydi. Avval mavjud ilovani o'chirib tashlang</string>
+    <string name="adb_error_update_incompatible">Mos kelmaydigan yangilanish, imzolar mos kelmaydi. Avval mavjud ilovani barcha foydalanuvchi va profillardan (masalan, ish profili, Shaxsiy hudud, Xavfsiz papka) o"chiring</string>
     <string name="adb_error_user_restricted">O'rnatish foydalanuvchi sozlamalari bilan cheklangan</string>
     <string name="adb_error_verification_failure">Paketni tekshirish muvaffaqiyatsiz yakunlandi</string>
     <string name="adb_error_generic">O'rnatish muvaffaqiyatsiz yakunlandi: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Qurilmada · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Qurilmada · Morphe bilan imzolanmagan</string>
     <string name="home_app_row_on_device_with_version_not_signed">Qurilmada · v%1$s · Morphe bilan imzolanmagan</string>
+    <string name="home_app_row_patched_as">%1$s sifatida patchlangan</string>
     <string name="home_app_row_update_available_badge">Yangilanish mavjud</string>
     <string name="home_app_row_modified_badge">O'zgartirilgan</string>
     <string name="home_app_row_apk_missing_badge">APK yo'q</string>

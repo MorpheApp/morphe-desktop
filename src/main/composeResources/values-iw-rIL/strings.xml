@@ -129,7 +129,7 @@
     <string name="adb_error_storage">אין מספיק שטח אחסון במכשיר</string>
     <string name="adb_error_invalid_apk">קובץ APK לא חוקי</string>
     <string name="adb_error_no_certificates">ה-APK לא חתום כראוי</string>
-    <string name="adb_error_update_incompatible">עדכון לא תואם, החתימות אינן תואמות. הסר תחילה את האפליקציה הקיימת</string>
+    <string name="adb_error_update_incompatible">עדכון לא תואם, החתימות אינן תואמות. יש להסיר תחילה את האפליקציה הקיימת מכל משתמש ופרופיל (למשל פרופיל עבודה, Private Space, תיקייה מאובטחת)</string>
     <string name="adb_error_user_restricted">ההתקנה מוגבלת על ידי הגדרות המשתמש</string>
     <string name="adb_error_verification_failure">אימות החבילה נכשל</string>
     <string name="adb_error_generic">ההתקנה נכשלה: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">במכשיר · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">במכשיר · לא חתום על ידי Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">במכשיר · v%1$s · לא חתום על ידי Morphe</string>
+    <string name="home_app_row_patched_as">תוקן כ-%1$s</string>
     <string name="home_app_row_update_available_badge">עדכון זמין</string>
     <string name="home_app_row_modified_badge">שונה</string>
     <string name="home_app_row_apk_missing_badge">APK חסר</string>

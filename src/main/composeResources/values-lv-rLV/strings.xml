@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Ierīcē nepietiek vietas krātuvē</string>
     <string name="adb_error_invalid_apk">Nederīgs APK fails</string>
     <string name="adb_error_no_certificates">APK nav pareizi parakstīts</string>
-    <string name="adb_error_update_incompatible">Nesaderīgs atjauninājums, paraksturi nesakrīt. Vispirms atinstalējiet esošo lietotni</string>
+    <string name="adb_error_update_incompatible">Nesaderīgs atjauninājums, paraksturi nesakrīt. Vispirms atstādiet esošo lietotni katram lietotājam un profilam (piemēram, darba profilam, privātajai zonai, drošai mapnei)</string>
     <string name="adb_error_user_restricted">Instalēšanu ierobežo lietotāja iestatījumi</string>
     <string name="adb_error_verification_failure">Paketes verificēšana neizdevās</string>
     <string name="adb_error_generic">Instalēšana neizdevās: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Ierīcē · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Ierīcē · nav parakstīts ar Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">Ierīcē · v%1$s · nav parakstīts ar Morphe</string>
+    <string name="home_app_row_patched_as">Lāpīts kā %1$s</string>
     <string name="home_app_row_update_available_badge">Pieejams atjauninājums</string>
     <string name="home_app_row_modified_badge">Mainīts</string>
     <string name="home_app_row_apk_missing_badge">Trūkst APK</string>

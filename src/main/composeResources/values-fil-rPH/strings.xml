@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Walang sapat na storage space sa device</string>
     <string name="adb_error_invalid_apk">Imbalido na APK file</string>
     <string name="adb_error_no_certificates">Hindi wastong naka-sign ang APK</string>
-    <string name="adb_error_update_incompatible">Hindi compatible ang update, hindi tugma ang mga signature. I-uninstall muna ang kasalukuyang app</string>
+    <string name="adb_error_update_incompatible">Hindi tugmang update, hindi magkatugma ang mga signature. I-uninstall muna ang kasalukuyang app mula sa bawat user at profile (hal. work profile, Private Space, Secure Folder)</string>
     <string name="adb_error_user_restricted">Ang pag-install ay pinaghihigpitan ng mga setting ng user</string>
     <string name="adb_error_verification_failure">Nabigo ang package verification</string>
     <string name="adb_error_generic">Nabigo ang pag-install: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Nasa device · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Nasa device · hindi naka-sign ng Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">Nasa device · v%1$s · hindi naka-sign ng Morphe</string>
+    <string name="home_app_row_patched_as">Na-patch bilang %1$s</string>
     <string name="home_app_row_update_available_badge">May available na update</string>
     <string name="home_app_row_modified_badge">Binago</string>
     <string name="home_app_row_apk_missing_badge">Nawawala ang APK</string>

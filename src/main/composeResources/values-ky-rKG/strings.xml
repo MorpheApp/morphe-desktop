@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Түзүлүштө сактоочу жай жетишсиз</string>
     <string name="adb_error_invalid_apk">Жараксыз APK файлы</string>
     <string name="adb_error_no_certificates">APK туура кол коюлган эмес</string>
-    <string name="adb_error_update_incompatible">Шайкеш келбеген жаңыртуу, кол тамгалар дал келбейт. Алгач учурдагы колдонмону өчүрүңүз</string>
+    <string name="adb_error_update_incompatible">Шайкелешпеген жаңыртуу, кол тамгалар дал келбейт. Алгач бардык колдонуучулардан жана профилдерден (мисалы, жумуш профили, Жеке мейкиндик, Коопсуз папка) mevcut тиркемени өчүрүңүз</string>
     <string name="adb_error_user_restricted">Орнотуу колдонуучунун жөндөөлөрү менен чектелген</string>
     <string name="adb_error_verification_failure">Пакетти текшерүү катасы</string>
     <string name="adb_error_generic">Орнотуу ишке ашпады: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Түзүлүштө · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Түзмөктө · Morphe менен кол коюлбаган</string>
     <string name="home_app_row_on_device_with_version_not_signed">Түзмөктө · v%1$s · Morphe менен кол коюлбаган</string>
+    <string name="home_app_row_patched_as">%1$s катары патчтелген</string>
     <string name="home_app_row_update_available_badge">Жаңыртуу бар</string>
     <string name="home_app_row_modified_badge">Өзгөртүлгөн</string>
     <string name="home_app_row_apk_missing_badge">APK жок</string>

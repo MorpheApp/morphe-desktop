@@ -129,7 +129,7 @@
     <string name="adb_error_storage">设备存储空间不足</string>
     <string name="adb_error_invalid_apk">无效的 APK 文件</string>
     <string name="adb_error_no_certificates">APK 未正确签名</string>
-    <string name="adb_error_update_incompatible">更新不兼容，签名不匹配。请先卸载现有应用</string>
+    <string name="adb_error_update_incompatible">不兼容的更新，签名不匹配。请先从每个用户和配置文件（例如工作配置文件、私密空间、安全文件夹）中卸载现有应用</string>
     <string name="adb_error_user_restricted">安装受到用户设置限制</string>
     <string name="adb_error_verification_failure">软件包验证失败</string>
     <string name="adb_error_generic">安装失败：%1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">在设备上 · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">在设备上 · 未由 Morphe 签名</string>
     <string name="home_app_row_on_device_with_version_not_signed">在设备上 · v%1$s · 未由 Morphe 签名</string>
+    <string name="home_app_row_patched_as">已补丁为 %1$s</string>
     <string name="home_app_row_update_available_badge">有可用更新</string>
     <string name="home_app_row_modified_badge">已修改</string>
     <string name="home_app_row_apk_missing_badge">APK 缺失</string>

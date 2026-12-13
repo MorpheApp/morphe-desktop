@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Niet genoeg opslagruimte op apparaat</string>
     <string name="adb_error_invalid_apk">Ongeldig APK-bestand</string>
     <string name="adb_error_no_certificates">APK is niet correct ondertekend</string>
-    <string name="adb_error_update_incompatible">Incompatibele update, handtekeningen komen niet overeen. Verwijder eerst de bestaande app</string>
+    <string name="adb_error_update_incompatible">Incompatibele update, handtekeningen komen niet overeen. Verwijder eerst de bestaande app van elke gebruiker en elk profiel (bijv. werkprofiel, Privéruimte, Veilige map)</string>
     <string name="adb_error_user_restricted">Installatie beperkt door gebruikersinstellingen</string>
     <string name="adb_error_verification_failure">Pakketverificatie mislukt</string>
     <string name="adb_error_generic">Installatie mislukt: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Op apparaat · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Op apparaat · niet Morphe-ondertekend</string>
     <string name="home_app_row_on_device_with_version_not_signed">Op apparaat · v%1$s · niet Morphe-ondertekend</string>
+    <string name="home_app_row_patched_as">Gepatcht als %1$s</string>
     <string name="home_app_row_update_available_badge">Update beschikbaar</string>
     <string name="home_app_row_modified_badge">Gewijzigd</string>
     <string name="home_app_row_apk_missing_badge">APK ontbreekt</string>

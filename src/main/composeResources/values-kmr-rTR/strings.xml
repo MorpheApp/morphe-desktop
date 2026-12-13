@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Li ser amûrê cihê storageyê nayê bes</string>
     <string name="adb_error_invalid_apk">Fayla APK nevalîd e</string>
     <string name="adb_error_no_certificates">APK nayê îmzakirin bi awayekî rast</string>
-    <string name="adb_error_update_incompatible">Nûkirina ne têkildar e, îmza nayên hevgirtin. Pêşî aplikasyona heyî jê bibe</string>
+    <string name="adb_error_update_incompatible">Nûkirina ne têkildar e, îmza nayên wekhev kirin. Berî her tiştî app-a heyî ji her bikar û profîlê (mînak profîla kar, Space a Taybet, Foldera Ewle) jêbikişîne</string>
     <string name="adb_error_user_restricted">Sazkirin ji hêla mîhengên bikarhêner ve hatiye sînorkirin</string>
     <string name="adb_error_verification_failure">Verîfîkasyona pakêtê bi ser neket</string>
     <string name="adb_error_generic">Sazkirin bi ser neket: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Li ser amûrê · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Li ser amûrê · ne bi îmzeyê Morphe ye</string>
     <string name="home_app_row_on_device_with_version_not_signed">Li ser amûrê · v%1$s · ne bi îmzeyê Morphe ye</string>
+    <string name="home_app_row_patched_as">Weke %1$s hatiye patchkirin</string>
     <string name="home_app_row_update_available_badge">Nûkirin heye</string>
     <string name="home_app_row_modified_badge">Hatî guhertin</string>
     <string name="home_app_row_apk_missing_badge">APK winda ye</string>

@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Įrenginyje nepakanka saugyklos vietos</string>
     <string name="adb_error_invalid_apk">Netinkamas APK failas</string>
     <string name="adb_error_no_certificates">APK pasirašytas netinkamai</string>
-    <string name="adb_error_update_incompatible">Nesuderinamas naujinimas, parašai nesutampa. Pirmiausia pašalinkite esamą programėlę</string>
+    <string name="adb_error_update_incompatible">Nesuderinamas atnaujinimas, parašai nesutampa. Pirmiausia ištrinkite esamą programėlę iš visų vartotojų ir profilių (pvz., darbo profilio, privačios erdvės, saugaus aplanko)</string>
     <string name="adb_error_user_restricted">Diegimas apribotas naudotojo nustatymais</string>
     <string name="adb_error_verification_failure">Paketo tikrinimas nepavyko</string>
     <string name="adb_error_generic">Diegimas nepavyko: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Įrenginyje · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Įrenginyje · be „Morphe“ parašo</string>
     <string name="home_app_row_on_device_with_version_not_signed">Įrenginyje · v%1$s · be „Morphe“ parašo</string>
+    <string name="home_app_row_patched_as">Patchuota kaip %1$s</string>
     <string name="home_app_row_update_available_badge">Galimas naujinimas</string>
     <string name="home_app_row_modified_badge">Modifikuota</string>
     <string name="home_app_row_apk_missing_badge">APK trūksta</string>

@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Ekki nægt geymslupláss á tækinu</string>
     <string name="adb_error_invalid_apk">Ógild APK-skrá</string>
     <string name="adb_error_no_certificates">APK er ekki rétt undirrituð</string>
-    <string name="adb_error_update_incompatible">Ósamrýmanleg uppfærsla, undirritanir passa ekki. Fjarlægðu núverandi forrit fyrst</string>
+    <string name="adb_error_update_incompatible">Ósamræmd uppfærsla, undirskriftir samræmast ekki. Afuppsetja núverandi forrit fyrir alla notendur og prófíla fyrst (t.d. vinnuprófíl, einkarými, örugga möppu)</string>
     <string name="adb_error_user_restricted">Uppsetning takmörkuð af notandastillingum</string>
     <string name="adb_error_verification_failure">Staðfesting pakka mistókst</string>
     <string name="adb_error_generic">Uppsetning mistókst: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Á tæki · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Á tæki · ekki Morphe-undirritað</string>
     <string name="home_app_row_on_device_with_version_not_signed">Á tæki · v%1$s · ekki Morphe-undirritað</string>
+    <string name="home_app_row_patched_as">Breytt sem %1$s</string>
     <string name="home_app_row_update_available_badge">Uppfærsla fáanleg</string>
     <string name="home_app_row_modified_badge">Breytt</string>
     <string name="home_app_row_apk_missing_badge">APK vantar</string>

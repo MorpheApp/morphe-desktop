@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Espace de stockage insuffisant sur l'appareil</string>
     <string name="adb_error_invalid_apk">Fichier APK invalide</string>
     <string name="adb_error_no_certificates">L'APK n'est pas correctement signé</string>
-    <string name="adb_error_update_incompatible">Mise à jour incompatible, les signatures ne correspondent pas. Désinstallez d'abord l'application existante</string>
+    <string name="adb_error_update_incompatible">Mise à jour incompatible, les signatures ne correspondent pas. Désinstallez d'abord l'application existante de chaque utilisateur et profil (par ex. profil professionnel, Espace privé, Dossier sécurisé)</string>
     <string name="adb_error_user_restricted">Installation restreinte par les paramètres utilisateur</string>
     <string name="adb_error_verification_failure">Échec de la vérification du paquet</string>
     <string name="adb_error_generic">Échec de l'installation : %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Sur l'appareil · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Sur l'appareil · non signée par Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">Sur l'appareil · v%1$s · non signée par Morphe</string>
+    <string name="home_app_row_patched_as">Patché en tant que %1$s</string>
     <string name="home_app_row_update_available_badge">Mise à jour disponible</string>
     <string name="home_app_row_modified_badge">Modifié</string>
     <string name="home_app_row_apk_missing_badge">APK manquant</string>

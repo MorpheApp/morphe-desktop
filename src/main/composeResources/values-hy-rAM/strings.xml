@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Սարքի վրա բավարար տեղ չկա</string>
     <string name="adb_error_invalid_apk">Անվավեր APK ֆայլ</string>
     <string name="adb_error_no_certificates">APK-ն պատշաճ կերպով ստորագրված չէ</string>
-    <string name="adb_error_update_incompatible">Անհամատեղելի թարմացում, ստորագրությունները չեն համընկնում: Նախ հեռացրեք գոյություն ունեցող հավելվածը</string>
+    <string name="adb_error_update_incompatible">Անհամատեղable թարմացում, ստորագրությունները չեն համընկնում: Նախ հեռացրեք առկա հավելվածը բոլոր օգտատերերից և պրոֆիլներից (օրինակ՝ աշխատանքային պրոֆիլ, Private Space, Secure Folder)</string>
     <string name="adb_error_user_restricted">Տեղադրումը սահմանափակված է օգտատիրոջ կարգավորումներով</string>
     <string name="adb_error_verification_failure">Փաթեթի ստուգումը ձախողվեց</string>
     <string name="adb_error_generic">Տեղադրումը ձախողվեց՝ %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Սարքի վրա է · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Սարքի վրա է · չի ստորագրվել Morphe-ով</string>
     <string name="home_app_row_on_device_with_version_not_signed">Սարքի վրա է · v%1$s · չի ստորագրվել Morphe-ով</string>
+    <string name="home_app_row_patched_as">Փոփոխված է որպես %1$s</string>
     <string name="home_app_row_update_available_badge">Թարմացում հասանելի է</string>
     <string name="home_app_row_modified_badge">Փոփոխված է</string>
     <string name="home_app_row_apk_missing_badge">APK-ն բացակայում է</string>

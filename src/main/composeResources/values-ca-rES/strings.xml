@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Espai d'emmagatzematge insuficient al dispositiu</string>
     <string name="adb_error_invalid_apk">Fitxer APK no vàlid</string>
     <string name="adb_error_no_certificates">L'APK no està signat correctament</string>
-    <string name="adb_error_update_incompatible">Actualització incompatible, les signatures no coincideixen. Desinstal·la primer l'aplicació existent</string>
+    <string name="adb_error_update_incompatible">Actualització incompatible, les signatures no coincideixen. Desinstal·la primer l'aplicació existent de cada usuari i perfil (per exemple, el perfil de treball, l'Espai privat, la Carpeta Segura)</string>
     <string name="adb_error_user_restricted">Instal·lació restringida per la configuració de l'usuari</string>
     <string name="adb_error_verification_failure">Error en la verificació del paquet</string>
     <string name="adb_error_generic">Error en la instal·lació: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Al dispositiu · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Al dispositiu · no signat per Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">Al dispositiu · v%1$s · no signat per Morphe</string>
+    <string name="home_app_row_patched_as">Patxat com a %1$s</string>
     <string name="home_app_row_update_available_badge">Actualització disponible</string>
     <string name="home_app_row_modified_badge">Modificat</string>
     <string name="home_app_row_apk_missing_badge">Falta l'APK</string>

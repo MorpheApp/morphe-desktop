@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Nedovoljno prostora za pohranu na uređaju</string>
     <string name="adb_error_invalid_apk">Neispravna APK datoteka</string>
     <string name="adb_error_no_certificates">APK nije pravilno potpisan</string>
-    <string name="adb_error_update_incompatible">Nekompatibilno ažuriranje, potpisi se ne podudaraju. Prvo deinstalirajte postojeću aplikaciju</string>
+    <string name="adb_error_update_incompatible">Nekompatibilno ažuriranje, potpisi se ne podudaraju. Prvo deinstalirajte postojeću aplikaciju sa svakog korisnika i profila (npr. poslovni profil, Privatni prostor, Sigurni folder)</string>
     <string name="adb_error_user_restricted">Instalacija je ograničena korisničkim postavkama</string>
     <string name="adb_error_verification_failure">Provjera paketa nije uspjela</string>
     <string name="adb_error_generic">Instalacija nije uspjela: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Na uređaju · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Na uređaju · nije Morphe-potpisano</string>
     <string name="home_app_row_on_device_with_version_not_signed">Na uređaju · v%1$s · nije Morphe-potpisano</string>
+    <string name="home_app_row_patched_as">Zakrpljeno kao %1$s</string>
     <string name="home_app_row_update_available_badge">Dostupno ažuriranje</string>
     <string name="home_app_row_modified_badge">Izmijenjeno</string>
     <string name="home_app_row_apk_missing_badge">APK nedostaje</string>

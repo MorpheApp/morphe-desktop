@@ -129,7 +129,7 @@
     <string name="adb_error_storage">ພື້ນທີ່ຈັດເກັບຂໍ້ມູນໃນອຸປະກອນບໍ່ພຽງພໍ</string>
     <string name="adb_error_invalid_apk">ໄຟລ໌ APK ບໍ່ຖືກຕ້ອງ</string>
     <string name="adb_error_no_certificates">APK ບໍ່ໄດ້ຖືກເຊັນຢ່າງຖືກຕ້ອງ</string>
-    <string name="adb_error_update_incompatible">ການອັບເດດບໍ່ເຂົ້າກັນ, ລາຍເຊັນບໍ່ກົງກັນ. ຖອນການຕິດຕັ້ງແອັບທີ່ມີຢູ່ກ່ອນ</string>
+    <string name="adb_error_update_incompatible">ການອັບເດດບໍ່ເຂົ້າກັນ, ລາຍເຊັນບໍ່ກົງກັນ. ກະລຸນາຖອນການຕິດຕັ້ງແອັບທີ່ມີຢູ່ອອກຈາກທຸກຜູ້ໃຊ້ ແລະ ໂປຣໄຟລ໌ກ່ອນ (ຕົວຢ່າງ: ໂປຣໄຟລ໌ວຽກ, ພື້ນທີ່ສ່ວນຕົວ, ໂຟນເດີປອດໄພ)</string>
     <string name="adb_error_user_restricted">ການຕິດຕັ້ງຖືກຈຳກັດໂດຍການຕັ້ງຄ່າຂອງຜູ້ໃຊ້</string>
     <string name="adb_error_verification_failure">ການກວດສອບແພັກເກັດລົ້ມເຫຼວ</string>
     <string name="adb_error_generic">ການຕິດຕັ້ງລົ້ມເຫຼວ: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">ຢູ່ໃນອຸປະກອນ · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">ຢູ່ໃນອຸປະກອນ · ບໍ່ໄດ້ເຊັນໂດຍ Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">ຢູ່ໃນອຸປະກອນ · v%1$s · ບໍ່ໄດ້ເຊັນໂດຍ Morphe</string>
+    <string name="home_app_row_patched_as">ຖືກແປງເປັນ %1$s</string>
     <string name="home_app_row_update_available_badge">ມີການອັບເດດ</string>
     <string name="home_app_row_modified_badge">ຖືກດັດແກ້</string>
     <string name="home_app_row_apk_missing_badge">ບໍ່ພົບ APK</string>

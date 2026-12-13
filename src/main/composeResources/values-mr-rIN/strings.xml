@@ -129,7 +129,7 @@
     <string name="adb_error_storage">डिव्हाइसवर पुरेशी स्टोरेज जागा नाही</string>
     <string name="adb_error_invalid_apk">अवैध APK फाईल</string>
     <string name="adb_error_no_certificates">APK योग्यरित्या स्वाक्षरित नाही</string>
-    <string name="adb_error_update_incompatible">असंगत अपडेट, स्वाक्षरी जुळत नाहीत. प्रथम सध्याचे ॲप अनइन्स्टॉल करा</string>
+    <string name="adb_error_update_incompatible">विसंगत अपडेट, स्वाक्षऱ्या जुळत नाहीत. प्रथम प्रत्येक वापरकर्त्याकडून आणि प्रोफाइलमधून (उदा. वर्क प्रोफाइल, प्रायव्हेट स्पेस, सिक्युअर फोल्डर) अस्तित्वातील ॲप अनइंस्टॉल करा</string>
     <string name="adb_error_user_restricted">वापरकर्ता सेटिंग्जद्वारे इंस्टॉलेशन प्रतिबंधित आहे</string>
     <string name="adb_error_verification_failure">पॅकेज पडताळणी अयशस्वी झाली</string>
     <string name="adb_error_generic">इंस्टॉलेशन अयशस्वी: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">डिव्हाइसवर · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">डिव्हाइसवर · Morphe-साईन केलेले नाही</string>
     <string name="home_app_row_on_device_with_version_not_signed">डिव्हाइसवर · v%1$s · Morphe-साईन केलेले नाही</string>
+    <string name="home_app_row_patched_as">%1$s म्हणून पॅच केले आहे</string>
     <string name="home_app_row_update_available_badge">अपडेट उपलब्ध आहे</string>
     <string name="home_app_row_modified_badge">बदललेले</string>
     <string name="home_app_row_apk_missing_badge">APK गहाळ आहे</string>

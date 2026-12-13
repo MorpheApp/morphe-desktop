@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Няма достатъчно място за съхранение на устройството</string>
     <string name="adb_error_invalid_apk">Невалиден APK файл</string>
     <string name="adb_error_no_certificates">APK не е подписан правилно</string>
-    <string name="adb_error_update_incompatible">Несъвместима актуализация, подписите не съвпадат. Първо деинсталирайте съществуващото приложение.</string>
+    <string name="adb_error_update_incompatible">Несъвместима актуализация, цифровите подписи не съвпадат. Първо деинсталирайте съществуващото приложение от всеки потребител и профил (напр. работен профил, Private Space, Secure Folder)</string>
     <string name="adb_error_user_restricted">Инсталирането е ограничено от потребителските настройки</string>
     <string name="adb_error_verification_failure">Проверката на пакета се провали</string>
     <string name="adb_error_generic">Инсталирането се провали: %1$s</string>
@@ -222,6 +222,7 @@
     <string name="home_app_row_on_device_with_version">На устройството · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">На устройството · не е подписано с Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">На устройството · v%1$s · не е подписано с Morphe</string>
+    <string name="home_app_row_patched_as">Пачнато като %1$s</string>
     <string name="home_app_row_update_available_badge">Налична е актуализация</string>
     <string name="home_app_row_modified_badge">Променено</string>
     <string name="home_app_row_apk_missing_badge">APK липсва</string>

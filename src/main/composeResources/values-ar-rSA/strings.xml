@@ -129,7 +129,7 @@
     <string name="adb_error_storage">لا توجد مساحة تخزين كافية على الجهاز</string>
     <string name="adb_error_invalid_apk">ملف APK غير صالح</string>
     <string name="adb_error_no_certificates">APK غير موقّع بشكل صحيح</string>
-    <string name="adb_error_update_incompatible">تحديث غير متوافق، التوقيعات غير متطابقة. قم بإلغاء تثبيت التطبيق الحالي أولاً</string>
+    <string name="adb_error_update_incompatible">تحديث غير متوافق، التواقيع غير متطابقة. قم بإلغاء تثبيت التطبيق الحالي من كل مستخدم وملف شخصي أولًا (مثلًا: ملف تعريف العمل، المساحة الخاصة، المجلد الآمن)</string>
     <string name="adb_error_user_restricted">التثبيت مقيد بإعدادات المستخدم</string>
     <string name="adb_error_verification_failure">فشل التحقق من الحزمة</string>
     <string name="adb_error_generic">فشل التثبيت: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">على الجهاز · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">على الجهاز · غير موقّع من Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">على الجهاز · v%1$s · غير موقّع من Morphe</string>
+    <string name="home_app_row_patched_as">تم التعديل كـ %1$s</string>
     <string name="home_app_row_update_available_badge">تحديث متاح</string>
     <string name="home_app_row_modified_badge">معدَّل</string>
     <string name="home_app_row_apk_missing_badge">APK مفقود</string>

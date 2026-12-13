@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Ruang storan tidak mencukupi pada peranti</string>
     <string name="adb_error_invalid_apk">Fail APK tidak sah</string>
     <string name="adb_error_no_certificates">APK tidak ditandatangani dengan betul</string>
-    <string name="adb_error_update_incompatible">Kemas kini tidak serasi, tandatangan tidak sepadan. Nyahpasang aplikasi sedia ada terlebih dahulu</string>
+    <string name="adb_error_update_incompatible">Kemas kini tidak serasi, tandatangan tidak sepadan. Nyahpasang aplikasi sedia ada daripada setiap pengguna dan profil terlebih dahulu (cth. profil kerja, Ruang Peribadi, Folder Selamat)</string>
     <string name="adb_error_user_restricted">Pemasangan disekat oleh tetapan pengguna</string>
     <string name="adb_error_verification_failure">Pengesahan pakej gagal</string>
     <string name="adb_error_generic">Pemasangan gagal: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Pada peranti · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Pada peranti · tidak ditandatangani Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">Pada peranti · v%1$s · tidak ditandatangani Morphe</string>
+    <string name="home_app_row_patched_as">Ditampal sebagai %1$s</string>
     <string name="home_app_row_update_available_badge">Kemas kini tersedia</string>
     <string name="home_app_row_modified_badge">Diubah suai</string>
     <string name="home_app_row_apk_missing_badge">APK hilang</string>

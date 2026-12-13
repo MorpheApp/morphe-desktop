@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Na zařízení není dostatek místa ve úložišti</string>
     <string name="adb_error_invalid_apk">Neplatný soubor APK</string>
     <string name="adb_error_no_certificates">APK není správně podepsáno</string>
-    <string name="adb_error_update_incompatible">Nekompatibilní aktualizace, podpisy se neshodují. Nejprve odinstalujte stávající aplikaci.</string>
+    <string name="adb_error_update_incompatible">Nekompatibilní aktualizace, podpisy neodpovídají. Nejprve odinstalujte stávající aplikaci pro všechny uživatele a profily (např. pracovní profil, Soukromý prostor, Bezpečný složka)</string>
     <string name="adb_error_user_restricted">Instalace je omezena nastavením uživatele</string>
     <string name="adb_error_verification_failure">Ověření balíčku selhalo</string>
     <string name="adb_error_generic">Instalace selhala: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Na zařízení · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Na zařízení · bez podpisu Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">Na zařízení · v%1$s · bez podpisu Morphe</string>
+    <string name="home_app_row_patched_as">Záplatováno jako %1$s</string>
     <string name="home_app_row_update_available_badge">K dispozici aktualizace</string>
     <string name="home_app_row_modified_badge">Upraveno</string>
     <string name="home_app_row_apk_missing_badge">Chybí APK</string>

@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Na zariadení nie je dostatok úložného priestoru</string>
     <string name="adb_error_invalid_apk">Neplatný súbor APK</string>
     <string name="adb_error_no_certificates">APK nie je správne podpísaný</string>
-    <string name="adb_error_update_incompatible">Nekompatibilná aktualizácia, podpisy sa nezhodujú. Najprv odinštalujte existujúcu aplikáciu</string>
+    <string name="adb_error_update_incompatible">Nekompatibilná aktualizácia, podpisy sa nezhodujú. Najprv odinštalujte existujúcu aplikáciu pre všetkých používateľov a profily (napr. pracovný profil, súkromný priestor, bezpečné priečinky)</string>
     <string name="adb_error_user_restricted">Inštalácia obmedzená nastaveniami používateľa</string>
     <string name="adb_error_verification_failure">Overenie balíka zlyhalo</string>
     <string name="adb_error_generic">Inštalácia zlyhala: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Na zariadení · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Na zariadení · nie je podpísané aplikáciou Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">Na zariadení · v%1$s · nie je podpísané aplikáciou Morphe</string>
+    <string name="home_app_row_patched_as">Zaplátané ako %1$s</string>
     <string name="home_app_row_update_available_badge">Aktualizácia je k dispozícii</string>
     <string name="home_app_row_modified_badge">Upravené</string>
     <string name="home_app_row_apk_missing_badge">APK chýba</string>

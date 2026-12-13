@@ -129,7 +129,7 @@
     <string name="adb_error_storage">裝置上的儲存空間不足</string>
     <string name="adb_error_invalid_apk">無效的 APK 檔案</string>
     <string name="adb_error_no_certificates">APK 未正確簽署</string>
-    <string name="adb_error_update_incompatible">更新不相容，簽章不符。請先解除安裝現有的應用程式</string>
+    <string name="adb_error_update_incompatible">不相容的更新，簽名不匹配。請先從每個使用者和設定檔（例如：工作設定檔、私人空間、安全資料夾）中解除安裝現有的應用程式</string>
     <string name="adb_error_user_restricted">使用者設定已限制安裝</string>
     <string name="adb_error_verification_failure">套件驗證失敗</string>
     <string name="adb_error_generic">安裝失敗：%1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">在裝置上 · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">在裝置上 · 非 Morphe 簽署</string>
     <string name="home_app_row_on_device_with_version_not_signed">在裝置上 · v%1$s · 非 Morphe 簽署</string>
+    <string name="home_app_row_patched_as">已修補為 %1$s</string>
     <string name="home_app_row_update_available_badge">有可用的更新</string>
     <string name="home_app_row_modified_badge">已修改</string>
     <string name="home_app_row_apk_missing_badge">缺少 APK</string>

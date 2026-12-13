@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Ikke nok lagringsplass på enheten</string>
     <string name="adb_error_invalid_apk">Ugyldig APK-fil</string>
     <string name="adb_error_no_certificates">APK-en er ikke signert på riktig måte</string>
-    <string name="adb_error_update_incompatible">Inkompatibel oppdatering, signaturene samsvarer ikke. Avinstaller den eksisterende appen først</string>
+    <string name="adb_error_update_incompatible">Ukompatibel oppdatering, signaturene stemmer ikke. Avinstaller den eksisterende appen fra alle brukere og profiler først (f.eks. arbeidsprofil, Privat område, Sikker mappe)</string>
     <string name="adb_error_user_restricted">Installering begrenset av brukerinnstillinger</string>
     <string name="adb_error_verification_failure">Pakkeverifisering mislyktes</string>
     <string name="adb_error_generic">Installering mislyktes: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">På enheten · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">På enheten · ikke Morphe-signert</string>
     <string name="home_app_row_on_device_with_version_not_signed">På enheten · v%1$s · ikke Morphe-signert</string>
+    <string name="home_app_row_patched_as">Patchet som %1$s</string>
     <string name="home_app_row_update_available_badge">Oppdatering tilgjengelig</string>
     <string name="home_app_row_modified_badge">Endret</string>
     <string name="home_app_row_apk_missing_badge">APK mangler</string>

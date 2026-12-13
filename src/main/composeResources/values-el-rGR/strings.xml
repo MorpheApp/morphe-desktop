@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Δεν υπάρχει αρκετός αποθηκευτικός χώρος στη συσκευή</string>
     <string name="adb_error_invalid_apk">Μη έγκυρο APK αρχείο</string>
     <string name="adb_error_no_certificates">Το APK δεν είναι σωστά υπογεγραμμένο</string>
-    <string name="adb_error_update_incompatible">Μη συμβατή ενημέρωση, οι υπογραφές δεν ταιριάζουν. Απεγκαταστήστε πρώτα την υπάρχουσα εφαρμογή</string>
+    <string name="adb_error_update_incompatible">Ασυμβατή ενημέρωση, οι υπογραφές δεν ταυτίζονται. Απεγκαταστήστε πρώτα την υπάρχουσα εφαρμογή από κάθε χρήστη και προφίλ (π.χ. προφίλ εργασίας, Ιδιωτικός Χώρος, Ασφαλής Φάκελος)</string>
     <string name="adb_error_user_restricted">Η εγκατάσταση περιορίζεται από τις ρυθμίσεις χρήστη</string>
     <string name="adb_error_verification_failure">Η επαλήθευση πακέτου απέτυχε</string>
     <string name="adb_error_generic">Η εγκατάσταση απέτυχε: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Στη συσκευή · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Στη συσκευή · δεν έχει υπογραφεί από το Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">Στη συσκευή · v%1$s · δεν έχει υπογραφεί από το Morphe</string>
+    <string name="home_app_row_patched_as">Τροποποιήθηκε ως %1$s</string>
     <string name="home_app_row_update_available_badge">Διαθέσιμη ενημέρωση</string>
     <string name="home_app_row_modified_badge">Τροποποιημένο</string>
     <string name="home_app_row_apk_missing_badge">Λείπει το APK</string>

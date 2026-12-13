@@ -129,7 +129,7 @@
     <string name="adb_error_storage">No hay suficiente espacio de almacenamiento en el dispositivo</string>
     <string name="adb_error_invalid_apk">Archivo APK no válido</string>
     <string name="adb_error_no_certificates">El APK no está firmado correctamente</string>
-    <string name="adb_error_update_incompatible">Actualización incompatible, las firmas no coinciden. Desinstala primero la aplicación existente</string>
+    <string name="adb_error_update_incompatible">Actualización incompatible, las firmas no coinciden. Primero desinstale la aplicación existente de cada usuario y perfil (p. ej., perfil de trabajo, Espacio privado, Carpeta segura)</string>
     <string name="adb_error_user_restricted">Instalación restringida por los ajustes del usuario</string>
     <string name="adb_error_verification_failure">Error de verificación del paquete</string>
     <string name="adb_error_generic">Error de instalación: %1$s</string>
@@ -224,6 +224,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="home_app_row_on_device_with_version">En el dispositivo · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">En el dispositivo · sin firma de Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">En el dispositivo · v%1$s · sin firma de Morphe</string>
+    <string name="home_app_row_patched_as">Parcheado como %1$s</string>
     <string name="home_app_row_update_available_badge">Actualización disponible</string>
     <string name="home_app_row_modified_badge">Modificada</string>
     <string name="home_app_row_apk_missing_badge">APK no encontrado</string>

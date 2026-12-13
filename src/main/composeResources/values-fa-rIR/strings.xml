@@ -129,7 +129,7 @@
     <string name="adb_error_storage">فضای ذخیره‌سازی کافی روی دستگاه وجود ندارد</string>
     <string name="adb_error_invalid_apk">فایل APK نامعتبر</string>
     <string name="adb_error_no_certificates">APK به‌درستی امضا نشده است</string>
-    <string name="adb_error_update_incompatible">به‌روزرسانی ناسازگار است؛ امضاها مطابقت ندارند. ابتدا برنامهٔ موجود را حذف نصب کنید</string>
+    <string name="adb_error_update_incompatible">به‌روزرسانی ناسازگار، امضاها مطابقت ندارند. ابتدا برنامه موجود را از هر کاربر و پروفایل (به عنوان مثال پروفایل کاری، فضای خصوصی، پوشه امن) حذف نصب کنید</string>
     <string name="adb_error_user_restricted">نصب توسط تنظیمات کاربر محدود شده است</string>
     <string name="adb_error_verification_failure">تأیید بسته ناموفق بود</string>
     <string name="adb_error_generic">نصب ناموفق بود: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">روی دستگاه · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">روی دستگاه · بدون امضای Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">روی دستگاه · v%1$s · بدون امضای Morphe</string>
+    <string name="home_app_row_patched_as">پچ‌شده به عنوان %1$s</string>
     <string name="home_app_row_update_available_badge">به‌روزرسانی موجود است</string>
     <string name="home_app_row_modified_badge">تغییریافته</string>
     <string name="home_app_row_apk_missing_badge">APK موجود نیست</string>

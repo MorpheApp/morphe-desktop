@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Ayikho indawo eyanele yokugcina kudivayisi</string>
     <string name="adb_error_invalid_apk">Ifayela le-APK elingekho emthethweni</string>
     <string name="adb_error_no_certificates">I-APK ayisayiniwe ngendlela efanele</string>
-    <string name="adb_error_update_incompatible">Ukubuyekeza okungahambisani, izimpawu azihambisani. Susa uhlelo lokusebenza olukhona kuqala</string>
+    <string name="adb_error_update_incompatible">Ukubuyekezwa okungahambisani, izimpawu azihambisani. Susa i-app ekhona kuwo wonke umsebenzisi nephrofayili kuqala (isib. iphrofayili yomsebenzi, i-Private Space, i-Secure Folder)</string>
     <string name="adb_error_user_restricted">Ukufakwa kukhawulwe izilungiselelo zomsebenzisi</string>
     <string name="adb_error_verification_failure">Ukuqinisekisa iphakhe kuhlulekile</string>
     <string name="adb_error_generic">Ukufakwa kuhlulekile: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Ku-device · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Ku-device · ayisayiniwe yi-Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">Ku-device · v%1$s · ayisayiniwe yi-Morphe</string>
+    <string name="home_app_row_patched_as">Kulungiswe njenge %1$s</string>
     <string name="home_app_row_update_available_badge">Kukhona update</string>
     <string name="home_app_row_modified_badge">Ishintshwe</string>
     <string name="home_app_row_apk_missing_badge">I-APK ayikho</string>

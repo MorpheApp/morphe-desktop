@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Cihazda yeterli depolama alanı yok</string>
     <string name="adb_error_invalid_apk">Geçersiz APK dosyası</string>
     <string name="adb_error_no_certificates">APK doğru şekilde imzalanmamış</string>
-    <string name="adb_error_update_incompatible">Uyumsuz güncelleme, imzalar uyuşmuyor. Önce mevcut uygulamayı kaldırın</string>
+    <string name="adb_error_update_incompatible">Uyumsuz güncelleme, imzalar eşleşmiyor. Öncelikle mevcut uygulamayı her kullanıcıdan ve profilden (örn. iş profili, Özel Alan, Güvenli Klasör) kaldırın</string>
     <string name="adb_error_user_restricted">Yükleme kullanıcı ayarları nedeniyle kısıtlandı.</string>
     <string name="adb_error_verification_failure">Paket doğrulaması başarısız oldu</string>
     <string name="adb_error_generic">Yükleme başarısız: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Cihazda · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Cihazda · Morphe imzalı değil</string>
     <string name="home_app_row_on_device_with_version_not_signed">Cihazda · v%1$s · Morphe imzalı değil</string>
+    <string name="home_app_row_patched_as">%1$s olarak yamalandı</string>
     <string name="home_app_row_update_available_badge">Güncelleme mevcut</string>
     <string name="home_app_row_modified_badge">Değiştirilmiş</string>
     <string name="home_app_row_apk_missing_badge">APK eksik</string>

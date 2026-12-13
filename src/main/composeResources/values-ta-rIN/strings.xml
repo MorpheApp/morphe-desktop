@@ -129,7 +129,7 @@
     <string name="adb_error_storage">சாதனத்தில் போதுமான சேமிப்பு இடம் இல்லை</string>
     <string name="adb_error_invalid_apk">தவறான APK கோப்பு</string>
     <string name="adb_error_no_certificates">APK சரியாக கையொப்பமிடப்படவில்லை</string>
-    <string name="adb_error_update_incompatible">ஒவ்வாத மேம்படுத்தல், கையொப்பங்கள் பொருந்தவில்லை. முதலில் தற்போதுள்ள செயலியை நீக்கவும்</string>
+    <string name="adb_error_update_incompatible">பொருத்தமற்ற புதுப்பிப்பு, கையொப்பங்கள் பொருந்தவில்லை. முதலில் அனைத்து பயனர் மற்றும் சுயவிவரங்களில் இருந்தும் (உதாரணமாக, பணி சுயவிவரம், தனிப்பட்ட இடம், பாதுகாக்கப்பட்ட கோப்புறை) இருக்கும் செயலியை நீக்கவும்</string>
     <string name="adb_error_user_restricted">பயனர் அமைப்புகளால் நிறுவல் கட்டுப்படுத்தப்பட்டுள்ளது</string>
     <string name="adb_error_verification_failure">பேக்கேஜ் சரிபார்ப்பு தோல்வியுற்றது</string>
     <string name="adb_error_generic">நிறுவல் தோல்வியுற்றது: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">சாதனத்தில் உள்ளது · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">சாதனத்தில் உள்ளது · Morphe-லால் கையொப்பமிடப்படவில்லை</string>
     <string name="home_app_row_on_device_with_version_not_signed">சாதனத்தில் உள்ளது · v%1$s · Morphe-லால் கையொப்பமிடப்படவில்லை</string>
+    <string name="home_app_row_patched_as">%1$s ஆக பேட்ச் செய்யப்பட்டது</string>
     <string name="home_app_row_update_available_badge">புதுப்பிப்பு கிடைக்கிறது</string>
     <string name="home_app_row_modified_badge">மாற்றப்பட்டது</string>
     <string name="home_app_row_apk_missing_badge">APK விடுபட்டுள்ளது</string>

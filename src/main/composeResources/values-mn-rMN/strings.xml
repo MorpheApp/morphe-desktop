@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Төхөөрөмж дээр хадгалах зай хүрэлцээгүй байна</string>
     <string name="adb_error_invalid_apk">Буруу APK файл</string>
     <string name="adb_error_no_certificates">APK-г зөв гарын үсгээр баталгаажуулаагүй байна</string>
-    <string name="adb_error_update_incompatible">Тохиромжгүй шинэчлэл, гарын үсэг таарахгүй байна. Эхлээд суурилуулсан аппликейшнийг устгана уу</string>
+    <string name="adb_error_update_incompatible">Тохирохгүй шинэчлэлт, гарын үсэг таарахгүй байна. Эхлээд бүх хэрэглэгч болон профайлаас (жишээ нь: ажлын профайл, Хувийн орон зай, Нууц хавтас) байгаа апп-ыг устгаарай</string>
     <string name="adb_error_user_restricted">Суурилуулалтыг хэрэглэгчийн тохиргоогоор хязгаарласан байна</string>
     <string name="adb_error_verification_failure">Багцын баталгаажуулалт амжилтгүй боллоо</string>
     <string name="adb_error_generic">Суурилуулалт амжилтгүй боллоо: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Төхөөрөмж дээр байна · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Төхөөрөмж дээр · Morphe-гаар гарын үсэг зурсангүй</string>
     <string name="home_app_row_on_device_with_version_not_signed">Төхөөрөмж дээр · v%1$s · Morphe-гаар гарын үсэг зурсангүй</string>
+    <string name="home_app_row_patched_as">%1$s хэлбэрээр патчлагдсан</string>
     <string name="home_app_row_update_available_badge">Шинэчлэлт боломжтой</string>
     <string name="home_app_row_modified_badge">Өөрчилсөн</string>
     <string name="home_app_row_apk_missing_badge">APK файл байхгүй</string>

@@ -129,7 +129,7 @@
     <string name="adb_error_storage">بۆشایی کۆگای تەواو نییە لەسەر ئامێرەکە</string>
     <string name="adb_error_invalid_apk">پەڕگەی APK نادروستە</string>
     <string name="adb_error_no_certificates">APK بە شێوەیەکی دروست واژۆ نەکراوە</string>
-    <string name="adb_error_update_incompatible">نوێکردنەوەکە ناگونجێت، واژۆکان ناگونجێن. سەرەتا ئەپی ئێستاکە بسڕەوە</string>
+    <string name="adb_error_update_incompatible">نوێکردنەوە ناگونجاوە، واژۆکان ناگونجێن. سەرەتا ئەپی ئێستامان لە هەموو بەکارهێنەر و پرۆفایلێک بسڕەوە (بۆ نموونە: پرۆفایلی کار، بۆشایی تایبەت، فۆڵدەری پارێزراو)</string>
     <string name="adb_error_user_restricted">دامەزراندن لەلایەن ڕێکخستنەکانی بەکارهێنەرەوە سنووردارکراوە</string>
     <string name="adb_error_verification_failure">پشکنینی پاکێجەکە سەرکەوتوو نەبوو</string>
     <string name="adb_error_generic">دامەزراندن سەرکەوتوو نەبوو: %1$s</string>
@@ -222,6 +222,7 @@
     <string name="home_app_row_on_device_with_version">لەسەر ئامێرەکەیە · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">لەسەر ئامێرەکە · بە واژۆی Morphe واژۆ نەکراوە</string>
     <string name="home_app_row_on_device_with_version_not_signed">لەسەر ئامێرەکە · v%1$s · بە واژۆی Morphe واژۆ نەکراوە</string>
+    <string name="home_app_row_patched_as">پاتچکراوە بە %1$s</string>
     <string name="home_app_row_update_available_badge">نوێکردنەوە بەردەستە</string>
     <string name="home_app_row_modified_badge">گۆڕدراوە</string>
     <string name="home_app_row_apk_missing_badge">APK نەدۆزرایەوە</string>

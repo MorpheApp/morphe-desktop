@@ -129,7 +129,7 @@
     <string name="adb_error_storage">ডিভাইসে পর্যাপ্ত স্টোরেজ স্থান নেই</string>
     <string name="adb_error_invalid_apk">অবৈধ APK ফাইল</string>
     <string name="adb_error_no_certificates">APK সঠিকভাবে সাইন করা নেই</string>
-    <string name="adb_error_update_incompatible">অসামঞ্জস্যপূর্ণ আপডেট, স্বাক্ষর মেলে না। আগে বিদ্যমান অ্যাপটি আনইনস্টল করুন</string>
+    <string name="adb_error_update_incompatible">অসামঞ্জস্যপূর্ণ আপডেট, সিগনেচার মিলছে না। প্রথমে প্রতিটি ব্যবহারকারী এবং প্রোফাইল (যেমন: ওয়ার্ক প্রোফাইল, প্রাইভেট স্পেস, সিকিউর ফোল্ডার) থেকে বর্তমান অ্যাপটি আনইনস্টল করুন</string>
     <string name="adb_error_user_restricted">ব্যবহারকারী সেটিংস দ্বারা ইনস্টলেশন সীমাবদ্ধ</string>
     <string name="adb_error_verification_failure">প্যাকেজ যাচাইকরণ ব্যর্থ হয়েছে</string>
     <string name="adb_error_generic">ইনস্টলেশন ব্যর্থ হয়েছে: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">ডিভাইসে · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">ডিভাইসে · Morphe-সাইনড নয়</string>
     <string name="home_app_row_on_device_with_version_not_signed">ডিভাইসে · v%1$s · Morphe-সাইনড নয়</string>
+    <string name="home_app_row_patched_as">%1$s হিসেবে প্যাচ করা হয়েছে</string>
     <string name="home_app_row_update_available_badge">আপডেট উপলব্ধ</string>
     <string name="home_app_row_modified_badge">পরিবর্তিত</string>
     <string name="home_app_row_apk_missing_badge">APK অনুপস্থিত</string>

@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Gan dóthain spáis stórála ar an bhfeiste</string>
     <string name="adb_error_invalid_apk">Comhad APK neamhbhailí</string>
     <string name="adb_error_no_certificates">Níl an APK sínithe i gceart</string>
-    <string name="adb_error_update_incompatible">Nuashonrú neamh-chomhoiriúnach, ní hionann na sínithe. Díshuiteáil an aip atá ann ar dtús</string>
+    <string name="adb_error_update_incompatible">Nuashonrú neamh-chomhoiriúnach; níl na sínithe ag teacht le chéile. Díshuiteáil an aip atá ann cheana ó gach úsáideoir agus próifíl ar dtús (m.sh. próifíl oibre, Spás Príobháideach, Fillteán Slán).</string>
     <string name="adb_error_user_restricted">Tá an tsuiteáil srianta ag socruithe an úsáideora</string>
     <string name="adb_error_verification_failure">Theip ar fhíorú an phacáiste</string>
     <string name="adb_error_generic">Theip ar an tsuiteáil: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Ar an ngléas · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Ar an ngléas · gan síniú Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">Ar an ngléas · v%1$s · gan síniú Morphe</string>
+    <string name="home_app_row_patched_as">Paisteáilte mar %1$s</string>
     <string name="home_app_row_update_available_badge">Nuashonrú ar fáil</string>
     <string name="home_app_row_modified_badge">Modhnaithe</string>
     <string name="home_app_row_apk_missing_badge">APK ar iarraidh</string>

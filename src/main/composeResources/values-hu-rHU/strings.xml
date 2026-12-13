@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Nincs elég tárhely az eszközön</string>
     <string name="adb_error_invalid_apk">Érvénytelen APK fájl</string>
     <string name="adb_error_no_certificates">Az APK nincs megfelelően aláírva</string>
-    <string name="adb_error_update_incompatible">Nem kompatibilis frissítés, az aláírások nem egyeznek. Először távolítsd el a meglévő alkalmazást</string>
+    <string name="adb_error_update_incompatible">Nem kompatibilis frissítés, az aláírások nem egyeznek. Először törölje a már létező alkalmazást minden felhasználó és profil számára (pl. munka profil, Magánterület, Biztonságos mappa)</string>
     <string name="adb_error_user_restricted">A telepítést a felhasználói beállítások korlátozzák</string>
     <string name="adb_error_verification_failure">A csomag ellenőrzése sikertelen</string>
     <string name="adb_error_generic">A telepítés sikertelen: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Az eszközön · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Az eszközön · nincs Morphe által aláírva</string>
     <string name="home_app_row_on_device_with_version_not_signed">Az eszközön · v%1$s · nincs Morphe által aláírva</string>
+    <string name="home_app_row_patched_as">Módosítva mint: %1$s</string>
     <string name="home_app_row_update_available_badge">Frissítés elérhető</string>
     <string name="home_app_row_modified_badge">Módosítva</string>
     <string name="home_app_row_apk_missing_badge">APK hiányzik</string>

@@ -129,7 +129,7 @@
     <string name="adb_error_storage">ডিভাইচত পৰ্যাপ্ত ষ্টোৰেজ স্পেচ নাই</string>
     <string name="adb_error_invalid_apk">অবৈধ APK ফাইল</string>
     <string name="adb_error_no_certificates">APKটো সঠিকভাৱে চাইন কৰা হোৱা নাই</string>
-    <string name="adb_error_update_incompatible">অসামঞ্জস্যপূৰ্ণ আপডেট, স্বাক্ষৰসমূহ মিল নাই। প্ৰথমে বিদ্যমান এপটো আনইনষ্টল কৰক</string>
+    <string name="adb_error_update_incompatible">অসামঞ্জস্য আপডেট, ছইচিনসমূহ মিলি নাছে। প্ৰথমে প্ৰতিটো ব্যৱহাৰকাৰী আৰু প্ৰফাইলৰ পৰা (যেনে কৰ্ম প্ৰফাইল, প্রাইভেট স্পেচ, চিকিউৰ ফোল্ডাৰ) বিদ্যমান এপটো আন-ইনষ্টল কৰক</string>
     <string name="adb_error_user_restricted">ইউজাৰ ছেটিংছৰ দ্বাৰা সংস্থাপন সীমিত কৰা হৈছে</string>
     <string name="adb_error_verification_failure">পেকেজ ভেৰিফিকেচন বিফল হৈছে</string>
     <string name="adb_error_generic">সংস্থাপন বিফল হৈছে: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">ডিভাইচত আছে · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">ডিভাইচত আছে · Morphe স্বাক্ষৰ নথকা</string>
     <string name="home_app_row_on_device_with_version_not_signed">ডিভাইচত আছে · v%1$s · Morphe স্বাক্ষৰ নথকা</string>
+    <string name="home_app_row_patched_as">%1$s হিচাপে পেচ কৰা হৈছে</string>
     <string name="home_app_row_update_available_badge">আপডেট উপলব্ধ</string>
     <string name="home_app_row_modified_badge">সংশোধিত</string>
     <string name="home_app_row_apk_missing_badge">APK অনুপস্থিত</string>

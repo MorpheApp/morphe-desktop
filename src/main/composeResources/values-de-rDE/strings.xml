@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Nicht genügend Speicherplatz auf dem Gerät</string>
     <string name="adb_error_invalid_apk">Ungültige APK-Datei</string>
     <string name="adb_error_no_certificates">APK ist nicht ordnungsgemäß signiert</string>
-    <string name="adb_error_update_incompatible">Inkompatibles Update, Signaturen stimmen nicht überein. Deinstalliere zuerst die vorhandene App</string>
+    <string name="adb_error_update_incompatible">Inkompatibles Update, Signaturen stimmen nicht überein. Deinstallieren Sie zuerst die bestehende App für jeden Benutzer und jedes Profil (z. B. Arbeitsprofil, privater Bereich, Sicherer Ordner)</string>
     <string name="adb_error_user_restricted">Installation durch Benutzereinstellungen eingeschränkt</string>
     <string name="adb_error_verification_failure">Paketüberprüfung fehlgeschlagen</string>
     <string name="adb_error_generic">Installation fehlgeschlagen: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Auf dem Gerät · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Auf dem Gerät · nicht von Morphe signiert</string>
     <string name="home_app_row_on_device_with_version_not_signed">Auf dem Gerät · v%1$s · nicht von Morphe signiert</string>
+    <string name="home_app_row_patched_as">Gepatcht als %1$s</string>
     <string name="home_app_row_update_available_badge">Update verfügbar</string>
     <string name="home_app_row_modified_badge">Modifiziert</string>
     <string name="home_app_row_apk_missing_badge">APK fehlt</string>
@@ -756,6 +757,7 @@
     <string name="patch_source_dialog_duplicate_channel">Gleiches Repository, aktuell auf %1$s. Sie können stattdessen den Kanal wechseln</string>
     <string name="patch_source_dialog_show">#%1$d anzeigen</string>
     <string name="patch_source_dialog_switch">#%1$d auf %2$s wechseln</string>
+    <string name="patch_source_dialog_pr_of">Ein Pull-Request von %1$s (#%2$d). Wenn beide denselben Patch enthalten, hat der in der Liste höher stehende Vorrang.</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB aus</string>
     <string name="device_indicator_checking">Wird geprüft…</string>

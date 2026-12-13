@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Ei tarpeeksi tallennustilaa laitteella</string>
     <string name="adb_error_invalid_apk">Virheellinen APK-tiedosto</string>
     <string name="adb_error_no_certificates">APK:ta ei ole allekirjoitettu oikein</string>
-    <string name="adb_error_update_incompatible">Yhteensopimaton päivitys, allekirjoitukset eivät täsmää. Poista olemassa oleva sovellus ensin</string>
+    <string name="adb_error_update_incompatible">Yhteensopimaton päivitys, allekirjoitukset eivät täsmää. Poista nykyinen sovellus ensin kaikilta käyttäjiltä ja profiileilta (esim. työprofiili, yksityinen tila, suojattu kansio)</string>
     <string name="adb_error_user_restricted">Asennus rajoitettu käyttäjäasetuksilla</string>
     <string name="adb_error_verification_failure">Paketin vahvistus epäonnistui</string>
     <string name="adb_error_generic">Asennus epäonnistui: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Laitteella · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Laitteella · ei Morphe-allekirjoitettu</string>
     <string name="home_app_row_on_device_with_version_not_signed">Laitteella · v%1$s · ei Morphe-allekirjoitettu</string>
+    <string name="home_app_row_patched_as">Muokattu muodossa %1$s</string>
     <string name="home_app_row_update_available_badge">Päivitys saatavilla</string>
     <string name="home_app_row_modified_badge">Muokattu</string>
     <string name="home_app_row_apk_missing_badge">APK puuttuu</string>

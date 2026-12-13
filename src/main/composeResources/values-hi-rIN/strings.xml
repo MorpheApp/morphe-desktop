@@ -129,7 +129,7 @@
     <string name="adb_error_storage">डिवाइस पर पर्याप्त संग्रहण स्थान नहीं</string>
     <string name="adb_error_invalid_apk">अमान्य APK फ़ाइल</string>
     <string name="adb_error_no_certificates">APK ठीक से हस्ताक्षरित नहीं है</string>
-    <string name="adb_error_update_incompatible">असंगत अपडेट, हस्ताक्षर मेल नहीं खाते। पहले मौजूदा ऐप को अनइंस्टॉल करें</string>
+    <string name="adb_error_update_incompatible">असंगत अपडेट, हस्ताक्षर मेल नहीं खाते। पहले हर यूज़र और प्रोफ़ाइल (जैसे वर्क प्रोफ़ाइल, प्राइवेट स्पेस, सिक्योर फ़ोल्डर) से मौजूदा ऐप को अनइंस्टॉल करें</string>
     <string name="adb_error_user_restricted">उपयोगकर्ता सेटिंग्स द्वारा इंस्टॉलेशन प्रतिबंधित</string>
     <string name="adb_error_verification_failure">पैकेज सत्यापन विफल</string>
     <string name="adb_error_generic">इंस्टॉलेशन विफल: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">डिवाइस पर · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">डिवाइस पर · Morphe-हस्ताक्षरित नहीं</string>
     <string name="home_app_row_on_device_with_version_not_signed">डिवाइस पर · v%1$s · Morphe-हस्ताक्षरित नहीं</string>
+    <string name="home_app_row_patched_as">%1$s के रूप में पैच किया गया</string>
     <string name="home_app_row_update_available_badge">अपडेट उपलब्ध</string>
     <string name="home_app_row_modified_badge">संशोधित</string>
     <string name="home_app_row_apk_missing_badge">APK गायब</string>

@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Espazo de almacenamento insuficiente no dispositivo</string>
     <string name="adb_error_invalid_apk">Ficheiro APK non válido</string>
     <string name="adb_error_no_certificates">O APK non está asinado correctamente</string>
-    <string name="adb_error_update_incompatible">Actualización incompatible, as sinaturas non coinciden. Desinstala primeiro a aplicación existente</string>
+    <string name="adb_error_update_incompatible">Actualización incompatible, asasinaturas non coinciden. Primeiro desinstale a aplicación existente de todos os usuarios e perfis (por exemplo, o perfil de traballo, o Espazo Privado ou a Carpeta Segura)</string>
     <string name="adb_error_user_restricted">Instalación restrinxida polos axustes do usuario</string>
     <string name="adb_error_verification_failure">Fallou a verificación do paquete</string>
     <string name="adb_error_generic">Fallou a instalación: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">No dispositivo · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">No dispositivo · non asinado por Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">No dispositivo · v%1$s · non asinado por Morphe</string>
+    <string name="home_app_row_patched_as">Parcheada como %1$s</string>
     <string name="home_app_row_update_available_badge">Actualización dispoñible</string>
     <string name="home_app_row_modified_badge">Modificado</string>
     <string name="home_app_row_apk_missing_badge">Falta o APK</string>

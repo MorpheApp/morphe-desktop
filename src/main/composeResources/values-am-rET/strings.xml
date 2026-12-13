@@ -129,7 +129,7 @@
     <string name="adb_error_storage">በመሣሪያው ላይ በቂ የማከማቻ ቦታ የለም</string>
     <string name="adb_error_invalid_apk">የተሳሳተ APK ፋይል</string>
     <string name="adb_error_no_certificates">APK በትክክል አልተፈረመም</string>
-    <string name="adb_error_update_incompatible">ተኳሃኝ ያልሆነ ዝመና፣ ፊርማዎች አይዛመዱም። በመጀመሪያ ያለውን መተግበሪያ ይሰርዙ</string>
+    <string name="adb_error_update_incompatible">የማይስማማ ማሻሻያ፣ ፊርማዎች አይዛመዱም። መጀመሪያ ያለውን መተግበሪያ ከሁሉም ተጠቃሚዎች እና ፕሮፋይሎች (ለምሳሌ የስራ ፕሮፋይል፣ የግል ቦታ፣ ደህንነቱ የተጠበቀ ፎልደር) ያጥፉ</string>
     <string name="adb_error_user_restricted">ተከላው በተጠቃሚው ቅንብሮች ተገድቧል</string>
     <string name="adb_error_verification_failure">የጥቅል ማረጋገጫ አልተሳካም</string>
     <string name="adb_error_generic">ተከላ አልተሳካም: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">በመሳሪያው ላይ አለ · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">በመሳሪያው ላይ አለ · በMorphe ያልተፈረመ</string>
     <string name="home_app_row_on_device_with_version_not_signed">በመሳሪያው ላይ አለ · v%1$s · በMorphe ያልተፈረመ</string>
+    <string name="home_app_row_patched_as">እንደ %1$s ተስተካክሏል</string>
     <string name="home_app_row_update_available_badge">ማሻሻያ ይገኛል</string>
     <string name="home_app_row_modified_badge">የተሻሻለ</string>
     <string name="home_app_row_apk_missing_badge">APK የለም</string>

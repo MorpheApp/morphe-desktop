@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Недастаткова месца ў памяці прылады</string>
     <string name="adb_error_invalid_apk">Некарэктны APK-файл</string>
     <string name="adb_error_no_certificates">APK не мае належнага подпіса</string>
-    <string name="adb_error_update_incompatible">Несумяшчальнае абнаўленне, подпісы не супадаюць. Спачатку выдаліце існуючую праграму</string>
+    <string name="adb_error_update_incompatible">Несумяшчальнае абнаўленне, подпісы не супадаюць. Спачатку выдаліце існуючую праграму ўсіх карыстальнікаў і профіляў (напрыклад, рабочы профіль, прыватную прастору, бяспечную папку)</string>
     <string name="adb_error_user_restricted">Усталёўка абмежавана наладамі карыстальніка</string>
     <string name="adb_error_verification_failure">Праверка пакета не ўдалася</string>
     <string name="adb_error_generic">Усталёўка не ўдалася: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">На прыладзе · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">На прыладзе · без подпіса Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">На прыладзе · v%1$s · без подпіса Morphe</string>
+    <string name="home_app_row_patched_as">Патчана як %1$s</string>
     <string name="home_app_row_update_available_badge">Даступна абнаўленне</string>
     <string name="home_app_row_modified_badge">Зменена</string>
     <string name="home_app_row_apk_missing_badge">APK адсутнічае</string>

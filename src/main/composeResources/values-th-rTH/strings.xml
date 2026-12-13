@@ -129,7 +129,7 @@
     <string name="adb_error_storage">พื้นที่จัดเก็บบนอุปกรณ์ไม่เพียงพอ</string>
     <string name="adb_error_invalid_apk">ไฟล์ APK ไม่ถูกต้อง</string>
     <string name="adb_error_no_certificates">APK ไม่ได้เซ็นชื่ออย่างถูกต้อง</string>
-    <string name="adb_error_update_incompatible">อัปเดตไม่เข้ากัน ลายเซ็นไม่ตรงกัน ถอนการติดตั้งแอปเดิมก่อน</string>
+    <string name="adb_error_update_incompatible">การอัปเดตไม่เข้ากันเนื่องจากลายเซ็นไม่ตรงกัน โปรดถอนการติดตั้งแอปที่มีอยู่จากทุกผู้ใช้และโปรไฟล์ก่อน (เช่น โปรไฟล์งาน, Private Space, โฟลเดอร์ที่ปลอดภัย)</string>
     <string name="adb_error_user_restricted">การติดตั้งถูกจำกัดโดยการตั้งค่าผู้ใช้</string>
     <string name="adb_error_verification_failure">การตรวจสอบแพ็กเกจล้มเหลว</string>
     <string name="adb_error_generic">การติดตั้งล้มเหลว: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">บนอุปกรณ์ · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">บนอุปกรณ์ · ไม่ได้เซ็นชื่อโดย Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">บนอุปกรณ์ · v%1$s · ไม่ได้เซ็นชื่อโดย Morphe</string>
+    <string name="home_app_row_patched_as">แพตช์เป็น %1$s</string>
     <string name="home_app_row_update_available_badge">มีอัปเดต</string>
     <string name="home_app_row_modified_badge">แก้ไขแล้ว</string>
     <string name="home_app_row_apk_missing_badge">ไม่พบ APK</string>

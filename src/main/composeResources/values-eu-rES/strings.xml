@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Ez dago nahikoa biltegi gailuan</string>
     <string name="adb_error_invalid_apk">APK fitxategia ez da baliagarria</string>
     <string name="adb_error_no_certificates">APK ez dago behar bezala sinatuta</string>
-    <string name="adb_error_update_incompatible">Eguneratze bateraezina, sinadurak ez datoz bat. Desinstalatu lehenengo aplikazio existentea</string>
+    <string name="adb_error_update_incompatible">Eguneratze sinestezina, sinaturek ez duten bat. Lehen aplikazio existentea ezabatu behar da erabiltzaile eta profil guztietatik (adib. lan-profila, Espazio Pribatua, Karpeta Segurua)</string>
     <string name="adb_error_user_restricted">Instalazioa erabiltzailearen ezarpenek mugatu dute</string>
     <string name="adb_error_verification_failure">Paketearen egiaztapenak huts egin du</string>
     <string name="adb_error_generic">Instalazioa huts egin du: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Gailuan · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Gailuan · ez da Morphe-k sinatua</string>
     <string name="home_app_row_on_device_with_version_not_signed">Gailuan · v%1$s · ez da Morphe-k sinatua</string>
+    <string name="home_app_row_patched_as">%1$s bezalako patch-atutakoa</string>
     <string name="home_app_row_update_available_badge">Eguneratzea eskuragarri</string>
     <string name="home_app_row_modified_badge">Aldatuta</string>
     <string name="home_app_row_apk_missing_badge">APK falta da</string>

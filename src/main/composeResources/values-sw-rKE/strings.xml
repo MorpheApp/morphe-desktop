@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Nafasi ya hifadhi haitoshi kwenye kifaa</string>
     <string name="adb_error_invalid_apk">Faili ya APK si sahihi</string>
     <string name="adb_error_no_certificates">APK haijasainiwa ipasavyo</string>
-    <string name="adb_error_update_incompatible">Sasisho lisiloendana, saini hazilingani. Ondoa programu iliyopo kwanza</string>
+    <string name="adb_error_update_incompatible">Sasisho lisiloendana, saini hazilingani. Ondoa programu iliyopo kutoka kwa kila mtumiaji na wasifu kwanza (k.m. wasifu wa kazi, Nafasi ya Faragha, Folda Salama)</string>
     <string name="adb_error_user_restricted">Ufungaji umezuiliwa na mipangilio ya mtumiaji</string>
     <string name="adb_error_verification_failure">Uthibitishaji wa kifurushi umeshindwa</string>
     <string name="adb_error_generic">Ufungaji umeshindwa: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Kwenye kifaa · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Kwenye kifaa · haijasainiwa na Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">Kwenye kifaa · v%1$s · haijasainiwa na Morphe</string>
+    <string name="home_app_row_patched_as">Imara kama %1$s</string>
     <string name="home_app_row_update_available_badge">Sasisho linapatikana</string>
     <string name="home_app_row_modified_badge">Imebadilishwa</string>
     <string name="home_app_row_apk_missing_badge">APK haipo</string>

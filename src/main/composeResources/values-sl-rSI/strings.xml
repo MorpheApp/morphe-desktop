@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Na napravi ni dovolj prostora</string>
     <string name="adb_error_invalid_apk">Neveljavna datoteka APK</string>
     <string name="adb_error_no_certificates">Datoteka APK ni pravilno podpisana</string>
-    <string name="adb_error_update_incompatible">Nezdružljiva posodobitev, podpisa se ne ujemata. Najprej odstranite obstoječo aplikacijo</string>
+    <string name="adb_error_update_incompatible">Nezdružljivo posodobitev, podpisi se ne ujemajo. Najprej odstranite obstoječo aplikacijo pri vseh uporabnikih in profilih (npr. delovni profil, zasebni prostor, varna mapa)</string>
     <string name="adb_error_user_restricted">Namestitev je omejena z uporabniškimi nastavitvami</string>
     <string name="adb_error_verification_failure">Preverjanje paketa ni uspelo</string>
     <string name="adb_error_generic">Namestitev ni uspela: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Na napravi · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Na napravi · ni podpisano z Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">Na napravi · v%1$s · ni podpisano z Morphe</string>
+    <string name="home_app_row_patched_as">Popravljeno kot %1$s</string>
     <string name="home_app_row_update_available_badge">Na voljo je posodobitev</string>
     <string name="home_app_row_modified_badge">Spremenjeno</string>
     <string name="home_app_row_apk_missing_badge">APK manjka</string>

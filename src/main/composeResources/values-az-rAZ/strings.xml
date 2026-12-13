@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Cihazda kifayət qədər saxlanma yeri yoxdur</string>
     <string name="adb_error_invalid_apk">Yanlış APK faylı</string>
     <string name="adb_error_no_certificates">APK düzgün imzalanmayıb</string>
-    <string name="adb_error_update_incompatible">Uyuşmayan yeniləmə, imzalar uyğun gəlmir. Əvvəlcə mövcud tətbiqi silin</string>
+    <string name="adb_error_update_incompatible">Uyğunsuz yenilənmə, imzalar üst-üstə düşmür. Əvvəlcə mövcud tətbiqi hər bir istifadəçidən və profildən (məsələn, iş profili, Şəxsi Məkan, Təhlükəsiz Qovluq) silin</string>
     <string name="adb_error_user_restricted">Quraşdırma istifadəçi parametrləri ilə məhdudlaşdırılıb</string>
     <string name="adb_error_verification_failure">Paketin doğrulanması uğursuz oldu</string>
     <string name="adb_error_generic">Quraşdırma uğursuz oldu: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Cihazdadır · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Cihazdadır · Morphe ilə imzalanmayıb</string>
     <string name="home_app_row_on_device_with_version_not_signed">Cihazdadır · v%1$s · Morphe ilə imzalanmayıb</string>
+    <string name="home_app_row_patched_as">%1$s ilə yamaqlandı</string>
     <string name="home_app_row_update_available_badge">Yenilənmə mövcuddur</string>
     <string name="home_app_row_modified_badge">Dəyişdirilib</string>
     <string name="home_app_row_apk_missing_badge">APK çatışmır</string>
@@ -239,9 +240,9 @@
     <!-- Home Screen - YourAppsPane -->
     <string name="home_filter_all_apps">Bütün tətbiqlər</string>
     <string name="home_filter_your_apps">Tətbiqləriniz</string>
-    <string name="home_filter_pin_tooltip">Ana səhifəni bu tabda aç</string>
-    <string name="home_filter_pinned_tooltip">Ana səhifə bu tabda açılır</string>
-    <string name="home_filter_pin_description">Ana səhifəni %1$s-də aç</string>
+    <string name="home_filter_pin_tooltip">Əsas səhifəni bu tabda aç</string>
+    <string name="home_filter_pinned_tooltip">Əsas səhifə bu tabda açılır</string>
+    <string name="home_filter_pin_description">Əsas səhifəni %1$s-də aç</string>
     <string name="home_banner_view">Bax</string>
     <string name="home_your_apps_install_ready">Quraşdırmağa hazırdır</string>
     <string name="home_action_install_to_device">Cihaza quraşdır</string>

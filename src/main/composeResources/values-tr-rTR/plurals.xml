@@ -102,7 +102,7 @@
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
-        <item quantity="one">+%1$s commit</item>
+        <item quantity="one">+%1$s değişiklik</item>
         <item quantity="other">+%1$s commit</item>
     </plurals>
 </resources>

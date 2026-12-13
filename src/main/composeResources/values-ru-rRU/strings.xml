@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Недостаточно места на устройстве</string>
     <string name="adb_error_invalid_apk">Недействительный APK-файл</string>
     <string name="adb_error_no_certificates">APK подписан неправильно</string>
-    <string name="adb_error_update_incompatible">Несовместимое обновление, подписи не совпадают. Сначала удалите существующее приложение</string>
+    <string name="adb_error_update_incompatible">Несовместимое обновление, подписи не совпадают. Сначала удалите существующее приложение для всех пользователей и профилей (например, рабочего профиля, Личного пространства или Защищенной папки)</string>
     <string name="adb_error_user_restricted">Установка ограничена настройками пользователя</string>
     <string name="adb_error_verification_failure">Ошибка проверки пакета</string>
     <string name="adb_error_generic">Установка не удалась: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">На устройстве · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">На устройстве · не подписано Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">На устройстве · v%1$s · не подписано Morphe</string>
+    <string name="home_app_row_patched_as">Пропатчено как %1$s</string>
     <string name="home_app_row_update_available_badge">Доступно обновление</string>
     <string name="home_app_row_modified_badge">Изменено</string>
     <string name="home_app_row_apk_missing_badge">APK отсутствует</string>

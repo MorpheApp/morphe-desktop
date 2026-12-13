@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Құрылғыда сақтау орны жеткіліксіз</string>
     <string name="adb_error_invalid_apk">Жарамсыз APK файлы</string>
     <string name="adb_error_no_certificates">APK дұрыс қол қойылмаған</string>
-    <string name="adb_error_update_incompatible">Сәйкес келмейтін жаңарту, қолтаңбалар сәйкес келмейді. Алдымен қолданбаны жойыңыз</string>
+    <string name="adb_error_update_incompatible">Сәйкес келмейтін жаңарту, қолтаңбалар сәйкес емес. Алдымен қолданбаны барлық пайдаланушы мен профильден (мысалы, жұмыс профилі, Жеке кеңістік, Қорғалған папка) жойыңыз</string>
     <string name="adb_error_user_restricted">Орнату пайдаланушы параметрлерімен шектелген</string>
     <string name="adb_error_verification_failure">Пакетті тексеру сәтсіз аяқталды</string>
     <string name="adb_error_generic">Орнату сәтсіз аяқталды: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Құрылғыда бар · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Құрылғыда · Morphe-қолтаңбасы жоқ</string>
     <string name="home_app_row_on_device_with_version_not_signed">Құрылғыда · v%1$s · Morphe-қолтаңбасы жоқ</string>
+    <string name="home_app_row_patched_as">%1$s ретінде патчтелді</string>
     <string name="home_app_row_update_available_badge">Жаңарту қолжетімді</string>
     <string name="home_app_row_modified_badge">Өзгертілген</string>
     <string name="home_app_row_apk_missing_badge">APK жоқ</string>

@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Seadmes ei ole piisavalt salvestusruumi</string>
     <string name="adb_error_invalid_apk">Kehtetu APK-fail</string>
     <string name="adb_error_no_certificates">APK ei ole korralikult allkirjastatud</string>
-    <string name="adb_error_update_incompatible">Ühildumatu uuendus, allkirjad ei ühti. Eemalda esmalt olemasolev rakendus</string>
+    <string name="adb_error_update_incompatible">Ü layupamat update, allkirjad ei üksa. Eemaldage rakendus esmalt kõigilt kasutajatelt ja profiilidelt (nt töötamise profiil, privaatne ruum, turvaline kaust)</string>
     <string name="adb_error_user_restricted">Paigaldamine on piiratud kasutaja seadete tõttu</string>
     <string name="adb_error_verification_failure">Paketi kontrollimine nurjus</string>
     <string name="adb_error_generic">Paigaldamine nurjus: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Seadmes · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Seadmes · pole Morphe-allkirjastatud</string>
     <string name="home_app_row_on_device_with_version_not_signed">Seadmes · v%1$s · pole Morphe-allkirjastatud</string>
+    <string name="home_app_row_patched_as">Paigatud kui %1$s</string>
     <string name="home_app_row_update_available_badge">Uuendus saadaval</string>
     <string name="home_app_row_modified_badge">Muudetud</string>
     <string name="home_app_row_apk_missing_badge">APK puudub</string>

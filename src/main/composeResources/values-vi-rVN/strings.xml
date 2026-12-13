@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Không đủ dung lượng lưu trữ trên thiết bị</string>
     <string name="adb_error_invalid_apk">Tệp APK không đúng</string>
     <string name="adb_error_no_certificates">APK không được ký đúng cách</string>
-    <string name="adb_error_update_incompatible">Bản cập nhật không tương thích vì chữ ký không khớp. Hãy gỡ cài đặt ứng dụng hiện có trước</string>
+    <string name="adb_error_update_incompatible">Bản cập nhật không tương thích, chữ ký không khớp. Hãy gỡ cài đặt ứng dụng hiện có khỏi mọi người dùng và hồ sơ trước (ví dụ: hồ sơ công việc, Không gian riêng tư, Thư mục bảo mật)</string>
     <string name="adb_error_user_restricted">Việc cài đặt bị hạn chế bởi cài đặt người dùng</string>
     <string name="adb_error_verification_failure">Xác minh gói thất bại</string>
     <string name="adb_error_generic">Cài đặt thất bại: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Có trên thiết bị · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Có trên thiết bị · không được ký bởi Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">Có trên thiết bị · v%1$s · không được ký bởi Morphe</string>
+    <string name="home_app_row_patched_as">Đã vá thành %1$s</string>
     <string name="home_app_row_update_available_badge">Đã có bản cập nhật</string>
     <string name="home_app_row_modified_badge">Đã sửa đổi</string>
     <string name="home_app_row_apk_missing_badge">Thiếu APK</string>

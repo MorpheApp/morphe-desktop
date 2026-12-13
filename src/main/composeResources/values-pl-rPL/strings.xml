@@ -129,7 +129,7 @@
     <string name="adb_error_storage">Za mało miejsca w pamięci urządzenia</string>
     <string name="adb_error_invalid_apk">Nieprawidłowy plik APK</string>
     <string name="adb_error_no_certificates">Plik APK nie jest prawidłowo podpisany</string>
-    <string name="adb_error_update_incompatible">Niezgodna aktualizacja, podpisy się nie zgadzają. Najpierw odinstaluj obecną aplikację</string>
+    <string name="adb_error_update_incompatible">Niezgodna aktualizacja, podpisy się nie zgadzają. Najpierw odinstaluj istniejącą aplikację u każdego użytkownika i na każdym profilu (np. profil służbowy, Przestrzeń prywatna, Bezpieczny folder)</string>
     <string name="adb_error_user_restricted">Instalacja ograniczona przez ustawienia użytkownika</string>
     <string name="adb_error_verification_failure">Weryfikacja pakietu nie powiodła się</string>
     <string name="adb_error_generic">Instalacja nie powiodła się: %1$s</string>
@@ -218,6 +218,7 @@
     <string name="home_app_row_on_device_with_version">Na urządzeniu · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Na urządzeniu · brak podpisu Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">Na urządzeniu · v%1$s · brak podpisu Morphe</string>
+    <string name="home_app_row_patched_as">Zmodyfikowano jako %1$s</string>
     <string name="home_app_row_update_available_badge">Dostępna aktualizacja</string>
     <string name="home_app_row_modified_badge">Zmodyfikowana</string>
     <string name="home_app_row_apk_missing_badge">Brak pliku APK</string>
