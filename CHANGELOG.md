@@ -1,3 +1,11 @@
+## [2.7.1-dev.3](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.1-dev.2...v2.7.1-dev.3) (2026-12-13)
+
+
+### Bug Fixes
+
+* Avoid creating an empty output folder in the command preview ([#495](https://github.com/MorpheApp/morphe-desktop/issues/495)) ([c0e881a](https://github.com/MorpheApp/morphe-desktop/commit/c0e881aac1568aa9144b7d577f4d44999fcc223c))
+* Update Patcher dependency ([c30f8cf](https://github.com/MorpheApp/morphe-desktop/commit/c30f8cfa871df5ff89a1d9469491e61c6ccf0932))
+
 ## [2.7.1-dev.2](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.1-dev.1...v2.7.1-dev.2) (2026-12-13)
 
 
