@@ -276,7 +276,7 @@ fun BatchPatcherScreen() {
                     onAddApksClick = ::openAddApksPicker,
                     onClearClick = { showClearDialog = true },
                     onRetryUnfinishedClick = { coordinator.retryUnfinished(isSimpleMode) },
-                    onStopClick = { showStopDialog = true },
+                    onStopClick = if (isSimpleMode) null else ({ showStopDialog = true }),
                 )
 
                 if (displayState == null) {
@@ -325,6 +325,7 @@ fun BatchPatcherScreen() {
                             BatchPhase.RUNNING -> BatchRunningContent(
                                 state = displayState,
                                 isSimpleMode = isSimpleMode,
+                                onStop = { showStopDialog = true },
                             )
                             BatchPhase.FINISHED -> BatchFinishedView(
                                 state = displayState,

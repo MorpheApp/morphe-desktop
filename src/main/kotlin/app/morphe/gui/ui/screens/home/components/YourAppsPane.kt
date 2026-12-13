@@ -127,32 +127,34 @@ private fun PinnableFilterChip(
         active = active,
         onClick = onClick,
         modifier = Modifier.hoverable(hover),
-        trailingContent = {
-            MorpheTooltip(
-                text = stringResource(if (pinned) Res.string.home_filter_pinned_tooltip else Res.string.home_filter_pin_tooltip),
-                enabled = pinned || hovered,
-            ) {
-                Icon(
-                    MorpheIcons.PushPin,
-                    contentDescription = stringResource(Res.string.home_filter_pin_description, text),
-                    tint = pinTint,
-                    modifier = Modifier
-                        .size(14.dp)
-                        .alpha(pinAlpha)
-                        .rotate(if (pinned) 0f else 30f)
-                        .hoverable(pinHover)
-                        .then(
-                            if (pinned) Modifier
-                            else Modifier.handCursor().clickable(
-                                interactionSource = pinHover,
-                                indication = null,
-                                role = Role.Button,
-                                onClick = onPin,
-                            )
-                        ),
-                )
+        trailingContent = if (pinned || hovered || pinAlpha > 0f) {
+            {
+                MorpheTooltip(
+                    text = stringResource(if (pinned) Res.string.home_filter_pinned_tooltip else Res.string.home_filter_pin_tooltip),
+                    enabled = pinned || hovered,
+                ) {
+                    Icon(
+                        MorpheIcons.PushPin,
+                        contentDescription = stringResource(Res.string.home_filter_pin_description, text),
+                        tint = pinTint,
+                        modifier = Modifier
+                            .size(14.dp)
+                            .alpha(pinAlpha)
+                            .rotate(if (pinned) 0f else 30f)
+                            .hoverable(pinHover)
+                            .then(
+                                if (pinned) Modifier
+                                else Modifier.handCursor().clickable(
+                                    interactionSource = pinHover,
+                                    indication = null,
+                                    role = Role.Button,
+                                    onClick = onPin,
+                                )
+                            ),
+                    )
+                }
             }
-        },
+        } else null,
     )
 }
 

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
@@ -46,7 +47,7 @@ internal fun BatchHeader(
     onAddApksClick: () -> Unit,
     onClearClick: () -> Unit,
     onRetryUnfinishedClick: () -> Unit,
-    onStopClick: () -> Unit,
+    onStopClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val borderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.10f)
@@ -139,6 +140,7 @@ internal fun BatchHeader(
                         icon = MorpheIcons.Add,
                         variant = MorpheButtonVariant.OUTLINED,
                         size = MorpheButtonSize.COMPACT,
+                        modifier = Modifier.height(MorpheTheme.dimens.controlHeight),
                         onClick = onAddApksClick,
                     )
                     if (state.items.isNotEmpty()) {
@@ -147,18 +149,22 @@ internal fun BatchHeader(
                             icon = MorpheIcons.Delete,
                             variant = MorpheButtonVariant.GHOST,
                             size = MorpheButtonSize.COMPACT,
+                            modifier = Modifier.height(MorpheTheme.dimens.controlHeight),
                             onClick = onClearClick,
                         )
                     }
                 }
                 BatchPhase.RUNNING -> {
-                    MorpheButton(
-                        label = stringResource(Res.string.batch_patch_action_stop),
-                        icon = MorpheIcons.Stop,
-                        variant = MorpheButtonVariant.DANGER,
-                        size = MorpheButtonSize.COMPACT,
-                        onClick = onStopClick,
-                    )
+                    if (onStopClick != null) {
+                        MorpheButton(
+                            label = stringResource(Res.string.batch_patch_action_stop),
+                            icon = MorpheIcons.Stop,
+                            variant = MorpheButtonVariant.DANGER,
+                            size = MorpheButtonSize.COMPACT,
+                            modifier = Modifier.height(MorpheTheme.dimens.controlHeight),
+                            onClick = onStopClick,
+                        )
+                    }
                 }
                 BatchPhase.FINISHED -> {
                     val hasUnfinished = state.items.any { it.state != BatchItemState.SUCCEEDED }
@@ -168,6 +174,7 @@ internal fun BatchHeader(
                             icon = MorpheIcons.Refresh,
                             variant = MorpheButtonVariant.OUTLINED,
                             size = MorpheButtonSize.COMPACT,
+                            modifier = Modifier.height(MorpheTheme.dimens.controlHeight),
                             onClick = onRetryUnfinishedClick,
                         )
                     }
