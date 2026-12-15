@@ -1,3 +1,11 @@
+## [2.7.1-dev.6](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.1-dev.5...v2.7.1-dev.6) (2026-12-15)
+
+
+### Bug Fixes
+
+* Update ARSCLib to read APKs in parallel safely ([f2e0c86](https://github.com/MorpheApp/morphe-desktop/commit/f2e0c860396e09730768a714cfbf87ba37c1ff8b))
+* Update Patcher dependency ([e1bbf79](https://github.com/MorpheApp/morphe-desktop/commit/e1bbf794fd653346b4ffe9f82f8622cf459e606f))
+
 ## [2.7.1-dev.5](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.1-dev.4...v2.7.1-dev.5) (2026-12-13)
 
 
