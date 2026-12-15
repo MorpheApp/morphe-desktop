@@ -1105,6 +1105,12 @@ Default: - (verification is skipped)
 
 Verify the patched DEX and APK files using a local Android SDK after patching. Helpful for catching corrupt output before installing on a device. Pass a path to your SDK install directory, or pass the flag without a path to let Morphe auto-discover one.
 
+Unpatched apps can already have DEX problems, such as library code that refers to a class the app does not include. If the patched DEX files have any problems, the original DEX files are verified as well, and only problems the original does not have make patching fail.
+
+Patched code that uses a method or field the app does not have is logged as a warning and does not make patching fail, as extensions can have code for other versions of the app. Check that such code does not run for the version you patched.
+
+If `d8` also fails on an original DEX file, Morphe logs a warning instead, as `d8` cannot tell whether the patched file has a new problem.
+
 ```
 # Specify SDK path explicitly:
 java -jar morphe-desktop-*-all.jar patch -p patches.mpp --verify-with-sdk /path/to/android-sdk your_app.apk

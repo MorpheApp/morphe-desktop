@@ -924,7 +924,7 @@
     <string name="settings_dev_validate_label">Fingerprint validation</string>
     <string name="settings_dev_validate_desc">Validate that each match() matches only one method (slower patching, for patch testing)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK verification</string>
-    <string name="settings_dev_verify_sdk_desc">Verify patched DEX and APK with Android SDK tools (d8, zipalign). May report false positives</string>
+    <string name="settings_dev_verify_sdk_desc">Verify patched DEX and APK with Android SDK tools (d8, zipalign). DEX problems the original app already has are ignored</string>
     <string name="settings_dev_sdk_path_label">Android SDK directory</string>
     <string name="settings_dev_sdk_path_auto">Auto-detected</string>
     <string name="settings_dev_sdk_not_found">Android SDK not found. Set ANDROID_HOME or browse for the SDK directory</string>
