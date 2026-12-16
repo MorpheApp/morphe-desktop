@@ -84,8 +84,8 @@ fun PatchBundlePill(
     val borderColor by animateColorAsState(
         targetValue = when {
             isSelected -> MorpheTheme.colors.primary.copy(alpha = 0.55f)
-            isHovered -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
-            else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)
+            isHovered -> MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
+            else -> MaterialTheme.colorScheme.outlineVariant
         },
         label = "bundle_pill_border"
     )
