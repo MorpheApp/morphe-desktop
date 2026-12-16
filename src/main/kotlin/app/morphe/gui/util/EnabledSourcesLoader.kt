@@ -94,17 +94,34 @@ object EnabledSourcesLoader {
             enabled.forEach { [source, _] -> put(source.id, source) }
         }
         val downloadFractions = ConcurrentHashMap<String, Float>()
+        val progressLock = Any()
 
-        if (total > 0) {
-            onSourceProgress?.invoke(
-                SourceLoadProgress(
-                    completed = 0,
-                    total = total,
-                    activeSource = enabled.firstOrNull()?.first,
-                    downloadFraction = null,
+        // The shown source changes only when one finishes, and the fraction spans every download.
+        // [onDownloadProgress] names the first source still downloading. The lock keeps reports
+        // from parallel sources in the order they were read.
+        fun reportProgress() {
+            if (onSourceProgress == null && onDownloadProgress == null) return
+            synchronized(progressLock) {
+                val combined = downloadFractions.values.toList()
+                    .takeIf { it.isNotEmpty() }
+                    ?.average()?.toFloat()
+                onSourceProgress?.invoke(
+                    SourceLoadProgress(
+                        completed = completedCount.get(),
+                        total = total,
+                        activeSource = enabled.firstOrNull { activeSources.containsKey(it.first.id) }?.first,
+                        downloadFraction = combined?.takeIf { it > 0f && it < 1f },
+                    )
                 )
-            )
+                if (onDownloadProgress != null && combined != null) {
+                    enabled.firstOrNull { [source, _] ->
+                        activeSources.containsKey(source.id) && downloadFractions.containsKey(source.id)
+                    }?.let { onDownloadProgress(it.first.name, combined) }
+                }
+            }
         }
+
+        if (total > 0) reportProgress()
 
         val resolved = enabled.map { [source, repo] ->
             async(Dispatchers.IO) {
@@ -114,17 +131,9 @@ object EnabledSourcesLoader {
                         repo = repo,
                         pref = prefsBySource[source.id],
                         excludedMppPatterns = excludedMppPatterns,
-                        onDownloadProgress = { name, pct ->
-                            onDownloadProgress?.invoke(name, pct)
+                        onDownloadProgress = { _, pct ->
                             downloadFractions[source.id] = pct
-                            onSourceProgress?.invoke(
-                                SourceLoadProgress(
-                                    completed = completedCount.get(),
-                                    total = total,
-                                    activeSource = source,
-                                    downloadFraction = pct.takeIf { it > 0f && it < 1f },
-                                )
-                            )
+                            reportProgress()
                         },
                         forceRefresh = forceRefresh || source.id in forceRefreshIds,
                     )
@@ -148,19 +157,10 @@ object EnabledSourcesLoader {
                     ResolvedSource(source = source, error = e.message ?: e.javaClass.simpleName)
                 } finally {
                     activeSources.remove(source.id)
-                    downloadFractions.remove(source.id)
-                    val done = completedCount.incrementAndGet()
-                    if (isActive) {
-                        val nextActive = enabled.firstOrNull { activeSources.containsKey(it.first.id) }?.first
-                        onSourceProgress?.invoke(
-                            SourceLoadProgress(
-                                completed = done,
-                                total = total,
-                                activeSource = nextActive,
-                                downloadFraction = nextActive?.let { downloadFractions[it.id] }?.takeIf { it > 0f && it < 1f },
-                            )
-                        )
-                    }
+                    // A finished download still counts toward the combined fraction, so it never steps back.
+                    downloadFractions.computeIfPresent(source.id) { _, _ -> 1f }
+                    completedCount.incrementAndGet()
+                    if (isActive) reportProgress()
                 }
             }
         }.awaitAll()
