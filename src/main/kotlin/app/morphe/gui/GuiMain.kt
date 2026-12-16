@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
+import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
@@ -93,6 +94,7 @@ fun launchGui(args: Array<String>) {
     }
 
     val windowState = rememberWindowState(
+        placement = WindowPlacement.Maximized,
         size = DpSize(1024.dp, 768.dp) * uiScale,
         position = WindowPosition(Alignment.Center)
     )
