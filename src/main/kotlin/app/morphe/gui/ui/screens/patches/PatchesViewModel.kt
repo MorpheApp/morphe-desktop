@@ -77,13 +77,59 @@ class PatchesViewModel(
             _uiState.update { it.copy(isLoading = true, error = null) }
 
             if (localPatchFilePath != null) {
-                val localFile = File(localPatchFilePath)
-                _uiState.update {
-                    if (localFile.exists()) {
-                        it.copy(isLoading = false, isLocalSource = true, downloadedPatchFile = localFile)
-                    } else {
-                        it.copy(isLoading = false, error = getString(Res.string.patches_error_local_file_not_found, localFile.name))
+                val source = patchSourceManager?.getActiveSource()
+                activeSource = source
+                val resolvedFile = File(localPatchFilePath).let { f ->
+                    if (f.isDirectory) f.listFiles()?.filter { it.extension.equals("mpp", ignoreCase = true) }?.maxByOrNull { it.lastModified() } ?: f else f
+                }
+                if (!resolvedFile.exists()) {
+                    _uiState.update {
+                        it.withSource(source).copy(
+                            isLoading = false,
+                            error = getString(Res.string.patches_error_local_file_not_found, resolvedFile.name),
+                        )
                     }
+                    return@launch
+                }
+                val localTag = resolvedFile.nameWithoutExtension
+                val localRelease = Release(
+                    tagName = localTag,
+                    name = resolvedFile.name,
+                    publishedAt = java.time.Instant.ofEpochMilli(resolvedFile.lastModified()).toString(),
+                    assets = listOf(
+                        app.morphe.engine.model.ReleaseAsset(
+                            name = resolvedFile.name,
+                            downloadUrl = resolvedFile.toURI().toString(),
+                            size = resolvedFile.length(),
+                        )
+                    ),
+                )
+                val contents = try {
+                    withContext(Dispatchers.IO) {
+                        val patches = SupportedAppCatalog.loadPatches(resolvedFile)
+                        BundleContents(
+                            patches = patches.sortedBy { it.name.lowercase() },
+                            apps = SupportedAppCatalog.extractSupportedAppsFromMetadata(patches)
+                                .sortedBy { it.displayName.lowercase() },
+                        )
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Logger.error("Failed to read local patches from ${resolvedFile.name}", e)
+                    null
+                }
+                _uiState.update {
+                    it.withSource(source).copy(
+                        isLoading = false,
+                        isLocalSource = true,
+                        stableReleases = listOf(localRelease),
+                        selectedRelease = localRelease,
+                        inUseTag = localTag,
+                        downloadedPatchFile = resolvedFile,
+                        cachedReleaseVersions = setOf(localTag),
+                        contents = if (contents != null) mapOf(localTag to contents) else emptyMap(),
+                    )
                 }
                 return@launch
             }

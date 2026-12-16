@@ -88,7 +88,7 @@ fun SourcesPage(
     onRemove: (id: String) -> Unit,
     onChannelChange: (source: PatchSource, preRelease: Boolean) -> Unit,
     onFollowLatest: (PatchSource) -> Unit,
-    onOpenPatches: ((sourceId: String) -> Unit)? = null,
+    onOpenPatches: ((sourceId: String, showChangelogOnly: Boolean) -> Unit)? = null,
     onRefresh: () -> Unit = {},
     onRefreshSource: (id: String) -> Unit = {},
     onReorder: (orderedIds: List<String>) -> Unit = {},
@@ -190,7 +190,8 @@ fun SourcesPage(
                                 onChannelChange = { pre -> if (pre) confirmingPrerelease = source else onChannelChange(source, false) },
                                 onEdit = { editingSource = source },
                                 onRemove = if (source.deletable) ({ removingSource = source }) else null,
-                                onOpenPatches = onOpenPatches?.let { open -> { open(id) } },
+                                onOpenPatches = onOpenPatches?.let { open -> { open(id, false) } },
+                                onOpenVersions = onOpenPatches?.let { open -> { open(id, true) } },
                                 onOpenPullRequest = {
                                     val url = source.url
                                     if (url != null) {
@@ -245,7 +246,7 @@ fun SourcesPage(
                                                 if (draggingId != id) return@detectDragGestures
                                                 change.consume()
                                                 pointer += amount
-                                                val target = slots.entries.firstOrNull { [otherId, rect] ->
+                                                val target = slots.entries.firstOrNull { (otherId, rect) ->
                                                     otherId != id && otherId in workingOrder && rect.contains(pointer)
                                                 }?.key ?: return@detectDragGestures
                                                 val from = workingOrder.indexOf(id)

@@ -25,9 +25,7 @@ import app.morphe.gui.ui.screens.home.components.releaseUrl
 import app.morphe.gui.ui.screens.patches.components.patches.*
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.util.LocalPatchSourceHeader
-import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.morphe_desktop.generated.resources.*
-import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -38,21 +36,22 @@ private val EmptyGap = 12.dp
 
 @Composable
 fun PatchesScreen(
+    showChangelogOnly: Boolean = false,
     viewModel: PatchesViewModel = koinViewModel()
 ) {
-    PatchesScreenContent(viewModel = viewModel)
+    PatchesScreenContent(viewModel = viewModel, showChangelogOnly = showChangelogOnly)
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun PatchesScreenContent(viewModel: PatchesViewModel) {
+fun PatchesScreenContent(
+    viewModel: PatchesViewModel,
+    showChangelogOnly: Boolean = false,
+) {
     val navController = LocalNavController.current
     val uriHandler = LocalUriHandler.current
     val patchSourceHeader = remember(viewModel) { { _: String -> viewModel.downloadHeaders() } }
     val uiState by viewModel.uiState.collectAsState()
-    val scope = rememberCoroutineScope()
-    val exportTitle = stringResource(Res.string.patches_export_options_title)
-
     ScreenErrorDialog(
         error = uiState.error,
         title = stringResource(Res.string.patches_dialog_error_title),
@@ -63,9 +62,10 @@ fun PatchesScreenContent(viewModel: PatchesViewModel) {
     Column(modifier = Modifier.fillMaxSize()) {
         PatchesHeader(
             title = uiState.sourceName.ifBlank { stringResource(Res.string.patches_title_select_bundle_version) },
-            subtitle = stringResource(Res.string.source_card_all_versions),
+            subtitle = if (showChangelogOnly) stringResource(Res.string.source_card_all_versions) else stringResource(Res.string.source_card_patches),
             isLocalSource = uiState.isLocalSource,
             isLoading = uiState.isLoading,
+            showRefresh = showChangelogOnly,
             onBackClick = { navController.popBackStack() },
             onRefreshClick = { viewModel.loadReleases() },
             leading = uiState.source?.let { source ->
@@ -74,7 +74,7 @@ fun PatchesScreenContent(viewModel: PatchesViewModel) {
         )
 
         when {
-            uiState.isLocalSource -> LocalSourceBanner(
+            uiState.isLocalSource && showChangelogOnly -> LocalSourceBanner(
                 patchFile = uiState.downloadedPatchFile,
                 modifier = Modifier.padding(ContentInset)
             )
@@ -118,40 +118,39 @@ fun PatchesScreenContent(viewModel: PatchesViewModel) {
                 val selectedReleaseUrl = uiState.selectedRelease?.let { (val tagName, val pageUrl) ->
                     sourceUrl?.let { releaseUrl(it, tagName, pageUrl) } ?: pageUrl
                 }
-                val actions = VersionDetailActions(
-                    onSelect = viewModel::selectRelease,
-                    onUse = viewModel::useSelected,
-                    onFollowOnUseChange = viewModel::setFollowOnUse,
-                    onAutoUpdateChange = viewModel::setAutoUpdate,
-                    onDownload = viewModel::downloadSelected,
-                    onExport = {
-                        scope.launch {
-                            val dest = MorpheFilePicker.saveFile(
-                                title = exportTitle,
-                                baseName = "options",
-                                extension = "json",
-                            ) ?: return@launch
-                            viewModel.exportOptionsJson(dest)
-                        }
-                    },
-                    onShowInFolder = viewModel::showInFolder,
-                    onOpenReleasePage = selectedReleaseUrl?.let { url ->
-                        { uriHandler.openUri(url) }
-                    },
-                )
                 Row(Modifier.fillMaxSize()) {
-                    VersionRail(
-                        state = uiState,
-                        onChannelSelected = viewModel::setChannel,
-                        onQueryChange = viewModel::setVersionQuery,
-                        onSelect = viewModel::selectRelease,
-                    )
-                    CompositionLocalProvider(LocalPatchSourceHeader provides patchSourceHeader) {
-                        VersionDetail(
-                            state = uiState,
-                            actions = actions,
-                            modifier = Modifier.weight(1f).fillMaxHeight(),
+                    if (showChangelogOnly) {
+                        val actions = VersionDetailActions(
+                            onSelect = viewModel::selectRelease,
+                            onUse = viewModel::useSelected,
+                            onFollowOnUseChange = viewModel::setFollowOnUse,
+                            onAutoUpdateChange = viewModel::setAutoUpdate,
+                            onDownload = viewModel::downloadSelected,
+                            onOpenReleasePage = selectedReleaseUrl?.let { url ->
+                                { uriHandler.openUri(url) }
+                            },
                         )
+                        VersionRail(
+                            state = uiState,
+                            onChannelSelected = viewModel::setChannel,
+                            onQueryChange = viewModel::setVersionQuery,
+                            onSelect = viewModel::selectRelease,
+                        )
+                        CompositionLocalProvider(LocalPatchSourceHeader provides patchSourceHeader) {
+                            VersionDetail(
+                                state = uiState,
+                                actions = actions,
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                            )
+                        }
+                    } else {
+                        CompositionLocalProvider(LocalPatchSourceHeader provides patchSourceHeader) {
+                            PatchesDetail(
+                                state = uiState,
+                                onDownload = viewModel::downloadSelected,
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                            )
+                        }
                     }
                 }
             }

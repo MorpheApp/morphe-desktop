@@ -128,6 +128,7 @@ class SourceCardActions(
     val onEdit: () -> Unit,
     val onRemove: (() -> Unit)?,
     val onOpenPatches: (() -> Unit)?,
+    val onOpenVersions: (() -> Unit)? = null,
     val onOpenPullRequest: () -> Unit,
     val onReportIssue: (() -> Unit)? = null,
     val onFollowLatest: () -> Unit,
@@ -163,7 +164,7 @@ fun SourceCard(
     isDragging: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    (val primary, val danger) = MorpheTheme.colors
+    val (primary, danger) = MorpheTheme.colors
     val shapes = MorpheTheme.shapes
     val scheme = MaterialTheme.colorScheme
     val source = model.source
@@ -232,7 +233,43 @@ fun SourceCard(
                         failed -> Tag(stringResource(Res.string.failed), color = danger)
                     }
                 }
-                SourceLink(source)
+
+                val sizeText = model.details?.sizeBytes?.let { humanSize(it) }
+                val updatedMillis = model.details?.releasedAtMillis
+                if (on && !model.signerChanged && model.error == null && (sizeText != null || updatedMillis != null)) {
+                    Row(
+                        modifier = Modifier.padding(top = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        if (sizeText != null) {
+                            Text(
+                                text = sizeText,
+                                style = metaStyle(),
+                                color = scheme.onSurfaceVariant,
+                                maxLines = 1,
+                            )
+                        }
+                        if (sizeText != null && updatedMillis != null) {
+                            Box(
+                                Modifier
+                                    .size(3.dp)
+                                    .clip(pill())
+                                    .background(scheme.outlineVariant)
+                            )
+                        }
+                        if (updatedMillis != null) {
+                            MorpheTooltip(text = fullDate(updatedMillis)) {
+                                Text(
+                                    text = relativeOrShortDate(updatedMillis, capitalized = false, compact = false),
+                                    style = metaStyle(),
+                                    color = scheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                )
+                            }
+                        }
+                    }
+                }
             }
             if (on && actions.onRefresh != null) {
                 SourceRefreshButton(
@@ -268,8 +305,12 @@ fun SourceCard(
                     model.error != null -> Notice(text = model.error, icon = MorpheIcons.Error)
                     else -> {
                         val busy = model.isLoading || model.details == null
-                        VersionBlock(model, busy)
-                        Facts(model, busy, onOpenPatches = actions.onOpenPatches?.takeIf { enabled })
+                        Facts(
+                            model = model,
+                            busy = busy,
+                            onOpenPatches = actions.onOpenPatches?.takeIf { enabled },
+                            onOpenVersions = actions.onOpenVersions?.takeIf { enabled },
+                        )
                     }
                 }
             }
@@ -373,155 +414,9 @@ private fun Tag(text: String, color: Color? = null) {
     }
 }
 
-@Composable
-private fun SourceLink(source: PatchSource) {
-    val scheme = MaterialTheme.colorScheme
-    val colors = MorpheTheme.colors
-    val uri = LocalUriHandler.current
-    val hover = remember { MutableInteractionSource() }
-    val hovered by hover.collectIsHoveredAsState()
-    val [label, link, icon] = if (source.type == PatchSourceType.LOCAL) {
-        Triple(source.filePath?.let(::shortenHome) ?: "", null, sourceIcon(source.type))
-    } else {
-        val url = source.url.orEmpty()
-        val parsed = SourceUrl.parse(url)
-        val prNumber = RemotePatchSourceFactory.parse(url)?.prNumber
-        val bare = url.substringAfter("://").removePrefix("www.").substringBefore('?')
-        val displayLabel = when {
-            prNumber != null && parsed?.repoPath != null -> "${parsed.repoPath}/pull/$prNumber"
-            source.type == PatchSourceType.JSON && parsed?.repoPath != null -> {
-                val file = parsed.filePath
-                if (file != null && !file.equals(DEFAULT_BUNDLE_FILE, ignoreCase = true)) {
-                    "${parsed.repoPath} · ${file.substringAfterLast('/')}"
-                } else {
-                    parsed.repoPath!!
-                }
-            }
-            parsed?.repoPath != null -> parsed.repoPath!!
-            else -> bare
-        }
-        val linkTarget = if (source.type == PatchSourceType.JSON) {
-            parsed?.repositoryUrl ?: url.takeIf { it.isNotBlank() }
-        } else {
-            source.url
-        }
-        Triple(displayLabel, linkTarget, sourceIcon(source.type, url))
-    }
-    val color = if (link != null && hovered) colors.primary else scheme.onSurfaceVariant.copy(alpha = 0.8f)
-    val openLabel = stringResource(Res.string.source_card_open_link, label)
-    MorpheTooltip(text = if (link != null) openLabel else label) {
-        Row(
-            modifier = Modifier
-                .padding(top = 3.dp)
-                .hoverable(hover)
-                .then(
-                    if (link != null) Modifier.handCursor().clickable(role = Role.Button) {
-                        try {
-                            uri.openUri(link)
-                        } catch (_: Exception) {}
-                    }
-                    else Modifier
-                ),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
-        ) {
-            Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(13.dp))
-            Text(
-                text = label,
-                style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
-                color = color,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f, fill = false),
-            )
-            if (link != null) {
-                Icon(
-                    MorpheIcons.OpenInNew,
-                    contentDescription = null,
-                    tint = color.copy(alpha = if (hovered) 1f else 0.6f),
-                    modifier = Modifier.size(12.dp),
-                )
-            }
-        }
-    }
-}
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun VersionBlock(model: SourceCardModel, busy: Boolean) {
-    val scheme = MaterialTheme.colorScheme
-    val colors = MorpheTheme.colors
-    Column(Modifier.padding(start = CardPadding, end = CardPadding, top = 18.dp)) {
-        Label(stringResource(Res.string.source_card_version))
-        Box(Modifier.padding(top = 2.dp).height(26.dp), contentAlignment = Alignment.CenterStart) {
-            if (busy) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    LoadingIndicator(modifier = Modifier.size(18.dp), color = colors.primary)
-                    Text(
-                        stringResource(Res.string.source_sheet_status_resolving),
-                        style = MorpheTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                        color = colors.primary,
-                    )
-                }
-            } else {
-                Text(
-                    text = model.version ?: "—",
-                    style = MorpheTheme.typography.codeSmall.copy(fontSize = 21.sp, lineHeight = 26.sp, fontWeight = FontWeight.Medium, letterSpacing = (-0.3).sp),
-                    color = scheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-        val items = if (busy) emptyList() else metaItems(model)
-        if (busy || items.isNotEmpty()) {
-            Box(Modifier.padding(top = 4.dp).height(18.dp), contentAlignment = Alignment.CenterStart) {
-                if (busy) Shimmer(width = 120.dp) else MetaLine(items)
-            }
-        }
-    }
-}
 
-@Composable
-private fun metaItems(model: SourceCardModel): List<@Composable () -> Unit> {
-    val scheme = MaterialTheme.colorScheme
-    val colors = MorpheTheme.colors
-    val details = model.details
-    val kind = when {
-        model.source.type == PatchSourceType.LOCAL -> Res.string.version_label_local to Channel.LOCAL
-        model.isPullRequest -> Res.string.source_card_pull_request to Channel.PRERELEASE
-        else -> null
-    }
-    return buildList {
-        if (kind != null) add {
-            Text(
-                stringResource(kind.first),
-                style = metaStyle().copy(fontWeight = FontWeight.Medium),
-                color = channelColor(kind.second),
-                maxLines = 1,
-            )
-        }
-        details?.releasedAtMillis?.let { millis ->
-            add {
-                MorpheTooltip(text = fullDate(millis)) {
-                    Text(
-                        relativeOrShortDate(millis, capitalized = true, compact = false),
-                        style = metaStyle(),
-                        color = scheme.onSurfaceVariant,
-                        maxLines = 1,
-                    )
-                }
-            }
-        }
-        if (details?.isPinned == true) add {
-            MetaItem(stringResource(Res.string.source_card_pinned), MorpheIcons.PushPin, stringResource(Res.string.source_card_pinned_tip))
-        }
-        if (details?.isOffline == true) add {
-            MetaItem(stringResource(Res.string.source_card_cached), MorpheIcons.CloudOff, stringResource(Res.string.source_card_cached_tip), colors.warning)
-        }
-        if (model.signingKeyFingerprint != null) add { SignedItem(model.signingKeyFingerprint, model.signingKey) }
-    }
-}
+
 
 @Composable
 private fun MetaLine(items: List<@Composable () -> Unit>) {
@@ -572,12 +467,26 @@ private fun SignedItem(fingerprint: String, key: String?) {
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun Facts(model: SourceCardModel, busy: Boolean, onOpenPatches: (() -> Unit)?) {
+private fun Facts(
+    model: SourceCardModel,
+    busy: Boolean,
+    onOpenPatches: (() -> Unit)?,
+    onOpenVersions: (() -> Unit)?,
+) {
     val details = model.details.takeUnless { busy }
+    val fingerprint = model.signingKeyFingerprint?.takeIf { it.isNotBlank() }
     Column(Modifier.padding(start = CardPadding, end = CardPadding, top = 16.dp)) {
         Divider()
-        Row(Modifier.padding(top = 6.dp).offset(x = -FactInset).height(IntrinsicSize.Min)) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 6.dp)
+                .height(IntrinsicSize.Min),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
             Fact(
                 label = stringResource(Res.string.source_card_patches),
                 onClick = onOpenPatches?.takeIf { details != null },
@@ -586,23 +495,75 @@ private fun Facts(model: SourceCardModel, busy: Boolean, onOpenPatches: (() -> U
             ) {
                 if (details == null) Shimmer() else FactValue(FormatUtils.formatCount(details.patchCount.toLong(), currentLocale()))
             }
-            VerticalDivider()
-            Fact(label = stringResource(Res.string.source_card_size)) {
-                when {
-                    details == null -> Shimmer()
-                    details.sizeBytes == null -> FactValue("—")
-                    else -> FactValue(humanSize(details.sizeBytes))
+            FactsVerticalDivider()
+            Fact(
+                label = stringResource(Res.string.source_card_version),
+                onClick = onOpenVersions?.takeIf { details != null && model.source.type != PatchSourceType.LOCAL },
+                trailing = MorpheIcons.KeyboardArrowRight,
+            ) {
+                if (busy && model.version == null) {
+                    LoadingIndicator(modifier = Modifier.size(16.dp), color = MorpheTheme.colors.primary)
+                } else {
+                    FactValue(model.version ?: "—")
                 }
             }
-            VerticalDivider()
+            if (fingerprint != null) {
+                FactsVerticalDivider()
+                SignedFact(
+                    fingerprint = fingerprint,
+                    key = model.signingKey,
+                )
+            }
+            FactsVerticalDivider()
             if (details == null || details.apps.isEmpty()) {
                 Fact(label = stringResource(Res.string.source_card_apps)) {
                     if (details == null) Shimmer() else FactValue("0")
                 }
             } else {
-                AppsFact(details.apps)
+                AppsFact(apps = details.apps)
             }
         }
+    }
+}
+
+@Composable
+private fun SignedFact(
+    fingerprint: String,
+    key: String?,
+    modifier: Modifier = Modifier,
+) {
+    val copyValue = key?.takeIf { it.isNotBlank() } ?: fingerprint
+    var copied by remember(copyValue) { mutableStateOf(false) }
+    val preview = remember(fingerprint) {
+        val clean = fingerprint.replace(" ", "").trim()
+        if (clean.length > 4) "${clean.take(4)}..." else clean
+    }
+    val tip = if (copied) stringResource(Res.string.copied)
+    else stringResource(Res.string.source_card_signed_tip, fingerprint)
+
+    Fact(
+        label = stringResource(Res.string.source_card_signed),
+        modifier = modifier,
+        tip = tip,
+        onClick = {
+            try {
+                Toolkit.getDefaultToolkit().systemClipboard.setContents(StringSelection(copyValue), null)
+                copied = true
+            } catch (_: Exception) {}
+        },
+    ) {
+        Text(
+            text = preview,
+            style = MorpheTheme.typography.codeSmall.copy(fontWeight = FontWeight.Medium),
+            color = LocalFactTint.current.takeIf { it != Color.Unspecified } ?: MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+        )
+        Icon(
+            imageVector = if (copied) MorpheIcons.Check else MorpheIcons.ContentCopy,
+            contentDescription = null,
+            tint = if (copied) MorpheTheme.colors.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(14.dp),
+        )
     }
 }
 
@@ -622,9 +583,10 @@ private fun Fact(
     val active = onClick != null && (hovered || expanded)
     val tint by animateColorAsState(if (active) colors.primary else MaterialTheme.colorScheme.onSurface)
     val chevronShift by animateDpAsState(if (active && !expanded && trailing == MorpheIcons.KeyboardArrowRight) 2.dp else 0.dp)
-    val body = @Composable {
+    val body = @Composable { outerModifier: Modifier ->
         Column(
-            modifier = modifier
+            horizontalAlignment = Alignment.Start,
+            modifier = outerModifier
                 .clip(MorpheTheme.shapes.small)
                 .background(if (active) colors.primary.copy(alpha = 0.08f) else Color.Transparent)
                 .then(
@@ -657,7 +619,11 @@ private fun Fact(
             }
         }
     }
-    if (tip != null && onClick != null) MorpheTooltip(text = tip) { body() } else body()
+    if (tip != null && onClick != null) {
+        MorpheTooltip(text = tip, modifier = modifier) { body(Modifier) }
+    } else {
+        body(modifier)
+    }
 }
 
 private val LocalFactTint = compositionLocalOf { Color.Unspecified }
@@ -674,33 +640,26 @@ private fun FactValue(text: String) {
 }
 
 @Composable
-private fun AppsFact(apps: List<SourceApp>) {
+private fun AppsFact(
+    apps: List<SourceApp>,
+    modifier: Modifier = Modifier,
+) {
     var open by remember { mutableStateOf(false) }
     var anchorHeight by remember { mutableStateOf(0) }
-    Box(Modifier.onSizeChanged { anchorHeight = it.height }) {
+    Box(modifier.onSizeChanged { anchorHeight = it.height }) {
         Fact(
             label = stringResource(Res.string.source_card_apps),
             onClick = { open = !open },
             trailing = MorpheIcons.KeyboardArrowDown,
             expanded = open,
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                apps.take(4).forEach { AppTile(it) }
-            }
-            if (apps.size > 4) {
-                Text(
-                    "+${apps.size - 4}",
-                    style = MorpheTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            FactValue(apps.size.toString())
+            FactValue(FormatUtils.formatCount(apps.size.toLong(), currentLocale()))
         }
         if (open) {
             MorphePopupSurface(
                 onDismiss = { open = false },
                 offsetY = anchorHeight,
-                alignEnd = false,
+                alignEnd = true,
                 width = AppsPopupWidth,
                 scrollable = false,
             ) {
@@ -716,7 +675,7 @@ private fun AppsPopupContent(apps: List<SourceApp>) {
     val shown = remember(apps, query) {
         val needle = query.trim()
         if (needle.isEmpty()) apps
-        else apps.filter { (val packageName, val displayName) -> displayName.contains(needle, ignoreCase = true) || packageName.contains(needle, ignoreCase = true) }
+        else apps.filter { app -> app.displayName.contains(needle, ignoreCase = true) || app.packageName.contains(needle, ignoreCase = true) }
     }
     val listState = rememberLazyListState()
     val scrollbar = MorpheScrollbarStyle()
@@ -884,12 +843,21 @@ private fun Notice(text: String, icon: ImageVector) {
 
 @Composable
 private fun Footer(model: SourceCardModel, actions: SourceCardActions, enabled: Boolean) {
-    (val type, val on = enabled) = model.source
-    (val primary, val danger) = MorpheTheme.colors
-    val versions = actions.onOpenPatches
+    val type = model.source.type
+    val on = model.source.enabled
+    val (primary, danger) = MorpheTheme.colors
+    val uriHandler = LocalUriHandler.current
+    val repoUrl = remember(model.source.url, model.details?.pageUrl) {
+        model.source.url?.let(SourceUrl::parse)?.repositoryUrl
+            ?: model.details?.pageUrl?.let(SourceUrl::parse)?.repositoryUrl
+            ?: model.source.url?.takeIf { it.startsWith("http", ignoreCase = true) }
+    }
+    val openRepo: (() -> Unit)? = repoUrl?.let { url ->
+        { uriHandler.openUri(url) }
+    }
     val hasUpdate = on && model.updateVersion != null && !model.isLoading
     val hasAction = type == PatchSourceType.LOCAL || (on && (model.signerChanged || model.error != null)) ||
-        model.isPullRequest || hasUpdate || versions != null
+            model.isPullRequest || hasUpdate || openRepo != null
     if (!hasAction) return
     FooterBar(highlighted = on && model.updateVersion != null && !model.isLoading && model.error == null) {
         when {
@@ -919,18 +887,18 @@ private fun Footer(model: SourceCardModel, actions: SourceCardActions, enabled: 
                     FooterIcon(MorpheIcons.ArrowUpward, size = 15.dp, nudgeUp = true)
                     FooterLabel(stringResource(Res.string.source_card_update_to, model.updateVersion))
                 }
-                if (versions != null) {
+                if (openRepo != null) {
                     Box(Modifier.padding(vertical = 12.dp).fillMaxHeight().width(1.dp).background(primary.copy(alpha = 0.22f)))
-                    FooterAction(versions, enabled) {
-                        FooterLabel(stringResource(Res.string.source_card_all_versions))
-                        FooterIcon(MorpheIcons.KeyboardArrowRight)
+                    FooterAction(openRepo, enabled) {
+                        FooterLabel("Open repo")
+                        FooterIcon(MorpheIcons.OpenInNew)
                     }
                 }
             }
-            versions != null -> FooterAction(versions, enabled, Modifier.weight(1f)) {
-                FooterLabel(stringResource(Res.string.source_card_all_versions))
+            openRepo != null -> FooterAction(openRepo, enabled, Modifier.weight(1f)) {
+                FooterLabel("Open repo")
                 Spacer(Modifier.weight(1f))
-                FooterIcon(MorpheIcons.KeyboardArrowRight)
+                FooterIcon(MorpheIcons.OpenInNew)
             }
         }
     }
@@ -1023,16 +991,12 @@ private fun FooterIcon(
 
 @Composable
 private fun SourceMenuButton(model: SourceCardModel, actions: SourceCardActions, enabled: Boolean) {
-    val canBrowse = actions.onOpenPatches != null && model.error == null && model.source.enabled
     val canReportIssue = actions.onReportIssue != null
-    if (!canBrowse && !canReportIssue && !model.source.deletable) return
+    if (!canReportIssue && !model.source.deletable && actions.onRemove == null) return
     MorpheOverflowMenu(
         contentDescription = stringResource(Res.string.source_card_more_description),
         enabled = enabled,
     ) { close ->
-        if (canBrowse) {
-            MorpheMenuItem(MorpheIcons.MenuBook, stringResource(Res.string.source_card_browse_patches)) { close(); actions.onOpenPatches.invoke() }
-        }
         if (canReportIssue) {
             MorpheMenuItem(MorpheIcons.BugReport, stringResource(Res.string.source_card_report_issue)) { close(); actions.onReportIssue.invoke() }
         }
@@ -1040,7 +1004,7 @@ private fun SourceMenuButton(model: SourceCardModel, actions: SourceCardActions,
             MorpheMenuItem(MorpheIcons.Edit, stringResource(Res.string.source_sheet_edit_description)) { close(); actions.onEdit() }
         }
         if (actions.onRemove != null) {
-            MorpheMenuDivider()
+            if (canReportIssue || model.source.deletable) MorpheMenuDivider()
             MorpheMenuItem(MorpheIcons.Delete, stringResource(Res.string.remove), danger = true) { close(); actions.onRemove.invoke() }
         }
     }
@@ -1060,8 +1024,14 @@ private fun Divider(color: Color? = null) {
 }
 
 @Composable
-private fun VerticalDivider() {
-    Box(Modifier.padding(vertical = 10.dp, horizontal = 8.dp).fillMaxHeight().width(1.dp).background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)))
+private fun FactsVerticalDivider() {
+    Box(
+        Modifier
+            .padding(vertical = 10.dp, horizontal = 4.dp)
+            .fillMaxHeight()
+            .width(1.dp)
+            .background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+    )
 }
 
 @Composable

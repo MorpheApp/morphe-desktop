@@ -77,7 +77,9 @@ import org.koin.dsl.koinConfiguration
 data object HomeScreenRoute
 
 @Serializable
-data object PatchesScreenRoute
+data class PatchesScreenRoute(
+    val showChangelogOnly: Boolean = false,
+)
 
 @Serializable
 data object PatchSelectionScreenRoute
@@ -241,7 +243,7 @@ private fun appContent(
     val batchState by batchPatchCoordinator.state.collectAsState()
     val scope = rememberCoroutineScope()
     val enableParallaxState = remember { mutableStateOf(true) }
-    val [parallaxState, parallaxMod] = rememberParallaxState(
+    val (parallaxState, parallaxMod) = rememberParallaxState(
         enableParallax = enableParallaxState.value,
         coroutineScope = scope
     )
@@ -499,8 +501,9 @@ private fun appContent(
                                             composable<HomeScreenRoute> {
                                                 HomeScreen()
                                             }
-                                            composable<PatchesScreenRoute> {
-                                                PatchesScreen()
+                                            composable<PatchesScreenRoute> { backStackEntry ->
+                                                val route = backStackEntry.toRoute<PatchesScreenRoute>()
+                                                PatchesScreen(showChangelogOnly = route.showChangelogOnly)
                                             }
                                             composable<PatchSelectionScreenRoute> { backStackEntry ->
                                                 val params = backStackEntry.getComplexArg<PatchSelectionParams>()
