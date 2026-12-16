@@ -1133,7 +1133,7 @@ class HomeViewModel(
         return repo.downloadPatches(release, onProgress).map { }
     }
 
-    /** Resolves patch files scoped strictly to the sources recorded in [PatchedAppRecord.sourcesSnapshot] or [chosenSourceName]. */
+    /** Resolves patch files for [chosenSourceName], or for every enabled source when none is chosen. */
     suspend fun resolvePatchFilesFor(
         record: PatchedAppRecord,
         overrides: Map<String, BundleChoice>,
@@ -1149,10 +1149,7 @@ class HomeViewModel(
                 source.name.equals(sanitizedChosen, ignoreCase = true)
             }
         } else {
-            val activeSources = activePatchSourcesFor(record)
-            val activeIds = activeSources.map { it.id }.toSet()
-            val activeNames = activeSources.map { it.name }.toSet()
-            allEnabled.filter { [source, _] -> source.id in activeIds || source.name in activeNames }
+            allEnabled
         }
         if (matching.isEmpty()) {
             val targetDesc = chosenSourceName ?: activePatchSourcesFor(record).joinToString { it.name }
