@@ -33,6 +33,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
@@ -127,6 +128,10 @@ fun SourcesPage(
     val canReorder = enabled && sources.size > 1
     val enabledCount = sources.count { it.enabled }
     val ordered = workingOrder.mapNotNull { sourcesById[it] }
+
+    var entranceShown by rememberSaveable { mutableStateOf(false) }
+    val playEntrance = remember { !entranceShown }
+    LaunchedEffect(Unit) { entranceShown = true }
 
     val uriHandler = LocalUriHandler.current
     val scroll = rememberScrollState()
@@ -263,7 +268,7 @@ fun SourcesPage(
                                         )
                                     }
                                     .animatePlacement(enabled = !isDragging)
-                                    .staggeredEntrance(index)
+                                    .staggeredEntrance(index, play = playEntrance)
                                     .zIndex(if (isDragging) 1f else 0f)
                                     .graphicsLayer {
                                         if (isDragging) {
@@ -500,7 +505,7 @@ private fun Modifier.animatePlacement(enabled: Boolean): Modifier = composed {
         }
 }
 
-private fun Modifier.staggeredEntrance(index: Int): Modifier = composed {
+private fun Modifier.staggeredEntrance(index: Int, play: Boolean): Modifier = if (!play) this else composed {
     val progress = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
         delay((80L + index * 40L).milliseconds)

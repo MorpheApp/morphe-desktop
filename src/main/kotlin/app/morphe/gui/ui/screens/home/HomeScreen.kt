@@ -74,6 +74,7 @@ import java.io.File
 import java.util.UUID
 import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.koin.compose.koinInject
@@ -125,17 +126,26 @@ fun HomeScreenContent(
     }
 
     val pagerState = rememberPagerState(initialPage = uiState.selectedPage.ordinal) { HomePage.entries.size }
+    var pageOrder by remember { mutableStateOf<List<HomePage>>(HomePage.entries) }
     val openPage: (HomePage) -> Unit = { page ->
         viewModel.selectPage(page)
     }
     LaunchedEffect(uiState.selectedPage) {
-        val target = uiState.selectedPage.ordinal
-        if (pagerState.currentPage != target) {
-            if (abs(target - pagerState.currentPage) > 1) {
-                pagerState.scrollToPage(if (target > pagerState.currentPage) target - 1 else target + 1)
+        val target = uiState.selectedPage
+        val shown = pagerState.layoutInfo.visiblePagesInfo
+            .firstOrNull { it.index == pagerState.currentPage }?.key as? HomePage
+            ?: pageOrder[pagerState.currentPage]
+        val order = if (shown == target) pageOrder else HomePage.entries.toMutableList().apply {
+            if (abs(target.ordinal - shown.ordinal) > 1) {
+                remove(target)
+                add(indexOf(shown) + if (target > shown) 1 else 0, target)
             }
-            pagerState.animateScrollToPage(target)
         }
+        if (order != pageOrder) {
+            pageOrder = order
+            snapshotFlow { pagerState.currentPage }.first { order[it] == shown }
+        }
+        pagerState.animateScrollToPage(order.indexOf(target))
     }
 
     val settingsState = LocalSettingsState.current
@@ -551,13 +561,14 @@ fun HomeScreenContent(
                             onOpenBatch = { viewModel.openBatchQueue() },
                             onDismissBatch = { batchPatchCoordinator.clear() },
                         )
+                        val pages = pageOrder
                         HorizontalPager(
                             state = pagerState,
                             userScrollEnabled = false,
                             modifier = Modifier.weight(1f).fillMaxWidth(),
-                            key = { index -> HomePage.entries[index] }
+                            key = { index -> pages[index] }
                         ) { index ->
-                            when (HomePage.entries[index]) {
+                            when (pages[index]) {
                                 HomePage.SOURCES -> {
                                     val snapshot = viewModel.getResolvedSourcesSnapshot()
                                     val details = remember(snapshot) { snapshot.sourceDetailsMap() }
