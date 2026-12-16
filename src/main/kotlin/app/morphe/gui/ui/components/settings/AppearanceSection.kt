@@ -146,7 +146,6 @@ internal fun AppearanceSettings(
             }
             choiceItem(
                 key = "color_style",
-                icon = MorpheIcons.ColorLens,
                 title = stringResource(Res.string.settings_appearance_color_style),
                 description = stringResource(Res.string.settings_appearance_color_style_description),
                 segments = ThemeStyle.entries.map { MorpheSegment(it, it.label()) },
@@ -186,7 +185,6 @@ internal fun AppearanceSettings(
         SettingsGroup {
             toggleItem(
                 key = "sharp_corners",
-                icon = MorpheIcons.RoundedCorner,
                 title = stringResource(Res.string.settings_toggle_sharp_corners_label),
                 description = stringResource(Res.string.settings_toggle_sharp_corners_desc),
                 keywords = listOf("square", "radius", "rounded"),
@@ -196,7 +194,6 @@ internal fun AppearanceSettings(
             )
             toggleItem(
                 key = "outlines",
-                icon = MorpheIcons.BorderStyle,
                 title = stringResource(Res.string.settings_toggle_outlines_label),
                 description = stringResource(Res.string.settings_toggle_outlines_desc),
                 keywords = listOf("border", "edge"),
@@ -206,7 +203,6 @@ internal fun AppearanceSettings(
             )
             dropdownItem(
                 key = "background",
-                icon = MorpheIcons.Wallpaper,
                 title = stringResource(Res.string.settings_appearance_background_animation),
                 description = stringResource(Res.string.settings_appearance_background_animation_description),
                 changed = settings.backgroundType != BackgroundType.CIRCLES,
@@ -227,7 +223,6 @@ internal fun AppearanceSettings(
                 key = "parallax",
                 visible = settings.backgroundType != BackgroundType.NONE,
                 child = true,
-                icon = MorpheIcons.Mouse,
                 title = stringResource(Res.string.settings_toggle_parallax_label),
                 description = stringResource(Res.string.settings_toggle_parallax_desc),
                 keywords = listOf("mouse"),
@@ -246,7 +241,6 @@ internal fun AppearanceSettings(
         SettingsGroup {
             choiceItem(
                 key = "motion",
-                icon = MorpheIcons.AutoAwesome,
                 title = stringResource(Res.string.settings_motion_title),
                 description = when (settings.motionPreference) {
                     MotionPreference.SYSTEM -> stringResource(
@@ -275,7 +269,6 @@ internal fun AppearanceSettings(
             actionItem(
                 key = "card_fill",
                 visible = style != ThemeStyle.MONOCHROME,
-                icon = MorpheIcons.Gradient,
                 title = stringResource(Res.string.settings_app_cards_color_all),
                 description = if (fills.isNotEmpty()) {
                     pluralStringResource(Res.plurals.settings_app_cards_override_count, fills.size, fills.size)
@@ -302,7 +295,6 @@ internal fun AppearanceSettings(
             )
             toggleItem(
                 key = "more_apps",
-                icon = MorpheIcons.Apps,
                 title = stringResource(Res.string.settings_appearance_more_apps_card),
                 description = stringResource(Res.string.settings_appearance_more_apps_card_description),
                 keywords = listOf("community"),

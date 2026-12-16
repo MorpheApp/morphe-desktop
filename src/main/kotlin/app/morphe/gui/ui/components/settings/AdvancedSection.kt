@@ -92,7 +92,6 @@ internal fun AdvancedSettings(
         SettingsGroup {
             toggleItem(
                 key = "expert_mode",
-                icon = MorpheIcons.Psychology,
                 title = stringResource(Res.string.settings_toggle_expert_mode_label),
                 description = stringResource(Res.string.settings_toggle_expert_mode_desc),
                 disabledDescription = stringResource(Res.string.settings_expert_mode_disabled_in_flow),
@@ -123,7 +122,6 @@ internal fun AdvancedSettings(
         SettingsGroup {
             choiceItem(
                 key = "save_to",
-                icon = MorpheIcons.FolderOpen,
                 title = stringResource(Res.string.settings_output_save_to_title),
                 description = stringResource(Res.string.settings_output_save_to_desc),
                 keywords = listOf("output", "folder", "directory", "location"),
@@ -164,7 +162,6 @@ internal fun AdvancedSettings(
             )
             toggleItem(
                 key = "folder_per_app",
-                icon = MorpheIcons.Folder,
                 title = stringResource(Res.string.settings_output_folder_per_app_title),
                 description = stringResource(Res.string.settings_output_folder_per_app_desc),
                 keywords = listOf("subfolder"),
@@ -195,7 +192,6 @@ internal fun AdvancedSettings(
         SettingsGroup {
             toggleItem(
                 key = "route_links",
-                icon = MorpheIcons.Route,
                 title = stringResource(Res.string.settings_toggle_route_links_label),
                 description = stringResource(Res.string.settings_toggle_route_links_desc),
                 keywords = listOf("links", "browser", "open by default"),
@@ -207,7 +203,6 @@ internal fun AdvancedSettings(
                 key = "disable_stock_links",
                 visible = config.autoRouteLinksAfterInstall,
                 child = true,
-                icon = MorpheIcons.LinkOff,
                 title = stringResource(Res.string.settings_toggle_disable_stock_links_label),
                 description = stringResource(Res.string.settings_toggle_disable_stock_links_desc),
                 checked = config.disableStockLinksAfterInstall,
@@ -274,7 +269,6 @@ internal fun AdvancedSettings(
                 val keep = arch in config.keepArchitectures
                 toggleItem(
                     key = arch,
-                    icon = MorpheIcons.LayersClear,
                     title = arch,
                     description = stringResource(descriptionRes),
                     keywords = listOf("abi", "architecture", "native libraries"),
@@ -296,7 +290,6 @@ internal fun AdvancedSettings(
         SettingsGroup {
             toggleItem(
                 key = "developer_options",
-                icon = MorpheIcons.CodeXml,
                 title = stringResource(Res.string.settings_toggle_developer_options_label),
                 description = stringResource(Res.string.settings_toggle_developer_options_desc),
                 checked = config.developerOptions,
@@ -307,7 +300,6 @@ internal fun AdvancedSettings(
                 key = "validate_fingerprints",
                 visible = config.developerOptions,
                 child = true,
-                icon = MorpheIcons.CheckCircle,
                 title = stringResource(Res.string.settings_dev_validate_label),
                 description = stringResource(Res.string.settings_dev_validate_desc),
                 keywords = listOf("fingerprint", "match"),
@@ -319,7 +311,6 @@ internal fun AdvancedSettings(
                 key = "verify_sdk",
                 visible = config.developerOptions,
                 child = true,
-                icon = MorpheIcons.Verified,
                 title = stringResource(Res.string.settings_dev_verify_sdk_label),
                 description = stringResource(Res.string.settings_dev_verify_sdk_desc),
                 keywords = listOf("d8", "zipalign"),
@@ -334,7 +325,6 @@ internal fun AdvancedSettings(
                 key = "sdk_path",
                 visible = config.developerOptions && config.verifyWithSdk,
                 child = true,
-                icon = MorpheIcons.FolderOpen,
                 title = stringResource(Res.string.settings_dev_sdk_path_label),
                 keywords = listOf("android sdk", "build tools"),
                 changed = customSdk != null,

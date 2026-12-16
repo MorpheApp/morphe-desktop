@@ -948,12 +948,6 @@
     <string name="settings_cache_desc_avatars">Cached contributor and supporter avatars</string>
     <string name="settings_preview_title">Live preview</string>
     <string name="settings_preview_subtitle">Changes apply instantly</string>
-    <string name="settings_preview_patch">Patch</string>
-    <string name="settings_preview_your_apps">Your apps</string>
-    <string name="settings_preview_more_apps">More apps</string>
-    <string name="settings_preview_patches">Patches</string>
-    <string name="settings_preview_patch_ads">Hide ads</string>
-    <string name="settings_preview_patch_branding">Custom branding</string>
     <string name="settings_preview_footnote">Scaled preview of the home screen following theme, accent, corners, outlines, background animation and app cards</string>
     <string name="settings_next_patch_title">Your next patch</string>
     <string name="settings_next_patch_example">Example</string>

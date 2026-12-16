@@ -6,6 +6,15 @@
 package app.morphe.gui.ui.components.settings
 
 import androidx.compose.animation.animateColorAsState
+import app.morphe.gui.ui.screens.home.components.HomeSplitLayout
+import app.morphe.gui.ui.screens.home.components.HeaderBar
+import app.morphe.gui.ui.screens.home.HomeUiState
+import app.morphe.engine.model.SupportedApp
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -14,7 +23,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -23,7 +31,6 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
@@ -31,8 +38,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -42,9 +47,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.morphe.engine.apk.ApkOutputNaming
 import app.morphe.engine.util.formatFileSize
-import app.morphe.gui.data.model.MorpheFill
-import app.morphe.gui.ui.components.AppCard
-import app.morphe.gui.ui.components.LocalCardFills
 import app.morphe.gui.ui.components.LocalSettingsState
 import app.morphe.gui.ui.components.MorpheAppAvatar
 import app.morphe.gui.ui.components.MorpheAvatarSize
@@ -54,7 +56,6 @@ import app.morphe.gui.ui.components.MorpheButton
 import app.morphe.gui.ui.components.MorpheButtonSize
 import app.morphe.gui.ui.components.MorpheButtonVariant
 import app.morphe.gui.ui.components.MorpheStorageCylinder
-import app.morphe.gui.ui.components.appCardColors
 import app.morphe.gui.ui.components.handCursor
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheMotion
@@ -67,96 +68,76 @@ import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-private val PreviewHeight = 330.dp
-private const val PREVIEW_BG_SCALE = 0.35f
 private val MiniCylinderWidth = 104.dp
 private val MiniCylinderHeight = 140.dp
 private val MiniCylinderEllipse = 14.dp
 private const val SAMPLE_PATCH_COUNT = 42
 
-/** A scaled-down home screen that follows the appearance settings as they change. */
+/** The real home screen, scaled down and with sample apps, following the appearance settings as they change. */
 @Composable
 fun SettingsLivePreview(modifier: Modifier = Modifier) {
     val settings = LocalSettingsState.current
-    val cardFills = LocalCardFills.current
     val scheme = MaterialTheme.colorScheme
     val shape = MorpheTheme.shapes.medium
+    val homeState = remember { HomeUiState(isLoadingPatches = false, supportedApps = PreviewApps) }
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         SettingsSegmentCard(contentPadding = PaddingValues(16.dp)) {
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 PanelHeader(stringResource(Res.string.settings_preview_title), stringResource(Res.string.settings_preview_subtitle))
-                Box(
+                BoxWithConstraints(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(PreviewHeight)
+                        .aspectRatio(PREVIEW_ASPECT)
                         .clip(shape)
                         .background(scheme.background)
                         .outlineBorder(scheme.outlineVariant, shape),
                 ) {
-                    if (settings.backgroundType != BackgroundType.NONE) {
-                        BoxWithConstraints(
-                            modifier = Modifier.fillMaxSize().clipToBounds(),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .requiredSize(
-                                        width = maxWidth / PREVIEW_BG_SCALE,
-                                        height = maxHeight / PREVIEW_BG_SCALE,
-                                    )
-                                    .graphicsLayer {
-                                        scaleX = PREVIEW_BG_SCALE
-                                        scaleY = PREVIEW_BG_SCALE
-                                    },
-                            ) {
-                                AnimatedBackground(type = settings.backgroundType, enableParallax = settings.enableParallax)
+                    val scale = maxWidth / PreviewHomeWidth
+                    Box(
+                        modifier = Modifier
+                            .requiredSize(PreviewHomeWidth, PreviewHomeWidth / PREVIEW_ASPECT)
+                            .graphicsLayer {
+                                scaleX = scale
+                                scaleY = scale
                             }
+                            .clearAndSetSemantics { },
+                    ) {
+                        if (settings.backgroundType != BackgroundType.NONE) {
+                            AnimatedBackground(type = settings.backgroundType, enableParallax = settings.enableParallax)
+                        }
+                        Column(Modifier.fillMaxSize()) {
+                            HeaderBar(uiState = homeState, onRetry = {})
+                            HomeSplitLayout(
+                                uiState = homeState,
+                                padding = 24.dp,
+                                sourceNamesByPackage = emptyMap(),
+                                patchSourcesForSelectedApk = emptyList(),
+                                patchesLoaded = true,
+                                onSortModeChange = {},
+                                onShowDetail = {},
+                                onFilterChange = {},
+                                onPinFilter = {},
+                                onRetry = {},
+                                onManageSources = {},
+                                onClearClick = {},
+                                onChangeClick = {},
+                                onContinueClick = {},
+                                modifier = Modifier.weight(1f).fillMaxWidth(),
+                            )
                         }
                     }
-                    Column(Modifier.fillMaxSize()) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .background(scheme.surface.copy(alpha = 0.7f))
-                                .padding(horizontal = 12.dp, vertical = 9.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            Icon(MorpheIcons.MorpheLogo, null, tint = MorpheTheme.colors.primary, modifier = Modifier.size(14.dp))
-                            Text(stringResource(Res.string.app_name), style = MorpheTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold), color = scheme.onSurface)
-                            Spacer(Modifier.weight(1f))
-                            Box(
-                                Modifier
-                                    .clip(MorpheTheme.shapes.small)
-                                    .background(MorpheTheme.colors.primary)
-                                    .padding(horizontal = 10.dp, vertical = 4.dp),
-                            ) {
-                                Text(stringResource(Res.string.settings_preview_patch), style = MorpheTheme.typography.labelExtraSmall, color = scheme.onPrimary)
-                            }
-                        }
-                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            PreviewLabel(stringResource(Res.string.settings_preview_your_apps))
-                            PreviewApp("YouTube", "20.44.38", cardFills.globalFill)
-                            PreviewApp("Reddit", "2025.45.0", cardFills.globalFill)
-                            if (settings.showMoreAppsCard) {
-                                Box(
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .clip(MorpheTheme.shapes.small)
-                                        .outlineBorder(scheme.outlineVariant, MorpheTheme.shapes.small, enabled = true)
-                                        .padding(vertical = 7.dp),
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    Text("+ ${stringResource(Res.string.settings_preview_more_apps)}", style = MorpheTheme.typography.labelExtraSmall, color = scheme.onSurfaceVariant)
+                    Box(
+                        Modifier
+                            .matchParentSize()
+                            .pointerInput(Unit) {
+                                awaitPointerEventScope {
+                                    while (true) {
+                                        awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
+                                    }
                                 }
-                            }
-                            Spacer(Modifier.height(4.dp))
-                            PreviewLabel(stringResource(Res.string.settings_preview_patches))
-                            PreviewPatch(stringResource(Res.string.settings_preview_patch_ads), true)
-                            PreviewPatch(stringResource(Res.string.settings_preview_patch_branding), false)
-                        }
-                    }
+                            },
+                    )
                 }
             }
         }
@@ -164,56 +145,32 @@ fun SettingsLivePreview(modifier: Modifier = Modifier) {
     }
 }
 
-@Composable
-private fun PreviewLabel(text: String) {
-    Text(
-        text = text,
-        style = MorpheTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-}
+private val PreviewHomeWidth = 900.dp
+private const val PREVIEW_ASPECT = 1.45f
 
-@Composable
-private fun PreviewApp(name: String, version: String, fill: MorpheFill?) {
-    (val title, val subtitle, val isMonochrome) = appCardColors()
-    AppCard(
-        modifier = Modifier.fillMaxWidth().height(44.dp),
-        cornerRadius = MorpheTheme.shapes.smallDp,
-        fill = fill,
-        interactive = false,
-    ) {
-        Row(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            MorpheAppAvatar(
-                name = name,
-                size = MorpheAvatarSize.SMALL,
-                onGradient = !isMonochrome,
-            )
-            Column(Modifier.weight(1f)) {
-                Text(name, style = MorpheTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium), color = title)
-                Text(version, style = MorpheTheme.typography.codeExtraSmall, color = subtitle)
-            }
-        }
-    }
-}
-
-@Composable
-private fun PreviewPatch(name: String, checked: Boolean) {
-    val primary = MorpheTheme.colors.primary
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Box(
-            modifier = Modifier
-                .size(12.dp)
-                .clip(MorpheTheme.shapes.extraSmall)
-                .background(if (checked) primary else Color.Transparent)
-                .outlineBorder(if (checked) primary else MaterialTheme.colorScheme.outline, MorpheTheme.shapes.extraSmall, enabled = true),
-        )
-        Text(name, style = MorpheTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface)
-    }
-}
+private val PreviewApps = listOf(
+    SupportedApp(
+        packageName = "com.google.android.youtube",
+        displayName = "YouTube",
+        supportedVersions = listOf("20.44.38", "20.40.45"),
+        recommendedVersion = "20.44.38",
+        appIconColor = "#FF0033",
+    ),
+    SupportedApp(
+        packageName = "com.google.android.apps.youtube.music",
+        displayName = "YouTube Music",
+        supportedVersions = listOf("8.44.54"),
+        recommendedVersion = "8.44.54",
+        appIconColor = "#FF0000",
+    ),
+    SupportedApp(
+        packageName = "com.reddit.frontpage",
+        displayName = "Reddit",
+        supportedVersions = listOf("2025.45.0"),
+        recommendedVersion = "2025.45.0",
+        appIconColor = "#FF4500",
+    ),
+)
 
 /** An example patch run, drawn from the Advanced settings: what runs, what's kept, where it's saved. */
 @Composable
