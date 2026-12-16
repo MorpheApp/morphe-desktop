@@ -227,7 +227,7 @@ class PatchSelectionViewModel(
                                 val combined = selected +
                                     fresh.filter { it.isEnabled }.map { it.uniqueId }
 
-                                // Do not restore selections for a bundle that has no compatible patches.
+                                // A bundle with no compatible patches restores only its universal picks.
                                 val bundleIncompatible = anyBundleHasCompatible && compatiblePatchCount(patches) == 0
                                 if (bundleIncompatible) {
                                     savedByBundle[bundleId] = combined
@@ -261,7 +261,9 @@ class PatchSelectionViewModel(
                     val initialSelectedByBundle = bundles.associate { bundle ->
                         val isBundleIncompatible = anyBundleHasCompatible && compatiblePatchCount(bundle) == 0
                         val initial = if (isBundleIncompatible) {
-                            defaultsByBundle[bundle.bundleId].orEmpty()
+                            val universalIds = bundle.patches.filter { it.isUniversal }.mapTo(mutableSetOf()) { it.uniqueId }
+                            savedByBundle[bundle.bundleId]?.intersect(universalIds)
+                                ?: defaultsByBundle[bundle.bundleId].orEmpty()
                         } else {
                             savedByBundle[bundle.bundleId] ?: defaultsByBundle[bundle.bundleId].orEmpty()
                         }
