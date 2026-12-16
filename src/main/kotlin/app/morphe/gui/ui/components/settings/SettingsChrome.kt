@@ -332,7 +332,6 @@ private fun SettingsCategoryEntry(
                         ),
                         section = section,
                         active = state.activeSection == section,
-                        changed = state.isChanged(section),
                         problem = health.hasProblem(section),
                         onClick = { state.jumpTo(section) },
                     )
@@ -347,7 +346,6 @@ private fun SettingsChapterLink(
     modifier: Modifier,
     section: SettingsSectionId,
     active: Boolean,
-    changed: Boolean,
     problem: Boolean,
     onClick: () -> Unit,
 ) {
@@ -418,9 +416,8 @@ private fun SettingsChapterLink(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false),
             )
-            when {
-                problem -> StatusDot(MorpheTheme.colors.danger)
-                changed -> StatusDot(primary)
+            if (problem) {
+                StatusDot(MorpheTheme.colors.danger)
             }
         }
     }
