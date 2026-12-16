@@ -147,7 +147,7 @@ internal fun resolveIssuesUrl(source: PatchSource, manifestPageUrl: String? = nu
 
 private val CardPadding = 18.dp
 private val FactInset = 8.dp
-private val DisabledBodyMinHeight = 140.dp
+private val DisabledBodyMinHeight = 76.dp
 private val AppsPopupWidth = 300.dp
 private val AppsPopupInset = 4.dp
 private val AppsPopupGap = 8.dp
@@ -183,11 +183,13 @@ fun SourceCard(
             failed -> danger.copy(alpha = 0.5f)
             on && hovered -> accent.copy(alpha = 0.6f)
             on -> accent.copy(alpha = 0.35f)
-            hovered -> scheme.outlineVariant
-            else -> scheme.outlineVariant.copy(alpha = 0.6f)
+            hovered -> scheme.outlineVariant.copy(alpha = 0.7f)
+            else -> scheme.outlineVariant.copy(alpha = 0.35f)
         }
     )
-    val cardBg = if (on) scheme.surfaceColorAtElevationCompat(2) else scheme.surfaceColorAtElevationCompat(1)
+    val cardBg by animateColorAsState(
+        if (on) scheme.surfaceContainer else scheme.surfaceContainer.copy(alpha = 0.35f)
+    )
     val contentAlpha by animateFloatAsState(if (on) 1f else 0.5f)
 
     Column(
@@ -364,7 +366,7 @@ private fun DisabledBody(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = CardPadding, end = CardPadding, top = 18.dp, bottom = 16.dp)
+            .padding(start = CardPadding, end = CardPadding, top = 12.dp, bottom = 8.dp)
             .heightIn(min = DisabledBodyMinHeight),
         contentAlignment = Alignment.Center,
     ) {
