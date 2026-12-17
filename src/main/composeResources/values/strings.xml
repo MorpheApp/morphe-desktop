@@ -134,7 +134,7 @@
     <string name="adb_error_storage">Not enough storage space on device</string>
     <string name="adb_error_invalid_apk">Invalid APK file</string>
     <string name="adb_error_no_certificates">APK is not signed properly</string>
-    <string name="adb_error_update_incompatible">Incompatible update, signatures don't match. Uninstall the existing app first</string>
+    <string name="adb_error_update_incompatible">Signatures don't match. An old copy may still be installed for another Android user or profile (work profile, Private Space, Secure Folder); remove it from all of them first, e.g. with adb uninstall &lt;package&gt;</string>
     <string name="adb_error_user_restricted">Installation restricted by user settings</string>
     <string name="adb_error_verification_failure">Package verification failed</string>
     <string name="adb_error_generic">Installation failed: %1$s</string>

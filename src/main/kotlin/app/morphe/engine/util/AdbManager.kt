@@ -375,6 +375,9 @@ class AdbManager {
             } else {
                 mutableListOf(adb, "-s", targetDevice.id, "install", "-r")
             }
+            // Install for the primary user only, so patched apps do not spread into work profiles or other users
+            command.add("--user")
+            command.add("0")
             if (allowDowngrade) command.add("-d") // Allow downgrade
             if (withInstaller && !effectiveInstaller.isNullOrBlank()) {
                 command.add("-i") // Record installer source (blocks Play auto-update)
@@ -1354,7 +1357,10 @@ class AdbManager {
                 )
             output.contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE") ->
                 InstallErrorInfo(
-                    "Update is incompatible with currently installed version (INSTALL_FAILED_UPDATE_INCOMPATIBLE)",
+                    "Update is incompatible with currently installed version (INSTALL_FAILED_UPDATE_INCOMPATIBLE). " +
+                        "An old copy may still be installed for another Android user or profile " +
+                        "(work profile, Private Space, Secure Folder); remove it from all of them first, " +
+                        "e.g. with 'adb uninstall <package>'",
                     AdbErrorCode.INSTALL_UPDATE_INCOMPATIBLE,
                 )
             output.contains("INSTALL_FAILED_USER_RESTRICTED") ->
