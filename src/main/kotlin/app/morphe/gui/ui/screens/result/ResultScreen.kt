@@ -181,7 +181,7 @@ fun ResultScreen(
 
     val icon = rememberAppIcon(
         sources = listOfNotNull(file.takeIf { state.apkExists }?.let { AppIconSource.Apk(it) }),
-        packageName = state.app?.packageName,
+        packageName = state.app?.stockPackage ?: state.app?.packageName,
     )
     val iconColor = MorpheTheme.colors.primary
     val phase = state.phase
@@ -452,9 +452,9 @@ private fun AppCard(
         icon = icon,
         subtitle = listOfNotNull(app?.version, size).joinToString(" · "),
         patches = app?.patchCount?.let { count -> listOfNotNull(count.toString(), app.patchSources).joinToString(" · ") },
-        signedWith = app?.let { (val defaultKey, val keyFingerprint) ->
+        signedWith = app?.defaultKey?.let { defaultKey ->
             val key = stringResource(if (defaultKey) Res.string.handoff_key_default else Res.string.handoff_key_custom)
-            listOfNotNull(key, keyFingerprint?.let(::shortFingerprint)).joinToString(" · ")
+            listOfNotNull(key, app.keyFingerprint?.let(::shortFingerprint)).joinToString(" · ")
         },
         fileName = file.name,
         filePath = file.path,
@@ -561,7 +561,7 @@ private fun runLog(state: ResultUiState, appName: String, locale: java.util.Loca
         if (app?.patchCount != null) {
             add(RunLogLine("", stringResource(Res.string.handoff_log_patch), stringResource(Res.string.handoff_log_patches, app.patchCount, app.patchSources.orEmpty()), ok, LogLineState.OK))
         }
-        if (app != null) {
+        if (app?.defaultKey != null) {
             val key = stringResource(if (app.defaultKey) Res.string.handoff_key_default else Res.string.handoff_key_custom)
             add(RunLogLine("", stringResource(Res.string.handoff_log_sign), listOfNotNull(key, app.keyFingerprint?.let(::shortFingerprint)).joinToString(" · "), ok, LogLineState.OK))
         }

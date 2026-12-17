@@ -119,6 +119,8 @@ val appModule = module {
             adbEnabled = params[3],
             adbManager = get(),
             engineConfigRepository = get(),
+            sessionTracker = get(),
+            patchedAppStore = get(),
         )
     }
 }

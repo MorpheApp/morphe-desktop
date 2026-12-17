@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import app.morphe.engine.OriginalApkStore
 import app.morphe.engine.PatchedAppStore
 import app.morphe.engine.apk.ApkInspector
+import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.engine.config.DeleteApkAfterInstall
 import app.morphe.engine.config.EngineConfig
 import app.morphe.engine.config.EngineConfigRepository
@@ -28,6 +29,9 @@ import app.morphe.engine.util.installPatchedApk
 import app.morphe.engine.util.isForeignKeyConflict
 import app.morphe.engine.util.plannedInstallSteps
 import app.morphe.engine.workspace.WorkspaceManager
+import app.morphe.gui.ui.screens.patching.PatchRunReport
+import app.morphe.gui.ui.screens.patching.PatchingSessionSnapshot
+import app.morphe.gui.ui.screens.patching.PatchingSessionTracker
 import app.morphe.gui.util.AppNotifier
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.getUserMessage
@@ -103,7 +107,7 @@ data class ResultApp(
     val sizeBytes: Long,
     val patchCount: Int?,
     val patchSources: String?,
-    val defaultKey: Boolean,
+    val defaultKey: Boolean?,
     val keyFingerprint: String?,
     val originalKept: Boolean,
 )
@@ -187,6 +191,58 @@ data class ResultUiState(
     val apkExists: Boolean get() = apk == ApkFate.PRESENT
 }
 
+private fun pathsMatch(storedPath: String, file: File): Boolean =
+    storedPath == file.path || storedPath == file.absolutePath || File(storedPath).absolutePath == file.absolutePath
+
+internal fun seedResultApp(
+    outputPath: String,
+    cachedRecords: List<PatchedAppRecord>,
+    snapshot: PatchingSessionSnapshot,
+    report: PatchRunReport?,
+    cachedConfig: EngineConfig?,
+): ResultApp? {
+    val file = File(outputPath)
+    val defaultKey = cachedConfig?.let { it.keystorePath == null }
+    val record = cachedRecords.firstOrNull { pathsMatch(it.outputApkPath, file) }
+    if (record != null) {
+        return ResultApp(
+            name = record.displayName,
+            packageName = record.installedPackageName,
+            stockPackage = record.packageName,
+            version = record.apkVersion,
+            sizeBytes = record.outputApkSize.takeIf { it > 0L } ?: 0L,
+            patchCount = record.patchSelectionByBundle.values.sumOf { it.size },
+            patchSources = record.sourcesSnapshot
+                .joinToString(", ") { (val sourceName, val version) -> "$sourceName $version" }
+                .ifBlank { null },
+            defaultKey = defaultKey,
+            keyFingerprint = null,
+            originalKept = false,
+        )
+    }
+    val matchesSnapshot = report != null || snapshot.outputPath?.let { pathsMatch(it, file) } == true
+    val name = snapshot.appName?.takeIf { it.isNotBlank() && matchesSnapshot }
+    val reportState = report?.uiState
+    val pkg = reportState?.packageName?.takeIf { it.isNotBlank() }
+    if (name == null && pkg == null) return null
+    val resolvedPkg = pkg ?: file.nameWithoutExtension
+    val patchSources = reportState?.patchesSourceName?.takeIf { it.isNotBlank() }?.let { source ->
+        listOfNotNull(source, reportState.patchesVersion.takeIf { it.isNotBlank() && it != "?" }).joinToString(" ")
+    }
+    return ResultApp(
+        name = name ?: resolvedPkg,
+        packageName = resolvedPkg,
+        stockPackage = resolvedPkg,
+        version = reportState?.appVersion?.takeIf { it.isNotBlank() && it != "?" },
+        sizeBytes = 0L,
+        patchCount = reportState?.totalPatches?.takeIf { it > 0 },
+        patchSources = patchSources,
+        defaultKey = defaultKey,
+        keyFingerprint = null,
+        originalKept = false,
+    )
+}
+
 /** Puts a freshly patched app on the user's phones and tidies up after it. */
 class ResultViewModel(
     outputPath: String,
@@ -195,8 +251,28 @@ class ResultViewModel(
     adbEnabled: Boolean,
     private val adbManager: AdbManager,
     private val engineConfigRepository: EngineConfigRepository,
+    private val sessionTracker: PatchingSessionTracker,
+    private val patchedAppStore: PatchedAppStore = PatchedAppStore.shared,
 ) : ViewModel() {
-    private val _state = MutableStateFlow(ResultUiState(outputPath, isMount, patchDuration, adbEnabled = adbEnabled))
+    private val _state = MutableStateFlow(
+        run {
+            val cachedConfig = engineConfigRepository.configFlow.value
+            ResultUiState(
+                outputPath = outputPath,
+                isMount = isMount,
+                patchDuration = patchDuration,
+                app = seedResultApp(
+                    outputPath = outputPath,
+                    cachedRecords = patchedAppStore.cachedAll(),
+                    snapshot = sessionTracker.state.value,
+                    report = sessionTracker.reportFor(outputPath),
+                    cachedConfig = cachedConfig,
+                ),
+                config = cachedConfig ?: EngineConfig(),
+                adbEnabled = adbEnabled,
+            )
+        },
+    )
     val state: StateFlow<ResultUiState> = _state.asStateFlow()
 
     private val _notices = Channel<ResultNotice>(Channel.BUFFERED)
@@ -237,16 +313,19 @@ class ResultViewModel(
     private suspend fun load() {
         val outputPath = _state.value.outputPath
         val config = engineConfigRepository.loadConfig()
-        val temp = withContext(Dispatchers.IO) {
-            if (!WorkspaceManager.hasScratchFiles()) return@withContext TempFiles.None
-            val size = WorkspaceManager.getScratchSize()
-            if (config.autoCleanupTempFiles) {
-                WorkspaceManager.clearScratch()
-                Logger.info("Auto-cleaned temp files after successful patching")
-                TempFiles.AutoCleaned(size)
-            } else {
-                TempFiles.Left(size)
+        viewModelScope.launch {
+            val temp = withContext(Dispatchers.IO) {
+                if (!WorkspaceManager.hasScratchFiles()) return@withContext TempFiles.None
+                val size = WorkspaceManager.getScratchSize()
+                if (config.autoCleanupTempFiles) {
+                    WorkspaceManager.clearScratch()
+                    Logger.info("Auto-cleaned temp files after successful patching")
+                    TempFiles.AutoCleaned(size)
+                } else {
+                    TempFiles.Left(size)
+                }
             }
+            _state.update { it.copy(temp = temp) }
         }
         val app = withContext(Dispatchers.IO) { readApp(File(outputPath), config) }
         ourSignatureIds = runCatching { KeystoreService.shared.getKnownSignatureIds() }
@@ -256,7 +335,6 @@ class ResultViewModel(
             it.copy(
                 app = app,
                 config = config,
-                temp = temp,
                 apk = if (File(outputPath).isFile) ApkFate.PRESENT else ApkFate.DELETED_BY_YOU,
             )
         }
@@ -265,11 +343,15 @@ class ResultViewModel(
     }
 
     private suspend fun readApp(file: File, config: EngineConfig): ResultApp {
-        val record = runCatching { PatchedAppStore.shared.getAll() }
+        val record = runCatching { patchedAppStore.getAll() }
             .onFailure { if (it is CancellationException) throw it }
             .getOrDefault(emptyList())
-            .firstOrNull { it.outputApkPath == file.path || it.outputApkPath == file.absolutePath }
-        val inspected = runCatching { ApkInspector.inspect(file) }.getOrNull()
+            .firstOrNull { pathsMatch(it.outputApkPath, file) }
+        val inspected = if (record == null || record.apkVersion.isBlank()) {
+            runCatching { ApkInspector.inspect(file) }.getOrNull()
+        } else {
+            null
+        }
         val signing = config.signingKeyStoreDetails()
         val fingerprint = signing.keyStore.takeIf { it.isFile }?.let { keystore ->
             runCatching {
@@ -278,7 +360,7 @@ class ResultViewModel(
         }
         val packageName = record?.installedPackageName ?: inspected?.packageName ?: file.nameWithoutExtension
         return ResultApp(
-            name = record?.displayName ?: inspected?.applicationLabel ?: file.nameWithoutExtension,
+            name = record?.displayName ?: inspected?.applicationLabel ?: _state.value.app?.name ?: file.nameWithoutExtension,
             packageName = packageName,
             stockPackage = record?.packageName ?: packageName,
             version = record?.apkVersion ?: inspected?.versionName,
