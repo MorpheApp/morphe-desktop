@@ -74,8 +74,6 @@ import app.morphe.gui.util.openInFolder
 import app.morphe.morphe_desktop.generated.resources.*
 import java.io.File
 import kotlin.math.max
-import kotlin.time.Duration.Companion.milliseconds
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -503,22 +501,6 @@ private fun Modifier.animatePlacement(enabled: Boolean): Modifier = composed {
             }
             anim.value - target
         }
-}
-
-private fun Modifier.staggeredEntrance(index: Int, play: Boolean): Modifier = if (!play) this else composed {
-    val progress = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
-        delay((80L + index * 40L).milliseconds)
-        progress.animateTo(1f, spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow))
-    }
-    graphicsLayer {
-        val p = progress.value
-        alpha = p.coerceIn(0f, 1f)
-        translationY = (1f - p) * 10.dp.toPx()
-        val scale = 0.98f + 0.02f * p
-        scaleX = scale
-        scaleY = scale
-    }
 }
 
 @Composable

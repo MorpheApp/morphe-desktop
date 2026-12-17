@@ -113,6 +113,7 @@ object PatchEngine {
     data class Config(
         val inputApk: File,
         val outputApk: File? = null,
+        val outputNameFormat: ApkOutputNaming.Format = ApkOutputNaming.Format(),
         val patchFiles: List<File> = emptyList(),
         val bundleScopes: List<BundleScope> = emptyList(),
         val patches: Set<Patch> = emptySet(),
@@ -195,6 +196,10 @@ object PatchEngine {
                 patchesFile = primaryPatchesFile,
                 baseOutputDir = OriginalApkStore.shared.outputBaseFor(config.inputApk),
                 appDisplayName = displayName,
+                format = config.outputNameFormat.let { format ->
+                    if (config.architecturesToKeep.isEmpty()) format
+                    else format.copy(architectures = config.architecturesToKeep.map { it.arch }.toSet())
+                },
             )
         }
 

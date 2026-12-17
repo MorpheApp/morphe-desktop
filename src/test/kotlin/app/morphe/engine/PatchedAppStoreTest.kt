@@ -136,4 +136,13 @@ class PatchedAppStoreTest {
         assertNull(legacyStore.get("com.legacy")?.formFactor)
         assertEquals("Legacy App", legacyStore.get("com.legacy")?.displayName)
     }
+
+    @Test
+    fun `cachedAll is empty before load and reflects upserts in memory`() = runBlocking {
+        val store = newStore()
+        assertEquals(emptyList(), store.cachedAll())
+
+        store.upsert(record("com.google.android.youtube"))
+        assertEquals(listOf("com.google.android.youtube"), store.cachedAll().map { it.packageName })
+    }
 }

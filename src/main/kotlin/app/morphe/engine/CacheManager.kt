@@ -51,7 +51,6 @@ object CacheManager {
     data class ClearResult(
         val perDirectory: List<DirResult>,
     ) {
-        val bytesFreed: Long get() = perDirectory.sumOf { it.bytesFreed }
         val failedFiles: Int get() = perDirectory.sumOf { it.failedFiles }
         val success: Boolean get() = failedFiles == 0
     }

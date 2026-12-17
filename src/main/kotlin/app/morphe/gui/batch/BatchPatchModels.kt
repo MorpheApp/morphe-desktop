@@ -7,6 +7,7 @@ package app.morphe.gui.batch
 
 import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.engine.model.VersionStatus
+import app.morphe.gui.ui.screens.patching.PatchRunReport
 import app.morphe.gui.ui.screens.patching.PatchingUiState
 import app.morphe.patcher.patch.FormFactor
 import java.io.File
@@ -160,6 +161,7 @@ data class BatchPatchItem(
     val historyRecord: PatchedAppRecord? = null,
     val installOutcome: BatchInstallOutcome? = null,
     val installMessage: String? = null,
+    val report: PatchRunReport? = null,
 ) {
     val id: String get() = target.id
     val packageName: String get() = target.packageName

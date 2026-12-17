@@ -633,6 +633,11 @@ class PatchSelectionViewModel(
         }
     }
 
+    private fun outputNameFormat(keepArches: Set<CpuArchitecture>): ApkOutputNaming.Format {
+        val format = (currentEngineConfig ?: EngineConfig()).outputNameFormat()
+        return if (keepArches.isEmpty()) format else format.copy(architectures = keepArches.map { it.arch }.toSet())
+    }
+
     fun createPatchConfig(continueOnError: Boolean = false): PatchEngine.Config {
         saveCurrentSelection()
         (val bundles, val selectedByBundle, val stripLibsStatus, val isRootMode) = _uiState.value
@@ -643,6 +648,8 @@ class PatchSelectionViewModel(
             ?.patchesFilePath
             ?: actualPatchesFilePath
 
+        val keepArches = stripLibsStatus.architecturesToKeep()
+
         // Resolve output APK file destination.
         val inputFile = File(apkPath)
         val outputFile = ApkOutputNaming.outputApkPath(
@@ -652,12 +659,11 @@ class PatchSelectionViewModel(
                 ?: runBlocking { OriginalApkStore.shared.outputBaseFor(inputFile) },
             appDisplayName = apkName,
             appVersion = apkVersion,
+            format = outputNameFormat(keepArches),
         )
 
         // Flatten selections across bundles for patch engine execution.
         val [selectedPatchNames, disabledPatchNames] = flattenSelection()
-
-        val keepArches = stripLibsStatus.architecturesToKeep()
 
         // Capture selection and source snapshots for history tracking.
         val selectionByBundle = bundles.associate { (val bundleId, val bundleName) ->
@@ -785,6 +791,7 @@ class PatchSelectionViewModel(
             patchesFile = primaryPatchesFile,
             appDisplayName = apkName,
             appVersion = apkVersion,
+            format = outputNameFormat(uiState.value.stripLibsStatus.architecturesToKeep()),
             createOutputDir = false,
         ).name
 
