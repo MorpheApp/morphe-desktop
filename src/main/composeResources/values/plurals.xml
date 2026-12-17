@@ -129,10 +129,6 @@
         <item quantity="one">Installing to %1$s. Keep the device connected</item>
         <item quantity="other">Installing to %1$s. Keep the devices connected</item>
     </plurals>
-    <plurals name="handoff_lede_installed">
-        <item quantity="one">Installed on %1$s and ready to open</item>
-        <item quantity="other">Installed on %1$s and ready to open</item>
-    </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>

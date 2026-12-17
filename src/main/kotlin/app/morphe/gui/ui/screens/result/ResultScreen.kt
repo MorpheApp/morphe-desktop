@@ -350,7 +350,7 @@ private fun Headline(state: ResultUiState, appName: String, simple: Boolean, com
             lede = if (state.isMount && doneNames.size <= 1) {
                 stringResource(Res.string.handoff_lede_mounted, doneNames.firstOrNull().orEmpty())
             } else {
-                pluralStringResource(Res.plurals.handoff_lede_installed, doneNames.size.coerceAtLeast(1), doneNames.joinToString(", "))
+                stringResource(Res.string.handoff_lede_installed, doneNames.joinToString(", "))
             }
             emphasis = doneNames
         }

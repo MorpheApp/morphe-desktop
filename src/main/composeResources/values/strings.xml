@@ -1259,6 +1259,7 @@
     <string name="handoff_headline_not_mounted">%1$s is **patched, not mounted.**</string>
     <string name="handoff_headline_failed">%1$s **failed.**</string>
     <string name="handoff_headline_cancelled">%1$s was **cancelled.**</string>
+    <string name="handoff_lede_installed">Installed on %1$s and ready to open</string>
     <string name="handoff_lede_mounted">Mounted on %1$s over the stock app until reboot</string>
     <string name="handoff_lede_failed">The patched APK is ready, but installation on the device failed</string>
     <string name="handoff_lede_failed_deleted">Installation failed and the APK was deleted. Patch the app again to retry</string>
