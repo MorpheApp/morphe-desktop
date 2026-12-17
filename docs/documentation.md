@@ -643,12 +643,14 @@ This section is for people **building** patches and other developers. Off by def
 
 <h4 id="gui-settings-notifications">Notifications</h4>
 
-Located under **Settings → System → Notifications**, Morphe can send system notifications when background tasks finish while Morphe isn't the focused window (using native OS notifications on macOS/Linux, with a system tray fallback):
+Located under **Settings → System → Notifications**, Morphe can send system notifications when background tasks finish while Morphe isn't the focused window:
 
 - **System notifications** (default On, with a **Send test** button)
 - **Patching finished** (default On) – notify when patching succeeds or fails
 - **Install finished or failed** (default On) – notify when ADB installation finishes or fails
 - **Play a sound** (default Off) – plays the system notification sound
+
+They're always native: Notification Center on macOS, notification banners on Windows, and `notify-send` on Linux (install libnotify if your distro doesn't ship it). If the desktop refuses one, for example because a similar notification was just shown, Morphe logs why instead of showing a fallback popup.
 
 <h4 id="gui-settings-storage">Storage &amp; cache</h4><a id="gui-tools"></a>
 

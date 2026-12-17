@@ -68,9 +68,9 @@ object AppNotifier {
         show(getString(Res.string.notification_test_title), getString(Res.string.notification_test_body))
     }
 
-    private suspend fun show(title: String, body: String) = withContext(Dispatchers.IO) {
+    private suspend fun show(title: String, body: String): Unit = withContext(Dispatchers.IO) {
         val sound = preferences.playSound
-        val sent = runCatching {
+        try {
             when {
                 PlatformDetector.isMac -> run(
                     "osascript", "-e",
@@ -79,13 +79,16 @@ object AppNotifier {
                         if (sound) append(" sound name \"default\"")
                     },
                 )
-                PlatformDetector.isLinux -> run("notify-send", "--app-name=Morphe", title, body).also {
-                    if (it && sound) Toolkit.getDefaultToolkit().beep()
+                PlatformDetector.isLinux -> if (run("notify-send", "--app-name=Morphe", title, body) && sound) {
+                    Toolkit.getDefaultToolkit().beep()
                 }
-                else -> false
+                PlatformDetector.isWindows -> showWithTrayIcon(title, body, sound)
             }
-        }.getOrDefault(false)
-        if (!sent) showWithTrayIcon(title, body, sound)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Logger.warn("Couldn't show a notification: ${e.message}")
+        }
     }
 
     private suspend fun showWithTrayIcon(title: String, body: String, sound: Boolean) {
@@ -111,9 +114,15 @@ object AppNotifier {
 
     private fun run(vararg command: String): Boolean {
         val process = ProcessBuilder(*command).redirectErrorStream(true).start()
-        val finished = process.waitFor(COMMAND_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-        if (!finished) process.destroy()
-        return finished && process.exitValue() == 0
+        if (!process.waitFor(COMMAND_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
+            process.destroy()
+            Logger.warn("Couldn't show a notification: ${command.first()} timed out")
+            return false
+        }
+        if (process.exitValue() == 0) return true
+        val output = process.inputStream.bufferedReader().use { it.readText() }.trim()
+        Logger.warn("Couldn't show a notification: ${command.first()} exited ${process.exitValue()}: $output")
+        return false
     }
 
     private fun String.appleScriptQuoted(): String =
