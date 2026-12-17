@@ -851,9 +851,8 @@
     <string name="settings_motion_follow_system">Follow system</string>
     <string name="settings_motion_full">Full</string>
     <string name="settings_motion_reduced">Reduced</string>
-    <string name="settings_motion_desc_system">Follows your system setting (currently %1$s)</string>
-    <string name="settings_motion_state_full">full motion</string>
-    <string name="settings_motion_state_reduced">reduced motion</string>
+    <string name="settings_motion_desc_system_full">Follows your system setting (currently full motion)</string>
+    <string name="settings_motion_desc_system_reduced">Follows your system setting (currently reduced motion)</string>
     <string name="settings_motion_desc_full">Play all animations regardless of the system setting</string>
     <string name="settings_motion_desc_reduced">Replace motion effects with simple fades</string>
     <string name="settings_language_display_title">Display language</string>

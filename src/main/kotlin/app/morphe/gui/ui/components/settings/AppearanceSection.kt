@@ -242,8 +242,7 @@ internal fun AppearanceSettings(
                 title = stringResource(Res.string.settings_motion_title),
                 description = when (settings.motionPreference) {
                     MotionPreference.SYSTEM -> stringResource(
-                        Res.string.settings_motion_desc_system,
-                        stringResource(if (systemReduced) Res.string.settings_motion_state_reduced else Res.string.settings_motion_state_full),
+                        if (systemReduced) Res.string.settings_motion_desc_system_reduced else Res.string.settings_motion_desc_system_full,
                     )
                     MotionPreference.FULL -> stringResource(Res.string.settings_motion_desc_full)
                     MotionPreference.REDUCED -> stringResource(Res.string.settings_motion_desc_reduced)
