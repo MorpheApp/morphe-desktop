@@ -121,7 +121,10 @@ internal class SettingsSectionInfo(
 
 internal val LocalSettingsSection = staticCompositionLocalOf<SettingsSectionInfo?> { null }
 
-private val WrapControlsBelow = 480.dp
+private val MinInlineMainWidth = 180.dp
+private val RowInlineGap = 16.dp
+private val RowResetGap = 6.dp
+private val RowWrapGap = 10.dp
 
 private const val RULE_ALPHA = 0.55f
 
@@ -568,10 +571,18 @@ fun SettingsRow(
             .alpha(if (active) 1f else 0.5f)
             .padding(horizontal = RowHorizontalPadding, vertical = 14.dp),
     ) {
-        val showReset = changed && hovered && active
-        val resetAlpha by animateFloatAsState(if (showReset) 1f else 0f, MorpheMotion.fastTween(), label = "settingsRowReset")
+        val resetAction = onReset?.takeIf { changed }
+        val resetAlpha by animateFloatAsState(
+            when {
+                resetAction == null -> 0f
+                hovered && active -> 1f
+                else -> RESET_RESTING_ALPHA
+            },
+            MorpheMotion.fastTween(),
+            label = "settingsRowReset",
+        )
         val resetControl: @Composable () -> Unit = {
-            if (onReset != null) {
+            if (resetAction != null) {
                 Box(
                     modifier = Modifier
                         .width(ResetSlotWidth)
@@ -580,19 +591,17 @@ fun SettingsRow(
                             layout(placeable.width, 0) { placeable.place(0, -placeable.height / 2) }
                         },
                 ) {
-                    if (resetAlpha > 0f) {
-                        MorpheTooltip(text = stringResource(Res.string.settings_reset_to_default)) {
-                            MorpheIconButton(
-                                icon = MorpheIcons.Undo,
-                                contentDescription = stringResource(Res.string.settings_reset_to_default),
-                                modifier = Modifier.alpha(resetAlpha),
-                                size = MorpheIconButtonSize.DEFAULT,
-                                variant = MorpheIconButtonVariant.SURFACE,
-                                iconSize = 18.dp,
-                                enabled = showReset,
-                                onClick = onReset,
-                            )
-                        }
+                    MorpheTooltip(text = stringResource(Res.string.settings_reset_to_default)) {
+                        MorpheIconButton(
+                            icon = MorpheIcons.Undo,
+                            contentDescription = stringResource(Res.string.settings_reset_to_default),
+                            modifier = Modifier.alpha(resetAlpha),
+                            size = MorpheIconButtonSize.COMPACT,
+                            variant = MorpheIconButtonVariant.GHOST,
+                            iconSize = 15.dp,
+                            enabled = active,
+                            onClick = resetAction,
+                        )
                     }
                 }
             }
@@ -619,10 +628,10 @@ fun SettingsRow(
             }
         }
 
-        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-            val wrap = maxWidth < WrapControlsBelow
-            if (wrap) {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Layout(
+            modifier = Modifier.fillMaxWidth(),
+            contents = listOf(
+                {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -630,40 +639,90 @@ fun SettingsRow(
                         childMark()
                         leading?.invoke()
                         Box(Modifier.weight(1f)) { body() }
-                        if (trailing == null) resetControl()
                     }
+                },
+                {
                     if (trailing != null) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            trailing()
-                            resetControl()
-                        }
+                            content = trailing,
+                        )
                     }
+                },
+                { resetControl() },
+            ),
+        ) { [mainMeasurables, trailingMeasurables, resetMeasurables], constraints ->
+            val maxWidth = constraints.maxWidth
+            val inlineGap = RowInlineGap.roundToPx()
+            val resetGap = RowResetGap.roundToPx()
+            val wrapGap = RowWrapGap.roundToPx()
+            val minMainWidth = MinInlineMainWidth.roundToPx()
+
+            val resetPlaceable = resetMeasurables.firstOrNull()?.measure(Constraints(maxWidth = maxWidth))
+            val resetWidth = resetPlaceable?.width ?: 0
+            val trailingMeasurable = trailingMeasurables.firstOrNull()
+            val mainMeasurable = mainMeasurables.first()
+
+            if (trailingMeasurable == null) {
+                val mainPlaceable = mainMeasurable.measure(
+                    if (constraints.hasBoundedWidth) Constraints(minWidth = maxWidth, maxWidth = maxWidth)
+                    else Constraints(),
+                )
+                val layoutWidth = if (constraints.hasBoundedWidth) maxWidth else mainPlaceable.width
+                layout(layoutWidth, mainPlaceable.height) {
+                    mainPlaceable.placeRelative(0, 0)
+                    resetPlaceable?.placeRelative(
+                        layoutWidth - resetWidth,
+                        minOf(ResetSlotWidth.roundToPx() / 2, mainPlaceable.height / 2),
+                    )
                 }
             } else {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                ) {
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        childMark()
-                        leading?.invoke()
-                        Box(Modifier.weight(1f)) { body() }
+                val resetExtra = if (resetWidth > 0) resetGap + resetWidth else 0
+                val maxTrailingWidth = if (constraints.hasBoundedWidth) {
+                    (maxWidth - resetExtra).coerceAtLeast(0)
+                } else {
+                    Constraints.Infinity
+                }
+                val trailingPlaceable = trailingMeasurable.measure(Constraints(maxWidth = maxTrailingWidth))
+                val rightClusterWidth = trailingPlaceable.width + resetExtra
+                val inlineMainWidth = maxWidth - rightClusterWidth - inlineGap
+                val wrap = constraints.hasBoundedWidth && inlineMainWidth < minMainWidth
+
+                if (wrap) {
+                    val mainPlaceable = mainMeasurable.measure(Constraints(minWidth = maxWidth, maxWidth = maxWidth))
+                    val trailingY = mainPlaceable.height + wrapGap
+                    layout(maxWidth, trailingY + trailingPlaceable.height) {
+                        mainPlaceable.placeRelative(0, 0)
+                        trailingPlaceable.placeRelative(0, trailingY)
+                        resetPlaceable?.placeRelative(
+                            trailingPlaceable.width + resetGap,
+                            trailingY + trailingPlaceable.height / 2,
+                        )
                     }
-                    if (trailing != null || onReset != null) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            resetControl()
-                            trailing?.invoke(this)
-                        }
+                } else {
+                    val mainConstraints = if (constraints.hasBoundedWidth) {
+                        Constraints(minWidth = inlineMainWidth, maxWidth = inlineMainWidth)
+                    } else {
+                        Constraints()
+                    }
+                    val mainPlaceable = mainMeasurable.measure(mainConstraints)
+                    val rowHeight = maxOf(mainPlaceable.height, trailingPlaceable.height)
+                    val layoutWidth = if (constraints.hasBoundedWidth) {
+                        maxWidth
+                    } else {
+                        mainPlaceable.width + inlineGap + rightClusterWidth
+                    }
+                    layout(layoutWidth, rowHeight) {
+                        mainPlaceable.placeRelative(0, (rowHeight - mainPlaceable.height) / 2)
+                        trailingPlaceable.placeRelative(
+                            layoutWidth - trailingPlaceable.width,
+                            (rowHeight - trailingPlaceable.height) / 2,
+                        )
+                        resetPlaceable?.placeRelative(
+                            layoutWidth - trailingPlaceable.width - resetGap - resetWidth,
+                            rowHeight / 2,
+                        )
                     }
                 }
             }
@@ -788,15 +847,19 @@ fun SettingsSection(
             info = info,
             modifier = tracked,
             subtitle = subtitle,
-            trailing = {
-                if (locked) {
-                    MorpheBadge(
-                        text = stringResource(Res.string.settings_locked_while_patching),
-                        icon = MorpheIcons.Lock,
-                        tone = MorpheBadgeTone.Warning,
-                    )
+            trailing = if (locked || trailing != null) {
+                {
+                    if (locked) {
+                        MorpheBadge(
+                            text = stringResource(Res.string.settings_locked_while_patching),
+                            icon = MorpheIcons.Lock,
+                            tone = MorpheBadgeTone.Warning,
+                        )
+                    }
+                    trailing?.invoke(this)
                 }
-                trailing?.invoke(this)
+            } else {
+                null
             },
             content = content,
         )
@@ -840,7 +903,7 @@ private fun SettingsSectionLayout(
                     { if (visible) SettingsSectionHeader(info, subtitle, split, trailing) },
                     { Column(modifier = Modifier.fillMaxWidth(), content = content) },
                 ),
-            ) { (headerMeasurables, bodyMeasurables), constraints ->
+            ) { [headerMeasurables, bodyMeasurables], constraints ->
                 val width = constraints.maxWidth
                 val labelWidth = if (split) SectionLabelWidth.roundToPx() else width
                 val bodyX = if (split) labelWidth + SectionColumnGap.roundToPx() else 0
@@ -868,42 +931,32 @@ private fun SettingsSectionHeader(
     split: Boolean,
     trailing: (@Composable RowScope.() -> Unit)?,
 ) {
-    val title: @Composable (Modifier) -> Unit = { modifier ->
-        Text(
-            text = info.title,
-            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = modifier,
-        )
-    }
-    val sectionIcon: @Composable (Dp) -> Unit = { size ->
-        if (info.icon != null) {
-            Icon(
-                imageVector = info.icon,
-                contentDescription = null,
-                tint = MorpheTheme.colors.primary,
-                modifier = Modifier.size(size),
-            )
-        }
-    }
     Column(
         modifier = Modifier.semantics { heading() },
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        if (split) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = if (split) Alignment.Top else Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             if (info.icon != null) {
-                sectionIcon(22.dp)
-                Spacer(Modifier.height(6.dp))
+                Icon(
+                    imageVector = info.icon,
+                    contentDescription = null,
+                    tint = MorpheTheme.colors.primary,
+                    modifier = Modifier
+                        .then(if (split) Modifier.padding(top = 2.dp) else Modifier)
+                        .size(18.dp),
+                )
             }
-            title(Modifier)
-        } else {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                sectionIcon(18.dp)
-                title(Modifier.weight(1f))
+            Text(
+                text = info.title,
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f),
+            )
+            if (!split) {
                 trailing?.invoke(this)
             }
         }
@@ -916,7 +969,7 @@ private fun SettingsSectionHeader(
         }
         if (split && trailing != null) {
             Row(
-                modifier = Modifier.padding(top = 8.dp),
+                modifier = Modifier.padding(top = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -926,14 +979,15 @@ private fun SettingsSectionHeader(
     }
 }
 
-private val SplitSectionsAbove = 640.dp
-private val SectionLabelWidth = 200.dp
-private val SectionColumnGap = 32.dp
+private val SplitSectionsAbove = 680.dp
+private val SectionLabelWidth = 176.dp
+private val SectionColumnGap = 24.dp
 private val SectionStackGap = 12.dp
 private val SectionPadding = 24.dp
 private val RowHorizontalPadding = 16.dp
 private val ProblemEdgeWidth = 3.dp
-private val ResetSlotWidth = 36.dp
+private val ResetSlotWidth = 28.dp
+private const val RESET_RESTING_ALPHA = 0.45f
 private const val CARD_BORDER_MIN_CONTRAST = 2.5f
 
 internal fun Color.contrastRatioAgainst(other: Color): Float {

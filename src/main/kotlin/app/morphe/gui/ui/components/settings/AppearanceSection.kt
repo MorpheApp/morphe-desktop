@@ -137,7 +137,6 @@ internal fun AppearanceSettings(
                 title = stringResource(Res.string.settings_appearance_theme_mode),
                 keywords = ThemePreference.entries.map { it.label() } + listOf("light", "dark", "black", "amoled"),
                 changed = current != ThemePreference.SYSTEM,
-                onReset = { settings.setThemePreference(ThemePreference.SYSTEM) },
             ) {
                 ThemeModePicker(
                     selected = current,
@@ -171,7 +170,6 @@ internal fun AppearanceSettings(
                 title = stringResource(Res.string.settings_section_accent_color),
                 keywords = listOf("color", "colour", "swatch", "custom", accentHex),
                 changed = accentArgb != null,
-                onReset = { settings.setCustomAccentColor(null) },
             ) {
                 AccentPicker(settings)
             }

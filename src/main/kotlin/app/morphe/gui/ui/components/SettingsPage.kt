@@ -8,6 +8,8 @@ package app.morphe.gui.ui.components
 import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.flow.drop
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.updateTransition
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
@@ -17,11 +19,9 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -36,13 +36,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.key
+import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -126,6 +129,22 @@ fun SettingsPage(
     val storage = rememberSettingsStorageState()
     val status = rememberSettingsStatus(settings, storage)
     (val appName, val progress) = koinInject<PatchingSessionTracker>().state.collectAsState().value
+    val mainPage = remember {
+        movableContentOf { layout: SettingsLayout, update: AppUpdateCheck?, language: String, lockExpertMode: Boolean ->
+            key(language) {
+                SettingsSubViewContent(
+                    target = SettingsSubView.NONE,
+                    page = page,
+                    layout = layout,
+                    storage = storage,
+                    update = update,
+                    lockExpertMode = lockExpertMode,
+                    onOpen = { subView = it },
+                )
+            }
+        }
+    }
+    var mainPageBuilt by remember { mutableStateOf(subView == SettingsSubView.NONE) }
 
     LaunchedEffect(openChangelogToken) {
         if (openChangelogToken > 0) {
@@ -201,22 +220,40 @@ fun SettingsPage(
                         Box(Modifier.width(1.dp).fillMaxHeight().background(rememberSettingsCardBorderColor().copy(alpha = 0.5f)))
                     }
 
-                    AnimatedContent(
-                        targetState = subView,
+                    val transition = updateTransition(subView, label = "settingsSubView")
+                    val mainPageInTransition =
+                        transition.currentState == SettingsSubView.NONE || transition.targetState == SettingsSubView.NONE
+                    if (mainPageInTransition) SideEffect { mainPageBuilt = true }
+                    transition.AnimatedContent(
                         modifier = Modifier.weight(1f).fillMaxHeight(),
-                        transitionSpec = { Animations.screenEnter togetherWith Animations.screenExit },
-                        label = "settingsSubView",
+                        transitionSpec = {
+                            val exit = if (initialState == SettingsSubView.NONE) {
+                                Animations.screenExit + ExitTransition.KeepUntilTransitionsFinished
+                            } else {
+                                Animations.screenExit
+                            }
+                            Animations.screenEnter togetherWith exit
+                        },
                     ) { target ->
-                        key(currentLanguage) {
-                            SettingsSubViewContent(
-                                target = target,
-                                page = page,
-                                layout = layout,
-                                storage = storage,
-                                update = status.update,
-                                lockExpertMode = showBackHeader,
-                                onOpen = { subView = it },
-                            )
+                        if (target == SettingsSubView.NONE) {
+                            if (mainPageInTransition) mainPage(layout, status.update, currentLanguage, showBackHeader)
+                        } else {
+                            key(currentLanguage) {
+                                SettingsSubViewContent(
+                                    target = target,
+                                    page = page,
+                                    layout = layout,
+                                    storage = storage,
+                                    update = status.update,
+                                    lockExpertMode = showBackHeader,
+                                    onOpen = { subView = it },
+                                )
+                            }
+                        }
+                    }
+                    if (!mainPageInTransition && mainPageBuilt) {
+                        Box(Modifier.layout { _, _ -> layout(0, 0) {} }) {
+                            mainPage(layout, status.update, currentLanguage, showBackHeader)
                         }
                     }
                 }
@@ -412,7 +449,7 @@ private fun SettingsScrollArea(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scroll)
-                .padding(horizontal = layout.contentPadding, vertical = 24.dp),
+                .padding(start = layout.contentPadding, end = layout.contentPadding, top = 24.dp),
             contentAlignment = Alignment.TopStart,
         ) {
             Column(
@@ -421,7 +458,6 @@ private fun SettingsScrollArea(
                     .onPlaced { coordinates -> page?.content = coordinates },
             ) {
                 content()
-                Spacer(Modifier.height(48.dp))
             }
         }
         VerticalScrollbar(

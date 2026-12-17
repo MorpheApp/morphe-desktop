@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
@@ -174,7 +176,6 @@ internal fun AdvancedSettings(
                 title = stringResource(Res.string.settings_file_name_title),
                 keywords = listOf("pattern", "rename", "template") + ApkOutputNaming.Token.entries.map { it.key },
                 changed = config.outputFileNamePattern != ApkOutputNaming.DEFAULT_PATTERN,
-                onReset = { settings.setOutputFileNamePattern(ApkOutputNaming.DEFAULT_PATTERN) },
             ) {
                 FileNamePatternEditor(
                     pattern = config.outputFileNamePattern,
@@ -222,7 +223,6 @@ internal fun AdvancedSettings(
                 title = stringResource(Res.string.settings_signing_keystore_title),
                 keywords = listOf("keystore", "certificate", "alias", "password", "key"),
                 changed = config.keystorePath != null,
-                onReset = settings::resetKeystore,
                 problem = if (SettingsProblem.KEYSTORE_LOCKED in health) stringResource(SettingsProblem.KEYSTORE_LOCKED.messageRes) else null,
             ) {
                 Row(
@@ -422,22 +422,41 @@ private fun FileNamePatternEditor(
                 description = stringResource(Res.string.settings_file_name_desc),
             )
         }
-        SlimTextField(
-            value = draft,
-            onValueChange = { draft = it },
-            placeholder = ApkOutputNaming.DEFAULT_PATTERN,
-            enabled = !locked,
-            isError = unknown.isNotEmpty(),
-            modifier = Modifier.fillMaxWidth(),
-            trailing = {
-                Text(
-                    text = ".${ApkOutputNaming.EXTENSION}",
-                    style = MorpheTheme.typography.codeSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(end = 4.dp),
+        Row(
+            modifier = Modifier.fillMaxWidth().height(MorpheTheme.dimens.controlHeight),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            SlimTextField(
+                value = draft,
+                onValueChange = { draft = it },
+                placeholder = ApkOutputNaming.DEFAULT_PATTERN,
+                enabled = !locked,
+                isError = unknown.isNotEmpty(),
+                modifier = Modifier.weight(1f),
+                trailing = {
+                    Text(
+                        text = ".${ApkOutputNaming.EXTENSION}",
+                        style = MorpheTheme.typography.codeSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(end = 4.dp),
+                    )
+                },
+            )
+            if (draft != ApkOutputNaming.DEFAULT_PATTERN) {
+                MorpheButton(
+                    label = stringResource(Res.string.settings_dialog_reset_button),
+                    onClick = {
+                        draft = ApkOutputNaming.DEFAULT_PATTERN
+                        onChange(ApkOutputNaming.DEFAULT_PATTERN)
+                    },
+                    enabled = !locked,
+                    variant = MorpheButtonVariant.OUTLINED,
+                    size = MorpheButtonSize.DEFAULT,
+                    modifier = Modifier.fillMaxHeight(),
                 )
-            },
-        )
+            }
+        }
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
