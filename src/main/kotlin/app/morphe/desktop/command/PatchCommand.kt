@@ -469,6 +469,7 @@ internal object PatchCommand : Callable<Int> {
             inputApk = apk,
             outputApk = effectiveOutputFile,
             outputNameFormat = savedConfig.outputNameFormat(),
+            explicitOutputApk = outputFilePath != null,
             bundleScopes = bundleScopes,
             exclusiveMode = exclusive,
             forceCompatibility = force,

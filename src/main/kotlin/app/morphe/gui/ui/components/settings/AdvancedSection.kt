@@ -67,7 +67,10 @@ private val TokenLabels: Map<ApkOutputNaming.Token, StringResource> = mapOf(
     ApkOutputNaming.Token.PATCHES to Res.string.settings_file_name_token_patches,
     ApkOutputNaming.Token.PACKAGE to Res.string.settings_file_name_token_package,
     ApkOutputNaming.Token.ARCH to Res.string.settings_file_name_token_arch,
+    ApkOutputNaming.Token.APK_ARCH to Res.string.settings_file_name_token_apk_arch,
+    ApkOutputNaming.Token.VERSION_CODE to Res.string.settings_file_name_token_version_code,
     ApkOutputNaming.Token.DATE to Res.string.settings_file_name_token_date,
+    ApkOutputNaming.Token.TIME to Res.string.settings_file_name_token_time,
 )
 
 /** Example values the file name preview fills the pattern with. */
@@ -78,6 +81,8 @@ internal fun sampleOutputValues(architectures: Set<String>) = ApkOutputNaming.Va
     packageName = "com.google.android.youtube",
     architectures = architectures,
     date = LocalDate.now(),
+    versionCode = 1548391234,
+    apkArchitectures = architectures,
 )
 
 /** Advanced: how apps get patched, saved, signed and installed, plus developer tools. */
@@ -402,8 +407,8 @@ private fun FileNamePatternEditor(
     }
     val locked = LocalSettingsLocked.current
     val example = ApkOutputNaming.fileName(draft.ifBlank { ApkOutputNaming.DEFAULT_PATTERN }, sampleOutputValues(architectures))
-    val unknown = Regex("""\{[a-z]+}""").findAll(draft).map { it.value }
-        .filter { token -> ApkOutputNaming.Token.entries.none { it.key == token } }
+    val unknown = Regex("""\{[A-Za-z]+}""").findAll(draft).map { it.value }
+        .filter { token -> ApkOutputNaming.Token.entries.none { it.matches(token) } }
         .toList()
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

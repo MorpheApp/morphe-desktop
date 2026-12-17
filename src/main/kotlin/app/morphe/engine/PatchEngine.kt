@@ -56,6 +56,7 @@ import kotlinx.serialization.Transient
 import java.io.File
 import java.io.PrintWriter
 import java.io.StringWriter
+import java.time.LocalDateTime
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.util.logging.Handler
@@ -114,6 +115,8 @@ object PatchEngine {
         val inputApk: File,
         val outputApk: File? = null,
         val outputNameFormat: ApkOutputNaming.Format = ApkOutputNaming.Format(),
+        /** When true, [outputApk] is used as given and is not renamed after patching. */
+        val explicitOutputApk: Boolean = false,
         val patchFiles: List<File> = emptyList(),
         val bundleScopes: List<BundleScope> = emptyList(),
         val patches: Set<Patch> = emptySet(),
@@ -669,18 +672,45 @@ object PatchEngine {
                     }
                 }
 
-                finalOutputApk.parentFile?.mkdirs()
+                val finalApk = if (!config.explicitOutputApk) {
+                    val format = config.outputNameFormat.let { format ->
+                        if (config.architecturesToKeep.isEmpty()) format
+                        else format.copy(architectures = config.architecturesToKeep.map { it.arch }.toSet())
+                    }
+                    val displayName = config.appDisplayName
+                        ?: config.historyMetadata?.displayName
+                        ?: ApkOutputNaming.resolveAppDisplayName(rebuiltApk)
+                    val primaryPatchesFile = config.bundleScopes.firstOrNull()?.bundleFile
+                        ?: config.patchFiles.firstOrNull()
+                    val outputBase = if (format.folderPerApp) {
+                        finalOutputApk.parentFile?.parentFile
+                    } else {
+                        finalOutputApk.parentFile
+                    }
+                    ApkOutputNaming.outputApkPath(
+                        inputApk = config.inputApk,
+                        patchesFile = primaryPatchesFile,
+                        baseOutputDir = outputBase ?: OriginalApkStore.shared.outputBaseFor(config.inputApk),
+                        appDisplayName = displayName,
+                        format = format,
+                        inspectedFile = rebuiltApk,
+                        patchDateTime = LocalDateTime.now(),
+                    )
+                } else {
+                    finalOutputApk
+                }
+                finalApk.parentFile?.mkdirs()
                 // A move is a rename on the same drive and falls back to copy and delete across drives
-                Files.move(rebuiltApk.toPath(), finalOutputApk.toPath(), StandardCopyOption.REPLACE_EXISTING)
-                info("Saved to ${finalOutputApk.absolutePath}")
+                Files.move(rebuiltApk.toPath(), finalApk.toPath(), StandardCopyOption.REPLACE_EXISTING)
+                info("Saved to ${finalApk.absolutePath}")
 
                 val isSuccess = !config.failOnError || failedPatches.isEmpty()
 
                 var historyRecord: PatchedAppRecord? = null
                 if (config.recordHistory && isSuccess) {
                     try {
-                        val [sha, size] = FileChecksum.fingerprintOrNull(finalOutputApk.absolutePath)
-                        val manifest = runCatching { ApkInspector.inspect(finalOutputApk) }.getOrNull()
+                        val [sha, size] = FileChecksum.fingerprintOrNull(finalApk.absolutePath)
+                        val manifest = runCatching { ApkInspector.inspect(finalApk) }.getOrNull()
                         val originalPkg = config.historyMetadata?.originalPackageName?.takeIf { it.isNotBlank() } ?: packageName
                         val resolvedFormFactor = config.historyMetadata?.formFactor
                             ?: SupportedAppCatalog.extractFormFactors(allPatchesForLookup)[originalPkg]
@@ -709,9 +739,9 @@ object PatchEngine {
                             apkVersionCode = manifest?.versionCode,
                             formFactor = resolvedFormFactor,
                             inputApkPath = (keptOriginalApk ?: config.inputApk).absolutePath,
-                            outputApkPath = finalOutputApk.absolutePath,
+                            outputApkPath = finalApk.absolutePath,
                             outputApkSha256 = sha,
-                            outputApkSize = if (size > 0L) size else finalOutputApk.length(),
+                            outputApkSize = if (size > 0L) size else finalApk.length(),
                             patchSelectionByBundle = config.historyMetadata?.patchSelectionByBundle ?: emptyMap(),
                             patchOptionValues = config.historyMetadata?.patchOptionValues ?: emptyMap(),
                             sourcesSnapshot = config.historyMetadata?.sourcesSnapshot ?: emptyList(),
@@ -747,7 +777,7 @@ object PatchEngine {
 
                 return@withContext Result(
                     success = isSuccess,
-                    outputPath = finalOutputApk.absolutePath,
+                    outputPath = finalApk.absolutePath,
                     packageName = packageName,
                     packageVersion = packageVersion,
                     isMount = config.mount,
