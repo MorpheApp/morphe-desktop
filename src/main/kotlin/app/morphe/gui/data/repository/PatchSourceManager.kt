@@ -119,6 +119,16 @@ class PatchSourceManager(
         return PatchRepository(remote)
     }
 
+    /** Reloads sources after settings were imported, dropping cached repositories. */
+    suspend fun reloadFromConfig() {
+        repositories.clear()
+        cachedActiveRepo = null
+        cachedActiveSource = null
+        initialize()
+        _sourceVersion.value++
+        Logger.info("Reloaded patch sources from configuration")
+    }
+
     /** Returns cached or newly created [PatchRepository] for [source], or null if local or invalid JSON URL. */
     fun getRepositoryForSource(source: PatchSource): PatchRepository? {
         if (source.type == PatchSourceType.LOCAL) return null

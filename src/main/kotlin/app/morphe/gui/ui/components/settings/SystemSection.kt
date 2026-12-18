@@ -199,6 +199,13 @@ internal fun SystemSettings(
     }
 
     SettingsSection(
+        id = SettingsSectionId.BACKUP,
+        subtitle = stringResource(Res.string.settings_backup_subtitle),
+    ) {
+        BackupSettings(settings = settings)
+    }
+
+    SettingsSection(
         id = SettingsSectionId.ADB,
         subtitle = stringResource(Res.string.settings_adb_subtitle),
     ) {

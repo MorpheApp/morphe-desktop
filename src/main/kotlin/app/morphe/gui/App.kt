@@ -31,9 +31,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import app.morphe.engine.PatchEngine
+import app.morphe.engine.config.EngineConfig
 import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.util.Logger
 import app.morphe.gui.batch.BatchPatchCoordinator
+import app.morphe.gui.data.model.AppConfig
 import app.morphe.gui.data.model.MorpheFill
 import app.morphe.gui.data.repository.ActiveMode
 import app.morphe.gui.data.repository.ConfigRepository
@@ -393,6 +395,38 @@ private fun appContent(
         }
     }
 
+    val onConfigImported: (AppConfig, EngineConfig) -> Unit = { importedConfig, importedEngine ->
+        themePreference = importedConfig.getThemePreference()
+        themeStyle = importedConfig.getThemeStyle()
+        isSimpleMode = importedConfig.useSimpleMode
+        patchSourceManager.setActiveMode(
+            if (importedConfig.useSimpleMode) ActiveMode.SIMPLE else ActiveMode.EXPERT
+        )
+        backgroundTypeState.value = try {
+            BackgroundType.valueOf(importedConfig.backgroundType)
+        } catch (_: Exception) {
+            BackgroundType.CIRCLES
+        }
+        enableParallaxState.value = importedConfig.enableParallax
+        cardFills = importedConfig.cardFills
+        globalCardFill = importedConfig.globalCardFill
+        sharpCornersState.value = importedConfig.useSharpCorners
+        outlinesState.value = importedConfig.useOutlines
+        downloadMissingAppIconsState.value = importedConfig.downloadMissingAppIcons
+        motionPreferenceState.value = importedConfig.motionPreference
+        notificationPreferencesState.value = importedConfig.notifications
+        showMoreAppsCardState.value = importedConfig.showMoreAppsCard
+        appLanguage = importedConfig.language
+        applyLocale(importedConfig.language)
+        autoStartAdb = importedEngine.autoStartAdb
+        if (importedEngine.autoStartAdb) {
+            DeviceMonitor.startMonitoring()
+        } else {
+            scope.launch { DeviceMonitor.stopMonitoringAndKillIfOwned() }
+        }
+        scope.launch { patchSourceManager.reloadFromConfig() }
+    }
+
     val settingsState = rememberSettingsStateHolder(
         configRepository = configRepository,
         engineConfigRepository = engineConfigRepository,
@@ -413,6 +447,7 @@ private fun appContent(
         motionPreferenceState = motionPreferenceState,
         notificationPreferencesState = notificationPreferencesState,
         showMoreAppsCardState = showMoreAppsCardState,
+        onConfigImported = onConfigImported,
     )
     LaunchedEffect(notificationPreferencesState.value) {
         AppNotifier.preferences = notificationPreferencesState.value

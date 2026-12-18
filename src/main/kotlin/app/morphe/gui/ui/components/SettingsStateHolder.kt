@@ -24,10 +24,18 @@ import androidx.compose.runtime.setValue
 import app.morphe.engine.SaveOriginalApk
 import app.morphe.engine.config.EngineConfig
 import app.morphe.engine.config.EngineConfigRepository
+import app.morphe.gui.data.model.AppConfig
 import app.morphe.gui.data.constants.AppConstants
 import app.morphe.gui.data.model.UpdateChannelPreference
 import app.morphe.gui.data.repository.ConfigRepository
+import app.morphe.gui.data.repository.SettingsBackup
 import app.morphe.gui.data.repository.UpdateCheckRepository
+import app.morphe.gui.data.repository.buildSettingsBackup
+import app.morphe.gui.data.repository.mergeEngineSettings
+import app.morphe.gui.data.repository.mergeSettingsBackup
+import app.morphe.gui.data.repository.readSettingsBackupFile
+import app.morphe.gui.data.repository.writeSettingsBackup
+import java.io.File
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeState
 import app.morphe.gui.ui.theme.ThemeStyle
@@ -61,6 +69,7 @@ class SettingsStateHolder(
     private val motionPreferenceState: MutableState<MotionPreference>,
     private val notificationPreferencesState: MutableState<NotificationPreferences>,
     private val showMoreAppsCardState: MutableState<Boolean>,
+    private val onConfigImported: (AppConfig, EngineConfig) -> Unit = { _, _ -> },
 ) {
     var engineConfig by mutableStateOf(EngineConfig())
         internal set
@@ -260,6 +269,31 @@ class SettingsStateHolder(
     fun setKeystoreDetails(path: String?, password: String?, alias: String, entryPassword: String) {
         scope.launch { engineConfigRepository.setKeystoreDetails(path, password, alias, entryPassword) }
     }
+
+    /** Writes the current GUI and engine settings to [file]. */
+    suspend fun exportSettings(file: File, includeAccessTokens: Boolean): Result<Unit> = runCatching {
+        val app = configRepository.loadConfig()
+        val engine = engineConfigRepository.loadConfig()
+        writeSettingsBackup(file, buildSettingsBackup(app, engine, includeAccessTokens))
+    }
+
+    /** Parses a settings backup without applying it. */
+    suspend fun readSettingsBackup(file: File): Result<SettingsBackup> = readSettingsBackupFile(file)
+
+    /** Merges [backup] into the current settings, saves them, and applies them to the running app. */
+    suspend fun importSettings(backup: SettingsBackup): Result<Unit> = runCatching {
+        val currentApp = configRepository.loadConfig()
+        val currentEngine = engineConfigRepository.loadConfig()
+        val app = mergeSettingsBackup(currentApp, backup.app)
+        val engine = mergeEngineSettings(currentEngine, backup.engine)
+        configRepository.saveConfig(app)
+        engineConfigRepository.saveConfig { engine }
+        engineConfig = engine
+        updateChannelPreference = configRepository.getOrInitUpdateChannelPreference(AppConstants.APP_VERSION)
+        updateCheckRepository.clearCache()
+        updateChannelRefreshTick++
+        onConfigImported(app, engine)
+    }
 }
 
 @Composable
@@ -283,6 +317,7 @@ fun rememberSettingsStateHolder(
     motionPreferenceState: MutableState<MotionPreference>,
     notificationPreferencesState: MutableState<NotificationPreferences>,
     showMoreAppsCardState: MutableState<Boolean>,
+    onConfigImported: (AppConfig, EngineConfig) -> Unit = { _, _ -> },
 ): SettingsStateHolder {
     val scope = rememberCoroutineScope()
     val currentLanguageState = rememberUpdatedState(languageProvider())
@@ -292,6 +327,7 @@ fun rememberSettingsStateHolder(
     val currentOnSimpleModeChange by rememberUpdatedState(onSimpleModeChange)
     val currentAdbEnabledState = rememberUpdatedState(adbEnabledProvider())
     val currentOnAdbEnabledChange by rememberUpdatedState(onAdbEnabledChange)
+    val currentOnConfigImported by rememberUpdatedState(onConfigImported)
 
     val holder = remember(
         configRepository,
@@ -319,6 +355,7 @@ fun rememberSettingsStateHolder(
             motionPreferenceState = motionPreferenceState,
             notificationPreferencesState = notificationPreferencesState,
             showMoreAppsCardState = showMoreAppsCardState,
+            onConfigImported = { app, engine -> currentOnConfigImported(app, engine) },
         )
     }
 
