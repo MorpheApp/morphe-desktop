@@ -164,7 +164,7 @@ fun SourceCard(
     isDragging: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val (primary, danger) = MorpheTheme.colors
+    (val primary, val danger) = MorpheTheme.colors
     val shapes = MorpheTheme.shapes
     val scheme = MaterialTheme.colorScheme
     val source = model.source
@@ -421,6 +421,33 @@ private fun Tag(text: String, color: Color? = null) {
 
 
 @Composable
+private fun statusMetaItems(model: SourceCardModel): List<@Composable () -> Unit> {
+    val colors = MorpheTheme.colors
+    val details = model.details
+    val kind = when {
+        model.source.type == PatchSourceType.LOCAL -> Res.string.version_label_local to Channel.LOCAL
+        model.isPullRequest -> Res.string.source_card_pull_request to Channel.PRERELEASE
+        else -> null
+    }
+    return buildList {
+        if (kind != null) add {
+            Text(
+                stringResource(kind.first),
+                style = metaStyle().copy(fontWeight = FontWeight.Medium),
+                color = channelColor(kind.second),
+                maxLines = 1,
+            )
+        }
+        if (details?.isPinned == true) add {
+            MetaItem(stringResource(Res.string.source_card_pinned), MorpheIcons.PushPin, stringResource(Res.string.source_card_pinned_tip))
+        }
+        if (details?.isOffline == true) add {
+            MetaItem(stringResource(Res.string.source_card_cached), MorpheIcons.CloudOff, stringResource(Res.string.source_card_cached_tip), colors.warning)
+        }
+    }
+}
+
+@Composable
 private fun MetaLine(items: List<@Composable () -> Unit>) {
     Row(
         modifier = Modifier.clipToBounds(),
@@ -481,14 +508,7 @@ private fun Facts(
     val fingerprint = model.signingKeyFingerprint?.takeIf { it.isNotBlank() }
     Column(Modifier.padding(start = CardPadding, end = CardPadding, top = 16.dp)) {
         Divider()
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 6.dp)
-                .height(IntrinsicSize.Min),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
+        Row(Modifier.padding(top = 6.dp).offset(x = -FactInset).height(IntrinsicSize.Min)) {
             Fact(
                 label = stringResource(Res.string.source_card_patches),
                 onClick = onOpenPatches?.takeIf { details != null },
@@ -497,11 +517,46 @@ private fun Facts(
             ) {
                 if (details == null) Shimmer() else FactValue(FormatUtils.formatCount(details.patchCount.toLong(), currentLocale()))
             }
-            FactsVerticalDivider()
+            VerticalDivider()
             Fact(
                 label = stringResource(Res.string.source_card_version),
                 onClick = onOpenVersions?.takeIf { details != null && model.source.type != PatchSourceType.LOCAL },
                 trailing = MorpheIcons.KeyboardArrowRight,
+                labelContent = {
+                    val colors = MorpheTheme.colors
+                    if (details?.isPinned == true) {
+                        VersionBadgeIcon(
+                            icon = MorpheIcons.PushPin,
+                            contentDescription = stringResource(Res.string.source_card_pinned),
+                            tooltip = stringResource(Res.string.source_card_pinned),
+                            tint = colors.primary,
+                        )
+                    }
+                    if (model.source.type == PatchSourceType.LOCAL) {
+                        VersionBadgeIcon(
+                            icon = MorpheIcons.Folder,
+                            contentDescription = stringResource(Res.string.version_label_local),
+                            tooltip = stringResource(Res.string.version_label_local),
+                            tint = channelColor(Channel.LOCAL),
+                        )
+                    } else if (model.isPullRequest) {
+                        VersionBadgeIcon(
+                            icon = MorpheIcons.PullRequest,
+                            contentDescription = stringResource(Res.string.source_card_pull_request),
+                            tooltip = stringResource(Res.string.source_card_pull_request),
+                            tint = channelColor(Channel.PRERELEASE),
+                            iconSize = 11.dp,
+                        )
+                    }
+                    if (details?.isOffline == true) {
+                        VersionBadgeIcon(
+                            icon = MorpheIcons.CloudOff,
+                            contentDescription = stringResource(Res.string.source_card_cached),
+                            tooltip = stringResource(Res.string.source_card_cached_tip),
+                            tint = colors.warning,
+                        )
+                    }
+                },
             ) {
                 if (busy && model.version == null) {
                     LoadingIndicator(modifier = Modifier.size(16.dp), color = MorpheTheme.colors.primary)
@@ -510,13 +565,13 @@ private fun Facts(
                 }
             }
             if (fingerprint != null) {
-                FactsVerticalDivider()
+                VerticalDivider()
                 SignedFact(
                     fingerprint = fingerprint,
                     key = model.signingKey,
                 )
             }
-            FactsVerticalDivider()
+            VerticalDivider()
             if (details == null || details.apps.isEmpty()) {
                 Fact(label = stringResource(Res.string.source_card_apps)) {
                     if (details == null) Shimmer() else FactValue("0")
@@ -524,6 +579,32 @@ private fun Facts(
             } else {
                 AppsFact(apps = details.apps)
             }
+        }
+    }
+}
+
+@Composable
+private fun VersionBadgeIcon(
+    icon: ImageVector,
+    contentDescription: String,
+    tooltip: String,
+    tint: Color,
+    iconSize: Dp = 12.5.dp,
+) {
+    MorpheTooltip(text = tooltip) {
+        Box(
+            modifier = Modifier
+                .size(20.dp)
+                .clip(androidx.compose.foundation.shape.CircleShape)
+                .background(tint.copy(alpha = 0.16f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = contentDescription,
+                tint = tint,
+                modifier = Modifier.size(iconSize),
+            )
         }
     }
 }
@@ -577,6 +658,7 @@ private fun Fact(
     tip: String? = null,
     trailing: ImageVector? = null,
     expanded: Boolean = false,
+    labelContent: (@Composable RowScope.() -> Unit)? = null,
     value: @Composable RowScope.() -> Unit,
 ) {
     val colors = MorpheTheme.colors
@@ -602,7 +684,14 @@ private fun Fact(
                 )
                 .padding(horizontal = FactInset, vertical = 6.dp),
         ) {
-            Label(label)
+            Row(
+                modifier = Modifier.height(20.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+            ) {
+                Label(label)
+                labelContent?.invoke(this)
+            }
             Row(
                 modifier = Modifier.padding(top = 4.dp).height(26.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -642,13 +731,10 @@ private fun FactValue(text: String) {
 }
 
 @Composable
-private fun AppsFact(
-    apps: List<SourceApp>,
-    modifier: Modifier = Modifier,
-) {
+private fun AppsFact(apps: List<SourceApp>) {
     var open by remember { mutableStateOf(false) }
     var anchorHeight by remember { mutableStateOf(0) }
-    Box(modifier.onSizeChanged { anchorHeight = it.height }) {
+    Box(Modifier.onSizeChanged { anchorHeight = it.height }) {
         Fact(
             label = stringResource(Res.string.source_card_apps),
             onClick = { open = !open },
@@ -661,7 +747,7 @@ private fun AppsFact(
             MorphePopupSurface(
                 onDismiss = { open = false },
                 offsetY = anchorHeight,
-                alignEnd = true,
+                alignEnd = false,
                 width = AppsPopupWidth,
                 scrollable = false,
             ) {
@@ -813,7 +899,42 @@ private fun ChannelRow(
         )
         if (fixedNote != null) {
             Spacer(Modifier.weight(1f))
-            Text(fixedNote, style = MorpheTheme.typography.bodySmall, color = scheme.onSurfaceVariant.copy(alpha = 0.8f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            val isLocalFile = model.source.type == PatchSourceType.LOCAL &&
+                model.source.filePath?.let { File(it).isDirectory } != true
+            if (isLocalFile) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Text(
+                        text = stringResource(Res.string.version_label_local),
+                        style = MorpheTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
+                        color = channelColor(Channel.LOCAL),
+                        maxLines = 1,
+                    )
+                    Box(
+                        Modifier
+                            .size(3.dp)
+                            .clip(pill())
+                            .background(scheme.outlineVariant)
+                    )
+                    Text(
+                        text = fixedNote,
+                        style = MorpheTheme.typography.bodySmall,
+                        color = scheme.onSurfaceVariant.copy(alpha = 0.8f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            } else {
+                Text(
+                    text = fixedNote,
+                    style = MorpheTheme.typography.bodySmall,
+                    color = scheme.onSurfaceVariant.copy(alpha = 0.8f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         } else {
             MorpheChannelSwitch(
                 preRelease = model.source.usePreRelease,
@@ -847,7 +968,7 @@ private fun Notice(text: String, icon: ImageVector) {
 private fun Footer(model: SourceCardModel, actions: SourceCardActions, enabled: Boolean) {
     val type = model.source.type
     val on = model.source.enabled
-    val (primary, danger) = MorpheTheme.colors
+    (val primary, val danger) = MorpheTheme.colors
     val uriHandler = LocalUriHandler.current
     val repoUrl = remember(model.source.url, model.details?.pageUrl) {
         model.source.url?.let(SourceUrl::parse)?.repositoryUrl
@@ -859,7 +980,7 @@ private fun Footer(model: SourceCardModel, actions: SourceCardActions, enabled: 
     }
     val hasUpdate = on && model.updateVersion != null && !model.isLoading
     val hasAction = type == PatchSourceType.LOCAL || (on && (model.signerChanged || model.error != null)) ||
-            model.isPullRequest || hasUpdate || openRepo != null
+        model.isPullRequest || hasUpdate || openRepo != null
     if (!hasAction) return
     FooterBar(highlighted = on && model.updateVersion != null && !model.isLoading && model.error == null) {
         when {
@@ -892,13 +1013,13 @@ private fun Footer(model: SourceCardModel, actions: SourceCardActions, enabled: 
                 if (openRepo != null) {
                     Box(Modifier.padding(vertical = 12.dp).fillMaxHeight().width(1.dp).background(primary.copy(alpha = 0.22f)))
                     FooterAction(openRepo, enabled) {
-                        FooterLabel("Open repo")
+                        FooterLabel(stringResource(Res.string.source_card_open_repo))
                         FooterIcon(MorpheIcons.OpenInNew)
                     }
                 }
             }
             openRepo != null -> FooterAction(openRepo, enabled, Modifier.weight(1f)) {
-                FooterLabel("Open repo")
+                FooterLabel(stringResource(Res.string.source_card_open_repo))
                 Spacer(Modifier.weight(1f))
                 FooterIcon(MorpheIcons.OpenInNew)
             }
@@ -1026,14 +1147,8 @@ private fun Divider(color: Color? = null) {
 }
 
 @Composable
-private fun FactsVerticalDivider() {
-    Box(
-        Modifier
-            .padding(vertical = 10.dp, horizontal = 4.dp)
-            .fillMaxHeight()
-            .width(1.dp)
-            .background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
-    )
+private fun VerticalDivider() {
+    Box(Modifier.padding(vertical = 10.dp, horizontal = 8.dp).fillMaxHeight().width(1.dp).background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)))
 }
 
 @Composable

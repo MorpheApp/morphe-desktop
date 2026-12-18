@@ -246,7 +246,7 @@ fun SourcesPage(
                                                 if (draggingId != id) return@detectDragGestures
                                                 change.consume()
                                                 pointer += amount
-                                                val target = slots.entries.firstOrNull { (otherId, rect) ->
+                                                val target = slots.entries.firstOrNull { [otherId, rect] ->
                                                     otherId != id && otherId in workingOrder && rect.contains(pointer)
                                                 }?.key ?: return@detectDragGestures
                                                 val from = workingOrder.indexOf(id)

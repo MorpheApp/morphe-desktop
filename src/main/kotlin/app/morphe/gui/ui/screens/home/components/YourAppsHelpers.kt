@@ -131,15 +131,21 @@ internal fun relativeOrShortDate(
     return when {
         minutes < 1 -> {
             val sec = seconds.coerceAtLeast(1)
-            if (compact) "${sec}s ago" else "$sec sec ago"
+            if (compact) {
+                stringResource(Res.string.home_date_seconds_ago, sec)
+            } else {
+                pluralStringResource(Res.plurals.home_seconds_ago, sec, sec)
+            }
         }
-        hours < 1 -> if (compact) "${minutes}m ago" else "$minutes min ago"
-        hours < 24 -> if (compact) {
-            "${hours}h ago"
-        } else if (hours == 1) {
-            "1 hr ago"
+        hours < 1 -> if (compact) {
+            stringResource(Res.string.home_date_minutes_ago, minutes)
         } else {
-            "$hours hrs ago"
+            pluralStringResource(Res.plurals.home_minutes_ago, minutes, minutes)
+        }
+        hours < 24 -> if (compact) {
+            stringResource(Res.string.home_date_hours_ago, hours)
+        } else {
+            pluralStringResource(Res.plurals.home_hours_ago, hours, hours)
         }
         days == 1 -> stringResource(if (capitalized) Res.string.changelog_date_yesterday else Res.string.home_date_yesterday)
         days < 7 -> if (compact) {

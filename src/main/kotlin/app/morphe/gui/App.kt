@@ -243,7 +243,7 @@ private fun appContent(
     val batchState by batchPatchCoordinator.state.collectAsState()
     val scope = rememberCoroutineScope()
     val enableParallaxState = remember { mutableStateOf(true) }
-    val (parallaxState, parallaxMod) = rememberParallaxState(
+    val [parallaxState, parallaxMod] = rememberParallaxState(
         enableParallax = enableParallaxState.value,
         coroutineScope = scope
     )
