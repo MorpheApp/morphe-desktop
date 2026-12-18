@@ -521,6 +521,7 @@ private fun Facts(
             Fact(
                 label = stringResource(Res.string.source_card_version),
                 onClick = onOpenVersions?.takeIf { details != null && model.source.type != PatchSourceType.LOCAL },
+                tip = stringResource(Res.string.source_card_browse_versions_tip),
                 trailing = MorpheIcons.KeyboardArrowRight,
                 labelContent = {
                     val colors = MorpheTheme.colors
@@ -738,6 +739,7 @@ private fun AppsFact(apps: List<SourceApp>) {
         Fact(
             label = stringResource(Res.string.source_card_apps),
             onClick = { open = !open },
+            tip = stringResource(Res.string.source_card_browse_apps_tip),
             trailing = MorpheIcons.KeyboardArrowDown,
             expanded = open,
         ) {

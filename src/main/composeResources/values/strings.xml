@@ -665,7 +665,9 @@
     <string name="source_card_cached">Cached</string>
     <string name="source_card_cached_tip">Could not reach this source. Using the downloaded copy</string>
     <string name="source_card_patches">Patches</string>
-    <string name="source_card_browse_patches_tip">Browse patches</string>
+    <string name="source_card_browse_patches_tip">Browse all patches</string>
+    <string name="source_card_browse_versions_tip">Browse all versions</string>
+    <string name="source_card_browse_apps_tip">Browse all apps</string>
     <string name="source_card_size">Size</string>
     <string name="source_card_apps">Apps</string>
     <string name="source_card_search_apps">Search %1$d apps</string>
