@@ -892,7 +892,6 @@
     <string name="settings_file_name_token_patches">Patches version</string>
     <string name="settings_file_name_token_package">Package name</string>
     <string name="settings_file_name_token_arch">Kept architectures</string>
-    <string name="settings_file_name_token_apk_arch">APK architectures</string>
     <string name="settings_file_name_token_version_code">Version code</string>
     <string name="settings_file_name_token_date">Patch date</string>
     <string name="settings_file_name_token_time">Patch time</string>

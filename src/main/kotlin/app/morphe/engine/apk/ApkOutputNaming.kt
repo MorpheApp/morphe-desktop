@@ -82,18 +82,15 @@ object ApkOutputNaming {
         val architectures: Set<String> = emptySet(),
     )
 
-    enum class Token(val key: String, val legacyKeys: List<String> = emptyList()) {
+    enum class Token(val key: String) {
         APP("{app}"),
         VERSION("{version}"),
         PATCHES("{patches}"),
         PACKAGE("{package}"),
         ARCH("{arch}"),
-        APK_ARCH("{apkArch}"),
         VERSION_CODE("{apkVerCode}"),
-        DATE("{patchDate}", listOf("{date}")),
-        TIME("{patchTime}", listOf("{time}"));
-
-        fun matches(token: String): Boolean = token == key || token in legacyKeys
+        DATE("{date}"),
+        TIME("{time}");
     }
 
     const val DEFAULT_PATTERN = "{app}-{version}-patches-{patches}"
@@ -114,8 +111,13 @@ object ApkOutputNaming {
         val date: LocalDate = LocalDate.now(),
         val time: LocalTime = LocalTime.now(),
         val versionCode: Int? = null,
-        val apkArchitectures: Set<String> = architectures,
     )
+
+    /** Tokens in [pattern] that don't match a known [Token]. */
+    fun unknownTokens(pattern: String): List<String> =
+        tokenRegex.findAll(pattern).map { it.value }
+            .filter { token -> Token.entries.none { it.key == token } }
+            .toList()
 
     /**
      * Fills [pattern] with [values]. A token without a value takes the literal text before it along
@@ -153,16 +155,15 @@ object ApkOutputNaming {
         return name.ifBlank { sanitizeForFilename(values.app) }
     }
 
-    private fun tokenValue(token: String, values: Values): String? = when {
-        token == Token.APP.key || token in Token.APP.legacyKeys -> values.app
-        token == Token.VERSION.key || token in Token.VERSION.legacyKeys -> values.version.orEmpty()
-        token == Token.PATCHES.key || token in Token.PATCHES.legacyKeys -> values.patches.orEmpty()
-        token == Token.PACKAGE.key || token in Token.PACKAGE.legacyKeys -> values.packageName.orEmpty()
-        token == Token.ARCH.key || token in Token.ARCH.legacyKeys -> values.architectures.sorted().joinToString("+")
-        token == Token.APK_ARCH.key || token in Token.APK_ARCH.legacyKeys -> values.apkArchitectures.sorted().joinToString("+")
-        token == Token.VERSION_CODE.key || token in Token.VERSION_CODE.legacyKeys -> values.versionCode?.toString().orEmpty()
-        token == Token.DATE.key || token in Token.DATE.legacyKeys -> values.date.format(dateFormat)
-        token == Token.TIME.key || token in Token.TIME.legacyKeys -> values.time.format(timeFormat)
+    private fun tokenValue(token: String, values: Values): String? = when (token) {
+        Token.APP.key -> values.app
+        Token.VERSION.key -> values.version.orEmpty()
+        Token.PATCHES.key -> values.patches.orEmpty()
+        Token.PACKAGE.key -> values.packageName.orEmpty()
+        Token.ARCH.key -> values.architectures.sorted().joinToString("+")
+        Token.VERSION_CODE.key -> values.versionCode?.toString().orEmpty()
+        Token.DATE.key -> values.date.format(dateFormat)
+        Token.TIME.key -> values.time.format(timeFormat)
         else -> null
     }
 
@@ -190,14 +191,16 @@ object ApkOutputNaming {
             ?: File("").absoluteFile
         val outputDir = if (format.folderPerApp) File(base, appFolderName) else base
         if (createOutputDir) outputDir.mkdirs()
-        val inspected = ApkInspector.inspect(inspectedFile)
+        val sourceInspected = ApkInspector.inspect(inputApk)
+        val patchedInspected = if (inspectedFile == inputApk) sourceInspected else ApkInspector.inspect(inspectedFile)
         val version = sanitizeForFilename(
             appVersion?.takeIf { it.isUsableVersion() }
-                ?: inspected?.versionName?.takeIf { it.isNotBlank() }
+                ?: sourceInspected?.versionName?.takeIf { it.isNotBlank() }
+                ?: patchedInspected?.versionName?.takeIf { it.isNotBlank() }
                 ?: extractApkVersionFromFilename(inputApk.name)
                 ?: "patched"
         )
-        val patchesVersion = patchesFile?.let { PatchBundleManifest.of(it)?.version }
+        val patchesVersion = patchesFile?.let { runCatching { PatchBundleManifest.of(it)?.version }.getOrNull() }
             ?: patchesFile?.name?.let { extractPatchesVersion(it) }
         val name = fileName(
             pattern = format.pattern,
@@ -205,12 +208,11 @@ object ApkOutputNaming {
                 app = appFolderName,
                 version = version,
                 patches = patchesVersion,
-                packageName = inspected?.packageName,
-                architectures = format.architectures,
+                packageName = sourceInspected?.packageName ?: patchedInspected?.packageName,
+                architectures = format.architectures.ifEmpty { patchedInspected?.architectures.orEmpty() },
                 date = patchDateTime.toLocalDate(),
                 time = patchDateTime.toLocalTime(),
-                versionCode = inspected?.versionCode,
-                apkArchitectures = inspected?.architectures.orEmpty(),
+                versionCode = patchedInspected?.versionCode,
             ),
         )
         return File(outputDir, "$name.$EXTENSION")

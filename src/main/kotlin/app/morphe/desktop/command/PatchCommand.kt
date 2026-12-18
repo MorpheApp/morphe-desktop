@@ -15,7 +15,6 @@ import app.morphe.engine.PatchEngine.Config.Companion.DEFAULT_SIGNER_NAME
 import app.morphe.engine.SaveOriginalApk
 import app.morphe.engine.UpdateChecker
 import app.morphe.engine.apk.ApkInspector
-import app.morphe.engine.apk.ApkOutputNaming
 import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.options.parseCliOptionValue
 import app.morphe.engine.patches.PatchResolver
@@ -447,29 +446,24 @@ internal object PatchCommand : Callable<Int> {
             KeystoreService.shared.resolveSigningDetails(cliKeystoreDetails)
         }
 
-        val effectiveOutputFile = outputFilePath ?: savedConfig.resolvedDefaultOutputDirectory()?.let { defaultDir ->
-            ApkOutputNaming.outputApkPath(
-                inputApk = apk,
-                patchesFile = bundleScopes.firstOrNull()?.bundleFile,
-                baseOutputDir = defaultDir,
-                format = savedConfig.outputNameFormat(),
-            )
+        val apkArchitectures = ApkInspector.extractArchitectures(apk)
+        val requestedArchitectures = keepArchitectures.ifEmpty {
+            savedConfig.keepArchitectures.mapNotNullTo(mutableSetOf()) { CpuArchitecture.valueOfOrNull(it) }
         }
-
-        val effectiveArchitectures = keepArchitectures.ifEmpty {
-            val saved = savedConfig.keepArchitectures
-            if (ApkInspector.extractArchitectures(apk).none { it in saved }) {
-                emptySet()
-            } else {
-                saved.mapNotNull { CpuArchitecture.valueOfOrNull(it) }.toSet()
-            }
+        val keptArchitectures = requestedArchitectures.filterTo(mutableSetOf()) { it.arch in apkArchitectures }
+        val effectiveArchitectures = if (
+            keptArchitectures.isEmpty() || keptArchitectures.size == apkArchitectures.size
+        ) {
+            emptySet()
+        } else {
+            keptArchitectures
         }
 
         val engineConfig = PatchEngine.Config(
             inputApk = apk,
-            outputApk = effectiveOutputFile,
+            outputApk = outputFilePath,
+            outputBaseDir = savedConfig.resolvedDefaultOutputDirectory(),
             outputNameFormat = savedConfig.outputNameFormat(),
-            explicitOutputApk = outputFilePath != null,
             bundleScopes = bundleScopes,
             exclusiveMode = exclusive,
             forceCompatibility = force,
