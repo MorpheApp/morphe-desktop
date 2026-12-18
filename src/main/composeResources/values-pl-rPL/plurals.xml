@@ -42,6 +42,18 @@
         <item quantity="many">%1$d modyfikacji</item>
         <item quantity="other">%1$d modyfikacji</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d problem wymaga uwagi</item>
+        <item quantity="few">%1$d problemy wymagają uwagi</item>
+        <item quantity="many">%1$d problemów wymaga uwagi</item>
+        <item quantity="other">%1$d problemów wymaga uwagi</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d ustawienie pasuje do "%2$s"</item>
+        <item quantity="few">%1$d ustawienia pasują do "%2$s"</item>
+        <item quantity="many">%1$d ustawień pasuje do "%2$s"</item>
+        <item quantity="other">%1$d ustawień pasuje do "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d karta to nadpisuje</item>
         <item quantity="few">%1$d karty to nadpisują</item>
@@ -59,6 +71,12 @@
         <item quantity="few">%1$d rdzenie</item>
         <item quantity="many">%1$d rdzeni</item>
         <item quantity="other">%1$d rdzeni</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d ostrzeżenie</item>
+        <item quantity="few">%1$d ostrzeżenia</item>
+        <item quantity="many">%1$d ostrzeżeń</item>
+        <item quantity="other">%1$d ostrzeżeń</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d zmiana</item>
@@ -95,12 +113,6 @@
         <item quantity="few">%1$s (%2$d pliki)</item>
         <item quantity="many">%1$s (%2$d plików)</item>
         <item quantity="other">%1$s (%2$d plików)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Łącznie: %1$s (%2$d plik)</item>
-        <item quantity="few">Łącznie: %1$s (%2$d pliki)</item>
-        <item quantity="many">Łącznie: %1$s (%2$d plików)</item>
-        <item quantity="other">Łącznie: %1$s (%2$d plików)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d wydanie nowsze niż</item>
@@ -149,6 +161,37 @@
         <item quantity="few">Zaznaczono %1$d</item>
         <item quantity="many">Zaznaczono %1$d</item>
         <item quantity="other">Zaznaczono %1$d</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d urządzenie</item>
+        <item quantity="few">%1$d urządzenia</item>
+        <item quantity="many">%1$d urządzeń</item>
+        <item quantity="other">%1$d urządzeń</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">Aplikacja %1$s jest **na %2$d z %3$d urządzenia.**</item>
+        <item quantity="few">Aplikacja %1$s jest **na %2$d z %3$d urządzeń.**</item>
+        <item quantity="many">Aplikacja %1$s jest **na %2$d z %3$d urządzeń.**</item>
+        <item quantity="other">Aplikacja %1$s jest **na %2$d z %3$d urządzeń.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Gotowe do zainstalowania na Twoim urządzeniu</item>
+        <item quantity="few">Gotowe do zainstalowania na Twoich urządzeniach</item>
+        <item quantity="many">Gotowe do zainstalowania na Twoich urządzeniach</item>
+        <item quantity="other">Gotowe do zainstalowania na Twoich urządzeniach</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Gotowe do instalacji na Twoim urządzeniu. Aplikacja %1$s na %2$s zostanie zaktualizowana z zachowaniem danych</item>
+        <item quantity="few">Gotowe do instalacji na Twoim urządzeniu. Aplikacja %1$s na %2$s zostanie zaktualizowana z zachowaniem danych</item>
+        <item quantity="many">Gotowe do instalacji na Twoich urządzeniach. Aplikacja %1$s na %2$s zostanie zaktualizowana z zachowaniem danych</item>
+        <item quantity="other">Gotowe do instalacji na Twoich urządzeniach. Aplikacja %1$s na %2$s zostanie zaktualizowana z zachowaniem danych</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Instalowanie na %1$s. Nie odłączaj urządzenia</item>
+        <item quantity="few">Instalowanie na %1$s. Nie odłączaj urządzeń</item>
+        <item quantity="many">Instalowanie na %1$s. Nie odłączaj urządzeń</item>
+        <item quantity="other">Instalowanie na %1$s. Nie odłączaj urządzeń</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

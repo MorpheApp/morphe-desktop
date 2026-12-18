@@ -28,6 +28,14 @@
         <item quantity="one">%1$d টি প্যাচ</item>
         <item quantity="other">%1$d টি প্যাচ</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d টি সমস্যা মনোযোগ প্রয়োজন</item>
+        <item quantity="other">%1$d টি সমস্যা মনোযোগ প্রয়োজন</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d টি সেটিংস "%2$s" এর সাথে মেলে</item>
+        <item quantity="other">%1$d টি সেটিংস "%2$s" এর সাথে মেলে</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d কার্ড এটি ওভাররাইড করে</item>
         <item quantity="other">%1$d কার্ড এটি ওভাররাইড করে</item>
@@ -39,6 +47,10 @@
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="one">%1$dটি কোর</item>
         <item quantity="other">%1$dটি কোর</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d টি সতর্কবার্তা</item>
+        <item quantity="other">%1$d টি সতর্কবার্তা</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d টি পরিবর্তন</item>
@@ -63,10 +75,6 @@
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$dটি ফাইল)</item>
         <item quantity="other">%1$s (%2$dটি ফাইল)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">মোট: %1$s (%2$dটি ফাইল)</item>
-        <item quantity="other">মোট: %1$s (%2$dটি ফাইল)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d টি রিলিজ এর চেয়ে নতুন</item>
@@ -99,6 +107,27 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d টি নির্বাচন করা হয়েছে</item>
         <item quantity="other">%1$d টি নির্বাচন করা হয়েছে</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d টি ডিভাইস</item>
+        <item quantity="other">%1$d টি ডিভাইস</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s **%3$d টি ডিভাইসের মধ্যে %2$d নম্বরে আছে।**</item>
+        <item quantity="other">%1$s **%3$d টি ডিভাইসের মধ্যে %2$d নম্বরে আছে।**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">আপনার ডিভাইসে ইনস্টল করার জন্য প্রস্তুত</item>
+        <item quantity="other">আপনার ডিভাইসগুলোতে ইনস্টল করার জন্য প্রস্তুত</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">আপনার ডিভাইসে ইনস্টল করার জন্য প্রস্তুত। %2$s-এ %1$s আপডেট করা হবে এবং অ্যাপ ডেটা সংরক্ষিত থাকবে</item>
+        <item quantity="other">আপনার ডিভাইসগুলোতে ইনস্টল করার জন্য প্রস্তুত। %2$s-এ %1$s আপডেট করা হবে এবং অ্যাপ ডেটা সংরক্ষিত থাকবে</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">%1$s-এ ইনস্টল করা হচ্ছে। ডিভাইসটি সংযুক্ত রাখুন</item>
+        <item quantity="other">%1$s-এ ইনস্টল করা হচ্ছে। ডিভাইসগুলো সংযুক্ত রাখুন</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

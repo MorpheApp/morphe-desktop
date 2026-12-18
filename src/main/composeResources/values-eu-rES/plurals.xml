@@ -28,6 +28,14 @@
         <item quantity="one">%1$d patch</item>
         <item quantity="other">%1$d patch</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d arau behar du arreta</item>
+        <item quantity="other">%1$d arau behar dute arreta</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d konfigurazioak "%2$s" bat egiten du</item>
+        <item quantity="other">%1$d konfigurazioak "%2$s" bat egiten dute</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d txak overriding egiten dio honi</item>
         <item quantity="other">%1$d txak overriding egiten die honi</item>
@@ -39,6 +47,10 @@
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="one">%1$d nukleo</item>
         <item quantity="other">%1$d nukleo</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d ohartupen</item>
+        <item quantity="other">%1$d ohartupen</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d aldaketa</item>
@@ -63,10 +75,6 @@
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d fitxategi)</item>
         <item quantity="other">%1$s (%2$d fitxategi)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Guztira: %1$s (%2$d fitxategi)</item>
-        <item quantity="other">Guztira: %1$s (%2$d fitxategi)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d bertsio berriago</item>
@@ -99,6 +107,27 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d hautatuta</item>
         <item quantity="other">%1$d hautatuta</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d gailu</item>
+        <item quantity="other">%1$d gailu</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s **%3$d gailutik %2$denean dago.**</item>
+        <item quantity="other">%1$s **%3$d gailutik %2$denean dago.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Zure gailuan instalatzeko prest</item>
+        <item quantity="other">Zure gailuetan instalatzeko prest</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Zure gailuan instalatzeko prest. %2$s-ko %1$s eguneratuko da lekuan eta aplikazioaren datuak gordetuko ditu</item>
+        <item quantity="other">Zure gailuetan instalatzeko prest. %2$s-ko %1$s eguneratuko da lekuan eta aplikazioaren datuak gordetuko ditu</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">%1$s-en instalatzen ari da. Mantendu gailua konektatuta</item>
+        <item quantity="other">%1$s-en instalatzen ari da. Mantendu gailuak konektatuta</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

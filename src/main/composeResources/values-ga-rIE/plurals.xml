@@ -49,6 +49,20 @@
         <item quantity="many">%1$d paistí</item>
         <item quantity="other">%1$d paistí</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">Teastaíonn aird ar %1$d fhadhb</item>
+        <item quantity="two">Teastaíonn aird ar %1$d fhadhb</item>
+        <item quantity="few">Teastaíonn aird ar %1$d fhadhb</item>
+        <item quantity="many">Teastaíonn aird ar %1$d fhadhb</item>
+        <item quantity="other">Teastaíonn aird ar %1$d fhadhb</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">Meaitseálann %1$d socrú le "%2$s"</item>
+        <item quantity="two">Meaitseálann %1$d socrú le "%2$s"</item>
+        <item quantity="few">Meaitseálann %1$d socrú le "%2$s"</item>
+        <item quantity="many">Meaitseálann %1$d socrú le "%2$s"</item>
+        <item quantity="other">Meaitseálann %1$d socrú le "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">Sáraíonn %1$d chárta é seo</item>
         <item quantity="two">Sáraíonn %1$d chárta é seo</item>
@@ -69,6 +83,13 @@
         <item quantity="few">%1$d cóir</item>
         <item quantity="many">%1$d cóir</item>
         <item quantity="other">%1$d cóir</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d rabhadh</item>
+        <item quantity="two">%1$d rabhaidh</item>
+        <item quantity="few">%1$d rabhaidh</item>
+        <item quantity="many">%1$d rabhaidh</item>
+        <item quantity="other">%1$d rabhaidh</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d athrú</item>
@@ -111,13 +132,6 @@
         <item quantity="few">%1$s (%2$d comhad)</item>
         <item quantity="many">%1$s (%2$d comhad)</item>
         <item quantity="other">%1$s (%2$d comhad)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Iomlán: %1$s (%2$d comhad)</item>
-        <item quantity="two">Iomlán: %1$s (%2$d comhad)</item>
-        <item quantity="few">Iomlán: %1$s (%2$d comhad)</item>
-        <item quantity="many">Iomlán: %1$s (%2$d comhad)</item>
-        <item quantity="other">Iomlán: %1$s (%2$d comhad)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d eagrán níos nuaí ná</item>
@@ -174,6 +188,42 @@
         <item quantity="few">%1$d roghnaithe</item>
         <item quantity="many">%1$d roghnaithe</item>
         <item quantity="other">%1$d roghnaithe</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d gléas</item>
+        <item quantity="two">%1$d gléas</item>
+        <item quantity="few">%1$d gléas</item>
+        <item quantity="many">%1$d gléas</item>
+        <item quantity="other">%1$d gléas</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">Tá %1$s ar **%2$d as %3$d gléas.**</item>
+        <item quantity="two">Tá %1$s ar **%2$d as %3$d gléas.**</item>
+        <item quantity="few">Tá %1$s ar **%2$d as %3$d gléas.**</item>
+        <item quantity="many">Tá %1$s ar **%2$d as %3$d gléas.**</item>
+        <item quantity="other">Tá %1$s ar **%2$d as %3$d gléas.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Réidh le suiteáil ar do ghléas</item>
+        <item quantity="two">Réidh le suiteáil ar do ghléasanna</item>
+        <item quantity="few">Réidh le suiteáil ar do ghléasanna</item>
+        <item quantity="many">Réidh le suiteáil ar do ghléasanna</item>
+        <item quantity="other">Réidh le suiteáil ar do ghléasanna</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Réidh le suiteáil ar do ghléas. Déanfar %1$s ar %2$s a nuashonrú ina áit féin, agus coimeádfar sonraí an aip.</item>
+        <item quantity="two">Réidh le suiteáil ar do ghléasanna. Déanfar nuashonrú ar %1$s ar %2$s ina áit féin, agus coimeádfar sonraí an aip.</item>
+        <item quantity="few">Réidh le suiteáil ar do ghléasanna. Déanfar nuashonrú ar %1$s ar %2$s ina áit féin, agus coimeádfar sonraí an aip.</item>
+        <item quantity="many">Réidh le suiteáil ar do ghléasanna. Déanfar nuashonrú ar %1$s ar %2$s ina áit féin, agus coimeádfar sonraí an aip.</item>
+        <item quantity="other">Réidh le suiteáil ar do ghléasanna. Déanfar nuashonrú ar %1$s ar %2$s ina áit féin, agus coimeádfar sonraí an aip.</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Á shuiteáil ar %1$s. Coinnigh an gléas ceangailte</item>
+        <item quantity="two">Á shuiteáil ar %1$s. Coinnigh na gléasanna ceangailte</item>
+        <item quantity="few">Á shuiteáil ar %1$s. Coinnigh na gléasanna ceangailte</item>
+        <item quantity="many">Á shuiteáil ar %1$s. Coinnigh na gléasanna ceangailte</item>
+        <item quantity="other">Á shuiteáil ar %1$s. Coinnigh na gléasanna ceangailte</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

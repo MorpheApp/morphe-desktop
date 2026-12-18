@@ -33,6 +33,7 @@
     <string name="home_update_success_subtitle">ប្រភពរបស់អ្នកទាន់សម័យហើយ</string>
     <!-- Licenses Dialog -->
     <!-- Settings -->
+    <string name="settings_footer_key_custom">ផ្ទាល់ខ្លួន</string>
     <!-- Settings - Appearance -->
     <!-- Settings - Advanced -->
     <!-- Settings - System -->
@@ -48,4 +49,6 @@
     <string name="nav_settings">ការកំណត់</string>
     <!-- Settings - Search & Inline Views -->
     <!-- More apps card & community patches -->
+    <!-- Result screen: handoff -->
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
 </resources>

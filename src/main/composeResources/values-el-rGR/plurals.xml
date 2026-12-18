@@ -28,6 +28,14 @@
         <item quantity="one">%1$d τροποποίηση</item>
         <item quantity="other">%1$d τροποποιήσεις</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d πρόβλημα χρειάζεται προσοχή</item>
+        <item quantity="other">%1$d προβλήματα χρειάζονται προσοχή</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d ρύθμιση ταιριάζει με το "%2$s"</item>
+        <item quantity="other">%1$d ρυθμίσεις ταιριάζουν με το "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d κάρτα το παρακάμπτει</item>
         <item quantity="other">%1$d κάρτες το παρακάμπτουν</item>
@@ -39,6 +47,10 @@
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="one">%1$d πυρήνας</item>
         <item quantity="other">%1$d πυρήνες</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d προειδοποίηση</item>
+        <item quantity="other">%1$d προειδοποιήσεις</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d αλλαγή</item>
@@ -63,10 +75,6 @@
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d αρχείο)</item>
         <item quantity="other">%1$s (%2$d αρχεία)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Σύνολο: %1$s (%2$d αρχείο)</item>
-        <item quantity="other">Σύνολο: %1$s (%2$d αρχεία)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d έκδοση νεότερη από</item>
@@ -99,6 +107,27 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d επιλεγμένη</item>
         <item quantity="other">%1$d επιλεγμένη</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d συσκευή</item>
+        <item quantity="other">%1$d συσκευές</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">Το %1$s είναι **στην συσκευή %2$d από τις %3$d.**</item>
+        <item quantity="other">Το %1$s είναι **στην συσκευή %2$d από τις %3$d.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Έτοιμο για εγκατάσταση στη συσκευή σας</item>
+        <item quantity="other">Έτοιμο για εγκατάσταση στις συσκευές σας</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Έτοιμο για εγκατάσταση στη συσκευή σας. Το %1$s στο %2$s θα ενημερωθεί στη θέση του και θα διατηρήσει τα δεδομένα της εφαρμογής</item>
+        <item quantity="other">Έτοιμο για εγκατάσταση στις συσκευές σας. Το %1$s στο %2$s θα ενημερωθεί στη θέση του και θα διατηρήσει τα δεδομένα της εφαρμογής</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Εγκατάσταση στο %1$s. Διατηρήστε τη συσκευή συνδεδεμένη</item>
+        <item quantity="other">Εγκατάσταση στο %1$s. Διατηρήστε τις συσκευές συνδεδεμένες</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

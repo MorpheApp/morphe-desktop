@@ -35,6 +35,16 @@
         <item quantity="few">%1$d patch-uri</item>
         <item quantity="other">%1$d de patch-uri</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d problem necesită atenție</item>
+        <item quantity="few">%1$d probleme necesită atenție</item>
+        <item quantity="other">%1$d probleme necesită atenție</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d setare corespunde cu "%2$s"</item>
+        <item quantity="few">%1$d setări corespund cu "%2$s"</item>
+        <item quantity="other">%1$d setări corespund cu "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d card suprascrie această setare</item>
         <item quantity="few">%1$d carduri suprascriu această setare</item>
@@ -49,6 +59,11 @@
         <item quantity="one">%1$d nucleu</item>
         <item quantity="few">%1$d nuclee</item>
         <item quantity="other">%1$d de nuclee</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d avertisment</item>
+        <item quantity="few">%1$d avertismente</item>
+        <item quantity="other">%1$d avertismente</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d modificare</item>
@@ -79,11 +94,6 @@
         <item quantity="one">%1$s (%2$d fișier)</item>
         <item quantity="few">%1$s (%2$d fișiere)</item>
         <item quantity="other">%1$s (%2$d fișiere)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Total: %1$s (%2$d fișier)</item>
-        <item quantity="few">Total: %1$s (%2$d fișiere)</item>
-        <item quantity="other">Total: %1$s (%2$d fișiere)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d versiune mai nouă decât</item>
@@ -124,6 +134,32 @@
         <item quantity="one">%1$d selectat</item>
         <item quantity="few">%1$d selectate</item>
         <item quantity="other">%1$d selectate</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d dispozitiv</item>
+        <item quantity="few">%1$d dispozitive</item>
+        <item quantity="other">%1$d dispozitive</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s este **pe dispozitivul %2$d din %3$d.**</item>
+        <item quantity="few">%1$s este **pe dispozitivul %2$d din %3$d dispozitive.**</item>
+        <item quantity="other">%1$s este **pe dispozitivul %2$d din %3$d dispozitive.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Gata pentru instalare pe dispozitivul tău</item>
+        <item quantity="few">Gata pentru instalare pe dispozitivele tale</item>
+        <item quantity="other">Gata pentru instalare pe dispozitivele tale</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Gata pentru instalare pe dispozitivul tău. %1$s de pe %2$s va fi actualizat și datele aplicației vor fi păstrate</item>
+        <item quantity="few">Gata pentru instalare pe dispozitivele tale. %1$s de pe %2$s va fi actualizat și datele aplicației vor fi păstrate</item>
+        <item quantity="other">Gata pentru instalare pe dispozitivele tale. %1$s de pe %2$s va fi actualizat și datele aplicației vor fi păstrate</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Se instalează pe %1$s. Menține dispozitivul conectat</item>
+        <item quantity="few">Se instalează pe %1$s. Menține dispozitivele conectate</item>
+        <item quantity="other">Se instalează pe %1$s. Menține dispozitivele conectate</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

@@ -35,6 +35,16 @@
         <item quantity="two">%1$d תיקונים</item>
         <item quantity="other">%1$d תיקונים</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d בעיה דורשת התייחסות</item>
+        <item quantity="two">%1$d בעיות דורשות התייחסות</item>
+        <item quantity="other">%1$d בעיות דורשות התייחסות</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d הגדרה תואמת את "%2$s"</item>
+        <item quantity="two">%1$d הגדרות תואמות את "%2$s"</item>
+        <item quantity="other">%1$d הגדרות תואמות את "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d כרטיס עוקף את זה</item>
         <item quantity="two">%1$d כרטיסים עוקפים את זה</item>
@@ -49,6 +59,11 @@
         <item quantity="one">%1$d ליבה</item>
         <item quantity="two">%1$d ליבות</item>
         <item quantity="other">%1$d ליבות</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d אזהרה</item>
+        <item quantity="two">%1$d אזהרות</item>
+        <item quantity="other">%1$d אזהרות</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d שינוי</item>
@@ -79,11 +94,6 @@
         <item quantity="one">%1$s (%2$d קובץ)</item>
         <item quantity="two">%1$s (%2$d קבצים)</item>
         <item quantity="other">%1$s (%2$d קבצים)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">סה"כ: %1$s (%2$d קובץ)</item>
-        <item quantity="two">סה"כ: %1$s (%2$d קבצים)</item>
-        <item quantity="other">סה"כ: %1$s (%2$d קבצים)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d גרסה חדשה יותר מ-</item>
@@ -124,6 +134,32 @@
         <item quantity="one">%1$d נבחר</item>
         <item quantity="two">%1$d נבחרו</item>
         <item quantity="other">%1$d נבחרים</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d מכשיר</item>
+        <item quantity="two">%1$d מכשירים</item>
+        <item quantity="other">%1$d מכשירים</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s נמצא **במכשיר %2$d מתוך %3$d.**</item>
+        <item quantity="two">%1$s נמצא **במכשיר %2$d מתוך %3$d מכשירים.**</item>
+        <item quantity="other">%1$s נמצא **במכשיר %2$d מתוך %3$d מכשירים.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">מוכן להתקנה במכשיר שלך</item>
+        <item quantity="two">מוכן להתקנה במכשירים שלך</item>
+        <item quantity="other">מוכן להתקנה במכשירים שלך</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">מוכן להתקנה במכשיר שלך. %1$s ב-%2$s יעודכן במקומו וישמור את נתוני האפליקציה</item>
+        <item quantity="two">מוכן להתקנה במכשירים שלך. %1$s ב-%2$s יעודכן במקומו וישמור את נתוני האפליקציה</item>
+        <item quantity="other">מוכן להתקנה במכשירים שלך. %1$s ב-%2$s יעודכן במקומו וישמור את נתוני האפליקציה</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">מתקין ב-%1$s. השאר את המכשיר מחובר</item>
+        <item quantity="two">מתקין ב-%1$s. השאר את המכשירים מחוברים</item>
+        <item quantity="other">מתקין ב-%1$s. השאר את המכשירים מחוברים</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

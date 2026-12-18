@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
     <!-- Commits of a contributor in the period shown, the number already formatted -->
 </resources>

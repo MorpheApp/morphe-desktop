@@ -21,6 +21,12 @@
     <plurals name="patch_selection_group_patch_count">
         <item quantity="other">%1$d แพตช์</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="other">มี %1$d ปัญหาที่ต้องได้รับความสนใจ</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="other">การตั้งค่า %1$d รายการตรงกับ "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="other">การ์ด %1$d ใบแทนที่การตั้งค่านี้</item>
     </plurals>
@@ -29,6 +35,9 @@
     </plurals>
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="other">%1$d คอร์</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="other">คำเตือน %1$d รายการ</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="other">การเปลี่ยนแปลง %1$d รายการ</item>
@@ -47,9 +56,6 @@
     </plurals>
     <plurals name="settings_cache_category_summary">
         <item quantity="other">%1$s (%2$d ไฟล์)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="other">ทั้งหมด: %1$s (%2$d ไฟล์)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="other">%1$d เวอร์ชันที่ใหม่กว่า</item>
@@ -74,6 +80,22 @@
     </plurals>
     <plurals name="batch_selected_count">
         <item quantity="other">เลือกแล้ว %1$d รายการ</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="other">%1$d อุปกรณ์</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="other">%1$s **อยู่บน %2$d จาก %3$d อุปกรณ์**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="other">พร้อมติดตั้งบนอุปกรณ์ของคุณ</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="other">พร้อมติดตั้งบนอุปกรณ์ของคุณ %1$s บน %2$s จะได้รับการอัปเดตและยังคงข้อมูลแอปไว้</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="other">กำลังติดตั้งไปยัง %1$s โปรดเชื่อมต่ออุปกรณ์ไว้</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

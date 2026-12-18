@@ -6,5 +6,6 @@
     <plurals name="batch_selected_count">
         <item quantity="other">%1$d ដែលបានរើស</item>
     </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
     <!-- Commits of a contributor in the period shown, the number already formatted -->
 </resources>

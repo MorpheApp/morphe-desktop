@@ -28,6 +28,14 @@
         <item quantity="one">%1$d ta patch</item>
         <item quantity="other">%1$d patchlar</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d ta muammo e'tibor talab qiladi</item>
+        <item quantity="other">%1$d ta muammo e'tibor talab qiladi</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d ta sozlama "%2$s" bilan mos keladi</item>
+        <item quantity="other">%1$d ta sozlama "%2$s" bilan mos keladi</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d ta karta buni bekor qiladi</item>
         <item quantity="other">%1$d ta karta buni bekor qiladi</item>
@@ -39,6 +47,10 @@
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="one">%1$d yadro</item>
         <item quantity="other">%1$d yadro</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d ta ogohlantirish</item>
+        <item quantity="other">%1$d ta ogohlantirish</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d o"zgarish</item>
@@ -63,10 +75,6 @@
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d ta fayl)</item>
         <item quantity="other">%1$s (%2$d ta fayl)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Jami: %1$s (%2$d ta fayl)</item>
-        <item quantity="other">Jami: %1$s (%2$d ta fayl)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d ta versiya yangiroq</item>
@@ -99,6 +107,27 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d ta tanlandi</item>
         <item quantity="other">%1$d ta tanlandi</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d ta qurilma</item>
+        <item quantity="other">%1$d ta qurilma</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s **%3$d ta qurilmadan %2$d tasida.**</item>
+        <item quantity="other">%1$s **%3$d ta qurilmadan %2$d tasida.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Qurilmangizga o'rnatishga tayyor</item>
+        <item quantity="other">Qurilmalaringizga o'rnatishga tayyor</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Qurilmangizga o'rnatishga tayyor. %2$s dagi %1$s yangilanadi va ilova ma'lumotlari saqlanib qoladi</item>
+        <item quantity="other">Qurilmalaringizga o'rnatishga tayyor. %2$s dagi %1$s yangilanadi va ilova ma'lumotlari saqlanadi</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">%1$s ga o'rnatilmoqda. Qurilmani ulangan holda saqlang</item>
+        <item quantity="other">%1$s ga o'rnatilmoqda. Qurilmalarni ulangan holda saqlang</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
