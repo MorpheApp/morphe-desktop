@@ -892,7 +892,9 @@
     <string name="settings_file_name_token_patches">Patches version</string>
     <string name="settings_file_name_token_package">Package name</string>
     <string name="settings_file_name_token_arch">Kept architectures</string>
+    <string name="settings_file_name_token_version_code">Version code</string>
     <string name="settings_file_name_token_date">Patch date</string>
+    <string name="settings_file_name_token_time">Patch time</string>
     <string name="settings_after_install_subtitle">Needs a connected device</string>
     <string name="settings_signing_subtitle">Keystore used to sign patched APKs</string>
     <string name="settings_signing_keystore_title">Keystore</string>

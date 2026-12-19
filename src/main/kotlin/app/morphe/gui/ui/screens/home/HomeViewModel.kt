@@ -172,16 +172,8 @@ class HomeViewModel(
             getAllResolvedPatchFiles()
         }
         val primaryPatchFile = patchFiles.firstOrNull() ?: cachedPatchesFile ?: inputFile
-
-        val outputPath = ApkOutputNaming.outputApkPath(
-            inputApk = inputFile,
-            patchesFile = primaryPatchFile,
-            baseOutputDir = engineConfigData.resolvedDefaultOutputDirectory()
-                ?: OriginalApkStore.shared.outputBaseFor(inputFile),
-            appDisplayName = apkInfo.appName,
-            appVersion = apkInfo.versionName,
-            format = engineConfigData.outputNameFormat(),
-        )
+        val outputBaseDir = engineConfigData.resolvedDefaultOutputDirectory()
+            ?: OriginalApkStore.shared.outputBaseFor(inputFile)
 
         val resolvedSources = if (!relevantResolved.isNullOrEmpty()) {
             relevantResolved
@@ -242,7 +234,9 @@ class HomeViewModel(
 
         return PatchEngine.Config(
             inputApk = inputFile,
-            outputApk = outputPath,
+            outputBaseDir = outputBaseDir,
+            outputNameFormat = engineConfigData.outputNameFormat(),
+            namingPatchesFile = primaryPatchFile,
             patchFiles = patchFiles,
             enabledPatches = defaultPatches,
             disabledPatches = emptySet(),
@@ -277,16 +271,8 @@ class HomeViewModel(
         val engineConfigData = engineConfigRepository.loadConfig()
         val apkArchitectures = withContext(Dispatchers.IO) { ApkInspector.extractArchitectures(inputFile).toList() }
         val primaryPatchFile = patchFiles.firstOrNull() ?: cachedPatchesFile ?: inputFile
-
-        val outputPath = ApkOutputNaming.outputApkPath(
-            inputApk = inputFile,
-            patchesFile = primaryPatchFile,
-            baseOutputDir = engineConfigData.resolvedDefaultOutputDirectory()
-                ?: OriginalApkStore.shared.outputBaseFor(inputFile),
-            appDisplayName = record.displayName,
-            appVersion = record.apkVersion,
-            format = engineConfigData.outputNameFormat(),
-        )
+        val outputBaseDir = engineConfigData.resolvedDefaultOutputDirectory()
+            ?: OriginalApkStore.shared.outputBaseFor(inputFile)
 
         val isDifferentSource = chosenSourceName != null &&
             record.sourcesSnapshot.none { it.sourceName.equals(chosenSourceName, ignoreCase = true) }
@@ -343,7 +329,9 @@ class HomeViewModel(
 
         return PatchEngine.Config(
             inputApk = inputFile,
-            outputApk = outputPath,
+            outputBaseDir = outputBaseDir,
+            outputNameFormat = engineConfigData.outputNameFormat(),
+            namingPatchesFile = primaryPatchFile,
             patchFiles = patchFiles,
             enabledPatches = enabledPatches,
             disabledPatches = emptySet(),

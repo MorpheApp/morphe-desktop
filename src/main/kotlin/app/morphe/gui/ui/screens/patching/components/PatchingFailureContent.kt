@@ -135,7 +135,9 @@ internal fun PatchingFailureScreen(
     }
     val report = remember(uiState, config) {
         PatchRunReport(
-            outputPath = config.outputApk?.absolutePath ?: config.inputApk.absolutePath,
+            outputPath = config.outputApk?.absolutePath
+                ?: config.outputBaseDir?.absolutePath
+                ?: config.inputApk.absolutePath,
             uiState = uiState,
         )
     }
