@@ -46,6 +46,7 @@ import app.morphe.gui.ui.components.SettingsPage
 import app.morphe.gui.ui.components.SourcesPage
 import app.morphe.gui.ui.screens.home.components.ForgetConfirmDialog
 import app.morphe.gui.ui.screens.home.components.FullScreenDropZone
+import app.morphe.gui.ui.screens.home.components.FullWindowDropOverlay
 import app.morphe.gui.ui.screens.home.components.HeaderBar
 import app.morphe.gui.ui.screens.home.components.HomeBanners
 import app.morphe.gui.ui.screens.home.components.HomeSplitLayout
@@ -228,11 +229,75 @@ fun HomeScreenContent(
     }
 
     var detailRecord by remember { mutableStateOf<PatchedAppRecord?>(null) }
+    var inspectedPackage by remember { mutableStateOf<String?>(null) }
     val onShowDetail: (PatchedAppRecord) -> Unit = { detailRecord = it }
+    LaunchedEffect(uiState.apkInfo?.filePath) {
+        if (uiState.apkInfo != null) inspectedPackage = null
+    }
+    LaunchedEffect(uiState.supportedApps, uiState.patchedRecords, inspectedPackage) {
+        val pkg = inspectedPackage ?: return@LaunchedEffect
+        val stillPresent = uiState.supportedApps.any { it.packageName == pkg } ||
+            uiState.patchedRecords.any { it.packageName == pkg }
+        if (!stillPresent) inspectedPackage = null
+    }
+    val openPatchedFolder: (PatchedAppRecord) -> Unit = { record ->
+        coroutineScope.launch(Dispatchers.IO) {
+            try {
+                val parent = File(record.outputApkPath).parentFile
+                if (parent != null && parent.exists()) Desktop.getDesktop().open(parent)
+            } catch (_: Exception) {}
+        }
+    }
     var bundleVersionsBySource by remember { mutableStateOf(emptyMap<String, List<BundleRelease>>()) }
     var showAddSourceDialog by remember { mutableStateOf(false) }
     var preparingPatch by remember { mutableStateOf(false) }
     var patchPrepProgress by remember { mutableStateOf<Pair<String, Float>?>(null) }
+    val repatchRecord: (PatchedAppRecord, String, Map<String, BundleChoice>, String?) -> Unit =
+        { record, apkPath, overrides, chosenSource ->
+            coroutineScope.launch {
+                if (viewModel.isBatchRunning()) {
+                    viewModel.showError(getString(Res.string.batch_patch_already_running))
+                    return@launch
+                }
+                preparingPatch = true
+                patchPrepProgress = null
+                try {
+                    viewModel.resolvePatchFilesFor(record, overrides, chosenSource) { name, pct ->
+                        patchPrepProgress = name to pct
+                    }
+                        .onSuccess { [files, names] ->
+                            detailRecord = null
+                            if (isSimple) {
+                                val config = viewModel.createSimpleRepatchConfig(record, apkPath, files.map { File(it) }, chosenSource)
+                                navController.navigateComplex(PatchingScreenRoute, config)
+                            } else {
+                                launchPatch(record, apkPath, files, names)
+                            }
+                        }
+                        .onFailure {
+                            val userMsg = (it as? PatchException)?.getUserMessage()
+                                ?: (it as? AdbException)?.getUserMessage()
+                                ?: humanizePatchLoadError(it)
+                            viewModel.showError(userMsg)
+                        }
+                } finally {
+                    preparingPatch = false
+                    patchPrepProgress = null
+                }
+            }
+        }
+    val onQuickRepatch: (PatchedAppRecord) -> Unit = { record ->
+        val inputExists = File(record.inputApkPath).exists()
+        val compatible = viewModel.compatiblePatchSourcesFor(record.packageName)
+        val preferred = uiState.preferredPatchSourceByPackage[record.packageName]
+        val chosenSource = preferred?.let { pref -> compatible.firstOrNull { it.name.equals(pref, ignoreCase = true) }?.name }
+            ?: compatible.firstOrNull()?.name
+        if (inputExists && (!isSimple || chosenSource != null) && compatible.isNotEmpty()) {
+            repatchRecord(record, record.inputApkPath, emptyMap(), chosenSource)
+        } else {
+            detailRecord = record
+        }
+    }
     val activeSources = viewModel.activePatchSources()
     val detailRecordSources = detailRecord?.let { viewModel.activePatchSourcesFor(it) } ?: activeSources
     val detailCompatibleSources = detailRecord?.let { viewModel.compatiblePatchSourcesFor(it.packageName) } ?: emptyList()
@@ -308,47 +373,10 @@ fun HomeScreenContent(
             preparingPatch = preparingPatch,
             patchPrepProgress = patchPrepProgress,
             onPatchWith = { apkPath, overrides, chosenSource ->
-                coroutineScope.launch {
-                    if (viewModel.isBatchRunning()) {
-                        viewModel.showError(getString(Res.string.batch_patch_already_running))
-                        return@launch
-                    }
-                    preparingPatch = true
-                    patchPrepProgress = null
-                    try {
-                        viewModel.resolvePatchFilesFor(record, overrides, chosenSource) { name, pct ->
-                            patchPrepProgress = name to pct
-                        }
-                            .onSuccess { [files, names] ->
-                                detailRecord = null
-                                if (isSimple) {
-                                    val config = viewModel.createSimpleRepatchConfig(record, apkPath, files.map { File(it) }, chosenSource)
-                                    navController.navigateComplex(PatchingScreenRoute, config)
-                                } else {
-                                    launchPatch(record, apkPath, files, names)
-                                }
-                            }
-                            .onFailure {
-                                val userMsg = (it as? PatchException)?.getUserMessage()
-                                    ?: (it as? AdbException)?.getUserMessage()
-                                    ?: humanizePatchLoadError(it)
-                                viewModel.showError(userMsg)
-                            }
-                    } finally {
-                        preparingPatch = false
-                        patchPrepProgress = null
-                    }
-                }
+                repatchRecord(record, apkPath, overrides, chosenSource)
             },
             onForget = { onForget(record.packageName) },
-            onOpenFolder = {
-                coroutineScope.launch(Dispatchers.IO) {
-                    try {
-                        val parent = File(record.outputApkPath).parentFile
-                        if (parent != null && parent.exists()) Desktop.getDesktop().open(parent)
-                    } catch (_: Exception) {}
-                }
-            },
+            onOpenFolder = { openPatchedFolder(record) },
             onInstall = { viewModel.installPatchedApp(record.packageName) },
             onUninstall = { onUninstall(record.packageName) },
             installing = uiState.installingPackage == record.packageName,
@@ -371,8 +399,6 @@ fun HomeScreenContent(
             modifier = Modifier
                 .fillMaxSize()
         ) {
-            val padding = 24.dp
-
             val resolvedSnapshot = viewModel.getResolvedSourcesSnapshot()
             // Patch sources providing patches for the selected APK.
             val patchSourcesForSelectedApk: List<String> = uiState.apkInfo?.let { info ->
@@ -631,7 +657,6 @@ fun HomeScreenContent(
                                 HomePage.APPS -> {
                                     HomeSplitLayout(
                                         uiState = if (activeApkInfo != null) uiState.copy(apkInfo = activeApkInfo) else uiState,
-                                        padding = padding,
                                         sourceNamesByPackage = sourceNamesByPackage,
                                         patchSourcesForSelectedApk = patchSourcesForSelectedApk,
                                         selectedPatchSource = effectiveSimplePatchSource,
@@ -658,6 +683,17 @@ fun HomeScreenContent(
                                         onBatchPatchSelected = { pkgs ->
                                             viewModel.enqueueBatchTargets(pkgs.map { BatchTarget(it) })
                                         },
+                                        selectedPackage = inspectedPackage,
+                                        onSelectPackage = { inspectedPackage = it },
+                                        groupBySource = uiState.groupBySource,
+                                        onGroupBySourceChange = { viewModel.setGroupBySource(it) },
+                                        sourceOrder = allSources.map { it.name },
+                                        onQuickRepatch = onQuickRepatch,
+                                        onInstallPatched = { viewModel.installPatchedApp(it) },
+                                        onOpenPatchedFolder = openPatchedFolder,
+                                        installingPackage = uiState.installingPackage,
+                                        preparingPatch = preparingPatch,
+                                        patchPrepProgress = patchPrepProgress,
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                 }
@@ -676,6 +712,10 @@ fun HomeScreenContent(
                 }
             }
         }
+
+                FullWindowDropOverlay(
+                    visible = uiState.isDragHovering && uiState.selectedPage == HomePage.APPS && !uiState.isAnalyzing,
+                )
 
                 // Custom error notification bar replacing Material3 Snackbar.
                 uiState.error?.let { error ->

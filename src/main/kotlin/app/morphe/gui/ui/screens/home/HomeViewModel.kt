@@ -473,6 +473,13 @@ class HomeViewModel(
         viewModelScope.launch { configRepository.setHomeAppListFilter(filter.name) }
     }
 
+    /** Toggles grouping the home apps grid by primary patch source and persists the preference. */
+    fun setGroupBySource(enabled: Boolean) {
+        if (_uiState.value.groupBySource == enabled) return
+        _uiState.value = _uiState.value.copy(groupBySource = enabled)
+        viewModelScope.launch { configRepository.setHomeGroupBySource(enabled) }
+    }
+
     /** Remembers the preferred patch source for a package in Simple mode. */
     fun setPreferredPatchSource(packageName: String, sourceName: String) {
         val currentMap = _uiState.value.preferredPatchSourceByPackage
@@ -1636,19 +1643,25 @@ class HomeViewModel(
     // stay below every property they touch.
     init {
         viewModelScope.launch {
-            (val dismissedUpdateVersion, val multiSourceHintDismissed, val homeAppListFilter, val homeAppSortMode, val preferredPatchSourceByPackage) = configRepository.loadConfig()
+            (
+                val multiSourceHintDismissed,
+                val homeAppListFilter,
+                val dismissedUpdateVersion,
+                val homeGroupBySource,
+                val homeAppSortMode,
+                val preferredPatchSourceByPackage,
+            ) = configRepository.loadConfig()
             val info = updateCheckRepository.getUpdateInfo()
             val multiSourceShouldShow = !multiSourceHintDismissed &&
                     patchSourceManager.getEnabledSourcesSync().size > 1
-            val pinnedFilter = runCatching {
-                AppListFilter.valueOf(homeAppListFilter)
-            }.getOrDefault(AppListFilter.ALL)
+            val pinnedFilter = AppListFilter.fromPreference(homeAppListFilter)
             _uiState.value = _uiState.value.copy(
                 updateInfo = info,
                 dismissedUpdateVersion = dismissedUpdateVersion,
                 showMultiSourceHint = multiSourceShouldShow,
                 appListFilter = pinnedFilter,
                 pinnedAppListFilter = pinnedFilter,
+                groupBySource = homeGroupBySource,
                 sortMode = HomeAppSortMode.fromPreference(homeAppSortMode),
                 preferredPatchSourceByPackage = preferredPatchSourceByPackage,
             )
@@ -1693,6 +1706,7 @@ class HomeViewModel(
                 val carriedSelectedPage = _uiState.value.selectedPage
                 val carriedAppListFilter = _uiState.value.appListFilter
                 val carriedPinnedAppListFilter = _uiState.value.pinnedAppListFilter
+                val carriedGroupBySource = _uiState.value.groupBySource
                 val carriedSourceUpdateBanner = _uiState.value.sourceUpdateBanner
                 _uiState.value = HomeUiState(
                     isDefaultSource = isDefaultSource,
@@ -1701,6 +1715,7 @@ class HomeViewModel(
                     selectedPage = carriedSelectedPage,
                     appListFilter = carriedAppListFilter,
                     pinnedAppListFilter = carriedPinnedAppListFilter,
+                    groupBySource = carriedGroupBySource,
                     sourceUpdateBanner = carriedSourceUpdateBanner,
                 )
                 loadPatchesAndSupportedApps()
@@ -1808,6 +1823,7 @@ data class HomeUiState(
     val updateInfoByPackage: Map<String, RecallUpdateInfo> = emptyMap(),
     val appListFilter: AppListFilter = AppListFilter.ALL,
     val pinnedAppListFilter: AppListFilter = AppListFilter.ALL,
+    val groupBySource: Boolean = false,
     val sortMode: HomeAppSortMode = HomeAppSortMode.RECOMMENDED,
     /** Package currently being installed to the device. */
     val installingPackage: String? = null,

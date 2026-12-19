@@ -5,21 +5,26 @@
 
 package app.morphe.gui.ui.screens.home.components
 
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.gui.ui.screens.home.HomeUiState
 
+/** Responsive Master-Detail workspace: adaptive card grid + fixed 340–380dp smart inspector. */
 @Composable
 internal fun HomeSplitLayout(
     uiState: HomeUiState,
-    padding: Dp,
     sourceNamesByPackage: Map<String, List<String>>,
     patchSourcesForSelectedApk: List<String>,
     patchesLoaded: Boolean,
@@ -39,73 +44,110 @@ internal fun HomeSplitLayout(
     isBatchRunning: Boolean = false,
     onPatchOutdatedAll: () -> Unit = {},
     onBatchPatchSelected: (List<String>) -> Unit = {},
+    selectedPackage: String? = null,
+    onSelectPackage: (String?) -> Unit = {},
+    groupBySource: Boolean = uiState.groupBySource,
+    onGroupBySourceChange: (Boolean) -> Unit = {},
+    sourceOrder: List<String> = emptyList(),
+    onQuickRepatch: (PatchedAppRecord) -> Unit = onShowDetail,
+    onInstallPatched: (String) -> Unit = {},
+    onOpenPatchedFolder: (PatchedAppRecord) -> Unit = {},
+    installingPackage: String? = null,
+    preparingPatch: Boolean = false,
+    patchPrepProgress: Pair<String, Float>? = null,
     modifier: Modifier = Modifier,
 ) {
-    BoxWithConstraints(
-        modifier = modifier
-            .padding(
-                start = 10.dp,
-                end = padding,
-                top = 4.dp,
-                bottom = padding,
-            ),
-        contentAlignment = Alignment.Center,
+    val entries = remember(
+        uiState.supportedApps,
+        uiState.patchedRecords,
+        uiState.patchedStates,
+        uiState.deviceAppInfo,
+        uiState.updateInfoByPackage,
+        sourceNamesByPackage,
     ) {
-        val bodyViewport = this.maxHeight
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(padding),
-            verticalAlignment = Alignment.Top,
-        ) {
+        buildHomeAppEntries(
+            supportedApps = uiState.supportedApps,
+            patchedRecords = uiState.patchedRecords,
+            patchedStates = uiState.patchedStates,
+            deviceAppInfo = uiState.deviceAppInfo,
+            updateInfoByPackage = uiState.updateInfoByPackage,
+            sourceNamesByPackage = sourceNamesByPackage,
+        )
+    }
+
+    val inspectedEntry = remember(entries, selectedPackage) {
+        selectedPackage?.let { pkg -> entries.firstOrNull { it.packageName == pkg } }
+    }
+
+    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        val inspectorWidth = when {
+            maxWidth < 980.dp -> 340.dp
+            maxWidth < 1260.dp -> 350.dp
+            maxWidth < 1600.dp -> 360.dp
+            else -> 380.dp
+        }
+
+        Row(modifier = Modifier.fillMaxSize()) {
             SupportedAppsListPane(
-                supportedApps = uiState.supportedApps,
-                patchedStates = uiState.patchedStates,
-                patchedRecords = uiState.patchedRecords,
-                deviceAppInfo = uiState.deviceAppInfo,
-                updateInfoByPackage = uiState.updateInfoByPackage,
+                entries = entries,
                 selectedApk = uiState.apkInfo,
-                sortMode = uiState.sortMode,
-                onSortModeChange = onSortModeChange,
-                onShowDetail = onShowDetail,
+                selectedPackage = selectedPackage,
+                onSelectPackage = onSelectPackage,
                 filter = uiState.appListFilter,
                 onFilterChange = onFilterChange,
                 pinnedFilter = uiState.pinnedAppListFilter,
                 onPinFilter = onPinFilter,
-                sourceNamesByPackage = sourceNamesByPackage,
+                groupBySource = groupBySource,
+                onGroupBySourceChange = onGroupBySourceChange,
+                sourceOrder = sourceOrder,
                 isLoading = uiState.isLoadingPatches,
                 loadError = uiState.patchLoadError,
                 onRetry = onRetry,
                 onManageSources = onManageSources,
-                isSimple = isSimple,
-                onPatchOutdatedAll = onPatchOutdatedAll,
+                sortMode = uiState.sortMode,
+                onSortModeChange = onSortModeChange,
                 onBatchPatchSelected = onBatchPatchSelected,
                 hasPendingBatchQueue = hasPendingBatchQueue,
                 isBatchRunning = isBatchRunning,
                 modifier = Modifier
-                    .weight(1.2f)
-                    .heightIn(max = bodyViewport),
-            )
-            Column(
-                modifier = Modifier
                     .weight(1f)
-                    .align(Alignment.CenterVertically)
-                    .heightIn(max = bodyViewport)
-                    .padding(top = 16.dp)
-                    .verticalScroll(rememberScrollState()),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                MiddleContent(
-                    uiState = uiState,
-                    patchesLoaded = patchesLoaded,
-                    onClearClick = onClearClick,
-                    onChangeClick = onChangeClick,
-                    onContinueClick = onContinueClick,
-                    patchSourceNames = patchSourcesForSelectedApk,
-                    selectedPatchSource = selectedPatchSource,
-                    onSelectPatchSource = onSelectPatchSource,
-                    isSimple = isSimple,
-                )
-            }
+                    .fillMaxHeight()
+                    .padding(start = 16.dp, end = 4.dp, top = 12.dp),
+            )
+
+            Box(
+                modifier = Modifier
+                    .width(1.dp)
+                    .fillMaxHeight()
+                    .background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+            )
+
+            HomeInspectorPane(
+                uiState = uiState,
+                entries = entries,
+                inspectedEntry = inspectedEntry,
+                patchesLoaded = patchesLoaded,
+                patchSourceNames = patchSourcesForSelectedApk,
+                selectedPatchSource = selectedPatchSource,
+                onSelectPatchSource = onSelectPatchSource,
+                isSimple = isSimple,
+                isBatchRunning = isBatchRunning,
+                onSelectPackage = onSelectPackage,
+                onClearApk = onClearClick,
+                onBrowseClick = onChangeClick,
+                onContinueClick = onContinueClick,
+                onQuickRepatch = onQuickRepatch,
+                onInstallPatched = onInstallPatched,
+                onOpenPatchedFolder = onOpenPatchedFolder,
+                onOpenFullOptions = onShowDetail,
+                onPatchOutdatedAll = onPatchOutdatedAll,
+                installingPackage = installingPackage,
+                preparingPatch = preparingPatch,
+                patchPrepProgress = patchPrepProgress,
+                modifier = Modifier
+                    .width(inspectorWidth)
+                    .fillMaxHeight(),
+            )
         }
     }
 }
