@@ -92,6 +92,8 @@ data class AppConfig(
     val multiSourceHintDismissed: Boolean = false,
     // Last viewed apps filter tab.
     val homeAppListFilter: String = "ALL",
+    // Group home apps catalog by primary patch source.
+    val homeGroupBySource: Boolean = false,
     /** Preferred patch source name per app package name for Simple mode. */
     val preferredPatchSourceByPackage: Map<String, String> = emptyMap(),
     /** Last chosen post-patch install policy for batch runs. */

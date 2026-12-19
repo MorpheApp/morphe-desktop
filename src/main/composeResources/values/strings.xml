@@ -211,13 +211,11 @@
     <!-- Home Screen - SupportedAppListRow -->
     <string name="home_app_row_latest_experimental">Latest Experimental</string>
     <string name="home_app_row_any">Any</string>
-    <string name="home_app_row_na">N/A</string>
     <string name="home_app_row_not_on_device">Not on this device</string>
     <string name="home_app_row_on_device">On device</string>
     <string name="home_app_row_on_device_with_version">On device · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">On device · not Morphe-signed</string>
     <string name="home_app_row_on_device_with_version_not_signed">On device · v%1$s · not Morphe-signed</string>
-    <string name="home_app_row_patched_as">Patched as %1$s</string>
     <string name="home_app_row_update_available_badge">Update available</string>
     <string name="home_app_row_modified_badge">Modified</string>
     <string name="home_app_row_apk_missing_badge">APK missing</string>
@@ -239,8 +237,30 @@
     <string name="home_sort_recently_patched_desc">Most recently patched first</string>
 
     <!-- Home Screen - YourAppsPane -->
-    <string name="home_filter_all_apps">All apps</string>
-    <string name="home_filter_your_apps">Your apps</string>
+    <string name="home_filter_all">All</string>
+    <string name="home_filter_updates">Updates</string>
+    <string name="home_filter_on_device">On device</string>
+    <string name="home_group_by_source">By source</string>
+    <string name="home_group_other">Other</string>
+    <string name="home_card_recommended_version">Recommended · %1$s</string>
+    <string name="home_card_any_version">Any version</string>
+    <string name="home_card_patched_version">Patched · %1$s</string>
+    <string name="home_card_update_to_version">Update available · %1$s</string>
+    <string name="home_inspector_staged_apk">Staged APK</string>
+    <string name="home_inspector_last_patched">Last patched</string>
+    <string name="home_inspector_open_folder">Open output folder</string>
+    <string name="home_inspector_full_options">Full options…</string>
+    <string name="home_inspector_download_apk">Download compatible APK</string>
+    <string name="home_inspector_stable_hint">Recommended for best stability</string>
+    <string name="home_inspector_experimental_hint">May contain untested changes</string>
+    <string name="home_inspector_all_stable_versions">All supported stable versions</string>
+    <string name="home_inspector_all_experimental_versions">All supported experimental versions</string>
+    <string name="home_inspector_mini_drop_hint">Downloaded the APK? Drop it here or click to browse</string>
+    <string name="home_inspector_updates_title">Updates available (%1$d)</string>
+    <string name="home_inspector_idle_hint">Select any app to inspect versions, sources &amp; download links</string>
+    <string name="home_action_reinstall_to_device">Reinstall (ADB)</string>
+    <string name="home_drag_overlay_title">Drop APK(s) anywhere to patch</string>
+    <string name="home_drag_overlay_subtitle">Drop 1 file to stage &amp; inspect · Drop 2+ files to open Batch Patcher</string>
     <string name="home_filter_pin_tooltip">Open Home on this tab</string>
     <string name="home_filter_pinned_tooltip">Home opens on this tab</string>
     <string name="home_filter_pin_description">Open Home on %1$s</string>
@@ -300,7 +320,6 @@
     <string name="home_date_days_ago">%1$dd ago</string>
     <string name="home_your_apps_empty_title">No patched apps yet</string>
     <string name="home_your_apps_empty_subtitle">Patch an app and it shows up here</string>
-    <string name="home_your_apps_no_matches_subtitle">Nothing matches "%1$s"</string>
 
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Error</string>

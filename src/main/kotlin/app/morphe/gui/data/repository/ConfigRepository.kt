@@ -357,6 +357,13 @@ open class ConfigRepository {
         saveConfig(current.copy(homeAppListFilter = value))
     }
 
+    /** Persists whether the home apps catalog is grouped by patch source. */
+    suspend fun setHomeGroupBySource(enabled: Boolean) {
+        val current = loadConfig()
+        if (current.homeGroupBySource == enabled) return
+        saveConfig(current.copy(homeGroupBySource = enabled))
+    }
+
     /** Persists the preferred patch source name for a given app package in Simple mode. */
     suspend fun setPreferredPatchSource(packageName: String, sourceName: String) {
         val current = loadConfig()
