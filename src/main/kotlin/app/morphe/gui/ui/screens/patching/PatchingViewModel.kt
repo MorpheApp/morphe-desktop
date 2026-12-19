@@ -5,6 +5,8 @@
 
 package app.morphe.gui.ui.screens.patching
 
+import androidx.compose.runtime.Immutable
+import app.morphe.gui.util.AppNotifier
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.morphe.engine.PatchEngine
@@ -28,6 +30,7 @@ import app.morphe.patcher.currentPatcherVersion
 import com.sun.management.OperatingSystemMXBean
 import java.io.File
 import java.lang.management.ManagementFactory
+import java.util.Collections
 import java.util.Locale
 import java.util.UUID
 import kotlin.time.Duration.Companion.milliseconds
@@ -51,15 +54,117 @@ data class PatchingSessionSnapshot(
     val outputPath: String? = null,
     val isMount: Boolean = false,
     val hasAutoNavigated: Boolean = false,
+    val appName: String? = null,
+    val progress: Float = 0f,
 ) {
     val isInProgress: Boolean
         get() = status == PatchingStatus.PREPARING || status == PatchingStatus.PATCHING
 }
 
-/** App-scoped tracker keeping patching progress and completion state visible outside [PatchingScreen]. */
+/** Resolves a readable Java runtime name and version matching [app.morphe.gui.ui.screens.patching.components.StartBannerCard]. */
+internal fun resolveJavaRuntimeInfo(): String {
+    val javaVendor = System.getProperty("java.vendor") ?: ""
+    val vmName = System.getProperty("java.vm.name") ?: ""
+    val javaName = when {
+        javaVendor.contains("Adoptium", ignoreCase = true) -> "Temurin"
+        javaVendor.contains("Azul", ignoreCase = true) -> "Azul"
+        javaVendor.contains("Amazon", ignoreCase = true) -> "Corretto"
+        javaVendor.contains("Microsoft", ignoreCase = true) -> "Microsoft"
+        javaVendor.contains("Oracle", ignoreCase = true) -> "Oracle"
+        javaVendor.contains("BellSoft", ignoreCase = true) -> "Liberica"
+        vmName.contains("OpenJDK", ignoreCase = true) -> "OpenJDK"
+        else -> javaVendor.takeIf { it.isNotBlank() } ?: "Java"
+    }
+    return "$javaName ${System.getProperty("java.version") ?: "?"}"
+}
+
+/** Computes `(avgMb, maxMb)` from heap samples matching [app.morphe.gui.ui.screens.patching.components.SuccessSummaryCard]. */
+internal fun List<Int>.heapSummaryMb(): Pair<Int, Int> {
+    if (isEmpty()) return 0 to 0
+    return average().toInt() to (maxOrNull() ?: 0)
+}
+
+/** Snapshot of a finished patching run's banner telemetry, log entries, and extracted warnings. */
+@Immutable
+data class PatchRunReport(
+    val outputPath: String,
+    val uiState: PatchingUiState,
+    val warnings: List<String> = uiState.logs.filter { it.level == LogLevel.WARNING }.map { it.message },
+) {
+    /** Formats the full banner summary, chronological log lines, and completion summary as plain text. */
+    fun toCopyText(locale: Locale = Locale.getDefault()): String = buildString {
+        appendLine("=== Patching started ===")
+        appendLine("Version: ${uiState.appVersion}")
+        appendLine("APK size: ${uiState.apkSizeMb}")
+        appendLine("Patches: ${uiState.totalPatches}")
+        appendLine("Split APK: ${if (uiState.isSplit) "Yes" else "No"}")
+        if (uiState.patchesSourceName.isNotBlank()) {
+            appendLine("${PatchSourceNaming.sanitize(uiState.patchesSourceName)}: ${uiState.patchesVersion}")
+        }
+        appendLine("Desktop: ${uiState.desktopVersion}")
+        appendLine("Patcher: ${uiState.patcherVersion}")
+        appendLine("Runtime: ${resolveJavaRuntimeInfo()}")
+        appendLine("Native libs: ${uiState.nativeLibs}")
+        appendLine("OS: ${uiState.androidVersion}")
+        appendLine("Arch: ${uiState.deviceManufacturer}")
+        appendLine("RAM free: ${uiState.ramFreeInfo}")
+        appendLine("Storage free: ${uiState.storageFreeInfo}")
+        if (uiState.logs.isNotEmpty()) {
+            appendLine()
+            uiState.logs.forEach { (val level, val message) ->
+                appendLine("[${level.name}] $message")
+            }
+        }
+        when (uiState.status) {
+            PatchingStatus.COMPLETED -> {
+                val [avgMemory, maxMemory] = uiState.heapSamples.heapSummaryMb()
+                appendLine()
+                appendLine("=== Patching succeeded ===")
+                appendLine("Output size: ${uiState.outputSizeMb ?: "?"}")
+                appendLine("Time: ${uiState.elapsedSec ?: "?"}")
+                appendLine("Memory average: $avgMemory MB")
+                appendLine("Memory max: $maxMemory MB")
+                if (uiState.ioPeakKbPerSec > 0) {
+                    appendLine("Storage I/O peak: ${FormatUtils.formatTransferRate(uiState.ioPeakKbPerSec, locale)}")
+                }
+            }
+            PatchingStatus.FAILED -> {
+                val errorText = uiState.error?.takeIf { it.isNotBlank() }
+                if (errorText != null && uiState.logs.none { it.message == errorText }) {
+                    appendLine()
+                    appendLine("=== Patching failed ===")
+                    appendLine(errorText)
+                }
+            }
+            else -> Unit
+        }
+    }.trimEnd()
+}
+
+/** App-scoped tracker keeping patching progress, completion state, and the latest run report. */
 class PatchingSessionTracker {
     private val _state = MutableStateFlow(PatchingSessionSnapshot())
     val state: StateFlow<PatchingSessionSnapshot> = _state.asStateFlow()
+
+    @Volatile
+    private var lastReport: PatchRunReport? = null
+
+    fun recordReport(report: PatchRunReport) {
+        lastReport = report
+    }
+
+    fun reportFor(outputPath: String): PatchRunReport? {
+        val report = lastReport ?: return null
+        return report.takeIf { pathsMatch(it.outputPath, outputPath) }
+    }
+
+    private fun pathsMatch(a: String, b: String): Boolean {
+        if (a == b) return true
+        val fileA = File(a)
+        val fileB = File(b)
+        if (fileA.absolutePath == fileB.absolutePath) return true
+        return runCatching { fileA.canonicalPath == fileB.canonicalPath }.getOrDefault(false)
+    }
 
     fun update(
         runId: String,
@@ -67,6 +172,8 @@ class PatchingSessionTracker {
         outputPath: String? = null,
         isMount: Boolean = false,
         hasAutoNavigated: Boolean = false,
+        appName: String? = null,
+        progress: Float = 0f,
     ) {
         _state.update { (val currentRunId = runId, val currentHasAutoNavigated = hasAutoNavigated) ->
             val settled = hasAutoNavigated || (currentRunId == runId && currentHasAutoNavigated)
@@ -76,6 +183,8 @@ class PatchingSessionTracker {
                 outputPath = outputPath,
                 isMount = isMount,
                 hasAutoNavigated = settled,
+                appName = appName,
+                progress = progress,
             )
         }
     }
@@ -132,13 +241,15 @@ class PatchingViewModel(
 
     init {
         viewModelScope.launch {
-            uiState.collect { (val status, val outputPath, val hasAutoNavigated) ->
+            uiState.collect { (val status, val outputPath, val hasAutoNavigated, val progress) ->
                 sessionTracker.update(
                     runId = runId,
                     status = status,
                     outputPath = outputPath,
                     isMount = config.mount,
                     hasAutoNavigated = hasAutoNavigated,
+                    appName = appName(),
+                    progress = progress,
                 )
             }
         }
@@ -171,6 +282,8 @@ class PatchingViewModel(
 
     private var patchingJob: Job? = null
     @Volatile private var isCancelledByUser = false
+    @Volatile private var runStartTimeMs: Long = 0L
+    private val recordedLogs = Collections.synchronizedList(ArrayList<LogEntry>())
 
     fun markAutoNavigated() {
         _uiState.update { it.copy(hasAutoNavigated = true) }
@@ -184,10 +297,12 @@ class PatchingViewModel(
 
     fun startPatching() {
         if (_uiState.value.status != PatchingStatus.IDLE) return
+        recordedLogs.clear()
         _uiState.update { it.copy(status = PatchingStatus.PREPARING) }
 
         patchingJob = viewModelScope.launch {
             isCancelledByUser = false
+            runStartTimeMs = System.currentTimeMillis()
             var locale = Locale.getDefault()
             val [preparingState, cpuSampler, ioSampler] = withContext(Dispatchers.IO) {
                 (val language, val patchSource) = configRepository.loadConfig()
@@ -199,9 +314,11 @@ class PatchingViewModel(
                 val maxMemoryMb = (Runtime.getRuntime().maxMemory() / (1024 * 1024)).toInt()
                 val inputApkFile = config.inputApk
                 val apkSizeMb = if (inputApkFile.exists()) formatFileSize(inputApkFile.length(), loc) else "?"
-                
+                val apkInspection = ApkInspector.inspect(inputApkFile)
+                val packageName = config.historyMetadata?.originalPackageName ?: apkInspection?.packageName
+
                 val appVersion = config.historyMetadata?.appVersion
-                    ?: ApkInspector.inspect(inputApkFile)?.versionName
+                    ?: apkInspection?.versionName
                     ?: initialAppVersion
                 val sourcesSnapshot = config.historyMetadata?.sourcesSnapshot
                 val patchesSourceName = when {
@@ -238,6 +355,7 @@ class PatchingViewModel(
                         totalPatches = config.enabledPatches.size,
                         androidVersion = osName,
                         deviceManufacturer = osArch,
+                        packageName = packageName,
                         appVersion = appVersion,
                         patchesSourceName = patchesSourceName,
                         patchesVersion = patchesVersion,
@@ -257,6 +375,7 @@ class PatchingViewModel(
             _uiState.value = preparingState
             
             val startTime = System.currentTimeMillis()
+            runStartTimeMs = startTime
 
             val memoryJob = launch(Dispatchers.Default) {
                 while (true) {
@@ -297,17 +416,35 @@ class PatchingViewModel(
             val engineResult = try {
                 PatchEngine.patch(
                     config = engineConfig,
-                    onEvent = { event -> viewModelScope.launch(Dispatchers.Main) { onPatchEvent(event) } }
+                    onEvent = { event ->
+                        val logEntry = if (event is PatchEvent.Log) {
+                            LogEntry(event.message, event.level.toLogLevel()).also { recordedLogs.add(it) }
+                        } else {
+                            null
+                        }
+                        viewModelScope.launch(Dispatchers.Main) { onPatchEvent(event, logEntry) }
+                    }
                 )
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Throwable) {
                 if (isCancelledByUser || _uiState.value.status == PatchingStatus.CANCELLED) return@launch
                 addLog("Patching error: ${e.message ?: "unknown error"}", LogLevel.ERROR)
-                _uiState.update { it.copy(
+                val elapsed = formatElapsedDuration(System.currentTimeMillis() - startTime)
+                val snapshotLogs = synchronized(recordedLogs) { recordedLogs.toList() }
+                val failedState = _uiState.value.copy(
                     status = PatchingStatus.FAILED,
-                    error = e.stackTraceToString()
-                ) }
+                    error = e.stackTraceToString(),
+                    elapsedSec = elapsed,
+                    logs = snapshotLogs,
+                )
+                _uiState.value = failedState
+                sessionTracker.recordReport(
+                    PatchRunReport(
+                        outputPath = config.outputApk?.absolutePath ?: config.inputApk.absolutePath,
+                        uiState = failedState,
+                    )
+                )
                 Logger.error("Patching error", e)
                 return@launch
             } finally {
@@ -322,51 +459,82 @@ class PatchingViewModel(
                 val elapsedMs = System.currentTimeMillis() - startTime
                 val outputApkFile = config.outputApk ?: File(engineResult.outputPath)
                 val outSizeMb = if (outputApkFile.exists()) formatFileSize(outputApkFile.length(), locale) else "?"
+                val snapshotLogs = synchronized(recordedLogs) { recordedLogs.toList() }
 
-                _uiState.value = _uiState.value.copy(
+                val completedState = _uiState.value.copy(
                     status = PatchingStatus.COMPLETED,
                     outputPath = engineResult.outputPath,
                     progress = 1f,
                     outputSizeMb = outSizeMb,
-                    elapsedSec = formatElapsed(elapsedMs)
+                    elapsedSec = formatElapsedDuration(elapsedMs),
+                    logs = snapshotLogs,
+                )
+                _uiState.value = completedState
+                sessionTracker.recordReport(
+                    PatchRunReport(
+                        outputPath = engineResult.outputPath,
+                        uiState = completedState,
+                    )
                 )
                 Logger.info("Patching completed: ${engineResult.outputPath}")
+                AppNotifier.patchingFinished(appName(), success = true)
             } else {
+                val firstFailedPatch = engineResult.failedPatches.firstOrNull()?.name
                 val reason = engineResult.failureDetail
                     ?: resolveStepFailureMessage(engineResult)
                     ?: if (engineResult.failedPatches.isNotEmpty())
                         getString(Res.string.patching_error_failed_patches, engineResult.failedPatches.joinToString(", ") { it.name })
                     else getString(Res.string.error_patching_unknown)
                 addLog("Patching failed: ${engineResult.failureReason ?: "Unknown reason"}", LogLevel.ERROR)
-                _uiState.value = _uiState.value.copy(
+                val elapsed = formatElapsedDuration(System.currentTimeMillis() - startTime)
+                val snapshotLogs = synchronized(recordedLogs) { recordedLogs.toList() }
+                val failedState = _uiState.value.copy(
                     status = PatchingStatus.FAILED,
                     error = reason,
+                    failedPatch = firstFailedPatch,
+                    packageName = engineResult.packageName.ifBlank { null } ?: _uiState.value.packageName,
+                    elapsedSec = elapsed,
+                    logs = snapshotLogs,
                 )
+                _uiState.value = failedState
+                sessionTracker.recordReport(
+                    PatchRunReport(
+                        outputPath = engineResult.outputPath.ifBlank {
+                            config.outputApk?.absolutePath ?: config.inputApk.absolutePath
+                        },
+                        uiState = failedState,
+                    )
+                )
+                AppNotifier.patchingFinished(appName(), success = false)
             }
         }
     }
 
+    private fun appName(): String =
+        config.appDisplayName ?: config.historyMetadata?.displayName ?: config.inputApk.nameWithoutExtension
+
     fun cancelPatching() {
         isCancelledByUser = true
-        _uiState.update { it.copy(status = PatchingStatus.CANCELLED) }
+        val elapsed = runStartTimeMs.takeIf { it > 0L }?.let { formatElapsedDuration(System.currentTimeMillis() - it) }
+        _uiState.update { it.copy(status = PatchingStatus.CANCELLED, elapsedSec = elapsed ?: it.elapsedSec) }
         patchingJob?.cancel()
         patchingJob = null
         addLog("Patching cancelled by user", LogLevel.WARNING)
         Logger.info("Patching cancelled by user")
     }
 
-    private fun addLog(message: String, level: LogLevel) {
-        val entry = LogEntry(message, level)
+    private fun addLog(message: String, level: LogLevel, existingEntry: LogEntry? = null) {
+        val entry = existingEntry ?: LogEntry(message, level).also { recordedLogs.add(it) }
         _uiState.update { it.copy(
             logs = it.logs + entry
         ) }
     }
 
-    private fun onPatchEvent(event: PatchEvent) {
+    private fun onPatchEvent(event: PatchEvent, recordedEntry: LogEntry? = null) {
         if (_uiState.value.status == PatchingStatus.CANCELLED) return
 
         when (event) {
-            is PatchEvent.Log -> addLog(event.message, event.level.toLogLevel())
+            is PatchEvent.Log -> addLog(event.message, event.level.toLogLevel(), recordedEntry)
             is PatchEvent.StepStarted -> _uiState.update { it.copy(currentStep = event.step).withRunProgress() }
             is PatchEvent.PatchApplied -> _uiState.update { it.copy(patchedCount = it.patchedCount + 1).withRunProgress() }
             is PatchEvent.TaskProgress -> _uiState.update { state ->
@@ -392,13 +560,14 @@ class PatchingViewModel(
     }
 
     fun getConfig(): PatchEngine.Config = config
-    
-    private fun formatElapsed(ms: Long): String {
-        val totalSec = ms / 1000
-        val minutes = totalSec / 60
-        val seconds = totalSec % 60
-        return if (minutes > 0) "${minutes}m ${seconds}s" else "${seconds}s"
-    }
+}
+
+/** Formats an elapsed duration in milliseconds as `Xm Ys` or `Xs`. */
+internal fun formatElapsedDuration(ms: Long): String {
+    val totalSec = ms.coerceAtLeast(0L) / 1000
+    val minutes = totalSec / 60
+    val seconds = totalSec % 60
+    return if (minutes > 0) "${minutes}m ${seconds}s" else "${seconds}s"
 }
 
 enum class PatchingStatus {
@@ -427,6 +596,8 @@ data class PatchingUiState(
     val logs: List<LogEntry> = emptyList(),
     val outputPath: String? = null,
     val error: String? = null,
+    val failedPatch: String? = null,
+    val packageName: String? = null,
     val progress: Float = 0f,
     val patchedCount: Int = 0,
     val totalPatches: Int = 0,

@@ -42,6 +42,18 @@
         <item quantity="many">%1$d патчаў</item>
         <item quantity="other">%1$d патчы</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d праблема патрабуе ўвагі</item>
+        <item quantity="few">%1$d праблемы патрабуюць ўвагі</item>
+        <item quantity="many">%1$d праблем патрабуюць ўвагі</item>
+        <item quantity="other">%1$d праблем патрабуюць ўвагі</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d налада супадае з "%2$s"</item>
+        <item quantity="few">%1$d налад супадаюць з "%2$s"</item>
+        <item quantity="many">%1$d налад супадаюць з "%2$s"</item>
+        <item quantity="other">%1$d налад супадаюць з "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d картка перакрывае гэта</item>
         <item quantity="few">%1$d карткі перакрываюць гэта</item>
@@ -59,6 +71,12 @@
         <item quantity="few">%1$d ядра</item>
         <item quantity="many">%1$d ядраў</item>
         <item quantity="other">%1$d ядраў</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d папярэджанне</item>
+        <item quantity="few">%1$d папярэджанні</item>
+        <item quantity="many">%1$d папярэджанняў</item>
+        <item quantity="other">%1$d папярэджанняў</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d змена</item>
@@ -95,12 +113,6 @@
         <item quantity="few">%1$s (%2$d файлы)</item>
         <item quantity="many">%1$s (%2$d файлаў)</item>
         <item quantity="other">%1$s (%2$d файлаў)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Усяго: %1$s (%2$d файл)</item>
-        <item quantity="few">Усяго: %1$s (%2$d файлы)</item>
-        <item quantity="many">Усяго: %1$s (%2$d файлаў)</item>
-        <item quantity="other">Усяго: %1$s (%2$d файлаў)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d рэліз новейшы за</item>
@@ -149,6 +161,37 @@
         <item quantity="few">Выбрана: %1$d</item>
         <item quantity="many">Выбрана: %1$d</item>
         <item quantity="other">Выбрана: %1$d</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d прылада</item>
+        <item quantity="few">%1$d прылады</item>
+        <item quantity="many">%1$d прылад</item>
+        <item quantity="other">%1$d прылады</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s **на %2$d з %3$d прылады.**</item>
+        <item quantity="few">%1$s **на %2$d з %3$d прылад.**</item>
+        <item quantity="many">%1$s **на %2$d з %3$d прылад.**</item>
+        <item quantity="other">%1$s **на %2$d з %3$d прылад.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Гатова да ўсталёўкі на вашу прыладу</item>
+        <item quantity="few">Гатова да ўсталёўкі на вашы прылады</item>
+        <item quantity="many">Гатова да ўсталёўкі на вашы прылады</item>
+        <item quantity="other">Гатова да ўсталёўкі на вашы прылады</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Гатова да ўсталёўкі на вашу прыладу. %1$s на %2$s будзе абноўлена на месцы, а даныя праграмы застануцься</item>
+        <item quantity="few">Гатова да ўсталёўкі на вашы прылады. %1$s на %2$s будзе абноўлена на месцы, а даныя праграмы застануцься</item>
+        <item quantity="many">Гатова да ўсталёўкі на вашы прылады. %1$s на %2$s будзе абноўлена на месцы, а даныя праграмы застануцься</item>
+        <item quantity="other">Гатова да ўсталёўкі на вашы прылады. %1$s на %2$s будзе абноўлена на месцы, а даныя праграмы застануцься</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Усталёўка на %1$s. Трымайце прыладу падключанай</item>
+        <item quantity="few">Усталёўка на %1$s. Трымайце прылады падключанымі</item>
+        <item quantity="many">Усталёўка на %1$s. Трымайце прылады падключанымі</item>
+        <item quantity="other">Усталёўка на %1$s. Трымайце прылады падключанымі</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

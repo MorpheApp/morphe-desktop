@@ -509,6 +509,7 @@ class BatchPlanResolver(
             val candidateIds: Set<String> = if (isSimpleMode) {
                 defaultIds
             } else {
+                val universalIds = patches.filter { it.isUniversal }.mapTo(mutableSetOf()) { it.uniqueId }
                 val saved = preferencesRepository.get(sourceName, packageName)
                 if (saved != null) {
                     val byName = patches.associateBy { it.name }
@@ -538,7 +539,7 @@ class BatchPlanResolver(
                     }
 
                     if (bundleIncompatible) {
-                        defaultIds
+                        combined.intersect(universalIds)
                     } else {
                         anySavedOrManual = true
                         if (apkVersion.isNotBlank()) {
@@ -562,6 +563,8 @@ class BatchPlanResolver(
                             }
                         }
                         historySeed.intersect(validIds)
+                    } else if (!historySeed.isNullOrEmpty()) {
+                        historySeed.intersect(universalIds)
                     } else {
                         defaultIds
                     }

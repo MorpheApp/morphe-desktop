@@ -28,6 +28,14 @@
         <item quantity="one">%1$d პატჩი</item>
         <item quantity="other">%1$d პატჩი</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d პრობლემას სჭირდება ყურადღება</item>
+        <item quantity="other">%1$d პრობლემას სჭირდება ყურადღება</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d პარამეტრი შეესაბამება "%2$s"-ს</item>
+        <item quantity="other">%1$d პარამეტრი შეესაბამება "%2$s"-ს</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d ბარათი ამას ანაცვლებს</item>
         <item quantity="other">%1$d ბარათი ამას ანაცვლებს</item>
@@ -39,6 +47,10 @@
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="one">%1$d ბირთვი</item>
         <item quantity="other">%1$d ბირთვი</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d გაფრთხილება</item>
+        <item quantity="other">%1$d გაფრთხილება</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d ცვლილება</item>
@@ -64,10 +76,6 @@
         <item quantity="one">%1$s (%2$d ფაილი)</item>
         <item quantity="other">%1$s (%2$d ფაილი)</item>
     </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">სულ: %1$s (%2$d ფაილი)</item>
-        <item quantity="other">სულ: %1$s (%2$d ფაილი)</item>
-    </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d რელიზი უფრო ახალია ვიდრე</item>
         <item quantity="other">%1$d რელიზი უფრო ახალია ვიდრე</item>
@@ -86,7 +94,7 @@
     </plurals>
     <plurals name="versions_option_count">
         <item quantity="one">%1$d ოფცია</item>
-        <item quantity="other">%1$d ოფცია</item>
+        <item quantity="other">%1$d ვარიანტი</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%1$d %2$d-დან აპლიკაცია მზადაა</item>
@@ -99,6 +107,27 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d შერჩეულია</item>
         <item quantity="other">%1$d შერჩეულია</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d მოწყობილობა</item>
+        <item quantity="other">%1$d მოწყობილობა</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s არის **%2$d-ე მოწყობილობა %3$d-დან.**</item>
+        <item quantity="other">%1$s არის **%2$d-ე მოწყობილობა %3$d-დან.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">მზად არის თქვენს მოწყობილობაზე ინსტალაციისთვის</item>
+        <item quantity="other">მზად არის თქვენს მოწყობილობებზე ინსტალაციისთვის</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">მზად არის თქვენს მოწყობილობაზე ინსტალაციისთვის. %1$s %2$s-ზე განახლდება არსებულ ადგილზე და შეინარჩუნებს აპლიკაციის მონაცემებს</item>
+        <item quantity="other">მზად არის თქვენს მოწყობილობებზე ინსტალაციისთვის. %1$s %2$s-ზე განახლდება არსებულ ადგილზე და შეინარჩუნებს აპლიკაციის მონაცემებს</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">ინსტალაცია %1$s-ზე. შეინარჩუნეთ მოწყობილობის კავშირი</item>
+        <item quantity="other">ინსტალაცია %1$s-ზე. შეინარჩუნეთ მოწყობილობების კავშირი</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

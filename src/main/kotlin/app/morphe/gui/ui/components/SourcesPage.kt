@@ -33,6 +33,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
@@ -73,8 +74,6 @@ import app.morphe.gui.util.openInFolder
 import app.morphe.morphe_desktop.generated.resources.*
 import java.io.File
 import kotlin.math.max
-import kotlin.time.Duration.Companion.milliseconds
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -127,6 +126,10 @@ fun SourcesPage(
     val canReorder = enabled && sources.size > 1
     val enabledCount = sources.count { it.enabled }
     val ordered = workingOrder.mapNotNull { sourcesById[it] }
+
+    var entranceShown by rememberSaveable { mutableStateOf(false) }
+    val playEntrance = remember { !entranceShown }
+    LaunchedEffect(Unit) { entranceShown = true }
 
     val uriHandler = LocalUriHandler.current
     val scroll = rememberScrollState()
@@ -264,7 +267,7 @@ fun SourcesPage(
                                         )
                                     }
                                     .animatePlacement(enabled = !isDragging)
-                                    .staggeredEntrance(index)
+                                    .staggeredEntrance(index, play = playEntrance)
                                     .zIndex(if (isDragging) 1f else 0f)
                                     .graphicsLayer {
                                         if (isDragging) {
@@ -499,22 +502,6 @@ private fun Modifier.animatePlacement(enabled: Boolean): Modifier = composed {
             }
             anim.value - target
         }
-}
-
-private fun Modifier.staggeredEntrance(index: Int): Modifier = composed {
-    val progress = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
-        delay((80L + index * 40L).milliseconds)
-        progress.animateTo(1f, spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow))
-    }
-    graphicsLayer {
-        val p = progress.value
-        alpha = p.coerceIn(0f, 1f)
-        translationY = (1f - p) * 10.dp.toPx()
-        val scale = 0.98f + 0.02f * p
-        scaleX = scale
-        scaleY = scale
-    }
 }
 
 @Composable

@@ -18,11 +18,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavDestination.Companion.hasRoute
 import app.morphe.engine.PatchEngine
 import app.morphe.gui.HomeScreenRoute
 import app.morphe.gui.LocalModeState
 import app.morphe.gui.LocalNavController
 import app.morphe.gui.LocalPatchingCompleted
+import app.morphe.gui.PatchSelectionScreenRoute
 import app.morphe.gui.ResultScreenRoute
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.screens.home.components.SimpleTopBar
@@ -88,9 +90,12 @@ fun PatchingScreenContent(viewModel: PatchingViewModel) {
             navController.navigate(
                 ResultScreenRoute(
                     outputPath = uiState.outputPath!!,
-                    isMount = viewModel.getConfig().mount
+                    isMount = viewModel.getConfig().mount,
+                    patchDuration = uiState.elapsedSec,
                 )
-            )
+            ) {
+                popUpTo<HomeScreenRoute> { inclusive = false }
+            }
         } else if ((uiState.status == PatchingStatus.FAILED || uiState.status == PatchingStatus.CANCELLED) && !uiState.hasAutoNavigated) {
             delay(1500.milliseconds)
             viewModel.markAutoNavigated()
@@ -98,135 +103,127 @@ fun PatchingScreenContent(viewModel: PatchingViewModel) {
     }
 
     val isSimple = LocalModeState.current.isSimple
+    val isFailed = uiState.hasAutoNavigated &&
+        (uiState.status == PatchingStatus.FAILED || uiState.status == PatchingStatus.CANCELLED)
+    val canChangePatches = !isSimple &&
+        navController.previousBackStackEntry?.destination?.hasRoute<PatchSelectionScreenRoute>() == true
 
-    if (isSimple) {
+    AnimatedContent(
+        targetState = isFailed,
+        modifier = Modifier.fillMaxSize(),
+        transitionSpec = { Animations.screenEnter togetherWith Animations.screenExit },
+    ) { failed ->
+        if (failed) {
+            PatchingFailureScreen(
+                uiState = uiState,
+                config = viewModel.getConfig(),
+                onBackToHome = { navController.popBackStack(HomeScreenRoute, inclusive = false) },
+                onChangePatches = if (canChangePatches) {
+                    { navController.popBackStack() }
+                } else {
+                    null
+                },
+            )
+            return@AnimatedContent
+        }
+
+        if (isSimple) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(screenScrim)
+            ) {
+                SimpleTopBar()
+
+                Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                    SimplePatchingContent(
+                        progress = uiState.progress,
+                        completedPatches = uiState.patchedCount,
+                        totalPatches = uiState.totalPatches,
+                        step = uiState.currentStep,
+                        isCompleted = uiState.status == PatchingStatus.COMPLETED,
+                        isActive = uiState.isInProgress,
+                        onCancel = { viewModel.cancelPatching() }
+                    )
+                }
+            }
+            return@AnimatedContent
+        }
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .background(screenScrim)
         ) {
-            SimpleTopBar()
+            PatchingHeader(
+                uiState = uiState,
+                onBackClick = { navController.popBackStack() },
+                onCancelClick = { viewModel.cancelPatching() }
+            )
 
-            AnimatedContent(
-                targetState = uiState.hasAutoNavigated && (uiState.status == PatchingStatus.FAILED || uiState.status == PatchingStatus.CANCELLED),
-                modifier = Modifier.weight(1f).fillMaxWidth(),
-                transitionSpec = { Animations.screenEnter togetherWith Animations.screenExit }
-            ) { isFailed ->
-                if (isFailed) {
-                    Box(modifier = Modifier.fillMaxSize()) {
-                        ExpertFailureContent(
-                            uiState = uiState,
-                            config = viewModel.getConfig(),
-                            onBackToHome = { navController.popBackStack(HomeScreenRoute, inclusive = false) }
-                        )
-                    }
-                } else {
-                    Box(modifier = Modifier.fillMaxSize()) {
-                        SimplePatchingContent(
-                            progress = uiState.progress,
-                            completedPatches = uiState.patchedCount,
-                            totalPatches = uiState.totalPatches,
-                            step = uiState.currentStep,
-                            isCompleted = uiState.status == PatchingStatus.COMPLETED,
-                            isActive = uiState.isInProgress,
-                            onCancel = { viewModel.cancelPatching() }
-                        )
-                    }
-                }
-            }
-        }
-        return
-    }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(screenScrim)
-    ) {
-        PatchingHeader(
-            uiState = uiState,
-            onBackClick = { navController.popBackStack() },
-            onCancelClick = { viewModel.cancelPatching() }
-        )
-
-        AnimatedContent(
-            targetState = uiState.hasAutoNavigated && (uiState.status == PatchingStatus.FAILED || uiState.status == PatchingStatus.CANCELLED),
-            modifier = Modifier.weight(1f).fillMaxWidth(),
-            transitionSpec = { Animations.screenEnter togetherWith Animations.screenExit }
-        ) { isFailed ->
-            if (isFailed) {
-                Box(modifier = Modifier.fillMaxSize()) {
-                    ExpertFailureContent(
-                        uiState = uiState,
-                        config = viewModel.getConfig(),
-                        onBackToHome = { navController.popBackStack(HomeScreenRoute, inclusive = false) }
+            Column(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    ExpertProgressHeader(
+                        uiState = uiState
                     )
-                }
-            } else {
-                Column(modifier = Modifier.fillMaxSize()) {
-                    Column(
+
+                    Box(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxWidth()
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                            .clip(MorpheTheme.shapes.medium)
+                            .background(panelFill)
+                            .outlineBorder(borderColor, MorpheTheme.shapes.medium)
                     ) {
-                        ExpertProgressHeader(
-                            uiState = uiState
-                        )
+                        ProvideTextStyle(MorpheTheme.typography.codeSmall) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .verticalScroll(scrollState)
+                                    .padding(12.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                StartBannerCard(uiState)
+                                Spacer(modifier = Modifier.height(12.dp))
 
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxWidth()
-                                .clip(MorpheTheme.shapes.medium)
-                                .background(panelFill)
-                                .outlineBorder(borderColor, MorpheTheme.shapes.medium)
-                        ) {
-                            ProvideTextStyle(MorpheTheme.typography.codeSmall) {
-                                Column(
-                                    modifier = Modifier
-                                        .fillMaxSize()
-                                        .verticalScroll(scrollState)
-                                        .padding(12.dp),
-                                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                                ) {
-                                    StartBannerCard(uiState)
+                                uiState.logs.forEach { entry ->
+                                    LogEntryRow(entry)
+                                }
+
+                                if (uiState.status == PatchingStatus.COMPLETED) {
                                     Spacer(modifier = Modifier.height(12.dp))
-
-                                    uiState.logs.forEach { entry ->
-                                        LogEntryRow(entry)
-                                    }
-
-                                    if (uiState.status == PatchingStatus.COMPLETED) {
-                                        Spacer(modifier = Modifier.height(12.dp))
-                                        SuccessSummaryCard(uiState)
-                                    }
+                                    SuccessSummaryCard(uiState)
                                 }
                             }
+                        }
 
-                            VerticalScrollbar(
-                                modifier = Modifier
-                                    .align(Alignment.CenterEnd)
-                                    .fillMaxHeight(),
-                                adapter = rememberScrollbarAdapter(scrollState),
-                                style = MorpheScrollbarStyle()
+                        VerticalScrollbar(
+                            modifier = Modifier
+                                .align(Alignment.CenterEnd)
+                                .fillMaxHeight(),
+                            adapter = rememberScrollbarAdapter(scrollState),
+                            style = MorpheScrollbarStyle()
+                        )
+                    }
+                }
+
+                if (!uiState.hasAutoNavigated) {
+                    when (uiState.status) {
+                        PatchingStatus.COMPLETED,
+                        PatchingStatus.FAILED,
+                        PatchingStatus.CANCELLED -> {
+                            PatchingResultBottomBar(
+                                status = uiState.status,
+                                borderColor = borderColor
                             )
                         }
-                    }
-
-                    if (!uiState.hasAutoNavigated) {
-                        when (uiState.status) {
-                            PatchingStatus.COMPLETED,
-                            PatchingStatus.FAILED,
-                            PatchingStatus.CANCELLED -> {
-                                PatchingResultBottomBar(
-                                    status = uiState.status,
-                                    borderColor = borderColor
-                                )
-                            }
-                            else -> {}
-                        }
+                        else -> {}
                     }
                 }
             }

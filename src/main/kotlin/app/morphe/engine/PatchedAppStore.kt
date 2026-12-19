@@ -31,6 +31,7 @@ class PatchedAppStore(
     }
 
     private val mutex = Mutex()
+    @Volatile
     private var cache: List<PatchedAppRecord>? = null
 
     private val _changes = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
@@ -42,6 +43,9 @@ class PatchedAppStore(
     suspend fun getAll(): List<PatchedAppRecord> = withContext(Dispatchers.IO) {
         mutex.withLock { load() }
     }
+
+    /** Returns the records already cached in memory without disk I/O, or empty if not yet loaded. */
+    fun cachedAll(): List<PatchedAppRecord> = cache.orEmpty()
 
     /** Returns the record for [packageName], or null if not found. */
     suspend fun get(packageName: String): PatchedAppRecord? = withContext(Dispatchers.IO) {

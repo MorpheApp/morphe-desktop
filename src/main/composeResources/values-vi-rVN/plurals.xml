@@ -21,6 +21,12 @@
     <plurals name="patch_selection_group_patch_count">
         <item quantity="other">%1$d bản vá</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="other">%1$d vấn đề cần chú ý</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="other">%1$d cài đặt khớp với "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="other">%1$d thẻ ghi đè cái này</item>
     </plurals>
@@ -29,6 +35,9 @@
     </plurals>
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="other">%1$d lõi</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="other">%1$d cảnh báo</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="other">%1$d thay đổi</item>
@@ -47,9 +56,6 @@
     </plurals>
     <plurals name="settings_cache_category_summary">
         <item quantity="other">%1$s (%2$d tệp)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="other">Tổng cộng: %1$s (%2$d tệp)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="other">%1$d bản phát hành mới hơn</item>
@@ -74,6 +80,22 @@
     </plurals>
     <plurals name="batch_selected_count">
         <item quantity="other">%1$d đã chọn</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="other">%1$d thiết bị</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="other">%1$s **đang ở %2$d trong số %3$d thiết bị.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="other">Sẵn sàng để cài đặt trên các thiết bị của bạn</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="other">Sẵn sàng để cài đặt trên các thiết bị của bạn. %1$s trên %2$s sẽ được cập nhật tại chỗ và giữ lại dữ liệu ứng dụng</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="other">Đang cài đặt vào %1$s. Hãy giữ cho các thiết bị được kết nối</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

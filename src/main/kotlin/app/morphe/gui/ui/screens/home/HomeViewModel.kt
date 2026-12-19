@@ -5,6 +5,9 @@
 
 package app.morphe.gui.ui.screens.home
 
+import app.morphe.gui.util.AppNotifier
+import app.morphe.engine.util.installPatchedApk
+import app.morphe.engine.util.linkTargets
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.morphe.engine.MorpheConstants
@@ -177,6 +180,7 @@ class HomeViewModel(
                 ?: OriginalApkStore.shared.outputBaseFor(inputFile),
             appDisplayName = apkInfo.appName,
             appVersion = apkInfo.versionName,
+            format = engineConfigData.outputNameFormat(),
         )
 
         val resolvedSources = if (!relevantResolved.isNullOrEmpty()) {
@@ -281,6 +285,7 @@ class HomeViewModel(
                 ?: OriginalApkStore.shared.outputBaseFor(inputFile),
             appDisplayName = record.displayName,
             appVersion = record.apkVersion,
+            format = engineConfigData.outputNameFormat(),
         )
 
         val isDifferentSource = chosenSourceName != null &&
@@ -420,12 +425,9 @@ class HomeViewModel(
         if (!device.isReady || _uiState.value.installingPackage != null) return
         _uiState.value = _uiState.value.copy(installingPackage = packageName)
         viewModelScope.launch {
-            val result = adbManager.installApk(record.outputApkPath, device.id)
-
-            // Configure app link routing if enabled.
-            if (result.isSuccess) {
-                adbManager.routeLinksAfterInstall(device.id, record, engineConfigRepository.loadConfig())
-            }
+            val engineConfig = engineConfigRepository.loadConfig()
+            val result = adbManager.installPatchedApk(record.outputApkPath, device.id, engineConfig, links = record.linkTargets)
+            AppNotifier.installFinished(record.displayName, device.displayName, result.isSuccess)
 
             val installError = result.exceptionOrNull()?.let {
                 (it as? AdbException)?.getUserMessage() ?: getString(Res.string.home_install_failed, it.message ?: "")
@@ -1133,7 +1135,7 @@ class HomeViewModel(
         return repo.downloadPatches(release, onProgress).map { }
     }
 
-    /** Resolves patch files scoped strictly to the sources recorded in [PatchedAppRecord.sourcesSnapshot] or [chosenSourceName]. */
+    /** Resolves patch files for [chosenSourceName], or for every enabled source when none is chosen. */
     suspend fun resolvePatchFilesFor(
         record: PatchedAppRecord,
         overrides: Map<String, BundleChoice>,
@@ -1149,10 +1151,7 @@ class HomeViewModel(
                 source.name.equals(sanitizedChosen, ignoreCase = true)
             }
         } else {
-            val activeSources = activePatchSourcesFor(record)
-            val activeIds = activeSources.map { it.id }.toSet()
-            val activeNames = activeSources.map { it.name }.toSet()
-            allEnabled.filter { [source, _] -> source.id in activeIds || source.name in activeNames }
+            allEnabled
         }
         if (matching.isEmpty()) {
             val targetDesc = chosenSourceName ?: activePatchSourcesFor(record).joinToString { it.name }

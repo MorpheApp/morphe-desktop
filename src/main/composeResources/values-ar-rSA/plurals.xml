@@ -56,6 +56,22 @@
         <item quantity="many">%1$d تعديل</item>
         <item quantity="other">%1$d تعديل</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="zero">%1$d مشكلة تحتاج إلى اهتمام</item>
+        <item quantity="one">%1$d مشكلة تحتاج إلى اهتمام</item>
+        <item quantity="two">%1$d مشكلتان تحتاجان إلى اهتمام</item>
+        <item quantity="few">%1$d مشكلات تحتاج إلى اهتمام</item>
+        <item quantity="many">%1$d مشكلة تحتاج إلى اهتمام</item>
+        <item quantity="other">%1$d مشكلة تحتاج إلى اهتمام</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="zero">%1$d من الإعدادات تطابق "%2$s"</item>
+        <item quantity="one">%1$d إعداد يطابق "%2$s"</item>
+        <item quantity="two">%1$d إعدادان يطابقان "%2$s"</item>
+        <item quantity="few">%1$d من الإعدادات تطابق "%2$s"</item>
+        <item quantity="many">%1$d من الإعدادات تطابق "%2$s"</item>
+        <item quantity="other">%1$d من الإعدادات تطابق "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="zero">%1$d بطاقةً تتجاوز هذا</item>
         <item quantity="one">%1$d بطاقة تتجاوز هذا</item>
@@ -79,6 +95,14 @@
         <item quantity="few">%1$d أنوية</item>
         <item quantity="many">%1$d نواة</item>
         <item quantity="other">%1$d نواة</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="zero">%1$d تحذيرًا</item>
+        <item quantity="one">%1$d تحذير</item>
+        <item quantity="two">%1$d تحذيران</item>
+        <item quantity="few">%1$d تحذيرًا</item>
+        <item quantity="many">%1$d تحذيرًا</item>
+        <item quantity="other">%1$d تحذيرًا</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="zero">%1$d تغيير</item>
@@ -127,14 +151,6 @@
         <item quantity="few">%1$s (%2$d ملف)</item>
         <item quantity="many">%1$s (%2$d ملف)</item>
         <item quantity="other">%1$s (%2$d ملف)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="zero">الإجمالي: %1$s (%2$d ملف)</item>
-        <item quantity="one">الإجمالي: %1$s (%2$d ملف)</item>
-        <item quantity="two">الإجمالي: %1$s (%2$d ملف)</item>
-        <item quantity="few">الإجمالي: %1$s (%2$d ملف)</item>
-        <item quantity="many">الإجمالي: %1$s (%2$d ملف)</item>
-        <item quantity="other">الإجمالي: %1$s (%2$d ملف)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="zero">%1$d إصدارات أحدث من</item>
@@ -199,6 +215,47 @@
         <item quantity="few">تم تحديد %1$d</item>
         <item quantity="many">تم تحديد %1$d</item>
         <item quantity="other">تم تحديد %1$d</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="zero">%1$d أجهزة</item>
+        <item quantity="one">%1$d جهاز</item>
+        <item quantity="two">%1$d جهازان</item>
+        <item quantity="few">%1$d أجهزة</item>
+        <item quantity="many">%1$d جهازًا</item>
+        <item quantity="other">%1$d جهاز</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="zero">%1$s **موجود على %2$d من أصل %3$d أجهزة.**</item>
+        <item quantity="one">%1$s **موجود على %2$d من أصل %3$d جهاز.**</item>
+        <item quantity="two">%1$s **موجود على %2$d من أصل %3$d جهازين.**</item>
+        <item quantity="few">%1$s **موجود على %2$d من أصل %3$d أجهزة.**</item>
+        <item quantity="many">%1$s **موجود على %2$d من أصل %3$d جهازًا.**</item>
+        <item quantity="other">%1$s **موجود على %2$d من أصل %3$d جهاز.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="zero">جاهز للتثبيت على أجهزتك</item>
+        <item quantity="one">جاهز للتثبيت على جهازك</item>
+        <item quantity="two">جاهز للتثبيت على جهازيك</item>
+        <item quantity="few">جاهز للتثبيت على أجهزتك</item>
+        <item quantity="many">جاهز للتثبيت على أجهزتك</item>
+        <item quantity="other">جاهز للتثبيت على أجهزتك</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="zero">جاهز للتثبيت على أجهزتك. سيتم تحديث %1$s على %2$s في مكانه مع الاحتفاظ ببيانات التطبيق</item>
+        <item quantity="one">جاهز للتثبيت على جهازك. سيتم تحديث %1$s على %2$s في مكانه مع الاحتفاظ ببيانات التطبيق</item>
+        <item quantity="two">جاهز للتثبيت على جهازيك. سيتم تحديث %1$s على %2$s في مكانه مع الاحتفاظ ببيانات التطبيق</item>
+        <item quantity="few">جاهز للتثبيت على أجهزتك. سيتم تحديث %1$s على %2$s في مكانه مع الاحتفاظ ببيانات التطبيق</item>
+        <item quantity="many">جاهز للتثبيت على أجهزتك. سيتم تحديث %1$s على %2$s في مكانه مع الاحتفاظ ببيانات التطبيق</item>
+        <item quantity="other">جاهز للتثبيت على أجهزتك. سيتم تحديث %1$s على %2$s في مكانه مع الاحتفاظ ببيانات التطبيق</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="zero">جارٍ التثبيت على %1$s. يرجى إبقاء الأجهزة متصلة</item>
+        <item quantity="one">جارٍ التثبيت على %1$s. يرجى إبقاء الجهاز متصلًا</item>
+        <item quantity="two">جارٍ التثبيت على %1$s. يرجى إبقاء الجهازين متصلين</item>
+        <item quantity="few">جارٍ التثبيت على %1$s. يرجى إبقاء الأجهزة متصلة</item>
+        <item quantity="many">جارٍ التثبيت على %1$s. يرجى إبقاء الأجهزة متصلة</item>
+        <item quantity="other">جارٍ التثبيت على %1$s. يرجى إبقاء الأجهزة متصلة</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

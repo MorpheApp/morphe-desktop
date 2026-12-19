@@ -58,6 +58,7 @@ import app.morphe.gui.util.AvatarLoader
 import app.morphe.morphe_desktop.generated.resources.Res
 import app.morphe.morphe_desktop.generated.resources.source_card_priority
 import io.ktor.client.HttpClient
+import java.util.concurrent.ConcurrentHashMap
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
@@ -67,16 +68,19 @@ private const val LOGO_BORDER_ALPHA = 0.45f
 
 internal class SourceAvatarState(val bitmap: ImageBitmap?, val accentHue: Float?, val accentSaturation: Float)
 
+private val shownAvatars = ConcurrentHashMap<List<String>, SourceAvatarState>()
+
 @Composable
 internal fun rememberSourceAvatar(source: PatchSource): SourceAvatarState {
     val urls = remember(source.type, source.url) { AvatarLoader.resolveAvatarUrls(source) }
     if (urls.isEmpty()) return SourceAvatarState(null, null, 0f)
     val httpClient: HttpClient = koinInject()
-    var state by remember(urls) { mutableStateOf(SourceAvatarState(null, null, 0f)) }
+    var state by remember(urls) { mutableStateOf(shownAvatars[urls] ?: SourceAvatarState(null, null, 0f)) }
     LaunchedEffect(urls) {
         val bmp = AvatarLoader.loadFirstAvatar(urls, httpClient) ?: return@LaunchedEffect
+        if (bmp === state.bitmap) return@LaunchedEffect
         val [hue, sat] = dominantHue(bmp) ?: (null to 0f)
-        state = SourceAvatarState(bmp, hue, sat)
+        state = SourceAvatarState(bmp, hue, sat).also { shownAvatars[urls] = it }
     }
     return state
 }

@@ -19,6 +19,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.components.MorpheBadge
 import app.morphe.gui.ui.screens.patching.PatchingUiState
+import app.morphe.gui.ui.screens.patching.heapSummaryMb
+import app.morphe.gui.ui.screens.patching.resolveJavaRuntimeInfo
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.panelFill
@@ -145,19 +147,7 @@ internal fun StartBannerCard(
                 modifier = Modifier.weight(1f))
         }
 
-        val javaVendor = System.getProperty("java.vendor") ?: ""
-        val vmName = System.getProperty("java.vm.name") ?: ""
-        val javaName = when {
-            javaVendor.contains("Adoptium", ignoreCase = true) -> "Temurin"
-            javaVendor.contains("Azul", ignoreCase = true) -> "Azul"
-            javaVendor.contains("Amazon", ignoreCase = true) -> "Corretto"
-            javaVendor.contains("Microsoft", ignoreCase = true) -> "Microsoft"
-            javaVendor.contains("Oracle", ignoreCase = true) -> "Oracle"
-            javaVendor.contains("BellSoft", ignoreCase = true) -> "Liberica"
-            vmName.contains("OpenJDK", ignoreCase = true) -> "OpenJDK"
-            else -> javaVendor.takeIf { it.isNotBlank() } ?: "Java"
-        }
-        val runtimeInfo = "$javaName ${System.getProperty("java.version") ?: "?"}"
+        val runtimeInfo = resolveJavaRuntimeInfo()
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -207,8 +197,7 @@ internal fun StartBannerCard(
 internal fun SuccessSummaryCard(
     uiState: PatchingUiState
 ) {
-    val avgMemory = if (uiState.heapSamples.isNotEmpty()) uiState.heapSamples.average().toInt() else 0
-    val maxMemory = if (uiState.heapSamples.isNotEmpty()) uiState.heapSamples.maxOrNull() ?: 0 else 0
+    val [avgMemory, maxMemory] = uiState.heapSamples.heapSummaryMb()
 
     PatcherInfoCard(title = stringResource(Res.string.patching_success_title), variant = CardVariant.Success, badge = "✓") {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

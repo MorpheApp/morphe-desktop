@@ -42,6 +42,18 @@
         <item quantity="many">%1$d pataisos</item>
         <item quantity="other">%1$d pataisių</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d problema reikalauja dėmesio</item>
+        <item quantity="few">%1$d problemos reikalauja dėmesio</item>
+        <item quantity="many">%1$d problemų reikalauja dėmesio</item>
+        <item quantity="other">%1$d problemų reikalauja dėmesio</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d nustatymas atitinka "%2$s"</item>
+        <item quantity="few">%1$d nustatymai atitinka "%2$s"</item>
+        <item quantity="many">%1$d nustatymai atitinka "%2$s"</item>
+        <item quantity="other">%1$d nustatymai atitinka "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d kortelė perrašo tai</item>
         <item quantity="few">%1$d kortelės perrašo tai</item>
@@ -59,6 +71,12 @@
         <item quantity="few">%1$d branduoliai</item>
         <item quantity="many">%1$d branduolio</item>
         <item quantity="other">%1$d branduolių</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d įspėjimas</item>
+        <item quantity="few">%1$d įspėjimai</item>
+        <item quantity="many">%1$d įspėjimai</item>
+        <item quantity="other">%1$d įspėjimų</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d pakeitimas</item>
@@ -95,12 +113,6 @@
         <item quantity="few">%1$s (%2$d failai)</item>
         <item quantity="many">%1$s (%2$d failų)</item>
         <item quantity="other">%1$s (%2$d failų)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Iš viso: %1$s (%2$d failas)</item>
-        <item quantity="few">Iš viso: %1$s (%2$d failai)</item>
-        <item quantity="many">Iš viso: %1$s (%2$d failų)</item>
-        <item quantity="other">Iš viso: %1$s (%2$d failų)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d versija naujesnė už</item>
@@ -149,6 +161,37 @@
         <item quantity="few">%1$d pasirinkta</item>
         <item quantity="many">%1$d pasirinkta</item>
         <item quantity="other">%1$d pasirinkta</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d įrenginis</item>
+        <item quantity="few">%1$d įrenginiai</item>
+        <item quantity="many">%1$d įrenginių</item>
+        <item quantity="other">%1$d įrenginių</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s yra **%2$d iš %3$d įrenginio.**</item>
+        <item quantity="few">%1$s yra **%2$d iš %3$d įrenginių.**</item>
+        <item quantity="many">%1$s yra **%2$d iš %3$d įrenginių.**</item>
+        <item quantity="other">%1$s yra **%2$d iš %3$d įrenginių.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Parengta įdiegti į jūsų įrenginį</item>
+        <item quantity="few">Parengta įdiegti į jūsų įrenginius</item>
+        <item quantity="many">Parengta įdiegti į jūsų įrenginius</item>
+        <item quantity="other">Parengta įdiegti į jūsų įrenginius</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Parengta įdiegti į jūsų įrenginį. %1$s įrenginyje %2$s bus atnaujinta vietoje ir išsaugoti programėlės duomenys</item>
+        <item quantity="few">Parengta įdiegti į jūsų įrenginius. %1$s įrenginyje %2$s bus atnaujinta vietoje ir išsaugoti programėlės duomenys</item>
+        <item quantity="many">Parengta įdiegti į jūsų įrenginius. %1$s įrenginyje %2$s bus atnaujinta ir išsaugoti bus programėlės duomenys</item>
+        <item quantity="other">Parengta įdiegti į jūsų įrenginius. %1$s įrenginyje %2$s bus atnaujinta ir išsaugoti bus programėlės duomenys</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Diegiama į %1$s. Palaikykite įrenginį prijungtą</item>
+        <item quantity="few">Diegiama į %1$s. Palaikykite įrenginius prijungtus</item>
+        <item quantity="many">Diegiama į %1$s. Palaikykite įrenginius prijungtus</item>
+        <item quantity="other">Diegiama į %1$s. Palaikykite įrenginius prijungtus</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

@@ -1,3 +1,19 @@
+# [2.8.0-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.1-dev.6...v2.8.0-dev.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* Keep saved universal patch picks from other sources ([ab997e4](https://github.com/MorpheApp/morphe-desktop/commit/ab997e481449cb87a92409289768921d10e56675))
+* Make unselected patch source pill outlines visible ([ed55b7f](https://github.com/MorpheApp/morphe-desktop/commit/ed55b7f94751404e68b09539454d6a5b8e14231a))
+* Show all enabled patch sources when repatching ([75aecc8](https://github.com/MorpheApp/morphe-desktop/commit/75aecc852e5c6356d97185d55e238bfece4e7851))
+* Skip the middle tab when switching tabs ([28a565b](https://github.com/MorpheApp/morphe-desktop/commit/28a565bd1bb6dc906bb0c49276a4cbf75a03757c))
+* Stop download progress from flickering between parallel sources ([7575591](https://github.com/MorpheApp/morphe-desktop/commit/7575591eae3d50cba9906a3893dd092697b16b67))
+
+
+### Features
+
+* Redesign settings and the patch result screen ([#479](https://github.com/MorpheApp/morphe-desktop/issues/479)) ([ffb2d5f](https://github.com/MorpheApp/morphe-desktop/commit/ffb2d5f8c816b6aaff53d4c6196a2d1f840406b9))
+
 ## [2.7.1-dev.6](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.1-dev.5...v2.7.1-dev.6) (2026-12-15)
 
 

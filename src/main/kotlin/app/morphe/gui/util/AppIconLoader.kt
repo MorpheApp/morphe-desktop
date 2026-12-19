@@ -17,7 +17,7 @@ import app.morphe.engine.apk.BundleFormats
 import app.morphe.engine.network.sharedHttpClient
 import app.morphe.engine.util.AdbManager
 import app.morphe.engine.util.Logger
-import app.morphe.gui.LocalShowAppIcons
+import app.morphe.gui.LocalDownloadMissingAppIcons
 import app.morphe.patcher.apk.SplitArchive
 import io.ktor.client.request.get
 import io.ktor.client.request.header
@@ -98,9 +98,13 @@ object AppIconLoader {
     private val playStoreFailures = ConcurrentHashMap<String, Long>()
 
     /** Returns an icon already in memory for any of [sources] or for [packageName], without loading anything. */
-    fun cachedIcon(sources: List<AppIconSource>, packageName: String? = null): ImageBitmap? =
+    fun cachedIcon(
+        sources: List<AppIconSource>,
+        packageName: String? = null,
+        includePlayStore: Boolean = true,
+    ): ImageBitmap? =
         sources.firstNotNullOfOrNull { memoryCache[it] }
-            ?: packageName?.let { savedIcons[it] ?: playStoreIcons[it] }
+            ?: packageName?.let { savedIcons[it] ?: playStoreIcons[it]?.takeIf { includePlayStore } }
 
     /** Clears the in-memory icon cache. Call after the cache folder has been emptied. */
     fun clearMemoryCache() {
@@ -385,21 +389,17 @@ data class AppIconState(
  */
 @Composable
 fun rememberAppIcon(sources: List<AppIconSource>, packageName: String? = null): AppIconState {
-    val enabled = LocalShowAppIcons.current.value
-    val initial = AppIconState(bitmap = if (enabled) AppIconLoader.cachedIcon(sources, packageName) else null)
-    val state by produceState(initial, enabled, sources, packageName) {
-        if (!enabled) {
-            value = AppIconState()
-            return@produceState
-        }
+    val playStore = LocalDownloadMissingAppIcons.current.value
+    val initial = AppIconState(bitmap = AppIconLoader.cachedIcon(sources, packageName, includePlayStore = playStore))
+    val state by produceState(initial, playStore, sources, packageName) {
         // Show the saved icon straight away, then refresh it from the sources.
         val saved = packageName?.let { AppIconLoader.savedIcon(it) }
         if (value.bitmap == null) {
-            value = AppIconState(bitmap = saved ?: packageName?.let { AppIconLoader.keptPlayStoreIcon(it) })
+            value = AppIconState(bitmap = saved ?: packageName?.takeIf { playStore }?.let { AppIconLoader.keptPlayStoreIcon(it) })
         }
 
         val icon = AppIconLoader.load(sources, packageName) ?: saved
-        value = if (icon != null || packageName == null) {
+        value = if (icon != null || packageName == null || !playStore) {
             AppIconState(bitmap = icon)
         } else {
             // With nothing shown yet, a Play Store icon found now was fetched rather than kept
