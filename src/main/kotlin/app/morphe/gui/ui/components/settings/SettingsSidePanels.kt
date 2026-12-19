@@ -6,10 +6,6 @@
 package app.morphe.gui.ui.components.settings
 
 import androidx.compose.animation.animateColorAsState
-import app.morphe.gui.ui.screens.home.components.HomeSplitLayout
-import app.morphe.gui.ui.screens.home.components.HeaderBar
-import app.morphe.gui.ui.screens.home.HomeUiState
-import app.morphe.engine.model.SupportedApp
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -46,6 +42,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.morphe.engine.apk.ApkOutputNaming
+import app.morphe.engine.model.SupportedApp
 import app.morphe.engine.util.formatFileSize
 import app.morphe.gui.ui.components.LocalSettingsState
 import app.morphe.gui.ui.components.MorpheAppAvatar
@@ -58,6 +55,9 @@ import app.morphe.gui.ui.components.MorpheButtonVariant
 import app.morphe.gui.ui.components.MorpheStorageCylinder
 import app.morphe.gui.ui.components.handCursor
 import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.screens.home.HomeUiState
+import app.morphe.gui.ui.screens.home.components.HomeSplitLayout
+import app.morphe.gui.ui.screens.home.components.HeaderBar
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.backgrounds.AnimatedBackground
@@ -110,7 +110,6 @@ fun SettingsLivePreview(modifier: Modifier = Modifier) {
                             HeaderBar(uiState = homeState, onRetry = {})
                             HomeSplitLayout(
                                 uiState = homeState,
-                                padding = 24.dp,
                                 sourceNamesByPackage = emptyMap(),
                                 patchSourcesForSelectedApk = emptyList(),
                                 patchesLoaded = true,

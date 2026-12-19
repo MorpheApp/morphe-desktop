@@ -1,0 +1,975 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-desktop
+ */
+
+package app.morphe.gui.ui.screens.home.components
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.VerticalScrollbar
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.rememberScrollbarAdapter
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import app.morphe.engine.model.PatchedAppRecord
+import app.morphe.engine.model.SupportedApp
+import app.morphe.engine.model.VersionStatus
+import app.morphe.engine.util.DownloadUrlResolver.openUrlAndFollowRedirects
+import app.morphe.gui.ui.components.AppCard
+import app.morphe.gui.ui.components.FormFactorBadge
+import app.morphe.gui.ui.components.LocalCardFills
+import app.morphe.gui.ui.components.MorpheAppAvatar
+import app.morphe.gui.ui.components.MorpheAvatarSize
+import app.morphe.gui.ui.components.MorpheBadge
+import app.morphe.gui.ui.components.MorpheBadgeTone
+import app.morphe.gui.ui.components.MorpheButton
+import app.morphe.gui.ui.components.MorpheButtonSize
+import app.morphe.gui.ui.components.MorpheButtonVariant
+import app.morphe.gui.ui.components.MorpheCardChip
+import app.morphe.gui.ui.components.MorpheIconButton
+import app.morphe.gui.ui.components.MorpheIconButtonSize
+import app.morphe.gui.ui.components.MorpheIconButtonVariant
+import app.morphe.gui.ui.components.MorphePanel
+import app.morphe.gui.ui.components.MorpheScrollbarStyle
+import app.morphe.gui.ui.components.appCardColors
+import app.morphe.gui.ui.components.handCursor
+import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.screens.home.ApkInfo
+import app.morphe.gui.ui.screens.home.HomeUiState
+import app.morphe.gui.ui.screens.home.PatchedAppState
+import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.outlineBorder
+import app.morphe.gui.ui.theme.panelFill
+import app.morphe.gui.util.AppIconSource
+import app.morphe.gui.util.DeviceMonitor
+import app.morphe.gui.util.FormatUtils
+import app.morphe.gui.util.LocalPatchSourceHeader
+import app.morphe.gui.util.StatusColorType
+import app.morphe.gui.util.rememberAppIcon
+import app.morphe.gui.util.resolveStatusColorType
+import app.morphe.gui.util.toColor
+import app.morphe.morphe_desktop.generated.resources.*
+import java.io.File
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+
+private sealed interface InspectorMode {
+    data object Analyzing : InspectorMode
+    data class StagedApk(val filePath: String) : InspectorMode
+    data class SelectedApp(val packageName: String) : InspectorMode
+    data object Idle : InspectorMode
+}
+
+/** Fixed-width right contextual inspector handling analyzing, staged APK, app inspection, and idle states. */
+@Composable
+internal fun HomeInspectorPane(
+    uiState: HomeUiState,
+    entries: List<HomeAppEntry>,
+    inspectedEntry: HomeAppEntry?,
+    patchesLoaded: Boolean,
+    patchSourceNames: List<String>,
+    selectedPatchSource: String?,
+    onSelectPatchSource: ((String) -> Unit)?,
+    isSimple: Boolean,
+    isBatchRunning: Boolean,
+    onSelectPackage: (String?) -> Unit,
+    onClearApk: () -> Unit,
+    onBrowseClick: () -> Unit,
+    onContinueClick: () -> Unit,
+    onQuickRepatch: (PatchedAppRecord) -> Unit,
+    onInstallPatched: (String) -> Unit,
+    onOpenPatchedFolder: (PatchedAppRecord) -> Unit,
+    onOpenFullOptions: (PatchedAppRecord) -> Unit,
+    onPatchOutdatedAll: () -> Unit,
+    installingPackage: String? = null,
+    preparingPatch: Boolean = false,
+    patchPrepProgress: Pair<String, Float>? = null,
+    modifier: Modifier = Modifier,
+) {
+    val mode = when {
+        uiState.isAnalyzing -> InspectorMode.Analyzing
+        uiState.apkInfo != null -> InspectorMode.StagedApk(uiState.apkInfo.filePath)
+        inspectedEntry != null -> InspectorMode.SelectedApp(inspectedEntry.packageName)
+        else -> InspectorMode.Idle
+    }
+
+    Box(
+        modifier = modifier
+            .fillMaxHeight()
+            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.45f)),
+    ) {
+        AnimatedContent(
+            targetState = mode,
+            transitionSpec = {
+                fadeIn(tween(150)) togetherWith fadeOut(tween(120))
+            },
+            label = "homeInspectorMode",
+            modifier = Modifier.fillMaxSize(),
+        ) { target ->
+            when (target) {
+                InspectorMode.Analyzing -> {
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        AnalyzingSection()
+                    }
+                }
+                is InspectorMode.StagedApk -> {
+                    val apkInfo = uiState.apkInfo ?: return@AnimatedContent
+                    StagedApkInspector(
+                        apkInfo = apkInfo,
+                        patchesLoaded = patchesLoaded,
+                        patchSourceNames = patchSourceNames,
+                        selectedPatchSource = selectedPatchSource,
+                        onSelectPatchSource = onSelectPatchSource,
+                        isSimple = isSimple,
+                        onClearClick = onClearApk,
+                        onChangeClick = onBrowseClick,
+                        onContinueClick = onContinueClick,
+                    )
+                }
+                is InspectorMode.SelectedApp -> {
+                    val entry = entries.firstOrNull { it.packageName == target.packageName }
+                        ?: return@AnimatedContent
+                    AppDetailInspector(
+                        entry = entry,
+                        isSimple = isSimple,
+                        onClose = { onSelectPackage(null) },
+                        onBrowseClick = onBrowseClick,
+                        onQuickRepatch = onQuickRepatch,
+                        onInstallPatched = onInstallPatched,
+                        onOpenPatchedFolder = onOpenPatchedFolder,
+                        onOpenFullOptions = onOpenFullOptions,
+                        installing = installingPackage == entry.packageName,
+                        preparingPatch = preparingPatch,
+                        patchPrepProgress = patchPrepProgress,
+                    )
+                }
+                InspectorMode.Idle -> {
+                    IdleInspector(
+                        entries = entries,
+                        isDragHovering = uiState.isDragHovering,
+                        isBatchRunning = isBatchRunning,
+                        onBrowseClick = onBrowseClick,
+                        onSelectPackage = { pkg -> onSelectPackage(pkg) },
+                        onPatchOutdatedAll = onPatchOutdatedAll,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun StagedApkInspector(
+    apkInfo: ApkInfo,
+    patchesLoaded: Boolean,
+    patchSourceNames: List<String>,
+    selectedPatchSource: String?,
+    onSelectPatchSource: ((String) -> Unit)?,
+    isSimple: Boolean,
+    onClearClick: () -> Unit,
+    onChangeClick: () -> Unit,
+    onContinueClick: () -> Unit,
+) {
+    (val primary, val warning) = MorpheTheme.colors
+    val statusColorType = resolveStatusColorType(apkInfo.versionStatus, apkInfo.checksumStatus)
+    val showWarning = apkInfo.versionStatus == VersionStatus.EXPERIMENTAL ||
+        apkInfo.versionStatus == VersionStatus.BUILD_UNSUPPORTED ||
+        apkInfo.versionStatus == VersionStatus.UNSUPPORTED
+    val isWarningState = showWarning || apkInfo.isUnsupportedApp || apkInfo.hasLimitedInfo
+    val buttonColor = if (isWarningState) {
+        if (statusColorType == StatusColorType.PRIMARY) warning else statusColorType.toColor()
+    } else primary
+
+    val hasCompatiblePatches = !apkInfo.isUnsupportedApp && patchSourceNames.isNotEmpty()
+    val canProceed = patchesLoaded && (!isSimple || hasCompatiblePatches)
+    val scrollState = rememberScrollState()
+
+    Column(
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            SectionLabel(text = stringResource(Res.string.home_inspector_staged_apk))
+            MorpheIconButton(
+                icon = MorpheIcons.Close,
+                contentDescription = stringResource(Res.string.home_apk_info_remove_description),
+                size = MorpheIconButtonSize.COMPACT,
+                variant = MorpheIconButtonVariant.SURFACE,
+                onClick = onClearClick,
+            )
+        }
+
+        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(scrollState)
+                    .padding(end = 12.dp),
+            ) {
+                ApkInfoCard(
+                    apkInfo = apkInfo,
+                    modifier = Modifier.fillMaxWidth(),
+                    patchSourceNames = patchSourceNames,
+                    selectedPatchSource = selectedPatchSource,
+                    onSelectPatchSource = onSelectPatchSource,
+                    isSimple = isSimple,
+                )
+            }
+            VerticalScrollbar(
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .fillMaxHeight()
+                    .padding(vertical = 4.dp),
+                adapter = rememberScrollbarAdapter(scrollState),
+                style = MorpheScrollbarStyle(),
+            )
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            MorpheButton(
+                label = stringResource(Res.string.change_apk),
+                size = MorpheButtonSize.LARGE,
+                variant = MorpheButtonVariant.OUTLINED,
+                onClick = onChangeClick,
+                modifier = Modifier.weight(1f),
+            )
+            MorpheButton(
+                onClick = onContinueClick,
+                enabled = canProceed,
+                size = MorpheButtonSize.LARGE,
+                variant = MorpheButtonVariant.FILLED,
+                customColor = buttonColor,
+                modifier = Modifier.weight(1f),
+            ) {
+                if (!patchesLoaded) {
+                    LoadingIndicator(
+                        modifier = Modifier.size(16.dp),
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = stringResource(Res.string.status_loading),
+                        style = MorpheTheme.typography.labelLarge,
+                    )
+                } else {
+                    Text(
+                        text = stringResource(
+                            if (isSimple) Res.string.home_stage_patch
+                            else Res.string.home_stage_continue
+                        ),
+                        style = MorpheTheme.typography.labelLarge,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AppDetailInspector(
+    entry: HomeAppEntry,
+    isSimple: Boolean,
+    onClose: () -> Unit,
+    onBrowseClick: () -> Unit,
+    onQuickRepatch: (PatchedAppRecord) -> Unit,
+    onInstallPatched: (String) -> Unit,
+    onOpenPatchedFolder: (PatchedAppRecord) -> Unit,
+    onOpenFullOptions: (PatchedAppRecord) -> Unit,
+    installing: Boolean,
+    preparingPatch: Boolean,
+    patchPrepProgress: Pair<String, Float>?,
+) {
+    val cardFills = LocalCardFills.current
+    val uriHandler = LocalUriHandler.current
+    val patchSourceHeader = LocalPatchSourceHeader.current
+    val readyDevice = DeviceMonitor.state.collectAsState().value.selectedDevice?.takeIf { it.isReady }
+    (val titleColor = title, val subtitleColor = subtitle, val isMonochrome) = appCardColors()
+    val scrollState = rememberScrollState()
+
+    val iconSources = remember(entry.packageName, entry.patchedRecord, readyDevice?.id, entry.isOnDevice) {
+        buildList {
+            entry.patchedRecord?.let { (val outputApkPath, val inputApkPath) ->
+                add(AppIconSource.Apk(File(outputApkPath)))
+                add(AppIconSource.Apk(File(inputApkPath)))
+            }
+            readyDevice?.id?.let { id ->
+                val pkg = entry.patchedRecord?.installedPackageName ?: entry.packageName
+                add(AppIconSource.Device(id, pkg))
+            }
+        }
+    }
+
+    Column(
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(scrollState)
+                    .padding(end = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                // App Identity Header Card
+                AppCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    cornerRadius = MorpheTheme.shapes.mediumDp,
+                    appIconColorHex = entry.appIconColorHex,
+                    fill = cardFills[entry.packageName],
+                    interactive = false,
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Row(verticalAlignment = Alignment.Top) {
+                            MorpheAppAvatar(
+                                name = entry.displayName,
+                                size = MorpheAvatarSize.LARGE,
+                                onGradient = !isMonochrome,
+                                icon = rememberAppIcon(iconSources, packageName = entry.packageName),
+                            )
+                            Spacer(Modifier.width(12.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    Text(
+                                        text = entry.displayName,
+                                        style = MorpheTheme.typography.titleMedium.copy(
+                                            color = titleColor,
+                                            fontWeight = FontWeight.SemiBold,
+                                        ),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.weight(1f, fill = false),
+                                    )
+                                    FormFactorBadge(
+                                        formFactor = entry.effectiveFormFactor,
+                                        onGradient = !isMonochrome,
+                                    )
+                                }
+                                Text(
+                                    text = entry.packageName,
+                                    style = MorpheTheme.typography.labelSmall.copy(color = subtitleColor),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                            Spacer(Modifier.width(6.dp))
+                            Box(
+                                modifier = Modifier
+                                    .size(28.dp)
+                                    .clip(MorpheTheme.shapes.small)
+                                    .background(
+                                        if (isMonochrome) MaterialTheme.colorScheme.surfaceVariant
+                                        else Color.Black.copy(alpha = 0.28f)
+                                    )
+                                    .handCursor()
+                                    .clickable(onClick = onClose),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    imageVector = MorpheIcons.Close,
+                                    contentDescription = stringResource(Res.string.close),
+                                    tint = titleColor,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                            }
+                        }
+
+                        if (entry.isPatched || entry.isOnDevice || entry.deviceInfo?.installPending == true) {
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                if (entry.patchedState != PatchedAppState.NEVER_PATCHED) {
+                                    PatchedStateBadge(entry.patchedState)
+                                }
+                                if (entry.isOnDevice) {
+                                    val deviceText = readyDevice?.displayName?.let { name ->
+                                        "${stringResource(Res.string.home_app_row_on_device)} · $name"
+                                    } ?: stringResource(Res.string.home_app_row_on_device)
+                                    MorpheBadge(
+                                        text = deviceText,
+                                        containerColor = if (isMonochrome) MorpheTheme.colors.success.copy(alpha = 0.16f)
+                                            else Color.White.copy(alpha = 0.20f),
+                                        contentColor = if (isMonochrome) MorpheTheme.colors.success else Color.White,
+                                        onGradient = false,
+                                    )
+                                }
+                                if (entry.deviceInfo?.installPending == true) {
+                                    MorpheBadge(
+                                        text = stringResource(Res.string.home_your_apps_install_ready),
+                                        tone = MorpheBadgeTone.Primary,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Patched App Quick Actions (full config stays in PatchedAppDetailDialog)
+                entry.patchedRecord?.let { record ->
+                    val outputExists = remember(record.outputApkPath) { File(record.outputApkPath).exists() }
+                    MorphePanel(
+                        color = panelFill,
+                        border = outlineStrokeOrMuted(),
+                    ) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = stringResource(Res.string.home_inspector_last_patched),
+                                    style = MorpheTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                Text(
+                                    text = "${relativeOrShortDate(record.patchedAt)} · ${formatVersionTag(record.apkVersion)}",
+                                    style = MorpheTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                val repatchLabel = when {
+                                    preparingPatch && patchPrepProgress != null ->
+                                        stringResource(Res.string.home_detail_downloading_percent, (patchPrepProgress.second * 100f).toInt())
+                                    preparingPatch -> stringResource(Res.string.home_action_preparing)
+                                    entry.hasUpdate -> stringResource(Res.string.home_action_update)
+                                    else -> stringResource(Res.string.home_action_repatch)
+                                }
+                                MorpheButton(
+                                    label = repatchLabel,
+                                    variant = MorpheButtonVariant.FILLED,
+                                    size = MorpheButtonSize.COMPACT,
+                                    enabled = !preparingPatch,
+                                    onClick = { onQuickRepatch(record) },
+                                    modifier = Modifier.weight(1f),
+                                )
+
+                                val installLabel = when {
+                                    installing -> stringResource(Res.string.home_action_installing)
+                                    entry.isOnDevice -> stringResource(Res.string.home_action_reinstall_to_device)
+                                    else -> stringResource(Res.string.home_action_install_to_device)
+                                }
+                                MorpheButton(
+                                    label = installLabel,
+                                    variant = MorpheButtonVariant.OUTLINED,
+                                    size = MorpheButtonSize.COMPACT,
+                                    enabled = readyDevice != null && outputExists && !installing,
+                                    onClick = { onInstallPatched(record.packageName) },
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                MorpheButton(
+                                    label = stringResource(Res.string.home_inspector_open_folder),
+                                    icon = MorpheIcons.FolderOpen,
+                                    variant = MorpheButtonVariant.GHOST,
+                                    size = MorpheButtonSize.COMPACT,
+                                    onClick = { onOpenPatchedFolder(record) },
+                                )
+                                MorpheButton(
+                                    label = stringResource(Res.string.home_inspector_full_options),
+                                    variant = MorpheButtonVariant.GHOST,
+                                    size = MorpheButtonSize.COMPACT,
+                                    onClick = { onOpenFullOptions(record) },
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Download Compatible APKs
+                entry.supportedApp?.let { app ->
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        SectionLabel(text = stringResource(Res.string.home_inspector_download_apk))
+
+                        val stableLabel = app.recommendedVersion?.let { formatVersionTag(it) }
+                            ?: stringResource(Res.string.home_app_row_any)
+                        DownloadLinkRow(
+                            title = "${stringResource(Res.string.version_label_latest_stable)} · $stableLabel",
+                            subtitle = stringResource(Res.string.home_inspector_stable_hint),
+                            accent = MorpheTheme.colors.primary,
+                            enabled = app.apkDownloadUrl != null,
+                            onClick = {
+                                app.apkDownloadUrl?.let { url ->
+                                    openUrlAndFollowRedirects(url, patchSourceHeader(app.packageName)) { resolved ->
+                                        uriHandler.openUri(resolved)
+                                    }
+                                }
+                            },
+                        )
+
+                        val latestExp = app.experimentalVersions.firstOrNull()
+                        if (!isSimple && latestExp != null) {
+                            DownloadLinkRow(
+                                title = "${stringResource(Res.string.home_app_row_latest_experimental)} · ${formatVersionTag(latestExp)}",
+                                subtitle = stringResource(Res.string.home_inspector_experimental_hint),
+                                accent = MorpheTheme.colors.warning,
+                                enabled = app.experimentalDownloadUrl != null,
+                                onClick = {
+                                    app.experimentalDownloadUrl?.let { url ->
+                                        openUrlAndFollowRedirects(url, patchSourceHeader(app.packageName)) { resolved ->
+                                            uriHandler.openUri(resolved)
+                                        }
+                                    }
+                                },
+                            )
+                        }
+
+                        if (!isSimple && app.supportedVersions.size > 1) {
+                            VersionChipSection(
+                                label = stringResource(Res.string.home_inspector_all_stable_versions),
+                                versions = app.supportedVersions,
+                                packageName = app.packageName,
+                                onOpenUrl = uriHandler::openUri,
+                                requiredBuildCodesFor = app::requiredBuildCodes,
+                                downloadUrlFor = app::downloadUrl,
+                            )
+                        }
+
+                        if (!isSimple && app.experimentalVersions.size > 1) {
+                            VersionChipSection(
+                                label = stringResource(Res.string.home_inspector_all_experimental_versions),
+                                versions = app.experimentalVersions,
+                                packageName = app.packageName,
+                                onOpenUrl = uriHandler::openUri,
+                                requiredBuildCodesFor = app::requiredBuildCodes,
+                                downloadUrlFor = app::downloadUrl,
+                            )
+                        }
+                    }
+                }
+
+                // Patch sources
+                if (entry.sourceNames.isNotEmpty()) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        SectionLabel(text = stringResource(Res.string.home_app_row_section_patches_from))
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            entry.sourceNames.forEach { name ->
+                                MorpheBadge(text = name, tone = MorpheBadgeTone.Primary)
+                            }
+                        }
+                    }
+                }
+
+                // Device status for unpatched apps when ADB reports info
+                if (entry.patchedRecord == null && entry.deviceInfo != null) {
+                    DeviceLine(
+                        info = entry.deviceInfo,
+                        mutedColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        activeColor = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+            }
+            VerticalScrollbar(
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .fillMaxHeight()
+                    .padding(vertical = 4.dp),
+                adapter = rememberScrollbarAdapter(scrollState),
+                style = MorpheScrollbarStyle(),
+            )
+        }
+
+        // Mini drop strip right below download links
+        MiniDropStrip(onClick = onBrowseClick)
+    }
+}
+
+@Composable
+private fun IdleInspector(
+    entries: List<HomeAppEntry>,
+    isDragHovering: Boolean,
+    isBatchRunning: Boolean,
+    onBrowseClick: () -> Unit,
+    onSelectPackage: (String) -> Unit,
+    onPatchOutdatedAll: () -> Unit,
+) {
+    val readyDevice = DeviceMonitor.state.collectAsState().value.selectedDevice?.takeIf { it.isReady }
+    val outdatedEntries = remember(entries) { entries.filter { it.hasUpdate } }
+    val installedPatchedCount = remember(entries) { entries.count { it.isPatched && it.isOnDevice } }
+    val scrollState = rememberScrollState()
+
+    val isMinimalIdle = outdatedEntries.isEmpty() && readyDevice == null
+
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val viewportHeight = maxHeight
+        Box(modifier = Modifier.fillMaxSize().verticalScroll(scrollState)) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = viewportHeight)
+                .padding(16.dp),
+            verticalArrangement = if (isMinimalIdle) Arrangement.SpaceBetween else Arrangement.spacedBy(14.dp),
+        ) {
+            if (isMinimalIdle) {
+                Spacer(Modifier.height(1.dp))
+                DropPromptSection(
+                    isDragHovering = isDragHovering,
+                    onBrowseClick = onBrowseClick,
+                )
+            } else {
+            DropPromptSection(
+                isDragHovering = isDragHovering,
+                onBrowseClick = onBrowseClick,
+            )
+
+            if (outdatedEntries.isNotEmpty()) {
+                MorphePanel(
+                    color = panelFill,
+                    border = outlineStrokeOrMuted(),
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(
+                                text = stringResource(Res.string.home_inspector_updates_title, outdatedEntries.size),
+                                style = MorpheTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            if (!isBatchRunning) {
+                                MorpheButton(
+                                    label = stringResource(Res.string.batch_home_updates_patch_all),
+                                    variant = MorpheButtonVariant.SECONDARY,
+                                    size = MorpheButtonSize.COMPACT,
+                                    onClick = onPatchOutdatedAll,
+                                )
+                            }
+                        }
+
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            outdatedEntries.forEach { (val packageName, val displayName, val supportedApp, val patchedRecord, val updateInfo) ->
+                                val fromVer = patchedRecord?.apkVersion?.let { formatVersionTag(it) }
+                                val toVer = (updateInfo?.appSuggestedVersion ?: supportedApp?.recommendedVersion)
+                                    ?.let { formatVersionTag(it) }
+                                val versionHint = if (fromVer != null && toVer != null) "$fromVer → $toVer" else toVer.orEmpty()
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(MorpheTheme.shapes.small)
+                                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
+                                        .handCursor()
+                                        .clickable { onSelectPackage(packageName) }
+                                        .padding(horizontal = 8.dp, vertical = 6.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    MorpheAppAvatar(
+                                        name = displayName,
+                                        size = MorpheAvatarSize.SMALL,
+                                        icon = rememberAppIcon(
+                                            listOfNotNull(
+                                                patchedRecord?.let { AppIconSource.Apk(File(it.outputApkPath)) },
+                                                readyDevice?.id?.let { id ->
+                                                    AppIconSource.Device(id, patchedRecord?.installedPackageName ?: packageName)
+                                                },
+                                            ),
+                                            packageName = packageName,
+                                        ),
+                                    )
+                                    Text(
+                                        text = displayName,
+                                        style = MorpheTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.weight(1f),
+                                    )
+                                    if (versionHint.isNotEmpty()) {
+                                        Text(
+                                            text = versionHint,
+                                            style = MorpheTheme.typography.labelSmall,
+                                            color = MorpheTheme.colors.warning,
+                                            maxLines = 1,
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (readyDevice != null) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(MorpheTheme.shapes.medium)
+                        .background(MorpheTheme.colors.success.copy(alpha = 0.08f))
+                        .outlineBorder(MorpheTheme.colors.success.copy(alpha = 0.28f), MorpheTheme.shapes.medium)
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .clip(CircleShape)
+                            .background(MorpheTheme.colors.success),
+                    )
+                    Text(
+                        text = readyDevice.displayName,
+                        style = MorpheTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium),
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        text = pluralStringResource(
+                            Res.plurals.home_inspector_device_patched_count,
+                            installedPatchedCount,
+                            installedPatchedCount,
+                        ),
+                        style = MorpheTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                    )
+                }
+            }
+
+            Spacer(Modifier.weight(1f))
+            }
+
+            Text(
+                text = stringResource(Res.string.home_inspector_idle_hint),
+                style = MorpheTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+            )
+        }
+        }
+
+        VerticalScrollbar(
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .fillMaxHeight()
+                .padding(vertical = 8.dp, horizontal = 4.dp),
+            adapter = rememberScrollbarAdapter(scrollState),
+            style = MorpheScrollbarStyle(),
+        )
+    }
+}
+
+@Composable
+private fun DownloadLinkRow(
+    title: String,
+    subtitle: String,
+    accent: Color,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(MorpheTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (enabled) 0.45f else 0.22f))
+            .outlineBorder(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f), MorpheTheme.shapes.small)
+            .then(if (enabled) Modifier.handCursor().clickable(onClick = onClick) else Modifier)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MorpheTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
+                color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = subtitle,
+                style = MorpheTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        if (enabled) {
+            Icon(
+                imageVector = MorpheIcons.OpenInNew,
+                contentDescription = null,
+                tint = accent,
+                modifier = Modifier.size(16.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun MiniDropStrip(onClick: () -> Unit) {
+    val outline = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
+    val shape = MorpheTheme.shapes.small
+    val radiusDp = MorpheTheme.shapes.smallDp
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f))
+            .handCursor()
+            .clickable(onClick = onClick)
+            .drawBehind {
+                drawRoundRect(
+                    color = outline,
+                    cornerRadius = CornerRadius(radiusDp.toPx()),
+                    style = Stroke(width = 3f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 12f), 0f)),
+                )
+            }
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = stringResource(Res.string.home_inspector_mini_drop_hint),
+            style = MorpheTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+@Composable
+private fun VersionChipSection(
+    label: String,
+    versions: List<String>,
+    packageName: String,
+    onOpenUrl: (String) -> Unit,
+    maxPills: Int = 16,
+    requiredBuildCodesFor: (String) -> Set<Int> = { emptySet() },
+    downloadUrlFor: (String) -> String? = { SupportedApp.getDownloadUrl(packageName, it) },
+) {
+    if (versions.isEmpty()) return
+    val patchSourceHeader = LocalPatchSourceHeader.current
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            text = label,
+            style = MorpheTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            versions.take(maxPills).forEach { v ->
+                val url = remember(v) { downloadUrlFor(v) }
+                val buildCodes = remember(v) { requiredBuildCodesFor(v) }
+                val chipText = remember(v, buildCodes) { FormatUtils.formatVersionWithBuild(v, buildCodes) }
+                val tooltip = if (buildCodes.size > 1) "$v (${buildCodes.joinToString(", ")})" else null
+                MorpheCardChip(
+                    text = chipText,
+                    icon = if (url != null) MorpheIcons.OpenInNew else null,
+                    tooltip = tooltip,
+                    onClick = url?.let { { openUrlAndFollowRedirects(it, patchSourceHeader(packageName), onOpenUrl) } },
+                )
+            }
+            if (versions.size > maxPills) {
+                Text(
+                    text = "+${versions.size - maxPills}",
+                    style = MorpheTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText),
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun outlineStrokeOrMuted() =
+    androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
+
+@Composable
+internal fun SectionLabel(
+    text: String,
+    color: Color = MaterialTheme.colorScheme.onSurface,
+) {
+    Text(
+        text = text,
+        style = MorpheTheme.typography.titleSmall,
+        color = color,
+    )
+}
