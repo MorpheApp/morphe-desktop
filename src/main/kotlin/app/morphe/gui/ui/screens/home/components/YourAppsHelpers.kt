@@ -7,7 +7,12 @@ package app.morphe.gui.ui.screens.home.components
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import app.morphe.engine.model.PatchedAppRecord
@@ -24,6 +29,7 @@ import app.morphe.gui.util.currentLocale
 import app.morphe.gui.util.rememberAppIcon
 import app.morphe.morphe_desktop.generated.resources.*
 import java.io.File
+import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -93,17 +99,54 @@ internal fun patchDisplayName(uniqueId: String): String =
 internal fun fullDate(millis: Long): String =
     FormatUtils.formatDateTime(millis, currentLocale())
 
-/** Formats a timestamp into a compact relative or short date string. */
+/** Formats a timestamp into a live-updating relative or short date string. */
 @Composable
 internal fun relativeOrShortDate(
     millis: Long,
     capitalized: Boolean = false,
     compact: Boolean = true,
 ): String {
-    val now = System.currentTimeMillis()
-    val days = ((now - millis) / 86_400_000L).toInt()
+    var now by remember(millis) { mutableLongStateOf(System.currentTimeMillis()) }
+
+    LaunchedEffect(millis) {
+        while (true) {
+            val current = System.currentTimeMillis()
+            now = current
+            val elapsed = (current - millis).coerceAtLeast(0L)
+            val nextDelay = when {
+                elapsed < 60_000L -> 1_000L - (elapsed % 1_000L)
+                elapsed < 3_600_000L -> 60_000L - (elapsed % 60_000L)
+                elapsed < 86_400_000L -> 3_600_000L - (elapsed % 3_600_000L)
+                else -> break
+            }
+            delay(nextDelay.coerceAtLeast(250L))
+        }
+    }
+
+    val elapsedMillis = (now - millis).coerceAtLeast(0L)
+    val seconds = (elapsedMillis / 1_000L).toInt()
+    val minutes = (elapsedMillis / 60_000L).toInt()
+    val hours = (elapsedMillis / 3_600_000L).toInt()
+    val days = (elapsedMillis / 86_400_000L).toInt()
     return when {
-        days <= 0 -> stringResource(if (capitalized) Res.string.changelog_date_today else Res.string.home_date_today)
+        minutes < 1 -> {
+            val sec = seconds.coerceAtLeast(1)
+            if (compact) {
+                stringResource(Res.string.home_date_seconds_ago, sec)
+            } else {
+                pluralStringResource(Res.plurals.home_seconds_ago, sec, sec)
+            }
+        }
+        hours < 1 -> if (compact) {
+            stringResource(Res.string.home_date_minutes_ago, minutes)
+        } else {
+            pluralStringResource(Res.plurals.home_minutes_ago, minutes, minutes)
+        }
+        hours < 24 -> if (compact) {
+            stringResource(Res.string.home_date_hours_ago, hours)
+        } else {
+            pluralStringResource(Res.plurals.home_hours_ago, hours, hours)
+        }
         days == 1 -> stringResource(if (capitalized) Res.string.changelog_date_yesterday else Res.string.home_date_yesterday)
         days < 7 -> if (compact) {
             stringResource(Res.string.home_date_days_ago, days)

@@ -51,6 +51,8 @@ import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.components.MorpheSwitch
 import app.morphe.gui.ui.components.MorpheTooltip
 import app.morphe.gui.ui.components.FormattedReleaseNotes
+import app.morphe.gui.ui.screens.patching.components.ExpertLinearProgressBar
+import app.morphe.gui.util.rememberEasedProgress
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.components.humanSize
 import app.morphe.gui.ui.screens.home.components.relativeOrShortDate
@@ -68,7 +70,7 @@ private const val PERCENT = 100
 private val HeroCompactWidth = 720.dp
 private val DetailPaddingHorizontal = 16.dp
 private val DetailPaddingVertical = 16.dp
-private val SectionGap = 32.dp
+private val SectionGap = 16.dp
 private val SectionHeaderGap = 12.dp
 private val HeroLineGap = 8.dp
 private val HeroGap = 14.dp
@@ -78,8 +80,6 @@ private val MetaDotSize = 3.dp
 private val MetaDotSpacing = 10.dp
 private val MetaLineSpacing = 4.dp
 private val PanelPadding = 16.dp
-private val ProgressSize = 16.dp
-private val ProgressStroke = 2.dp
 
 internal class VersionDetailActions(
     val onSelect: (Release) -> Unit,
@@ -87,7 +87,7 @@ internal class VersionDetailActions(
     val onFollowOnUseChange: (Boolean) -> Unit,
     val onAutoUpdateChange: (Boolean) -> Unit,
     val onDownload: () -> Unit,
-    val onExport: () -> Unit,
+    val onDelete: () -> Unit,
     val onShowInFolder: () -> Unit,
     val onOpenReleasePage: (() -> Unit)?,
 )
@@ -116,7 +116,86 @@ internal fun VersionDetail(
                 verticalArrangement = Arrangement.spacedBy(SectionGap),
             ) {
                 Hero(state = state, release = release, contents = contents, base = base, actions = actions)
-                AppsSection(state = state, release = release, contents = contents, base = base, onDownload = actions.onDownload)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(ActionGap),
+                ) {
+                    Status(state = state, release = release, onSelect = actions.onSelect, modifier = Modifier.weight(1f))
+                    if (release.tagName != state.inUseTag && release.tagName in state.cachedReleaseVersions) {
+                        val isLatest = state.isLatestOfChannel(release)
+                        val isDownloading = state.downloadingTag != null
+                        val follows = state.followOnUse
+                        val followTip = stringResource(
+                            if (release.isDevRelease()) Res.string.versions_auto_update_tip_prerelease else Res.string.versions_auto_update_tip_stable
+                        )
+                        MorpheTooltip(if (isLatest && follows) followTip else stringResource(Res.string.versions_pin_tip)) {
+                            MorpheButton(
+                                label = stringResource(Res.string.versions_use, release.tagName),
+                                variant = MorpheButtonVariant.PRIMARY,
+                                size = MorpheButtonSize.COMPACT,
+                                enabled = !isDownloading,
+                                onClick = actions.onUse,
+                            )
+                        }
+                    }
+                }
+                if (release.tagName !in state.cachedReleaseVersions) {
+                    val downloadingThis = state.downloadingTag == release.tagName
+                    val totalBytes = release.patchAssetSize()
+                    val rawProgress = if (downloadingThis) state.downloadProgress.coerceIn(0f, 1f) else 0f
+                    val smoothProgress = rememberEasedProgress(rawProgress)
+                    val displayProgress = if (downloadingThis) smoothProgress.coerceIn(0f, 1f) else 0f
+                    val downloadedBytes = totalBytes?.let { (it * displayProgress).toLong() }
+                    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+                    MorphePanel(Modifier.fillMaxWidth(), color = cardFill) {
+                        Column(
+                            modifier = Modifier.padding(PanelPadding),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(ActionGap),
+                            ) {
+                                Icon(
+                                    MorpheIcons.CloudOff,
+                                    contentDescription = null,
+                                    tint = muted,
+                                    modifier = Modifier.size(MorpheTheme.dimens.iconLarge),
+                                )
+                                Text(
+                                    text = if (downloadingThis) {
+                                        stringResource(Res.string.versions_downloading_progress, (displayProgress * PERCENT).toInt())
+                                    } else {
+                                        stringResource(Res.string.versions_locked_use)
+                                    },
+                                    style = MorpheTheme.typography.bodySmall,
+                                    color = muted,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                if (downloadingThis && downloadedBytes != null && totalBytes != null) {
+                                    Text(
+                                        text = "${humanSize(downloadedBytes)} / ${humanSize(totalBytes)}",
+                                        style = MorpheTheme.typography.labelSmall,
+                                        color = MorpheTheme.colors.primary,
+                                    )
+                                } else {
+                                    MorpheButton(
+                                        label = stringResource(Res.string.download),
+                                        icon = MorpheIcons.Download,
+                                        variant = MorpheButtonVariant.OUTLINED,
+                                        size = MorpheButtonSize.COMPACT,
+                                        enabled = state.downloadingTag == null,
+                                        onClick = actions.onDownload,
+                                    )
+                                }
+                            }
+                            if (downloadingThis) {
+                                ExpertLinearProgressBar(progress = { displayProgress })
+                            }
+                        }
+                    }
+                }
                 release.body?.takeIf { it.isNotBlank() }?.let { body ->
                     Section(title = stringResource(Res.string.versions_whats_new)) {
                         MorphePanel(Modifier.fillMaxWidth(), color = cardFill) {
@@ -165,7 +244,7 @@ private fun Hero(
                         variant = MorpheBadgeVariant.SUBTLE,
                     )
                 }
-                Status(state = state, release = release, onSelect = actions.onSelect, modifier = Modifier.weight(1f))
+                Box(Modifier.weight(1f))
                 if (!compact) HeroActions(state = state, release = release, actions = actions)
             }
             MetaLine(release = release, contents = contents, base = base)
@@ -252,30 +331,23 @@ private fun HeroActions(
                 }
             }
         }
-        if (!isInUse) {
-            val downloadingThis = state.downloadingTag == release.tagName
-            MorpheTooltip(if (isLatest && follows) followTip else stringResource(Res.string.versions_pin_tip)) {
-                MorpheButton(
-                    label = if (downloadingThis) {
-                        stringResource(Res.string.versions_downloading_progress, (state.downloadProgress * PERCENT).toInt())
-                    } else {
-                        stringResource(Res.string.versions_use, release.tagName)
-                    },
-                    icon = if (isCached) null else MorpheIcons.Download,
-                    variant = MorpheButtonVariant.PRIMARY,
-                    size = MorpheButtonSize.LARGE,
-                    enabled = !isDownloading,
-                    onClick = actions.onUse,
-                )
-            }
+        if (isCached && !isInUse) {
+            MorpheButton(
+                label = stringResource(Res.string.delete),
+                icon = MorpheIcons.Delete,
+                variant = MorpheButtonVariant.OUTLINED,
+                size = MorpheButtonSize.COMPACT,
+                onClick = actions.onDelete,
+            )
         }
         MorpheOverflowMenu(contentDescription = stringResource(Res.string.source_card_more_description)) { close ->
-            if (isCached) {
-                MorpheMenuItem(MorpheIcons.Description, stringResource(Res.string.patches_export_options_title)) { close(); actions.onExport() }
-                MorpheMenuItem(MorpheIcons.Folder, stringResource(Res.string.source_card_show_in_folder)) { close(); actions.onShowInFolder() }
-            } else {
+            if (!isCached) {
                 MorpheMenuItem(MorpheIcons.Download, stringResource(Res.string.versions_download_only), enabled = !isDownloading) {
                     close(); actions.onDownload()
+                }
+            } else {
+                MorpheMenuItem(MorpheIcons.FolderOpen, stringResource(Res.string.source_card_show_in_folder)) {
+                    close(); actions.onShowInFolder()
                 }
             }
             actions.onOpenReleasePage?.let { open ->
@@ -345,65 +417,6 @@ private fun MetaDot() {
             .clip(CircleShape)
             .background(MaterialTheme.colorScheme.outlineVariant)
     )
-}
-
-@Composable
-private fun AppsSection(
-    state: PatchesUiState,
-    release: Release,
-    contents: BundleContents?,
-    base: BundleContents?,
-    onDownload: () -> Unit,
-) {
-    val isCached = release.tagName in state.cachedReleaseVersions
-    Section(title = stringResource(Res.string.versions_apps_and_patches)) {
-        when {
-            contents != null -> BundleAppsTable(
-                contents = contents,
-                base = base,
-                baseTag = if (base != null) state.inUseTag else null,
-            )
-            release.tagName in state.loadingContents -> Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(StatusGap),
-            ) {
-                CircularProgressIndicator(Modifier.size(ProgressSize), strokeWidth = ProgressStroke)
-                Text(
-                    stringResource(Res.string.versions_reading),
-                    style = MorpheTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            !isCached -> MorphePanel(Modifier.fillMaxWidth(), color = cardFill) {
-                Row(
-                    modifier = Modifier.padding(PanelPadding),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(ActionGap),
-                ) {
-                    Icon(
-                        MorpheIcons.CloudOff,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(MorpheTheme.dimens.iconLarge),
-                    )
-                    Text(
-                        text = stringResource(Res.string.versions_locked),
-                        style = MorpheTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.weight(1f),
-                    )
-                    MorpheButton(
-                        label = stringResource(Res.string.download),
-                        icon = MorpheIcons.Download,
-                        variant = MorpheButtonVariant.OUTLINED,
-                        size = MorpheButtonSize.COMPACT,
-                        enabled = state.downloadingTag == null,
-                        onClick = onDownload,
-                    )
-                }
-            }
-        }
-    }
 }
 
 @Composable
