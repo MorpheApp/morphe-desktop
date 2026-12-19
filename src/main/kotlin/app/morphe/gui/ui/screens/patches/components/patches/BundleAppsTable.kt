@@ -104,7 +104,6 @@ import org.jetbrains.compose.resources.stringResource
 private const val APP_COLUMN_WEIGHT = 1.1f
 private const val VERSIONS_COLUMN_WEIGHT = 1.7f
 private const val UNIVERSAL_KEY = "universal"
-private const val CELL_BORDER_ALPHA = 0.5f
 private val ConnectedGap = 2.dp
 private val ConnectedInnerRadius = 4.dp
 private val OuterHorizontalInset = 16.dp
@@ -115,7 +114,6 @@ private val AppsListMaxHeight = 240.dp
 private val AppsRowHeight = 38.dp
 private val AppsRowGap = 10.dp
 private val AppsRowInset = 8.dp
-private val AppTileSize = 22.dp
 private val AppTileRadius = 6.dp
 private val RecommendedColumnWidth = 120.dp
 private val PatchesColumnWidth = 84.dp
@@ -166,8 +164,14 @@ internal fun BundleAppsControls(
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(PanelGap),
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
+        SlimSearchField(
+            value = query,
+            onValueChange = onQueryChange,
+            placeholder = stringResource(Res.string.versions_search_apps_and_patches),
+            maxWidth = PatchSearchMaxWidth,
+        )
         if (rows.size > 1) {
             AppFilterDropdown(
                 rows = rows,
@@ -177,12 +181,6 @@ internal fun BundleAppsControls(
                 onSelect = onSelectApp,
             )
         }
-        SlimSearchField(
-            value = query,
-            onValueChange = onQueryChange,
-            placeholder = stringResource(Res.string.versions_search_apps_and_patches),
-            maxWidth = PatchSearchMaxWidth,
-        )
     }
 }
 
@@ -868,7 +866,7 @@ private fun PatchPanel(row: AppRowModel, baseTag: String?, query: String) {
                         .toInt()
                         .coerceAtLeast(1)
                     val rowCount = (shown.size + columns - 1) / columns
-                    val fitsWithoutScroll = rowCount <= 2 && shown.none { it.options.isNotEmpty() }
+                    val fitsWithoutScroll = rowCount <= 2
 
                     if (fitsWithoutScroll) {
                         Column(

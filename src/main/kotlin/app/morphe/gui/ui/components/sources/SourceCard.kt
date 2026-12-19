@@ -416,86 +416,6 @@ private fun Tag(text: String, color: Color? = null) {
     }
 }
 
-
-
-
-
-@Composable
-private fun statusMetaItems(model: SourceCardModel): List<@Composable () -> Unit> {
-    val colors = MorpheTheme.colors
-    val details = model.details
-    val kind = when {
-        model.source.type == PatchSourceType.LOCAL -> Res.string.version_label_local to Channel.LOCAL
-        model.isPullRequest -> Res.string.source_card_pull_request to Channel.PRERELEASE
-        else -> null
-    }
-    return buildList {
-        if (kind != null) add {
-            Text(
-                stringResource(kind.first),
-                style = metaStyle().copy(fontWeight = FontWeight.Medium),
-                color = channelColor(kind.second),
-                maxLines = 1,
-            )
-        }
-        if (details?.isPinned == true) add {
-            MetaItem(stringResource(Res.string.source_card_pinned), MorpheIcons.PushPin, stringResource(Res.string.source_card_pinned_tip))
-        }
-        if (details?.isOffline == true) add {
-            MetaItem(stringResource(Res.string.source_card_cached), MorpheIcons.CloudOff, stringResource(Res.string.source_card_cached_tip), colors.warning)
-        }
-    }
-}
-
-@Composable
-private fun MetaLine(items: List<@Composable () -> Unit>) {
-    Row(
-        modifier = Modifier.clipToBounds(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        items.forEachIndexed { i, item ->
-            if (i > 0) Box(Modifier.size(3.dp).clip(pill()).background(MaterialTheme.colorScheme.outlineVariant))
-            item()
-        }
-    }
-}
-
-@Composable
-private fun MetaItem(text: String, icon: ImageVector, tip: String, color: Color? = null) {
-    val c = color ?: MaterialTheme.colorScheme.onSurfaceVariant
-    MorpheTooltip(text = tip) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            Icon(icon, contentDescription = null, tint = c, modifier = Modifier.size(12.dp))
-            Text(text, style = metaStyle(), color = c, maxLines = 1)
-        }
-    }
-}
-
-@Composable
-private fun SignedItem(fingerprint: String, key: String?) {
-    val scheme = MaterialTheme.colorScheme
-    val colors = MorpheTheme.colors
-    var copied by remember(key) { mutableStateOf(false) }
-    val tip = if (copied) stringResource(Res.string.copied)
-    else stringResource(Res.string.source_card_signed_tip, fingerprint)
-    MorpheTooltip(text = tip) {
-        Row(
-            modifier = if (key != null) Modifier.handCursor().clickable(role = Role.Button) {
-                try {
-                    Toolkit.getDefaultToolkit().systemClipboard.setContents(StringSelection(key), null)
-                    copied = true
-                } catch (_: Exception) {}
-            } else Modifier,
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Icon(MorpheIcons.Verified, contentDescription = null, tint = colors.primary, modifier = Modifier.size(12.dp))
-            Text(stringResource(Res.string.source_card_signed), style = metaStyle(), color = scheme.onSurfaceVariant, maxLines = 1)
-        }
-    }
-}
-
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun Facts(
@@ -518,10 +438,15 @@ private fun Facts(
                 if (details == null) Shimmer() else FactValue(FormatUtils.formatCount(details.patchCount.toLong(), currentLocale()))
             }
             VerticalDivider()
+            var badgeHoveredCount by remember { mutableStateOf(0) }
+            val onBadgeHoverChanged = remember {
+                { hovered: Boolean -> badgeHoveredCount = (badgeHoveredCount + if (hovered) 1 else -1).coerceAtLeast(0) }
+            }
             Fact(
                 label = stringResource(Res.string.source_card_version),
                 onClick = onOpenVersions?.takeIf { details != null && model.source.type != PatchSourceType.LOCAL },
                 tip = stringResource(Res.string.source_card_browse_versions_tip),
+                tipEnabled = badgeHoveredCount == 0,
                 trailing = MorpheIcons.KeyboardArrowRight,
                 labelContent = {
                     val colors = MorpheTheme.colors
@@ -531,6 +456,7 @@ private fun Facts(
                             contentDescription = stringResource(Res.string.source_card_pinned),
                             tooltip = stringResource(Res.string.source_card_pinned),
                             tint = colors.primary,
+                            onHoverChanged = onBadgeHoverChanged,
                         )
                     }
                     if (model.source.type == PatchSourceType.LOCAL) {
@@ -539,6 +465,7 @@ private fun Facts(
                             contentDescription = stringResource(Res.string.version_label_local),
                             tooltip = stringResource(Res.string.version_label_local),
                             tint = channelColor(Channel.LOCAL),
+                            onHoverChanged = onBadgeHoverChanged,
                         )
                     } else if (model.isPullRequest) {
                         VersionBadgeIcon(
@@ -547,6 +474,7 @@ private fun Facts(
                             tooltip = stringResource(Res.string.source_card_pull_request),
                             tint = channelColor(Channel.PRERELEASE),
                             iconSize = 11.dp,
+                            onHoverChanged = onBadgeHoverChanged,
                         )
                     }
                     if (details?.isOffline == true) {
@@ -555,6 +483,7 @@ private fun Facts(
                             contentDescription = stringResource(Res.string.source_card_cached),
                             tooltip = stringResource(Res.string.source_card_cached_tip),
                             tint = colors.warning,
+                            onHoverChanged = onBadgeHoverChanged,
                         )
                     }
                 },
@@ -591,13 +520,21 @@ private fun VersionBadgeIcon(
     tooltip: String,
     tint: Color,
     iconSize: Dp = 12.5.dp,
+    onHoverChanged: (Boolean) -> Unit = {},
 ) {
+    val hover = remember { MutableInteractionSource() }
+    val hovered by hover.collectIsHoveredAsState()
+    DisposableEffect(hovered) {
+        onHoverChanged(hovered)
+        onDispose { if (hovered) onHoverChanged(false) }
+    }
     MorpheTooltip(text = tooltip) {
         Box(
             modifier = Modifier
                 .size(20.dp)
                 .clip(androidx.compose.foundation.shape.CircleShape)
-                .background(tint.copy(alpha = 0.16f)),
+                .background(tint.copy(alpha = 0.16f))
+                .hoverable(hover),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -657,6 +594,7 @@ private fun Fact(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
     tip: String? = null,
+    tipEnabled: Boolean = true,
     trailing: ImageVector? = null,
     expanded: Boolean = false,
     labelContent: (@Composable RowScope.() -> Unit)? = null,
@@ -712,7 +650,7 @@ private fun Fact(
         }
     }
     if (tip != null && onClick != null) {
-        MorpheTooltip(text = tip, modifier = modifier) { body(Modifier) }
+        MorpheTooltip(text = tip, enabled = tipEnabled, modifier = modifier) { body(Modifier) }
     } else {
         body(modifier)
     }
@@ -1173,14 +1111,5 @@ internal fun Shimmer(width: Dp = 56.dp, modifier: Modifier = Modifier) {
     )
 }
 
-@Composable
-private fun ColorScheme.surfaceColorAtElevationCompat(level: Int): Color =
-    if (level >= 2) surfaceContainer else cardFill
-
 private fun monogram(name: String): String =
     name.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.take(2).joinToString("") { it.first().uppercase() }.ifEmpty { "?" }
-
-private fun shortenHome(path: String): String {
-    val home = System.getProperty("user.home") ?: return path
-    return if (path.startsWith(home)) "~" + path.removePrefix(home) else path
-}

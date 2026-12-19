@@ -86,7 +86,18 @@ class PatchesViewModel(
                     _uiState.update {
                         it.withSource(source).copy(
                             isLoading = false,
+                            isLocalSource = true,
                             error = getString(Res.string.patches_error_local_file_not_found, resolvedFile.name),
+                        )
+                    }
+                    return@launch
+                }
+                if (resolvedFile.isDirectory) {
+                    _uiState.update {
+                        it.withSource(source).copy(
+                            isLoading = false,
+                            isLocalSource = true,
+                            error = getString(Res.string.source_error_local_no_mpp, resolvedFile.path),
                         )
                     }
                     return@launch
@@ -117,7 +128,20 @@ class PatchesViewModel(
                     throw e
                 } catch (e: Exception) {
                     Logger.error("Failed to read local patches from ${resolvedFile.name}", e)
-                    null
+                    _uiState.update {
+                        it.withSource(source).copy(
+                            isLoading = false,
+                            isLocalSource = true,
+                            stableReleases = listOf(localRelease),
+                            selectedRelease = localRelease,
+                            inUseTag = localTag,
+                            downloadedPatchFile = resolvedFile,
+                            cachedReleaseVersions = emptySet(),
+                            contents = emptyMap(),
+                            error = e.message ?: getString(Res.string.home_patch_file_corrupted),
+                        )
+                    }
+                    return@launch
                 }
                 _uiState.update {
                     it.withSource(source).copy(
@@ -128,7 +152,7 @@ class PatchesViewModel(
                         inUseTag = localTag,
                         downloadedPatchFile = resolvedFile,
                         cachedReleaseVersions = setOf(localTag),
-                        contents = if (contents != null) mapOf(localTag to contents) else emptyMap(),
+                        contents = mapOf(localTag to contents),
                     )
                 }
                 return@launch
@@ -356,6 +380,26 @@ class PatchesViewModel(
 
     fun showInFolder() {
         openInFolder(_uiState.value.downloadedPatchFile)
+    }
+
+    fun deleteSelected() {
+        val state = _uiState.value
+        val release = state.selectedRelease ?: return
+        if (release.tagName == state.inUseTag || state.isLocalSource) return
+        val file = PatchCache.getCachedFile(patchRepository.repoPath, release) ?: return
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                runCatching { file.delete() }
+            }
+            _uiState.update {
+                it.copy(
+                    cachedReleaseVersions = it.cachedReleaseVersions - release.tagName,
+                    contents = it.contents - release.tagName,
+                    downloadedPatchFile = if (it.downloadedPatchFile == file) null else it.downloadedPatchFile,
+                )
+            }
+            Logger.info("Deleted cached patches: ${file.absolutePath}")
+        }
     }
 
     fun exportOptionsJson(outputFile: File) {

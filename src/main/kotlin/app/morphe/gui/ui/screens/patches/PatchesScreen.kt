@@ -5,11 +5,15 @@
 
 package app.morphe.gui.ui.screens.patches
 
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import app.morphe.gui.LocalNavController
@@ -25,7 +29,9 @@ import app.morphe.gui.ui.screens.home.components.releaseUrl
 import app.morphe.gui.ui.screens.patches.components.patches.*
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.util.LocalPatchSourceHeader
+import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.morphe_desktop.generated.resources.*
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -52,11 +58,16 @@ fun PatchesScreenContent(
     val uriHandler = LocalUriHandler.current
     val patchSourceHeader = remember(viewModel) { { _: String -> viewModel.downloadHeaders() } }
     val uiState by viewModel.uiState.collectAsState()
+    val scope = rememberCoroutineScope()
+    val exportTitle = stringResource(Res.string.patches_export_options_title)
     ScreenErrorDialog(
         error = uiState.error,
         title = stringResource(Res.string.patches_dialog_error_title),
         onDismiss = { viewModel.clearError() },
-        onRetry = { viewModel.loadReleases() }
+        onRetry = {
+            viewModel.clearError()
+            viewModel.loadReleases()
+        }
     )
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -126,6 +137,8 @@ fun PatchesScreenContent(
                             onFollowOnUseChange = viewModel::setFollowOnUse,
                             onAutoUpdateChange = viewModel::setAutoUpdate,
                             onDownload = viewModel::downloadSelected,
+                            onDelete = viewModel::deleteSelected,
+                            onShowInFolder = viewModel::showInFolder,
                             onOpenReleasePage = selectedReleaseUrl?.let { url ->
                                 { uriHandler.openUri(url) }
                             },
@@ -144,10 +157,41 @@ fun PatchesScreenContent(
                             )
                         }
                     } else {
+                        var showVersionRail by remember { mutableStateOf(false) }
+                        val targetRailWidth = 340.dp
+                        val railWidth by animateDpAsState(
+                            targetValue = if (showVersionRail && !uiState.isLocalSource) targetRailWidth else 0.dp,
+                            animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                        )
+                        if (railWidth > 0.dp) {
+                            Box(Modifier.width(railWidth).fillMaxHeight().clipToBounds()) {
+                                VersionRail(
+                                    state = uiState,
+                                    onChannelSelected = viewModel::setChannel,
+                                    onQueryChange = viewModel::setVersionQuery,
+                                    onSelect = viewModel::selectRelease,
+                                    modifier = Modifier.requiredWidth(targetRailWidth),
+                                )
+                            }
+                        }
                         CompositionLocalProvider(LocalPatchSourceHeader provides patchSourceHeader) {
                             PatchesDetail(
                                 state = uiState,
+                                onUse = viewModel::useSelected,
+                                onExportOptions = {
+                                    scope.launch {
+                                        val dest = MorpheFilePicker.saveFile(
+                                            title = exportTitle,
+                                            baseName = "options",
+                                            extension = "json",
+                                        ) ?: return@launch
+                                        viewModel.exportOptionsJson(dest)
+                                    }
+                                },
                                 onDownload = viewModel::downloadSelected,
+                                onDelete = viewModel::deleteSelected,
+                                showVersionRail = showVersionRail,
+                                onToggleVersionRail = { showVersionRail = !showVersionRail },
                                 modifier = Modifier.weight(1f).fillMaxHeight(),
                             )
                         }

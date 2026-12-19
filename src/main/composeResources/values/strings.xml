@@ -615,7 +615,6 @@
     <string name="source_sheet_title">Patch sources</string>
     <string name="source_sheet_reload_description">Reload patches</string>
     <string name="source_sheet_builtin">Built-in</string>
-    <string name="source_sheet_status_resolving">Resolving…</string>
     <string name="source_sheet_edit_description">Edit</string>
     <string name="source_sheet_ignored_mpp_title">Ignored .mpp patterns</string>
     <string name="source_sheet_ignored_mpp_hint">Only affects folder sources, which autoload the newest .mpp in a folder. When picking that newest build, files whose name matches a pattern here are skipped. A plain word matches any file containing it (e.g. debug). Use * for globs (e.g. *-debug.mpp). *-sources.mpp and *-javadoc.mpp are always ignored</string>
@@ -659,7 +658,6 @@
     <string name="source_card_update_to">Update to %1$s</string>
     <string name="source_card_show_in_folder">Show in folder</string>
     <string name="source_card_more_description">More actions</string>
-    <string name="source_card_browse_patches">Browse patches</string>
     <string name="source_card_report_issue">Report an issue</string>
     <string name="source_card_priority">Priority %1$d</string>
     <string name="source_card_open_link">Open %1$s in browser</string>
@@ -687,7 +685,6 @@
     <string name="versions_universal_scope">Any app</string>
     <string name="versions_new_app">New app</string>
     <string name="versions_search_apps_and_patches">Search apps and patches</string>
-    <string name="versions_search_patches">Search %1$d patches</string>
     <string name="versions_patch_removed">Removed</string>
     <string name="versions_patch_off">Off by default</string>
     <string name="versions_patch_off_tip">Disabled by default unless enabled manually</string>
@@ -696,6 +693,7 @@
     <string name="versions_version_new_tip">Not supported in %1$s (in use)</string>
     <string name="versions_version_dropped_tip">Supported in %1$s (in use), removed in this release</string>
     <string name="versions_locked">Download this release to view its apps and patches</string>
+    <string name="versions_locked_use">Download this bundle to use this version</string>
     <string name="versions_reading">Reading patches…</string>
     <string name="versions_whats_new">What's new</string>
     <string name="versions_column_released">Released</string>
