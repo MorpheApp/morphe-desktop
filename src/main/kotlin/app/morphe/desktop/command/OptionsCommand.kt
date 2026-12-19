@@ -13,9 +13,9 @@ import java.io.File
 import java.util.concurrent.Callable
 import picocli.CommandLine
 import picocli.CommandLine.Command
-import picocli.CommandLine.Option
 import picocli.CommandLine.Help.Visibility.ALWAYS
 import picocli.CommandLine.Model.CommandSpec
+import picocli.CommandLine.Option
 import picocli.CommandLine.Spec
 
 @Command(

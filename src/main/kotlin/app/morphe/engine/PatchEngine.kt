@@ -30,8 +30,8 @@ import app.morphe.engine.workspace.WorkspaceManager
 import app.morphe.patcher.Patcher
 import app.morphe.patcher.PatcherConfig
 import app.morphe.patcher.apk.ApkMerger
-import app.morphe.patcher.apk.TargetDevice
 import app.morphe.patcher.apk.ApkUtils
+import app.morphe.patcher.apk.TargetDevice
 import app.morphe.patcher.dex.NoOpDexVerifier
 import app.morphe.patcher.dex.SdkDexVerifier
 import app.morphe.patcher.logging.toMorpheLogger
@@ -42,6 +42,16 @@ import app.morphe.patcher.patch.narrowingFormFactor
 import app.morphe.patcher.patch.setOptions
 import app.morphe.patcher.patch.supports
 import app.morphe.patcher.resource.CpuArchitecture
+import java.io.File
+import java.io.PrintWriter
+import java.io.StringWriter
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.time.LocalDateTime
+import java.util.logging.Handler
+import java.util.logging.Level
+import java.util.logging.LogRecord
+import java.util.logging.Logger as JulLogger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
@@ -53,16 +63,6 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
-import java.io.File
-import java.io.PrintWriter
-import java.io.StringWriter
-import java.time.LocalDateTime
-import java.nio.file.Files
-import java.nio.file.StandardCopyOption
-import java.util.logging.Handler
-import java.util.logging.Level
-import java.util.logging.LogRecord
-import java.util.logging.Logger as JulLogger
 
 /** Executes APK modification and patching pipeline. */
 object PatchEngine {

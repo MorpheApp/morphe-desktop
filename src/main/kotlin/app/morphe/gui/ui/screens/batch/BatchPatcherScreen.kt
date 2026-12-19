@@ -54,6 +54,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.apk.BundleFormats
+import app.morphe.engine.util.AdbDevice
 import app.morphe.engine.util.DownloadUrlResolver.openUrlAndFollowRedirects
 import app.morphe.gui.BatchPatcherScreenRoute
 import app.morphe.gui.LocalAdbPreference
@@ -62,6 +63,7 @@ import app.morphe.gui.LocalNavController
 import app.morphe.gui.LocalPatchingCompleted
 import app.morphe.gui.PatchSelectionParams
 import app.morphe.gui.PatchSelectionScreenRoute
+import app.morphe.gui.batch.BatchInstallPolicy
 import app.morphe.gui.batch.BatchPatchCoordinator
 import app.morphe.gui.batch.BatchPatchItem
 import app.morphe.gui.batch.BatchPhase
@@ -593,8 +595,8 @@ private fun BatchPreflightView(
     state: BatchRunState,
     isSimpleMode: Boolean,
     canInstallOnDevice: Boolean,
-    selectedDevice: app.morphe.engine.util.AdbDevice?,
-    onPolicyChange: (app.morphe.gui.batch.BatchInstallPolicy) -> Unit,
+    selectedDevice: AdbDevice?,
+    onPolicyChange: (BatchInstallPolicy) -> Unit,
     onAttachApk: (BatchPatchItem) -> Unit,
     onDownloadApk: (BatchPatchItem) -> Unit,
     onEditPatches: (BatchPatchItem) -> Unit,

@@ -5,10 +5,6 @@
 
 package app.morphe.gui.ui.components
 
-import app.morphe.engine.config.ForeignKeyAction
-import app.morphe.engine.config.DeleteApkAfterInstall
-import app.morphe.gui.data.model.NotificationPreferences
-import app.morphe.gui.data.model.MotionPreference
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -22,9 +18,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import app.morphe.engine.SaveOriginalApk
+import app.morphe.engine.config.DeleteApkAfterInstall
 import app.morphe.engine.config.EngineConfig
 import app.morphe.engine.config.EngineConfigRepository
+import app.morphe.engine.config.ForeignKeyAction
 import app.morphe.gui.data.constants.AppConstants
+import app.morphe.gui.data.model.MotionPreference
+import app.morphe.gui.data.model.NotificationPreferences
 import app.morphe.gui.data.model.UpdateChannelPreference
 import app.morphe.gui.data.repository.ConfigRepository
 import app.morphe.gui.data.repository.UpdateCheckRepository

@@ -6,7 +6,6 @@
 package app.morphe.gui.ui.screens.patching
 
 import androidx.compose.runtime.Immutable
-import app.morphe.gui.util.AppNotifier
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.morphe.engine.PatchEngine
@@ -20,6 +19,7 @@ import app.morphe.engine.util.Logger
 import app.morphe.engine.util.formatFileSize
 import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.repository.ConfigRepository
+import app.morphe.gui.util.AppNotifier
 import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.util.PatchSourceNaming
 import app.morphe.gui.util.TaskStatus

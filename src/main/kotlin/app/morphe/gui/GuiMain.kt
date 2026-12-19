@@ -5,7 +5,6 @@
 
 package app.morphe.gui
 
-import app.morphe.gui.util.AppNotifier
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -28,6 +27,7 @@ import app.morphe.engine.util.Logger
 import app.morphe.engine.workspace.WorkspaceManager
 import app.morphe.gui.data.model.AppConfig
 import app.morphe.gui.ui.components.LocalFrameWindowScope
+import app.morphe.gui.util.AppNotifier
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.X11UiScale
 import io.github.vinceglb.filekit.FileKit

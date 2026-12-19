@@ -22,9 +22,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.model.SupportedApp
 import app.morphe.engine.util.DownloadUrlResolver.openUrlAndFollowRedirects
-import app.morphe.gui.util.AppIconState
-import app.morphe.gui.util.FormatUtils
-import app.morphe.gui.util.LocalPatchSourceHeader
 import app.morphe.gui.ui.components.AppCard
 import app.morphe.gui.ui.components.FormFactorBadge
 import app.morphe.gui.ui.components.LocalCardFills
@@ -41,6 +38,9 @@ import app.morphe.gui.ui.theme.LocalThemeState
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.ThemeStyle
 import app.morphe.gui.ui.theme.contrastingForeground
+import app.morphe.gui.util.AppIconState
+import app.morphe.gui.util.FormatUtils
+import app.morphe.gui.util.LocalPatchSourceHeader
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 

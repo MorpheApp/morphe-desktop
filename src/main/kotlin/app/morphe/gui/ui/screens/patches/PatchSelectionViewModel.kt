@@ -16,17 +16,17 @@ import app.morphe.engine.apk.ApkInspector
 import app.morphe.engine.apk.ApkOutputNaming
 import app.morphe.engine.config.EngineConfig
 import app.morphe.engine.config.EngineConfigRepository
+import app.morphe.engine.model.PatchLockState
+import app.morphe.engine.model.PatchMetadata
 import app.morphe.engine.model.PatchedAppRecord.PatchedSourceSnapshot
+import app.morphe.engine.model.forBuildIn
+import app.morphe.engine.model.lockState
 import app.morphe.engine.options.PatchPreferencesRepository
 import app.morphe.engine.options.groupFlatOptionsToJson
 import app.morphe.engine.options.optionValueFromJson
 import app.morphe.engine.patches.PatchRepository
 import app.morphe.engine.patches.PatchResolver
 import app.morphe.engine.patches.SupportedAppCatalog
-import app.morphe.engine.model.PatchLockState
-import app.morphe.engine.model.PatchMetadata
-import app.morphe.engine.model.forBuildIn
-import app.morphe.engine.model.lockState
 import app.morphe.engine.util.Logger
 import app.morphe.gui.batch.BatchSelectionEditResult
 import app.morphe.gui.data.model.PatchSource
@@ -37,7 +37,6 @@ import app.morphe.gui.util.PatchSourceNaming
 import app.morphe.morphe_desktop.generated.resources.*
 import app.morphe.patcher.patch.InstallerType
 import app.morphe.patcher.resource.CpuArchitecture
-import kotlinx.coroutines.runBlocking
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -46,6 +45,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
 

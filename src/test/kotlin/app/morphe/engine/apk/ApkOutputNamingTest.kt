@@ -89,7 +89,7 @@ class ApkOutputNamingTest {
         val patched = File(tmpDir, "patched.apk")
         checkNotNull(ApkOutputNamingTest::class.java.getResourceAsStream("/nowinandroid-apk")) { "Missing test APK" }
             .use { input -> patched.outputStream().use { input.copyTo(it) } }
-        val inspected = checkNotNull(ApkInspector.inspect(patched))
+        (val versionCode, val architectures) = checkNotNull(ApkInspector.inspect(patched))
         val path = ApkOutputNaming.outputApkPath(
             inputApk = File(tmpDir, "input.apk"),
             baseOutputDir = tmpDir,
@@ -102,9 +102,9 @@ class ApkOutputNamingTest {
             inspectedFile = patched,
             patchDateTime = LocalDateTime.of(2026, 1, 2, 3, 4, 5),
         )
-        val arch = inspected.architectures.sorted().joinToString("+")
+        val arch = architectures.sorted().joinToString("+")
         assertEquals(
-            File(tmpDir, "1.0.0-${inspected.versionCode}-$arch-2026-01-02-03-04-05.apk"),
+            File(tmpDir, "1.0.0-$versionCode-$arch-2026-01-02-03-04-05.apk"),
             path,
         )
     }
