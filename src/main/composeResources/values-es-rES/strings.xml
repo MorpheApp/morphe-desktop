@@ -1326,6 +1326,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="handoff_temp_cleaned">Archivos temporales limpiados</string>
     <string name="handoff_temp_cleaned_auto_hint">%1$s liberado inmediatamente después del parcheo</string>
     <string name="handoff_temp_cleaned_hint">Liberado %1$s</string>
+    <string name="handoff_temp_left">Quedan %1$s archivos temporales</string>
     <string name="handoff_temp_left_hint">La limpieza automática está desactivada. Los archivos permanecen hasta que se borren</string>
     <string name="handoff_clean_up">Limpiar</string>
     <string name="handoff_original_kept">APK original conservado</string>
