@@ -42,6 +42,18 @@
         <item quantity="few">%1$d popravki</item>
         <item quantity="other">%1$d popravkov</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d težava zahteva pozornost</item>
+        <item quantity="two">%1$d težavi zahtevata pozornost</item>
+        <item quantity="few">%1$d težave zahtevajo pozornost</item>
+        <item quantity="other">%1$d težav zahteva pozornost</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d nastavitev ustreza "%2$s"</item>
+        <item quantity="two">%1$d nastavitev ustreza "%2$s"</item>
+        <item quantity="few">%1$d nastavitev ustreza "%2$s"</item>
+        <item quantity="other">%1$d nastavitev ustreza "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d kartica to preglasi</item>
         <item quantity="two">%1$d kartici to preglasita</item>
@@ -59,6 +71,12 @@
         <item quantity="two">%1$d jedri</item>
         <item quantity="few">%1$d jedra</item>
         <item quantity="other">%1$d jeder</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d opozorilo</item>
+        <item quantity="two">%1$d opozorili</item>
+        <item quantity="few">%1$d opozoril</item>
+        <item quantity="other">%1$d opozoril</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d sprememba</item>
@@ -95,12 +113,6 @@
         <item quantity="two">%1$s (%2$d datotek)</item>
         <item quantity="few">%1$s (%2$d datotek)</item>
         <item quantity="other">%1$s (%2$d datotek)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Skupaj: %1$s (%2$d datoteka)</item>
-        <item quantity="two">Skupaj: %1$s (%2$d datotek)</item>
-        <item quantity="few">Skupaj: %1$s (%2$d datotek)</item>
-        <item quantity="other">Skupaj: %1$s (%2$d datotek)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d izdaja novejša od</item>
@@ -149,6 +161,37 @@
         <item quantity="two">%1$d izbrana</item>
         <item quantity="few">%1$d izbrani</item>
         <item quantity="other">%1$d izbranih</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d naprava</item>
+        <item quantity="two">%1$d naprav</item>
+        <item quantity="few">%1$d naprav</item>
+        <item quantity="other">%1$d naprav</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s je **na %2$d od %3$d naprav.**</item>
+        <item quantity="two">%1$s je **na %2$d od %3$d naprav.**</item>
+        <item quantity="few">%1$s je **na %2$d od %3$d naprav.**</item>
+        <item quantity="other">%1$s je **na %2$d od %3$d naprav.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Pripravljeno za namestitev na vašo napravo</item>
+        <item quantity="two">Pripravljeno za namestitev na vaše napravi</item>
+        <item quantity="few">Pripravljeno za namestitev na vaše naprave</item>
+        <item quantity="other">Pripravljeno za namestitev na vaše naprave</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Pripravljeno za namestitev na vašo napravo. %1$s na %2$s bo posodobljen na obstoječem mestu in ohrani podatke aplikacije</item>
+        <item quantity="two">Pripravljeno za namestitev na vaše naprave. %1$s na %2$s bo posodobljen na obstoječem mestu in ohrani podatke aplikacije</item>
+        <item quantity="few">Pripravljeno za namestitev na vaše naprave. %1$s na %2$s bo posodobljen na obstoječem mestu in ohrani podatke aplikacije</item>
+        <item quantity="other">Pripravljeno za namestitev na vaše naprave. %1$s na %2$s bo posodobljen na obstoječem mestu in ohrani podatke aplikacije</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Namestitev na %1$s. Naj bo naprava povezana</item>
+        <item quantity="two">Namestitev na %1$s. Naj bodo naprave povezane</item>
+        <item quantity="few">Namestavitev na %1$s. Naj bodo naprave povezane</item>
+        <item quantity="other">Namestavitev na %1$s. Naj bodo naprave povezane</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

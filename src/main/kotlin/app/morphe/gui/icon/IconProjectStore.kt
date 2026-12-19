@@ -5,8 +5,8 @@
 
 package app.morphe.gui.icon
 
-import kotlinx.serialization.json.Json
 import java.io.File
+import kotlinx.serialization.json.Json
 
 /** Persists and reloads editable [IconProject] state from disk. */
 object IconProjectStore {

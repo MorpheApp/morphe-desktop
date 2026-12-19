@@ -5,6 +5,7 @@
 
 package app.morphe.engine.workspace
 
+import app.morphe.engine.CacheManager
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -97,17 +98,17 @@ class WorkspaceManagerTest {
         val sub = File(testDir, "nested").apply { mkdirs() }
         File(sub, "c.txt").writeText("abc")
 
-        val statsBefore = app.morphe.engine.CacheManager.getDirectoryStats(testDir)
-        assertEquals(3, statsBefore.fileCount)
-        assertEquals(13L, statsBefore.bytes)
+        (val bytesBefore = bytes, val fileCountBefore = fileCount) = CacheManager.getDirectoryStats(testDir)
+        assertEquals(3, fileCountBefore)
+        assertEquals(13L, bytesBefore)
 
-        val result = app.morphe.engine.CacheManager.clearDirectoryContents("Test", testDir)
-        assertEquals(3, result.filesDeleted)
-        assertEquals(13L, result.bytesFreed)
-        assertEquals(0, result.failedFiles)
+        (val bytesFreed, val filesDeleted, val failedFiles) = CacheManager.clearDirectoryContents("Test", testDir)
+        assertEquals(3, filesDeleted)
+        assertEquals(13L, bytesFreed)
+        assertEquals(0, failedFiles)
 
-        val statsAfter = app.morphe.engine.CacheManager.getDirectoryStats(testDir)
-        assertEquals(0, statsAfter.fileCount)
-        assertEquals(0L, statsAfter.bytes)
+        (val bytesAfter = bytes, val fileCountAfter = fileCount) = CacheManager.getDirectoryStats(testDir)
+        assertEquals(0, fileCountAfter)
+        assertEquals(0L, bytesAfter)
     }
 }

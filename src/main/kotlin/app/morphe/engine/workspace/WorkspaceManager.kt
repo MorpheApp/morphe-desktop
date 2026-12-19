@@ -32,13 +32,19 @@ object WorkspaceManager {
         }
 
         val hook = if (!disablePurge) Thread { workspace.cleanup() }.also {
-            runCatching { Runtime.getRuntime().addShutdownHook(it) }
+            try {
+                Runtime.getRuntime().addShutdownHook(it)
+            } catch (_: Exception) {}
         } else null
 
         return try {
             block(workspace)
         } finally {
-            hook?.let { runCatching { Runtime.getRuntime().removeShutdownHook(it) } }
+            if (hook != null) {
+                try {
+                    Runtime.getRuntime().removeShutdownHook(hook)
+                } catch (_: Exception) {}
+            }
             if (!workspace.retain) {
                 workspace.cleanup()
             }

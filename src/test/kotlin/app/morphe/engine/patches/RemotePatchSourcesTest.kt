@@ -207,11 +207,11 @@ class RemotePatchSourcesTest {
                 assertEquals(listOf("v1.1.0", "v1.0.0-empty"), releases.map { it.tagName })
                 assertTrue(releases[1].assets.isEmpty())
 
-                val devManifest = source.fetchLatestFromManifest(prerelease = true).getOrThrow()
-                assertEquals("v1.2.0-dev.2", devManifest.tagName)
-                assertTrue(devManifest.isPrerelease)
+                (val tagName, val isPrerelease, val assets) = source.fetchLatestFromManifest(prerelease = true).getOrThrow()
+                assertEquals("v1.2.0-dev.2", tagName)
+                assertTrue(isPrerelease)
 
-                source.downloadAsset(devManifest.assets.single(), tempFile).getOrThrow()
+                source.downloadAsset(assets.single(), tempFile).getOrThrow()
             }
             assertEquals(mppBytes.decodeToString(), tempFile.readText())
         } finally {
@@ -269,12 +269,13 @@ class RemotePatchSourcesTest {
                 // 1. Custom third-party endpoint
                 val customSource = JsonPatchSource(http, "$base/custom/bundle.json")
                 assertFalse(customSource.supportsPrerelease)
-                val customRelease = customSource.fetchLatestFromManifest(prerelease = false).getOrThrow()
-                assertEquals("v3.0.0-dev.2", customRelease.tagName)
-                assertEquals("https://github.com/External/Repo/releases/tag/v3.0.0-dev.2", customRelease.pageUrl)
-                assertEquals("download.mpp", customRelease.assets.single().name)
-                assertTrue(customRelease.assets.single().isPatchFile())
-                customSource.downloadAsset(customRelease.assets.single(), tempFile).getOrThrow()
+                (val customTagName = tagName, val assets, val customPageUrl = pageUrl) =
+                    customSource.fetchLatestFromManifest(prerelease = false).getOrThrow()
+                assertEquals("v3.0.0-dev.2", customTagName)
+                assertEquals("https://github.com/External/Repo/releases/tag/v3.0.0-dev.2", customPageUrl)
+                assertEquals("download.mpp", assets.single().name)
+                assertTrue(assets.single().isPatchFile())
+                assertEquals(tempFile, customSource.downloadAsset(assets.single(), tempFile).getOrThrow())
 
                 // 2. Code-host JSON endpoint comparing dev vs main in parallel
                 val ghSource = JsonPatchSource(
@@ -287,11 +288,12 @@ class RemotePatchSourcesTest {
 
                 mainVersion = "1.3.0"
                 devVersion = "1.2.0-dev.5"
-                val chosenWhenStableAhead = ghSource.fetchLatestFromManifest(prerelease = true).getOrThrow()
-                assertEquals("v1.3.0", chosenWhenStableAhead.tagName)
+                (val stableAheadTagName = tagName, val stableAheadPageUrl = pageUrl) =
+                    ghSource.fetchLatestFromManifest(prerelease = true).getOrThrow()
+                assertEquals("v1.3.0", stableAheadTagName)
                 assertEquals(
                     "https://github.com/Owner/Repo/releases/tag/v1.3.0",
-                    chosenWhenStableAhead.pageUrl,
+                    stableAheadPageUrl,
                 )
                 assertEquals(listOf("v1.3.0", "v1.2.0-dev.5"), ghSource.listReleases().getOrThrow().map { it.tagName })
 

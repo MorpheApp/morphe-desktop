@@ -5,11 +5,11 @@
 
 package app.morphe.engine
 
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * Keeps track of the patch a run is busy with and names it once it runs unusually long, as the

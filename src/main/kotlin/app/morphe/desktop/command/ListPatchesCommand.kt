@@ -9,22 +9,22 @@
 package app.morphe.desktop.command
 
 import app.morphe.engine.options.toPatchOption
+import app.morphe.engine.patches.PatchBundleLoader
+import app.morphe.engine.patches.PatchResolver
 import app.morphe.engine.patches.compatibleVersionsForDisplay
 import app.morphe.engine.patches.displayLabel
 import app.morphe.engine.patches.isCompatibleWith
 import app.morphe.engine.patches.versionCodesFor
-import app.morphe.engine.patches.PatchResolver
-import app.morphe.engine.patches.PatchBundleLoader
 import app.morphe.engine.util.Logger
 import app.morphe.patcher.patch.Option as PatchOption
 import app.morphe.patcher.patch.Patch
 import java.io.File
 import picocli.CommandLine
 import picocli.CommandLine.Command
+import picocli.CommandLine.Help.Visibility.ALWAYS
+import picocli.CommandLine.Model.CommandSpec
 import picocli.CommandLine.Option
 import picocli.CommandLine.Spec
-import picocli.CommandLine.Model.CommandSpec
-import picocli.CommandLine.Help.Visibility.ALWAYS
 
 @Command(
     name = "list-patches",
@@ -142,7 +142,7 @@ internal object ListPatchesCommand : Runnable {
         }
 
         fun IndexedValue<Patch>.buildString() =
-            let { (index, patch) ->
+            let { [index, patch] ->
                 buildString {
                     if (withIndex) appendLine("Index: $index")
 
@@ -166,7 +166,7 @@ internal object ListPatchesCommand : Runnable {
                         if (packages.isNotEmpty()) {
                             appendLine("\nCompatible packages:")
                             append(
-                                packages.joinToString("\n") { (name, formFactor, versions) ->
+                                packages.joinToString("\n") { (val name = packageName, val formFactor, val versions) ->
                                     buildString {
                                         val displayName = name ?: "(universal)"
                                         append("\tPackage name: $displayName")
@@ -209,7 +209,7 @@ internal object ListPatchesCommand : Runnable {
         val patches = PatchBundleLoader.loadFlat(patchesFiles).withIndex().toList()
 
         val filtered = packageName?.let { name ->
-            patches.filter { (_, patch) ->
+            patches.filter { [_, patch] ->
                 patch.isCompatibleWith(
                     packageName = name,
                     includeExperimental = includeExperimental,

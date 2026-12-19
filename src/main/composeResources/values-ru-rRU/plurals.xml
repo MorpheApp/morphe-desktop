@@ -42,6 +42,18 @@
         <item quantity="many">%1$d патчей</item>
         <item quantity="other">%1$d патча</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d проблема требует внимания</item>
+        <item quantity="few">%1$d проблемы требуют внимания</item>
+        <item quantity="many">%1$d проблем требуют внимания</item>
+        <item quantity="other">%1$d проблем требуют внимания</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d настройка совпадает с "%2$s"</item>
+        <item quantity="few">%1$d настройки совпадают с "%2$s"</item>
+        <item quantity="many">%1$d настроек совпадают с "%2$s"</item>
+        <item quantity="other">%1$d настроек совпадают с "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d карточка переопределяет это</item>
         <item quantity="few">%1$d карточки переопределяют это</item>
@@ -59,6 +71,12 @@
         <item quantity="few">%1$d ядра</item>
         <item quantity="many">%1$d ядер</item>
         <item quantity="other">%1$d ядра</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d предупреждение</item>
+        <item quantity="few">%1$d предупреждения</item>
+        <item quantity="many">%1$d предупреждений</item>
+        <item quantity="other">%1$d предупреждения</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d изменение</item>
@@ -95,12 +113,6 @@
         <item quantity="few">%1$s (%2$d файла)</item>
         <item quantity="many">%1$s (%2$d файлов)</item>
         <item quantity="other">%1$s (%2$d файла)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Всего: %1$s (%2$d файл)</item>
-        <item quantity="few">Всего: %1$s (%2$d файла)</item>
-        <item quantity="many">Всего: %1$s (%2$d файлов)</item>
-        <item quantity="other">Всего: %1$s (%2$d файла)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d релиз новее, чем</item>
@@ -149,6 +161,37 @@
         <item quantity="few">%1$d выбрано</item>
         <item quantity="many">%1$d выбрано</item>
         <item quantity="other">%1$d выбрано</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d устройство</item>
+        <item quantity="few">%1$d устройства</item>
+        <item quantity="many">%1$d устройств</item>
+        <item quantity="other">%1$d устройства</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s **на %2$d из %3$d устройства.**</item>
+        <item quantity="few">%1$s **на %2$d из %3$d устройств.**</item>
+        <item quantity="many">%1$s **на %2$d из %3$d устройств.**</item>
+        <item quantity="other">%1$s **на %2$d из %3$d устройств.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Готово к установке на ваше устройство</item>
+        <item quantity="few">Готово к установке на ваши устройства</item>
+        <item quantity="many">Готово к установке на ваши устройства</item>
+        <item quantity="other">Готово к установке на ваши устройства</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Готово к установке на ваше устройство. %1$s на %2$s будет обновлено с сохранением данных приложения</item>
+        <item quantity="few">Готово к установке на ваши устройства. %1$s на %2$s будет обновлено с сохранением данных приложения</item>
+        <item quantity="many">Готово к установке на ваши устройства. %1$s на %2$s будет обновлено с сохранением данных приложения</item>
+        <item quantity="other">Готово к установке на ваши устройства. %1$s на %2$s будет обновлено с сохранением данных приложения</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Установка на %1$s. Не отключайте устройство</item>
+        <item quantity="few">Установка на %1$s. Не отключайте устройства</item>
+        <item quantity="many">Установка на %1$s. Не отключайте устройства</item>
+        <item quantity="other">Установка на %1$s. Не отключайте устройства</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

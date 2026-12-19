@@ -27,10 +27,10 @@ import java.time.Instant
 import java.util.Locale
 import java.util.Properties
 import java.util.jar.JarFile
+import kotlin.system.exitProcess
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlin.system.exitProcess
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -93,7 +93,7 @@ object SelfUpdater {
     class IncompatibleJavaVersionException(
         val requiredJavaVersion: Int,
         val currentJavaVersion: Int,
-        val targetVersion: String,
+        targetVersion: String,
     ) : IOException(
         "Update v$targetVersion requires Java $requiredJavaVersion or newer (currently running Java $currentJavaVersion)"
     )
@@ -319,7 +319,9 @@ object SelfUpdater {
                 }
             }
         } catch (t: Throwable) {
-            runCatching { if (file.exists()) file.delete() }
+            try {
+                if (file.exists()) file.delete()
+            } catch (_: Exception) {}
             throw t
         }
     }
@@ -445,7 +447,9 @@ object SelfUpdater {
         try {
             Files.copy(stagedPath, tmpPath, StandardCopyOption.REPLACE_EXISTING)
             if (oldJar.canExecute()) {
-                runCatching { tmpPath.toFile().setExecutable(true, false) }
+                try {
+                    tmpPath.toFile().setExecutable(true, false)
+                } catch (_: Exception) {}
             }
 
             // Re-check hash after copying into the target directory (mitigates TOCTOU).
@@ -456,7 +460,9 @@ object SelfUpdater {
 
             moveWithRetries(tmpPath, destJar.toPath())
         } catch (t: Throwable) {
-            runCatching { Files.deleteIfExists(tmpPath) }
+            try {
+                Files.deleteIfExists(tmpPath)
+            } catch (_: Exception) {}
             throw t
         }
 
@@ -464,7 +470,9 @@ object SelfUpdater {
         if (!sameFile && oldJar.exists()) {
             deleteWithRetries(oldJar.toPath())
         }
-        runCatching { Files.deleteIfExists(stagedPath) }
+        try {
+            Files.deleteIfExists(stagedPath)
+        } catch (_: Exception) {}
     }
 
     private fun moveWithRetries(source: Path, target: Path) {
@@ -582,7 +590,9 @@ object SelfUpdater {
             System.err.println("[${Instant.now()}] Failed to apply update: ${t.message}")
             t.printStackTrace(System.err)
             if (plan.relaunchGui && oldJarFile.exists()) {
-                runCatching { launchJarProcess(oldJarFile) }
+                try {
+                    launchJarProcess(oldJarFile)
+                } catch (_: Exception) {}
             }
             1
         }
@@ -611,7 +621,9 @@ object SelfUpdater {
             .redirectError(ProcessBuilder.Redirect.DISCARD)
             .start()
             .also { process ->
-                runCatching { process.outputStream.close() }
+                try {
+                    process.outputStream.close()
+                } catch (_: Exception) {}
             }
     }
 
@@ -631,21 +643,27 @@ object SelfUpdater {
                 if (retryLocked) {
                     deleteWithRetries(entry)
                 } else {
-                    runCatching { Files.deleteIfExists(entry) }
+                    try {
+                        Files.deleteIfExists(entry)
+                    } catch (_: Exception) {}
                 }
             }
         }
 
         val isEmpty = runCatching { Files.list(rootPath).use { !it.findFirst().isPresent } }.getOrDefault(false)
         if (isEmpty) {
-            runCatching { Files.deleteIfExists(rootPath) }
+            try {
+                Files.deleteIfExists(rootPath)
+            } catch (_: Exception) {}
         }
     }
 
     /** Cleans [updatesDir] asynchronously on startup so retrying locked staged JARs never delays launch. */
     fun cleanupUpdatesDirAsync(updatesDir: File = MorpheData.updatesDir) {
         Thread({
-            runCatching { cleanupUpdatesDir(updatesDir, retryLocked = true) }
+            try {
+                cleanupUpdatesDir(updatesDir, retryLocked = true)
+            } catch (_: Exception) {}
         }, "MorpheUpdateCleanup").apply {
             isDaemon = true
             start()

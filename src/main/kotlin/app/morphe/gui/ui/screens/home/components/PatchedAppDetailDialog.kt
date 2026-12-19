@@ -152,13 +152,13 @@ fun PatchedAppDetailDialog(
 
         fun canonicalSourceName(recordedId: String?, recordedName: String?): String? {
             if (recordedId == null && recordedName.isNullOrBlank()) return null
-            val matched = allSources.firstOrNull { src ->
-                (recordedId != null && src.id == recordedId) ||
+            val matched = allSources.firstOrNull { (val id, val name, val url) ->
+                (recordedId != null && id == recordedId) ||
                 (recordedName != null && (
-                    src.name.equals(recordedName, ignoreCase = true) ||
-                    PatchSourceNaming.suggestNameFromUrl(src.url).equals(recordedName, ignoreCase = true) ||
-                    src.url?.contains(recordedName, ignoreCase = true) == true ||
-                    PatchSourceNaming.sanitize(src.name).equals(recordedName, ignoreCase = true)
+                    name.equals(recordedName, ignoreCase = true) ||
+                    PatchSourceNaming.suggestNameFromUrl(url).equals(recordedName, ignoreCase = true) ||
+                    url?.contains(recordedName, ignoreCase = true) == true ||
+                    PatchSourceNaming.sanitize(name).equals(recordedName, ignoreCase = true)
                 ))
             }
             return matched?.name ?: PatchSourceNaming.sanitize(recordedName)
@@ -168,18 +168,18 @@ fun PatchedAppDetailDialog(
             canonicalSourceName(primarySnapshot?.sourceId, rawRecordedPrimaryName)
         }
         val recordedPrimaryVersion = remember(record, rawRecordedPrimaryName, recordedPrimaryName, allSources) {
-            record.sourcesSnapshot.firstOrNull { snapshot ->
-                val sn = PatchSourceNaming.sanitize(snapshot.sourceName)
-                (primarySnapshot != null && snapshot.sourceId == primarySnapshot.sourceId) ||
+            record.sourcesSnapshot.firstOrNull { (val sourceId, val sourceName) ->
+                val sn = PatchSourceNaming.sanitize(sourceName)
+                (primarySnapshot != null && sourceId == primarySnapshot.sourceId) ||
                 sn.equals(rawRecordedPrimaryName, ignoreCase = true) ||
                 sn.equals(recordedPrimaryName, ignoreCase = true) ||
-                canonicalSourceName(snapshot.sourceId, sn).equals(recordedPrimaryName, ignoreCase = true)
+                canonicalSourceName(sourceId, sn).equals(recordedPrimaryName, ignoreCase = true)
             }?.version
         }
         val isRecordedSourceActive = remember(recordedPrimaryName, activeSources) {
-            recordedPrimaryName != null && activeSources.any {
-                (primarySnapshot != null && it.id == primarySnapshot.sourceId) ||
-                it.name.equals(recordedPrimaryName, ignoreCase = true)
+            recordedPrimaryName != null && activeSources.any { (val id, val name) ->
+                (primarySnapshot != null && id == primarySnapshot.sourceId) ||
+                name.equals(recordedPrimaryName, ignoreCase = true)
             }
         }
 
@@ -203,27 +203,27 @@ fun PatchedAppDetailDialog(
             activeSources
         }
 
-        val bundleParts = relevantSources.map { src ->
-            val label = when (val c = bundleChoices[src.name]) {
+        val bundleParts = relevantSources.map { (val name, val resolvedVersion) ->
+            val label = when (val c = bundleChoices[name]) {
                 is BundleChoice.Version -> "v${c.tag.removePrefix("v")}"
                 is BundleChoice.LocalFile -> File(c.path).name
-                null -> src.resolvedVersion?.let { "v${it.removePrefix("v")}" } ?: "latest"
+                null -> resolvedVersion?.let { "v${it.removePrefix("v")}" } ?: "latest"
             }
-            src.name to label
+            name to label
         }
 
-        val bundleTags = relevantSources.mapNotNull { src ->
-            when (val c = bundleChoices[src.name]) {
-                is BundleChoice.Version -> src.name to c.tag
+        val bundleTags = relevantSources.mapNotNull { (val name, val resolvedVersion) ->
+            when (val c = bundleChoices[name]) {
+                is BundleChoice.Version -> name to c.tag
                 is BundleChoice.LocalFile -> null
-                null -> src.resolvedVersion?.let { src.name to it }
+                null -> resolvedVersion?.let { name to it }
             }
         }
         var pendingDownloads by remember(record.packageName) { mutableStateOf<List<String>?>(null) }
         LaunchedEffect(bundleTags) {
             pendingDownloads = bundleTags
-                .filterNot { (name, tag) -> onIsBundleCached(name, tag) }
-                .map { (name, tag) -> "$name v${tag.removePrefix("v")}" }
+                .filterNot { [name, tag] -> onIsBundleCached(name, tag) }
+                .map { [name, tag] -> "$name v${tag.removePrefix("v")}" }
         }
 
         val scope = rememberCoroutineScope()
@@ -238,11 +238,11 @@ fun PatchedAppDetailDialog(
             supportLoading = false
         }
 
-        val loadedLabel = relevantSources.joinToString(", ") { src ->
-            "${src.name} ${src.resolvedVersion?.let { "v${it.removePrefix("v")}" } ?: "latest"}"
+        val loadedLabel = relevantSources.joinToString(", ") { (val name, val resolvedVersion) ->
+            "$name ${resolvedVersion?.let { "v${it.removePrefix("v")}" } ?: "latest"}"
         }.ifBlank { stringResource(Res.string.home_detail_the_loaded_bundle) }
         val chosenLabel = bundleChoices.entries
-            .mapNotNull { (name, c) ->
+            .mapNotNull { [name, c] ->
                 (c as? BundleChoice.Version)?.let { "$name v${it.tag.removePrefix("v")}" }
             }
             .takeIf { it.isNotEmpty() }
@@ -262,11 +262,11 @@ fun PatchedAppDetailDialog(
         val apkPrevious = record.apkVersion
             .takeIf { stagedVersion != null && it.removePrefix("v") != stagedVersion.removePrefix("v") }
             ?.let { "v${it.removePrefix("v")}" }
-        val bundlePrevious = bundleParts.singleOrNull()?.let { (name, current) ->
-            record.sourcesSnapshot.firstOrNull { snapshot ->
-                val sn = PatchSourceNaming.sanitize(snapshot.sourceName)
+        val bundlePrevious = bundleParts.singleOrNull()?.let { [name, current] ->
+            record.sourcesSnapshot.firstOrNull { (val sourceId, val sourceName) ->
+                val sn = PatchSourceNaming.sanitize(sourceName)
                 sn.equals(name, ignoreCase = true) ||
-                canonicalSourceName(snapshot.sourceId, sn).equals(name, ignoreCase = true)
+                canonicalSourceName(sourceId, sn).equals(name, ignoreCase = true)
             }
                 ?.version
                 ?.let { "v${it.removePrefix("v")}" }
@@ -335,7 +335,7 @@ fun PatchedAppDetailDialog(
                                     val targets = bundleSupport?.missing.orEmpty()
                                     scope.launch {
                                         bundleDownloadError = null
-                                        targets.forEachIndexed { i, (name, tag) ->
+                                        targets.forEachIndexed { i, [name, tag] ->
                                             bundleDownload = i.toFloat() / targets.size
                                             val result = onDownloadBundle(name, tag) { pct ->
                                                 bundleDownload = (i + pct) / targets.size
@@ -378,7 +378,7 @@ fun PatchedAppDetailDialog(
                                 else stringResource(Res.string.home_detail_source_disabled_sub)
                             bundleParts.isEmpty() -> stringResource(Res.string.home_detail_enable_or_add_source)
                             bundleParts.size == 1 -> null
-                            else -> bundleParts.joinToString("  ·  ") { "${it.first} ${it.second}" }
+                            else -> bundleParts.joinToString("  ·  ") { [name, version] -> "$name $version" }
                         }
 
                         AssemblyRow(
@@ -394,20 +394,20 @@ fun PatchedAppDetailDialog(
                             onToggle = if (isSimple) ({}) else ({ patchExpanded = !patchExpanded }),
                         ) {
                             if (!isSimple) {
-                                allSources.forEach { src ->
-                                    val active = activeSources.firstOrNull { it.name == src.name }
+                                allSources.forEach { (val id, val name, val enabled) ->
+                                    val active = activeSources.firstOrNull { it.name == name }
                                     PatchSourceSection(
-                                        sourceName = src.name,
-                                        enabled = src.enabled,
+                                        sourceName = name,
+                                        enabled = enabled,
                                         resolvedVersion = active?.resolvedVersion,
-                                        sourceUrl = allSources.firstOrNull { it.name == src.name }?.url,
-                                        availableVersions = bundleVersionsBySource[src.name],
-                                        choice = bundleChoices[src.name],
+                                        sourceUrl = allSources.firstOrNull { it.name == name }?.url,
+                                        availableVersions = bundleVersionsBySource[name],
+                                        choice = bundleChoices[name],
                                         onChoose = { c ->
-                                            bundleChoices = if (c == null) bundleChoices - src.name
-                                            else bundleChoices + (src.name to c)
+                                            bundleChoices = if (c == null) bundleChoices - name
+                                            else bundleChoices + (name to c)
                                         },
-                                        onSetEnabled = { onSetSourceEnabled(src.id, it) },
+                                        onSetEnabled = { onSetSourceEnabled(id, it) },
                                     )
                                 }
                                 AddSourceControl(
@@ -444,11 +444,11 @@ fun PatchedAppDetailDialog(
                                             }
                                         )
                                     }
-                                    compatibleSources.forEach { src ->
-                                        val itemLabel = "${src.name} ${src.resolvedVersion?.let { "v${it.removePrefix("v")}" } ?: ""}".trim()
+                                    compatibleSources.forEach { (val name, val resolvedVersion) ->
+                                        val itemLabel = "$name ${resolvedVersion?.let { "v${it.removePrefix("v")}" } ?: ""}".trim()
                                         add(
                                             MorpheDropdownItem(itemLabel) {
-                                                selectedSourceName = src.name
+                                                selectedSourceName = name
                                             }
                                         )
                                     }
@@ -586,7 +586,7 @@ fun PatchedAppDetailDialog(
                                 placeholder = stringResource(Res.string.patches_search_hint),
                             )
                         }
-                        record.patchSelectionByBundle.forEach { (bundle, patches) ->
+                        record.patchSelectionByBundle.forEach { [bundle, patches] ->
                             val shown = patches
                                 .map { patchDisplayName(it) }
                                 .filter { patchSearch.isBlank() || it.contains(patchSearch, ignoreCase = true) }
@@ -615,7 +615,7 @@ fun PatchedAppDetailDialog(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                                 modifier = Modifier.padding(top = 8.dp, bottom = 2.dp),
                             )
-                            record.patchOptionValues.forEach { (k, v) ->
+                            record.patchOptionValues.forEach { [k, v] ->
                                 Text(
                                     text = "• $k = $v",
                                     style = MorpheTheme.typography.bodySmall,
@@ -652,7 +652,7 @@ fun PatchedAppDetailDialog(
                             onClick = {
                                 cardFills.requestEdit(
                                     record.packageName,
-                                    record.displayName,
+                                    record.installedAppName,
                                     supportedApp?.appIconColor,
                                 )
                             },

@@ -5,11 +5,6 @@
 
 package app.morphe.gui.ui.components
 
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.drawOutline
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -39,12 +34,16 @@ import androidx.compose.ui.draganddrop.DragAndDropTarget
 import androidx.compose.ui.draganddrop.awtTransferable
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -53,12 +52,12 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.asAwtTransferable
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.morphe.engine.config.EngineConfigRepository
@@ -71,6 +70,7 @@ import app.morphe.engine.patches.RemotePatchSourceFactory
 import app.morphe.engine.patches.SourceUrl
 import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.model.PatchSourceType
+import app.morphe.gui.ui.components.sources.Shimmer
 import app.morphe.gui.ui.components.sources.SourceAvatar
 import app.morphe.gui.ui.components.sources.SourceLogo
 import app.morphe.gui.ui.components.sources.rememberSourceAvatar
@@ -97,6 +97,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
@@ -118,9 +119,9 @@ internal fun PatchSourceDialog(
     val scope = rememberCoroutineScope()
     val engineConfigRepository: EngineConfigRepository = koinInject()
     val httpClient: HttpClient = koinInject()
-    val localConfig = rememberLocalSourceConfig(engineConfigRepository)
+    (val developerOptions, val lastLocalPatchDir, val excludedMppPatterns) = rememberLocalSourceConfig(engineConfigRepository)
     val clipboard = LocalClipboard.current
-    val colors = MorpheTheme.colors
+    (val primary, val warning, val danger) = MorpheTheme.colors
 
     val isEdit = editing != null
     val builtIn = editing != null && !editing.deletable
@@ -146,20 +147,20 @@ internal fun PatchSourceDialog(
     val related = remember(candidate, others) { candidate?.let { relatedOf(others, it) } }
 
     LaunchedEffect(candidate?.key) {
-        val c = candidate ?: return@LaunchedEffect
-        if (!preTouched && c.kind.remote) preRelease = c.defaultPreRelease
-        if (!nameTouched && c.kind.remote) name = PatchSourceNaming.suggestNameFromUrl(c.canonicalUrl.orEmpty()) ?: name
+        (val kind, val canonicalUrl, val defaultPreRelease) = candidate ?: return@LaunchedEffect
+        if (!preTouched && kind.remote) preRelease = defaultPreRelease
+        if (!nameTouched && kind.remote) name = PatchSourceNaming.suggestNameFromUrl(canonicalUrl.orEmpty()) ?: name
     }
 
-    LaunchedEffect(filePath, localConfig.excludedMppPatterns) {
+    LaunchedEffect(filePath, excludedMppPatterns) {
         val path = filePath ?: run { local = null; return@LaunchedEffect }
-        local = withContext(Dispatchers.IO) { readLocal(File(path), localConfig.excludedMppPatterns) }
+        local = withContext(Dispatchers.IO) { readLocal(File(path), excludedMppPatterns) }
         local?.let { info -> if (!nameTouched) name = info.suggestedName }
     }
 
     val lookupKey = candidate?.takeIf { it.kind.remote && duplicate == null }?.canonicalUrl?.let { it to preRelease }
     LaunchedEffect(lookupKey) {
-        val (url, pre) = lookupKey ?: run { lookup = Lookup.Idle; return@LaunchedEffect }
+        val [url, pre] = lookupKey ?: run { lookup = Lookup.Idle; return@LaunchedEffect }
         lookup = Lookup.Loading
         delay(350.milliseconds)
         lookup = withContext(Dispatchers.IO) { lookUpLatest(url, pre, httpClient) }
@@ -169,7 +170,7 @@ internal fun PatchSourceDialog(
         scope.launch {
             val picked = MorpheFilePicker.pickFile(
                 title = null,
-                startDir = localConfig.lastLocalPatchDir?.let(::File)?.takeIf { it.isDirectory },
+                startDir = lastLocalPatchDir?.let(::File)?.takeIf { it.isDirectory },
                 extensions = listOf("mpp"),
             ) ?: return@launch
             filePath = picked.absolutePath
@@ -182,7 +183,7 @@ internal fun PatchSourceDialog(
         scope.launch {
             val dir = MorpheFilePicker.pickDirectory(
                 title = null,
-                startDir = localConfig.lastLocalPatchDir?.let(::File)?.takeIf { it.isDirectory },
+                startDir = lastLocalPatchDir?.let(::File)?.takeIf { it.isDirectory },
             ) ?: return@launch
             filePath = dir.absolutePath
             if (!isEdit) nameTouched = false
@@ -191,31 +192,31 @@ internal fun PatchSourceDialog(
     }
 
     fun submit() {
-        val c = candidate ?: return
+        (val kind, val canonicalUrl, val candidateFilePath = filePath, val sourceType, val supportsPrerelease) = candidate ?: return
         if (duplicate != null) return
-        if (c.kind.local && local?.file == null) return
-        val trimmedName = name.trim().ifBlank { PatchSourceNaming.suggestNameFromUrl(c.canonicalUrl) ?: "Unnamed" }
-        val base = editing ?: PatchSource(id = UUID.randomUUID().toString(), name = trimmedName, type = c.sourceType, deletable = true)
-        val result = if (c.kind.local) {
-            base.copy(name = trimmedName, type = PatchSourceType.LOCAL, url = null, filePath = c.filePath, usePreRelease = false)
+        if (kind.local && local?.file == null) return
+        val trimmedName = name.trim().ifBlank { PatchSourceNaming.suggestNameFromUrl(canonicalUrl) ?: "Unnamed" }
+        val base = editing ?: PatchSource(id = UUID.randomUUID().toString(), name = trimmedName, type = sourceType, deletable = true)
+        val result = if (kind.local) {
+            base.copy(name = trimmedName, type = PatchSourceType.LOCAL, url = null, filePath = candidateFilePath, usePreRelease = false)
         } else if (builtIn) {
             base.copy(usePreRelease = preRelease)
         } else {
             base.copy(
                 name = trimmedName,
-                type = c.sourceType,
-                url = c.canonicalUrl,
+                type = sourceType,
+                url = canonicalUrl,
                 filePath = null,
-                usePreRelease = c.supportsPrerelease && preRelease,
+                usePreRelease = supportsPrerelease && preRelease,
             )
         }
         onSubmit(result, position.coerceIn(1, total))
     }
 
     val canSubmit = candidate != null && duplicate == null && (candidate.kind.remote || local?.file != null)
-    val dropTarget = remember(localConfig.developerOptions) {
+    val dropTarget = remember(developerOptions) {
         fileDropTarget(
-            allowFolders = localConfig.developerOptions,
+            allowFolders = developerOptions,
             onHover = { dropHover = it },
             onDrop = { f -> filePath = f.absolutePath; nameTouched = isEdit && nameTouched },
         )
@@ -252,7 +253,7 @@ internal fun PatchSourceDialog(
                     icon = MorpheIcons.Delete,
                     variant = MorpheButtonVariant.GHOST,
                     size = MorpheButtonSize.COMPACT,
-                    customColor = colors.danger,
+                    customColor = danger,
                     onClick = { onRemove(editing) },
                 )
                 Spacer(Modifier.weight(1f))
@@ -273,14 +274,14 @@ internal fun PatchSourceDialog(
                         ),
                         variant = MorpheButtonVariant.PRIMARY,
                         size = MorpheButtonSize.COMPACT,
-                        customColor = colors.warning,
+                        customColor = warning,
                         onClick = { onSwitchExisting(duplicate.source, preRelease) },
                     )
                 }
                 duplicate != null -> {
                     MorpheDialogActions(
                         confirmLabel = stringResource(Res.string.patch_source_dialog_show, duplicate.position),
-                        customConfirmColor = colors.warning,
+                        customConfirmColor = warning,
                         onDismiss = onDismiss,
                         onConfirm = { onShowExisting(duplicate.source) },
                     )
@@ -328,7 +329,7 @@ internal fun PatchSourceDialog(
                 invalid = candidate == null && filePath == null && input.isNotBlank(),
                 duplicate = duplicate != null,
                 readOnly = builtIn,
-                developerOptions = localConfig.developerOptions,
+                developerOptions = developerOptions,
                 dropHover = dropHover,
                 preRelease = preRelease,
                 modifier = Modifier.dragAndDropTarget(shouldStartDragAndDrop = { !builtIn }, target = dropTarget),
@@ -362,7 +363,7 @@ internal fun PatchSourceDialog(
             SubLine(
                 candidate = candidate,
                 invalid = candidate == null && filePath == null && input.isNotBlank(),
-                developerOptions = localConfig.developerOptions,
+                developerOptions = developerOptions,
                 builtIn = builtIn,
             )
         }
@@ -388,7 +389,7 @@ internal fun PatchSourceDialog(
         if (duplicate != null) {
             Note(
                 icon = MorpheIcons.ContentCopy,
-                tint = colors.warning,
+                tint = warning,
                 text = if (duplicate.channelDiffers) {
                     stringResource(
                         Res.string.patch_source_dialog_duplicate_channel,
@@ -401,7 +402,7 @@ internal fun PatchSourceDialog(
         } else if (related != null) {
             Note(
                 icon = MorpheIcons.Info,
-                tint = colors.primary,
+                tint = primary,
                 text = stringResource(Res.string.patch_source_dialog_pr_of, related.second.name, related.first),
             )
         }
@@ -604,7 +605,7 @@ private fun SourceField(
     onBrowse: () -> Unit,
     onFolder: () -> Unit,
 ) {
-    val colors = MorpheTheme.colors
+    (val primary, val warning, val danger) = MorpheTheme.colors
     val scheme = MaterialTheme.colorScheme
     val focus = remember { MutableInteractionSource() }
     val focused by focus.collectIsFocusedAsState()
@@ -624,21 +625,27 @@ private fun SourceField(
     }
     val border by animateColorAsState(
         when {
-            dropHover -> colors.primary
-            duplicate -> colors.warning.copy(alpha = 0.7f)
-            invalid -> colors.danger.copy(alpha = 0.7f)
-            focused -> colors.primary
+            dropHover -> primary
+            duplicate -> warning.copy(alpha = 0.7f)
+            invalid -> danger.copy(alpha = 0.7f)
+            focused -> primary
             else -> scheme.outlineVariant
         }
     )
     val shape = MorpheTheme.shapes.medium
-    LaunchedEffect(Unit) { if (!readOnly && filePath == null) runCatching { focusRequester.requestFocus() } }
+    LaunchedEffect(Unit) {
+        if (!readOnly && filePath == null) {
+            try {
+                focusRequester.requestFocus()
+            } catch (_: Exception) {}
+        }
+    }
     Row(
         modifier = modifier
             .fillMaxWidth()
             .height(42.dp)
             .clip(shape)
-            .background(if (dropHover) colors.primary.copy(alpha = 0.06f) else scheme.surfaceContainerLowest)
+            .background(if (dropHover) primary.copy(alpha = 0.06f) else scheme.surfaceContainerLowest)
             .border(if (focused || dropHover) 1.5.dp else 1.dp, border, shape)
             .padding(start = 6.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -677,7 +684,7 @@ private fun SourceField(
                     lineLimits = TextFieldLineLimits.SingleLine,
                     readOnly = readOnly,
                     textStyle = textStyle,
-                    cursorBrush = SolidColor(colors.primary),
+                    cursorBrush = SolidColor(primary),
                     interactionSource = focus,
                     modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
                 )
@@ -724,8 +731,8 @@ private fun FieldAction(label: String, icon: ImageVector?, onClick: () -> Unit) 
 
 @Composable
 private fun KindPill(candidate: Candidate, preRelease: Boolean) {
-    val colors = MorpheTheme.colors
-    val tint = if (preRelease) colors.warning else colors.primary
+    (val primary, val warning) = MorpheTheme.colors
+    val tint = if (preRelease) warning else primary
     Row(
         modifier = Modifier
             .height(28.dp)
@@ -747,18 +754,18 @@ private fun KindPill(candidate: Candidate, preRelease: Boolean) {
 
 @Composable
 private fun SubLine(candidate: Candidate?, invalid: Boolean, developerOptions: Boolean, builtIn: Boolean) {
-    val colors = MorpheTheme.colors
+    (val warning, val danger) = MorpheTheme.colors
     val scheme = MaterialTheme.colorScheme
     when {
         builtIn -> Note(MorpheIcons.Info, scheme.onSurfaceVariant, stringResource(Res.string.patch_source_dialog_builtin_note))
-        invalid -> Note(MorpheIcons.Error, colors.danger, stringResource(Res.string.patch_source_dialog_error_invalid_url), textColor = colors.danger)
+        invalid -> Note(MorpheIcons.Error, danger, stringResource(Res.string.patch_source_dialog_error_invalid_url), textColor = danger)
         candidate != null -> candidate.via?.let { via ->
             val pre = via == Via.DEV_BRANCH || via == Via.DEV_BUNDLE
             Note(
                 icon = if (pre) MorpheIcons.Warning else MorpheIcons.Info,
-                tint = if (pre) colors.warning else scheme.onSurfaceVariant,
+                tint = if (pre) warning else scheme.onSurfaceVariant,
                 text = viaText(via, candidate),
-                textColor = if (pre) colors.warning else null,
+                textColor = if (pre) warning else null,
             )
         }
         else -> FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -835,12 +842,12 @@ private fun PreviewCard(
     local: LocalInfo?,
     isNew: Boolean,
 ) {
-    val colors = MorpheTheme.colors
+    (val primary, val warning) = MorpheTheme.colors
     val scheme = MaterialTheme.colorScheme
     val avatar = rememberSourceAvatar(source)
     val accent = sourceAccent(source, avatar)
     val ring = scheme.surfaceContainerLow
-    Column(cardShell(colors.primary.copy(alpha = 0.3f)).padding(horizontal = 14.dp, vertical = 12.dp)) {
+    Column(cardShell(primary.copy(alpha = 0.3f)).padding(horizontal = 14.dp, vertical = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             SourceAvatar(source = source, avatar = avatar, tint = accent, position = position, round = false, muted = false, ringColor = ring)
             Column(Modifier.weight(1f)) {
@@ -879,11 +886,11 @@ private fun PreviewCard(
         }
         if (preRelease && candidate.supportsPrerelease) {
             Row(Modifier.padding(top = 7.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Icon(MorpheIcons.Warning, contentDescription = null, tint = colors.warning, modifier = Modifier.padding(top = 1.dp).size(13.dp))
+                Icon(MorpheIcons.Warning, contentDescription = null, tint = warning, modifier = Modifier.padding(top = 1.dp).size(13.dp))
                 Text(
                     stringResource(Res.string.patch_source_dialog_prerelease_warning),
                     style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                    color = colors.warning,
+                    color = warning,
                 )
             }
         }
@@ -954,7 +961,7 @@ private fun NewTag() {
 
 @Composable
 private fun VersionSide(candidate: Candidate, lookup: Lookup, local: LocalInfo?) {
-    val colors = MorpheTheme.colors
+    (val warning, val danger) = MorpheTheme.colors
     val scheme = MaterialTheme.colorScheme
     val versionStyle = TextStyle(fontFamily = MorpheMonoFamily, fontSize = 14.sp, fontWeight = FontWeight.Medium, letterSpacing = (-0.2).sp, color = scheme.onSurface)
     val metaStyle = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp)
@@ -962,7 +969,7 @@ private fun VersionSide(candidate: Candidate, lookup: Lookup, local: LocalInfo?)
         if (candidate.kind.local) {
             when {
                 local == null -> Shimmer(64.dp)
-                local.file == null -> StatusText(MorpheIcons.Error, stringResource(Res.string.patch_source_dialog_no_mpp), colors.danger)
+                local.file == null -> StatusText(MorpheIcons.Error, stringResource(Res.string.patch_source_dialog_no_mpp), danger)
                 else -> {
                     Text(local.version, style = versionStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     if (local.isFolder) {
@@ -977,8 +984,8 @@ private fun VersionSide(candidate: Candidate, lookup: Lookup, local: LocalInfo?)
                 Shimmer(72.dp)
                 Shimmer(52.dp, Modifier.padding(top = 7.dp).height(8.dp))
             }
-            Lookup.Missing -> StatusText(MorpheIcons.Error, stringResource(Res.string.patch_source_dialog_no_releases), colors.danger)
-            Lookup.Unreachable -> StatusText(MorpheIcons.CloudOff, stringResource(Res.string.patch_source_dialog_unreachable), colors.warning)
+            Lookup.Missing -> StatusText(MorpheIcons.Error, stringResource(Res.string.patch_source_dialog_no_releases), danger)
+            Lookup.Unreachable -> StatusText(MorpheIcons.CloudOff, stringResource(Res.string.patch_source_dialog_unreachable), warning)
             is Lookup.Found -> {
                 Text(lookup.version, style = versionStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 lookup.publishedAtMillis?.let {
@@ -1127,11 +1134,6 @@ private fun GhostCard(position: Int) {
     }
 }
 
-@Composable
-private fun Shimmer(width: Dp, modifier: Modifier = Modifier) {
-    app.morphe.gui.ui.components.sources.Shimmer(width = width, modifier = modifier)
-}
-
 @OptIn(ExperimentalComposeUiApi::class)
 private fun fileDropTarget(
     allowFolders: Boolean,
@@ -1157,7 +1159,7 @@ private fun fileDropTarget(
     }
 }
 
-private enum class Kind(val label: org.jetbrains.compose.resources.StringResource, val icon: ImageVector) {
+private enum class Kind(val label: StringResource, val icon: ImageVector) {
     GITHUB(Res.string.patch_source_dialog_kind_github, MorpheIcons.GitHub),
     GITLAB(Res.string.patch_source_dialog_kind_gitlab, MorpheIcons.GitLab),
     CODEBERG(Res.string.patch_source_dialog_kind_codeberg, MorpheIcons.Codeberg),
@@ -1224,7 +1226,7 @@ private fun classify(input: String, filePath: String?): Candidate? {
     if (trimmed.isEmpty()) return null
     val parsed = RemotePatchSourceFactory.parse(trimmed) ?: return null
     val canonical = parsed.canonicalUrl
-    val (kind, type) = when (parsed.provider) {
+    val [kind, type] = when (parsed.provider) {
         PatchProvider.GITHUB -> Kind.GITHUB to PatchSourceType.GITHUB
         PatchProvider.GITLAB -> Kind.GITLAB to PatchSourceType.GITLAB
         PatchProvider.CODEBERG -> Kind.CODEBERG to PatchSourceType.CODEBERG

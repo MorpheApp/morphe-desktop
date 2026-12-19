@@ -14,11 +14,11 @@ import app.morphe.engine.patches.PatchResolver.Channel
 @Composable
 @ReadOnlyComposable
 fun channelColor(channel: Channel?): Color {
-    val colors = MorpheTheme.colors
+    (val primary, val secondary, val warning) = MorpheTheme.colors
     return when (channel) {
-        Channel.STABLE -> colors.primary
-        Channel.PRERELEASE -> colors.warning
-        Channel.LOCAL -> colors.secondary
-        null, Channel.UNKNOWN -> colors.secondary
+        Channel.STABLE -> primary
+        Channel.PRERELEASE -> warning
+        Channel.LOCAL -> secondary
+        null, Channel.UNKNOWN -> secondary
     }
 }

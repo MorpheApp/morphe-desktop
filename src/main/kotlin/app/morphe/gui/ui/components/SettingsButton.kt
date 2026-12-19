@@ -32,7 +32,7 @@ fun SettingsButton(
         variant = MorpheIconButtonVariant.PRIMARY,
         modifier = modifier,
         onClick = {
-            navController.navigate(SettingsScreenRoute) {
+            navController.navigate(SettingsScreenRoute()) {
                 launchSingleTop = true
             }
         },

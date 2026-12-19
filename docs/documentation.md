@@ -21,11 +21,13 @@ Now that you've done your first run, let's dig deeper into how the magic happens
   - [Your apps](#gui-your-apps)
   - [Batch patching](#gui-batch)
   - [Settings](#gui-settings)
-    - [Storage & cache](#gui-settings-storage)
+    - [Output file & naming](#gui-settings-output)
     - [Signing](#gui-settings-signing)
-    - [Strip Libs](#gui-settings-striplibs)
+    - [Strip libs](#gui-settings-striplibs)
     - [Patched app runtime logs](#gui-settings-runtimelogs)
     - [Developer options](#gui-settings-developer)
+    - [Notifications](#gui-settings-notifications)
+    - [Storage & cache](#gui-settings-storage)
   - [Installing to a device](#gui-adb)
 - [CLI](#cli)
   - [General flags](#general-flags)
@@ -72,7 +74,7 @@ morphe-data/
   config.json      # preferences + configured sources
 ```
 
-Both the GUI and the CLI use this folder. In the GUI you can open it from **Settings → System → Storage & cache → Open app data**. On the CLI, `--temporary-files-path` defaults to `tmp/` (override it to send scratch elsewhere) and `--keystore` defaults to `morphe.keystore` here.
+Both the GUI and the CLI use this folder. In the GUI you can open it from **Settings → System → Storage & cache → Open app data** (located in the Storage sub-page header, with **Open logs** inline on the **Logs** row). On the CLI, `--temporary-files-path` defaults to `tmp/` (override it to send scratch elsewhere) and `--keystore` defaults to `morphe.keystore` here.
 
 The **`libs/`** folder is special: it only appears once you open the **GUI**. Morphe ships as a single small jar, and to keep that download small it does not bundle the GUI's platform-specific rendering library (Skiko) or its native-access library (JNA). The first time you launch the GUI, Morphe downloads the correct builds for your operating system and architecture from Maven Central, verifies each one by checksum, and caches them here while showing a brief setup window. The CLI needs none of these, so running from a terminal never downloads anything. Every later GUI launch reuses this cache and works offline.
 
@@ -100,7 +102,7 @@ The GUI runs in one of two modes:
   <img src="images/documentation/gui/expert_home.png" width="45%" alt="Expert mode home" style="vertical-align: middle" />
 </p>
 
-On first launch you're in **Simple** mode. Switch anytime in **Settings → Advanced → Expert mode → Toggle ON**. *[Morphe will remember that.]*
+On first launch you're in **Simple** mode. Switch anytime in **Settings → Advanced → Patching → Expert mode → Toggle ON**. *[Morphe will remember that.]*
 
 <p align="center">
   <img src="images/documentation/gui/expert_mode_on.png" width="60%" alt="Expert mode toggle" style="vertical-align: middle"/>
@@ -113,7 +115,7 @@ Simple mode is the beginner path, covered step-by-step in the [first-run guide](
 2. Morphe analyzes the package and checks patch compatibility across your enabled sources.
 3. If multiple patch sources support the app, an inline source picker on the APK card lets you choose your preferred source (Morphe remembers your choice per app).
 4. Click **Patch** to immediately begin patching using tested default patches.
-5. The patching screen streams progress in a clean circular indicator, and on completion brings you straight to the result screen with an option to install via ADB or open the output folder. If a patch run fails, an in-depth failure screen appears with detailed error logs.
+5. The patching screen streams progress in a clean circular indicator, and on completion brings you straight to the handoff result screen where you can open the output folder, copy the path, install to connected ADB devices, launch the patched app on your device, or view the **Patching report**. If a patch run fails or is cancelled, a dedicated failure screen appears with a root-cause summary, an **Error details** diagnostics dialog, and the **Patching report**.
 
 > [!NOTE]
 > In Simple mode, per-release version browsing (**All versions** / **Browse patches**) is hidden on the **Sources** page, and any source pinned to a specific version in Expert mode automatically follows its configured release channel (**Stable** or **Pre-release**) while in Simple mode.
@@ -271,7 +273,7 @@ The full patch list from your selected bundle(s), with a running **"N of M selec
   <img src="images/documentation/gui/patch-options.png" width="60%" alt="Patch Selection Options" style="vertical-align: middle"/>
 </p>
 
-- **Strip libs**: A summary chip shows whether native libs will be stripped (**Stripping native libs** / **No stripping needed** / **No native libs**). Change the kept architectures under Settings → Strip Libs.
+- **Strip libs**: A summary chip shows whether native libs will be stripped (**Stripping native libs** / **No stripping needed** / **No native libs**). Change the kept architectures under [Settings → Advanced → Strip libs](#gui-settings-striplibs).
 - **Root mount mode**: When toggled on, configures patch selections for mounting over the official stock app on a rooted device. Patches required for root installation are locked on, while patches incompatible with root mounting (such as GmsCore / MicroG support) are locked off and marked as unavailable. Adds the `--mount` flag to the Command Preview.
 - **Continue patching even if a patch fails**: By default a failed patch aborts the whole run. Enable this to skip the failure and apply the rest. The GUI's equivalent of the CLI's `--continue-on-error`.
 - **Command preview**: The exact CLI invocation your choices produce. **Copy** it to reproduce this run in a terminal or drop it into a script. **Expand** / **Compact** toggles full vs condensed.
@@ -342,14 +344,21 @@ Morphe executes the patching pipeline and streams progress in real time:
 - In **Simple mode**, patching runs inside a streamlined progress screen (`SimplePatchingContent`) featuring a progress indicator ring, the active step message, a completed patch count, and a **Cancel** button.
 - In **Expert mode**, patching displays real-time **CPU and I/O usage monitoring graphs**, a live log stream with an **N/total** counter, and quick access to view or reveal saved log files (`morphe-data/logs/`, reachable via Settings → System → Storage & cache → Open logs).
 
-On failure in either mode, Morphe presents an in-depth diagnosis screen (`ExpertFailureContent`) showing the error log and full stack trace. On success, the UI advances to the result screen.
+On failure or cancellation in either mode, Morphe presents a unified failure screen (`PatchingFailureScreen`) matching the handoff Result layout:
+
+- **Headline & App card**: Displays `Step 1 · Failed` or `Step 1 · Cancelled`, `<App> failed.` / `<App> was cancelled.`, elapsed duration (in Expert mode), the failing patch name when known, and the input APK card (with package name, patch count/source, and input filename in Expert mode).
+- **Error details & Diagnostics dialog**: On failure, a clickable red error card summarizes the failing patch and extracted root cause. Click **Error details ›** to open the structured **Diagnostics** dialog (`PatchErrorDialog`), containing two collapsible sections — **Diagnostics** (App, Package, Version, Patches, Failed patch, Source, Desktop, Patcher, Runtime, Native libs, OS, Arch, RAM free, Storage free) and **Technical details** (the full stack trace) — plus a one-click **Copy** button formatted for bug reports.
+- **Cancellation state**: When cancelled, an info card (*"No output APK created"*) confirms your original APK was left untouched.
+- **Recovery & report actions**: Use **Change patches** (in Expert mode, to jump back to Patch selection), **Copy error**, or the **"Also"** row to clean up remaining temporary files (**Clean up**) and **View full logs** (Expert mode). The footer provides **Patching report** (showing a warning count badge if any warnings occurred, opening `PatchRunReportDialog` with collapsible **Warnings** and full patching **Logs** plus **Copy**) and **Start over** to return to Home.
+
+On success, the UI advances to the result screen.
 
 <p align="center">
   <img src="images/documentation/gui/patching.png" width="60%" alt="Patching Screen" style="vertical-align: middle"/>
 </p>
 
 > [!TIP]
-> If a patch fails, the saved log has the full stack trace: **View full logs**, or Settings → System → Storage & cache → Open logs. It's exactly what to attach to a bug report.
+> If a patch fails, click **Error details ›** or **Copy error** to grab the full diagnostics and stack trace, open **Patching report** for warnings and run logs, or check **View full logs** / **Settings → System → Storage & cache → Open logs** for the saved log file on disk. It's exactly what to attach to a bug report.
 
 <p align="center">
   <img src="images/documentation/gui/patching-error.png" width="60%" alt="Patching Screen Error" style="vertical-align: middle"/>
@@ -357,37 +366,40 @@ On failure in either mode, Morphe presents an in-depth diagnosis screen (`Expert
 
 <h4 id="gui-expert-result">4. Result</h4>
 
+After patching succeeds, Morphe lands on a unified PC-to-device **handoff screen** (`ResultScreen`) designed to show what sits on your computer, check what is already on your connected device(s), and install in one flow.
 
-| Control                             | What it does                  | CLI equivalent                                    |
-|-------------------------------------|-------------------------------|---------------------------------------------------|
-| **Output file** / **Open folder →** | Locate the patched APK        | output path is set by `-o` / `--out`              |
-| **ADB install** (+ device picker)   | Install straight to a device  | `-i` / [`utility install`](#utility-install)      |
-| **Patch another**                   | Start over with a new APK     | –                                                 |
-| **Temporary files → Clean up**      | Free this run's scratch space | auto-purged by default; `--disable-purge` to keep |
+| Control | What it does | CLI equivalent |
+|---|---|---|
+| **On this computer** card (**Open folder** / **Copy path**) | Locate or copy the patched APK path; Expert mode also shows **Patches**, **Signed** key & fingerprint, and **File** path tooltip | output path is set by `-o` / `--out` |
+| **Install / Update / Mount on `<device>`** (or **Enable ADB**) | Install to one or more ready ADB devices (shows multi-device picker when 2+ devices are connected), or enable ADB if off | `-i` / [`utility install`](#utility-install) |
+| **Open on device** / **Open on all** / **Unmount** / **Another device** | Launch the installed app on the device(s), unmount a root-mounted app, or install onto another connected device | – |
+| **"Also" status chips** *(Expert mode)* | Clickable status chips for temporary files (**Clean up**), kept original APK, web link routing (**Route now** / **Undo**), replaced app notice, and post-install APK deletion (**Delete now**) | `--disable-purge`, `--save-original`, `--route-links` |
+| **Run log** *(Expert mode)* | Opens a slide-over drawer with timestamped step-by-step logs for patching, signing, saving, cleanup, device checks, ADB install, link routing, and APK deletion | – |
+| **Patching report** *(Footer)* | Opens the `PatchRunReportDialog` with collapsible **Warnings** (with inline warning count badge when warnings occurred) and full patching **Logs** | – |
+| **Patch another** *(Footer)* | Return to the home screen to start over with a new APK | – |
 
-- In **Simple mode**, the result screen (`SimpleResultContent`) presents a clean, focused view: output file location, an **Open folder** button, a one-click **ADB install** button (when ADB is enabled and a device is connected), and **Patch another** to return to the home screen.
-- In **Expert mode**, the result screen also includes target device selection, temporary scratch file cleanup, and link handling configuration:
-  - **Output file / Open folder →** – the finished APK and a button to reveal it in your file manager.
-  - **ADB install** – with a device connected and ADB enabled, install directly. Pick a device (**Select a device**), wait for **Ready**, install; you'll see **INSTALLED ON &lt;device&gt;** on success or **RETRY** on failure. Device states include **Unauth** (accept the USB-debugging prompt on the phone) and **Unknown**. If ADB is off you'll see **Enable ADB** (turn on Auto-start ADB in Settings).
-  - **Patch another** restarts the flow; **Temporary files → Clean up** frees this run's scratch space (it shows how much).
+- **Simple mode vs. Expert mode**: **Simple mode** keeps the screen focused on the app card (**Open folder** / **Copy path**), the main install / open action, warning-only pre-install checks, **Patching report**, and **Patch another**. **Expert mode** adds elapsed patch duration, full app card facts (package, patch count & source, signing key & short fingerprint, filename), detailed pre-install device checks, the **"Also"** status row, and the slide-over **Run log** drawer.
+- **Pre-install device checks**: Before installing, Morphe inspects each ready device to tell you whether it will be a fresh install, an in-place Morphe update (preserving app data), installed alongside the stock app, or blocked by a **signature conflict** (offering **Replace and install** with a data-wipe confirmation or a **Signing settings** shortcut). Root mount runs check that the matching stock app version is installed.
+- **Live install progress**: Installing displays a progress ring and step indicators across `Uninstalling existing…` → `Installing…` / `Updating…` / `Mounting…` → `Routing links…` → `Deleting APK…` (based on your [ADB & installation](#gui-settings) and [After installing with ADB](#gui-expert-links) settings).
 
 <p align="center">
-  <img src="images/documentation/gui/result.png" width="60%" alt="Patching Screen Error" style="vertical-align: middle"/>
+  <img src="images/documentation/gui/result.png" width="60%" alt="Result screen" style="vertical-align: middle"/>
 </p>
 
 > [!NOTE]
-> ADB is optional. Without it, just grab the APK from the output folder and install it however you like.
+> ADB is optional. Without it, use **Open folder** or **Copy path** on the **On this computer** card to grab the patched APK and install it however you like.
 
 <h4 id="gui-expert-links">Link handling ("open with")</h4>
 
 After installing to a device, Morphe can make the patched app handle its supported web links, so those links open in the patched app instead of your browser or the stock app. It's ADB-only and fully reversible.
 
-| Control                                            | What it does                                                                                           | CLI equivalent                                      |
-|----------------------------------------------------|--------------------------------------------------------------------------------------------------------|-----------------------------------------------------|
-| **Open links with patched app**                    | Route the app's supported web links to it                                                              | [`utility install --route-links`](#utility-install) |
-| **Also stop &lt;app&gt; from opening these links** | Hand the stock app's links over too – only when a rename patch was used and the stock app is installed | `--disable-stock <stockPackage>`                    |
+| Control | What it does | CLI equivalent |
+|---|---|---|
+| **Route links to patched app** (*Settings → Advanced → After installing with ADB*) | Automatically route the app's supported web links after every ADB install | [`utility install --route-links`](#utility-install) |
+| **Also disable stock app links** (*Settings → Advanced → After installing with ADB*) | Hand the stock app's links over too – applies when a rename patch is used and the stock app is installed | `--disable-stock <stockPackage>` |
+| **Link handling "Also" chip** (*Result screen, Expert mode*) | Shows current link routing state; click **Route now** after installing, **Undo** to restore default link handling, or click before install to open Settings | – |
 
-The **Link handling** section appears on the Result screen once the patched app is installed and a device is connected. On success, you'll see *Links routed to patched app* (or *…, stock disabled*); the change is reversible, restoring default link handling. To run it automatically after every ADB install, turn on **Route links to patched app** in [Settings](#gui-settings).
+Turn on **Route links to patched app** (and optionally **Also disable stock app links**) under **Settings → Advanced → After installing with ADB** to apply link routing automatically after every ADB install. On the Result screen in **Expert mode**, the **"Also"** row also lets you route links on demand with **Route now**, revert with **Undo**, or retry on failure.
 
 <p align="center">
   <img src="images/documentation/gui/link-handling-toggle.png" width="60%" alt="Link Handling toggle" style="vertical-align: middle"/>
@@ -466,41 +478,70 @@ Once opened, Morphe inspects dropped APKs and automatically resolves local files
 
 - **Sequential execution:** Clicking **Start batch (N)** patches each ready app in order. In **Simple mode** it shows the circular progress view; in **Expert mode** it shows live logs and performance graphs. Use **Stop** in the header to cancel the active item and skip remaining queued apps while keeping already-patched outputs.
 - **Live Home status banner:** Returning to **Home** while a queue is planning, running, finished, or kept shows a live **Batch queue** banner at the top (**View** / **Open queue**). Competing single-app patch runs are blocked while a batch is active.
-- **Finished actions:** When the batch ends, each succeeded card provides **Install** (or **Mount**) / **Retry** and **Open folder**, while failed items offer **View error**. You can also click **Install all (N)** or **Retry unfinished** from the bottom bar.
+- **Finished actions:** When the batch ends, each succeeded card provides **Install** (or **Mount**) / **Retry**, **Open folder**, and **Patching report** (showing a warning count badge when warnings occurred), while failed items offer **View error** (opening the structured **Diagnostics** dialog) and **Patching report**. You can also click **Install all (N)** or **Retry unfinished** from the bottom bar.
 
 > [!NOTE]
-> When installing over ADB (whether individually, via **Install all**, or automatically), Morphe never auto-uninstalls an existing app on a signature mismatch; conflicts are reported per app so your existing app data stays safe.
+> By default (**Settings → System → ADB & installation → On signature conflict** set to **Ask every time**), Morphe does not auto-uninstall an existing app on a signature mismatch when installing over ADB (whether individually, via **Install all**, or automatically) — conflicts are reported per app so existing app data stays safe. Switching **On signature conflict** to **Replace** will automatically uninstall conflicting apps (erasing their data) before installing. Batch ADB installs also honor **Delete APK after installing**.
 
 <h3 id="gui-settings">Settings</h3>
 
-Open Settings from the **Settings** tab in the Home navigation pill, or via the top-right **Settings** button on any workflow sub-screen. Think of it as the GUI's equivalent of the CLI flag set: most settings map directly to a `patch` flag. Settings is laid out as an integrated two-pane page with a live **Search settings** bar and three categories in the left sidebar: **Appearance**, **Advanced**, and **System**.
+Open Settings from the **Settings** tab in the Home navigation pill, or via the top-right **Settings** button on any workflow sub-screen. Think of it as the GUI's equivalent of the CLI flag set: most settings map directly to a `patch` flag.
 
+Settings uses a responsive layout:
+- **Left sidebar**: **Search settings**, the three categories (**Appearance**, **Advanced**, **System**) with scroll-spy chapter links, patching lock icons, red problem dots, and a clickable **Status footer** showing active issues, app version & update status, connected device & ADB status, disk cache usage, and active signing key fingerprint. (On narrow windows, search and category tabs sit at the top.)
+- **Contextual right side panel** *(wide windows)*:
+  - **Appearance** → **Live preview**: A scaled preview of the Home screen reflecting theme, accent, corners, outlines, background animation, and app cards in real time.
+  - **Advanced** → **Your next patch**: A live summary of your next patching pipeline — active/skipped steps, example output filename and folder, kept architectures, signing key, and web link routing.
+  - **System** → **Storage & cache**: A compact 3D storage cylinder, used/free disk space, configuration health badge, and a **Manage caches** shortcut.
 
-| Setting                        | What it does                                                                                              | Default                                                                              | CLI equivalent                                                                             |
-|--------------------------------|-----------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
-| **Language**                   | Switch the app language (opens an inline searchable language pane with a translation link)                | System / English                                                                     | –                                                                                          |
-| **Theme mode**                 | App color scheme: Light, Dark, Amoled (pure black), System                                                | System                                                                               | –                                                                                          |
-| **Color style**                | Palette style: **Morphe** (tinted Morphe palette) or **Monochrome** (grayscale monochrome)                | Morphe                                                                               | –                                                                                          |
-| **Accent color**               | Dynamic custom accent color applied across the UI (available when Color style is Morphe)                  | Morphe Blue                                                                          | –                                                                                          |
-| **App cards**                  | Batch-customize **Color for every card**, toggle extracted **App icons**, and show/hide **More apps card** | Individual colors, icons on, card on                                                 | –                                                                                          |
-| **Sharp corners**              | Square off cards, dialogs, and buttons                                                                    | Off                                                                                  | –                                                                                          |
-| **Outlines**                   | Draw thin edges around cards, panels, dialogs, and buttons (functional input and selection borders remain visible) | On                                                                                   | –                                                                                          |
-| **Background animation**       | Choose an animated background style (e.g. Circles, Rings, Mesh, Space)                                    | Circles                                                                              | –                                                                                          |
-| **Parallax effect**            | Smooth background shifting when moving the mouse                                                          | On                                                                                   | –                                                                                          |
-| **Expert mode**                | Switch between Simple mode and Expert mode (locked from workflow sub-screens and while patching)          | Off (Simple mode)                                                                    | –                                                                                          |
-| **Route links to patched app** | After an ADB install, auto-route the app's web links to it (with an optional "disable stock app's links") | Off                                                                                  | [`utility install --route-links`](#utility-install)                                        |
-| **Signing**                    | Keystore + credentials used to sign, certificate viewer, and export                                       | Shared `morphe.keystore`, alias `Morphe`, key password `Morphe`, store password empty | `--keystore`, `--keystore-password`, `--keystore-entry-alias`, `--keystore-entry-password` |
-| **Strip libs**                 | Native-lib architectures to keep                                                                          | Keep all                                                                             | `--striplibs`                                                                              |
-| **Developer options**          | Unlock patch-developer workflows (folder local sources, fingerprint validation, SDK verify) | Off                                                                                  | –                                                                                          |
-| **Patched app runtime logs**   | Capture logcat from a device after a patched app misbehaves                                               | –                                                                                    | –                                                                                          |
-| **Access tokens**              | GitHub (`public_repo` / `repo`) and GitLab (`read_api`) Personal Access Tokens for PR sources, private repositories, and higher GitHub rate limits | –                                                                                    | `GITHUB_TOKEN` / `GH_TOKEN`, `GITLAB_TOKEN` / `GL_TOKEN`                                   |
-| **Auto-cleanup temp files**    | Delete scratch files after patching                                                                       | On                                                                                   | On by default; `--disable-purge` to turn off                                               |
-| **Check for updates**          | Stable, Prerelease, or Off app update checks (dropdown menu)                                              | Smart (Prerelease on dev builds, else Stable)                                        | [`utility update --channel`](#utility-update)                                              |
-| **Output folder**              | Default location for patched APKs                                                                         | The input APK's folder                                                               | `-o` / `--out`                                                                             |
-| **Keep original APKs**         | Copy, Move, or Off: keep each app's original APK in `morphe-data/original-apks/`                         | Copy                                                                                 | `--save-original` (`OFF` unless set here)                                                |
-| **Auto-start ADB**             | Start the ADB daemon on launch so devices are monitored                                                   | Off                                                                                  | enables `-i` / install features                                                            |
-| **Auto-install after patching** | Automatically install or mount patched apps on the selected ADB device once patching finishes             | Off                                                                                  | `-i` / `--install`, `--mount`                                                              |
-| **Storage & cache**            | Inspect and clear caches, or open data root / logs directory                                              | –                                                                                    | [`utility clear-cache`](#utility-clear-cache)                                              |
+#### Appearance
+
+| Setting | What it does | Default | CLI equivalent |
+|---|---|---|---|
+| **Display language** | Switch the app language (opens an inline searchable language pane with a Crowdin link) | System | – |
+| **Theme mode** | App color scheme: System, Light, Dark, **Pure black** | System | – |
+| **Color style** | Palette style: **Morphe** (tinted Morphe palette) or **Monochrome** (grayscale monochrome) | Morphe | – |
+| **Accent color** | Custom accent color applied across the UI (available when Color style is Morphe) | Morphe Blue (`#A4C9FF`) | – |
+| **Sharp corners** *(Effects)* | Square off cards, dialogs, and buttons | Off | – |
+| **Outlines** *(Effects)* | Draw thin edges around cards, panels, and buttons | On | – |
+| **Background animation** *(Effects)* | Choose an animated background style (e.g. Circles, Rings, Mesh, Space) | Circles | – |
+| **Parallax effect** *(Effects)* | Background shifts smoothly with the mouse | On | – |
+| **Animations** *(Motion)* | Controls result-screen motion effects: **Follow system**, **Full**, or **Reduced** (simple fades) | Follow system | – |
+| **Color for every card** *(App cards)* | Customize default card color/gradient while keeping individually customized cards intact | Default | – |
+| **More apps card** *(App cards)* | Show/hide the community patches card under your apps | On | – |
+
+#### Advanced
+
+| Setting | What it does | Default | CLI equivalent |
+|---|---|---|---|
+| **Expert mode** *(Patching)* | Switch between Simple mode and Expert mode (locked from workflow sub-screens) | Off (Simple mode) | – |
+| **Save to** *(Output file)* | Save patched APKs in the **APK's folder** or a **Custom…** folder | APK's folder | `-o` / `--out` |
+| **Folder per app** *(Output file)* | Save each app's patched APKs in its own subfolder | On | applies when `-o` is omitted |
+| **File name** *(Output file)* | Tokenized filename template with live preview | `{app}-{version}-patches-{patches}` | applies when `-o` is omitted |
+| **Route links to patched app** *(After installing with ADB)* | Open supported web links in the patched app instead of the browser or stock app | Off | [`utility install --route-links`](#utility-install) |
+| **Also disable stock app links** *(After installing with ADB)* | Stop the stock app from opening those links (when a rename patch is used and stock app is installed) | Off | `--disable-stock <stockPackage>` |
+| **Signing** | Keystore, credentials, keystore generator, certificate viewer, and export | Shared `morphe.keystore`, alias `Morphe`, key password `Morphe`, store password empty | `--keystore`, `--keystore-password`, `--keystore-entry-alias`, `--keystore-entry-password` |
+| **Strip libs** | Native-lib architectures to keep in patched APKs | Keep all | `--striplibs` |
+| **Developer options** *(Developer)* | Unlock patch-developer workflows (folder local sources, **Fingerprint validation**, **Android SDK verification**, **Android SDK directory**) | Off | `--validate`, `--verify-with-sdk` |
+| **Patched app runtime logs** *(Diagnostics)* | Capture logcat from a connected device after a patched app misbehaves | – | – |
+| **Access tokens** | GitHub (`public_repo` / `repo`) and GitLab (`read_api`) Personal Access Tokens for PR sources, private repositories, and higher rate limits | – | `GITHUB_TOKEN` / `GH_TOKEN`, `GITLAB_TOKEN` / `GL_TOKEN` |
+
+#### System
+
+| Setting | What it does | Default | CLI equivalent |
+|---|---|---|---|
+| **About** | App version with live update badge, **View changelogs**, **Documentation**, and **Open Source licenses** | – | `-V` / `--version` |
+| **Check for updates** *(Updates)* | **Stable**, **Dev**, or **Off** app update checks | Dev on dev builds, else Stable | [`utility update --channel`](#utility-update) |
+| **Download missing app icons** *(Network)* | Fetch Play Store icons from `publicmetadata.co.uk` when not found locally or on a device | On | – |
+| **Auto-cleanup temp files** *(Files)* | Delete scratch files after patching | On | On by default; `--disable-purge` to turn off |
+| **Keep original APKs** *(Files)* | **Copy**, **Move**, or **Off**: keep each app's original APK in `morphe-data/original-apks/` | Copy | `--save-original` (`OFF` unless set here) |
+| **Kept original APKs** *(Files)* | Inspect disk usage and delete kept original APKs or open `original-apks/` | – | – |
+| **Auto-start ADB** *(ADB & installation)* | Start the ADB server on launch so connected devices are detected | Off | enables `-i` / install features |
+| **Auto-install after patching** *(ADB & installation)* | Automatically install or mount patched apps on the selected device once patching finishes | Off | `-i` / `--install`, `--mount` |
+| **Delete APK after installing** *(ADB & installation)* | **Keep**, **After success**, or **Always** delete the patched APK after ADB installation | Keep | – |
+| **On signature conflict** *(ADB & installation)* | **Ask every time** or **Replace** (uninstalls existing differently-signed app, erasing its data) | Ask every time | – |
+| **System notifications** *(Notifications)* | Background-only alerts for **Patching finished**, **Install finished or failed**, and **Play a sound**, plus **Send test** | On (sound Off) | – |
+| **Storage & cache** | Live disk usage bar; opens the inline **Storage & cache** sub-page | – | [`utility clear-cache`](#utility-clear-cache) |
 
 <p align="center">
   <img src="images/documentation/gui/settings.png" width="75%" alt="Settings page" style="vertical-align: middle"/>
@@ -508,30 +549,49 @@ Open Settings from the **Settings** tab in the Home navigation pill, or via the 
 
 A couple of items worth expanding on:
 
-- **Search & inline sub-views** - **Search settings** filters across **Appearance**, **Advanced**, and **System** at the same time (keeping matching nested groups such as **Developer options** expanded so matches are immediately reachable). **Current language**, **View changelogs**, and **Open Source licenses** open as inline panes inside Settings rather than separate modal dialogs.
-- **Mode switching & patching lock** - Switching **Expert mode** is only available when Settings is opened from Home; opening Settings from any workflow sub-screen locks the toggle (*"Return home to change mode"*). Settings under **Advanced** and **System** that affect patching are disabled while a run is active (*"Disabled while patching"*) and automatically re-enable as soon as patching finishes, while **Appearance** (including **Language**) and **About** remain interactive throughout.
-- **About, Changelogs & Licenses** - **Settings → System → About** displays the application version, **View changelogs**, **Open Source licenses**, **Documentation**, and **Visit website**. The Changelog pane (also opened directly from update banners) features structured release notes parsed into categorized sections (*App support*, *Fixes*, *Improvements*, *New*, *Performance*, *Changes*) with change counters, clickable links, inline code chips, and release status badges (*Installed*, *Latest*, *Pre-release*).
-- **Storage & cache** - Found under **Settings → System**, this section displays live disk usage and file counts broken down by category (**Patches**, **Logs**, **Temporary files**, **Avatar cache**, and **App icon cache**). Each category can be cleared individually or all at once via **Clear all cache**, plus direct buttons to open Morphe's application data folder (`morphe-data/`) and logs folder (`morphe-data/logs/`) in your desktop file manager.
-- **Keep original APKs** - after a successful patch, Morphe keeps a copy of the APK you patched in `morphe-data/original-apks/`, named `<package>-<version>.<ext>`, and the app's repatch dialog uses that copy from then on, so you can tidy up your Downloads folder without losing it. The dropdown chooses **Copy** (the default), **Move**, which also removes the APK from where you picked it, or **Off**. When you **Forget** or **Uninstall** an app that has a kept APK, the dialog offers to delete that APK as well. When no **Output folder** is set, repatching from a kept APK saves the patched APK where the app's previous one was saved.
-- **Auto-start ADB** & **Auto-install after patching** *(Settings → System → ADB & Installation)* - when **Auto-start ADB** is off, Morphe never starts the ADB server and all install/push features are disabled. Turn it on to install patched APKs to your phone from Morphe. Enabling **Auto-install after patching** automatically installs (or root-mounts) finished APKs onto the selected connected device on the Result screen and turns on **Install / Mount when finished** by default in batch patching (respecting **Route links to patched app**, without ever auto-uninstalling on signature conflicts).
-- **Check for updates** - *Prerelease* surfaces pre-releases; *Stable* only stable ones; *Off* disables update checks. If you've never chosen, Morphe defaults smartly (Prerelease when you're running a dev build). When a newer release is found and you're running a signed release JAR in a writable folder, you can update in-app from the Home update banner, **Settings → System → About**, or **Changelog**: Morphe downloads the new JAR into `morphe-data/updates/`, verifies its cryptographic signature against the running JAR's signing certificate, swaps the JAR (renaming versioned `morphe-desktop-*-all.jar` files or updating symlinks and custom filenames in place), and restarts automatically (pausing at **Restart now** if a patch or batch run is active). Homebrew installs prompt `brew upgrade morphe`, and unsigned or read-only installs fall back to opening the release page.
-- **Route links to patched app** - when on, every ADB install is followed by routing the app's supported web links to the patched app (the [Link handling](#gui-expert-links) step, run automatically). A nested **Disable stock app's links** option also stops the original app from opening those links – only relevant when a rename patch was used and the stock app is still installed. Both are reversible and need a connected device.
-- **Access tokens** - found under **Settings → Advanced → Access tokens**, with **GitHub** and **GitLab** tabs and **Create a token on GitHub** / **Create a token on GitLab** shortcuts that pre-select the default scope (`public_repo` on GitHub - pick `repo` if you need access to private repositories - and `read_api` on GitLab). Morphe verifies tokens against the host's user API on view and save, showing the signed-in account name when valid or highlighting the tab and warning if expired or revoked (rejected tokens are skipped until replaced or removed). Saved tokens in `config.json` (`gitHubPat` / `gitLabPat`) take precedence, falling back to `GITHUB_TOKEN` / `GH_TOKEN` and `GITLAB_TOKEN` / `GL_TOKEN`.
+- **Search, health checks & inline sub-views** - **Search settings** filters across **Appearance**, **Advanced**, and **System** simultaneously (keeping matching nested groups expanded). Live health checks flag missing custom output folders, locked keystores, rejected GitHub tokens, or missing ADB when **Auto-start ADB** is enabled, surfacing problem dots in the sidebar and clickable warnings in the status footer. Modified rows show per-setting reset controls, and **Reset appearance** resets all Appearance settings (other than language). **Display language**, **About**, **View changelogs**, **Open Source licenses**, and **Storage & cache** open as inline sub-views inside Settings.
+- **Mode switching & patching lock** - Switching **Expert mode** is only available when Settings is opened from Home; opening Settings from any workflow sub-screen locks the toggle (*"Return home to change mode"*). While patching runs, a top warning banner displays the active app, progress ring, and **View progress** button, and settings that affect patching output are locked until patching finishes; **Appearance**, **Diagnostics**, **About**, **Network**, **Notifications**, and **Storage & cache** remain interactive throughout.
+- **About, Changelogs & Licenses** - **Settings → System → About** displays the application version with a live **Up to date** / **Update available** badge, **View changelogs**, **Documentation**, and **Open Source licenses**. The Changelog pane (also opened directly from update banners) features structured release notes parsed into categorized sections (*App support*, *Fixes*, *Improvements*, *New*, *Performance*, *Changes*) with change counters, clickable links, inline code chips, and release status badges (*Installed*, *Latest*, *Pre-release*).
+- **Download missing app icons** *(Settings → System → Network)* - Icons extracted from local APKs or connected devices always display. When this toggle is on, Morphe also fetches missing Play Store icons from `publicmetadata.co.uk` (cached for 30 days; sends the app's package name). When off, apps without a local or device icon show their initial instead.
+- **Keep original APKs** *(Settings → System → Files)* - after a successful patch, Morphe keeps a copy of the APK you patched in `morphe-data/original-apks/`, named `<package>-<version>.<ext>`, and the app's repatch dialog uses that copy from then on, so you can tidy up your Downloads folder without losing it. The segmented switch chooses **Copy** (the default), **Move**, which also removes the APK from where you picked it, or **Off**. When you **Forget** or **Uninstall** an app that has a kept APK, the dialog offers to delete that APK as well. When no **Save to** output folder is set, repatching from a kept APK saves the patched APK where the app's previous one was saved.
+- **ADB & installation** *(Settings → System → ADB & installation)* - when **Auto-start ADB** is off, Morphe never starts the ADB server and installing is unavailable (when enabled, it shows a **Running** badge, or a **Get Platform Tools** button if ADB is missing). **Auto-install after patching** automatically installs (or root-mounts) finished APKs onto the selected connected device on the Result screen (pausing for confirmation if a warning such as a signature conflict is detected) and turns on **Install / Mount when finished** by default in batch patching. **Delete APK after installing** controls whether the patched APK stays on your computer after an ADB install (**Keep**, **After success**, or **Always** — removing it even if installation fails). **On signature conflict** defaults to **Ask every time** (keeping existing app data safe until you confirm **Replace and install** on the Result screen), or can be set to **Replace** to automatically uninstall conflicting apps (permanently erasing their app data) before installing; a shortcut links directly to **Signing** if you prefer to reuse the same keystore.
+- **Route links to patched app** *(Settings → Advanced → After installing with ADB)* - when on, every ADB install is followed by routing the app's supported web links to the patched app (the [Link handling](#gui-expert-links) step, run automatically). A nested **Also disable stock app links** option also stops the original app from opening those links – applies when a rename patch is used and the stock app is installed. Both are reversible and need a connected device.
+- **Check for updates** *(Settings → System → Updates)* - **Stable** checks stable releases only; **Dev** surfaces pre-releases and stable releases; **Off** disables update checks (defaults to **Dev** on dev builds, else **Stable**). When a newer release is found and you're running a signed release JAR in a writable folder, you can update in-app from the Home update banner, **Settings → System → About**, or **Changelog**: Morphe downloads the new JAR into `morphe-data/updates/`, verifies its cryptographic signature against the running JAR's signing certificate, swaps the JAR (renaming versioned `morphe-desktop-*-all.jar` files or updating symlinks and custom filenames in place), and restarts automatically (pausing at **Restart now** if a patch or batch run is active). Homebrew installs prompt `brew upgrade morphe`, and unsigned or read-only installs fall back to opening the release page.
+- **Access tokens** *(Settings → Advanced → Access tokens)* - with **GitHub** and **GitLab** tabs and **Create a token on GitHub** / **Create a token on GitLab** shortcuts that pre-select the default scope (`public_repo` on GitHub - pick `repo` if you need access to private repositories - and `read_api` on GitLab). Morphe verifies tokens against the host's user API on view and save (as well as in live Settings health checks), showing the signed-in account name when valid or highlighting the tab and warning if expired or revoked (rejected tokens are skipped until replaced or removed). Saved tokens in `config.json` (`gitHubPat` / `gitLabPat`) take precedence, falling back to `GITHUB_TOKEN` / `GH_TOKEN` and `GITLAB_TOKEN` / `GL_TOKEN`.
+
+<h4 id="gui-settings-output">Output file &amp; naming</h4>
+
+Located under **Settings → Advanced → Output file**, this section controls where patched APKs are saved and how they are named (previewed live in **Your next patch** and honored by both the GUI and CLI when `-o` / `--out` is omitted):
+
+- **Save to**: Choose **APK's folder** (default, saves next to the input APK) or **Custom…** to pick a fixed output directory.
+- **Folder per app**: When on (default), creates a subfolder named after the app inside the output directory.
+- **File name**: Editable filename template (default `{app}-{version}-patches-{patches}`) with clickable token chips, a live example preview, unknown-token validation, and a **Reset** button. Tokens without a value automatically drop the literal separator immediately before them:
+
+| Token | Inserts |
+|---|---|
+| `{app}` | App name |
+| `{version}` | App version |
+| `{patches}` | Patches version |
+| `{package}` | Package name |
+| `{arch}` | Architectures in the patched APK, `+`-joined: the kept ones when stripping, otherwise all of the APK's (`universal` if it has no native libraries) |
+| `{apkVerCode}` | Version code from the patched APK's manifest |
+| `{date}` | Patch date (`YYYY-MM-DD`) |
+| `{time}` | Patch time (`HH-mm-ss`) |
 
 <h4 id="gui-settings-signing">Signing</h4>
 
-This is the GUI face of the `--keystore*` flags. Morphe signs every patched APK so it's installable; by default it uses a single shared keystore in its data folder (see [Where Morphe stores its files](#where-files-stored)) and reuses it across runs – Android only lets you update an installed app with an APK signed by the **same** key, so a stable keystore keeps re-patches installable over old builds.
+Located under **Settings → Advanced → Signing**, this is the GUI face of the `--keystore*` flags. Morphe signs every patched APK so it's installable; by default it uses a single shared keystore in its data folder (see [Where Morphe stores its files](#where-files-stored)) and reuses it across runs – Android only lets you update an installed app with an APK signed by the **same** key, so a stable keystore keeps re-patches installable over old builds. While using Morphe's default keystore, its credential fields are read-only; browse to a custom keystore or generate a new one to edit credentials.
 
 
 | Control                   | What it does                                              |
 |---------------------------|-----------------------------------------------------------|
-| Keystore path +**Browse** | Point at your own keystore file                           |
+| Keystore path + **Browse** | Point at your own keystore file                           |
 | **Reset**                 | Revert to Morphe's auto-generated default keystore        |
-| **Keystore password**     | Password for the keystore file (default: the key password) |
-| **Key alias**             | The key entry's alias (default:`Morphe`)                  |
-| **Key password**          | The key entry's password (default:`Morphe`)               |
+| **Keystore password**     | Password for the keystore file (default: empty / same as key password) |
+| **Key alias**             | The key entry's alias (default: `Morphe`)                 |
+| **Key password**          | The key entry's password (default: `Morphe`)              |
 | **Verify credentials**    | Check the keystore opens with the entered alias/passwords |
-| **Generate keystore**     | Create a fresh keystore                                   |
+| **Generate keystore**     | Opens the **New keystore** dialog to enter keystore password (optional), alias, and key password, then pick a save location |
 | **Certificate**           | View certificate alias, issuer, validity, and SHA-256 / SHA-1 fingerprints |
 | **Export**                | Save the key as a `.p12` keystore that opens with the key password |
 
@@ -545,9 +605,9 @@ This is the GUI face of the `--keystore*` flags. Morphe signs every patched APK 
 > [!NOTE]
 > Morphe signs with **PKCS12** (`.p12` / `.pfx`), **BKS** and **JKS** (`.jks`) keystores as they are, telling them apart by their contents rather than their extension. Keystores it generates or exports are PKCS12, which other signing tools open too. (Same note as the CLI [`--keystore`](#subcommand-1-patch) flag.)
 
-<h4 id="gui-settings-striplibs">Strip Libs</h4>
+<h4 id="gui-settings-striplibs">Strip libs</h4>
 
-Choose which native-library architectures to keep in the patched APK; everything else is stripped, shrinking the file. This sets the default the Patch selection screen reports, and maps to the CLI's `--striplibs`.
+Located under **Settings → Advanced → Strip libs**, choose which native-library architectures to keep in the patched APK; everything else is stripped, shrinking the file. This sets the default the Patch selection screen reports, and maps to the CLI's `--striplibs`.
 
 
 | Architecture  | Use it for                             |
@@ -566,7 +626,7 @@ Choose which native-library architectures to keep in the patched APK; everything
 
 <h4 id="gui-settings-runtimelogs">Patched app runtime logs</h4>
 
-A debugging aid: capture logcat from a connected device after a patched app crashes or misbehaves, to attach to a bug report. **Clear device logs** wipes logcat before you reproduce the issue; **Save device logs** then pulls the filtered output to a file. Both require a connected, ADB-authorized device.
+Located under **Settings → Advanced → Diagnostics**, this debugging aid captures logcat from a connected device after a patched app crashes or misbehaves, to attach to a bug report. **Clear device logs** wipes logcat before you reproduce the issue; **Save device logs** then pulls the filtered output to a file. Both require a connected, ADB-authorized device.
 
 <p align="center">
   <img src="images/documentation/gui/logcat-logs.png" width="60%" alt="Logcat Logs" style="vertical-align: middle"/>
@@ -574,7 +634,7 @@ A debugging aid: capture logcat from a connected device after a patched app cras
 
 <h4 id="gui-settings-developer">Developer options</h4>
 
-This section is for people **building** patches and other developers. Off by default. Toggling it on unlocks patch-development tools under **Settings → Advanced → Developer options** as well as folder source workflows. Please feel free to make a request in the issues tab if you feel a feature could be added here.
+This section is for people **building** patches and other developers. Off by default. Toggling it on unlocks patch-development tools under **Settings → Advanced → Developer** as well as folder source workflows. Please feel free to make a request in the issues tab if you feel a feature could be added here.
 
 - **Fingerprint validation** – validate that each `match()` matches only one method (slower patching, useful when testing patches).
 - **Android SDK verification** – verify patched DEX and APK files using Android SDK tools (`d8`, `zipalign`), with an **Android SDK directory** picker (**Auto-detected** / **Browse** / **Reset**).
@@ -583,19 +643,30 @@ This section is for people **building** patches and other developers. Off by def
 > [!NOTE]
 > Existing folder sources keep working even if you later turn Developer options back off. The toggle only gates *creating* them.
 
-<h4 id="gui-settings-storage">Storage & cache</h4><a id="gui-tools"></a>
+<h4 id="gui-settings-notifications">Notifications</h4>
 
-Located under **Settings → System → Storage & cache**, this section centralizes cache management and directory access:
+Located under **Settings → System → Notifications**, Morphe can send system notifications when background tasks finish while Morphe isn't the focused window:
+
+- **System notifications** (default On, with a **Send test** button)
+- **Patching finished** (default On) – notify when patching succeeds or fails
+- **Install finished or failed** (default On) – notify when ADB installation finishes or fails
+- **Play a sound** (default Off) – plays the system notification sound
+
+They're always native: Notification Center on macOS, notification banners on Windows, and `notify-send` on Linux (install libnotify if your distro doesn't ship it). If the desktop refuses one, for example because a similar notification was just shown, Morphe logs why instead of showing a fallback popup.
+
+<h4 id="gui-settings-storage">Storage &amp; cache</h4><a id="gui-tools"></a>
+
+Located under **Settings → System → Storage & cache**, clicking the storage row (or **Manage caches** / the footer **Disk** row) opens a dedicated inline sub-page featuring an interactive 3D stacked storage cylinder with a hover-linked legend showing total used and free disk space:
 
 
-| Action            | What it does                                                                                                       |
-|-------------------|--------------------------------------------------------------------------------------------------------------------|
-| **Clear all cache** / per-category **Clear** | Clear **Patches**, **Logs**, **Temporary files**, **Avatar cache**, and **App icon cache** individually or all at once |
-| **Open app data** | Open Morphe's data folder – the `morphe-data/` directory (see [Where Morphe stores its files](#where-files-stored)) |
-| **Open logs**     | Open the application logs folder (`morphe-data/logs/`) in your file manager                                        |
+| Action | What it does |
+|---|---|
+| **Open app data** *(header)* | Open Morphe's data folder – the `morphe-data/` directory (see [Where Morphe stores its files](#where-files-stored)) |
+| **Open logs** *(on the Logs row)* | Open the application logs folder (`morphe-data/logs/`) in your file manager |
+| Per-category **Clear** / **Clear all** | Clear **Patches**, **Temporary files**, **Logs**, **App icon cache**, and **Avatar cache** individually or all at once |
 
 > [!NOTE]
-> Each clear action displays your current size and item count, asks for confirmation, and safely removes cached files from `morphe-data/`. Nothing is irreversible: patches, avatars, and app icons are re-fetched or extracted as needed. Clearing caches is disabled while a patch operation is in progress.
+> Patched APKs are never affected. Each clear action asks for confirmation and safely removes cached files from `morphe-data/`. Nothing is irreversible: patches, avatars, and app icons are re-fetched or extracted as needed.
 
 **Open Source licenses.** Accessible under **Settings → System → About → Open Source licenses**, this opens an inline searchable pane listing the open-source licenses for every third-party library Morphe bundles (alongside a **Notice** dialog with attribution details). Use the search box to filter by library name, SPDX ID, or coordinate – handy for license compliance, or just to see what's under the hood.
 
@@ -607,16 +678,16 @@ Located under **Settings → System → Storage & cache**, this section centrali
 
 Morphe can push patched APKs straight to your phone over ADB:
 
-1. Enable **Auto-start ADB** in Settings (off by default).
-2. Connect your phone via USB with **USB debugging** enabled, and accept the authorization prompt on the device.
+1. Enable **Auto-start ADB** under **Settings → System → ADB & installation** (off by default).
+2. Connect your phone via USB (or Wi-Fi debugging) with **USB debugging** enabled, and accept the authorization prompt on the device.
 3. The **device indicator** in the top bar shows it; click to pick a device if several are connected.
-4. After patching, use **ADB install** on the Result screen (or **Install** / **Install all** on the [Batch patching](#gui-batch) finished screen), or enable **Auto-install after patching** under **Settings → System → ADB & Installation** to install automatically once patching finishes.
+4. After patching, click **Install on `<device>`** (or **Update on `<device>`**, or select multiple devices) on the Result screen and use **Open on device** once done — or click **Install** / **Install all** on the [Batch patching](#gui-batch) finished screen. You can also enable **Auto-install after patching**, **Delete APK after installing**, and **On signature conflict** under **Settings → System → ADB & installation**.
 
 <p align="center">
   <img src="images/documentation/gui/device-indicator.png" width="60%" alt="Device Indicator" style="vertical-align: middle"/>
 </p>
 
-Device states you may see: **Ready** (good to go), **Unauth** (accept the USB-debugging prompt on the phone), **Unknown** (reconnect / check the cable), and **No devices connected**.
+Device states you may see: **Ready** (good to go), **Unauthorized** (accept the USB-debugging prompt on the phone), **Offline** (reconnect / check the cable), and **No devices connected**.
 
 > [!NOTE]
 > ADB is entirely optional: it only powers install-to-device. You can always patch without it and install the output APK manually.
@@ -804,7 +875,7 @@ Required: No
 
 Default: a subfolder named after the app, created next to the input APK – `<app>/<app>-<appVersion>-patches-<patchesVersion>.apk`
 
-Specify a custom output path for the patched APK.
+Specify a custom output path for the patched APK. When omitted, Morphe honors the **Output file** folder, **Folder per app**, and **File name** pattern saved in `config.json` (configured under **Settings → Advanced → Output file**).
 
 > [!NOTE]
 > `<appVersion>` in the default name is read from the APK's manifest (`versionName`). Patching two different versions of the same app therefore produces two differently-named files instead of overwriting each other, even when the input files happen to share a name (for example both called `base.apk`).
@@ -1104,6 +1175,12 @@ Required: No
 Default: - (verification is skipped)
 
 Verify the patched DEX and APK files using a local Android SDK after patching. Helpful for catching corrupt output before installing on a device. Pass a path to your SDK install directory, or pass the flag without a path to let Morphe auto-discover one.
+
+Unpatched apps can already have DEX problems, such as library code that refers to a class the app does not include. If the patched DEX files have any problems, the original DEX files are verified as well, and only problems the original does not have make patching fail.
+
+Patched code that uses a method or field the app does not have is logged as a warning and does not make patching fail, as extensions can have code for other versions of the app. Check that such code does not run for the version you patched.
+
+If `d8` also fails on an original DEX file, Morphe logs a warning instead, as `d8` cannot tell whether the patched file has a new problem.
 
 ```
 # Specify SDK path explicitly:

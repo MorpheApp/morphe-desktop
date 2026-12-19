@@ -5,12 +5,6 @@
 
 package app.morphe.gui.icon
 
-import app.morphe.gui.ui.components.color.MorpheGradientEditor
-import app.morphe.gui.ui.components.color.MorpheSwatchRow
-import app.morphe.gui.ui.components.MorpheChoiceChip
-import app.morphe.gui.ui.components.MorpheAdjustRow
-import app.morphe.gui.data.model.GradientType
-import app.morphe.gui.data.model.MorpheFill
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
@@ -54,15 +48,21 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.zIndex
+import app.morphe.gui.data.model.GradientType
+import app.morphe.gui.data.model.MorpheFill
+import app.morphe.gui.ui.components.MorpheAdjustRow
 import app.morphe.gui.ui.components.MorpheButton
 import app.morphe.gui.ui.components.MorpheButtonSize
 import app.morphe.gui.ui.components.MorpheButtonVariant
+import app.morphe.gui.ui.components.MorpheChoiceChip
 import app.morphe.gui.ui.components.MorpheDropdown
 import app.morphe.gui.ui.components.MorpheDropdownItem
 import app.morphe.gui.ui.components.MorpheIconButton
 import app.morphe.gui.ui.components.MorpheIconButtonSize
 import app.morphe.gui.ui.components.MorpheIconButtonVariant
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
+import app.morphe.gui.ui.components.color.MorpheGradientEditor
+import app.morphe.gui.ui.components.color.MorpheSwatchRow
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineBorder
@@ -99,8 +99,8 @@ fun IconStudioDialog(
     onSave: (folderPath: String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val colors = MorpheTheme.colors
-    val shapes = MorpheTheme.shapes
+    (val primary, val danger) = MorpheTheme.colors
+    (val small, val medium) = MorpheTheme.shapes
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
 
@@ -212,7 +212,9 @@ fun IconStudioDialog(
     fun copyIntoProject(src: File): String {
         val dir = File(IconExporter.projectDir(packageName), "source").apply { mkdirs() }
         val dest = File(dir, "${System.nanoTime()}-${src.name}")
-        runCatching { src.copyTo(dest, overwrite = true) }
+        try {
+            src.copyTo(dest, overwrite = true)
+        } catch (_: Exception) {}
         return dest.absolutePath
     }
 
@@ -226,9 +228,9 @@ fun IconStudioDialog(
     fun addImageLayer() {
         scope.launch {
             val picked = pickImage() ?: return@launch
-            val prepared = withContext(Dispatchers.IO) { ForegroundPrep.prepare(picked, File(IconExporter.projectDir(packageName), "source")) }
-            addLayer(IconProject.LayerContent.Image(prepared.path))
-            importWarning = warnFor(prepared.outcome)
+            (val path, val outcome) = withContext(Dispatchers.IO) { ForegroundPrep.prepare(picked, File(IconExporter.projectDir(packageName), "source")) }
+            addLayer(IconProject.LayerContent.Image(path))
+            importWarning = warnFor(outcome)
         }
     }
 
@@ -237,9 +239,9 @@ fun IconStudioDialog(
         if (sel.content !is IconProject.LayerContent.Image) return
         scope.launch {
             val picked = pickImage() ?: return@launch
-            val prepared = withContext(Dispatchers.IO) { ForegroundPrep.prepare(picked, File(IconExporter.projectDir(packageName), "source")) }
-            updateSelected { it.copy(content = IconProject.LayerContent.Image(prepared.path)) }
-            importWarning = warnFor(prepared.outcome)
+            (val path, val outcome) = withContext(Dispatchers.IO) { ForegroundPrep.prepare(picked, File(IconExporter.projectDir(packageName), "source")) }
+            updateSelected { it.copy(content = IconProject.LayerContent.Image(path)) }
+            importWarning = warnFor(outcome)
         }
     }
 
@@ -282,7 +284,7 @@ fun IconStudioDialog(
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
-            shape = shapes.medium,
+            shape = medium,
             color = MaterialTheme.colorScheme.surface,
             modifier = Modifier.width(840.dp).heightIn(max = 660.dp).padding(4.dp),
         ) {
@@ -356,19 +358,19 @@ fun IconStudioDialog(
                                         },
                                 ) {
                                     drawPreview(preview)
-                                    val guide = colors.primary.copy(alpha = 0.5f)
+                                    val guide = primary.copy(alpha = 0.5f)
                                     drawCircle(guide, radius = size.minDimension * 0.33f, style = Stroke(width = 2f))
                                     drawCircle(guide.copy(alpha = 0.3f), radius = size.minDimension * 0.21f, style = Stroke(width = 1.5f))
-                                    if (dragging) project.layers.firstOrNull { it.id == selectedId }?.let { sel ->
-                                        if (sel.offsetX == 0f) drawLine(colors.primary, Offset(size.width / 2f, 0f), Offset(size.width / 2f, size.height), strokeWidth = 1.5f)
-                                        if (sel.offsetY == 0f) drawLine(colors.primary, Offset(0f, size.height / 2f), Offset(size.width, size.height / 2f), strokeWidth = 1.5f)
+                                    if (dragging) project.layers.firstOrNull { it.id == selectedId }?.let { (val offsetX, val offsetY) ->
+                                        if (offsetX == 0f) drawLine(primary, Offset(size.width / 2f, 0f), Offset(size.width / 2f, size.height), strokeWidth = 1.5f)
+                                        if (offsetY == 0f) drawLine(primary, Offset(0f, size.height / 2f), Offset(size.width, size.height / 2f), strokeWidth = 1.5f)
                                     }
                                 }
                             }
                             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Label(stringResource(Res.string.icon_studio_preview_monochrome))
                                 Canvas(Modifier.size(previewDp).clip(MASKS[selectedMask].shape).background(Color(0xFF15171E))) {
-                                    silhouette?.let { drawImage(it, dstOffset = IntOffset.Zero, dstSize = IntSize(size.width.toInt(), size.height.toInt()), colorFilter = ColorFilter.tint(colors.primary)) }
+                                    silhouette?.let { drawImage(it, dstOffset = IntOffset.Zero, dstSize = IntSize(size.width.toInt(), size.height.toInt()), colorFilter = ColorFilter.tint(primary)) }
                                 }
                             }
                         }
@@ -382,17 +384,17 @@ fun IconStudioDialog(
                         )
                         Spacer(Modifier.height(6.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            MASKS.forEachIndexed { i, mask ->
+                            MASKS.forEachIndexed { i, (val nameRes, val shape) ->
                                 val sel = i == selectedMask
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Canvas(Modifier.size(48.dp).clip(mask.shape).border(if (sel) 2.dp else 1.dp, colors.primary.copy(alpha = if (sel) 0.8f else 0.25f), mask.shape).clickable { selectedMask = i }) {
+                                    Canvas(Modifier.size(48.dp).clip(shape).border(if (sel) 2.dp else 1.dp, primary.copy(alpha = if (sel) 0.8f else 0.25f), shape).clickable { selectedMask = i }) {
                                         drawPreview(preview)
                                     }
                                     Spacer(Modifier.height(3.dp))
                                     Text(
-                                        text = stringResource(mask.nameRes),
+                                        text = stringResource(nameRes),
                                         style = MorpheTheme.typography.labelSmall,
-                                        color = if (sel) colors.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                        color = if (sel) primary else MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
                             }
@@ -409,13 +411,13 @@ fun IconStudioDialog(
                         // Position warning within scrollable controls to preserve preview dimensions.
                         importWarning?.let { msg ->
                             Row(
-                                Modifier.fillMaxWidth().clip(shapes.small)
-                                    .background(colors.danger.copy(alpha = 0.12f))
-                                    .outlineBorder(colors.danger.copy(alpha = 0.4f), shapes.small)
+                                Modifier.fillMaxWidth().clip(small)
+                                    .background(danger.copy(alpha = 0.12f))
+                                    .outlineBorder(danger.copy(alpha = 0.4f), small)
                                     .padding(10.dp),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top,
                             ) {
-                                Icon(MorpheIcons.Warning, contentDescription = null, tint = colors.danger, modifier = Modifier.size(14.dp))
+                                Icon(MorpheIcons.Warning, contentDescription = null, tint = danger, modifier = Modifier.size(14.dp))
                                 Text(msg, style = MorpheTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
                                 Icon(MorpheIcons.Close, contentDescription = stringResource(Res.string.close), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(13.dp).clickable { importWarning = null })
                             }
@@ -632,7 +634,7 @@ private fun LayerContentControls(
                     Triple(Res.string.icon_studio_toggle_italic, c.italic) { b: Boolean -> c.copy(italic = b) },
                     Triple(Res.string.icon_studio_toggle_underline, c.underline) { b: Boolean -> c.copy(underline = b) },
                     Triple(Res.string.icon_studio_toggle_strike, c.strikethrough) { b: Boolean -> c.copy(strikethrough = b) },
-                ).forEach { (res, active, copyFn) ->
+                ).forEach { [res, active, copyFn] ->
                     MorpheChoiceChip(stringResource(res), active = active) {
                         update { it.copy(content = copyFn(!active)) }
                     }

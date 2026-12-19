@@ -150,11 +150,11 @@ fun MorpheMenuItem(
     danger: Boolean = false,
     onClick: () -> Unit,
 ) {
-    val colors = MorpheTheme.colors
+    (val primary, val dangerColor = danger) = MorpheTheme.colors
     val scheme = MaterialTheme.colorScheme
     val hover = remember { MutableInteractionSource() }
     val hovered by hover.collectIsHoveredAsState()
-    val tint = if (danger) colors.danger else scheme.onSurface
+    val tint = if (danger) dangerColor else scheme.onSurface
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -164,8 +164,8 @@ fun MorpheMenuItem(
             .background(
                 when {
                     !enabled || !hovered -> Color.Transparent
-                    danger -> colors.danger.copy(alpha = MorpheTheme.alphas.active)
-                    else -> colors.primary.copy(alpha = MorpheTheme.alphas.active)
+                    danger -> dangerColor.copy(alpha = MorpheTheme.alphas.active)
+                    else -> primary.copy(alpha = MorpheTheme.alphas.active)
                 }
             )
             .hoverable(hover)

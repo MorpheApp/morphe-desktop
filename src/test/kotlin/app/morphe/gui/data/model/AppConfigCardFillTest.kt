@@ -5,8 +5,8 @@
 
 package app.morphe.gui.data.model
 
-import kotlinx.serialization.json.Json
 import kotlin.test.Test
+import kotlinx.serialization.json.Json
 
 class AppConfigCardFillTest {
 
@@ -37,9 +37,9 @@ class AppConfigCardFillTest {
         val back = json.decodeFromString(AppConfig.serializer(), text)
         check(back.cardFills == config.cardFills) { "card fills did not round trip: ${back.cardFills}" }
 
-        val gradient = back.cardFills.getValue("com.google.android.youtube") as MorpheFill.Gradient
-        check(gradient.type == GradientType.RADIAL) { "gradient type lost: ${gradient.type}" }
-        check(gradient.angleDeg == 120f) { "angle lost: ${gradient.angleDeg}" }
+        (val type, val angleDeg) = back.cardFills.getValue("com.google.android.youtube") as MorpheFill.Gradient
+        check(type == GradientType.RADIAL) { "gradient type lost: $type" }
+        check(angleDeg == 120f) { "angle lost: $angleDeg" }
     }
 
     @Test
@@ -50,9 +50,9 @@ class AppConfigCardFillTest {
                 "useSimpleMode": false
             }
         """
-        val decoded = json.decodeFromString(AppConfig.serializer(), legacy)
-        check(decoded.cardFills.isEmpty()) { "expected no card fills, got ${decoded.cardFills}" }
-        check(decoded.themePreference == "DARK") { "unrelated settings were disturbed" }
+        (val cardFills, val themePreference) = json.decodeFromString(AppConfig.serializer(), legacy)
+        check(cardFills.isEmpty()) { "expected no card fills, got $cardFills" }
+        check(themePreference == "DARK") { "unrelated settings were disturbed" }
     }
 
     @Test

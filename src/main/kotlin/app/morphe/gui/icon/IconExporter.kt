@@ -39,14 +39,14 @@ object IconExporter {
         generated.deleteRecursively()
         generated.mkdirs()
 
-        for ((folder, size) in DENSITIES) {
+        for ([folder, size] in DENSITIES) {
             val dir = File(generated, folder).also { it.mkdirs() }
             ImageIO.write(IconRenderer.renderBackground(project, size), "png", File(dir, BACKGROUND_FILE))
             ImageIO.write(IconRenderer.renderForeground(project, size), "png", File(dir, FOREGROUND_FILE))
         }
 
         // Render notification icon silhouette fitted within safe bounds.
-        for ((folder, size) in NOTIFICATION_DENSITIES) {
+        for ([folder, size] in NOTIFICATION_DENSITIES) {
             val dir = File(generated, folder).also { it.mkdirs() }
             ImageIO.write(IconRenderer.renderSilhouette(project, size, 0xFFFFFFFF.toInt(), SAFE_ZONE), "png", File(dir, NOTIFICATION_FILE))
         }

@@ -49,11 +49,11 @@ fun CirclesBackground(
             CircleData(0.525f + 0.025f * sin(t * TWO_PI / 8800f), 0.895f + 0.025f * sin(t * TWO_PI / 7800f), 220f, secondaryColor, 0.04f, 0.6f),
         )
 
-        circles.forEachIndexed { index, circle ->
-            val parallaxStrength = circle.depth * 50f
+        circles.forEachIndexed { index, (val x, val y, val radius, val color, val alpha, val depth) ->
+            val parallaxStrength = depth * 50f
             val center = Offset(
-                size.width * circle.x + tilt.x * parallaxStrength,
-                size.height * circle.y + tilt.y * parallaxStrength
+                size.width * x + tilt.x * parallaxStrength,
+                size.height * y + tilt.y * parallaxStrength
             )
 
             // Stagger burst timing across circles.
@@ -63,17 +63,17 @@ fun CirclesBackground(
             val burstAlpha = if (bp > 0f) (1f - localBp).coerceIn(0f, 1f) else 1f
 
             drawCircle(
-                color = circle.color.copy(alpha = circle.alpha * burstAlpha),
-                radius = circle.radius * radiusScale,
+                color = color.copy(alpha = alpha * burstAlpha),
+                radius = radius * radiusScale,
                 center = center
             )
 
             // Expanding stroke ring during completion burst.
             if (bp > 0f && localBp > 0f) {
-                val strokeRadius = circle.radius * (1f + localBp * 3.5f)
+                val strokeRadius = radius * (1f + localBp * 3.5f)
                 val strokeAlpha = ((1f - localBp) * 0.5f).coerceIn(0f, 1f)
                 drawCircle(
-                    color = circle.color.copy(alpha = strokeAlpha),
+                    color = color.copy(alpha = strokeAlpha),
                     radius = strokeRadius,
                     center = center,
                     style = Stroke(width = 4f)

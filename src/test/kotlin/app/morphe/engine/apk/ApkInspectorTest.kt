@@ -39,7 +39,7 @@ class ApkInspectorTest {
 
     @Test
     fun `resolves string resource label in APK`() {
-        val (manifest, table) = referencedLabel("com.lemon.lvoverseas", "CapCut")
+        val [manifest, table] = referencedLabel("com.lemon.lvoverseas", "CapCut")
         val apk = writeZip(
             "capcut.apk",
             listOf(AndroidManifestBlock.FILE_NAME to manifest, TableBlock.FILE_NAME to table),
@@ -50,7 +50,7 @@ class ApkInspectorTest {
 
     @Test
     fun `resolves string resource label in bundle`() {
-        val (manifest, table) = referencedLabel("com.zhiliaoapp.musically", "TikTok")
+        val [manifest, table] = referencedLabel("com.zhiliaoapp.musically", "TikTok")
         val baseApk = zipBytes(listOf(AndroidManifestBlock.FILE_NAME to manifest, TableBlock.FILE_NAME to table))
         val bundle = writeZip("tiktok.apkm", listOf("base.apk" to baseApk))
 
@@ -102,7 +102,7 @@ class ApkInspectorTest {
     private fun zipBytes(entries: List<Pair<String, ByteArray>>): ByteArray {
         val out = ByteArrayOutputStream()
         ZipOutputStream(out).use { zip ->
-            for ((entryName, bytes) in entries) {
+            for ([entryName, bytes] in entries) {
                 zip.putNextEntry(ZipEntry(entryName))
                 zip.write(bytes)
                 zip.closeEntry()

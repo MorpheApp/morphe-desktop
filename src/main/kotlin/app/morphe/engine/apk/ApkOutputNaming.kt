@@ -7,6 +7,10 @@ package app.morphe.engine.apk
 
 import app.morphe.patcher.patch.PatchBundleManifest
 import java.io.File
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
 
 /** Output path and filename helpers for patched APKs. */
 object ApkOutputNaming {
@@ -71,13 +75,103 @@ object ApkOutputNaming {
     fun resolveAppDisplayName(apkFile: File): String? =
         ApkInspector.inspect(apkFile)?.applicationLabel?.takeIf { it.isNotBlank() }
 
-    /** Reads `versionName` from the APK or bundle manifest. */
-    fun resolveAppVersion(apkFile: File): String? =
-        ApkInspector.inspect(apkFile)?.versionName?.takeIf { it.isNotBlank() }
+    /** How patched APKs are named and where under the output folder they go. */
+    data class Format(
+        val pattern: String = DEFAULT_PATTERN,
+        val folderPerApp: Boolean = true,
+        val architectures: Set<String> = emptySet(),
+    )
+
+    enum class Token(val key: String) {
+        APP("{app}"),
+        VERSION("{version}"),
+        PATCHES("{patches}"),
+        PACKAGE("{package}"),
+        ARCH("{arch}"),
+        VERSION_CODE("{apkVerCode}"),
+        DATE("{date}"),
+        TIME("{time}");
+    }
+
+    const val DEFAULT_PATTERN = "{app}-{version}-patches-{patches}"
+    const val EXTENSION = "apk"
+
+    private val tokenRegex = Regex("""\{[A-Za-z]+}""")
+    private val fileNameUnsafeRegex = Regex("""[<>:"/\\|?*\x00-\x1F]+""")
+    private val dateFormat = DateTimeFormatter.ISO_LOCAL_DATE
+    private val timeFormat = DateTimeFormatter.ofPattern("HH-mm-ss")
+
+    /** The values a [Format.pattern] is filled with. Blank values drop out with the text before them. */
+    data class Values(
+        val app: String,
+        val version: String?,
+        val patches: String?,
+        val packageName: String?,
+        val architectures: Set<String>,
+        val date: LocalDate = LocalDate.now(),
+        val time: LocalTime = LocalTime.now(),
+        val versionCode: Int? = null,
+    )
+
+    /** Tokens in [pattern] that don't match a known [Token]. */
+    fun unknownTokens(pattern: String): List<String> =
+        tokenRegex.findAll(pattern).map { it.value }
+            .filter { token -> Token.entries.none { it.key == token } }
+            .toList()
 
     /**
-     * Computes output APK path:
-     * `<base>/<appName>/<appName>-<version>[-patches-<patchesVersion>].apk`
+     * Fills [pattern] with [values]. A token without a value takes the literal text before it along
+     * (or after it, when it leads), so `{app}-{version}-patches-{patches}` becomes `App-1.0` when
+     * there's no patches version. Falls back to the app name when nothing is left.
+     */
+    fun fileName(pattern: String, values: Values): String {
+        val parts = mutableListOf<Pair<String, Boolean>>()
+        var last = 0
+        tokenRegex.findAll(pattern).forEach { match ->
+            if (match.range.first > last) parts += pattern.substring(last, match.range.first) to false
+            parts += (tokenValue(match.value, values) ?: match.value) to true
+            last = match.range.last + 1
+        }
+        if (last < pattern.length) parts += pattern.substring(last) to false
+
+        val kept = parts.toMutableList()
+        var i = 0
+        while (i < kept.size) {
+            val [text, isToken] = kept[i]
+            if (isToken && text.isBlank()) {
+                kept.removeAt(i)
+                when {
+                    i > 0 && !kept[i - 1].second -> { kept.removeAt(i - 1); i-- }
+                    i < kept.size && !kept[i].second -> kept.removeAt(i)
+                }
+            } else {
+                i++
+            }
+        }
+        val name = kept.joinToString("") { it.first }
+            .replace(fileNameUnsafeRegex, "-")
+            .trim()
+            .trim('.')
+        return name.ifBlank { sanitizeForFilename(values.app) }
+    }
+
+    private fun tokenValue(token: String, values: Values): String? = when (token) {
+        Token.APP.key -> values.app
+        Token.VERSION.key -> values.version.orEmpty()
+        Token.PATCHES.key -> values.patches.orEmpty()
+        Token.PACKAGE.key -> values.packageName.orEmpty()
+        Token.ARCH.key -> values.architectures.sorted().joinToString("+")
+        Token.VERSION_CODE.key -> values.versionCode?.toString().orEmpty()
+        Token.DATE.key -> values.date.format(dateFormat)
+        Token.TIME.key -> values.time.format(timeFormat)
+        else -> null
+    }
+
+    /**
+     * Computes the output APK path: `<base>[/<app>]/<pattern>.apk`.
+     *
+     * Creates the output folder unless [createOutputDir] is false, for callers that only
+     * need the name and must not leave a folder behind.
      */
     fun outputApkPath(
         inputApk: File,
@@ -85,24 +179,43 @@ object ApkOutputNaming {
         baseOutputDir: File? = null,
         appDisplayName: String? = null,
         appVersion: String? = null,
+        format: Format = Format(),
+        createOutputDir: Boolean = true,
+        inspectedFile: File = inputApk,
+        patchDateTime: LocalDateTime = LocalDateTime.now(),
     ): File {
         val appFolderName = (appDisplayName ?: inputApk.nameWithoutExtension)
             .replace(appFolderNameUnsafeRegex, "-")
         val base = baseOutputDir
             ?: inputApk.absoluteFile.parentFile
             ?: File("").absoluteFile
-        val outputDir = File(base, appFolderName).also { it.mkdirs() }
-        // Prefer caller-provided version, then manifest, then filename fallback.
+        val outputDir = if (format.folderPerApp) File(base, appFolderName) else base
+        if (createOutputDir) outputDir.mkdirs()
+        val sourceInspected = ApkInspector.inspect(inputApk)
+        val patchedInspected = if (inspectedFile == inputApk) sourceInspected else ApkInspector.inspect(inspectedFile)
         val version = sanitizeForFilename(
             appVersion?.takeIf { it.isUsableVersion() }
-                ?: resolveAppVersion(inputApk)
+                ?: sourceInspected?.versionName?.takeIf { it.isNotBlank() }
+                ?: patchedInspected?.versionName?.takeIf { it.isNotBlank() }
                 ?: extractApkVersionFromFilename(inputApk.name)
                 ?: "patched"
         )
-        val patchesVersion = patchesFile?.let { PatchBundleManifest.of(it)?.version }
+        val patchesVersion = patchesFile?.let { runCatching { PatchBundleManifest.of(it)?.version }.getOrNull() }
             ?: patchesFile?.name?.let { extractPatchesVersion(it) }
-        val patchesSuffix = if (patchesVersion != null) "-patches-$patchesVersion" else ""
-        return File(outputDir, "${appFolderName}-${version}${patchesSuffix}.apk")
+        val name = fileName(
+            pattern = format.pattern,
+            values = Values(
+                app = appFolderName,
+                version = version,
+                patches = patchesVersion,
+                packageName = sourceInspected?.packageName ?: patchedInspected?.packageName,
+                architectures = format.architectures.ifEmpty { patchedInspected?.architectures.orEmpty() },
+                date = patchDateTime.toLocalDate(),
+                time = patchDateTime.toLocalTime(),
+                versionCode = patchedInspected?.versionCode,
+            ),
+        )
+        return File(outputDir, "$name.$EXTENSION")
     }
 
     private fun String.isUsableVersion(): Boolean =

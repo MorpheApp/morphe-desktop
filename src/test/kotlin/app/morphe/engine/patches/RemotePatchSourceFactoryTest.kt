@@ -23,9 +23,10 @@ class RemotePatchSourceFactoryTest {
         assertEquals("https://github.com/MorpheApp/morphe-patches", gh.canonicalUrl)
         assertTrue(gh.supportsPrerelease)
 
-        val bare = RemotePatchSourceFactory.parse("owner/patches-repo")!!
-        assertEquals(PatchProvider.GITHUB, bare.provider)
-        assertEquals("owner/patches-repo", bare.repoPath)
+        (val bareProvider = provider, val bareRepoPath = repoPath) =
+            RemotePatchSourceFactory.parse("owner/patches-repo")!!
+        assertEquals(PatchProvider.GITHUB, bareProvider)
+        assertEquals("owner/patches-repo", bareRepoPath)
 
         val pr = RemotePatchSourceFactory.parse("https://github.com/Owner/Repo/pull/123")!!
         assertEquals(PatchProvider.GITHUB_PR, pr.provider)
@@ -44,10 +45,11 @@ class RemotePatchSourceFactoryTest {
         assertEquals("group/subgroup/repo", glNested.repoPath)
         assertEquals("https://gitlab.com/group/subgroup/repo", glNested.canonicalUrl)
 
-        val glNestedBranch = RemotePatchSourceFactory.parse("https://gitlab.com/group/subgroup/repo/-/tree/dev")!!
-        assertEquals(PatchProvider.GITLAB, glNestedBranch.provider)
-        assertEquals("group/subgroup/repo", glNestedBranch.repoPath)
-        assertTrue(glNestedBranch.defaultPreRelease)
+        (val glNestedBranchProvider = provider, val glNestedBranchRepoPath = repoPath, val defaultPreRelease) =
+            RemotePatchSourceFactory.parse("https://gitlab.com/group/subgroup/repo/-/tree/dev")!!
+        assertEquals(PatchProvider.GITLAB, glNestedBranchProvider)
+        assertEquals("group/subgroup/repo", glNestedBranchRepoPath)
+        assertTrue(defaultPreRelease)
 
         val cb = RemotePatchSourceFactory.parse("https://morphe.software/add-source?codeberg=Owner/Repo")!!
         assertEquals(PatchProvider.CODEBERG, cb.provider)
@@ -58,33 +60,39 @@ class RemotePatchSourceFactoryTest {
 
     @Test
     fun `parses branch urls and release tags across GitHub, GitLab, and Codeberg`() {
-        val ghDev = RemotePatchSourceFactory.parse("https://github.com/Owner/Repo/tree/dev")!!
-        assertEquals(PatchProvider.GITHUB, ghDev.provider)
-        assertEquals("Owner/Repo", ghDev.repoPath)
-        assertTrue(ghDev.defaultPreRelease)
+        (val ghDevProvider = provider, val ghDevRepoPath = repoPath, val ghDevDefaultPreRelease = defaultPreRelease) =
+            RemotePatchSourceFactory.parse("https://github.com/Owner/Repo/tree/dev")!!
+        assertEquals(PatchProvider.GITHUB, ghDevProvider)
+        assertEquals("Owner/Repo", ghDevRepoPath)
+        assertTrue(ghDevDefaultPreRelease)
 
-        val glDev = RemotePatchSourceFactory.parse("https://gitlab.com/Owner/Repo/-/tree/dev")!!
-        assertEquals(PatchProvider.GITLAB, glDev.provider)
-        assertEquals("Owner/Repo", glDev.repoPath)
-        assertTrue(glDev.defaultPreRelease)
+        (val glDevProvider = provider, val glDevRepoPath = repoPath, val glDevDefaultPreRelease = defaultPreRelease) =
+            RemotePatchSourceFactory.parse("https://gitlab.com/Owner/Repo/-/tree/dev")!!
+        assertEquals(PatchProvider.GITLAB, glDevProvider)
+        assertEquals("Owner/Repo", glDevRepoPath)
+        assertTrue(glDevDefaultPreRelease)
 
-        val cbMain = RemotePatchSourceFactory.parse("https://codeberg.org/Owner/Repo/src/branch/main")!!
-        assertEquals(PatchProvider.CODEBERG, cbMain.provider)
-        assertEquals("Owner/Repo", cbMain.repoPath)
-        assertFalse(cbMain.defaultPreRelease)
+        (val cbMainProvider = provider, val cbMainRepoPath = repoPath, val cbMainDefaultPreRelease = defaultPreRelease) =
+            RemotePatchSourceFactory.parse("https://codeberg.org/Owner/Repo/src/branch/main")!!
+        assertEquals(PatchProvider.CODEBERG, cbMainProvider)
+        assertEquals("Owner/Repo", cbMainRepoPath)
+        assertFalse(cbMainDefaultPreRelease)
 
-        val cbDev = RemotePatchSourceFactory.parse("https:/codeberg.org/Owner/Repo/src/branch/dev")!!
-        assertEquals(PatchProvider.CODEBERG, cbDev.provider)
-        assertEquals("Owner/Repo", cbDev.repoPath)
-        assertTrue(cbDev.defaultPreRelease)
+        (val cbDevProvider = provider, val cbDevRepoPath = repoPath, val cbDevDefaultPreRelease = defaultPreRelease) =
+            RemotePatchSourceFactory.parse("https:/codeberg.org/Owner/Repo/src/branch/dev")!!
+        assertEquals(PatchProvider.CODEBERG, cbDevProvider)
+        assertEquals("Owner/Repo", cbDevRepoPath)
+        assertTrue(cbDevDefaultPreRelease)
 
-        val cbTag = RemotePatchSourceFactory.parse("https://codeberg.org/Owner/Repo/releases/tag/v1.5.0")!!
-        assertEquals(PatchProvider.CODEBERG, cbTag.provider)
-        assertEquals("v1.5.0", cbTag.pinnedTag)
+        (val cbTagProvider = provider, val cbPinnedTag = pinnedTag) =
+            RemotePatchSourceFactory.parse("https://codeberg.org/Owner/Repo/releases/tag/v1.5.0")!!
+        assertEquals(PatchProvider.CODEBERG, cbTagProvider)
+        assertEquals("v1.5.0", cbPinnedTag)
 
-        val glTag = RemotePatchSourceFactory.parse("https://gitlab.com/Owner/Repo/-/releases/v2.0.0")!!
-        assertEquals(PatchProvider.GITLAB, glTag.provider)
-        assertEquals("v2.0.0", glTag.pinnedTag)
+        (val glTagProvider = provider, val glPinnedTag = pinnedTag) =
+            RemotePatchSourceFactory.parse("https://gitlab.com/Owner/Repo/-/releases/v2.0.0")!!
+        assertEquals(PatchProvider.GITLAB, glTagProvider)
+        assertEquals("v2.0.0", glPinnedTag)
     }
 
     @Test

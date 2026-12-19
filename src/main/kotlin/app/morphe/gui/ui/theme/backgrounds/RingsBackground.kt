@@ -49,14 +49,14 @@ fun RingsBackground(
         val tilt = parallaxState.tilt(enableParallax)
         val bp = burstProgress.value
 
-        ringConfigs.forEachIndexed { index, config ->
+        ringConfigs.forEachIndexed { index, (val startX, val startY, val endX, val endY, val durationX, val durationY, val radii, val depth) ->
             // Sine oscillation between start and end coordinates.
-            val halfX = (config.endX - config.startX) / 2f
-            val halfY = (config.endY - config.startY) / 2f
-            val cx = config.startX + halfX + halfX * sin(t * TWO_PI / config.durationX)
-            val cy = config.startY + halfY + halfY * sin(t * TWO_PI / config.durationY)
+            val halfX = (endX - startX) / 2f
+            val halfY = (endY - startY) / 2f
+            val cx = startX + halfX + halfX * sin(t * TWO_PI / durationX)
+            val cy = startY + halfY + halfY * sin(t * TWO_PI / durationY)
 
-            val parallaxStrength = config.depth * 50f
+            val parallaxStrength = depth * 50f
             val center = Offset(
                 size.width * cx + tilt.x * parallaxStrength,
                 size.height * cy + tilt.y * parallaxStrength
@@ -74,7 +74,7 @@ fun RingsBackground(
             val radiusScale = if (bp > 0f) 1f + localBp * 1.8f else 1f
             val burstAlpha = if (bp > 0f) (1f - localBp).coerceIn(0f, 1f) else 1f
 
-            config.radii.forEachIndexed { ringIndex, radius ->
+            radii.forEachIndexed { ringIndex, radius ->
                 val alpha = when (ringIndex) {
                     0 -> 0.14f
                     1 -> 0.10f

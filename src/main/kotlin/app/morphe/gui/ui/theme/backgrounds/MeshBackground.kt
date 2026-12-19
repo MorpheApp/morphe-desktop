@@ -15,12 +15,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
-import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 import kotlin.random.Random
+import kotlinx.coroutines.launch
 
 /** Animated 3D polygon mesh background with parallax and completion ripple effects. */
 @Composable
@@ -36,7 +36,7 @@ fun MeshBackground(
 
     val coroutineScope = rememberCoroutineScope()
 
-    val parallaxState = LocalParallaxState.current
+    (val tiltXState = tiltX, val tiltYState = tiltY) = LocalParallaxState.current
 
     val meshNodes = remember { generateMeshGrid() }
 
@@ -63,8 +63,8 @@ fun MeshBackground(
     Canvas(modifier = modifier.fillMaxSize()) {
         val width = size.width
         val height = size.height
-        val tiltX = if (enableParallax) parallaxState.tiltX.value else 0f
-        val tiltY = if (enableParallax) parallaxState.tiltY.value else 0f
+        val tiltX = if (enableParallax) tiltXState.value else 0f
+        val tiltY = if (enableParallax) tiltYState.value else 0f
         val rp = rippleProgress.value
 
         val rows = 12

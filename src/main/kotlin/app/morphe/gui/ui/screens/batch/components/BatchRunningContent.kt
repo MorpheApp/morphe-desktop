@@ -47,6 +47,7 @@ import org.jetbrains.compose.resources.stringResource
 internal fun BatchRunningContent(
     state: BatchRunState,
     isSimpleMode: Boolean,
+    onStop: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val activeItem = state.activeItem
@@ -93,6 +94,8 @@ internal fun BatchRunningContent(
                     step = uiState.currentStep,
                     isCompleted = uiState.status == PatchingStatus.COMPLETED,
                     isActive = uiState.isInProgress,
+                    onCancel = onStop,
+                    cancelLabel = stringResource(Res.string.batch_patch_action_stop),
                 )
             }
         } else {

@@ -5,8 +5,8 @@
 
 package app.morphe.gui.ui.screens.patches.components.patches
 
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -75,10 +75,10 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.components.DisclosureEnter
 import app.morphe.gui.ui.screens.home.components.DisclosureExit
 import app.morphe.gui.ui.screens.patches.BundleContents
-import app.morphe.gui.ui.theme.MorpheTheme
-import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.MorpheMotion
+import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.cardFill
+import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.util.LocalPatchSourceHeader
 import app.morphe.gui.util.rememberAppIcon
@@ -228,7 +228,7 @@ private fun AppRow(
 ) {
     val scheme = MaterialTheme.colorScheme
     val alphas = MorpheTheme.alphas
-    val typography = MorpheTheme.typography
+    (val bodyMedium, val bodySmall, val labelExtraSmall, val codeSmall, val codeExtraSmall) = MorpheTheme.typography
     val hover = remember { MutableInteractionSource() }
     val hovered by hover.collectIsHoveredAsState()
     val app = row.app
@@ -267,7 +267,7 @@ private fun AppRow(
                 Row(horizontalArrangement = Arrangement.spacedBy(CountGap), verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = name,
-                        style = typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                        style = bodyMedium.copy(fontWeight = FontWeight.Medium),
                         color = scheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -279,7 +279,7 @@ private fun AppRow(
                 }
                 Text(
                     text = app?.packageName ?: stringResource(Res.string.versions_universal_scope),
-                    style = typography.codeExtraSmall,
+                    style = codeExtraSmall,
                     color = muted,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -289,7 +289,7 @@ private fun AppRow(
 
         Text(
             text = app?.recommendedVersion ?: if (app != null) stringResource(Res.string.home_app_row_any) else "",
-            style = if (app?.recommendedVersion != null) typography.codeSmall else typography.bodySmall,
+            style = if (app?.recommendedVersion != null) codeSmall else bodySmall,
             color = scheme.onSurface,
             modifier = Modifier.width(RecommendedColumnWidth),
         )
@@ -298,7 +298,7 @@ private fun AppRow(
             if (app == null || (app.supportedVersions.isEmpty() && app.experimentalVersions.isEmpty())) {
                 Text(
                     text = stringResource(if (app == null) Res.string.versions_universal_scope else Res.string.versions_any_version),
-                    style = typography.bodySmall,
+                    style = bodySmall,
                     color = muted,
                 )
             } else {
@@ -360,13 +360,13 @@ private fun AppRow(
             Column(horizontalAlignment = Alignment.End) {
                 Text(
                     text = row.patches.size.toString(),
-                    style = typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                    style = bodyMedium.copy(fontWeight = FontWeight.Medium),
                     color = scheme.onSurface,
                 )
                 if (row.patchDelta != 0) {
                     Text(
                         text = FormatUtils.formatSignedDelta(row.patchDelta),
-                        style = typography.labelExtraSmall,
+                        style = labelExtraSmall,
                         color = if (row.patchDelta > 0) MorpheTheme.colors.secondary else muted,
                     )
                 }
@@ -443,7 +443,7 @@ private fun PatchCell(
     baseTag: String?,
 ) {
     val scheme = MaterialTheme.colorScheme
-    val typography = MorpheTheme.typography
+    (val bodySmall, val labelSmall) = MorpheTheme.typography
     val hasOptions = patch.options.isNotEmpty()
     var showOptions by remember(patch.name) { mutableStateOf(false) }
     val hover = remember { MutableInteractionSource() }
@@ -479,7 +479,7 @@ private fun PatchCell(
         ) {
             Text(
                 text = patch.name,
-                style = typography.bodySmall.copy(
+                style = bodySmall.copy(
                     fontWeight = FontWeight.SemiBold,
                     textDecoration = if (isRemoved) TextDecoration.LineThrough else null,
                 ),
@@ -519,7 +519,7 @@ private fun PatchCell(
         if (patch.description.isNotBlank()) {
             Text(
                 text = patch.description,
-                style = typography.bodySmall,
+                style = bodySmall,
                 color = scheme.onSurfaceVariant,
                 textDecoration = if (isRemoved) TextDecoration.LineThrough else null,
             )
@@ -527,7 +527,7 @@ private fun PatchCell(
         if (hasOptions) {
             AnimatedVisibility(visible = showOptions, enter = DisclosureEnter, exit = DisclosureExit) {
                 Column(verticalArrangement = Arrangement.spacedBy(PatchCellGap)) {
-                    patch.options.forEach { option ->
+                    patch.options.forEach { (val title, val description) ->
                         Column(
                             Modifier
                                 .fillMaxWidth()
@@ -535,9 +535,9 @@ private fun PatchCell(
                                 .background(scheme.onSurface.copy(alpha = MorpheTheme.alphas.hover))
                                 .padding(OptionPadding)
                         ) {
-                            Text(option.title, style = typography.labelSmall.copy(fontWeight = FontWeight.SemiBold), color = scheme.onSurface)
-                            if (option.description.isNotBlank()) {
-                                Text(option.description, style = typography.labelSmall, color = scheme.onSurfaceVariant)
+                            Text(title, style = labelSmall.copy(fontWeight = FontWeight.SemiBold), color = scheme.onSurface)
+                            if (description.isNotBlank()) {
+                                Text(description, style = labelSmall, color = scheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -610,7 +610,7 @@ internal fun computeStaggeredScrollMetrics(
 
     if (visible.size == totalCount) {
         val top = visible.minOf { it.top }
-        val bottom = visible.maxOf { it.top + it.height }
+        val bottom = visible.maxOf { (val itemTop = top, val height) -> itemTop + height }
         val scrolled = if (!canScrollBackward) 0.0 else (beforePadding - top).coerceAtLeast(0).toDouble()
         val total = (bottom - top + padding).coerceAtLeast(0).toDouble()
         return StaggeredScrollMetrics(scrollOffset = scrolled, contentSize = total, averageLineStep = lineStep)
@@ -621,21 +621,21 @@ internal fun computeStaggeredScrollMetrics(
         visible.first().index == 0 -> (beforePadding - visible.minOf { it.top }).coerceAtLeast(0).toDouble()
         else -> {
             val topPerLane = visible.groupBy { it.lane }.values.map { laneItems -> laneItems.minBy { it.index } }
-            val avgEstimate = topPerLane.sumOf { item ->
-                (item.index / lanes) * lineStep - item.top + beforePadding
+            val avgEstimate = topPerLane.sumOf { (val index, val top) ->
+                (index / lanes) * lineStep - top + beforePadding
             } / topPerLane.size
             avgEstimate.coerceAtLeast(0.0)
         }
     }
 
-    val maxBottom = visible.maxOf { it.top + it.height }
+    val maxBottom = visible.maxOf { (val top, val height) -> top + height }
     val visibleOverflow = (maxBottom + afterPadding - viewportHeight).coerceAtLeast(0).toDouble()
     val unseenTrailing = (totalCount - 1 - visible.last().index).coerceAtLeast(0)
     val remainingScroll = if (unseenTrailing == 0) {
         visibleOverflow
     } else {
         val bottomPerLane = visible.groupBy { it.lane }.values.map { laneItems ->
-            laneItems.maxOf { it.top + it.height }
+            laneItems.maxOf { (val top, val height) -> top + height }
         }
         val trailingSpan = (unseenTrailing.toDouble() / lanes) * lineStep
         val estimatedOverflow = (bottomPerLane.average() + trailingSpan + afterPadding - viewportHeight).coerceAtLeast(0.0)

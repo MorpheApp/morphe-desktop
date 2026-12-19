@@ -21,6 +21,12 @@
     <plurals name="patch_selection_group_patch_count">
         <item quantity="other">%1$d 个补丁</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="other">%1$d 个问题需要关注</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="other">%1$d 项设置匹配 "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="other">有 %1$d 张卡片会覆盖此设置</item>
     </plurals>
@@ -29,6 +35,9 @@
     </plurals>
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="other">%1$d 个核心</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="other">%1$d 个警告</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="other">%1$d 项更改</item>
@@ -47,9 +56,6 @@
     </plurals>
     <plurals name="settings_cache_category_summary">
         <item quantity="other">%1$s (%2$d 个文件)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="other">总计：%1$s (%2$d 个文件)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="other">比...更新的 %1$d 个版本</item>
@@ -74,6 +80,22 @@
     </plurals>
     <plurals name="batch_selected_count">
         <item quantity="other">已选择 %1$d 个</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="other">%1$d 台设备</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="other">%1$s **已在 %3$d 台设备中的 %2$d 台上安装。**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="other">准备安装到您的设备上</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="other">准备安装到您的设备上。%2$s 上的 %1$s 将直接更新并保留应用数据</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="other">正在安装到 %1$s。请保持设备连接</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

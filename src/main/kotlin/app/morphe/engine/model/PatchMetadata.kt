@@ -13,9 +13,9 @@ import app.morphe.patcher.patch.FormFactor
 import app.morphe.patcher.patch.InstallerType
 import app.morphe.patcher.patch.PatchAvailability
 import app.morphe.patcher.patch.SupportedAbi
+import java.io.File
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
-import java.io.File
 
 /** Metadata for a single patch from a patch bundle. */
 @Serializable
@@ -46,12 +46,12 @@ data class PatchMetadata(
         versionName: String? = null,
         includeExperimental: Boolean = true,
     ): Boolean {
-        return compatiblePackages.any { pkg ->
-            pkg.name == packageName && (
+        return compatiblePackages.any { (val name, val versions, val experimentalVersions) ->
+            name == packageName && (
                 versionName == null ||
-                (pkg.versions.isEmpty() && pkg.experimentalVersions.isEmpty()) ||
-                pkg.versions.contains(versionName) ||
-                (includeExperimental && pkg.experimentalVersions.contains(versionName))
+                (versions.isEmpty() && experimentalVersions.isEmpty()) ||
+                versions.contains(versionName) ||
+                (includeExperimental && experimentalVersions.contains(versionName))
             )
         }
     }
@@ -62,7 +62,7 @@ data class PatchMetadata(
  * are cut, and null comes back when none is left, as the patch is then for another build only.
  */
 fun PatchMetadata.forBuild(packageName: String, formFactor: FormFactor): PatchMetadata? {
-    val kept = compatiblePackages.filter { it.name != packageName || formFactor.isCoveredBy(it.formFactor) }
+    val kept = compatiblePackages.filter { (val name, val pkgFormFactor = formFactor) -> name != packageName || formFactor.isCoveredBy(pkgFormFactor) }
     return when {
         kept.size == compatiblePackages.size -> this
         kept.none { it.name == packageName } -> null

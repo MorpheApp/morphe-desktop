@@ -19,7 +19,9 @@ object ForegroundPrep {
     fun prepare(src: File, destDir: File): Prepared {
         destDir.mkdirs()
         val dest = File(destDir, "${System.nanoTime()}-${src.name}")
-        runCatching { src.copyTo(dest, overwrite = true) }
+        try {
+            src.copyTo(dest, overwrite = true)
+        } catch (_: Exception) {}
 
         val img = runCatching { ImageIO.read(src) }.getOrNull()
         val outcome = when {

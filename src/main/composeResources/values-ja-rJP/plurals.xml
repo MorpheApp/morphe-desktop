@@ -21,6 +21,12 @@
     <plurals name="patch_selection_group_patch_count">
         <item quantity="other">%1$d 個のパッチ</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="other">%1$d件の問題に注意が必要です</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="other">%1$d件の設定が"%2$s"に一致しました</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="other">%1$d 個のカードがこの設定を上書きします</item>
     </plurals>
@@ -29,6 +35,9 @@
     </plurals>
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="other">%1$d コア</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="other">%1$d件の警告</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="other">%1$d 件の変更</item>
@@ -47,9 +56,6 @@
     </plurals>
     <plurals name="settings_cache_category_summary">
         <item quantity="other">%1$s (%2$d 件のファイル)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="other">合計: %1$s (%2$d 件のファイル)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="other">%1$d 個のより新しいリリース</item>
@@ -74,6 +80,22 @@
     </plurals>
     <plurals name="batch_selected_count">
         <item quantity="other">%1$d 件選択中</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="other">%1$d 台のデバイス</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="other">%1$s は**%3$d 台中 %2$d 台のデバイスで完了しました。**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="other">デバイスにインストールする準備ができました</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="other">デバイスにインストールする準備ができました。%2$s の %1$s は上書き更新され、アプリデータは保持されます</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="other">%1$s にインストールしています。デバイスを接続したままにしてください</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

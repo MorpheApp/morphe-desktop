@@ -6,7 +6,6 @@
 package app.morphe.gui.ui.components
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,6 +26,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
@@ -359,15 +359,15 @@ internal fun DropdownMenuPopup(
                                 modifier = Modifier.padding(10.dp)
                             )
                         }
-                        shown.forEach { item ->
+                        shown.forEach { (val label, val icon, val selected, val onClick) ->
                             val hover = remember { MutableInteractionSource() }
                             val isHovered by hover.collectIsHoveredAsState()
                             val itemBg = when {
                                 isHovered -> accents.primary.copy(alpha = 0.14f)
-                                item.selected -> accents.primary.copy(alpha = 0.08f)
+                                selected -> accents.primary.copy(alpha = 0.08f)
                                 else -> Color.Transparent
                             }
-                            val itemTint = if (isHovered || item.selected) {
+                            val itemTint = if (isHovered || selected) {
                                 accents.primary
                             } else {
                                 MaterialTheme.colorScheme.onSurface
@@ -380,7 +380,7 @@ internal fun DropdownMenuPopup(
                                     .hoverable(hover)
                                     .handCursor()
                                     .clickable {
-                                        item.onClick()
+                                        onClick()
                                         onDismissRequest()
                                     }
                                     .padding(
@@ -391,11 +391,11 @@ internal fun DropdownMenuPopup(
                                     ),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                if (item.icon != null) {
+                                if (icon != null) {
                                     Icon(
-                                        imageVector = item.icon,
+                                        imageVector = icon,
                                         contentDescription = null,
-                                        tint = if (isHovered || item.selected) {
+                                        tint = if (isHovered || selected) {
                                             accents.primary
                                         } else {
                                             MaterialTheme.colorScheme.onSurfaceVariant
@@ -405,8 +405,8 @@ internal fun DropdownMenuPopup(
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 Text(
-                                    item.label,
-                                    style = if (item.selected) {
+                                    label,
+                                    style = if (selected) {
                                         MorpheTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium)
                                     } else {
                                         MorpheTheme.typography.bodySmall
@@ -416,7 +416,7 @@ internal fun DropdownMenuPopup(
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.weight(1f),
                                 )
-                                if (item.selected) {
+                                if (selected) {
                                     Spacer(Modifier.width(8.dp))
                                     Icon(
                                         imageVector = MorpheIcons.Check,

@@ -28,6 +28,14 @@
         <item quantity="one">%1$d pedaç</item>
         <item quantity="other">%1$d pedaços</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d problema requereix atenció</item>
+        <item quantity="other">%1$d problemes requereixen atenció</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d configuració coincideix amb "%2$s"</item>
+        <item quantity="other">%1$d configuracions coincideixen amb "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d targeta substitueix açò</item>
         <item quantity="other">%1$d targetes substitueixen açò</item>
@@ -39,6 +47,10 @@
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="one">%1$d nucli</item>
         <item quantity="other">%1$d nuclis</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d advertència</item>
+        <item quantity="other">%1$d advertències</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d canvi</item>
@@ -63,10 +75,6 @@
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d fitxer)</item>
         <item quantity="other">%1$s (%2$d fitxers)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Total: %1$s (%2$d fitxer)</item>
-        <item quantity="other">Total: %1$s (%2$d fitxers)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d versió més recent que</item>
@@ -99,6 +107,27 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d seleccionat</item>
         <item quantity="other">%1$d seleccionats</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d dispositiu</item>
+        <item quantity="other">%1$d dispositius</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s és **al %2$d de %3$d dispositiu.**</item>
+        <item quantity="other">%1$s és **al %2$d de %3$d dispositius.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Preparat per instal·lar al teu dispositiu</item>
+        <item quantity="other">Preparat per instal·lar als teus dispositius</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Ready per instal·lar al vostre dispositiu. %1$s a %2$s s'actualitzarà on és i es mantindran les dades de l'app</item>
+        <item quantity="other">Ready per instal·lar als vostres dispositius. %1$s a %2$s s'actualitzarà on és i es mantindran les dades de l'app</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Instal·lant a %1$s. Mantingueu el dispositiu connectat</item>
+        <item quantity="other">Instal·lant a %1$s. Mantingueu els dispositius connectats</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

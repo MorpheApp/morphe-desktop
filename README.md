@@ -77,11 +77,11 @@ The GUI is far more user-friendly and straightforward than the CLI. On your firs
 > If you run into any issues or errors, head over to the [documentation](/docs/documentation.md).
 
 
-4. When it finishes you'll land on the result screen. Copy the patched APK to your device and install it, or with ADB enabled, install it straight from Morphe.
+4. When it finishes you'll land on the result screen. Open the output folder (or copy the path) to transfer the patched APK to your device, or with ADB enabled, install it directly and open it on your device — and inspect the **Patching report** anytime if needed.
 
 ![Morphe GUI Result](docs/images/main_readme/success.png)
 
-Bravo! That's your first successful patch! When you're ready for granular control (selecting individual patches and editing patch options), switch on **Expert mode** in Settings. You can also manage patch sources anytime using the **Sources** tab in the top navigation bar, or queue multiple apps at once with [Batch patching](docs/documentation.md#gui-batch) (using **Select** or dropping multiple APKs). See the [documentation](docs/documentation.md).
+Bravo! That's your first successful patch! When you're ready for granular control (selecting individual patches and editing patch options), switch on **Expert mode** under **Settings → Advanced → Patching**. You can also manage patch sources anytime using the **Sources** tab in the top navigation bar, or queue multiple apps at once with [Batch patching](docs/documentation.md#gui-batch) (using **Select** or dropping multiple APKs). See the [documentation](docs/documentation.md).
 
 
 #### CLI

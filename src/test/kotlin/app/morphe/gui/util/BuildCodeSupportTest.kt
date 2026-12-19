@@ -55,12 +55,12 @@ class BuildCodeSupportTest {
     @Test
     fun statusReportsBuildMismatchRatherThanClaimingSupport() {
         val subject = app(buildCodes = mapOf("380.0.0.29.109" to setOf(700)))
-        val wrongBuild = resolveVersionStatus("380.0.0.29.109", subject, versionCode = 999)
-        check(wrongBuild.status == VersionStatus.BUILD_UNSUPPORTED) {
-            "expected BUILD_UNSUPPORTED, got ${wrongBuild.status}"
+        (val status, val requiredBuildCodes) = resolveVersionStatus("380.0.0.29.109", subject, versionCode = 999)
+        check(status == VersionStatus.BUILD_UNSUPPORTED) {
+            "expected BUILD_UNSUPPORTED, got $status"
         }
-        check(wrongBuild.requiredBuildCodes == setOf(700)) {
-            "expected requiredBuildCodes to be [700], got ${wrongBuild.requiredBuildCodes}"
+        check(requiredBuildCodes == setOf(700)) {
+            "expected requiredBuildCodes to be [700], got $requiredBuildCodes"
         }
         val rightBuild = resolveVersionStatus("380.0.0.29.109", subject, versionCode = 700)
         check(rightBuild.status == VersionStatus.RECOMMENDED) {
@@ -75,12 +75,12 @@ class BuildCodeSupportTest {
             experimental = listOf("380.0.0.29.109"),
             buildCodes = mapOf("380.0.0.29.109" to setOf(700)),
         )
-        val resolved = resolveVersionStatus("380.0.0.29.109", subject, versionCode = 999)
-        check(resolved.status == VersionStatus.BUILD_UNSUPPORTED) {
-            "experimental versions skipped the build check, got ${resolved.status}"
+        (val status, val requiredBuildCodes) = resolveVersionStatus("380.0.0.29.109", subject, versionCode = 999)
+        check(status == VersionStatus.BUILD_UNSUPPORTED) {
+            "experimental versions skipped the build check, got $status"
         }
-        check(resolved.requiredBuildCodes == setOf(700)) {
-            "expected requiredBuildCodes to be [700], got ${resolved.requiredBuildCodes}"
+        check(requiredBuildCodes == setOf(700)) {
+            "expected requiredBuildCodes to be [700], got $requiredBuildCodes"
         }
     }
 
@@ -112,9 +112,9 @@ class BuildCodeSupportTest {
         val recommended = resolveVersionStatus("19.16.39", subject)
         check(recommended.status == VersionStatus.RECOMMENDED) { "expected RECOMMENDED, got ${recommended.status}" }
 
-        val olderSupported = resolveVersionStatus("19.11.43", subject)
-        check(olderSupported.status == VersionStatus.SUPPORTED) { "expected SUPPORTED, got ${olderSupported.status}" }
-        check(olderSupported.suggestedVersion == "19.16.39") { "expected suggestedVersion 19.16.39, got ${olderSupported.suggestedVersion}" }
+        (val status, val suggestedVersion) = resolveVersionStatus("19.11.43", subject)
+        check(status == VersionStatus.SUPPORTED) { "expected SUPPORTED, got $status" }
+        check(suggestedVersion == "19.16.39") { "expected suggestedVersion 19.16.39, got $suggestedVersion" }
 
         val experimental = resolveVersionStatus("19.20.01", subject)
         check(experimental.status == VersionStatus.EXPERIMENTAL) { "expected EXPERIMENTAL, got ${experimental.status}" }

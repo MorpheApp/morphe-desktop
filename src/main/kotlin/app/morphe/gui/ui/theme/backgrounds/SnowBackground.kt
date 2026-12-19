@@ -14,15 +14,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
-import kotlinx.coroutines.launch
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
+import kotlinx.coroutines.launch
 
 /** Animated background rendering falling snowflakes with layered depth and completion burst. */
 @Composable
@@ -35,7 +35,7 @@ fun SnowBackground(
     val snowColor = MaterialTheme.colorScheme.primary
     val coroutineScope = rememberCoroutineScope()
 
-    val parallaxState = LocalParallaxState.current
+    (val tiltXState = tiltX, val tiltYState = tiltY) = LocalParallaxState.current
 
     val snowflakeBitmaps = remember(snowColor) {
         listOf(
@@ -105,8 +105,8 @@ fun SnowBackground(
     Canvas(modifier = modifier.fillMaxSize()) {
         val width = size.width
         val height = size.height
-        val tiltX = if (enableParallax) parallaxState.tiltX.value else 0f
-        val tiltY = if (enableParallax) parallaxState.tiltY.value else 0f
+        val tiltX = if (enableParallax) tiltXState.value else 0f
+        val tiltY = if (enableParallax) tiltYState.value else 0f
         val globalTime = animatedTime.value % 120000f
 
         // Loop fade factor.
@@ -117,23 +117,23 @@ fun SnowBackground(
             else -> 1f
         }
 
-        snowflakes.sortedBy { it.depth }.forEach { flake ->
-            val timeProgress = globalTime / flake.fallSpeed
-            val fallProgress = (flake.initialProgress + timeProgress) % 1f
+        snowflakes.sortedBy { it.depth }.forEach { (val x, val initialProgress, val fallSpeed, val swayAmplitude, val swayFrequency, val flakeSize = size, val rotationSpeed, val initialRotation, val swayPhaseOffset, val depth, val layer) ->
+            val timeProgress = globalTime / fallSpeed
+            val fallProgress = (initialProgress + timeProgress) % 1f
 
-            val swayPhase = timeProgress * 2f * PI.toFloat() * flake.swayFrequency + flake.swayPhaseOffset
-            val sway = sin(swayPhase) * flake.swayAmplitude
+            val swayPhase = timeProgress * 2f * PI.toFloat() * swayFrequency + swayPhaseOffset
+            val sway = sin(swayPhase) * swayAmplitude
 
-            val rotation = (timeProgress * 360000f / flake.rotationSpeed + flake.initialRotation) % 360f
+            val rotation = (timeProgress * 360000f / rotationSpeed + initialRotation) % 360f
 
-            val parallaxStrength = flake.depth * 40f
+            val parallaxStrength = depth * 40f
             val parallaxX = tiltX * parallaxStrength
             val parallaxY = tiltY * parallaxStrength
 
             // Position with parallax and completion lift.
             val bp = burstProgress.value
-            val burstLift = if (bp > 0f) bp * (height + 200f) * (1f + flake.depth * 0.5f) else 0f
-            val baseX = (flake.x + sway) * width + parallaxX
+            val burstLift = if (bp > 0f) bp * (height + 200f) * (1f + depth * 0.5f) else 0f
+            val baseX = (x + sway) * width + parallaxX
             val baseY = fallProgress * (height + 100f) - 50f + parallaxY - burstLift
 
             val centerX = when {
@@ -142,10 +142,10 @@ fun SnowBackground(
                 else -> baseX
             }
 
-            val bitmap = snowflakeBitmaps[flake.layer]
-            val drawSize = bitmap.width.toFloat() * flake.size
+            val bitmap = snowflakeBitmaps[layer]
+            val drawSize = bitmap.width.toFloat() * flakeSize
 
-            val depthAlpha = 0.35f + (flake.depth * 0.55f)
+            val depthAlpha = 0.35f + (depth * 0.55f)
             val edgeFade = when {
                 baseY < 0f -> ((baseY + 50f) / 50f).coerceIn(0f, 1f)
                 baseY > height -> ((height + 50f - baseY) / 50f).coerceIn(0f, 1f)
@@ -153,7 +153,7 @@ fun SnowBackground(
             }
 
             val burstFade = if (burstProgress.value > 0f) (1f - burstProgress.value).coerceIn(0f, 1f) else 1f
-            val finalAlpha = depthAlpha * (0.7f + flake.size * 0.3f) * edgeFade * cycleFade * burstFade
+            val finalAlpha = depthAlpha * (0.7f + flakeSize * 0.3f) * edgeFade * cycleFade * burstFade
 
             if (finalAlpha > 0.01f && baseY > -50f && baseY < height + 50f) {
                 drawIntoCanvas { canvas ->

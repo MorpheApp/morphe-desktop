@@ -28,6 +28,14 @@
         <item quantity="one">%1$d tillägg</item>
         <item quantity="other">%1$d tillägg</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d problem kräver uppmärksamhet</item>
+        <item quantity="other">%1$d problem kräver uppmärksamhet</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d inställning matchar "%2$s"</item>
+        <item quantity="other">%1$d inställningar matchar "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d kort åsidosätter detta</item>
         <item quantity="other">%1$d kort åsidosätter detta</item>
@@ -39,6 +47,10 @@
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="one">%1$d kärna</item>
         <item quantity="other">%1$d kärnor</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d varning</item>
+        <item quantity="other">%1$d varningar</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d ändring</item>
@@ -63,10 +75,6 @@
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d fil)</item>
         <item quantity="other">%1$s (%2$d filer)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Totalt: %1$s (%2$d fil)</item>
-        <item quantity="other">Totalt: %1$s (%2$d filer)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d utgåva nyare än</item>
@@ -99,6 +107,27 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d markerad</item>
         <item quantity="other">%1$d markerade</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d enhet</item>
+        <item quantity="other">%1$d enheter</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s är **på %2$d av %3$d enhet.**</item>
+        <item quantity="other">%1$s är **på %2$d av %3$d enheter.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Redo att installera på din enhet</item>
+        <item quantity="other">Redo att installera på dina enheter</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Redo att installera på din enhet. %1$s på %2$s kommer att uppdateras på plats och behåller appdata</item>
+        <item quantity="other">Klar att installeras på dina enheter. %1$s på %2$s kommer att uppdateras på plats och behålla appdata</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Installerar på %1$s. Håll enheten ansluten</item>
+        <item quantity="other">Installerar på %1$s. Håll enheterna anslutna</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

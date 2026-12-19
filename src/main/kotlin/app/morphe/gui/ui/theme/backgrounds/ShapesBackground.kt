@@ -21,11 +21,11 @@ import androidx.compose.ui.geometry.lerp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
+import kotlinx.coroutines.launch
 
 /** Animated background rendering 3D polyhedra floating along Lissajous paths with completion burst. */
 @Composable
@@ -71,7 +71,7 @@ fun ShapesBackground(
 
     // Smoothed positions lerped toward Lissajous targets each frame.
     val smoothedPositions = remember { mutableStateListOf<Offset>() }
-    if (smoothedPositions.isEmpty()) smoothedPositions.addAll(configs.map { Offset(it.cx, it.cy) })
+    if (smoothedPositions.isEmpty()) smoothedPositions.addAll(configs.map { (val cx, val cy) -> Offset(cx, cy) })
 
     Canvas(modifier = modifier.fillMaxSize()) {
         val t = time.value
@@ -82,18 +82,18 @@ fun ShapesBackground(
         val base = 18000f
 
         // Update smoothed positions toward Lissajous targets.
-        configs.forEachIndexed { i, c ->
-            val px = c.cx + c.ampX * sin(t * TWO_PI * c.fx1 / base) +
-                    c.ampX * 0.25f * sin(t * TWO_PI * c.fx2 / base + 1.4f)
-            val py = c.cy + c.ampY * sin(t * TWO_PI * c.fy1 / base + 0.8f) +
-                    c.ampY * 0.20f * cos(t * TWO_PI * c.fy2 / base + 0.3f)
+        configs.forEachIndexed { i, (val cx, val cy, val fx1, val fx2, val fy1, val fy2, val ampX, val ampY) ->
+            val px = cx + ampX * sin(t * TWO_PI * fx1 / base) +
+                    ampX * 0.25f * sin(t * TWO_PI * fx2 / base + 1.4f)
+            val py = cy + ampY * sin(t * TWO_PI * fy1 / base + 0.8f) +
+                    ampY * 0.20f * cos(t * TWO_PI * fy2 / base + 0.3f)
             smoothedPositions[i] = lerp(smoothedPositions[i], Offset(px, py), 0.04f)
         }
 
-        configs.forEachIndexed { index, config ->
+        configs.forEachIndexed { index, (val rotSpeeds, val solidType, val depth, val scale, val colorIdx) ->
             val pos = smoothedPositions[index]
 
-            val parallaxStrength = config.depth * 45f
+            val parallaxStrength = depth * 45f
             val baseCx = pos.x * size.width + tilt.x * parallaxStrength
             val baseCy = pos.y * size.height + tilt.y * parallaxStrength
 
@@ -105,25 +105,25 @@ fun ShapesBackground(
             val centerY = baseCy + dirY * eased * 1.4f
 
             val scatterBoost = sp * (4f + index * 0.3f)
-            val angleX = t * config.rotSpeeds.x * 0.0004f + scatterBoost * 1.2f
-            val angleY = t * config.rotSpeeds.y * 0.0003f + scatterBoost
-            val angleZ = t * config.rotSpeeds.z * 0.0002f + scatterBoost * 0.8f
+            val angleX = t * rotSpeeds.x * 0.0004f + scatterBoost * 1.2f
+            val angleY = t * rotSpeeds.y * 0.0003f + scatterBoost
+            val angleZ = t * rotSpeeds.z * 0.0002f + scatterBoost * 0.8f
 
             val baseAlpha = if (sp > 0f) (1f - sp).coerceIn(0f, 1f) * 0.20f else 0.20f
-            val color = when (config.colorIdx) {
+            val color = when (colorIdx) {
                 0 -> primaryColor
                 1 -> secondaryColor
                 else -> tertiaryColor
             }
 
             drawSolid(
-                solid = config.solidType.def,
+                solid = solidType.def,
                 angleX = angleX,
                 angleY = angleY,
                 angleZ = angleZ,
                 cx = centerX,
                 cy = centerY,
-                scale = config.scale,
+                scale = scale,
                 color = color,
                 alpha = baseAlpha
             )
@@ -187,9 +187,9 @@ private fun DrawScope.drawSolid(
     }
     val sorted = faceInfos.sortedWith(compareByDescending { it.depth })
 
-    sorted.forEach { face ->
-        if (face.normalZ >= 0f) return@forEach
-        val pts = face.indices.map { projected[it] }
+    sorted.forEach { (val indices, val normalZ) ->
+        if (normalZ >= 0f) return@forEach
+        val pts = indices.map { projected[it] }
         val path = Path().apply {
             moveTo(pts[0].x, pts[0].y)
             for (i in 1 until pts.size) lineTo(pts[i].x, pts[i].y)
@@ -199,7 +199,7 @@ private fun DrawScope.drawSolid(
     }
 
     // Draw edges with alpha derived from average vertex depth.
-    solid.edges.forEach { (a, b) ->
+    solid.edges.forEach { [a, b] ->
         val avgZ = (rotated[a].z + rotated[b].z) * 0.5f
         val t = ((avgZ + 1f) * 0.5f).coerceIn(0f, 1f)
         val edgeAlpha = (alpha * 0.15f + t * alpha * 0.85f).coerceIn(0f, 1f)

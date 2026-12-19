@@ -63,7 +63,7 @@ fun <T> buildPatchGroups(
     val byCategory = patches.groupBy {
         categoryOf(it)?.takeIf { cat -> cat.isNotBlank() }
     }
-    val (universal, ungrouped) = byCategory[null].orEmpty().partition { isUniversal(it) }
+    val [universal, ungrouped] = byCategory[null].orEmpty().partition { isUniversal(it) }
     val hasCategories = byCategory.keys.any { it != null }
 
     return buildList {

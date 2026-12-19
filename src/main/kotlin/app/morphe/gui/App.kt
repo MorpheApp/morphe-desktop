@@ -29,6 +29,8 @@ import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.util.Logger
 import app.morphe.gui.batch.BatchPatchCoordinator
 import app.morphe.gui.data.model.MorpheFill
+import app.morphe.gui.data.model.MotionPreference
+import app.morphe.gui.data.model.NotificationPreferences
 import app.morphe.gui.data.repository.ActiveMode
 import app.morphe.gui.data.repository.ConfigRepository
 import app.morphe.gui.data.repository.PatchSourceManager
@@ -40,6 +42,7 @@ import app.morphe.gui.ui.components.LocalFrameWindowScope
 import app.morphe.gui.ui.components.LocalSettingsState
 import app.morphe.gui.ui.components.SettingsPage
 import app.morphe.gui.ui.components.rememberSettingsStateHolder
+import app.morphe.gui.ui.components.settings.SettingsSectionId
 import app.morphe.gui.ui.screens.batch.BatchPatcherScreen
 import app.morphe.gui.ui.screens.home.HomeScreen
 import app.morphe.gui.ui.screens.patches.PatchSelectionScreen
@@ -49,17 +52,20 @@ import app.morphe.gui.ui.screens.patching.PatchingSessionTracker
 import app.morphe.gui.ui.screens.patching.PatchingStatus
 import app.morphe.gui.ui.screens.result.ResultScreen
 import app.morphe.gui.ui.theme.Animations
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.LocalThemeState
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeState
 import app.morphe.gui.ui.theme.ThemeStyle
-import app.morphe.gui.ui.theme.screenScrim
 import app.morphe.gui.ui.theme.backgrounds.AnimatedBackground
 import app.morphe.gui.ui.theme.backgrounds.BackgroundType
 import app.morphe.gui.ui.theme.backgrounds.LocalParallaxState
 import app.morphe.gui.ui.theme.backgrounds.rememberParallaxState
+import app.morphe.gui.ui.theme.screenScrim
+import app.morphe.gui.util.AppNotifier
 import app.morphe.gui.util.DeviceMonitor
+import app.morphe.gui.util.SystemMotion
 import app.morphe.gui.util.applyTitleBarTint
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
@@ -89,10 +95,12 @@ data object PatchingScreenRoute
 data class ResultScreenRoute(
     val outputPath: String,
     val isMount: Boolean = false,
+    val patchDuration: String? = null,
 )
 
+/** Settings, opened at [section] (a [SettingsSectionId] name) when given. */
 @Serializable
-data object SettingsScreenRoute
+data class SettingsScreenRoute(val section: String? = null)
 
 @Serializable
 data object BatchPatcherScreenRoute
@@ -179,8 +187,8 @@ val LocalSharpCorners = compositionLocalOf<MutableState<Boolean>> {
     error("No LocalSharpCorners provided")
 }
 
-val LocalShowAppIcons = compositionLocalOf<MutableState<Boolean>> {
-    error("No LocalShowAppIcons provided")
+val LocalDownloadMissingAppIcons = compositionLocalOf<MutableState<Boolean>> {
+    error("No LocalDownloadMissingAppIcons provided")
 }
 
 val LocalShowMoreAppsCard = compositionLocalOf<MutableState<Boolean>> {
@@ -241,7 +249,7 @@ private fun appContent(
     val batchState by batchPatchCoordinator.state.collectAsState()
     val scope = rememberCoroutineScope()
     val enableParallaxState = remember { mutableStateOf(true) }
-    val (parallaxState, parallaxMod) = rememberParallaxState(
+    val [parallaxState, parallaxMod] = rememberParallaxState(
         enableParallax = enableParallaxState.value,
         coroutineScope = scope
     )
@@ -257,7 +265,10 @@ private fun appContent(
     var globalCardFill by remember { mutableStateOf<MorpheFill?>(null) }
     val sharpCornersState = remember { mutableStateOf(false) }
     val outlinesState = remember { mutableStateOf(true) }
-    val showAppIconsState = remember { mutableStateOf(true) }
+    val downloadMissingAppIconsState = remember { mutableStateOf(true) }
+    val motionPreferenceState = remember { mutableStateOf(MotionPreference.SYSTEM) }
+    val notificationPreferencesState = remember { mutableStateOf(NotificationPreferences()) }
+    val systemReducedMotion by produceState(false) { value = SystemMotion.prefersReducedMotion() }
     val showMoreAppsCardState = remember { mutableStateOf(true) }
     val backgroundSpeedState = remember { mutableFloatStateOf(1f) }
     val patchingCompletedState = remember { mutableStateOf(false) }
@@ -278,7 +289,9 @@ private fun appContent(
         globalCardFill = config.globalCardFill
         sharpCornersState.value = config.useSharpCorners
         outlinesState.value = config.useOutlines
-        showAppIconsState.value = config.showAppIcons
+        downloadMissingAppIconsState.value = config.downloadMissingAppIcons
+        motionPreferenceState.value = config.motionPreference
+        notificationPreferencesState.value = config.notifications
         showMoreAppsCardState.value = config.showMoreAppsCard
 
         appLanguage = config.language
@@ -396,9 +409,14 @@ private fun appContent(
         customAccentColorState = customAccentColorState,
         backgroundTypeState = backgroundTypeState,
         enableParallaxState = enableParallaxState,
-        showAppIconsState = showAppIconsState,
+        downloadMissingAppIconsState = downloadMissingAppIconsState,
+        motionPreferenceState = motionPreferenceState,
+        notificationPreferencesState = notificationPreferencesState,
         showMoreAppsCardState = showMoreAppsCardState,
     )
+    LaunchedEffect(notificationPreferencesState.value) {
+        AppNotifier.preferences = notificationPreferencesState.value
+    }
     val isPatchingState = rememberUpdatedState(
         patchingSession.isInProgress || batchState?.isActive == true
     )
@@ -426,7 +444,12 @@ private fun appContent(
                 LocalParallaxState provides parallaxState,
                 LocalCustomAccentColor provides customAccentColorState,
                 LocalSharpCorners provides sharpCornersState,
-                LocalShowAppIcons provides showAppIconsState,
+                LocalDownloadMissingAppIcons provides downloadMissingAppIconsState,
+                LocalReducedMotion provides when (motionPreferenceState.value) {
+                    MotionPreference.SYSTEM -> systemReducedMotion
+                    MotionPreference.FULL -> false
+                    MotionPreference.REDUCED -> true
+                },
                 LocalShowMoreAppsCard provides showMoreAppsCardState,
                 LocalBackgroundSpeed provides backgroundSpeedState,
                 LocalPatchingCompleted provides patchingCompletedState
@@ -515,8 +538,8 @@ private fun appContent(
                                                 }
                                             }
                                             composable<ResultScreenRoute> { backStackEntry ->
-                                                val route = backStackEntry.toRoute<ResultScreenRoute>()
-                                                ResultScreen(outputPath = route.outputPath, isMount = route.isMount)
+                                                (val outputPath, val isMount, val patchDuration) = backStackEntry.toRoute<ResultScreenRoute>()
+                                                ResultScreen(outputPath = outputPath, isMount = isMount, patchDuration = patchDuration)
                                             }
                                             composable<BatchPatcherScreenRoute> {
                                                 BatchPatcherScreen()
@@ -526,35 +549,37 @@ private fun appContent(
                                                 exitTransition = { Animations.pushExit },
                                                 popEnterTransition = { Animations.pushEnter },
                                                 popExitTransition = { Animations.pushExit }
-                                            ) {
+                                            ) { backStackEntry ->
+                                                val route = backStackEntry.toRoute<SettingsScreenRoute>()
                                                 SettingsPage(
+                                                    initialSection = route.section?.let { name -> SettingsSectionId.entries.firstOrNull { it.name == name } },
                                                     showBackHeader = true,
                                                     onBack = {
                                                         val cameFromPatching = navController.previousBackStackEntry
                                                             ?.destination
                                                             ?.hasRoute<PatchingScreenRoute>() == true
-                                                        val session = patchingSessionTracker.state.value
-                                                        val completedOutput = session.outputPath
+                                                        (val runId, val status, val completedOutput = outputPath, val isMount, val hasAutoNavigated) =
+                                                            patchingSessionTracker.state.value
                                                         when {
                                                             cameFromPatching &&
-                                                                session.status == PatchingStatus.COMPLETED &&
-                                                                !session.hasAutoNavigated &&
+                                                                status == PatchingStatus.COMPLETED &&
+                                                                !hasAutoNavigated &&
                                                                 completedOutput != null -> {
-                                                                patchingSessionTracker.markAutoNavigated(session.runId)
+                                                                patchingSessionTracker.markAutoNavigated(runId)
                                                                 navController.navigate(
                                                                     ResultScreenRoute(
                                                                         outputPath = completedOutput,
-                                                                        isMount = session.isMount,
+                                                                        isMount = isMount,
                                                                     )
                                                                 ) {
-                                                                    popUpTo<SettingsScreenRoute> { inclusive = true }
+                                                                    popUpTo<HomeScreenRoute> { inclusive = false }
                                                                 }
                                                             }
                                                             cameFromPatching &&
-                                                                (session.status == PatchingStatus.FAILED ||
-                                                                    session.status == PatchingStatus.CANCELLED) &&
-                                                                !session.hasAutoNavigated -> {
-                                                                patchingSessionTracker.markAutoNavigated(session.runId)
+                                                                (status == PatchingStatus.FAILED ||
+                                                                    status == PatchingStatus.CANCELLED) &&
+                                                                !hasAutoNavigated -> {
+                                                                patchingSessionTracker.markAutoNavigated(runId)
                                                                 navController.popBackStack()
                                                             }
                                                             else -> navController.popBackStack()

@@ -42,8 +42,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
-import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.contrastingForeground
+import app.morphe.gui.ui.theme.outlineBorder
 
 /** Visual weight and styling variants for [MorpheButton]. */
 enum class MorpheButtonVariant {
@@ -84,9 +84,9 @@ fun MorpheButton(
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     content: @Composable RowScope.() -> Unit,
 ) {
-    val colors = MorpheTheme.colors
+    (val primary, val secondary, val danger) = MorpheTheme.colors
     val shapes = MorpheTheme.shapes
-    val typography = MorpheTheme.typography
+    (val labelLarge, val labelMedium, val labelSmall) = MorpheTheme.typography
     val resolvedShape = shape ?: shapes.small
     val isHovered by interactionSource.collectIsHoveredAsState()
     val isPressed by interactionSource.collectIsPressedAsState()
@@ -97,15 +97,15 @@ fun MorpheButton(
     )
 
     val textStyle = when (size) {
-        MorpheButtonSize.LARGE -> typography.labelLarge
-        MorpheButtonSize.DEFAULT -> typography.labelMedium
-        MorpheButtonSize.COMPACT -> typography.labelSmall
+        MorpheButtonSize.LARGE -> labelLarge
+        MorpheButtonSize.DEFAULT -> labelMedium
+        MorpheButtonSize.COMPACT -> labelSmall
     }
 
     val baseAccent = customColor ?: when (variant) {
-        MorpheButtonVariant.FILLED, MorpheButtonVariant.PRIMARY -> colors.primary
-        MorpheButtonVariant.SECONDARY -> colors.secondary
-        MorpheButtonVariant.DANGER -> colors.danger
+        MorpheButtonVariant.FILLED, MorpheButtonVariant.PRIMARY -> primary
+        MorpheButtonVariant.SECONDARY -> secondary
+        MorpheButtonVariant.DANGER -> danger
         MorpheButtonVariant.OUTLINED, MorpheButtonVariant.GHOST -> MaterialTheme.colorScheme.onSurfaceVariant
     }
 

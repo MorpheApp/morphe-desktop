@@ -35,6 +35,16 @@
         <item quantity="one">%1$d plāsturs</item>
         <item quantity="other">%1$d plāsturi</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="zero">%1$d problēmām nepieciešama uzmanība</item>
+        <item quantity="one">%1$d problēmai nepieciešama uzmanība</item>
+        <item quantity="other">%1$d problēmām nepieciešama uzmanība</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="zero">%1$d iestatījumi atbilst "%2$s"</item>
+        <item quantity="one">%1$d iestatījums atbilst "%2$s"</item>
+        <item quantity="other">%1$d iestatījumi atbilst "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="zero">%1$d kartes to pārraksta</item>
         <item quantity="one">%1$d karte to pārraksta</item>
@@ -49,6 +59,11 @@
         <item quantity="zero">%1$d kodoli</item>
         <item quantity="one">%1$d kodols</item>
         <item quantity="other">%1$d kodoli</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="zero">%1$d brīdinājumi</item>
+        <item quantity="one">%1$d brīdinājums</item>
+        <item quantity="other">%1$d brīdinājumi</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="zero">%1$d izmaiņas</item>
@@ -79,11 +94,6 @@
         <item quantity="zero">%1$s (%2$d faili)</item>
         <item quantity="one">%1$s (%2$d fails)</item>
         <item quantity="other">%1$s (%2$d faili)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="zero">Kopā: %1$s (%2$d faili)</item>
-        <item quantity="one">Kopā: %1$s (%2$d fails)</item>
-        <item quantity="other">Kopā: %1$s (%2$d faili)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="zero">%1$d izlaides jaunākas par</item>
@@ -124,6 +134,32 @@
         <item quantity="zero">%1$d atlasīts</item>
         <item quantity="one">%1$d atlasīts</item>
         <item quantity="other">%1$d atlasīti</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="zero">%1$d ierīces</item>
+        <item quantity="one">%1$d ierīce</item>
+        <item quantity="other">%1$d ierīces</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="zero">%1$s ir **uz %2$d no %3$d ierīcēm.**</item>
+        <item quantity="one">%1$s ir **uz %2$d no %3$d ierīces.**</item>
+        <item quantity="other">%1$s ir **uz %2$d no %3$d ierīcēm.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="zero">Gatavs instalēšanai jūsu ierīcēs</item>
+        <item quantity="one">Gatavs instalēšanai jūsu ierīcē</item>
+        <item quantity="other">Gatavs instalēšanai jūsu ierīcēs</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="zero">Gatavs instalēšanai jūsu ierīcēs. %1$s ierīcē %2$s tiks atjaunināts un lietotnes dati tiks saglabāti</item>
+        <item quantity="one">Gatavs instalēšanai jūsu ierīcē. %1$s ierīcē %2$s tiks atjaunināts un lietotnes dati tiks saglabāti</item>
+        <item quantity="other">Gatavs instalēšanai jūsu ierīcēs. %1$s ierīcē %2$s tiks atjaunināts un lietotnes dati tiks saglabāti</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="zero">Instalē %1$s. Turiet ierīces savienotas</item>
+        <item quantity="one">Instalē %1$s. Turiet ierīci savienotu</item>
+        <item quantity="other">Instalē %1$s. Turiet ierīces savienotas</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

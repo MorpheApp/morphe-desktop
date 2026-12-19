@@ -223,16 +223,18 @@ class PeopleRepositoryTest {
             val alice = parsed.contributors[0]
             val bob = parsed.contributors[1]
 
-            val aliceAllTime = assertNotNull(parsed.contribution(PeopleRepository.PERIOD_ALL_TIME, alice))
-            assertEquals(12, aliceAllTime.commits)
-            assertEquals(Instant.parse("2025-01-15T10:00:00Z"), aliceAllTime.first)
-            assertEquals(Instant.parse("2026-03-02T08:30:00Z"), aliceAllTime.latest)
+            (val aliceCommits = commits, val aliceFirst = first, val aliceLatest = latest) =
+                assertNotNull(parsed.contribution(PeopleRepository.PERIOD_ALL_TIME, alice))
+            assertEquals(12, aliceCommits)
+            assertEquals(Instant.parse("2025-01-15T10:00:00Z"), aliceFirst)
+            assertEquals(Instant.parse("2026-03-02T08:30:00Z"), aliceLatest)
 
-            val bobAllTime = assertNotNull(parsed.contribution(PeopleRepository.PERIOD_ALL_TIME, bob))
-            assertEquals(1, bobAllTime.commits)
-            assertTrue(bobAllTime.summary.isEmpty())
-            assertNull(bobAllTime.first)
-            assertNull(bobAllTime.latest)
+            (val bobSummary = summary, val bobCommits = commits, val bobFirst = first, val bobLatest = latest) =
+                assertNotNull(parsed.contribution(PeopleRepository.PERIOD_ALL_TIME, bob))
+            assertEquals(1, bobCommits)
+            assertTrue(bobSummary.isEmpty())
+            assertNull(bobFirst)
+            assertNull(bobLatest)
 
             assertEquals(3, parsed.contribution(PeopleRepository.PERIOD_3_MONTHS, alice)?.commits)
             assertNull(parsed.contribution(PeopleRepository.PERIOD_6_MONTHS, alice))

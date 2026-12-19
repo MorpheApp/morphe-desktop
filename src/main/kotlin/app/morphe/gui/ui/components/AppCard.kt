@@ -197,7 +197,7 @@ fun AppCard(
     val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
 
     val fill = fill.resolveAccent(MorpheTheme.colors.primary)
-    val (baseColor, midColor, endColor) = cardPalette(fill, appIconColorHex, defaultCardPalette())
+    val (base, mid, end) = cardPalette(fill, appIconColorHex, defaultCardPalette())
 
     val monoCardFill = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (isDark) 0.45f else 0.70f)
     val monoBorder = if (isHovered && interactive) {
@@ -235,9 +235,9 @@ fun AppCard(
                     drawRoundRect(
                         brush = userBrush ?: Brush.linearGradient(
                             colors = listOf(
-                                baseColor.over(CARD_BASE_ALPHA).shiftLightness(lift),
-                                midColor.over(CARD_MID_ALPHA).shiftLightness(lift),
-                                endColor.over(CARD_END_ALPHA).shiftLightness(lift),
+                                base.over(CARD_BASE_ALPHA).shiftLightness(lift),
+                                mid.over(CARD_MID_ALPHA).shiftLightness(lift),
+                                end.over(CARD_END_ALPHA).shiftLightness(lift),
                             ),
                             start = Offset(0f, h),
                             end = Offset(w, 0f),
@@ -256,8 +256,8 @@ fun AppCard(
                             Brush.linearGradient(
                                 colors = listOf(
                                     Color.White.copy(alpha = 0.65f),
-                                    midColor.copy(alpha = 0.30f),
-                                    endColor.copy(alpha = 0.15f),
+                                    mid.copy(alpha = 0.30f),
+                                    end.copy(alpha = 0.15f),
                                     Color.White.copy(alpha = 0.20f)
                                 ),
                                 start = Offset(0f, 0f),

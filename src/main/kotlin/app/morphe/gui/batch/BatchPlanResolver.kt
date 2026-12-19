@@ -226,22 +226,22 @@ class BatchPlanResolver(
         val historyRecord = patchedAppStore.get(packageName)
 
         // Skip sources with only universal patches; require at least one package-specific patch.
-        val matchingSources = snapshot.resolved.mapNotNull { resolvedSource ->
-            val patchFile = resolvedSource.patchFile ?: return@mapNotNull null
-            val sourcePatches = snapshot.patchesBySource[resolvedSource.source.id].orEmpty()
+        val matchingSources = snapshot.resolved.mapNotNull { (val source, val patchFile, val resolvedVersion) ->
+            val file = patchFile ?: return@mapNotNull null
+            val sourcePatches = snapshot.patchesBySource[source.id].orEmpty()
             val packageSpecific = sourcePatches.any { patch ->
                 patch.compatiblePackages.any { it.name == packageName }
             }
             if (!packageSpecific) return@mapNotNull null
-            val displayName = PatchSourceNaming.sanitize(resolvedSource.source.name)
+            val displayName = PatchSourceNaming.sanitize(source.name)
             val appPatches = sourcePatches.filter { patch ->
                 patch.isUniversal || patch.compatiblePackages.any { it.name == packageName }
             }
             ResolvedAppSource(
-                sourceId = resolvedSource.source.id,
+                sourceId = source.id,
                 sourceName = displayName,
-                version = resolvedSource.resolvedVersion,
-                patchFile = patchFile,
+                version = resolvedVersion,
+                patchFile = file,
                 patches = appPatches,
             )
         }
@@ -272,13 +272,13 @@ class BatchPlanResolver(
             ?: SupportedAppCatalog.extractSupportedAppsFromMetadata(snapshot.unionPatches)
                 .firstOrNull { it.packageName == packageName }
 
-        val bundles = scopedSources.map { src ->
+        val bundles = scopedSources.map { (val sourceId, val sourceName, val version, val patchFile, val patches) ->
             BatchBundleRef(
-                sourceId = src.sourceId,
-                sourceName = src.sourceName,
-                version = src.version,
-                patchFile = src.patchFile,
-                patchNames = src.patches.mapTo(mutableSetOf()) { it.name },
+                sourceId = sourceId,
+                sourceName = sourceName,
+                version = version,
+                patchFile = patchFile,
+                patchNames = patches.mapTo(mutableSetOf()) { it.name },
             )
         }
 
@@ -289,7 +289,7 @@ class BatchPlanResolver(
         val formFactor = supportedApp?.formFactor ?: historyRecord?.formFactor
         val downloadUrl = supportedApp?.apkDownloadUrl ?: supportedApp?.experimentalDownloadUrl
 
-        val (source, wrongPackageName) = discoverLocalApk(
+        val [source, wrongPackageName] = discoverLocalApk(
             packageName = packageName,
             attachedFile = attachedFile,
             initialApkPath = target.initialApkPath,
@@ -332,27 +332,27 @@ class BatchPlanResolver(
             )
         }
 
-        val versionResolution = if (supportedApp != null && source.version.isNotBlank()) {
+        (val status, val suggestedVersion) = if (supportedApp != null && source.version.isNotBlank()) {
             resolveVersionStatus(source.version, supportedApp, source.versionCode)
         } else {
             VersionResolution(VersionStatus.UNKNOWN, null)
         }
         val newerVersion = if (
-            versionResolution.status == VersionStatus.SUPPORTED &&
-            versionResolution.suggestedVersion != null &&
-            versionResolution.suggestedVersion != source.version
+            status == VersionStatus.SUPPORTED &&
+            suggestedVersion != null &&
+            suggestedVersion != source.version
         ) {
-            versionResolution.suggestedVersion
+            suggestedVersion
         } else {
             null
         }
         val versionBlocked = !forceVersionMismatch && (
-            versionResolution.status == VersionStatus.UNSUPPORTED ||
-                versionResolution.status == VersionStatus.BUILD_UNSUPPORTED
+            status == VersionStatus.UNSUPPORTED ||
+                status == VersionStatus.BUILD_UNSUPPORTED
             )
 
         val installerType = if (useMount) InstallerType.MOUNT else InstallerType.STANDARD
-        val selection = if (preservedSelection != null) {
+        (val selectedByBundle, val enabledPatchNames, val disabledPatchNames, val patchOptionValues, val selectedByHand) = if (preservedSelection != null) {
             reconcilePreservedSelection(
                 preserved = preservedSelection,
                 scopedSources = scopedSources,
@@ -371,7 +371,7 @@ class BatchPlanResolver(
 
         val state = when {
             versionBlocked -> BatchItemState.VERSION_MISMATCH
-            selection.enabledPatchNames.isEmpty() -> BatchItemState.NO_SELECTION
+            enabledPatchNames.isEmpty() -> BatchItemState.NO_SELECTION
             else -> BatchItemState.READY
         }
 
@@ -384,14 +384,14 @@ class BatchPlanResolver(
             bundles = bundles,
             availableSourceNames = availableSourceNames,
             chosenSourceName = effectiveChosenSource,
-            selectedByBundle = selection.selectedByBundle,
-            enabledPatchNames = selection.enabledPatchNames,
-            disabledPatchNames = selection.disabledPatchNames,
-            patchOptionValues = selection.patchOptionValues,
-            selectedByHand = selection.selectedByHand,
+            selectedByBundle = selectedByBundle,
+            enabledPatchNames = enabledPatchNames,
+            disabledPatchNames = disabledPatchNames,
+            patchOptionValues = patchOptionValues,
+            selectedByHand = selectedByHand,
             selectionEdited = preservedSelection?.selectionEdited == true,
             useMount = useMount,
-            versionStatus = versionResolution.status,
+            versionStatus = status,
             newerVersion = newerVersion,
             downloadUrl = downloadUrl,
             forceVersionMismatch = forceVersionMismatch,
@@ -410,15 +410,16 @@ class BatchPlanResolver(
             preInspected[file.absolutePath] ?: ApkInspector.inspect(file)
 
         if (attachedFile != null) {
-            val inspected = inspectCached(attachedFile) ?: return null to null
-            if (inspected.packageName != packageName) {
-                return null to inspected.packageName
+            (val inspectedPackageName = packageName, val versionName, val versionCode, val architectures) =
+                inspectCached(attachedFile) ?: return null to null
+            if (inspectedPackageName != packageName) {
+                return null to inspectedPackageName
             }
             return BatchApkSource.UserFile(
                 file = attachedFile,
-                version = inspected.versionName.orEmpty(),
-                versionCode = inspected.versionCode,
-                architectures = inspected.architectures.toList(),
+                version = versionName.orEmpty(),
+                versionCode = versionCode,
+                architectures = architectures.toList(),
             ) to null
         }
 
@@ -491,14 +492,14 @@ class BatchPlanResolver(
         val optionValues = linkedMapOf<String, String>()
         var anySavedOrManual = false
 
-        for (src in scopedSources) {
-            val bundleCompatibleCount = src.patches.count {
+        for ((val sourceName, val patches) in scopedSources) {
+            val bundleCompatibleCount = patches.count {
                 !it.isUniversal && it.isCompatibleWith(packageName, apkVersion.ifBlank { null })
             }
             val bundleIncompatible = anyBundleHasCompatible && bundleCompatibleCount == 0
 
             val defaultIds = computeDefaultIds(
-                patches = src.patches,
+                patches = patches,
                 packageName = packageName,
                 apkVersion = apkVersion,
                 hasAnyCompatibleBundle = anyBundleHasCompatible,
@@ -508,26 +509,27 @@ class BatchPlanResolver(
             val candidateIds: Set<String> = if (isSimpleMode) {
                 defaultIds
             } else {
-                val saved = preferencesRepository.get(src.sourceName, packageName)
+                val universalIds = patches.filter { it.isUniversal }.mapTo(mutableSetOf()) { it.uniqueId }
+                val saved = preferencesRepository.get(sourceName, packageName)
                 if (saved != null) {
-                    val byName = src.patches.associateBy { it.name }
+                    val byName = patches.associateBy { it.name }
                     val savedEnabled = saved.patches
-                        .filter { (_, entry) -> entry.enabled }
+                        .filter { [_, entry] -> entry.enabled }
                         .keys
                         .mapNotNull { byName[it]?.uniqueId }
                         .toSet()
 
-                    val seen = seenPatchesRepository.get(packageName, src.sourceName)
+                    val seen = seenPatchesRepository.get(packageName, sourceName)
                         ?: saved.patches.keys
                     val freshDefaults = newlyAddedDefaultIds(
-                        patches = src.patches,
+                        patches = patches,
                         knownNames = seen,
                         installerType = installerType,
                     )
                     val combined = savedEnabled + freshDefaults
 
-                    for ((patchName, entry) in saved.patches) {
-                        for ((optKey, jsonValue) in entry.options) {
+                    for ([patchName, entry] in saved.patches) {
+                        for ([optKey, jsonValue] in entry.options) {
                             val optValue = optionValueFromJson(jsonValue)
                             if (optKey.equals("customIcon", ignoreCase = true) &&
                                 (optValue.isBlank() || !File(optValue).exists())
@@ -537,11 +539,11 @@ class BatchPlanResolver(
                     }
 
                     if (bundleIncompatible) {
-                        defaultIds
+                        combined.intersect(universalIds)
                     } else {
                         anySavedOrManual = true
                         if (apkVersion.isNotBlank()) {
-                            val compatibleIds = src.patches
+                            val compatibleIds = patches
                                 .filter { it.isUniversal || it.isCompatibleWith(packageName, apkVersion) }
                                 .mapTo(mutableSetOf()) { it.uniqueId }
                             combined.intersect(compatibleIds)
@@ -550,32 +552,34 @@ class BatchPlanResolver(
                         }
                     }
                 } else {
-                    val historySeed = historyRecord?.patchSelectionByBundle?.get(src.sourceName)
+                    val historySeed = historyRecord?.patchSelectionByBundle?.get(sourceName)
                     if (!historySeed.isNullOrEmpty() && !bundleIncompatible) {
                         anySavedOrManual = true
-                        val validIds = src.patches.mapTo(mutableSetOf()) { it.uniqueId }
-                        historyRecord.patchOptionValues.forEach { (k, v) ->
+                        val validIds = patches.mapTo(mutableSetOf()) { it.uniqueId }
+                        historyRecord.patchOptionValues.forEach { [k, v] ->
                             val isCustomIcon = k.endsWith(".customIcon", ignoreCase = true)
                             if (!isCustomIcon || (v.isNotBlank() && File(v).exists())) {
                                 optionValues.putIfAbsent(k, v)
                             }
                         }
                         historySeed.intersect(validIds)
+                    } else if (!historySeed.isNullOrEmpty()) {
+                        historySeed.intersect(universalIds)
                     } else {
                         defaultIds
                     }
                 }
             }
 
-            selectedByBundle[src.sourceName] = applyLockStates(
-                patches = src.patches,
+            selectedByBundle[sourceName] = applyLockStates(
+                patches = patches,
                 selectedIds = candidateIds,
                 installerType = installerType,
                 enforceRequired = isSimpleMode,
             )
         }
 
-        val (enabledNames, disabledNames) = flattenNames(scopedSources, selectedByBundle)
+        val [enabledNames, disabledNames] = flattenNames(scopedSources, selectedByBundle)
         return ResolvedSelection(
             selectedByBundle = selectedByBundle,
             enabledPatchNames = enabledNames,
@@ -590,17 +594,17 @@ class BatchPlanResolver(
         scopedSources: List<ResolvedAppSource>,
         installerType: InstallerType,
     ): ResolvedSelection {
-        val selectedByBundle = scopedSources.associate { src ->
-            val current = preserved.selectedByBundle[src.sourceName].orEmpty()
-            val validIds = src.patches.mapTo(mutableSetOf()) { it.uniqueId }
+        val selectedByBundle = scopedSources.associate { (val sourceName, val patches) ->
+            val current = preserved.selectedByBundle[sourceName].orEmpty()
+            val validIds = patches.mapTo(mutableSetOf()) { it.uniqueId }
             val filtered = applyLockStates(
-                patches = src.patches,
+                patches = patches,
                 selectedIds = current.intersect(validIds),
                 installerType = installerType,
             )
-            src.sourceName to filtered
+            sourceName to filtered
         }
-        val (enabledNames, disabledNames) = flattenNames(scopedSources, selectedByBundle)
+        val [enabledNames, disabledNames] = flattenNames(scopedSources, selectedByBundle)
         return ResolvedSelection(
             selectedByBundle = selectedByBundle,
             enabledPatchNames = enabledNames,
@@ -634,9 +638,9 @@ class BatchPlanResolver(
     ): Pair<Set<String>, Set<String>> {
         val enabled = linkedSetOf<String>()
         val allNames = linkedSetOf<String>()
-        for (src in scopedSources) {
-            val selected = selectedByBundle[src.sourceName].orEmpty()
-            for (patch in src.patches) {
+        for ((val sourceName, val patches) in scopedSources) {
+            val selected = selectedByBundle[sourceName].orEmpty()
+            for (patch in patches) {
                 allNames.add(patch.name)
                 if (patch.uniqueId in selected) {
                     enabled.add(patch.name)

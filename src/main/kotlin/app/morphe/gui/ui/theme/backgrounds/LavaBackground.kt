@@ -76,7 +76,7 @@ fun LavaBackground(
     val waxAlpha = if (isDarkTheme) 0.14f else 0.11f
 
     val coroutineScope = rememberCoroutineScope()
-    val parallaxState = LocalParallaxState.current
+    (val tiltXState = tiltX, val tiltYState = tiltY) = LocalParallaxState.current
     val time = rememberAnimatedTime(speedMultiplier)
 
     // Thermal surge progress on completion.
@@ -100,8 +100,8 @@ fun LavaBackground(
     val blobs = remember { LavaBlobs() }
 
     Canvas(modifier = modifier.fillMaxSize()) {
-        val tiltX = if (enableParallax) parallaxState.tiltX.value else 0f
-        val tiltY = if (enableParallax) parallaxState.tiltY.value else 0f
+        val tiltX = if (enableParallax) tiltXState.value else 0f
+        val tiltY = if (enableParallax) tiltYState.value else 0f
 
         blobs.update(
             t = time.value,

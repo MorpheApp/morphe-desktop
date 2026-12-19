@@ -57,7 +57,7 @@ internal fun AccentSwatch(
     onDelete: (() -> Unit)? = null,
     content: @Composable () -> Unit = {},
 ) {
-    val shapes = MorpheTheme.shapes
+    (val smallDp, val mediumDp) = MorpheTheme.shapes
     val isSharp = MorpheTheme.corners.isSharp
     val hoverInteraction = remember { MutableInteractionSource() }
     val isHovered by hoverInteraction.collectIsHoveredAsState()
@@ -68,9 +68,9 @@ internal fun AccentSwatch(
     )
 
     val targetCornerRadius = when {
-        isSharp -> shapes.smallDp
+        isSharp -> smallDp
         selected -> 21.dp
-        else -> shapes.mediumDp
+        else -> mediumDp
     }.let { if (!isSharp && isPressed) it * 0.5f else it }
 
     val cornerRadius by animateDpAsState(

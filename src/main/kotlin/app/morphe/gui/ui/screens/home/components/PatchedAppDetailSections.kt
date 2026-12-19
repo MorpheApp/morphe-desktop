@@ -42,7 +42,6 @@ import app.morphe.engine.apk.BundleFormats
 import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.engine.model.SupportedApp
 import app.morphe.engine.util.DownloadUrlResolver.openUrlAndFollowRedirects
-import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.ui.components.FormFactorBadge
 import app.morphe.gui.ui.components.MorpheAppAvatar
 import app.morphe.gui.ui.components.MorpheAvatarSize
@@ -63,6 +62,7 @@ import app.morphe.gui.ui.screens.home.PatchedAppState
 import app.morphe.gui.ui.screens.home.RecallUpdateInfo
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineBorder
+import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.util.LocalPatchSourceHeader
 import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.morphe_desktop.generated.resources.*
@@ -90,7 +90,7 @@ internal fun IdentityBand(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             MorpheAppAvatar(
-                name = record.displayName,
+                name = record.installedAppName,
                 size = MorpheAvatarSize.ROW,
                 onGradient = false,
                 icon = rememberPatchedAppIcon(record, deviceInfo),
@@ -102,7 +102,7 @@ internal fun IdentityBand(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Text(
-                        text = record.displayName,
+                        text = record.installedAppName,
                         style = MorpheTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
@@ -153,7 +153,7 @@ internal fun ApkSourceSection(
     downloadError: String?,
     onApkSelected: (String) -> Unit,
 ) {
-    val accents = MorpheTheme.colors
+    (val primary, val warning) = MorpheTheme.colors
     val uriHandler = LocalUriHandler.current
     val recordedExists = remember(recordedApkPath) { File(recordedApkPath).exists() }
     val scope = rememberCoroutineScope()
@@ -189,11 +189,11 @@ internal fun ApkSourceSection(
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
         )
     } else if (missing.isNotEmpty()) {
-        val chosen = missing.joinToString(", ") { (name, tag) -> "$name v${tag.removePrefix("v")}" }
+        val chosen = missing.joinToString(", ") { [name, tag] -> "$name v${tag.removePrefix("v")}" }
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
                 text = buildAnnotatedString {
-                    withStyle(SpanStyle(color = accents.warning, fontWeight = FontWeight.Bold)) {
+                    withStyle(SpanStyle(color = warning, fontWeight = FontWeight.Bold)) {
                         append("⚠  ")
                     }
                     withStyle(SpanStyle(color = muted)) {
@@ -206,7 +206,7 @@ internal fun ApkSourceSection(
                 text = if (downloadProgress != null) stringResource(Res.string.home_detail_downloading_percent, (downloadProgress * 100).toInt())
                 else pluralStringResource(Res.plurals.home_detail_download_bundles, missing.size, missing.size),
                 icon = MorpheIcons.Download,
-                accent = accents.primary,
+                accent = primary,
                 progress = downloadProgress,
                 onClick = if (downloadProgress != null) ({}) else onDownloadMissing,
             )
@@ -221,7 +221,7 @@ internal fun ApkSourceSection(
     } else if (versionUnsupported) {
         Text(
             text = buildAnnotatedString {
-                withStyle(SpanStyle(color = accents.warning, fontWeight = FontWeight.Bold)) {
+                withStyle(SpanStyle(color = warning, fontWeight = FontWeight.Bold)) {
                     append("⚠  ")
                 }
                 withStyle(SpanStyle(color = muted)) {
@@ -241,7 +241,7 @@ internal fun ApkSourceSection(
     if (app != null) {
         VersionChipGroup(
             label = stringResource(Res.string.version_label_stable),
-            color = accents.primary,
+            color = primary,
             versions = app.supportedVersions,
             packageName = app.packageName,
             onOpenUrl = uriHandler::openUri,
@@ -250,7 +250,7 @@ internal fun ApkSourceSection(
         )
         VersionChipGroup(
             label = stringResource(Res.string.version_label_experimental),
-            color = accents.warning,
+            color = warning,
             versions = app.experimentalVersions,
             packageName = app.packageName,
             onOpenUrl = uriHandler::openUri,
@@ -324,7 +324,7 @@ internal fun PatchSourceSection(
     onChoose: (BundleChoice?) -> Unit,
     onSetEnabled: (Boolean) -> Unit,
 ) {
-    val accents = MorpheTheme.colors
+    (val primary, val warning) = MorpheTheme.colors
     val uriHandler = LocalUriHandler.current
     val dim = if (enabled) 1f else 0.38f
     var expanded by remember(sourceName) { mutableStateOf(false) }
@@ -357,7 +357,7 @@ internal fun PatchSourceSection(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.fillMaxWidth(),
         ) {
-            if (enabled) MorpheChevron(expanded = expanded, tint = accents.primary.copy(alpha = 0.7f))
+            if (enabled) MorpheChevron(expanded = expanded, tint = primary.copy(alpha = 0.7f))
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -384,14 +384,14 @@ internal fun PatchSourceSection(
                         Text(
                             text = using?.let { "v${it.removePrefix("v")}" } ?: stringResource(Res.string.home_detail_latest_available),
                             style = MorpheTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                            color = accents.primary,
+                            color = primary,
                         )
                         if (choice != null) {
                             MorpheChoiceChip(
                                 text = stringResource(Res.string.home_detail_pinned_badge),
                                 active = true,
                                 icon = MorpheIcons.Clear,
-                                accent = accents.warning,
+                                accent = warning,
                                 dense = true,
                                 onClick = { onChoose(null) },
                             )
@@ -403,7 +403,7 @@ internal fun PatchSourceSection(
             MorpheSwitch(
                 checked = enabled,
                 onCheckedChange = onSetEnabled,
-                accentColor = accents.primary,
+                accentColor = primary,
             )
         }
 
@@ -423,9 +423,9 @@ internal fun PatchSourceSection(
                     )
                     else -> {
                         listOf(
-                            Triple(stringResource(Res.string.version_label_stable), accents.primary, false),
-                            Triple(stringResource(Res.string.version_label_prerelease), accents.warning, true),
-                        ).forEach { (label, color, isDev) ->
+                            Triple(stringResource(Res.string.version_label_stable), primary, false),
+                            Triple(stringResource(Res.string.version_label_prerelease), warning, true),
+                        ).forEach { [label, color, isDev] ->
                             val group = availableVersions.filter { it.isDev == isDev }
                             if (group.isEmpty()) return@forEach
                             SectionLabel(text = label, color = color)

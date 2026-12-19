@@ -28,6 +28,14 @@
         <item quantity="one">%1$d փաթեթ</item>
         <item quantity="other">%1$d փաթեթներ</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d խնդիրը ուշադրություն է պահանջում</item>
+        <item quantity="other">%1$d խնդիրներ ուշադրություն են պահանջում</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d կարգավորում համապատասխանում է "%2$s"-ին</item>
+        <item quantity="other">%1$d կարգավորումներ համապատասխանում են "%2$s"-ին</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d քարտը փոխարինում է սրան</item>
         <item quantity="other">%1$d քարտերը փոխարինում են սրան</item>
@@ -39,6 +47,10 @@
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="one">%1$d միջուկ</item>
         <item quantity="other">%1$d միջուկ</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d նախազգուշացում</item>
+        <item quantity="other">%1$d նախազգուշացում</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d փոփոխություն</item>
@@ -63,10 +75,6 @@
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d ֆայլ)</item>
         <item quantity="other">%1$s (%2$d ֆայլ)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Ընդամենը՝ %1$s (%2$d ֆայլ)</item>
-        <item quantity="other">Ընդամենը՝ %1$s (%2$d ֆայլ)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d թողարկում ավելի նոր է, քան</item>
@@ -99,6 +107,27 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d ընտրված է</item>
         <item quantity="other">%1$d ընտրված է</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d սարք</item>
+        <item quantity="other">%1$d սարք</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s-ը **%3$d սարքից %2$d-րդի վրա է:**</item>
+        <item quantity="other">%1$s-ը **%3$d սարքից %2$d-րդի վրա է:**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Պատրաստ է տեղադրման ձեր սարքի վրա</item>
+        <item quantity="other">Պատրաստ է տեղադրման ձեր սարքերի վրա</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Պատրաստ է տեղադրման ձեր սարքի վրա: %2$s-ի %1$s-ը կթարմացվի տեղում և կպահպանի հավելվածի տվյալները</item>
+        <item quantity="other">Պատրաստ է տեղադրման ձեր սարքերի վրա: %2$s-ի %1$s-ը կթարմացվի տեղում և կպահպանի հավելվածի տվյալները</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Տեղադրվում է %1$s-ում: Պահեք սարքը միացված</item>
+        <item quantity="other">Տեղադրվում է %1$s-ում: Պահեք սարքերը միացված</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

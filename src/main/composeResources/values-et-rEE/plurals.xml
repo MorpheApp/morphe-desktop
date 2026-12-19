@@ -28,6 +28,14 @@
         <item quantity="one">%1$d paik</item>
         <item quantity="other">%1$d paika</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d probleem vajab tähelepanu</item>
+        <item quantity="other">%1$d probleemi vajab tähelepanu</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d seadevastab sõnale "%2$s"</item>
+        <item quantity="other">%1$d seadet vastavad sõnale "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d kaart alistab selle</item>
         <item quantity="other">%1$d kaarti alistavad selle</item>
@@ -39,6 +47,10 @@
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="one">%1$d tuum</item>
         <item quantity="other">%1$d tuuma</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d hoiatus</item>
+        <item quantity="other">%1$d hoiatust</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d muudatus</item>
@@ -63,10 +75,6 @@
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d fail)</item>
         <item quantity="other">%1$s (%2$d faili)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Kokku: %1$s (%2$d fail)</item>
-        <item quantity="other">Kokku: %1$s (%2$d faili)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d versioon uuem kui</item>
@@ -99,6 +107,27 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d valitud</item>
         <item quantity="other">%1$d valitud</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d seade</item>
+        <item quantity="other">%1$d seadet</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s on **seadmel %2$d %3$d seadme hulgast.**</item>
+        <item quantity="other">%1$s on **seadmel %2$d %3$d seadme hulgast.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Valmis installimiseks teie seadmel</item>
+        <item quantity="other">Valmis installimiseks teie seadmetele</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Valmis installimiseks teie seadmesse. %1$s seadmes %2$s uuendatakse kohapeal ja rakenduse andmed säilivad</item>
+        <item quantity="other">Valmis installimiseks teie seadmetesse. %1$s seadmes %2$s uuendatakse kohapeal ja rakenduse andmed säilivad</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Installitakse seadmesse %1$s. Hoidke seade ühendatudna</item>
+        <item quantity="other">Installitakse seadmetesse %1$s. Hoidke seadmed ühendatudna</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

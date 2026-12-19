@@ -141,8 +141,8 @@ class PeopleRepository(
 
     /** @return The translated summaries, without anyone the file has no lines for. Null if they could not be decoded. */
     internal fun decodeSummaries(body: String): Summaries? = try {
-        json.decodeFromString<Summaries>(body).mapValues { (_, byLogin) ->
-            byLogin.mapValues { (_, lines) -> lines.cleaned() }.filterValues { it.isNotEmpty() }
+        json.decodeFromString<Summaries>(body).mapValues { [_, byLogin] ->
+            byLogin.mapValues { [_, lines] -> lines.cleaned() }.filterValues { it.isNotEmpty() }
         }
     } catch (e: Exception) {
         Logger.warn("Failed to decode summaries", e)
@@ -179,9 +179,9 @@ class PeopleRepository(
 
         /** @return These people, with the summaries [summaries] translates in place of the English ones. */
         internal fun withSummaries(summaries: Summaries): People = copy(
-            contributorDetails = contributorDetails.mapValues { (period, byLogin) ->
+            contributorDetails = contributorDetails.mapValues { [period, byLogin] ->
                 val translated = summaries[period].orEmpty()
-                byLogin.mapValues { (login, contribution) ->
+                byLogin.mapValues { [login, contribution] ->
                     contribution.copy(summary = translated[login] ?: contribution.summary.cleaned())
                 }
             },

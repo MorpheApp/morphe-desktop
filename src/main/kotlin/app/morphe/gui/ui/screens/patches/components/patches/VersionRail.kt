@@ -76,9 +76,9 @@ import app.morphe.gui.ui.screens.home.components.humanSize
 import app.morphe.gui.ui.screens.home.components.relativeOrShortDate
 import app.morphe.gui.ui.screens.patches.PatchesUiState
 import app.morphe.gui.ui.theme.MorpheTheme
-import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.cardFill
 import app.morphe.gui.ui.theme.contrastingForeground
+import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 
@@ -369,13 +369,13 @@ private fun RailSlot(mark: RailMark, pathColor: Color) {
 
 @Composable
 private fun RailNodeMark(node: RailNode, pathColor: Color) {
-    val colors = MorpheTheme.colors
+    (val primary, val secondary) = MorpheTheme.colors
     when (node) {
         RailNode.NONE -> Unit
         RailNode.DOT -> Box(Modifier.requiredSize(NodeDotSize).background(MaterialTheme.colorScheme.outline, CircleShape))
         RailNode.PATH -> Box(Modifier.requiredSize(NodeDotSize).background(pathColor, CircleShape))
-        RailNode.IN_USE -> HaloNode(colors.secondary, NodeSize)
-        RailNode.SELECTED -> HaloNode(colors.primary, NodeSize)
+        RailNode.IN_USE -> HaloNode(secondary, NodeSize)
+        RailNode.SELECTED -> HaloNode(primary, NodeSize)
         RailNode.UPGRADE, RailNode.DOWNGRADE -> HaloNode(pathColor, ArrowNodeSize) {
             Icon(
                 if (node == RailNode.UPGRADE) MorpheIcons.ArrowUpward else MorpheIcons.ArrowDownward,
@@ -417,13 +417,13 @@ private fun VersionRow(
     modeIcon: ImageVector,
     onClick: () -> Unit,
 ) {
-    val colors = MorpheTheme.colors
-    val alphas = MorpheTheme.alphas
+    (val primary, val secondary) = MorpheTheme.colors
+    (val active, val hoverAlpha = hover) = MorpheTheme.alphas
     val scheme = MaterialTheme.colorScheme
     val hover = remember { MutableInteractionSource() }
     val hovered by hover.collectIsHoveredAsState()
     val isInUse = mode != null
-    val accent = if (isInUse) colors.secondary else colors.primary
+    val accent = if (isInUse) secondary else primary
     val fill = when {
         isInUse -> {
             val start = when {
@@ -436,10 +436,10 @@ private fun VersionRow(
                 hovered -> IN_USE_HOVER_END
                 else -> IN_USE_FILL_END
             }
-            Brush.horizontalGradient(listOf(colors.secondary.copy(alpha = start), colors.secondary.copy(alpha = end)))
+            Brush.horizontalGradient(listOf(secondary.copy(alpha = start), secondary.copy(alpha = end)))
         }
-        isSelected -> SolidColor(colors.primary.copy(alpha = alphas.active))
-        hovered -> SolidColor(scheme.onSurface.copy(alpha = alphas.hover))
+        isSelected -> SolidColor(primary.copy(alpha = active))
+        hovered -> SolidColor(scheme.onSurface.copy(alpha = hoverAlpha))
         else -> SolidColor(Color.Transparent)
     }
     Row(
@@ -493,13 +493,13 @@ private fun VersionRow(
                     Icon(
                         modeIcon,
                         contentDescription = null,
-                        tint = colors.secondary,
+                        tint = secondary,
                         modifier = Modifier.size(MorpheTheme.dimens.iconSmall),
                     )
                     Text(
                         text = mode,
                         style = MorpheTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                        color = colors.secondary,
+                        color = secondary,
                     )
                 }
             }
@@ -558,7 +558,7 @@ internal fun DownloadedMark(size: Dp = MorpheTheme.dimens.iconStandard) {
 private fun railEntries(shown: List<Release>, all: List<Release>, inUseTag: String?): List<RailEntry> {
     val inUseIndex = all.indexOfFirst { it.tagName == inUseTag }
     if (inUseIndex < 0) return shown.map(RailEntry::Version)
-    val position = all.withIndex().associate { (index, release) -> release.tagName to index }
+    val position = all.withIndex().associate { [index, release] -> release.tagName to index }
     val grouped = shown.groupBy { release ->
         val index = position[release.tagName] ?: inUseIndex
         when {

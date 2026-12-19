@@ -28,6 +28,14 @@
         <item quantity="one">i-patch %1$d</item>
         <item quantity="other">ama-patch %1$d</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">Inkinga eyodwa (%1$d) idinga ukunakekelwa</item>
+        <item quantity="other">Izinkinga ezi-%1$d zidinga ukunakekelwa</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">Isetingu esisodwa (%1$d) sihambisana ne"%2$s"</item>
+        <item quantity="other">Izetingu ezi-%1$d zahambisana ne"%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">ikhadi %1$d lidlula lokhu</item>
         <item quantity="other">amakhadi %1$d adlula lokhu</item>
@@ -39,6 +47,10 @@
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="one">i-core %1$d</item>
         <item quantity="other">%1$d cores</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">Isixwayiso esisodwa (%1$d)</item>
+        <item quantity="other">Izixwayiso ezi-%1$d</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">ushintsho olulodwa (%1$d)</item>
@@ -63,10 +75,6 @@
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d ifayili)</item>
         <item quantity="other">%1$s (%2$d amafayili)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Isihloko: %1$s (%2$d ifayili)</item>
-        <item quantity="other">Isihloko: %1$s (%2$d amafayili)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d ukukhishwa okusha kunalokhu</item>
@@ -99,6 +107,27 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d ukhethiwe</item>
         <item quantity="other">%1$d ukhethiwe</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">ithupha %1$d</item>
+        <item quantity="other">amathupha %1$d</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s **kuthupha %2$d kwama-%3$d.**</item>
+        <item quantity="other">%1$s **kuma-device %2$d kwama-%3$d.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Kulungele ukufakwa kuthupha lwakho</item>
+        <item quantity="other">Kulungele ukufakwa kumathupha akho</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Kulungele ukufakwa kuthupha lwakho. %1$s ku-%2$s izovuselelwa futhi igcine idatha yohlelo</item>
+        <item quantity="other">Kulungile ukufakwa kumadivayisi akho. %1$s ku %2$s izovuselelwa futhi igcine idatha yohlelo</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Kufakwa ku %1$s. Gcina idivayisi ixhumekile</item>
+        <item quantity="other">Kufakwa ku %1$s. Gcina amadivayisi axhumekile</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
