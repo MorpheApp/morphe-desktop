@@ -88,6 +88,7 @@ internal class VersionDetailActions(
     val onAutoUpdateChange: (Boolean) -> Unit,
     val onDownload: () -> Unit,
     val onDelete: () -> Unit,
+    val onExport: () -> Unit,
     val onShowInFolder: () -> Unit,
     val onOpenReleasePage: (() -> Unit)?,
 )
@@ -175,7 +176,11 @@ internal fun VersionDetail(
                                 )
                                 if (downloadingThis && downloadedBytes != null && totalBytes != null) {
                                     Text(
-                                        text = "${humanSize(downloadedBytes)} / ${humanSize(totalBytes)}",
+                                        text = stringResource(
+                                            Res.string.update_banner_progress_size,
+                                            humanSize(downloadedBytes),
+                                            humanSize(totalBytes),
+                                        ),
                                         style = MorpheTheme.typography.labelSmall,
                                         color = MorpheTheme.colors.primary,
                                     )
@@ -346,6 +351,9 @@ private fun HeroActions(
                     close(); actions.onDownload()
                 }
             } else {
+                MorpheMenuItem(MorpheIcons.Download, stringResource(Res.string.patches_export_options_title)) {
+                    close(); actions.onExport()
+                }
                 MorpheMenuItem(MorpheIcons.FolderOpen, stringResource(Res.string.source_card_show_in_folder)) {
                     close(); actions.onShowInFolder()
                 }

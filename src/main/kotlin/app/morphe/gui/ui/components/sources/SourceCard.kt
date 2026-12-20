@@ -428,7 +428,8 @@ private fun Facts(
     val fingerprint = model.signingKeyFingerprint?.takeIf { it.isNotBlank() }
     Column(Modifier.padding(start = CardPadding, end = CardPadding, top = 16.dp)) {
         Divider()
-        Row(Modifier.padding(top = 6.dp).offset(x = -FactInset).height(IntrinsicSize.Min)) {
+        Row(modifier = Modifier.fillMaxWidth().padding(top = 6.dp).offset(x = -FactInset).height(IntrinsicSize.Min),
+        ) {
             Fact(
                 label = stringResource(Res.string.source_card_patches),
                 onClick = onOpenPatches?.takeIf { details != null },
@@ -444,6 +445,7 @@ private fun Facts(
             }
             Fact(
                 label = stringResource(Res.string.source_card_version),
+                modifier = Modifier.weight(1f, fill = false),
                 onClick = onOpenVersions?.takeIf { details != null && model.source.type != PatchSourceType.LOCAL },
                 tip = stringResource(Res.string.source_card_browse_versions_tip),
                 tipEnabled = badgeHoveredCount == 0,
@@ -659,13 +661,15 @@ private fun Fact(
 private val LocalFactTint = compositionLocalOf { Color.Unspecified }
 
 @Composable
-private fun FactValue(text: String) {
+private fun RowScope.FactValue(text: String) {
     val tint = LocalFactTint.current.takeIf { it != Color.Unspecified } ?: MaterialTheme.colorScheme.onSurface
     Text(
         text,
         style = MorpheTheme.typography.bodyMedium.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium),
         color = tint,
         maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.weight(1f, fill = false),
     )
 }
 
@@ -1075,7 +1079,13 @@ private fun SourceMenuButton(model: SourceCardModel, actions: SourceCardActions,
 
 @Composable
 private fun Label(text: String) {
-    Text(text, style = MorpheTheme.typography.labelSmall.copy(fontSize = 11.sp), color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f))
+    Text(
+        text,
+        style = MorpheTheme.typography.labelSmall.copy(fontSize = 11.sp),
+        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
 }
 
 @Composable

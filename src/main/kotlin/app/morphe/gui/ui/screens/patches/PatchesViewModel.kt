@@ -53,6 +53,7 @@ class PatchesViewModel(
 
     private var pendingOwnSourceUpdates = 0
     private var activeSource: PatchSource? = null
+    private val loadContentsJobs = mutableMapOf<String, kotlinx.coroutines.Job>()
 
     init {
         loadReleases()
@@ -136,7 +137,7 @@ class PatchesViewModel(
                             selectedRelease = localRelease,
                             inUseTag = localTag,
                             downloadedPatchFile = resolvedFile,
-                            cachedReleaseVersions = emptySet(),
+                            cachedReleaseVersions = setOf(localTag),
                             contents = emptyMap(),
                             error = e.message ?: getString(Res.string.home_patch_file_corrupted),
                         )
@@ -346,27 +347,36 @@ class PatchesViewModel(
         val release = state.allReleases.find { it.tagName == tag } ?: return
         val file = PatchCache.getCachedFile(patchRepository.repoPath, release) ?: return
         _uiState.update { it.copy(loadingContents = it.loadingContents + tag) }
-        viewModelScope.launch {
-            val contents = try {
-                withContext(Dispatchers.IO) {
-                    val patches = SupportedAppCatalog.loadPatches(file)
-                    BundleContents(
-                        patches = patches.sortedBy { it.name.lowercase() },
-                        apps = SupportedAppCatalog.extractSupportedAppsFromMetadata(patches)
-                            .sortedBy { it.displayName.lowercase() },
-                    )
+        loadContentsJobs[tag]?.cancel()
+        loadContentsJobs[tag] = viewModelScope.launch {
+            try {
+                val contents = try {
+                    withContext(Dispatchers.IO) {
+                        val patches = SupportedAppCatalog.loadPatches(file)
+                        BundleContents(
+                            patches = patches.sortedBy { it.name.lowercase() },
+                            apps = SupportedAppCatalog.extractSupportedAppsFromMetadata(patches)
+                                .sortedBy { it.displayName.lowercase() },
+                        )
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Logger.error("Failed to read patches of $tag", e)
+                    null
                 }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Logger.error("Failed to read patches of $tag", e)
-                null
-            }
-            _uiState.update {
-                it.copy(
-                    loadingContents = it.loadingContents - tag,
-                    contents = if (contents != null) it.contents + (tag to contents) else it.contents,
-                )
+                _uiState.update {
+                    if (tag !in it.cachedReleaseVersions) {
+                        it.copy(loadingContents = it.loadingContents - tag)
+                    } else {
+                        it.copy(
+                            loadingContents = it.loadingContents - tag,
+                            contents = if (contents != null) it.contents + (tag to contents) else it.contents,
+                        )
+                    }
+                }
+            } finally {
+                loadContentsJobs.remove(tag)
             }
         }
     }
@@ -387,14 +397,27 @@ class PatchesViewModel(
         val release = state.selectedRelease ?: return
         if (release.tagName == state.inUseTag || state.isLocalSource) return
         val file = PatchCache.getCachedFile(patchRepository.repoPath, release) ?: return
+        val tag = release.tagName
+        loadContentsJobs.remove(tag)?.cancel()
         viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                runCatching { file.delete() }
+            val deleted = withContext(Dispatchers.IO) {
+                runCatching { !file.exists() || file.delete() }.getOrDefault(false)
+            }
+            if (!deleted) {
+                Logger.error("Failed to delete cached patches: ${file.absolutePath}")
+                _uiState.update {
+                    it.copy(
+                        loadingContents = it.loadingContents - tag,
+                        error = "Failed to delete ${file.name}",
+                    )
+                }
+                return@launch
             }
             _uiState.update {
                 it.copy(
-                    cachedReleaseVersions = it.cachedReleaseVersions - release.tagName,
-                    contents = it.contents - release.tagName,
+                    loadingContents = it.loadingContents - tag,
+                    cachedReleaseVersions = it.cachedReleaseVersions - tag,
+                    contents = it.contents - tag,
                     downloadedPatchFile = if (it.downloadedPatchFile == file) null else it.downloadedPatchFile,
                 )
             }

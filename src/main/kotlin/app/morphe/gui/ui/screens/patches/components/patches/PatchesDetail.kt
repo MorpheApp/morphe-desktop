@@ -94,6 +94,7 @@ internal fun PatchesDetail(
     onDownload: () -> Unit,
     onDelete: () -> Unit,
     onExportOptions: () -> Unit,
+    onShowInFolder: () -> Unit,
     showVersionRail: Boolean = false,
     onToggleVersionRail: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
@@ -169,6 +170,10 @@ internal fun PatchesDetail(
                             MorpheMenuItem(MorpheIcons.Download, stringResource(Res.string.patches_export_options_title)) {
                                 close()
                                 onExportOptions()
+                            }
+                            MorpheMenuItem(MorpheIcons.FolderOpen, stringResource(Res.string.source_card_show_in_folder)) {
+                                close()
+                                onShowInFolder()
                             }
                         }
                     }
@@ -387,7 +392,7 @@ private fun PatchesAppsSection(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            !isCached -> {
+            !isCached && !state.isLocalSource -> {
                 val downloadingThis = state.downloadingTag == release.tagName
                 val totalBytes = release.patchAssetSize()
                 val rawProgress = if (downloadingThis) state.downloadProgress.coerceIn(0f, 1f) else 0f
@@ -435,7 +440,11 @@ private fun PatchesAppsSection(
                                 )
                                 if (downloadingThis && downloadedBytes != null && totalBytes != null) {
                                     Text(
-                                        text = "${humanSize(downloadedBytes)} / ${humanSize(totalBytes)}",
+                                        text = stringResource(
+                                            Res.string.update_banner_progress_size,
+                                            humanSize(downloadedBytes),
+                                            humanSize(totalBytes),
+                                        ),
                                         style = MorpheTheme.typography.labelSmall,
                                         color = MorpheTheme.colors.primary,
                                     )

@@ -660,7 +660,6 @@
     <string name="source_card_more_description">More actions</string>
     <string name="source_card_report_issue">Report an issue</string>
     <string name="source_card_priority">Priority %1$d</string>
-    <string name="source_card_open_link">Open %1$s in browser</string>
     <string name="source_card_enable_description">Enable %1$s</string>
     <string name="versions_search_hint">Search versions</string>
     <string name="versions_in_use">In use</string>

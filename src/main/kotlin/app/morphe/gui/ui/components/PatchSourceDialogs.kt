@@ -329,9 +329,7 @@ internal fun PatchSourceDialog(
                 duplicate = duplicate != null,
                 readOnly = builtIn,
                 developerOptions = developerOptions,
-                dropHover = dropHover,
-                preRelease = preRelease,
-                modifier = Modifier.dragAndDropTarget(shouldStartDragAndDrop = { !builtIn }, target = dropTarget),
+                 preRelease = preRelease,
                 onInput = {
                     input = it
                     filePath = null
@@ -367,7 +365,7 @@ internal fun PatchSourceDialog(
             )
         }
 
-        when {
+         when {
             duplicate != null -> DuplicateCard(duplicate, others.size + if (isEdit) 1 else 0, sourceVersions[duplicate.source.id])
             candidate != null -> PreviewCard(
                 candidate = candidate,
@@ -382,7 +380,11 @@ internal fun PatchSourceDialog(
                 local = local,
                 isNew = !isEdit,
             )
-            else -> GhostCard(position)
+            else -> GhostCard(
+                position = position,
+                dropHover = dropHover,
+                modifier = Modifier.dragAndDropTarget(shouldStartDragAndDrop = { !builtIn }, target = dropTarget),
+            )
         }
 
         if (duplicate != null) {
@@ -595,9 +597,7 @@ private fun SourceField(
     duplicate: Boolean,
     readOnly: Boolean,
     developerOptions: Boolean,
-    dropHover: Boolean,
     preRelease: Boolean,
-    modifier: Modifier,
     onInput: (String) -> Unit,
     onClear: () -> Unit,
     onPaste: () -> Unit,
@@ -624,7 +624,6 @@ private fun SourceField(
     }
     val border by animateColorAsState(
         when {
-            dropHover -> primary
             duplicate -> warning.copy(alpha = 0.7f)
             invalid -> danger.copy(alpha = 0.7f)
             focused -> primary
@@ -640,12 +639,12 @@ private fun SourceField(
         }
     }
     Row(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxWidth()
             .height(42.dp)
             .clip(shape)
-            .background(if (dropHover) primary.copy(alpha = 0.06f) else scheme.surfaceContainerLowest)
-            .border(if (focused || dropHover) 1.5.dp else 1.dp, border, shape)
+            .background(scheme.surfaceContainerLowest)
+            .border(if (focused) 1.5.dp else 1.dp, border, shape)
             .padding(start = 6.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1079,20 +1078,22 @@ private fun Color.compositeOverSurface(surface: Color): Color {
 }
 
 @Composable
-private fun GhostCard(position: Int) {
+private fun GhostCard(position: Int, dropHover: Boolean = false, modifier: Modifier = Modifier) {
     val colors = MorpheTheme.colors
     val scheme = MaterialTheme.colorScheme
     val shape = MorpheTheme.shapes.large
-    val dashed = scheme.outlineVariant
+    val dashed = if (dropHover) colors.primary else scheme.outlineVariant
+    val fill by animateColorAsState(if (dropHover) colors.primary.copy(alpha = 0.06f) else Color.Transparent)
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(62.dp)
+            .background(fill, shape)
             .drawBehind {
                 drawOutline(
                     outline = shape.createOutline(size, layoutDirection, this),
                     color = dashed,
-                    style = Stroke(width = 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx()))),
+                    style = Stroke(width = if (dropHover) 1.5.dp.toPx() else 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx()))),
                 )
             }
             .padding(horizontal = 14.dp),

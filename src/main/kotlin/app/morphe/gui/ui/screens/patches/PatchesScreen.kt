@@ -129,6 +129,16 @@ fun PatchesScreenContent(
                 val selectedReleaseUrl = uiState.selectedRelease?.let { (val tagName, val pageUrl) ->
                     sourceUrl?.let { releaseUrl(it, tagName, pageUrl) } ?: pageUrl
                 }
+                val onExportOptions: () -> Unit = {
+                    scope.launch {
+                        val dest = MorpheFilePicker.saveFile(
+                            title = exportTitle,
+                            baseName = "options",
+                            extension = "json",
+                        ) ?: return@launch
+                        viewModel.exportOptionsJson(dest)
+                    }
+                }
                 Row(Modifier.fillMaxSize()) {
                     if (showChangelogOnly) {
                         val actions = VersionDetailActions(
@@ -138,6 +148,7 @@ fun PatchesScreenContent(
                             onAutoUpdateChange = viewModel::setAutoUpdate,
                             onDownload = viewModel::downloadSelected,
                             onDelete = viewModel::deleteSelected,
+                            onExport = onExportOptions,
                             onShowInFolder = viewModel::showInFolder,
                             onOpenReleasePage = selectedReleaseUrl?.let { url ->
                                 { uriHandler.openUri(url) }
@@ -178,16 +189,8 @@ fun PatchesScreenContent(
                             PatchesDetail(
                                 state = uiState,
                                 onUse = viewModel::useSelected,
-                                onExportOptions = {
-                                    scope.launch {
-                                        val dest = MorpheFilePicker.saveFile(
-                                            title = exportTitle,
-                                            baseName = "options",
-                                            extension = "json",
-                                        ) ?: return@launch
-                                        viewModel.exportOptionsJson(dest)
-                                    }
-                                },
+                                onExportOptions = onExportOptions,
+                                onShowInFolder = viewModel::showInFolder,
                                 onDownload = viewModel::downloadSelected,
                                 onDelete = viewModel::deleteSelected,
                                 showVersionRail = showVersionRail,
