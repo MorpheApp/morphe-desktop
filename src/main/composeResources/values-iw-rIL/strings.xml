@@ -791,6 +791,8 @@
     <string name="settings_file_name_token_app">שם האפליקציה</string>
     <string name="settings_file_name_token_version">גרסת אפליקציה</string>
     <string name="settings_file_name_token_package">שם החבילה</string>
+    <string name="settings_file_name_token_version_code">קוד גרסה</string>
+    <string name="settings_file_name_token_time">זמן תיקון</string>
     <string name="settings_signing_subtitle">Keystore המשמש לחתימה של קובצי APK מעובדים</string>
     <string name="settings_signing_keystore_title">מחסן מפתחות</string>
     <string name="settings_about_up_to_date">מעודכן</string>

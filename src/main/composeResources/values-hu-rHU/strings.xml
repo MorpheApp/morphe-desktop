@@ -791,6 +791,8 @@
     <string name="settings_file_name_token_version">Alkalmazásverzió</string>
     <string name="settings_file_name_token_patches">Módosítások verziója</string>
     <string name="settings_file_name_token_package">Csomagnév</string>
+    <string name="settings_file_name_token_version_code">Verziókód</string>
+    <string name="settings_file_name_token_time">Patch ideje</string>
     <string name="settings_signing_subtitle">A módosított APK-k aláírásához használt keystore</string>
     <string name="settings_signing_keystore_title">Kulcskeystore</string>
     <string name="settings_about_up_to_date">Naprakész</string>

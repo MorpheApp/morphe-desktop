@@ -833,7 +833,9 @@
     <string name="settings_file_name_token_patches">Versiyona patchan</string>
     <string name="settings_file_name_token_package">Navê pakêtê</string>
     <string name="settings_file_name_token_arch">Mîmariyên hatiye parastin</string>
+    <string name="settings_file_name_token_version_code">Koda versiyonê</string>
     <string name="settings_file_name_token_date">Dîroka patchê</string>
+    <string name="settings_file_name_token_time">Dema patchê</string>
     <string name="settings_after_install_subtitle">Pêdiviya bi amûreke girêdayî heye</string>
     <string name="settings_signing_subtitle">Keystore ku ji bo îmzekirina APKyên patchwork tê bikaranîn</string>
     <string name="settings_signing_keystore_title">Keystore</string>

@@ -831,7 +831,9 @@
     <string name="settings_file_name_token_patches">Патчтардын версиясы</string>
     <string name="settings_file_name_token_package">Пакеттин аталышы</string>
     <string name="settings_file_name_token_arch">Сакталган архитектуралар</string>
+    <string name="settings_file_name_token_version_code">Версиянын коду</string>
     <string name="settings_file_name_token_date">Патч күнү</string>
+    <string name="settings_file_name_token_time">Патч убактысы</string>
     <string name="settings_after_install_subtitle">Туташтырылган түзүлүш керек</string>
     <string name="settings_signing_subtitle">Патчталган APK-ларды кол коюу үчүн колдонулган Keystore</string>
     <string name="settings_signing_keystore_title">Ачкычтарды сактоочу</string>

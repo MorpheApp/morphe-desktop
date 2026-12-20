@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">إصدار التعديلات</string>
     <string name="settings_file_name_token_package">اسم الحزمة</string>
     <string name="settings_file_name_token_arch">المعماريات التي تم الاحتفاظ بها</string>
+    <string name="settings_file_name_token_version_code">رمز الإصدار</string>
     <string name="settings_file_name_token_date">تاريخ التعديل</string>
+    <string name="settings_file_name_token_time">وقت التعديل</string>
     <string name="settings_after_install_subtitle">يتطلب جهازًا متصلًا</string>
     <string name="settings_signing_subtitle">Keystore المستخدم لتوقيع ملفات APK المعدلة</string>
     <string name="settings_signing_keystore_title">Keystore</string>

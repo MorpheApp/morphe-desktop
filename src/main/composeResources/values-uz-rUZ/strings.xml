@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Patchlar versiyasi</string>
     <string name="settings_file_name_token_package">Paket nomi</string>
     <string name="settings_file_name_token_arch">Saqlangan arxitekturalar</string>
+    <string name="settings_file_name_token_version_code">Versiya kodi</string>
     <string name="settings_file_name_token_date">Patch sanasi</string>
+    <string name="settings_file_name_token_time">Patchlash vaqti</string>
     <string name="settings_after_install_subtitle">Ulangan qurilma kerak</string>
     <string name="settings_signing_subtitle">Patch qilingan APK-larni imzolash uchun foydalaniladigan Keystore</string>
     <string name="settings_signing_keystore_title">Keystore</string>

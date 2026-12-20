@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Պատչերի տարբերակը</string>
     <string name="settings_file_name_token_package">Փաթեթի անվանումը</string>
     <string name="settings_file_name_token_arch">Պահպանված ճարտարապետությունները</string>
+    <string name="settings_file_name_token_version_code">Տարբերակի կոդը</string>
     <string name="settings_file_name_token_date">Պատչի ամսաթիվը</string>
+    <string name="settings_file_name_token_time">Պատչի ժամանակը</string>
     <string name="settings_after_install_subtitle">Անհրաժեշտ է միացված սարք</string>
     <string name="settings_signing_subtitle">Բանալիների պահոց, որն օգտագործվում է փոփոխված APK-ները ստորագրելու համար</string>
     <string name="settings_signing_keystore_title">Բանալիների պահոց</string>

@@ -838,7 +838,9 @@
     <string name="settings_file_name_token_patches">पैच वर्शन</string>
     <string name="settings_file_name_token_package">पैकेज नाम</string>
     <string name="settings_file_name_token_arch">रखे गए आर्किटेक्चर</string>
+    <string name="settings_file_name_token_version_code">वर्शन कोड</string>
     <string name="settings_file_name_token_date">पैच तिथि</string>
+    <string name="settings_file_name_token_time">पैच समय</string>
     <string name="settings_after_install_subtitle">एक जुड़े हुए डिवाइस की आवश्यकता है</string>
     <string name="settings_signing_subtitle">पैच किए गए APK को साइन करने के लिए उपयोग किया गया कीस्टोर</string>
     <string name="settings_signing_keystore_title">कीस्टोर</string>

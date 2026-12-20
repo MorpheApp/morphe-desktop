@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Versió dels patxes</string>
     <string name="settings_file_name_token_package">Nom del paquet</string>
     <string name="settings_file_name_token_arch">Arquitectures conservades</string>
+    <string name="settings_file_name_token_version_code">Codi de versió</string>
     <string name="settings_file_name_token_date">Data del patxe</string>
+    <string name="settings_file_name_token_time">Hora del patxat</string>
     <string name="settings_after_install_subtitle">Necessita un dispositiu connectat</string>
     <string name="settings_signing_subtitle">Keystore utilitzada per signar els APK patxats</string>
     <string name="settings_signing_keystore_title">Keystore</string>

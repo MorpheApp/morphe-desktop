@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Патчуудын хувилбар</string>
     <string name="settings_file_name_token_package">Багцын нэр</string>
     <string name="settings_file_name_token_arch">Хэвээр үлдээсэн архитектурууд</string>
+    <string name="settings_file_name_token_version_code">Хувилбарын код</string>
     <string name="settings_file_name_token_date">Патчлах огноо</string>
+    <string name="settings_file_name_token_time">Патчлах хугацаа</string>
     <string name="settings_after_install_subtitle">Холбогдсон төхөөрөмж шаардлагатай</string>
     <string name="settings_signing_subtitle">Засварласан APK-г гарын үсэг зурах Keystore</string>
     <string name="settings_signing_keystore_title">Кэystore</string>

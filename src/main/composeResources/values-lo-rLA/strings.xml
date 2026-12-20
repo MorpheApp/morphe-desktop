@@ -831,7 +831,9 @@
     <string name="settings_file_name_token_patches">ເວີຊັນຂອງແພັດຊ໌</string>
     <string name="settings_file_name_token_package">ຊື່ແພັກເກດ</string>
     <string name="settings_file_name_token_arch">ສະຖາປັດຕະຍະກຳທີ່ຖືກເກັບໄວ້</string>
+    <string name="settings_file_name_token_version_code">ລະຫັດເວີຊັນ</string>
     <string name="settings_file_name_token_date">ວັນທີແພັດຊ໌</string>
+    <string name="settings_file_name_token_time">ເວລາແພັດ</string>
     <string name="settings_after_install_subtitle">ຕ້ອງການອຸປະກອນທີ່ເຊື່ອມຕໍ່</string>
     <string name="settings_signing_subtitle">Keystore ທີ່ໃຊ້ເພື່ອເຊັນ APK ທີ່ຖືກແພັດຊ໌</string>
     <string name="settings_signing_keystore_title">Keystore</string>

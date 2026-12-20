@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Paigade versioon</string>
     <string name="settings_file_name_token_package">Paketi nimi</string>
     <string name="settings_file_name_token_arch">Hoidetud arhitektuurid</string>
+    <string name="settings_file_name_token_version_code">Versioonikood</string>
     <string name="settings_file_name_token_date">Paigutamise kuupäev</string>
+    <string name="settings_file_name_token_time">Paigandamise aeg</string>
     <string name="settings_after_install_subtitle">Vajab ühendatud seadet</string>
     <string name="settings_signing_subtitle">Keystore, millega allkirjastatakse muudetud APK-d</string>
     <string name="settings_signing_keystore_title">Võtmeholdaja</string>

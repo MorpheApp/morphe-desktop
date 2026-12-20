@@ -868,7 +868,9 @@
     <string name="settings_file_name_token_patches">وەشانی پاتچەکان</string>
     <string name="settings_file_name_token_package">ناوی پاکەت</string>
     <string name="settings_file_name_token_arch">تەلارساتییەکانی پارێزراو</string>
+    <string name="settings_file_name_token_version_code">کۆدی وەشان</string>
     <string name="settings_file_name_token_date">بەرواری پاتچ</string>
+    <string name="settings_file_name_token_time">کاتی پاتچ</string>
     <string name="settings_after_install_subtitle">پێویستی بە ئامێرێکی بەستراوە هەیە</string>
     <string name="settings_signing_subtitle">Keystore کە بۆ واژۆکردنی APK-کانی دەستکاریکراو بەکاردێت</string>
     <string name="settings_signing_keystore_title">کیس تۆری (Keystore)</string>

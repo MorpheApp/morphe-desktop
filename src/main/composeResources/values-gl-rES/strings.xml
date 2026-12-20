@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Versión dos parches</string>
     <string name="settings_file_name_token_package">Nome do paquete</string>
     <string name="settings_file_name_token_arch">Arquitecturas mantidas</string>
+    <string name="settings_file_name_token_version_code">Código de versión</string>
     <string name="settings_file_name_token_date">Data do parche</string>
+    <string name="settings_file_name_token_time">Hora do parche</string>
     <string name="settings_after_install_subtitle">Necesita un dispositivo conectado</string>
     <string name="settings_signing_subtitle">Keystore usado para asinar APKs parcheados</string>
     <string name="settings_signing_keystore_title">Almacén de claves</string>

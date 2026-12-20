@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Versiunea patch-urilor</string>
     <string name="settings_file_name_token_package">Numele pachetului</string>
     <string name="settings_file_name_token_arch">Arhitecturile păstrate</string>
+    <string name="settings_file_name_token_version_code">Cod versiune</string>
     <string name="settings_file_name_token_date">Data patch-ului</string>
+    <string name="settings_file_name_token_time">Ora patch-ului</string>
     <string name="settings_after_install_subtitle">Necesită un dispozitiv conectat</string>
     <string name="settings_signing_subtitle">Keystore folosit pentru semnarea fișierelor APK patch-uite</string>
     <string name="settings_signing_keystore_title">Keystore</string>

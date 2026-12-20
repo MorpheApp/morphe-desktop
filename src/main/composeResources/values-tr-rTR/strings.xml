@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Yamalar sürümü</string>
     <string name="settings_file_name_token_package">Paket adı</string>
     <string name="settings_file_name_token_arch">Tutulan mimariler</string>
+    <string name="settings_file_name_token_version_code">Sürüm kodu</string>
     <string name="settings_file_name_token_date">Yama tarihi</string>
+    <string name="settings_file_name_token_time">Yama zamanı</string>
     <string name="settings_after_install_subtitle">Bağlı bir cihaz gerekir</string>
     <string name="settings_signing_subtitle">Yamalanmış APK'ları imzalamak için kullanılan anahtar deposu</string>
     <string name="settings_signing_keystore_title">Anahtar deposu</string>
