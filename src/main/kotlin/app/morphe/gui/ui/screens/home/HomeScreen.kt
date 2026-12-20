@@ -231,8 +231,8 @@ fun HomeScreenContent(
     var detailRecord by remember { mutableStateOf<PatchedAppRecord?>(null) }
     var inspectedPackage by remember { mutableStateOf<String?>(null) }
     val onShowDetail: (PatchedAppRecord) -> Unit = { detailRecord = it }
-    LaunchedEffect(uiState.apkInfo?.filePath) {
-        if (uiState.apkInfo != null) inspectedPackage = null
+    LaunchedEffect(uiState.isAnalyzing, uiState.apkInfo?.filePath) {
+        if (uiState.isAnalyzing || uiState.apkInfo != null) inspectedPackage = null
     }
     LaunchedEffect(uiState.supportedApps, uiState.patchedRecords, inspectedPackage) {
         val pkg = inspectedPackage ?: return@LaunchedEffect
@@ -287,15 +287,21 @@ fun HomeScreenContent(
             }
         }
     val onQuickRepatch: (PatchedAppRecord) -> Unit = { record ->
-        val inputExists = File(record.inputApkPath).exists()
-        val compatible = viewModel.compatiblePatchSourcesFor(record.packageName)
-        val preferred = uiState.preferredPatchSourceByPackage[record.packageName]
-        val chosenSource = preferred?.let { pref -> compatible.firstOrNull { it.name.equals(pref, ignoreCase = true) }?.name }
-            ?: compatible.firstOrNull()?.name
-        if (inputExists && (!isSimple || chosenSource != null) && compatible.isNotEmpty()) {
-            repatchRecord(record, record.inputApkPath, emptyMap(), chosenSource)
-        } else {
-            detailRecord = record
+        if (!preparingPatch) {
+            val inputExists = File(record.inputApkPath).exists()
+            val compatible = viewModel.compatiblePatchSourcesFor(record.packageName)
+            val preferred = uiState.preferredPatchSourceByPackage[record.packageName]
+            val chosenSource = if (isSimple) {
+                preferred?.let { pref -> compatible.firstOrNull { it.name.equals(pref, ignoreCase = true) }?.name }
+                    ?: compatible.firstOrNull()?.name
+            } else {
+                null
+            }
+            if (inputExists && (!isSimple || chosenSource != null) && compatible.isNotEmpty()) {
+                repatchRecord(record, record.inputApkPath, emptyMap(), chosenSource)
+            } else {
+                detailRecord = record
+            }
         }
     }
     val activeSources = viewModel.activePatchSources()

@@ -59,7 +59,7 @@ import app.morphe.gui.util.AppIconState
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 
-/** Compact, fixed-density Morphe Manager–style glass card for the adaptive home grid. */
+/** Compact, fixed-density style glass card for the adaptive home grid. */
 @Composable
 fun HomeAppCard(
     entry: HomeAppEntry,
@@ -68,6 +68,7 @@ fun HomeAppCard(
     isInspected: Boolean = false,
     selectionMode: Boolean = false,
     isSelected: Boolean = false,
+    onUpdateClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     (val title, val subtitle, val chipInk, val isMonochrome) = appCardColors()
@@ -227,7 +228,7 @@ fun HomeAppCard(
                                         else Color.White.copy(alpha = 0.20f)
                                     )
                                     .handCursor()
-                                    .clickable(onClick = onClick),
+                                    .clickable(onClick = onUpdateClick ?: onClick),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Icon(

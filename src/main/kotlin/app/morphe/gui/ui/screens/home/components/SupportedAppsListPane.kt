@@ -61,6 +61,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.gui.LocalShowMoreAppsCard
 import app.morphe.gui.data.constants.AppConstants
 import app.morphe.gui.data.repository.ConfigRepository
@@ -97,6 +98,7 @@ internal fun SupportedAppsListPane(
     selectedApk: ApkInfo? = null,
     selectedPackage: String? = null,
     onSelectPackage: (String?) -> Unit = {},
+    onQuickRepatch: (PatchedAppRecord) -> Unit = {},
     filter: AppListFilter = AppListFilter.ALL,
     onFilterChange: (AppListFilter) -> Unit = {},
     pinnedFilter: AppListFilter = AppListFilter.ALL,
@@ -357,6 +359,7 @@ internal fun SupportedAppsListPane(
                                                     )
                                                 }
                                             },
+                                            onUpdateClick = entry.patchedRecord?.let { record -> { onQuickRepatch(record) } },
                                         )
                                     }
                                 }
@@ -382,6 +385,7 @@ internal fun SupportedAppsListPane(
                                                 )
                                             }
                                         },
+                                        onUpdateClick = entry.patchedRecord?.let { record -> { onQuickRepatch(record) } },
                                     )
                                 }
                             }
@@ -532,6 +536,7 @@ private fun CatalogGridCard(
     isSelecting: Boolean,
     isSelected: Boolean,
     onClick: () -> Unit,
+    onUpdateClick: (() -> Unit)? = null,
 ) {
     val iconSources = remember(entry.packageName, selectedApk?.filePath, entry.patchedRecord, deviceId, entry.isOnDevice) {
         buildList {
@@ -552,6 +557,7 @@ private fun CatalogGridCard(
         entry = entry,
         icon = rememberAppIcon(iconSources, packageName = entry.packageName),
         onClick = onClick,
+        onUpdateClick = onUpdateClick,
         isInspected = isInspected,
         selectionMode = isSelecting,
         isSelected = isSelected,

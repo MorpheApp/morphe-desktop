@@ -91,8 +91,9 @@ internal fun HomeSplitLayout(
             SupportedAppsListPane(
                 entries = entries,
                 selectedApk = uiState.apkInfo,
-                selectedPackage = selectedPackage,
+                selectedPackage = if (uiState.isAnalyzing) null else selectedPackage,
                 onSelectPackage = onSelectPackage,
+                onQuickRepatch = onQuickRepatch,
                 filter = uiState.appListFilter,
                 onFilterChange = onFilterChange,
                 pinnedFilter = uiState.pinnedAppListFilter,

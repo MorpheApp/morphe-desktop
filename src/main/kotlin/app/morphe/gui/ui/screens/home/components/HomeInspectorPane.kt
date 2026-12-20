@@ -130,8 +130,8 @@ internal fun HomeInspectorPane(
 ) {
     val mode = when {
         uiState.isAnalyzing -> InspectorMode.Analyzing
-        uiState.apkInfo != null -> InspectorMode.StagedApk(uiState.apkInfo.filePath)
         inspectedEntry != null -> InspectorMode.SelectedApp(inspectedEntry.packageName)
+        uiState.apkInfo != null -> InspectorMode.StagedApk(uiState.apkInfo.filePath)
         else -> InspectorMode.Idle
     }
 
