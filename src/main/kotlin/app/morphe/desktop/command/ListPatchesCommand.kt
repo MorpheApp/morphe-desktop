@@ -9,22 +9,22 @@
 package app.morphe.desktop.command
 
 import app.morphe.engine.options.toPatchOption
+import app.morphe.engine.patches.PatchBundleLoader
+import app.morphe.engine.patches.PatchResolver
 import app.morphe.engine.patches.compatibleVersionsForDisplay
 import app.morphe.engine.patches.displayLabel
 import app.morphe.engine.patches.isCompatibleWith
 import app.morphe.engine.patches.versionCodesFor
-import app.morphe.engine.patches.PatchResolver
-import app.morphe.engine.patches.PatchBundleLoader
 import app.morphe.engine.util.Logger
 import app.morphe.patcher.patch.Option as PatchOption
 import app.morphe.patcher.patch.Patch
 import java.io.File
 import picocli.CommandLine
 import picocli.CommandLine.Command
+import picocli.CommandLine.Help.Visibility.ALWAYS
+import picocli.CommandLine.Model.CommandSpec
 import picocli.CommandLine.Option
 import picocli.CommandLine.Spec
-import picocli.CommandLine.Model.CommandSpec
-import picocli.CommandLine.Help.Visibility.ALWAYS
 
 @Command(
     name = "list-patches",

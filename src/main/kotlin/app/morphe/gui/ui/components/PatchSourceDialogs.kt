@@ -5,11 +5,6 @@
 
 package app.morphe.gui.ui.components
 
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.drawOutline
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -39,12 +34,16 @@ import androidx.compose.ui.draganddrop.DragAndDropTarget
 import androidx.compose.ui.draganddrop.awtTransferable
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -53,12 +52,12 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.asAwtTransferable
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.morphe.engine.config.EngineConfigRepository
@@ -71,6 +70,7 @@ import app.morphe.engine.patches.RemotePatchSourceFactory
 import app.morphe.engine.patches.SourceUrl
 import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.model.PatchSourceType
+import app.morphe.gui.ui.components.sources.Shimmer
 import app.morphe.gui.ui.components.sources.SourceAvatar
 import app.morphe.gui.ui.components.sources.SourceLogo
 import app.morphe.gui.ui.components.sources.rememberSourceAvatar
@@ -97,6 +97,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
@@ -1133,11 +1134,6 @@ private fun GhostCard(position: Int) {
     }
 }
 
-@Composable
-private fun Shimmer(width: Dp, modifier: Modifier = Modifier) {
-    app.morphe.gui.ui.components.sources.Shimmer(width = width, modifier = modifier)
-}
-
 @OptIn(ExperimentalComposeUiApi::class)
 private fun fileDropTarget(
     allowFolders: Boolean,
@@ -1163,7 +1159,7 @@ private fun fileDropTarget(
     }
 }
 
-private enum class Kind(val label: org.jetbrains.compose.resources.StringResource, val icon: ImageVector) {
+private enum class Kind(val label: StringResource, val icon: ImageVector) {
     GITHUB(Res.string.patch_source_dialog_kind_github, MorpheIcons.GitHub),
     GITLAB(Res.string.patch_source_dialog_kind_gitlab, MorpheIcons.GitLab),
     CODEBERG(Res.string.patch_source_dialog_kind_codeberg, MorpheIcons.Codeberg),

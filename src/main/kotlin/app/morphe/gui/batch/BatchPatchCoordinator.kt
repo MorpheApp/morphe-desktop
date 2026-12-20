@@ -5,9 +5,6 @@
 
 package app.morphe.gui.batch
 
-import app.morphe.engine.util.installPatchedApk
-import app.morphe.engine.util.linkTargets
-import app.morphe.engine.util.LinkTargets
 import app.morphe.engine.OriginalApkStore
 import app.morphe.engine.PatchEngine
 import app.morphe.engine.PatchEvent
@@ -25,8 +22,11 @@ import app.morphe.engine.patches.SupportedAppCatalog
 import app.morphe.engine.util.AdbErrorCode
 import app.morphe.engine.util.AdbException
 import app.morphe.engine.util.AdbManager
+import app.morphe.engine.util.LinkTargets
 import app.morphe.engine.util.Logger
 import app.morphe.engine.util.formatFileSize
+import app.morphe.engine.util.installPatchedApk
+import app.morphe.engine.util.linkTargets
 import app.morphe.engine.workspace.WorkspaceManager
 import app.morphe.gui.data.repository.ConfigRepository
 import app.morphe.gui.data.repository.SeenPatchesRepository
@@ -693,17 +693,8 @@ class BatchPatchCoordinator(
         val apkSource = item.source ?: return
         val activeBundles = item.activeBundles.ifEmpty { item.bundles }
         val primaryPatchFile = activeBundles.firstOrNull()?.patchFile
-        val outputFile = withContext(Dispatchers.IO) {
-            ApkOutputNaming.outputApkPath(
-                inputApk = apkSource.file,
-                patchesFile = primaryPatchFile,
-                baseOutputDir = engineCfg.resolvedDefaultOutputDirectory()
-                    ?: originalApkStore.outputBaseFor(apkSource.file),
-                appDisplayName = item.appName,
-                appVersion = apkSource.version,
-                format = engineCfg.outputNameFormat(),
-            )
-        }
+        val outputBaseDir = engineCfg.resolvedDefaultOutputDirectory()
+            ?: originalApkStore.outputBaseFor(apkSource.file)
 
         val stripStatus = computeStripLibsStatus(apkSource.architectures, engineCfg.keepArchitectures)
         val sourcesSnapshot = activeBundles.map { (val sourceId, val sourceName, val version, val patchFile) ->
@@ -716,7 +707,9 @@ class BatchPatchCoordinator(
 
         val patchConfig = PatchEngine.Config(
             inputApk = apkSource.file,
-            outputApk = outputFile,
+            outputBaseDir = outputBaseDir,
+            outputNameFormat = engineCfg.outputNameFormat(),
+            namingPatchesFile = primaryPatchFile,
             patchFiles = activeBundles.map { it.patchFile },
             enabledPatches = item.enabledPatchNames,
             disabledPatches = item.disabledPatchNames,
@@ -808,7 +801,10 @@ class BatchPatchCoordinator(
                     state = BatchItemState.FAILED,
                     message = errMsg,
                     failureDetail = t.stackTraceToString(),
-                    report = PatchRunReport(outputPath = outputFile.absolutePath, uiState = failedUiState),
+                    report = PatchRunReport(
+                        outputPath = outputBaseDir?.absolutePath ?: apkSource.file.absolutePath,
+                        uiState = failedUiState,
+                    ),
                 )
             }
             return
@@ -871,7 +867,7 @@ class BatchPatchCoordinator(
                     message = shortReason,
                     failureDetail = detail,
                     failedPatch = firstFailedPatch,
-                    report = PatchRunReport(outputPath = outputFile.absolutePath, uiState = failedUiState),
+                    report = PatchRunReport(outputPath = engineResult.outputPath, uiState = failedUiState),
                 )
             }
         }
@@ -887,7 +883,10 @@ class BatchPatchCoordinator(
         val maxMemoryMb = (Runtime.getRuntime().maxMemory() / (1024 * 1024)).toInt()
         val inputFile = patchConfig.inputApk
         val apkSizeMb = if (inputFile.exists()) formatFileSize(inputFile.length(), locale) else "?"
-        val parentFile = patchConfig.outputApk?.parentFile ?: inputFile.parentFile ?: File(System.getProperty("user.home"))
+        val parentFile = patchConfig.outputBaseDir
+            ?: patchConfig.outputApk?.parentFile
+            ?: inputFile.parentFile
+            ?: File(System.getProperty("user.home"))
         val storageFreeInfo = "${formatFileSize(parentFile.usableSpace, locale)} / ${formatFileSize(parentFile.totalSpace, locale)}"
         val osBean = ManagementFactory.getOperatingSystemMXBean() as OperatingSystemMXBean
         val ramFreeInfo = "${formatFileSize(osBean.freeMemorySize, locale)} / ${formatFileSize(osBean.totalMemorySize, locale)}"

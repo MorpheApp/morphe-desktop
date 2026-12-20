@@ -19,8 +19,8 @@ import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheMotion
 import java.awt.Cursor
-import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
 
 private val dragPointerIcon: PointerIcon by lazy {
     PointerIcon(Cursor.getPredefinedCursor(Cursor.MOVE_CURSOR))

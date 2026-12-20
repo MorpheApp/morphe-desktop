@@ -5,12 +5,6 @@
 
 package app.morphe.gui.icon
 
-import app.morphe.gui.ui.components.color.MorpheGradientEditor
-import app.morphe.gui.ui.components.color.MorpheSwatchRow
-import app.morphe.gui.ui.components.MorpheChoiceChip
-import app.morphe.gui.ui.components.MorpheAdjustRow
-import app.morphe.gui.data.model.GradientType
-import app.morphe.gui.data.model.MorpheFill
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
@@ -54,15 +48,21 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.zIndex
+import app.morphe.gui.data.model.GradientType
+import app.morphe.gui.data.model.MorpheFill
+import app.morphe.gui.ui.components.MorpheAdjustRow
 import app.morphe.gui.ui.components.MorpheButton
 import app.morphe.gui.ui.components.MorpheButtonSize
 import app.morphe.gui.ui.components.MorpheButtonVariant
+import app.morphe.gui.ui.components.MorpheChoiceChip
 import app.morphe.gui.ui.components.MorpheDropdown
 import app.morphe.gui.ui.components.MorpheDropdownItem
 import app.morphe.gui.ui.components.MorpheIconButton
 import app.morphe.gui.ui.components.MorpheIconButtonSize
 import app.morphe.gui.ui.components.MorpheIconButtonVariant
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
+import app.morphe.gui.ui.components.color.MorpheGradientEditor
+import app.morphe.gui.ui.components.color.MorpheSwatchRow
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineBorder

@@ -5,12 +5,6 @@
 
 package app.morphe.gui
 
-import app.morphe.gui.ui.components.settings.SettingsSectionId
-import app.morphe.gui.ui.theme.LocalReducedMotion
-import app.morphe.gui.util.AppNotifier
-import app.morphe.gui.util.SystemMotion
-import app.morphe.gui.data.model.NotificationPreferences
-import app.morphe.gui.data.model.MotionPreference
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.window.WindowDraggableArea
@@ -35,6 +29,8 @@ import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.util.Logger
 import app.morphe.gui.batch.BatchPatchCoordinator
 import app.morphe.gui.data.model.MorpheFill
+import app.morphe.gui.data.model.MotionPreference
+import app.morphe.gui.data.model.NotificationPreferences
 import app.morphe.gui.data.repository.ActiveMode
 import app.morphe.gui.data.repository.ConfigRepository
 import app.morphe.gui.data.repository.PatchSourceManager
@@ -46,6 +42,7 @@ import app.morphe.gui.ui.components.LocalFrameWindowScope
 import app.morphe.gui.ui.components.LocalSettingsState
 import app.morphe.gui.ui.components.SettingsPage
 import app.morphe.gui.ui.components.rememberSettingsStateHolder
+import app.morphe.gui.ui.components.settings.SettingsSectionId
 import app.morphe.gui.ui.screens.batch.BatchPatcherScreen
 import app.morphe.gui.ui.screens.home.HomeScreen
 import app.morphe.gui.ui.screens.patches.PatchSelectionScreen
@@ -55,17 +52,20 @@ import app.morphe.gui.ui.screens.patching.PatchingSessionTracker
 import app.morphe.gui.ui.screens.patching.PatchingStatus
 import app.morphe.gui.ui.screens.result.ResultScreen
 import app.morphe.gui.ui.theme.Animations
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.LocalThemeState
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeState
 import app.morphe.gui.ui.theme.ThemeStyle
-import app.morphe.gui.ui.theme.screenScrim
 import app.morphe.gui.ui.theme.backgrounds.AnimatedBackground
 import app.morphe.gui.ui.theme.backgrounds.BackgroundType
 import app.morphe.gui.ui.theme.backgrounds.LocalParallaxState
 import app.morphe.gui.ui.theme.backgrounds.rememberParallaxState
+import app.morphe.gui.ui.theme.screenScrim
+import app.morphe.gui.util.AppNotifier
 import app.morphe.gui.util.DeviceMonitor
+import app.morphe.gui.util.SystemMotion
 import app.morphe.gui.util.applyTitleBarTint
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers

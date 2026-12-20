@@ -37,9 +37,9 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.launch
 import kotlin.math.ceil
 import kotlin.random.Random
+import kotlinx.coroutines.launch
 import org.jetbrains.skia.BlendMode
 import org.jetbrains.skia.Canvas as SkiaCanvas
 import org.jetbrains.skia.FilterTileMode

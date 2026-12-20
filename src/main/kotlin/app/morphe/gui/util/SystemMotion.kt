@@ -6,9 +6,9 @@
 package app.morphe.gui.util
 
 import app.morphe.engine.PlatformDetector
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.util.concurrent.TimeUnit
 
 /** Reads the operating system's "reduce motion" accessibility setting. */
 object SystemMotion {

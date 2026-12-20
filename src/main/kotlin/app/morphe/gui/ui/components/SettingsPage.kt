@@ -5,8 +5,6 @@
 
 package app.morphe.gui.ui.components
 
-import androidx.compose.runtime.snapshotFlow
-import kotlinx.coroutines.flow.drop
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.updateTransition
@@ -22,6 +20,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -29,20 +28,20 @@ import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
@@ -50,8 +49,10 @@ import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.morphe.engine.AppUpdateCheck
 import app.morphe.gui.LocalIsPatching
 import app.morphe.gui.LocalLanguageState
+import app.morphe.gui.data.constants.AppConstants
 import app.morphe.gui.data.repository.UpdateCheckRepository
 import app.morphe.gui.ui.components.settings.AdvancedSettings
 import app.morphe.gui.ui.components.settings.AppearanceSettings
@@ -61,12 +62,12 @@ import app.morphe.gui.ui.components.settings.LocalSettingsSearchQuery
 import app.morphe.gui.ui.components.settings.SettingsCategory
 import app.morphe.gui.ui.components.settings.SettingsCategoryHeader
 import app.morphe.gui.ui.components.settings.SettingsLivePreview
-import app.morphe.gui.ui.components.settings.SettingsSectionId
 import app.morphe.gui.ui.components.settings.SettingsLockBanner
 import app.morphe.gui.ui.components.settings.SettingsNextPatch
 import app.morphe.gui.ui.components.settings.SettingsNoResults
 import app.morphe.gui.ui.components.settings.SettingsPageState
 import app.morphe.gui.ui.components.settings.SettingsSearchField
+import app.morphe.gui.ui.components.settings.SettingsSectionId
 import app.morphe.gui.ui.components.settings.SettingsSidebar
 import app.morphe.gui.ui.components.settings.SettingsStatus
 import app.morphe.gui.ui.components.settings.SettingsStoragePage
@@ -77,14 +78,13 @@ import app.morphe.gui.ui.components.settings.rememberSettingsCardBorderColor
 import app.morphe.gui.ui.components.settings.rememberSettingsHealth
 import app.morphe.gui.ui.components.settings.rememberSettingsPageState
 import app.morphe.gui.ui.components.settings.rememberSettingsStorageState
+import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.components.SimpleTopBar
 import app.morphe.gui.ui.screens.patching.PatchingSessionTracker
-import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.Animations
 import app.morphe.gui.util.DeviceMonitor
-import app.morphe.engine.AppUpdateCheck
-import app.morphe.gui.data.constants.AppConstants
 import app.morphe.morphe_desktop.generated.resources.*
+import kotlinx.coroutines.flow.drop
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject

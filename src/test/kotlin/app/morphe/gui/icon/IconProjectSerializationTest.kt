@@ -7,8 +7,8 @@ package app.morphe.gui.icon
 
 import app.morphe.gui.data.model.GradientType
 import app.morphe.gui.data.model.MorpheFill
-import kotlinx.serialization.json.Json
 import kotlin.test.Test
+import kotlinx.serialization.json.Json
 
 class IconProjectSerializationTest {
     private val json = Json { ignoreUnknownKeys = true; prettyPrint = true; encodeDefaults = true; classDiscriminator = "#kind" }

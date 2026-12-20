@@ -5,9 +5,6 @@
 
 package app.morphe.gui.ui.screens.home
 
-import app.morphe.gui.util.AppNotifier
-import app.morphe.engine.util.installPatchedApk
-import app.morphe.engine.util.linkTargets
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.morphe.engine.MorpheConstants
@@ -20,24 +17,26 @@ import app.morphe.engine.apk.ApkInspector
 import app.morphe.engine.apk.ApkOutputNaming
 import app.morphe.engine.apk.BundleFormats
 import app.morphe.engine.config.EngineConfigRepository
-import app.morphe.engine.model.PatchedAppRecord
-import app.morphe.engine.patches.PatchCache
-import app.morphe.engine.patches.PatchRepository
-import app.morphe.engine.patches.PatchResolver
-import app.morphe.engine.readableMessage
-import app.morphe.engine.util.AdbException
-import app.morphe.engine.util.AdbManager
-import app.morphe.engine.util.KeystoreService
-import app.morphe.engine.util.PatchSourceHeaders
-import app.morphe.engine.util.isNewerVersion
 import app.morphe.engine.model.PatchMetadata
+import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.engine.model.SupportedApp
 import app.morphe.engine.model.VersionResolution
 import app.morphe.engine.model.VersionStatus
 import app.morphe.engine.model.forBuildIn
+import app.morphe.engine.patches.PatchCache
+import app.morphe.engine.patches.PatchRepository
+import app.morphe.engine.patches.PatchResolver
 import app.morphe.engine.patches.SupportedAppCatalog
 import app.morphe.engine.patches.resolveVersionStatus
+import app.morphe.engine.readableMessage
+import app.morphe.engine.util.AdbException
+import app.morphe.engine.util.AdbManager
+import app.morphe.engine.util.KeystoreService
 import app.morphe.engine.util.Logger
+import app.morphe.engine.util.PatchSourceHeaders
+import app.morphe.engine.util.installPatchedApk
+import app.morphe.engine.util.isNewerVersion
+import app.morphe.engine.util.linkTargets
 import app.morphe.gui.batch.BatchPatchCoordinator
 import app.morphe.gui.batch.BatchTarget
 import app.morphe.gui.data.model.FollowMode
@@ -54,17 +53,18 @@ import app.morphe.gui.ui.screens.home.components.AppListFilter
 import app.morphe.gui.ui.screens.home.components.HomeAppSortMode
 import app.morphe.gui.ui.screens.patches.architecturesToKeep
 import app.morphe.gui.ui.screens.patches.computeStripLibsStatus
+import app.morphe.gui.util.AppNotifier
 import app.morphe.gui.util.ChangelogParser
 import app.morphe.gui.util.ChecksumStatus
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.EnabledSourcesLoader
+import app.morphe.gui.util.PatchException
 import app.morphe.gui.util.PatchSourceNaming
 import app.morphe.gui.util.SourceSnapshots
 import app.morphe.gui.util.followChannelPref
-import app.morphe.gui.util.logIfFailed
-import app.morphe.gui.util.PatchException
 import app.morphe.gui.util.getUserMessage
 import app.morphe.gui.util.humanizePatchLoadError
+import app.morphe.gui.util.logIfFailed
 import app.morphe.gui.util.patchSourceHeaders
 import app.morphe.morphe_desktop.generated.resources.*
 import app.morphe.patcher.patch.FormFactor
@@ -172,16 +172,8 @@ class HomeViewModel(
             getAllResolvedPatchFiles()
         }
         val primaryPatchFile = patchFiles.firstOrNull() ?: cachedPatchesFile ?: inputFile
-
-        val outputPath = ApkOutputNaming.outputApkPath(
-            inputApk = inputFile,
-            patchesFile = primaryPatchFile,
-            baseOutputDir = engineConfigData.resolvedDefaultOutputDirectory()
-                ?: OriginalApkStore.shared.outputBaseFor(inputFile),
-            appDisplayName = apkInfo.appName,
-            appVersion = apkInfo.versionName,
-            format = engineConfigData.outputNameFormat(),
-        )
+        val outputBaseDir = engineConfigData.resolvedDefaultOutputDirectory()
+            ?: OriginalApkStore.shared.outputBaseFor(inputFile)
 
         val resolvedSources = if (!relevantResolved.isNullOrEmpty()) {
             relevantResolved
@@ -242,7 +234,9 @@ class HomeViewModel(
 
         return PatchEngine.Config(
             inputApk = inputFile,
-            outputApk = outputPath,
+            outputBaseDir = outputBaseDir,
+            outputNameFormat = engineConfigData.outputNameFormat(),
+            namingPatchesFile = primaryPatchFile,
             patchFiles = patchFiles,
             enabledPatches = defaultPatches,
             disabledPatches = emptySet(),
@@ -277,16 +271,8 @@ class HomeViewModel(
         val engineConfigData = engineConfigRepository.loadConfig()
         val apkArchitectures = withContext(Dispatchers.IO) { ApkInspector.extractArchitectures(inputFile).toList() }
         val primaryPatchFile = patchFiles.firstOrNull() ?: cachedPatchesFile ?: inputFile
-
-        val outputPath = ApkOutputNaming.outputApkPath(
-            inputApk = inputFile,
-            patchesFile = primaryPatchFile,
-            baseOutputDir = engineConfigData.resolvedDefaultOutputDirectory()
-                ?: OriginalApkStore.shared.outputBaseFor(inputFile),
-            appDisplayName = record.displayName,
-            appVersion = record.apkVersion,
-            format = engineConfigData.outputNameFormat(),
-        )
+        val outputBaseDir = engineConfigData.resolvedDefaultOutputDirectory()
+            ?: OriginalApkStore.shared.outputBaseFor(inputFile)
 
         val isDifferentSource = chosenSourceName != null &&
             record.sourcesSnapshot.none { it.sourceName.equals(chosenSourceName, ignoreCase = true) }
@@ -343,7 +329,9 @@ class HomeViewModel(
 
         return PatchEngine.Config(
             inputApk = inputFile,
-            outputApk = outputPath,
+            outputBaseDir = outputBaseDir,
+            outputNameFormat = engineConfigData.outputNameFormat(),
+            namingPatchesFile = primaryPatchFile,
             patchFiles = patchFiles,
             enabledPatches = enabledPatches,
             disabledPatches = emptySet(),

@@ -74,22 +74,25 @@ import app.morphe.gui.ui.screens.result.components.phoneCheckText
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.screenScrim
 import app.morphe.gui.util.AppIconSource
+import app.morphe.gui.util.AppIconState
 import app.morphe.gui.util.currentLocale
 import app.morphe.gui.util.rememberAppIcon
 import app.morphe.morphe_desktop.generated.resources.*
+import java.awt.Desktop
+import java.awt.datatransfer.StringSelection
+import java.io.File
+import java.text.DateFormat
+import java.util.Date
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
-import java.awt.Desktop
-import java.awt.datatransfer.StringSelection
-import java.io.File
-import java.text.DateFormat
-import java.util.Date
 
 private val CompactWidth = 1000.dp
 
@@ -135,7 +138,7 @@ fun ResultScreen(
         }
     }
 
-    fun copy(text: String, confirmation: org.jetbrains.compose.resources.StringResource) {
+    fun copy(text: String, confirmation: StringResource) {
         scope.launch {
             clipboard.setClipEntry(ClipEntry(StringSelection(text)))
             toast.show(getString(confirmation))
@@ -437,9 +440,9 @@ private fun Headline(state: ResultUiState, appName: String, simple: Boolean, com
 private fun AppCard(
     state: ResultUiState,
     appName: String,
-    icon: app.morphe.gui.util.AppIconState,
+    icon: AppIconState,
     simple: Boolean,
-    locale: java.util.Locale,
+    locale: Locale,
     modifier: Modifier,
     onOpenFolder: () -> Unit,
     onCopyPath: () -> Unit,
@@ -481,7 +484,7 @@ private fun shortFingerprint(fingerprint: String): String {
 private fun alsoItems(
     state: ResultUiState,
     appName: String,
-    locale: java.util.Locale,
+    locale: Locale,
     viewModel: ResultViewModel,
     openSettings: (SettingsSectionId) -> Unit,
     patchAgain: () -> Unit,
@@ -545,7 +548,7 @@ private fun alsoItems(
 }
 
 @Composable
-private fun runLog(state: ResultUiState, appName: String, locale: java.util.Locale): List<RunLogLine> {
+private fun runLog(state: ResultUiState, appName: String, locale: Locale): List<RunLogLine> {
     val ok = stringResource(Res.string.handoff_log_ok)
     val failed = stringResource(Res.string.handoff_log_failed)
     val skipped = stringResource(Res.string.handoff_log_skipped)

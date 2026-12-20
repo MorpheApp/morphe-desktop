@@ -5,8 +5,8 @@
 
 package app.morphe.gui.data.model
 
-import kotlinx.serialization.json.Json
 import kotlin.test.Test
+import kotlinx.serialization.json.Json
 
 class AppConfigCardFillTest {
 
