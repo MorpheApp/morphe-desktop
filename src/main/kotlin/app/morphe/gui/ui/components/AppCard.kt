@@ -67,6 +67,16 @@ fun parseHexColor(hexString: String?, fallback: Color): Color {
     }
 }
 
+internal fun resolveAppAccentColor(
+    appIconColorHex: String?,
+    primary: Color,
+    isMonochrome: Boolean,
+): Color = if (isMonochrome) primary else parseHexColor(appIconColorHex, primary)
+
+@Composable
+fun appAccentColor(appIconColorHex: String?): Color =
+    resolveAppAccentColor(appIconColorHex, MorpheTheme.colors.primary, MorpheTheme.isMonochrome)
+
 internal fun Color.onCardGradient(): Color =
     if (luminance() < CARD_CONTRAST_FLOOR) lerp(this, Color.White, 0.55f) else this
 
