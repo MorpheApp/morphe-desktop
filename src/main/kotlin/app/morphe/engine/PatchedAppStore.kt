@@ -7,6 +7,9 @@ package app.morphe.engine
 
 import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.engine.util.Logger
+import java.io.File
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -16,9 +19,6 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import java.io.File
-import java.nio.file.Files
-import java.nio.file.StandardCopyOption
 
 /** Thread-safe persistent JSON store for [PatchedAppRecord] history. */
 class PatchedAppStore(
@@ -31,6 +31,7 @@ class PatchedAppStore(
     }
 
     private val mutex = Mutex()
+    @Volatile
     private var cache: List<PatchedAppRecord>? = null
 
     private val _changes = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
@@ -42,6 +43,9 @@ class PatchedAppStore(
     suspend fun getAll(): List<PatchedAppRecord> = withContext(Dispatchers.IO) {
         mutex.withLock { load() }
     }
+
+    /** Returns the records already cached in memory without disk I/O, or empty if not yet loaded. */
+    fun cachedAll(): List<PatchedAppRecord> = cache.orEmpty()
 
     /** Returns the record for [packageName], or null if not found. */
     suspend fun get(packageName: String): PatchedAppRecord? = withContext(Dispatchers.IO) {

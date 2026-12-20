@@ -19,13 +19,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
-import kotlin.time.Duration.Companion.milliseconds
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 import kotlin.random.Random
+import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /** Animated warp space background with forward-moving stars, meteors, and completion flash. */
 @Composable
@@ -38,7 +38,7 @@ fun SpaceBackground(
     val starColor = MaterialTheme.colorScheme.primary
     val coroutineScope = rememberCoroutineScope()
 
-    val parallaxState = LocalParallaxState.current
+    (val tiltXState = tiltX, val tiltYState = tiltY) = LocalParallaxState.current
 
     val stars = remember(starColor) {
         mutableStateListOf<StarData>().apply { addAll(generateStarPool()) }
@@ -128,30 +128,30 @@ fun SpaceBackground(
         val height = size.height
         val centerX = width / 2f
         val centerY = height / 2f
-        val tiltX = if (enableParallax) parallaxState.tiltX.value else 0f
-        val tiltY = if (enableParallax) parallaxState.tiltY.value else 0f
+        val tiltX = if (enableParallax) tiltXState.value else 0f
+        val tiltY = if (enableParallax) tiltYState.value else 0f
         val fa = flashAlpha.value
 
-        stars.forEach { star ->
-            val adjustedProgress = ((baseProgress * star.speed) + star.initialOffset) % 1f
+        stars.forEach { (val x, val y, val starSize = size, val starBaseAlpha = baseAlpha, val depth, val speed, val initialOffset) ->
+            val adjustedProgress = ((baseProgress * speed) + initialOffset) % 1f
             val z = (1f - adjustedProgress).coerceAtLeast(0.01f)
             if (z !in 0.05f..1.5f) return@forEach
 
             val perspectiveFactor = 1f / z
-            val baseX = star.x * width * 0.5f
-            val baseY = star.y * height * 0.5f
+            val baseX = x * width * 0.5f
+            val baseY = y * height * 0.5f
 
             val projectedX = baseX * perspectiveFactor
             val projectedY = baseY * perspectiveFactor
 
-            val parallaxStrength = star.depth * 150f * (1f - z.coerceIn(0f, 1f))
+            val parallaxStrength = depth * 150f * (1f - z.coerceIn(0f, 1f))
             val finalX = centerX + projectedX + tiltX * parallaxStrength
             val finalY = centerY + projectedY + tiltY * parallaxStrength
 
             if (finalX < -150 || finalX > width + 150 || finalY < -150 || finalY > height + 150) return@forEach
 
             val sizeFactor = perspectiveFactor * 0.45f
-            val finalSize = star.size * sizeFactor
+            val finalSize = starSize * sizeFactor
 
             val fadeIn = if (z > 1.3f) ((1.5f - z) / 0.2f).coerceIn(0f, 1f) else 1f
             val fadeOut = if (z < 0.15f) (z / 0.15f).coerceIn(0f, 1f) else 1f
@@ -160,23 +160,23 @@ fun SpaceBackground(
                 z < 0.3f -> (z / 0.3f).coerceIn(0f, 1f)
                 else -> 1f
             }
-            val baseAlpha = (star.baseAlpha * distAlpha * fadeIn * fadeOut).coerceIn(0f, 1f)
+            val baseAlpha = (starBaseAlpha * distAlpha * fadeIn * fadeOut).coerceIn(0f, 1f)
 
             drawCircle(color = starColor, radius = finalSize * 1.8f, center = Offset(finalX, finalY), alpha = baseAlpha * 0.2f)
             drawCircle(color = starColor, radius = finalSize * 1.1f, center = Offset(finalX, finalY), alpha = baseAlpha)
         }
 
-        meteor?.let { m ->
+        meteor?.let { (val startX, val startY, val angle, val length, val depth, val thickness) ->
             val p = meteorProgress.value
-            val angleRad = m.angle * (Math.PI / 180f).toFloat()
-            val parallaxX = tiltX * m.depth * 120f
-            val parallaxY = tiltY * m.depth * 120f
+            val angleRad = angle * (Math.PI / 180f).toFloat()
+            val parallaxX = tiltX * depth * 120f
+            val parallaxY = tiltY * depth * 120f
             val travelDist = width * 2f * p
             val cosA = cos(angleRad); val sinA = sin(angleRad)
-            val curX = m.startX * width  + travelDist * cosA + parallaxX
-            val curY = m.startY * height + travelDist * sinA + parallaxY
-            val tailX = curX - m.length * cosA
-            val tailY = curY - m.length * sinA
+            val curX = startX * width  + travelDist * cosA + parallaxX
+            val curY = startY * height + travelDist * sinA + parallaxY
+            val tailX = curX - length * cosA
+            val tailY = curY - length * sinA
 
             drawLine(
                 brush = Brush.linearGradient(
@@ -186,7 +186,7 @@ fun SpaceBackground(
                     start = Offset(curX, curY), end = Offset(tailX, tailY)
                 ),
                 start = Offset(curX, curY), end = Offset(tailX, tailY),
-                strokeWidth = m.thickness * 4f, cap = StrokeCap.Round
+                strokeWidth = thickness * 4f, cap = StrokeCap.Round
             )
             drawLine(
                 brush = Brush.linearGradient(
@@ -196,7 +196,7 @@ fun SpaceBackground(
                     start = Offset(curX, curY), end = Offset(tailX, tailY)
                 ),
                 start = Offset(curX, curY), end = Offset(tailX, tailY),
-                strokeWidth = m.thickness, cap = StrokeCap.Round
+                strokeWidth = thickness, cap = StrokeCap.Round
             )
         }
 

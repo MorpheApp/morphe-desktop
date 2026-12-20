@@ -101,15 +101,15 @@ private fun AppAvatarPlaceholder(
 ) {
     val shapes = MorpheTheme.shapes
     val colors = MorpheTheme.colors
-    val typography = MorpheTheme.typography
+    (val titleLarge, val titleMedium, val titleSmall, val labelMedium) = MorpheTheme.typography
     val tint = accentColor ?: accent ?: colors.primary
     val displayInitial = initial ?: (name.firstOrNull()?.uppercase() ?: "?")
 
     val textStyle: TextStyle = when (size) {
-        MorpheAvatarSize.LARGE -> typography.titleLarge
-        MorpheAvatarSize.ROW -> typography.titleMedium
-        MorpheAvatarSize.MEDIUM -> typography.titleSmall
-        MorpheAvatarSize.SMALL -> typography.labelMedium
+        MorpheAvatarSize.LARGE -> titleLarge
+        MorpheAvatarSize.ROW -> titleMedium
+        MorpheAvatarSize.MEDIUM -> titleSmall
+        MorpheAvatarSize.SMALL -> labelMedium
     }
 
     val borderColor = if (onGradient) Color.White.copy(alpha = 0.35f) else tint.copy(alpha = 0.5f)

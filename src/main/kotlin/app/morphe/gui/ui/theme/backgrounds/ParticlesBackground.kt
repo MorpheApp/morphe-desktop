@@ -15,10 +15,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.sqrt
 import kotlin.random.Random
+import kotlinx.coroutines.launch
 
 /** Animated background rendering drifting particles and connection lines with completion burst. */
 @Composable
@@ -34,7 +34,7 @@ fun ParticlesBackground(
 
     val coroutineScope = rememberCoroutineScope()
 
-    val parallaxState = LocalParallaxState.current
+    (val tiltXState = tiltX, val tiltYState = tiltY) = LocalParallaxState.current
 
     val particles = remember {
         mutableStateListOf<Particle>().apply {
@@ -117,8 +117,8 @@ fun ParticlesBackground(
     }
 
     Canvas(modifier = modifier.fillMaxSize()) {
-        val tiltX = if (enableParallax) parallaxState.tiltX.value else 0f
-        val tiltY = if (enableParallax) parallaxState.tiltY.value else 0f
+        val tiltX = if (enableParallax) tiltXState.value else 0f
+        val tiltY = if (enableParallax) tiltYState.value else 0f
         val ep = explodeProgress.value
         val cx = size.width * 0.5f
         val cy = size.height * 0.5f
@@ -127,10 +127,10 @@ fun ParticlesBackground(
         val connectDistSq = connectDist * connectDist
 
         // Apply parallax and outward burst offset from screen center.
-        val positions = particles.map { p ->
+        val positions = particles.map { (val x, val y) ->
             val parallaxStrength = 25f
-            val baseX = p.x * size.width + tiltX * parallaxStrength
-            val baseY = p.y * size.height + tiltY * parallaxStrength
+            val baseX = x * size.width + tiltX * parallaxStrength
+            val baseY = y * size.height + tiltY * parallaxStrength
 
             if (ep > 0f) {
                 val dirX = baseX - cx
@@ -165,15 +165,15 @@ fun ParticlesBackground(
             }
         }
 
-        particles.forEachIndexed { index, p ->
+        particles.forEachIndexed { index, (val baseRadius = radius, val colorIndex) ->
             val pos = positions[index]
-            val color = when (p.colorIndex) {
+            val color = when (colorIndex) {
                 0 -> primaryColor
                 1 -> secondaryColor
                 else -> tertiaryColor
             }
             val alpha = 0.55f + ep * 0.3f
-            val radius = p.radius * (1f + ep * 0.8f)
+            val radius = baseRadius * (1f + ep * 0.8f)
 
             drawCircle(color = color.copy(alpha = alpha * 0.2f), radius = radius * 2f, center = pos)
             drawCircle(color = color.copy(alpha = alpha), radius = radius, center = pos)

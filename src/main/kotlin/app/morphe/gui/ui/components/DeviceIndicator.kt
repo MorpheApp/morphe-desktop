@@ -35,12 +35,10 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun DeviceIndicator(modifier: Modifier = Modifier) {
     val adbPreference = LocalAdbPreference.current
-    val monitorState by DeviceMonitor.state.collectAsState()
+    (val devices, val selectedDevice, val isAdbAvailable) = DeviceMonitor.state.collectAsState().value
 
     val isAdbDisabledByUser = !adbPreference.enabled
-    val isAdbAvailable = monitorState.isAdbAvailable
-    val unauthorizedDevices = monitorState.devices.filter { it.status == DeviceStatus.UNAUTHORIZED }
-    val selectedDevice = monitorState.selectedDevice
+    val unauthorizedDevices = devices.filter { it.status == DeviceStatus.UNAUTHORIZED }
 
     var showPopup by remember { mutableStateOf(false) }
 
@@ -227,7 +225,7 @@ fun DeviceIndicator(modifier: Modifier = Modifier) {
                     )
                 }
 
-                monitorState.devices.isEmpty() -> {
+                devices.isEmpty() -> {
                     DropdownMenuItem(
                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp).clip(MorpheTheme.shapes.small),
                         text = {
@@ -290,7 +288,7 @@ fun DeviceIndicator(modifier: Modifier = Modifier) {
                 }
 
                 else -> {
-                    monitorState.devices.forEach { device ->
+                    devices.forEach { device ->
                         val isSelected = device.id == selectedDevice?.id
                         DropdownMenuItem(
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp).clip(MorpheTheme.shapes.small),

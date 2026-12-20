@@ -6,30 +6,27 @@
 package app.morphe.gui.ui.components.sources
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.VerticalScrollbar
-import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import app.morphe.gui.ui.components.MorpheChannelSwitch
-import app.morphe.gui.ui.components.MorpheScrollbarStyle
-import app.morphe.gui.ui.components.SlimSearchField
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -69,18 +66,21 @@ import app.morphe.engine.patches.RemotePatchSourceFactory
 import app.morphe.engine.patches.SourceUrl
 import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.model.PatchSourceType
+import app.morphe.gui.ui.components.MorpheChannelSwitch
 import app.morphe.gui.ui.components.MorpheIconButton
 import app.morphe.gui.ui.components.MorpheIconButtonSize
 import app.morphe.gui.ui.components.MorpheIconButtonVariant
-import app.morphe.gui.ui.components.MorpheSwitch
-import app.morphe.gui.ui.components.MorpheTooltip
-import app.morphe.gui.ui.components.handCursor
-import app.morphe.gui.ui.components.parseHexColor
-import app.morphe.gui.ui.components.rememberAppIconFadeIn
 import app.morphe.gui.ui.components.MorpheMenuDivider
 import app.morphe.gui.ui.components.MorpheMenuItem
 import app.morphe.gui.ui.components.MorpheOverflowMenu
 import app.morphe.gui.ui.components.MorphePopupSurface
+import app.morphe.gui.ui.components.MorpheScrollbarStyle
+import app.morphe.gui.ui.components.MorpheSwitch
+import app.morphe.gui.ui.components.MorpheTooltip
+import app.morphe.gui.ui.components.SlimSearchField
+import app.morphe.gui.ui.components.handCursor
+import app.morphe.gui.ui.components.parseHexColor
+import app.morphe.gui.ui.components.rememberAppIconFadeIn
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.icons.sourceIcon
 import app.morphe.gui.ui.screens.home.components.fullDate
@@ -88,8 +88,8 @@ import app.morphe.gui.ui.screens.home.components.humanSize
 import app.morphe.gui.ui.screens.home.components.relativeOrShortDate
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.cardFill
-import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.channelColor
+import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.util.SourceApp
 import app.morphe.gui.util.SourceDetails
@@ -163,7 +163,7 @@ fun SourceCard(
     isDragging: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val colors = MorpheTheme.colors
+    (val primary, val danger) = MorpheTheme.colors
     val shapes = MorpheTheme.shapes
     val scheme = MaterialTheme.colorScheme
     val source = model.source
@@ -178,8 +178,8 @@ fun SourceCard(
 
     val border by animateColorAsState(
         when {
-            isDragging -> colors.primary
-            failed -> colors.danger.copy(alpha = 0.5f)
+            isDragging -> primary
+            failed -> danger.copy(alpha = 0.5f)
             on && hovered -> accent.copy(alpha = 0.6f)
             on -> accent.copy(alpha = 0.35f)
             hovered -> scheme.outlineVariant
@@ -229,7 +229,7 @@ fun SourceCard(
                     }
                     when {
                         !on -> Tag(stringResource(Res.string.source_card_disabled_tag))
-                        failed -> Tag(stringResource(Res.string.failed), color = colors.danger)
+                        failed -> Tag(stringResource(Res.string.failed), color = danger)
                     }
                 }
                 SourceLink(source)
@@ -380,7 +380,7 @@ private fun SourceLink(source: PatchSource) {
     val uri = LocalUriHandler.current
     val hover = remember { MutableInteractionSource() }
     val hovered by hover.collectIsHoveredAsState()
-    val (label, link, icon) = if (source.type == PatchSourceType.LOCAL) {
+    val [label, link, icon] = if (source.type == PatchSourceType.LOCAL) {
         Triple(source.filePath?.let(::shortenHome) ?: "", null, sourceIcon(source.type))
     } else {
         val url = source.url.orEmpty()
@@ -415,7 +415,11 @@ private fun SourceLink(source: PatchSource) {
                 .padding(top = 3.dp)
                 .hoverable(hover)
                 .then(
-                    if (link != null) Modifier.handCursor().clickable(role = Role.Button) { runCatching { uri.openUri(link) } }
+                    if (link != null) Modifier.handCursor().clickable(role = Role.Button) {
+                        try {
+                            uri.openUri(link)
+                        } catch (_: Exception) {}
+                    }
                     else Modifier
                 ),
             verticalAlignment = Alignment.CenterVertically,
@@ -554,10 +558,10 @@ private fun SignedItem(fingerprint: String, key: String?) {
     MorpheTooltip(text = tip) {
         Row(
             modifier = if (key != null) Modifier.handCursor().clickable(role = Role.Button) {
-                runCatching {
+                try {
                     Toolkit.getDefaultToolkit().systemClipboard.setContents(StringSelection(key), null)
                     copied = true
-                }
+                } catch (_: Exception) {}
             } else Modifier,
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -712,7 +716,7 @@ private fun AppsPopupContent(apps: List<SourceApp>) {
     val shown = remember(apps, query) {
         val needle = query.trim()
         if (needle.isEmpty()) apps
-        else apps.filter { it.displayName.contains(needle, ignoreCase = true) || it.packageName.contains(needle, ignoreCase = true) }
+        else apps.filter { (val packageName, val displayName) -> displayName.contains(needle, ignoreCase = true) || packageName.contains(needle, ignoreCase = true) }
     }
     val listState = rememberLazyListState()
     val scrollbar = MorpheScrollbarStyle()
@@ -880,26 +884,25 @@ private fun Notice(text: String, icon: ImageVector) {
 
 @Composable
 private fun Footer(model: SourceCardModel, actions: SourceCardActions, enabled: Boolean) {
-    val source = model.source
-    val colors = MorpheTheme.colors
-    val on = source.enabled
+    (val type, val on = enabled) = model.source
+    (val primary, val danger) = MorpheTheme.colors
     val versions = actions.onOpenPatches
     val hasUpdate = on && model.updateVersion != null && !model.isLoading
-    val hasAction = source.type == PatchSourceType.LOCAL || (on && (model.signerChanged || model.error != null)) ||
+    val hasAction = type == PatchSourceType.LOCAL || (on && (model.signerChanged || model.error != null)) ||
         model.isPullRequest || hasUpdate || versions != null
     if (!hasAction) return
     FooterBar(highlighted = on && model.updateVersion != null && !model.isLoading && model.error == null) {
         when {
-            source.type == PatchSourceType.LOCAL -> FooterAction(actions.onShowInFolder, enabled, Modifier.weight(1f)) {
+            type == PatchSourceType.LOCAL -> FooterAction(actions.onShowInFolder, enabled, Modifier.weight(1f)) {
                 FooterLabel(stringResource(Res.string.source_card_show_in_folder))
                 model.details?.fileName?.let { FooterHint(it, Modifier.weight(1f, fill = false)) }
                 Spacer(Modifier.weight(1f))
                 FooterIcon(MorpheIcons.OpenInNew)
             }
             on && model.signerChanged -> FooterAction(actions.onReviewSigner, enabled, Modifier.weight(1f)) {
-                FooterLabel(stringResource(Res.string.source_card_review_key), colors.danger)
+                FooterLabel(stringResource(Res.string.source_card_review_key), danger)
                 Spacer(Modifier.weight(1f))
-                FooterIcon(MorpheIcons.KeyboardArrowRight, colors.danger)
+                FooterIcon(MorpheIcons.KeyboardArrowRight, danger)
             }
             on && model.error != null -> FooterAction(actions.onRetry, enabled, Modifier.weight(1f)) {
                 FooterIcon(MorpheIcons.Refresh, size = 16.dp)
@@ -917,7 +920,7 @@ private fun Footer(model: SourceCardModel, actions: SourceCardActions, enabled: 
                     FooterLabel(stringResource(Res.string.source_card_update_to, model.updateVersion))
                 }
                 if (versions != null) {
-                    Box(Modifier.padding(vertical = 12.dp).fillMaxHeight().width(1.dp).background(colors.primary.copy(alpha = 0.22f)))
+                    Box(Modifier.padding(vertical = 12.dp).fillMaxHeight().width(1.dp).background(primary.copy(alpha = 0.22f)))
                     FooterAction(versions, enabled) {
                         FooterLabel(stringResource(Res.string.source_card_all_versions))
                         FooterIcon(MorpheIcons.KeyboardArrowRight)

@@ -67,7 +67,7 @@ fun AppCardFillDialog(
 ) {
     var working by remember { mutableStateOf(initialFill) }
     var mode by remember { mutableStateOf(initialFill.mode) }
-    val palette = cardPalette(working, appIconColorHex, defaultCardPalette())
+    (val base, val end) = cardPalette(working, appIconColorHex, defaultCardPalette())
 
     MorpheDialog(
         onDismiss = onDismiss,
@@ -105,11 +105,11 @@ fun AppCardFillDialog(
                                 working = when (option) {
                                     FillMode.DEFAULT -> null
                                     FillMode.ACCENT -> MorpheFill.Accent
-                                    FillMode.SOLID -> MorpheFill.Solid(palette.base.toArgbInt())
+                                    FillMode.SOLID -> MorpheFill.Solid(base.toArgbInt())
                                     FillMode.GRADIENT -> MorpheFill.Gradient(
                                         stops = listOf(
-                                            MorpheFill.Stop(0f, palette.base.toArgbInt()),
-                                            MorpheFill.Stop(1f, palette.end.toArgbInt()),
+                                            MorpheFill.Stop(0f, base.toArgbInt()),
+                                            MorpheFill.Stop(1f, end.toArgbInt()),
                                         ),
                                     )
                                 }

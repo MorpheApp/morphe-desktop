@@ -91,22 +91,39 @@ object EnabledSourcesLoader {
         val total = enabled.size
         val completedCount = AtomicInteger(0)
         val activeSources = ConcurrentHashMap<String, PatchSource>().apply {
-            enabled.forEach { (source, _) -> put(source.id, source) }
+            enabled.forEach { [source, _] -> put(source.id, source) }
         }
         val downloadFractions = ConcurrentHashMap<String, Float>()
+        val progressLock = Any()
 
-        if (total > 0) {
-            onSourceProgress?.invoke(
-                SourceLoadProgress(
-                    completed = 0,
-                    total = total,
-                    activeSource = enabled.firstOrNull()?.first,
-                    downloadFraction = null,
+        // The shown source changes only when one finishes, and the fraction spans every download.
+        // [onDownloadProgress] names the first source still downloading. The lock keeps reports
+        // from parallel sources in the order they were read.
+        fun reportProgress() {
+            if (onSourceProgress == null && onDownloadProgress == null) return
+            synchronized(progressLock) {
+                val combined = downloadFractions.values.toList()
+                    .takeIf { it.isNotEmpty() }
+                    ?.average()?.toFloat()
+                onSourceProgress?.invoke(
+                    SourceLoadProgress(
+                        completed = completedCount.get(),
+                        total = total,
+                        activeSource = enabled.firstOrNull { activeSources.containsKey(it.first.id) }?.first,
+                        downloadFraction = combined?.takeIf { it > 0f && it < 1f },
+                    )
                 )
-            )
+                if (onDownloadProgress != null && combined != null) {
+                    enabled.firstOrNull { [source, _] ->
+                        activeSources.containsKey(source.id) && downloadFractions.containsKey(source.id)
+                    }?.let { onDownloadProgress(it.first.name, combined) }
+                }
+            }
         }
 
-        val resolved = enabled.map { (source, repo) ->
+        if (total > 0) reportProgress()
+
+        val resolved = enabled.map { [source, repo] ->
             async(Dispatchers.IO) {
                 try {
                     val resolvedSource = resolve(
@@ -114,17 +131,9 @@ object EnabledSourcesLoader {
                         repo = repo,
                         pref = prefsBySource[source.id],
                         excludedMppPatterns = excludedMppPatterns,
-                        onDownloadProgress = { name, pct ->
-                            onDownloadProgress?.invoke(name, pct)
+                        onDownloadProgress = { _, pct ->
                             downloadFractions[source.id] = pct
-                            onSourceProgress?.invoke(
-                                SourceLoadProgress(
-                                    completed = completedCount.get(),
-                                    total = total,
-                                    activeSource = source,
-                                    downloadFraction = pct.takeIf { it > 0f && it < 1f },
-                                )
-                            )
+                            reportProgress()
                         },
                         forceRefresh = forceRefresh || source.id in forceRefreshIds,
                     )
@@ -148,31 +157,22 @@ object EnabledSourcesLoader {
                     ResolvedSource(source = source, error = e.message ?: e.javaClass.simpleName)
                 } finally {
                     activeSources.remove(source.id)
-                    downloadFractions.remove(source.id)
-                    val done = completedCount.incrementAndGet()
-                    if (isActive) {
-                        val nextActive = enabled.firstOrNull { activeSources.containsKey(it.first.id) }?.first
-                        onSourceProgress?.invoke(
-                            SourceLoadProgress(
-                                completed = done,
-                                total = total,
-                                activeSource = nextActive,
-                                downloadFraction = nextActive?.let { downloadFractions[it.id] }?.takeIf { it > 0f && it < 1f },
-                            )
-                        )
-                    }
+                    // A finished download still counts toward the combined fraction, so it never steps back.
+                    downloadFractions.computeIfPresent(source.id) { _, _ -> 1f }
+                    completedCount.incrementAndGet()
+                    if (isActive) reportProgress()
                 }
             }
         }.awaitAll()
 
-        val inputs = resolved.mapNotNull { res ->
-            val file = res.patchFile ?: return@mapNotNull null
+        val inputs = resolved.mapNotNull { (val source, val patchFile) ->
+            val file = patchFile ?: return@mapNotNull null
             val manifestName = PatchBundleManifest.of(file)?.name
-            val effectiveName = res.source.name.takeUnless { PatchSourceNaming.isRawOrCorruptedName(it) }
+            val effectiveName = source.name.takeUnless { PatchSourceNaming.isRawOrCorruptedName(it) }
                 ?: manifestName?.takeUnless { it.isBlank() }
-                ?: PatchSourceNaming.resolveSourceName(file = file, candidateName = res.source.name)
+                ?: PatchSourceNaming.resolveSourceName(file = file, candidateName = source.name)
             MultiSourceLoader.SourceInput(
-                sourceId = res.source.id,
+                sourceId = source.id,
                 sourceName = effectiveName,
                 patchFile = file,
             )
@@ -263,7 +263,7 @@ object EnabledSourcesLoader {
             PatchBundleSignerChangedException(err.signer)
         } else null
 
-        val (res, args) = when (err) {
+        val [res, args] = when (err) {
             is PatchResolver.Error.LocalPathEmpty -> Res.string.source_error_local_no_path to emptyList()
             is PatchResolver.Error.LocalFileNotFound -> Res.string.source_error_local_not_found to listOf(err.fileName)
             is PatchResolver.Error.LocalNoMppInDirectory -> Res.string.source_error_local_no_mpp to listOf(err.dirName)
@@ -291,44 +291,44 @@ object EnabledSourcesLoader {
 
 /** sourceId to resolved version label (e.g. "v1.27.0-dev.2"). */
 fun EnabledSourcesLoader.Result?.sourceVersionMap(): Map<String, String?> =
-    this?.resolved?.associate { it.source.id to it.resolvedVersion } ?: emptyMap()
+    this?.resolved?.associate { (val source, val resolvedVersion) -> source.id to resolvedVersion } ?: emptyMap()
 
 /** Maps source IDs to pinned signing key fingerprints. */
 fun EnabledSourcesLoader.Result?.sourceSigningKeyFingerprintMap(): Map<String, String> =
-    this?.resolved?.mapNotNull { r ->
-        r.signingKeyFingerprint?.let { r.source.id to it }
+    this?.resolved?.mapNotNull { (val source, val signingKeyFingerprint) ->
+        signingKeyFingerprint?.let { source.id to it }
     }?.toMap() ?: emptyMap()
 
 /** Maps source IDs to full pinned signing keys. */
 fun EnabledSourcesLoader.Result?.sourceSigningKeyMap(): Map<String, String> =
-    this?.resolved?.mapNotNull { r ->
-        r.signingKey?.let { r.source.id to it }
+    this?.resolved?.mapNotNull { (val source, val signingKey) ->
+        signingKey?.let { source.id to it }
     }?.toMap() ?: emptyMap()
 
 /** Maps source IDs to signer changed exceptions if a release was refused for signer mismatch. */
 fun EnabledSourcesLoader.Result?.sourceSignerChangedMap(): Map<String, PatchBundleSignerChangedException> =
-    this?.resolved?.mapNotNull { r ->
-        r.signerChangedException?.let { r.source.id to it }
+    this?.resolved?.mapNotNull { (val source, val signerChangedException) ->
+        signerChangedException?.let { source.id to it }
     }?.toMap() ?: emptyMap()
 
 /** Maps source IDs to available newer version string when an update exists. */
 fun EnabledSourcesLoader.Result?.sourceUpdateMap(): Map<String, String> =
-    this?.resolved?.mapNotNull { r ->
-        val current = r.resolvedVersion ?: return@mapNotNull null
-        val latest = r.latestAvailableVersion ?: return@mapNotNull null
-        if (latest != current) r.source.id to latest else null
+    this?.resolved?.mapNotNull { (val source, val resolvedVersion, val latestAvailableVersion) ->
+        val current = resolvedVersion ?: return@mapNotNull null
+        val latest = latestAvailableVersion ?: return@mapNotNull null
+        if (latest != current) source.id to latest else null
     }?.toMap() ?: emptyMap()
 
 /** Maps source IDs to load-failure messages across resolve and load phases. */
 @Composable
 fun EnabledSourcesLoader.Result?.sourceErrorMap(): Map<String, String> {
-    val snapshot = this ?: return emptyMap()
+    (val resolved, val loaded) = this ?: return emptyMap()
     return buildMap {
-        snapshot.resolved.forEach { r ->
-            val msg = r.errorRes?.let { stringResource(it, *r.errorArgs.toTypedArray()) } ?: r.error
-            msg?.let { put(r.source.id, it) }
+        resolved.forEach { (val source, val error, val errorRes, val errorArgs) ->
+            val msg = errorRes?.let { stringResource(it, *errorArgs.toTypedArray()) } ?: error
+            msg?.let { put(source.id, it) }
         }
-        snapshot.loaded.perSource.forEach { s ->
+        loaded.perSource.forEach { s ->
             if (!s.isSuccess) {
                 put(s.sourceId, s.error?.let { resolvePatchLoadError(it) } ?: stringResource(Res.string.source_error_failed_to_load))
             }
@@ -374,27 +374,27 @@ data class SourceDetails(
 )
 
 fun EnabledSourcesLoader.Result?.sourceDetailsMap(): Map<String, SourceDetails> {
-    val snapshot = this ?: return emptyMap()
-    return snapshot.resolved.mapNotNull { r ->
-        val file = r.patchFile ?: return@mapNotNull null
-        val patches = snapshot.patchesBySource[r.source.id] ?: return@mapNotNull null
-        val apps = SupportedAppCatalog.extractSupportedAppsFromMetadata(patches).map { app ->
+    (val resolved, val patchesBySource) = this ?: return emptyMap()
+    return resolved.mapNotNull { (val source, val patchFile, val isOffline, val isPinned, val releasedAtMillis, val pageUrl) ->
+        val file = patchFile ?: return@mapNotNull null
+        val patches = patchesBySource[source.id] ?: return@mapNotNull null
+        val apps = SupportedAppCatalog.extractSupportedAppsFromMetadata(patches).map { (val packageName, val displayName, val appIconColor) ->
             SourceApp(
-                packageName = app.packageName,
-                displayName = app.displayName,
-                patchCount = patches.count { p -> p.compatiblePackages.any { it.name == app.packageName } },
-                iconColorHex = app.appIconColor,
+                packageName = packageName,
+                displayName = displayName,
+                patchCount = patches.count { p -> p.compatiblePackages.any { it.name == packageName } },
+                iconColorHex = appIconColor,
             )
         }.sortedWith(compareByDescending<SourceApp> { it.patchCount }.thenBy { it.displayName })
-        r.source.id to SourceDetails(
+        source.id to SourceDetails(
             patchCount = patches.size,
             sizeBytes = file.takeIf { it.isFile }?.length(),
             apps = apps,
-            isOffline = r.isOffline,
-            isPinned = r.isPinned,
+            isOffline = isOffline,
+            isPinned = isPinned,
             fileName = file.name,
-            releasedAtMillis = r.releasedAtMillis,
-            pageUrl = r.pageUrl,
+            releasedAtMillis = releasedAtMillis,
+            pageUrl = pageUrl,
         )
     }.toMap()
 }
@@ -407,5 +407,7 @@ fun followChannelPref(preRelease: Boolean): SourceVersionPref =
 fun openInFolder(file: File?) {
     val target = file ?: return
     val dir = if (target.isDirectory) target else target.parentFile ?: return
-    runCatching { if (dir.exists()) Desktop.getDesktop().open(dir) }
+    try {
+        if (dir.exists()) Desktop.getDesktop().open(dir)
+    } catch (_: Exception) {}
 }

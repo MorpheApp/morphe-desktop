@@ -129,7 +129,7 @@ internal fun OriginalApksSection(enabled: Boolean) {
                         showConfirm = false
                         scope.launch {
                             withContext(NonCancellable) {
-                                val (result, remaining) = withContext(Dispatchers.IO) {
+                                val [result, remaining] = withContext(Dispatchers.IO) {
                                     CacheManager.clearDirectoryContents("Original APKs", dir) to
                                         CacheManager.getDirectoryStats(dir)
                                 }

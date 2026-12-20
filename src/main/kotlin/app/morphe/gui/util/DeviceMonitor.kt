@@ -71,12 +71,12 @@ object DeviceMonitor {
                 // Log connection and status transitions.
                 val previousById = currentState.devices.associateBy { it.id }
                 val currentById = devices.associateBy { it.id }
-                devices.forEach { dev ->
-                    val prev = previousById[dev.id]
+                devices.forEach { (val id, val status) ->
+                    val prev = previousById[id]
                     when {
-                        prev == null -> Logger.info("Device connected: ${dev.id} (${dev.status})")
-                        prev.status != dev.status ->
-                            Logger.info("Device ${dev.id} status changed: ${prev.status} -> ${dev.status}")
+                        prev == null -> Logger.info("Device connected: $id ($status)")
+                        prev.status != status ->
+                            Logger.info("Device $id status changed: ${prev.status} -> $status")
                     }
                 }
                 currentState.devices.forEach { prev ->

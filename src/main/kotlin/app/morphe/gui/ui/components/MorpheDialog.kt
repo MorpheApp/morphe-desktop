@@ -34,8 +34,8 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheTheme
-import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.gui.ui.theme.outlineBorder
+import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.morphe_desktop.generated.resources.Res
 import app.morphe.morphe_desktop.generated.resources.cancel
 import app.morphe.morphe_desktop.generated.resources.close
@@ -203,6 +203,7 @@ fun MorpheDialogActions(
     dismissLabel: String = stringResource(Res.string.cancel),
     confirmVariant: MorpheButtonVariant = MorpheButtonVariant.PRIMARY,
     customConfirmColor: Color? = null,
+    confirmEnabled: Boolean = true,
 ) {
     MorpheButton(
         label = dismissLabel,
@@ -215,6 +216,7 @@ fun MorpheDialogActions(
         variant = confirmVariant,
         size = MorpheButtonSize.COMPACT,
         customColor = customConfirmColor,
+        enabled = confirmEnabled,
         onClick = onConfirm,
     )
 }

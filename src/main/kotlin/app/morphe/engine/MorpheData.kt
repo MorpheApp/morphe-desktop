@@ -68,7 +68,7 @@ object MorpheData {
             override.mkdirs()
             return Resolution(root = override, bundleRoot = null)
         }
-        val (jarAdjacent, fallbackReason) = tryJarAdjacent()
+        val [jarAdjacent, fallbackReason] = tryJarAdjacent()
         if (jarAdjacent != null) {
             Logger.info("Morphe data root: ${jarAdjacent.absolutePath} (JAR-adjacent)")
             jarAdjacent.mkdirs()

@@ -12,13 +12,13 @@ import app.morphe.engine.workspace.WorkspaceManager
 import app.morphe.patcher.currentPatcherVersion
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.loadPatchesFromJar
+import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.util.concurrent.ConcurrentHashMap
 
 /** Loads patches in parallel from multiple patch bundle files. */
 object MultiSourceLoader {
@@ -78,7 +78,7 @@ object MultiSourceLoader {
         // Deduplicate identical patches while tracking all contributing sources.
         val allPatches = loaded.flatMap { it.patches }.toSet()
         val patchToSourceIds: Map<Patch, Set<String>> = loaded
-            .flatMap { src -> src.patches.map { it to src.sourceId } }
+            .flatMap { (val sourceId, val patches) -> patches.map { it to sourceId } }
             .groupBy({ it.first }, { it.second })
             .mapValues { it.value.toSet() }
 

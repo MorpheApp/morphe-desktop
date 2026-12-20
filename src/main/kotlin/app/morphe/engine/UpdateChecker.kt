@@ -132,7 +132,7 @@ object UpdateChecker {
                 return AppUpdateCheck.UpToDate
             }
 
-            val resolvedAsset = resolveReleaseAsset(latestVersion) ?: return AppUpdateCheck.UpToDate
+            (val url, val name, val sizeBytes) = resolveReleaseAsset(latestVersion) ?: return AppUpdateCheck.UpToDate
 
             return AppUpdateCheck.Available(
                 UpdateInfo(
@@ -140,9 +140,9 @@ object UpdateChecker {
                     latestVersion = latestVersion,
                     crossesDevToStable = isDev && !latestVersion.contains("dev"),
                     downloadLink = releasePageUrl(latestVersion),
-                    assetDownloadUrl = resolvedAsset.url,
-                    assetName = resolvedAsset.name,
-                    assetSizeBytes = resolvedAsset.sizeBytes,
+                    assetDownloadUrl = url,
+                    assetName = name,
+                    assetSizeBytes = sizeBytes,
                 )
             )
         } catch (ex: Exception) {
@@ -212,16 +212,16 @@ object UpdateChecker {
                 Logger.debug("Release v$clean not ready on GitHub API (HTTP ${response.statusCode()})")
                 return null
             }
-            val release = json.decodeFromString<GitHubTagRelease>(response.body())
-            if (release.draft) return null
-            val jarAssets = release.assets.filter { it.name.endsWith(".jar", ignoreCase = true) }
-            val picked = jarAssets.firstOrNull { it.name.endsWith("-all.jar", ignoreCase = true) }
+            (val draft, val assets) = json.decodeFromString<GitHubTagRelease>(response.body())
+            if (draft) return null
+            val jarAssets = assets.filter { it.name.endsWith(".jar", ignoreCase = true) }
+            (val name, val browserDownloadUrl, val size) = jarAssets.firstOrNull { it.name.endsWith("-all.jar", ignoreCase = true) }
                 ?: jarAssets.firstOrNull()
                 ?: return null
             ResolvedAsset(
-                url = picked.browserDownloadUrl,
-                name = picked.name,
-                sizeBytes = picked.size.takeIf { it > 0L },
+                url = browserDownloadUrl,
+                name = name,
+                sizeBytes = size.takeIf { it > 0L },
             )
         } catch (ex: Exception) {
             Logger.debug("GitHub tag lookup for v$clean failed: $ex")
@@ -241,14 +241,14 @@ object UpdateChecker {
 
     /** Formats update notification message string, or null if up to date. */
     fun check(): String? {
-        val info = checkInfo() ?: return null
-        val trackChangesMessage = if (info.crossesDevToStable) {
+        (val currentVersion, val latestVersion, val crossesDevToStable, val downloadLink) = checkInfo() ?: return null
+        val trackChangesMessage = if (crossesDevToStable) {
             "\nNotice: The latest CLI is a stable release. Updating to that will stop dev " +
                     "update notifications. To keep receiving dev updates, skip stable update " +
                     "and wait for the next dev release."
         } else ""
 
-        return "Update available: v${info.latestVersion} (current: v${info.currentVersion})" +
-                "$trackChangesMessage\nRun 'morphe-desktop utility update' or download from ${info.downloadLink}"
+        return "Update available: v$latestVersion (current: v$currentVersion)" +
+                "$trackChangesMessage\nRun 'morphe-desktop utility update' or download from $downloadLink"
     }
 }

@@ -6,6 +6,7 @@
 package app.morphe.gui.ui.components
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
@@ -123,6 +124,7 @@ fun MorpheChoiceChip(
             )
         }
         Row(
+            modifier = Modifier.animateContentSize(MorpheMotion.fastTween()),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {

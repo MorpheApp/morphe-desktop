@@ -7,8 +7,6 @@ package app.morphe.engine.util
 
 import app.morphe.engine.apk.AndroidArchitectures
 import app.morphe.engine.apk.ApkInspector
-import app.morphe.engine.config.EngineConfig
-import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.patcher.profile.DexMetadata
 import java.io.File
 import java.net.InetSocketAddress
@@ -156,9 +154,9 @@ class AdbManager {
 
             // Daemon is down. Spawn it.
             val process = ProcessBuilder(adb, "start-server")
-                .redirectErrorStream(true)
+                .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                .redirectError(ProcessBuilder.Redirect.DISCARD)
                 .start()
-            process.inputStream.bufferedReader().readText() // drain so the child exits cleanly
             val exitCode = process.waitFor()
             if (exitCode != 0) {
                 return@withContext Result.failure(
@@ -376,6 +374,8 @@ class AdbManager {
                 mutableListOf(adb, "-s", targetDevice.id, "install", "-r")
             }
             if (allowDowngrade) command.add("-d") // Allow downgrade
+            command.add("--user") // Primary user only; without it the app also lands in every other user and profile
+            command.add("0")
             if (withInstaller && !effectiveInstaller.isNullOrBlank()) {
                 command.add("-i") // Record installer source (blocks Play auto-update)
                 command.add(effectiveInstaller)
@@ -405,8 +405,8 @@ class AdbManager {
                     Logger.info("APK installed successfully")
                     Result.success(Unit)
                 } else {
-                    val errorInfo = parseInstallError(outputStr)
-                    Result.failure(AdbException(errorInfo.technicalMessage, errorInfo.errorCode, errorInfo.formatArgs))
+                    (val technicalMessage, val errorCode, val formatArgs) = parseInstallError(outputStr)
+                    Result.failure(AdbException(technicalMessage, errorCode, formatArgs))
                 }
             } catch (e: Exception) {
                 Logger.error("Error installing APK", e)
@@ -960,9 +960,9 @@ class AdbManager {
 
             try {
                 val crash = ProcessBuilder(adb, "-s", deviceId, "logcat", "-b", "crash", "-c")
-                    .redirectErrorStream(true)
+                    .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                    .redirectError(ProcessBuilder.Redirect.DISCARD)
                     .start()
-                crash.inputStream.bufferedReader().readText()
                 crash.waitFor()
             } catch (_: Exception) {}
 
@@ -1074,22 +1074,21 @@ class AdbManager {
         Result.success(LinkHandlingResult(patchedChanged = true, stockChanged = stockChanged))
     }
 
-    /**
-     * After [record]'s patched app was installed on [deviceId], routes its web links to it when
-     * [config] turns that on, also taking them from the stock app when [config] says to.
-     */
-    suspend fun routeLinksAfterInstall(
-        deviceId: String,
-        record: PatchedAppRecord,
-        config: EngineConfig,
-    ) {
-        if (!config.autoRouteLinksAfterInstall) return
-        setLinkHandling(
-            deviceId = deviceId,
-            patchedPackage = record.installedPackageName,
-            stockPackage = if (config.disableStockLinksAfterInstall) record.packageName else null,
-            enable = true,
-        )
+    /** Opens [packageName]'s launcher activity on [deviceId]. */
+    suspend fun launchApp(deviceId: String, packageName: String): Result<Unit> {
+        val output = shellOutput(deviceId, "monkey -p ${shellQuote(packageName)} -c android.intent.category.LAUNCHER 1")
+            ?.decodeToString()
+        return if (output != null && !output.contains("No activities found", ignoreCase = true)) {
+            Result.success(Unit)
+        } else {
+            Result.failure(
+                AdbException(
+                    "Could not open $packageName on $deviceId",
+                    AdbErrorCode.RUN_COMMAND_FAILED,
+                    listOf(output?.trim().orEmpty().ifEmpty { packageName }),
+                )
+            )
+        }
     }
 
     /** Runs a sequence of ADB shell commands, stopping on first failure. */
@@ -1215,8 +1214,9 @@ class AdbManager {
         val adb = findAdb() ?: return@withContext false
         try {
             val process = ProcessBuilder(adb, "-s", deviceId, "pull", remotePath, localFile.absolutePath)
-                .redirectErrorStream(true).start()
-            process.inputStream.readBytes() // drain so the child exits cleanly
+                .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                .redirectError(ProcessBuilder.Redirect.DISCARD)
+                .start()
             process.waitFor() == 0 && localFile.isFile
         } catch (_: Exception) {
             false
@@ -1354,7 +1354,9 @@ class AdbManager {
                 )
             output.contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE") ->
                 InstallErrorInfo(
-                    "Update is incompatible with currently installed version (INSTALL_FAILED_UPDATE_INCOMPATIBLE)",
+                    "Update is incompatible with currently installed version (INSTALL_FAILED_UPDATE_INCOMPATIBLE). " +
+                        "The app may still be installed in another user or profile (e.g. work profile, Private Space, " +
+                        "Secure Folder): remove it from all of them with 'adb uninstall <package>' and try again",
                     AdbErrorCode.INSTALL_UPDATE_INCOMPATIBLE,
                 )
             output.contains("INSTALL_FAILED_USER_RESTRICTED") ->

@@ -29,6 +29,8 @@
     <string name="update_banner_failed">અપડેટ નિષ્ફળ થયું</string>
     <!-- Licenses Dialog -->
     <!-- Settings -->
+    <string name="settings_footer_key_default">ડિફૉલ્ટ</string>
+    <string name="settings_file_name_token_app">ઍપ્લિકેશનનું નામ</string>
     <!-- Settings - Appearance -->
     <string name="settings_appearance_background_animation">બેકગ્રાઉન્ડ એનિમેશન</string>
     <!-- Settings - Advanced -->
@@ -44,4 +46,11 @@
     <!-- Navigation Pill -->
     <!-- Settings - Search & Inline Views -->
     <!-- More apps card & community patches -->
+    <!-- Result screen: handoff -->
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <string name="handoff_step_install">ઇન્સ્ટોલ કરી રહ્યું છે...</string>
+    <string name="handoff_step_mount">માઉન્ટ કરી રહ્યું છે...</string>
+    <string name="handoff_copy_error">ભૂલ કોપી કરો</string>
+    <string name="handoff_log_check">તપાસો</string>
+    <string name="handoff_toast_copied_error">ભૂલ ક્લિપબોર્ડ પર કૉપિ કરવામાં આવેલ છે</string>
 </resources>

@@ -8,12 +8,12 @@ package app.morphe.gui.ui.components.color
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import app.morphe.engine.MorpheData
+import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import java.io.File
 
 val MORPHE_SWATCHES = listOf(
     0xFFFFFFFF.toInt(), 0xFF000000.toInt(), 0xFFFF0033.toInt(), 0xFF00E5FF.toInt(),
@@ -60,7 +60,9 @@ object CustomSwatches {
     private fun save() {
         val snapshot = colors.toList()
         CoroutineScope(Dispatchers.IO).launch {
-            runCatching { file.writeText(json.encodeToString(snapshot)) }
+            try {
+                file.writeText(json.encodeToString(snapshot))
+            } catch (_: Exception) {}
         }
     }
 }

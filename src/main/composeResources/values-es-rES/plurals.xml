@@ -28,6 +28,14 @@
         <item quantity="one">%1$d parche</item>
         <item quantity="other">%1$d parches</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d problema requiere atención</item>
+        <item quantity="other">%1$d problemas requieren atención</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d ajuste coincide con "%2$s"</item>
+        <item quantity="other">%1$d ajustes coinciden con "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d tarjeta anula esto</item>
         <item quantity="other">%1$d tarjetas anulan esto</item>
@@ -39,6 +47,10 @@
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="one">%1$d núcleo</item>
         <item quantity="other">%1$d núcleos</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d advertencia</item>
+        <item quantity="other">%1$d advertencias</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d cambio</item>
@@ -63,10 +75,6 @@
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d archivo)</item>
         <item quantity="other">%1$s (%2$d archivos)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Total: %1$s (%2$d archivo)</item>
-        <item quantity="other">Total: %1$s (%2$d archivos)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d versión más reciente que</item>
@@ -99,6 +107,27 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d seleccionados</item>
         <item quantity="other">%1$d seleccionados</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d dispositivo</item>
+        <item quantity="other">%1$d dispositivos</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s está **en %2$d de %3$d dispositivo.**</item>
+        <item quantity="other">%1$s está **en %2$d de %3$d dispositivos.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Listo para instalar en tu dispositivo</item>
+        <item quantity="other">Listo para instalar en tus dispositivos</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Listo para instalar en tu dispositivo. %1$s en %2$s se actualizará en el lugar y conservará los datos de la aplicación</item>
+        <item quantity="other">Listo para instalar en tus dispositivos. %1$s en %2$s se actualizará en su lugar y conservará los datos de la aplicación</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Instalando en %1$s. Mantén el dispositivo conectado</item>
+        <item quantity="other">Instalando en %1$s. Mantén los dispositivos conectados</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

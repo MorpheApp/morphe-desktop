@@ -37,17 +37,17 @@ internal fun VersionWarningDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val warningContent = resolveVersionWarningContent(
+    (val title, val message, val colorType) = resolveVersionWarningContent(
         versionStatus = versionStatus,
         currentVersion = currentVersion,
         requiredBuildCodes = requiredBuildCodes,
         currentBuildCode = currentBuildCode,
     )
-    val warnColor = warningContent.colorType.toColor()
+    val warnColor = colorType.toColor()
 
     MorpheDialog(
         onDismiss = onDismiss,
-        title = warningContent.title,
+        title = title,
         icon = MorpheIcons.Warning,
         accent = warnColor,
         actions = {
@@ -59,7 +59,7 @@ internal fun VersionWarningDialog(
             )
         },
     ) {
-        MorpheDialogText(warningContent.message)
+        MorpheDialogText(message)
     }
 }
 
@@ -75,7 +75,7 @@ internal fun ForgetConfirmDialog(
 ) {
     MorpheDialog(
         onDismiss = onDismiss,
-        title = stringResource(Res.string.home_dialog_forget_title, record.displayName),
+        title = stringResource(Res.string.home_dialog_forget_title, record.installedAppName),
         icon = MorpheIcons.Delete,
         accent = MorpheTheme.colors.danger,
         actions = {
@@ -88,7 +88,7 @@ internal fun ForgetConfirmDialog(
         },
     ) {
         MorpheDialogText(
-            stringResource(Res.string.home_dialog_forget_message, record.displayName)
+            stringResource(Res.string.home_dialog_forget_message, record.installedAppName)
         )
         if (hasKeptOriginal) {
             DialogCheckboxRow(
@@ -115,7 +115,7 @@ internal fun UninstallConfirmDialog(
     val dangerColor = MorpheTheme.colors.danger
     MorpheDialog(
         onDismiss = onDismiss,
-        title = stringResource(Res.string.home_dialog_uninstall_title, record.displayName),
+        title = stringResource(Res.string.home_dialog_uninstall_title, record.installedAppName),
         icon = MorpheIcons.Delete,
         accent = dangerColor,
         actions = {
@@ -128,7 +128,7 @@ internal fun UninstallConfirmDialog(
         },
     ) {
         MorpheDialogText(
-            stringResource(Res.string.home_dialog_uninstall_message, record.displayName)
+            stringResource(Res.string.home_dialog_uninstall_message, record.installedAppName)
         )
         DialogCheckboxRow(
             checked = alsoForget,

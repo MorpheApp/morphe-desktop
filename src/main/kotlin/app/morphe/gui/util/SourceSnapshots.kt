@@ -58,7 +58,7 @@ object SourceSnapshots {
         enabled: List<Pair<PatchSource, PatchRepository?>>,
         keys: Map<String, String>,
     ): EnabledSourcesLoader.Result? {
-        val sources = enabled.map { (source, repo) ->
+        val sources = enabled.map { [source, repo] ->
             val snapshot = runCatching { json.decodeFromString(Snapshot.serializer(), fileFor(source.id).readText()) }
                 .getOrNull()
                 ?.takeIf { it.key == keys[source.id] }
@@ -87,16 +87,15 @@ object SourceSnapshots {
                 patchToSourceIds = emptyMap(),
             ),
             unionPatches = sources.flatMap { it.second },
-            patchesBySource = sources.associate { (r, patches) -> r.source.id to patches },
+            patchesBySource = sources.associate { [r, patches] -> r.source.id to patches },
         )
     }
 
     /** Saves what each source in [result] loaded under its [keys], and drops the snapshots of those that failed. */
     fun write(result: EnabledSourcesLoader.Result, keys: Map<String, String>) {
         val failed = result.loaded.perSource.filterNot { it.isSuccess }.map { it.sourceId }.toSet()
-        for (r in result.resolved) {
-            val id = r.source.id
-            val file = r.patchFile
+        for ((val source, val file = patchFile, val resolvedVersion, val releasedAtMillis, val pageUrl, val channel, val isPinned) in result.resolved) {
+            val id = source.id
             val patches = result.patchesBySource[id]
             val key = keys[id]
             if (file == null || patches == null || key == null || id in failed) {
@@ -108,12 +107,12 @@ object SourceSnapshots {
                 key = key,
                 filePath = file.absolutePath,
                 fileStamp = stampOf(file),
-                name = r.source.name,
-                resolvedVersion = r.resolvedVersion,
-                releasedAtMillis = r.releasedAtMillis,
-                pageUrl = r.pageUrl,
-                channel = r.channel,
-                isPinned = r.isPinned,
+                name = source.name,
+                resolvedVersion = resolvedVersion,
+                releasedAtMillis = releasedAtMillis,
+                pageUrl = pageUrl,
+                channel = channel,
+                isPinned = isPinned,
                 patches = patches,
             )
             val header = snapshot.copy(patches = emptyList())
@@ -122,7 +121,7 @@ object SourceSnapshots {
                 dir.mkdirs()
                 fileFor(id).writeText(json.encodeToString(Snapshot.serializer(), snapshot))
                 written[id] = header
-            }.onFailure { Logger.warn("Could not save the snapshot of patch source '${r.source.name}'", it) }
+            }.onFailure { Logger.warn("Could not save the snapshot of patch source '${source.name}'", it) }
         }
     }
 }

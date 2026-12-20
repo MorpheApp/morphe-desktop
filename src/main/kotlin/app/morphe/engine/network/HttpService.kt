@@ -81,7 +81,7 @@ class HttpService(
             val requestBuilder = JdkHttpRequest.newBuilder(URI(url))
                 .timeout(Duration.ofSeconds(15))
                 .GET()
-            headers.forEach { (k, v) -> requestBuilder.header(k, v) }
+            headers.forEach { [k, v] -> requestBuilder.header(k, v) }
             val response = redirectlessClient.send(
                 requestBuilder.build(),
                 JdkHttpResponse.BodyHandlers.discarding(),
@@ -137,7 +137,9 @@ class HttpService(
             }
             return finalizePartFile(part, saveLocation, url)
         } catch (t: Throwable) {
-            runCatching { if (part.exists()) part.delete() }
+            try {
+                if (part.exists()) part.delete()
+            } catch (_: Exception) {}
             throw t
         }
     }
@@ -150,10 +152,10 @@ class HttpService(
         pat: String? = null,
     ): GitHubPrAsset {
         val pullUrl = "https://api.github.com/repos/$owner/$repo/pulls/$pullRequestNumber"
-        val pull: GitHubPull = request(pullUrl) {
+        (val title, val head) = request<GitHubPull>(pullUrl) {
             headers { applyGitHubApiHeaders(pat) }
         }
-        val targetSha = pull.head.sha
+        val targetSha = head.sha
         if (targetSha.isBlank()) {
             throw IllegalStateException("Failed to resolve HEAD commit SHA for PR #$pullRequestNumber")
         }
@@ -173,26 +175,26 @@ class HttpService(
             page++
         }
 
-        val run = matchingRun
+        (val id, val headSha, val displayTitle) = matchingRun
             ?: throw IllegalStateException("No GitHub Actions run found for PR #$pullRequestNumber (SHA: $targetSha)")
 
-        val artifactsUrl = "https://api.github.com/repos/$owner/$repo/actions/runs/${run.id}/artifacts"
+        val artifactsUrl = "https://api.github.com/repos/$owner/$repo/actions/runs/$id/artifacts"
         val artifactsResponse: GitHubArtifactsResponse = request(artifactsUrl) {
             headers { applyGitHubApiHeaders(pat) }
         }
 
-        val artifact = artifactsResponse.artifacts.firstOrNull {
+        (val name, val sizeInBytes, val archiveDownloadUrl, val createdAt) = artifactsResponse.artifacts.firstOrNull {
             it.name.contains("patch", ignoreCase = true) || it.name.endsWith(".mpp", ignoreCase = true)
         } ?: artifactsResponse.artifacts.firstOrNull()
             ?: throw IllegalStateException("No artifacts found for PR #$pullRequestNumber, did the GitHub Action run successfully?")
 
         return GitHubPrAsset(
-            downloadUrl = artifact.archiveDownloadUrl,
-            headSha = run.headSha,
-            artifactName = artifact.name,
-            sizeInBytes = artifact.sizeInBytes,
-            createdAt = artifact.createdAt,
-            title = run.displayTitle ?: pull.title,
+            downloadUrl = archiveDownloadUrl,
+            headSha = headSha,
+            artifactName = name,
+            sizeInBytes = sizeInBytes,
+            createdAt = createdAt,
+            title = displayTitle ?: title,
             pageUrl = "https://github.com/$owner/$repo/pull/$pullRequestNumber"
         )
     }
@@ -282,7 +284,9 @@ class HttpService(
             }
             return finalizePartFile(part, saveLocation, url)
         } catch (t: Throwable) {
-            runCatching { if (part.exists()) part.delete() }
+            try {
+                if (part.exists()) part.delete()
+            } catch (_: Exception) {}
             throw t
         }
     }
@@ -373,8 +377,8 @@ class HttpService(
     /** HTTP error preserving status, request URL, and response snippet for diagnostics. */
     class HttpException(
         val status: HttpStatusCode?,
-        val requestUrl: String? = null,
-        val responseBodySnippet: String? = null,
+        requestUrl: String? = null,
+        responseBodySnippet: String? = null,
         cause: Throwable? = null,
     ) : Exception(
         buildString {

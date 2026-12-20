@@ -57,15 +57,15 @@ fun CardFillHost(
 
     CompositionLocalProvider(LocalCardFills provides state) {
         content()
-        editing?.let { target ->
+        editing?.let { (val packageName, val appName, val appIconColorHex) ->
             AppCardFillDialog(
-                appName = target.appName,
-                appIconColorHex = target.appIconColorHex,
-                initialFill = target.packageName?.let { fills[it] } ?: globalFill,
+                appName = appName,
+                appIconColorHex = appIconColorHex,
+                initialFill = packageName?.let { fills[it] } ?: globalFill,
                 onDismiss = { editing = null },
                 onSave = { fill ->
-                    if (target.packageName == null) onGlobalChange(fill)
-                    else onChange(target.packageName, fill)
+                    if (packageName == null) onGlobalChange(fill)
+                    else onChange(packageName, fill)
                     editing = null
                 },
             )

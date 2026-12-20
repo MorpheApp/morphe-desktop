@@ -93,6 +93,7 @@ private class TokenForm(initialSaved: String) {
 @Composable
 internal fun AccessTokensSection(
     enabled: Boolean = true,
+    problem: String? = null,
     tokens: AccessTokens = AccessTokens.shared,
 ) {
     val httpClient: HttpClient = koinInject()
@@ -145,7 +146,12 @@ internal fun AccessTokensSection(
     }
 
     SettingsGroup {
-        blockItem(key = "access_tokens_editor") {
+        blockItem(
+            key = "access_tokens_editor",
+            title = stringResource(Res.string.settings_section_access_tokens),
+            keywords = listOf("github", "gitlab", "pat", "token", "private", "pull request"),
+            problem = problem,
+        ) {
             val alpha = if (enabled) 1f else 0.5f
 
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -236,7 +242,7 @@ internal fun AccessTokensSection(
                         enabled = enabled && !anyChecking && hasUnsavedChanges,
                         onClick = {
                             scope.launch {
-                                val turnedDown = forms.entries.firstOrNull { (host, hostForm) ->
+                                val turnedDown = forms.entries.firstOrNull { [host, hostForm] ->
                                     hostForm.verdict { tokens.check(http, host, it) } == TokenCheck.Rejected
                                 }
                                 if (turnedDown != null) shownHost = turnedDown.key
@@ -254,7 +260,7 @@ internal fun AccessTokensSection(
                             onClick = {
                                 scope.launch {
                                     val hostToRemove = shownHost
-                                    store(forms.mapValues { (host, hostForm) -> if (host == hostToRemove) "" else hostForm.saved })
+                                    store(forms.mapValues { [host, hostForm] -> if (host == hostToRemove) "" else hostForm.saved })
                                 }
                             },
                         )
@@ -265,7 +271,14 @@ internal fun AccessTokensSection(
 
         actionItem(
             key = "access_tokens_create",
-            icon = shownHost.codeHost.icon(),
+            leading = {
+                Icon(
+                    imageVector = shownHost.codeHost.icon(),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(18.dp),
+                )
+            },
             title = stringResource(Res.string.settings_access_token_create, hostName),
             description = stringResource(
                 Res.string.settings_access_token_create_description,

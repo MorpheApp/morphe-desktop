@@ -14,6 +14,7 @@ import app.morphe.engine.util.Logger
 import io.ktor.client.request.headers
 import io.ktor.http.HttpHeaders
 import java.io.File
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -43,6 +44,8 @@ open class GitHubPatchSource(
             }
             Logger.info("GitHub: fetched ${releases.size} releases from $repoPath")
             Result.success(releases)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Logger.warn("GitHub releases fetch error for $repoPath: ${e.message}")
             Result.failure(e)

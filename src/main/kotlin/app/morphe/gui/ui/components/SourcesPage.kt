@@ -5,40 +5,41 @@
 
 package app.morphe.gui.ui.components
 
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.drawOutline
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector2D
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.draw.clip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -73,8 +74,6 @@ import app.morphe.gui.util.openInFolder
 import app.morphe.morphe_desktop.generated.resources.*
 import java.io.File
 import kotlin.math.max
-import kotlin.time.Duration.Companion.milliseconds
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -127,6 +126,10 @@ fun SourcesPage(
     val canReorder = enabled && sources.size > 1
     val enabledCount = sources.count { it.enabled }
     val ordered = workingOrder.mapNotNull { sourcesById[it] }
+
+    var entranceShown by rememberSaveable { mutableStateOf(false) }
+    val playEntrance = remember { !entranceShown }
+    LaunchedEffect(Unit) { entranceShown = true }
 
     val uriHandler = LocalUriHandler.current
     val scroll = rememberScrollState()
@@ -191,8 +194,21 @@ fun SourcesPage(
                                 onEdit = { editingSource = source },
                                 onRemove = if (source.deletable) ({ removingSource = source }) else null,
                                 onOpenPatches = onOpenPatches?.let { open -> { open(id) } },
-                                onOpenPullRequest = { source.url?.let { runCatching { uriHandler.openUri(it) } } },
-                                onReportIssue = issuesUrl?.let { url -> { runCatching { uriHandler.openUri(url) } } },
+                                onOpenPullRequest = {
+                                    val url = source.url
+                                    if (url != null) {
+                                        try {
+                                            uriHandler.openUri(url)
+                                        } catch (_: Exception) {}
+                                    }
+                                },
+                                onReportIssue = issuesUrl?.let { url ->
+                                    {
+                                        try {
+                                            uriHandler.openUri(url)
+                                        } catch (_: Exception) {}
+                                    }
+                                },
                                 onFollowLatest = { onFollowLatest(source) },
                                 onRetry = onRefresh,
                                 onRefresh = { onRefreshSource(id) },
@@ -232,7 +248,7 @@ fun SourcesPage(
                                                 if (draggingId != id) return@detectDragGestures
                                                 change.consume()
                                                 pointer += amount
-                                                val target = slots.entries.firstOrNull { (otherId, rect) ->
+                                                val target = slots.entries.firstOrNull { [otherId, rect] ->
                                                     otherId != id && otherId in workingOrder && rect.contains(pointer)
                                                 }?.key ?: return@detectDragGestures
                                                 val from = workingOrder.indexOf(id)
@@ -250,13 +266,13 @@ fun SourcesPage(
                                         )
                                     }
                                     .animatePlacement(enabled = !isDragging)
-                                    .staggeredEntrance(index)
+                                    .staggeredEntrance(index, play = playEntrance)
                                     .zIndex(if (isDragging) 1f else 0f)
                                     .graphicsLayer {
                                         if (isDragging) {
-                                            val slot = slots[id] ?: return@graphicsLayer
-                                            translationX = pointer.x - grab.x - slot.left
-                                            translationY = pointer.y - grab.y - slot.top
+                                            (val left, val top) = slots[id] ?: return@graphicsLayer
+                                            translationX = pointer.x - grab.x - left
+                                            translationY = pointer.y - grab.y - top
                                             scaleX = 1.02f
                                             scaleY = 1.02f
                                             shadowElevation = 24f
@@ -341,12 +357,12 @@ fun SourcesPage(
         }
     }
 
-    removingSource?.let { src ->
+    removingSource?.let { (val id, val name) ->
         MorpheDialog(
             onDismiss = { removingSource = null },
             icon = MorpheIcons.Delete,
             accent = MorpheTheme.colors.danger,
-            title = stringResource(Res.string.source_remove_title, src.name),
+            title = stringResource(Res.string.source_remove_title, name),
             content = { MorpheDialogText(stringResource(Res.string.source_remove_body)) },
             actions = {
                 MorpheDialogActions(
@@ -354,7 +370,7 @@ fun SourcesPage(
                     confirmVariant = MorpheButtonVariant.DANGER,
                     onDismiss = { removingSource = null },
                     onConfirm = {
-                        onRemove(src.id)
+                        onRemove(id)
                         removingSource = null
                     },
                 )
@@ -487,22 +503,6 @@ private fun Modifier.animatePlacement(enabled: Boolean): Modifier = composed {
         }
 }
 
-private fun Modifier.staggeredEntrance(index: Int): Modifier = composed {
-    val progress = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
-        delay((80L + index * 40L).milliseconds)
-        progress.animateTo(1f, spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow))
-    }
-    graphicsLayer {
-        val p = progress.value
-        alpha = p.coerceIn(0f, 1f)
-        translationY = (1f - p) * 10.dp.toPx()
-        val scale = 0.98f + 0.02f * p
-        scaleX = scale
-        scaleY = scale
-    }
-}
-
 @Composable
 private fun DeveloperMppExclusionsSection(enabled: Boolean) {
     val engineConfigRepository = koinInject<EngineConfigRepository>()
@@ -513,8 +513,8 @@ private fun DeveloperMppExclusionsSection(enabled: Boolean) {
         engineConfigRepository.loadConfig()
     }
 
-    val currentConfig = config ?: return
-    if (!currentConfig.developerOptions) return
+    (val developerOptions, val excludedMppPatterns) = config ?: return
+    if (!developerOptions) return
 
     val scheme = MaterialTheme.colorScheme
     val shape = MorpheTheme.shapes.large
@@ -544,7 +544,7 @@ private fun DeveloperMppExclusionsSection(enabled: Boolean) {
             )
         }
         ExcludedPatternsEditor(
-            patterns = currentConfig.excludedMppPatterns,
+            patterns = excludedMppPatterns,
             onChange = { next -> scope.launch { engineConfigRepository.setExcludedMppPatterns(next) } },
             enabled = enabled,
             modifier = Modifier.weight(0.55f),

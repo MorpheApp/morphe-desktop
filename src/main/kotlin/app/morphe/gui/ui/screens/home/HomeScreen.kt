@@ -30,18 +30,18 @@ import app.morphe.gui.LocalNavController
 import app.morphe.gui.PatchSelectionParams
 import app.morphe.gui.PatchSelectionScreenRoute
 import app.morphe.gui.PatchesScreenRoute
+import app.morphe.gui.PatchingScreenRoute
 import app.morphe.gui.batch.BatchPatchCoordinator
 import app.morphe.gui.batch.BatchTarget
 import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.model.PatchSourceType
-import app.morphe.gui.PatchingScreenRoute
 import app.morphe.gui.data.repository.AppUpdateManager
 import app.morphe.gui.data.repository.AppUpdateState
 import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.navigateComplex
-import app.morphe.gui.ui.components.PatchSourceDialog
 import app.morphe.gui.ui.components.LocalSettingsState
 import app.morphe.gui.ui.components.MorpheErrorBar
+import app.morphe.gui.ui.components.PatchSourceDialog
 import app.morphe.gui.ui.components.SettingsPage
 import app.morphe.gui.ui.components.SourcesPage
 import app.morphe.gui.ui.screens.home.components.ForgetConfirmDialog
@@ -74,6 +74,7 @@ import java.io.File
 import java.util.UUID
 import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.koin.compose.koinInject
@@ -125,17 +126,26 @@ fun HomeScreenContent(
     }
 
     val pagerState = rememberPagerState(initialPage = uiState.selectedPage.ordinal) { HomePage.entries.size }
+    var pageOrder by remember { mutableStateOf<List<HomePage>>(HomePage.entries) }
     val openPage: (HomePage) -> Unit = { page ->
         viewModel.selectPage(page)
     }
     LaunchedEffect(uiState.selectedPage) {
-        val target = uiState.selectedPage.ordinal
-        if (pagerState.currentPage != target) {
-            if (abs(target - pagerState.currentPage) > 1) {
-                pagerState.scrollToPage(if (target > pagerState.currentPage) target - 1 else target + 1)
+        val target = uiState.selectedPage
+        val shown = pagerState.layoutInfo.visiblePagesInfo
+            .firstOrNull { it.index == pagerState.currentPage }?.key as? HomePage
+            ?: pageOrder[pagerState.currentPage]
+        val order = if (shown == target) pageOrder else HomePage.entries.toMutableList().apply {
+            if (abs(target.ordinal - shown.ordinal) > 1) {
+                remove(target)
+                add(indexOf(shown) + if (target > shown) 1 else 0, target)
             }
-            pagerState.animateScrollToPage(target)
         }
+        if (order != pageOrder) {
+            pageOrder = order
+            snapshotFlow { pagerState.currentPage }.first { order[it] == shown }
+        }
+        pagerState.animateScrollToPage(order.indexOf(target))
     }
 
     val settingsState = LocalSettingsState.current
@@ -309,7 +319,7 @@ fun HomeScreenContent(
                         viewModel.resolvePatchFilesFor(record, overrides, chosenSource) { name, pct ->
                             patchPrepProgress = name to pct
                         }
-                            .onSuccess { (files, names) ->
+                            .onSuccess { [files, names] ->
                                 detailRecord = null
                                 if (isSimple) {
                                     val config = viewModel.createSimpleRepatchConfig(record, apkPath, files.map { File(it) }, chosenSource)
@@ -333,10 +343,10 @@ fun HomeScreenContent(
             onForget = { onForget(record.packageName) },
             onOpenFolder = {
                 coroutineScope.launch(Dispatchers.IO) {
-                    runCatching {
+                    try {
                         val parent = File(record.outputApkPath).parentFile
                         if (parent != null && parent.exists()) Desktop.getDesktop().open(parent)
-                    }
+                    } catch (_: Exception) {}
                 }
             },
             onInstall = { viewModel.installPatchedApp(record.packageName) },
@@ -368,10 +378,10 @@ fun HomeScreenContent(
             val patchSourcesForSelectedApk: List<String> = uiState.apkInfo?.let { info ->
                 val snapshot = resolvedSnapshot ?: return@let null
                 snapshot.patchesBySource.entries
-                    .filter { (_, patches) ->
+                    .filter { [_, patches] ->
                         patches.any { p -> p.compatiblePackages.any { it.name == info.packageName } }
                     }
-                    .mapNotNull { (sourceId, _) ->
+                    .mapNotNull { [sourceId, _] ->
                         allSources.firstOrNull { it.id == sourceId }?.name
                     }
             } ?: emptyList()
@@ -399,15 +409,15 @@ fun HomeScreenContent(
                 }
                 val app = SupportedAppCatalog.extractSupportedAppsFromMetadata(relevantPatches)
                     .firstOrNull { it.packageName == apk.packageName }
-                val resolution = if (app != null) {
+                (val status, val suggestedVersion, val requiredBuildCodes) = if (app != null) {
                     resolveVersionStatus(apk.versionName, app, apk.versionCode)
                 } else {
                     VersionResolution(VersionStatus.UNKNOWN, null)
                 }
                 apk.copy(
-                    versionStatus = resolution.status,
-                    suggestedVersion = resolution.suggestedVersion,
-                    requiredBuildCodes = resolution.requiredBuildCodes,
+                    versionStatus = status,
+                    suggestedVersion = suggestedVersion,
+                    requiredBuildCodes = requiredBuildCodes,
                     isUnsupportedApp = app == null,
                     formFactor = app?.formFactor ?: apk.formFactor,
                 )
@@ -472,9 +482,9 @@ fun HomeScreenContent(
             val sourceNamesByPackage: Map<String, List<String>> = if (resolvedSnapshot == null) {
                 emptyMap()
             } else {
-                val sourceIdToName = allSources.associate { it.id to it.name }
+                val sourceIdToName = allSources.associate { (val id, val name) -> id to name }
                 val accum = mutableMapOf<String, MutableList<String>>()
-                resolvedSnapshot.patchesBySource.forEach { (sourceId, patches) ->
+                resolvedSnapshot.patchesBySource.forEach { [sourceId, patches] ->
                     val name = sourceIdToName[sourceId] ?: return@forEach
                     val packages = patches.flatMap { it.compatiblePackages.map { p -> p.name } }
                         .filter { it.isNotBlank() }
@@ -551,13 +561,14 @@ fun HomeScreenContent(
                             onOpenBatch = { viewModel.openBatchQueue() },
                             onDismissBatch = { batchPatchCoordinator.clear() },
                         )
+                        val pages = pageOrder
                         HorizontalPager(
                             state = pagerState,
                             userScrollEnabled = false,
                             modifier = Modifier.weight(1f).fillMaxWidth(),
-                            key = { index -> HomePage.entries[index] }
+                            key = { index -> pages[index] }
                         ) { index ->
-                            when (HomePage.entries[index]) {
+                            when (pages[index]) {
                                 HomePage.SOURCES -> {
                                     val snapshot = viewModel.getResolvedSourcesSnapshot()
                                     val details = remember(snapshot) { snapshot.sourceDetailsMap() }

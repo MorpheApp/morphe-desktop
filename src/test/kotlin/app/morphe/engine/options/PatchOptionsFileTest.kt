@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.option
 import app.morphe.patcher.patch.patch
 import java.io.File
+import kotlin.io.path.createTempDirectory
 import kotlin.reflect.typeOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -22,7 +23,7 @@ import kotlinx.serialization.json.JsonPrimitive
 class PatchOptionsFileTest {
     @Test
     fun `snapshot updates match bundle metadata without reopening source files`() {
-        val directory = kotlin.io.path.createTempDirectory().toFile()
+        val directory = createTempDirectory().toFile()
         try {
             val file = directory.resolve("options.json")
             val first = PatchBundle(
@@ -143,9 +144,9 @@ class PatchOptionsFileTest {
 
         val result = setOf(patch).mergeWithBundle(existing = userBundle)
 
-        val themeEntry = result.patches["Theme"]!!
-        assertEquals(false, themeEntry.enabled)
-        assertEquals(JsonPrimitive("dark"), themeEntry.options["colorScheme"])
+        (val enabled, val options) = result.patches["Theme"]!!
+        assertEquals(false, enabled)
+        assertEquals(JsonPrimitive("dark"), options["colorScheme"])
     }
 
     @Test
@@ -201,7 +202,7 @@ class PatchOptionsFileTest {
 
     @Test
     fun `updateOptionsFileFromBundles keeps user values and other bundles`() {
-        val directory = kotlin.io.path.createTempDirectory().toFile()
+        val directory = createTempDirectory().toFile()
         try {
             val mpp = directory.resolve("a.mpp").apply { writeText("a") }
             val file = directory.resolve("options.json")
@@ -248,7 +249,7 @@ class PatchOptionsFileTest {
 
     @Test
     fun `updateOptionsFileFromBundles filters by package and replaces invalid JSON`() {
-        val directory = kotlin.io.path.createTempDirectory().toFile()
+        val directory = createTempDirectory().toFile()
         try {
             val mpp = directory.resolve("a.mpp").apply { writeText("a") }
             val file = directory.resolve("options.json").apply { writeText("not json") }
@@ -266,9 +267,9 @@ class PatchOptionsFileTest {
                 packageName = "com.example.app",
             )
 
-            val updated = readPatchBundles(file).single()
-            assertEquals(setOf("Matching", "Universal"), updated.patches.keys)
-            assertEquals("a.mpp", updated.meta.source)
+            (val meta, val patches) = readPatchBundles(file).single()
+            assertEquals(setOf("Matching", "Universal"), patches.keys)
+            assertEquals("a.mpp", meta.source)
         } finally {
             directory.deleteRecursively()
         }

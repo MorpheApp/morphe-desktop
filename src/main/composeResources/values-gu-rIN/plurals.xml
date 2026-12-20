@@ -8,5 +8,6 @@
         <item quantity="one">%1$d પસંદ કરેલ</item>
         <item quantity="other">%1$d પસંદ કરેલ</item>
     </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
     <!-- Commits of a contributor in the period shown, the number already formatted -->
 </resources>

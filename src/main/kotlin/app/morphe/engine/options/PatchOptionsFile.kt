@@ -61,7 +61,7 @@ fun Set<Patch>.toPatchBundle(
         .associate { patch ->
             patch.name!! to PatchEntry(
                 enabled = patch.default,
-                options = patch.options.mapValues { (_, option) ->
+                options = patch.options.mapValues { [_, option] ->
                     optionValueToJson(option.default)
                 },
             )
@@ -118,7 +118,7 @@ fun Set<Patch>.mergeWithBundle(
 fun PatchBundle.mergeWith(existing: PatchBundle?): PatchBundle {
     if (existing == null) return this
 
-    val entries = this.patches.map { (patchName, defaultEntry) ->
+    val entries = this.patches.map { [patchName, defaultEntry] ->
         val existingEntry = existing.patches.entries
             .firstOrNull { it.key.equals(patchName, ignoreCase = true) }?.value
 
@@ -173,13 +173,13 @@ fun PatchBundle.deserializeOptionsFor(
     patches: Set<Patch>,
     onError: (patchName: String, key: String, Exception) -> Unit = { _, _, _ -> },
 ): Map<String, Map<String, Any?>> =
-    this.patches.mapNotNull { (patchName, entry) ->
+    this.patches.mapNotNull { [patchName, entry] ->
         if (entry.options.isEmpty()) return@mapNotNull null
         val patch = patches.firstOrNull {
             it.name.equals(patchName, ignoreCase = true)
         } ?: return@mapNotNull null
         val resolvedName = patch.name ?: return@mapNotNull null
-        val deserializedOptions = entry.options.mapNotNull { (key, element) ->
+        val deserializedOptions = entry.options.mapNotNull { [key, element] ->
             if (!patch.options.containsKey(key)) return@mapNotNull null
             val option = patch.options[key]
             try {
@@ -237,7 +237,7 @@ fun computeOptionsDrift(
     val patchesWithNewOptions = mutableMapOf<String, Set<String>>()
     val patchesWithOldOptions = mutableMapOf<String, Set<String>>()
 
-    for ((patchName, _) in bundleSnapshot.patches) {
+    for ([patchName, _] in bundleSnapshot.patches) {
         if (patchName.lowercase() !in compatiblePatchNames) continue
         val jsonEntry = bundleOpts.patches.entries
             .firstOrNull { it.key.equals(patchName, ignoreCase = true) }?.value
@@ -317,8 +317,8 @@ fun updateOptionsFileFromBundles(
     } else emptyList()
 
     var updatedBundles = existingBundles
-    bundles.forEach { lb ->
-        val filtered = lb.patches.filter { patch ->
+    bundles.forEach { (val sourceFile, val patches) ->
+        val filtered = patches.filter { patch ->
             packageName == null || patch.isCompatibleWith(
                 packageName = packageName,
                 includeExperimental = true,
@@ -326,10 +326,10 @@ fun updateOptionsFileFromBundles(
             )
         }.toSet()
 
-        val existingBundle = updatedBundles.findMatchingBundle(setOf(lb.sourceFile))
+        val existingBundle = updatedBundles.findMatchingBundle(setOf(sourceFile))
         val updatedBundle = filtered.mergeWithBundle(
             existing = existingBundle,
-            sourceFiles = setOf(lb.sourceFile),
+            sourceFiles = setOf(sourceFile),
         )
         updatedBundles = updatedBundles.withUpdatedBundle(updatedBundle)
 
@@ -341,11 +341,11 @@ fun updateOptionsFileFromBundles(
             val kept = newNames.intersect(existingNames)
 
             Logger.info(
-                "Updated bundle for ${lb.sourceFile.name}: ${kept.size} preserved, ${added.size} added, ${removed.size} removed"
+                "Updated bundle for ${sourceFile.name}: ${kept.size} preserved, ${added.size} added, ${removed.size} removed"
             )
         } else {
             Logger.info(
-                "Created new bundle for ${lb.sourceFile.name} with ${updatedBundle.patches.size} patches"
+                "Created new bundle for ${sourceFile.name} with ${updatedBundle.patches.size} patches"
             )
         }
     }

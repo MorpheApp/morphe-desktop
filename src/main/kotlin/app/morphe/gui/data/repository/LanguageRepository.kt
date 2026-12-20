@@ -66,10 +66,10 @@ class LanguageRepository {
         val options = getOptionsForLocale(appLanguageCode)
         val trimmed = query.trim()
         if (trimmed.isEmpty()) return options
-        return options.filter { option ->
-            option.code.contains(trimmed, ignoreCase = true) ||
-                option.displayName.contains(trimmed, ignoreCase = true) ||
-                option.nativeName.contains(trimmed, ignoreCase = true)
+        return options.filter { (val code, val displayName, val nativeName) ->
+            code.contains(trimmed, ignoreCase = true) ||
+                displayName.contains(trimmed, ignoreCase = true) ||
+                nativeName.contains(trimmed, ignoreCase = true)
         }
     }
 
@@ -164,13 +164,13 @@ class LanguageRepository {
                 flag = "🌐"
             )
 
-            val parsedOptions = INVARIANT_LANGUAGE_ENTRIES.map { entry ->
-                val displayName = formatDisplayName(entry.locale, targetLocale)
+            val parsedOptions = INVARIANT_LANGUAGE_ENTRIES.map { (val tag, val locale, val nativeName, val flag) ->
+                val displayName = formatDisplayName(locale, targetLocale)
                 LanguageOption(
-                    code = entry.tag,
+                    code = tag,
                     displayName = displayName,
-                    nativeName = entry.nativeName,
-                    flag = entry.flag
+                    nativeName = nativeName,
+                    flag = flag
                 )
             }
 

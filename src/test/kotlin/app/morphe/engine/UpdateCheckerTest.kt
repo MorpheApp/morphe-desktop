@@ -37,16 +37,16 @@ class UpdateCheckerTest {
 
     @Test
     fun `UpdateInfo defaults asset metadata from latestVersion`() {
-        val info = UpdateInfo(
+        (val assetDownloadUrl, val assetName) = UpdateInfo(
             currentVersion = "2.4.0",
             latestVersion = "2.5.0",
             crossesDevToStable = false,
             downloadLink = "https://github.com/MorpheApp/morphe-desktop/releases/tag/v2.5.0",
         )
-        assertEquals("morphe-desktop-2.5.0-all.jar", info.assetName)
+        assertEquals("morphe-desktop-2.5.0-all.jar", assetName)
         assertEquals(
             "https://github.com/MorpheApp/morphe-desktop/releases/download/v2.5.0/morphe-desktop-2.5.0-all.jar",
-            info.assetDownloadUrl,
+            assetDownloadUrl,
         )
     }
 }

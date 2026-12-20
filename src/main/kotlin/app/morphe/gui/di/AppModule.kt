@@ -19,15 +19,16 @@ import app.morphe.gui.data.repository.AppUpdateManager
 import app.morphe.gui.data.repository.ChangelogRepository
 import app.morphe.gui.data.repository.ConfigRepository
 import app.morphe.gui.data.repository.LanguageRepository
+import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.data.repository.PeopleRepository
 import app.morphe.gui.data.repository.SeenPatchesRepository
-import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.data.repository.UpdateCheckRepository
 import app.morphe.gui.ui.screens.home.HomeViewModel
 import app.morphe.gui.ui.screens.patches.PatchSelectionViewModel
 import app.morphe.gui.ui.screens.patches.PatchesViewModel
 import app.morphe.gui.ui.screens.patching.PatchingSessionTracker
 import app.morphe.gui.ui.screens.patching.PatchingViewModel
+import app.morphe.gui.ui.screens.result.ResultViewModel
 import kotlinx.serialization.json.Json
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -98,7 +99,7 @@ val appModule = module {
             params.get(),
             params.get(),
             params.get(),
-            sourceIdsByName = enabledSources.associate { it.name to it.id },
+            sourceIdsByName = enabledSources.associate { (val name, val id) -> name to id },
             enabledSources = enabledSources,
             initialUseMount = params.get(),
         )
@@ -108,6 +109,18 @@ val appModule = module {
             params.get(),
             get(),
             sessionTracker = get(),
+        )
+    }
+    viewModel { params ->
+        ResultViewModel(
+            outputPath = params[0],
+            isMount = params[1],
+            patchDuration = params[2],
+            adbEnabled = params[3],
+            adbManager = get(),
+            engineConfigRepository = get(),
+            sessionTracker = get(),
+            patchedAppStore = get(),
         )
     }
 }

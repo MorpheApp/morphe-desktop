@@ -95,7 +95,7 @@ class PatchBundleSigningTest {
     @Test
     fun `unsigned bundles are accepted while no key is trusted`() = runBlocking {
         val bundle = createBundle("b1", 1)
-        val (release, remote) = releaseWithAsset("v1.0.0", "patches.mpp", bundle)
+        val [release, remote] = releaseWithAsset("v1.0.0", "patches.mpp", bundle)
         val repo = PatchRepository(remote)
 
         val res = repo.downloadPatches(release)
@@ -106,7 +106,7 @@ class PatchBundleSigningTest {
     @Test
     fun `first signed bundle pins its signing key`() = runBlocking {
         val bundle = createBundle("b1", 1, KEY)
-        val (release, remote) = releaseWithAsset("v1.0.0", "patches.mpp", bundle)
+        val [release, remote] = releaseWithAsset("v1.0.0", "patches.mpp", bundle)
         val repo = PatchRepository(remote)
 
         val res = repo.downloadPatches(release)
@@ -118,14 +118,14 @@ class PatchBundleSigningTest {
     @Test
     fun `bundle with different key is refused with PatchBundleSignerChangedException`() = runBlocking {
         val bundle1 = createBundle("b1", 1, KEY)
-        val (release1, remote1) = releaseWithAsset("v1.0.0", "patches-1.mpp", bundle1)
+        val [release1, remote1] = releaseWithAsset("v1.0.0", "patches-1.mpp", bundle1)
         val repo = PatchRepository(remote1)
 
         val res1 = repo.downloadPatches(release1)
         assertTrue(res1.isSuccess)
 
         val bundle2 = createBundle("b2", 2, OTHER_KEY)
-        val (release2, remote2) = releaseWithAsset("v2.0.0", "patches-2.mpp", bundle2)
+        val [release2, remote2] = releaseWithAsset("v2.0.0", "patches-2.mpp", bundle2)
         val repo2 = PatchRepository(remote2)
 
         val res2 = repo2.downloadPatches(release2)
@@ -138,12 +138,12 @@ class PatchBundleSigningTest {
     @Test
     fun `refused release is cached without re-downloading`() = runBlocking {
         val bundle1 = createBundle("b1", 1, KEY)
-        val (release1, remote1) = releaseWithAsset("v1.0.0", "patches-1.mpp", bundle1)
+        val [release1, remote1] = releaseWithAsset("v1.0.0", "patches-1.mpp", bundle1)
         val repo = PatchRepository(remote1)
         repo.downloadPatches(release1)
 
         val bundle2 = createBundle("b2", 2, OTHER_KEY)
-        val (release2, remote2) = releaseWithAsset("v2.0.0", "patches-2.mpp", bundle2)
+        val [release2, remote2] = releaseWithAsset("v2.0.0", "patches-2.mpp", bundle2)
         val repo2 = PatchRepository(remote2)
 
         // First attempt downloads and records refusal
@@ -162,12 +162,12 @@ class PatchBundleSigningTest {
     @Test
     fun `trusting new key allows installing release of that key`() = runBlocking {
         val bundle1 = createBundle("b1", 1, KEY)
-        val (release1, remote1) = releaseWithAsset("v1.0.0", "patches-1.mpp", bundle1)
+        val [release1, remote1] = releaseWithAsset("v1.0.0", "patches-1.mpp", bundle1)
         val repo = PatchRepository(remote1)
         repo.downloadPatches(release1)
 
         val bundle2 = createBundle("b2", 2, OTHER_KEY)
-        val (release2, remote2) = releaseWithAsset("v2.0.0", "patches-2.mpp", bundle2)
+        val [release2, remote2] = releaseWithAsset("v2.0.0", "patches-2.mpp", bundle2)
         val repo2 = PatchRepository(remote2)
 
         val failed = repo2.downloadPatches(release2)
@@ -190,7 +190,7 @@ class PatchBundleSigningTest {
             bytes[50] = (bytes[50].toInt() xor 0xFF).toByte()
             bundle.writeBytes(bytes)
 
-            val (release, remote) = releaseWithAsset("v1.0.0", "tampered.mpp", bundle)
+            val [release, remote] = releaseWithAsset("v1.0.0", "tampered.mpp", bundle)
             val repo = PatchRepository(remote)
 
             val res = repo.downloadPatches(release)
@@ -203,14 +203,14 @@ class PatchBundleSigningTest {
     fun `cached bundle with mismatched or missing signer throws PatchBundleSignerChangedException`() = runBlocking {
         // First bundle is signed and pins KEY
         val bundle1 = createBundle("b1", 1, KEY)
-        val (release1, remote1) = releaseWithAsset("v1.0.0", "patches-1.mpp", bundle1)
+        val [release1, remote1] = releaseWithAsset("v1.0.0", "patches-1.mpp", bundle1)
         val repo = PatchRepository(remote1)
         repo.downloadPatches(release1)
         assertEquals(PUBLIC_KEY, repo.signingKey)
 
         // Second bundle is an unsigned bundle (like an older release) that was already cached on disk
         val bundle2 = createBundle("b2", 2) // unsigned
-        val (release2, remote2) = releaseWithAsset("v2.0.0", "patches-2.mpp", bundle2)
+        val [release2, remote2] = releaseWithAsset("v2.0.0", "patches-2.mpp", bundle2)
         val asset2 = release2.assets.first()
         val cachedTarget = PatchCache.cachedFile(repoPath, release2, asset2)
         cachedTarget.parentFile?.mkdirs()
@@ -236,7 +236,7 @@ class PatchBundleSigningTest {
     @Test
     fun `official patches repo refuses unsigned bundles on first download`() = runBlocking {
         val bundle = createBundle("unsigned", 1)
-        val (release, remote) = releaseWithAsset(
+        val [release, remote] = releaseWithAsset(
             tagName = "v1.0.0",
             assetName = "patches.mpp",
             file = bundle,
@@ -253,7 +253,7 @@ class PatchBundleSigningTest {
     @Test
     fun `release declaring published key enforces key on unpinned repo`() = runBlocking {
         val bundleOther = createBundle("other", 1, OTHER_KEY)
-        val (releaseOther, remoteOther) = releaseWithAsset(
+        val [releaseOther, remoteOther] = releaseWithAsset(
             tagName = "v1.0.0",
             assetName = "patches-other.mpp",
             file = bundleOther,
@@ -268,7 +268,7 @@ class PatchBundleSigningTest {
 
         // Same source with bundle matching the declared public key
         val bundleExpected = createBundle("expected", 2, KEY)
-        val (releaseExpected, remoteExpected) = releaseWithAsset(
+        val [releaseExpected, remoteExpected] = releaseWithAsset(
             tagName = "v1.0.1",
             assetName = "patches-expected.mpp",
             file = bundleExpected,

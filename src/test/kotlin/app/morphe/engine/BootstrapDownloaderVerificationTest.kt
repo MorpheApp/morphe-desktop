@@ -1,9 +1,9 @@
 package app.morphe.engine
 
+import java.io.File
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 import oshi.SystemInfo
-import java.io.File
 
 class BootstrapDownloaderVerificationTest {
 
@@ -22,7 +22,7 @@ class BootstrapDownloaderVerificationTest {
 
         val expectedPlatforms = setOf("macos-x64", "macos-arm64", "linux-x64", "linux-arm64", "windows-x64", "windows-arm64")
         assertEquals(expectedPlatforms, BootstrapConstants.SKIKO_HASHES.keys)
-        for ((platform, hash) in BootstrapConstants.SKIKO_HASHES) {
+        for ([platform, hash] in BootstrapConstants.SKIKO_HASHES) {
             assertTrue(hexPattern.matches(hash), "Hash for $platform is not a valid SHA-256")
         }
     }

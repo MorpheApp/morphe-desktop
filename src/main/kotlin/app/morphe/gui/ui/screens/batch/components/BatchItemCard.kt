@@ -41,6 +41,7 @@ import app.morphe.gui.ui.components.MorpheButtonVariant
 import app.morphe.gui.ui.components.MorphePanel
 import app.morphe.gui.ui.components.parseHexColor
 import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.screens.patching.components.PatchingReportButton
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.gui.ui.theme.panelFill
@@ -71,6 +72,7 @@ internal fun BatchItemCard(
     onInstallItem: () -> Unit,
     onOpenFolder: () -> Unit,
     onViewError: () -> Unit,
+    onViewReport: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val isExcluded = item.state == BatchItemState.EXCLUDED
@@ -315,6 +317,15 @@ internal fun BatchItemCard(
                             onClick = onViewError,
                         )
                     }
+
+                    item.report?.let { report ->
+                        PatchingReportButton(
+                            warningCount = report.warnings.size,
+                            onClick = onViewReport,
+                            size = MorpheButtonSize.COMPACT,
+                            fullWarningLabel = false,
+                        )
+                    }
                 }
             }
         }
@@ -381,7 +392,7 @@ private fun ItemStatusBadges(item: BatchPatchItem) {
             null -> Unit
         }
 
-        val (stateLabel, stateTone) = when (item.state) {
+        val [stateLabel, stateTone] = when (item.state) {
             BatchItemState.READY -> stringResource(Res.string.status_ready) to MorpheBadgeTone.Success
             BatchItemState.NEEDS_APK -> stringResource(Res.string.batch_patch_state_needs_apk) to MorpheBadgeTone.Warning
             BatchItemState.VERSION_MISMATCH -> stringResource(Res.string.version_status_unsupported) to MorpheBadgeTone.Warning

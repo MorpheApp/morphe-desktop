@@ -40,8 +40,8 @@ import app.morphe.gui.util.AppIconSource
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.StatusColorType
 import app.morphe.gui.util.currentLocale
-import app.morphe.gui.util.resolveStatusColorType
 import app.morphe.gui.util.rememberAppIcon
+import app.morphe.gui.util.resolveStatusColorType
 import app.morphe.gui.util.resolveVersionStatusDisplay
 import app.morphe.gui.util.toColor
 import app.morphe.morphe_desktop.generated.resources.*
@@ -59,7 +59,7 @@ fun ApkInfoCard(
     onSelectPatchSource: ((String) -> Unit)? = null,
     isSimple: Boolean = false,
 ) {
-    val accents = MorpheTheme.colors
+    (val primary, val warning) = MorpheTheme.colors
     val statusColorType = resolveStatusColorType(apkInfo.versionStatus, apkInfo.checksumStatus)
     val isWarningOrError = apkInfo.versionStatus == VersionStatus.EXPERIMENTAL ||
                          apkInfo.versionStatus == VersionStatus.BUILD_UNSUPPORTED ||
@@ -67,8 +67,8 @@ fun ApkInfoCard(
     val isWarningState = apkInfo.isUnsupportedApp || apkInfo.hasLimitedInfo || isWarningOrError
                           
     val accentColor = when {
-        isWarningState -> if (statusColorType == StatusColorType.PRIMARY) accents.warning else statusColorType.toColor()
-        statusColorType == StatusColorType.PRIMARY -> accents.primary
+        isWarningState -> if (statusColorType == StatusColorType.PRIMARY) warning else statusColorType.toColor()
+        statusColorType == StatusColorType.PRIMARY -> primary
         else -> statusColorType.toColor()
     }
     val cardShape = MorpheTheme.shapes.medium
@@ -148,7 +148,7 @@ fun ApkInfoCard(
                                 strokeWidth = 1f
                             )
                         }
-                        .background(accents.warning.copy(alpha = 0.06f))
+                        .background(warning.copy(alpha = 0.06f))
                         .padding(start = 23.dp, end = 20.dp, top = 10.dp, bottom = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -156,13 +156,13 @@ fun ApkInfoCard(
                     Icon(
                         imageVector = MorpheIcons.Info,
                         contentDescription = null,
-                        tint = accents.warning,
+                        tint = warning,
                         modifier = Modifier.size(16.dp)
                     )
                     Text(
                         text = stringResource(Res.string.home_apk_info_limited_info_warning),
                         style = MorpheTheme.typography.bodySmall,
-                        color = accents.warning,
+                        color = warning,
                     )
                 }
             }
@@ -179,16 +179,15 @@ fun ApkInfoCard(
                                 strokeWidth = 1f
                             )
                         }
-                        .background(accents.warning.copy(alpha = 0.08f))
+                        .background(warning.copy(alpha = 0.08f))
                         .padding(start = 23.dp, end = 20.dp, top = 10.dp, bottom = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    val warningOrange = accents.warning
                     Icon(
                         imageVector = MorpheIcons.Warning,
                         contentDescription = null,
-                        tint = warningOrange,
+                        tint = warning,
                         modifier = Modifier.size(16.dp)
                     )
                     Text(
@@ -197,7 +196,7 @@ fun ApkInfoCard(
                             else Res.string.home_apk_info_unsupported_app_warning
                         ),
                         style = MorpheTheme.typography.bodySmall,
-                        color = warningOrange,
+                        color = warning,
                     )
                 }
             }
@@ -275,8 +274,8 @@ fun ApkInfoCard(
                         MorpheBadge(
                             text = arch,
                             tone = MorpheBadgeTone.Primary,
-                            containerColor = if (dimmed) accents.primary.copy(alpha = 0.04f) else accents.primary.copy(alpha = 0.16f),
-                            contentColor = if (dimmed) accents.primary.copy(alpha = 0.35f) else accents.primary,
+                            containerColor = if (dimmed) primary.copy(alpha = 0.04f) else primary.copy(alpha = 0.16f),
+                            contentColor = if (dimmed) primary.copy(alpha = 0.35f) else primary,
                         )
                     }
                 }

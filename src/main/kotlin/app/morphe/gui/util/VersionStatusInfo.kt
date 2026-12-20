@@ -130,7 +130,7 @@ fun resolveVersionWarningContent(
     requiredBuildCodes: Set<Int> = emptySet(),
     currentBuildCode: String? = null,
 ): VersionWarningContent {
-    val (title, message) = when (versionStatus) {
+    val [title, message] = when (versionStatus) {
         VersionStatus.EXPERIMENTAL -> Pair(
             stringResource(Res.string.version_warning_experiment_title),
             stringResource(Res.string.version_warning_latest_experimental_message, currentVersion)

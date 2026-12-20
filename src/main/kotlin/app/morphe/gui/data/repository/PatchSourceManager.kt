@@ -88,8 +88,8 @@ class PatchSourceManager(
 
     /** Returns local file path if active source is local, or null otherwise. */
     fun getLocalFilePath(): String? {
-        val source = cachedActiveSource ?: return null
-        return if (source.type == PatchSourceType.LOCAL) source.filePath else null
+        (val type, val filePath) = cachedActiveSource ?: return null
+        return if (type == PatchSourceType.LOCAL) filePath else null
     }
 
     /** Returns display name of active patch source. */
@@ -187,10 +187,10 @@ class PatchSourceManager(
     /** Adds a new patch source at [index] (end when null), skipping exact duplicates. */
     suspend fun addSource(source: PatchSource, index: Int? = null) {
         val existing = configRepository.loadConfig().patchSource
-        val duplicate = existing.any { other ->
-            other.id == source.id ||
-                (source.url != null && other.url.equals(source.url, ignoreCase = true)) ||
-                (source.filePath != null && other.filePath == source.filePath)
+        val duplicate = existing.any { (val id, val url, val filePath) ->
+            id == source.id ||
+                (source.url != null && url.equals(source.url, ignoreCase = true)) ||
+                (source.filePath != null && filePath == source.filePath)
         }
         if (duplicate) {
             Logger.info("Skipping duplicate patch source '${source.name}'")

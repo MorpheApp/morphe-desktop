@@ -30,8 +30,8 @@ import app.morphe.engine.workspace.WorkspaceManager
 import app.morphe.patcher.Patcher
 import app.morphe.patcher.PatcherConfig
 import app.morphe.patcher.apk.ApkMerger
-import app.morphe.patcher.apk.TargetDevice
 import app.morphe.patcher.apk.ApkUtils
+import app.morphe.patcher.apk.TargetDevice
 import app.morphe.patcher.dex.NoOpDexVerifier
 import app.morphe.patcher.dex.SdkDexVerifier
 import app.morphe.patcher.logging.toMorpheLogger
@@ -42,6 +42,16 @@ import app.morphe.patcher.patch.narrowingFormFactor
 import app.morphe.patcher.patch.setOptions
 import app.morphe.patcher.patch.supports
 import app.morphe.patcher.resource.CpuArchitecture
+import java.io.File
+import java.io.PrintWriter
+import java.io.StringWriter
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.time.LocalDateTime
+import java.util.logging.Handler
+import java.util.logging.Level
+import java.util.logging.LogRecord
+import java.util.logging.Logger as JulLogger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
@@ -53,15 +63,6 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
-import java.io.File
-import java.io.PrintWriter
-import java.io.StringWriter
-import java.nio.file.Files
-import java.nio.file.StandardCopyOption
-import java.util.logging.Handler
-import java.util.logging.Level
-import java.util.logging.LogRecord
-import java.util.logging.Logger as JulLogger
 
 /** Executes APK modification and patching pipeline. */
 object PatchEngine {
@@ -84,11 +85,11 @@ object PatchEngine {
         val patchOptionIndices: Map<Int, Map<String, Any?>> = emptyMap(),
     ) {
         internal fun resolveOptions(patches: List<Patch>): Map<String, Map<String, Any?>> {
-            val resolved = patchOptions.entries.associate { (name, options) ->
+            val resolved = patchOptions.entries.associate { [name, options] ->
                 val declaredName = patches.firstOrNull { it.name.equals(name, ignoreCase = true) }?.name ?: name
                 declaredName to options
             }.toMutableMap()
-            patchOptionIndices.forEach { (index, options) ->
+            patchOptionIndices.forEach { [index, options] ->
                 if (index in patches.indices) {
                     val name = patches[index].name
                     if (name != null) {
@@ -112,7 +113,13 @@ object PatchEngine {
 
     data class Config(
         val inputApk: File,
+        /** Explicit output file, used as given without renaming; null names the file after patching. */
         val outputApk: File? = null,
+        /** Base folder for the generated output path; null uses the kept original's folder or the input's. */
+        val outputBaseDir: File? = null,
+        val outputNameFormat: ApkOutputNaming.Format = ApkOutputNaming.Format(),
+        /** Bundle whose version fills `{patches}`; defaults to the first bundle or patch file. */
+        val namingPatchesFile: File? = null,
         val patchFiles: List<File> = emptyList(),
         val bundleScopes: List<BundleScope> = emptyList(),
         val patches: Set<Patch> = emptySet(),
@@ -178,24 +185,48 @@ object PatchEngine {
     data class FailedPatch(val name: String, val error: String)
 
     /**
+     * Resolves the output APK path for [config], naming it after [inspectedFile] when
+     * [Config.outputApk] wasn't given explicitly.
+     */
+    internal fun resolveOutputApk(
+        config: Config,
+        inspectedFile: File = config.inputApk,
+        outputBaseDir: File? = config.outputBaseDir,
+        createOutputDir: Boolean = true,
+        patchDateTime: LocalDateTime = LocalDateTime.now(),
+    ): File = config.outputApk ?: run {
+        val format = config.outputNameFormat.copy(
+            architectures = config.architecturesToKeep.mapTo(mutableSetOf()) { it.arch },
+        )
+        val displayName = config.appDisplayName
+            ?: config.historyMetadata?.displayName
+            ?: ApkOutputNaming.resolveAppDisplayName(config.inputApk)
+        val patchesFile = config.namingPatchesFile
+            ?: config.bundleScopes.firstOrNull()?.bundleFile
+            ?: config.patchFiles.firstOrNull()
+        ApkOutputNaming.outputApkPath(
+            inputApk = config.inputApk,
+            patchesFile = patchesFile,
+            baseOutputDir = outputBaseDir,
+            appDisplayName = displayName,
+            appVersion = config.historyMetadata?.appVersion,
+            format = format,
+            createOutputDir = createOutputDir,
+            inspectedFile = inspectedFile,
+            patchDateTime = patchDateTime,
+        )
+    }
+
+    /**
      * Executes the patching pipeline according to [config]. What the run reports goes to [Logger]
      * and, along with its steps, to [onEvent], from whichever thread reports it.
      */
     suspend fun patch(config: Config, onEvent: (PatchEvent) -> Unit = {}): Result = withContext(Dispatchers.IO) {
         require(config.inputApk.exists()) { "Input APK file does not exist: ${config.inputApk.absolutePath}" }
 
-        val finalOutputApk = config.outputApk ?: run {
-            val displayName = config.appDisplayName
-                ?: config.historyMetadata?.displayName
-                ?: ApkOutputNaming.resolveAppDisplayName(config.inputApk)
-            val primaryPatchesFile = config.bundleScopes.firstOrNull()?.bundleFile
-                ?: config.patchFiles.firstOrNull()
-            ApkOutputNaming.outputApkPath(
-                inputApk = config.inputApk,
-                patchesFile = primaryPatchesFile,
-                baseOutputDir = OriginalApkStore.shared.outputBaseFor(config.inputApk),
-                appDisplayName = displayName,
-            )
+        val outputBaseDir = config.outputBaseDir ?: OriginalApkStore.shared.outputBaseFor(config.inputApk)
+        val failureOutputPath by lazy(LazyThreadSafetyMode.NONE) {
+            resolveOutputApk(config, outputBaseDir = outputBaseDir, createOutputDir = false).absolutePath
         }
 
         // Verify custom keystore exists before starting.
@@ -207,7 +238,7 @@ object PatchEngine {
                 val msg = "Keystore file not found at ${customKeystore.absolutePath}"
                 return@withContext Result(
                     success = false,
-                    outputPath = finalOutputApk.absolutePath,
+                    outputPath = failureOutputPath,
                     packageName = "",
                     packageVersion = "",
                     stepResults = listOf(StepResult(PatchStep.SIGNING, false, msg)),
@@ -219,7 +250,7 @@ object PatchEngine {
                 val msg = "Keystore file is not readable: ${customKeystore.absolutePath}"
                 return@withContext Result(
                     success = false,
-                    outputPath = finalOutputApk.absolutePath,
+                    outputPath = failureOutputPath,
                     packageName = "",
                     packageVersion = "",
                     stepResults = listOf(StepResult(PatchStep.SIGNING, false, msg)),
@@ -334,7 +365,7 @@ object PatchEngine {
 
                 fun earlyResult(reason: String? = null, detail: String? = null) = Result(
                     success = false,
-                    outputPath = finalOutputApk.absolutePath,
+                    outputPath = failureOutputPath,
                     packageName = packageName,
                     packageVersion = packageVersion,
                     isMount = config.mount,
@@ -359,8 +390,8 @@ object PatchEngine {
                 if (effectiveBundleScopes.isNotEmpty()) {
                     info("Loading patches from ${effectiveBundleScopes.size} bundle(s)...")
                     val loadedBundles = PatchBundleLoader.loadEach(effectiveBundleScopes.map { it.bundleFile })
-                    val patchSnapshots = loadedBundles.map { lb ->
-                        lb.patches.toPatchBundle(sourceFiles = setOf(lb.sourceFile))
+                    val patchSnapshots = loadedBundles.map { (val sourceFile, val patches) ->
+                        patches.toPatchBundle(sourceFiles = setOf(sourceFile))
                     }
                     patchesSnapshotForFinally = patchSnapshots
 
@@ -374,34 +405,34 @@ object PatchEngine {
                         } else {
                             info("Options file ${file.path} does not exist, generating with defaults")
                             writePatchBundles(file, patchSnapshots)
-                            loadedBundles.zip(patchSnapshots).associate { (lb, b) ->
+                            loadedBundles.zip(patchSnapshots).associate { [lb, b] ->
                                 lb.sourceFile to b
                             }
                         }
                     } ?: emptyMap()
 
                     if (config.optionsFile?.exists() == true && !config.updateOptions) {
-                        loadedBundles.forEachIndexed { i, lb ->
-                            val bundleOpts = patchOptionsByFile[lb.sourceFile] ?: return@forEachIndexed
+                        loadedBundles.forEachIndexed { i, (val sourceFile, val patches) ->
+                            val bundleOpts = patchOptionsByFile[sourceFile] ?: return@forEachIndexed
                             val drift = computeOptionsDrift(
-                                bundlePatches = lb.patches,
+                                bundlePatches = patches,
                                 bundleSnapshot = patchSnapshots[i],
                                 bundleOpts = bundleOpts,
                                 packageName = packageName,
                             )
                             if (drift.hasDrift) {
-                                warn("Options file is out of date for ${lb.sourceFile.name}")
+                                warn("Options file is out of date for ${sourceFile.name}")
                                 if (drift.oldPatches.isNotEmpty()) {
                                     warn("  ${drift.oldPatches.size} patches in your options file are not compatible with the app:")
                                     drift.oldPatches.forEach { warn("    - $it") }
                                 }
                                 if (drift.patchesWithNewOptions.isNotEmpty()) {
-                                    drift.patchesWithNewOptions.forEach { (patch, key) ->
+                                    drift.patchesWithNewOptions.forEach { [patch, key] ->
                                         warn(" \"$patch\" has new options: ${key.joinToString(", ")}")
                                     }
                                 }
                                 if (drift.patchesWithOldOptions.isNotEmpty()) {
-                                    drift.patchesWithOldOptions.forEach { (patch, key) ->
+                                    drift.patchesWithOldOptions.forEach { [patch, key] ->
                                         warn(" \"$patch\" has old options: ${key.joinToString(", ")} that were removed.")
                                     }
                                 }
@@ -410,18 +441,18 @@ object PatchEngine {
                         }
                     }
 
-                    val jsonEnabledByFile = patchOptionsByFile.mapValues { (_, bundle) ->
+                    val jsonEnabledByFile = patchOptionsByFile.mapValues { [_, bundle] ->
                         bundle?.patches?.filter { it.value.enabled }?.keys?.map { it.lowercase() }?.toSet() ?: emptySet()
                     }
-                    val jsonDisabledByFile = patchOptionsByFile.mapValues { (_, bundle) ->
+                    val jsonDisabledByFile = patchOptionsByFile.mapValues { [_, bundle] ->
                         bundle?.patches?.filter { !it.value.enabled }?.keys?.map { it.lowercase() }?.toSet() ?: emptySet()
                     }
-                    val jsonOptionsByFile = loadedBundles.associate { lb ->
-                        val bundle = patchOptionsByFile[lb.sourceFile]
-                        val opts = bundle?.deserializeOptionsFor(lb.patches) { patchName, key, e ->
-                            warn("Failed to deserialize option $key for $patchName in ${lb.sourceFile.name}: ${e.message ?: e::class.simpleName}")
+                    val jsonOptionsByFile = loadedBundles.associate { (val sourceFile, val patches) ->
+                        val bundle = patchOptionsByFile[sourceFile]
+                        val opts = bundle?.deserializeOptionsFor(patches) { patchName, key, e ->
+                            warn("Failed to deserialize option $key for $patchName in ${sourceFile.name}: ${e.message ?: e::class.simpleName}")
                         } ?: emptyMap()
-                        lb.sourceFile to opts
+                        sourceFile to opts
                     }
 
                     val allLoadedPatches = loadedBundles.flatMap { it.patches }.toSet()
@@ -439,20 +470,20 @@ object PatchEngine {
                     // another split the app just the same
                     val formFactor = allLoadedPatches.narrowingFormFactor(packageName, config.inputApk)
                     formFactor?.let { info("Offering the patches of the ${it.name.lowercase()} build") }
-                    loadedBundles.forEachIndexed { i, lb ->
+                    loadedBundles.forEachIndexed { i, (val sourceFile, val patches) ->
                         val scope = effectiveBundleScopes[i]
-                        val jsonEnabled = jsonEnabledByFile[lb.sourceFile] ?: emptySet()
-                        val jsonDisabled = jsonDisabledByFile[lb.sourceFile] ?: emptySet()
-                        val jsonOpts = jsonOptionsByFile[lb.sourceFile] ?: emptyMap()
+                        val jsonEnabled = jsonEnabledByFile[sourceFile] ?: emptySet()
+                        val jsonDisabled = jsonDisabledByFile[sourceFile] ?: emptySet()
+                        val jsonOpts = jsonOptionsByFile[sourceFile] ?: emptyMap()
 
-                        val patchesList = lb.patches.toList()
+                        val patchesList = patches.toList()
                         val resolvedScopeOptions = scope.resolveOptions(patchesList)
 
                         val effectiveEnabledNames = scope.enabledPatchNames.ifEmpty { config.enabledPatches }
                         val effectiveDisabledNames = scope.disabledPatchNames.ifEmpty { config.disabledPatches }
 
                         val filtered = filterBundlePatches(
-                            patches = lb.patches,
+                            patches = patches,
                             packageName = packageName,
                             packageVersion = packageVersion,
                             packageVersionCode = packageVersionCode,
@@ -664,18 +695,23 @@ object PatchEngine {
                     }
                 }
 
-                finalOutputApk.parentFile?.mkdirs()
+                val finalApk = resolveOutputApk(
+                    config = config,
+                    inspectedFile = rebuiltApk,
+                    outputBaseDir = outputBaseDir,
+                )
+                finalApk.parentFile?.mkdirs()
                 // A move is a rename on the same drive and falls back to copy and delete across drives
-                Files.move(rebuiltApk.toPath(), finalOutputApk.toPath(), StandardCopyOption.REPLACE_EXISTING)
-                info("Saved to ${finalOutputApk.absolutePath}")
+                Files.move(rebuiltApk.toPath(), finalApk.toPath(), StandardCopyOption.REPLACE_EXISTING)
+                info("Saved to ${finalApk.absolutePath}")
 
                 val isSuccess = !config.failOnError || failedPatches.isEmpty()
 
                 var historyRecord: PatchedAppRecord? = null
                 if (config.recordHistory && isSuccess) {
                     try {
-                        val (sha, size) = FileChecksum.fingerprintOrNull(finalOutputApk.absolutePath)
-                        val manifest = runCatching { ApkInspector.inspect(finalOutputApk) }.getOrNull()
+                        val [sha, size] = FileChecksum.fingerprintOrNull(finalApk.absolutePath)
+                        val manifest = runCatching { ApkInspector.inspect(finalApk) }.getOrNull()
                         val originalPkg = config.historyMetadata?.originalPackageName?.takeIf { it.isNotBlank() } ?: packageName
                         val resolvedFormFactor = config.historyMetadata?.formFactor
                             ?: SupportedAppCatalog.extractFormFactors(allPatchesForLookup)[originalPkg]
@@ -699,13 +735,14 @@ object PatchEngine {
                             displayName = config.appDisplayName?.takeIf { it.isNotBlank() }
                                 ?: config.historyMetadata?.displayName?.takeIf { it.isNotBlank() }
                                 ?: packageName,
+                            appLabel = manifest?.applicationLabel?.takeIf { it.isNotBlank() },
                             apkVersion = manifest?.versionName?.takeIf { it.isNotBlank() } ?: packageVersion,
                             apkVersionCode = manifest?.versionCode,
                             formFactor = resolvedFormFactor,
                             inputApkPath = (keptOriginalApk ?: config.inputApk).absolutePath,
-                            outputApkPath = finalOutputApk.absolutePath,
+                            outputApkPath = finalApk.absolutePath,
                             outputApkSha256 = sha,
-                            outputApkSize = if (size > 0L) size else finalOutputApk.length(),
+                            outputApkSize = if (size > 0L) size else finalApk.length(),
                             patchSelectionByBundle = config.historyMetadata?.patchSelectionByBundle ?: emptyMap(),
                             patchOptionValues = config.historyMetadata?.patchOptionValues ?: emptyMap(),
                             sourcesSnapshot = config.historyMetadata?.sourcesSnapshot ?: emptyList(),
@@ -722,26 +759,26 @@ object PatchEngine {
                 }
 
                 val failureReason = if (isSuccess) null else {
-                    failedPatches.firstOrNull()?.let { "${it.name}: ${it.error.lineSequence().first()}" }
-                        ?: stepResults.lastOrNull { !it.success }?.let { "Step ${it.step} failed: ${it.error}" }
+                    failedPatches.firstOrNull()?.let { (val name, val error) -> "$name: ${error.lineSequence().first()}" }
+                        ?: stepResults.lastOrNull { !it.success }?.let { (val step, val error) -> "Step $step failed: $error" }
                         ?: "Unknown patching failure"
                 }
 
                 val failureDetail = if (isSuccess) null else {
                     buildString {
-                        failedPatches.forEach { fp ->
-                            appendLine("Patch '${fp.name}' failed:")
-                            appendLine(fp.error)
+                        failedPatches.forEach { (val name, val error) ->
+                            appendLine("Patch '$name' failed:")
+                            appendLine(error)
                         }
-                        stepResults.filter { !it.success && it.error != null }.forEach { sr ->
-                            appendLine("Step ${sr.step} failed: ${sr.error}")
+                        stepResults.filter { (val success, val error) -> !success && error != null }.forEach { (val step, val error) ->
+                            appendLine("Step $step failed: $error")
                         }
                     }.takeIf { it.isNotBlank() }
                 }
 
                 return@withContext Result(
                     success = isSuccess,
-                    outputPath = finalOutputApk.absolutePath,
+                    outputPath = finalApk.absolutePath,
                     packageName = packageName,
                     packageVersion = packageVersion,
                     isMount = config.mount,
@@ -794,7 +831,7 @@ object PatchEngine {
         val enabledLower = enabledNames.map { it.lowercase() }.toSet()
         val disabledLower = disabledNames.map { it.lowercase() }.toSet()
 
-        patches.withIndex().forEach patchLoop@{ (i, patch) ->
+        patches.withIndex().forEach patchLoop@{ [i, patch] ->
             val patchName = patch.name ?: return@patchLoop
             val patchNameLower = patchName.lowercase()
             if (!isPatchCompatible(patch, patchName, packageName, packageVersion, packageVersionCode, formFactor, force, log)) {

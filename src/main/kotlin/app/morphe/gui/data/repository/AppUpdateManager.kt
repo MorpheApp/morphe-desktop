@@ -153,14 +153,18 @@ class AppUpdateManager(
                     applyAndRestart(info, staged, onExitApplication)
                 }
             } catch (e: CancellationException) {
-                runCatching { downloadedFile?.delete() }
+                try {
+                    downloadedFile?.delete()
+                } catch (_: Exception) {}
                 if (_state.value !is AppUpdateState.Idle) {
                     _state.value = AppUpdateState.Idle
                 }
                 throw e
             } catch (e: Exception) {
                 Logger.error("In-app update failed: ${e.message}", e)
-                runCatching { downloadedFile?.delete() }
+                try {
+                    downloadedFile?.delete()
+                } catch (_: Exception) {}
                 _state.value = AppUpdateState.Failed(
                     info = info,
                     message = e.message?.takeIf { it.isNotBlank() } ?: "Update download failed",
@@ -171,7 +175,7 @@ class AppUpdateManager(
     }
 
     fun applyStagedUpdate(onExitApplication: () -> Unit) {
-        val (info, staged) = when (val current = _state.value) {
+        val [info, staged] = when (val current = _state.value) {
             is AppUpdateState.ReadyToRestart -> current.info to current.staged
             is AppUpdateState.Failed -> if (current.staged != null) current.info to current.staged else return
             else -> return
@@ -218,7 +222,9 @@ class AppUpdateManager(
     fun cancelDownload() {
         activeJob?.cancel()
         activeJob = null
-        runCatching { lastStagedFile?.delete() }
+        try {
+            lastStagedFile?.delete()
+        } catch (_: Exception) {}
         lastStagedFile = null
         _state.value = AppUpdateState.Idle
     }
@@ -226,8 +232,12 @@ class AppUpdateManager(
     fun clearError() {
         val current = _state.value
         if (current is AppUpdateState.Failed) {
-            runCatching { current.staged?.stagedJar?.delete() }
-            runCatching { lastStagedFile?.delete() }
+            try {
+                current.staged?.stagedJar?.delete()
+            } catch (_: Exception) {}
+            try {
+                lastStagedFile?.delete()
+            } catch (_: Exception) {}
             lastStagedFile = null
             _state.value = AppUpdateState.Idle
         }
@@ -236,7 +246,9 @@ class AppUpdateManager(
     companion object {
         private fun scheduleHardExitFallback() {
             Thread({
-                runCatching { Thread.sleep(2_000L) }
+                try {
+                    Thread.sleep(2_000L)
+                } catch (_: InterruptedException) {}
                 exitProcess(0)
             }, "MorpheUpdateExit").apply {
                 isDaemon = true

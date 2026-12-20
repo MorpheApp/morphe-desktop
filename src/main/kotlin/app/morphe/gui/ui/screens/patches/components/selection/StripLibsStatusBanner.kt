@@ -31,7 +31,7 @@ internal fun StripLibsStatusBanner(
     status: StripLibsStatus,
     modifier: Modifier = Modifier
 ) {
-    val display: BannerDisplay = when (status) {
+    (val headline, val detail, val keepChips, val stripChips, val notInApkChips) = when (status) {
         is StripLibsStatus.NoNativeLibs -> BannerDisplay(
             headline = stringResource(Res.string.patch_selection_strip_no_libs_headline),
             detail = stringResource(Res.string.patch_selection_strip_no_libs_detail)
@@ -58,7 +58,6 @@ internal fun StripLibsStatusBanner(
             notInApkChips = status.notInApk
         )
     }
-    val (headline, detail, keepChips, stripChips, notInApkChips) = display
 
     Box(
         modifier = modifier
@@ -96,15 +95,15 @@ internal fun StripLibsStatusBanner(
                 maxLines = 1
             )
             Spacer(modifier = Modifier.weight(1f))
-            val accents = MorpheTheme.colors
+            (val primary, val secondary) = MorpheTheme.colors
             keepChips.forEach { arch ->
-                ArchChip(label = arch, accent = accents.secondary, role = ArchChipRole.KEEP)
+                ArchChip(label = arch, accent = secondary, role = ArchChipRole.KEEP)
             }
             stripChips.forEach { arch ->
                 ArchChip(label = arch, accent = MaterialTheme.colorScheme.error, role = ArchChipRole.STRIP)
             }
             notInApkChips.forEach { arch ->
-                ArchChip(label = arch, accent = accents.primary, role = ArchChipRole.NOT_IN_APK)
+                ArchChip(label = arch, accent = primary, role = ArchChipRole.NOT_IN_APK)
             }
         }
     }

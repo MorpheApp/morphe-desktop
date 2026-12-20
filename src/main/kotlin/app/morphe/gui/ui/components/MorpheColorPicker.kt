@@ -52,7 +52,7 @@ fun MorpheColorPickerCard(
     showSaved: Boolean = false,
     onPick: (Int) -> Unit,
 ) {
-    val shapes = MorpheTheme.shapes
+    (val small, val medium) = MorpheTheme.shapes
     val colors = MorpheTheme.colors
     val init = remember { argbToHsva(argb) }
     var h by remember { mutableStateOf(init[0]) }
@@ -98,7 +98,7 @@ fun MorpheColorPickerCard(
     }
 
     Surface(
-        shape = shapes.medium,
+        shape = medium,
         color = MaterialTheme.colorScheme.surface,
         border = outlineStroke(colors.primary.copy(alpha = 0.4f)),
         shadowElevation = 8.dp,
@@ -133,17 +133,17 @@ fun MorpheColorPickerCard(
                 Box(
                     modifier = Modifier
                         .size(28.dp)
-                        .clip(shapes.small)
+                        .clip(small)
                         .background(Color(hsvaToArgb(h, s, v, a)))
-                        .border(1.dp, Color.White.copy(alpha = 0.2f), shapes.small)
+                        .border(1.dp, Color.White.copy(alpha = 0.2f), small)
                 )
                 
                 Row(
                     modifier = Modifier
                         .weight(1f)
                         .height(26.dp)
-                        .clip(shapes.small)
-                        .border(1.dp, colors.primary.copy(alpha = 0.25f), shapes.small)
+                        .clip(small)
+                        .border(1.dp, colors.primary.copy(alpha = 0.25f), small)
                         .padding(horizontal = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -195,9 +195,9 @@ fun MorpheColorPickerCard(
                                 Box(
                                     modifier = Modifier
                                         .fillMaxSize()
-                                        .clip(shapes.small)
+                                        .clip(small)
                                         .background(Color(c))
-                                        .border(1.dp, Color.White.copy(alpha = 0.2f), shapes.small)
+                                        .border(1.dp, Color.White.copy(alpha = 0.2f), small)
                                         .clickable { setFrom(c) }
                                  )
                                 Box(
@@ -267,13 +267,13 @@ private fun ColorWheel(
             .height(150.dp)
             .pointerInput(Unit) {
                 detectTapGestures { p ->
-                    val (nh, ns) = wheelPick(p, size.width.toFloat(), size.height.toFloat())
+                    val [nh, ns] = wheelPick(p, size.width.toFloat(), size.height.toFloat())
                     onChange(nh, ns)
                 }
             }
             .pointerInput(Unit) {
                 detectDragGestures { change, _ ->
-                    val (nh, ns) = wheelPick(change.position, size.width.toFloat(), size.height.toFloat())
+                    val [nh, ns] = wheelPick(change.position, size.width.toFloat(), size.height.toFloat())
                     onChange(nh, ns)
                 }
             },

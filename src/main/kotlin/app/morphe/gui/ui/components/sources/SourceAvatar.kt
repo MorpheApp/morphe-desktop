@@ -58,6 +58,7 @@ import app.morphe.gui.util.AvatarLoader
 import app.morphe.morphe_desktop.generated.resources.Res
 import app.morphe.morphe_desktop.generated.resources.source_card_priority
 import io.ktor.client.HttpClient
+import java.util.concurrent.ConcurrentHashMap
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
@@ -67,29 +68,32 @@ private const val LOGO_BORDER_ALPHA = 0.45f
 
 internal class SourceAvatarState(val bitmap: ImageBitmap?, val accentHue: Float?, val accentSaturation: Float)
 
+private val shownAvatars = ConcurrentHashMap<List<String>, SourceAvatarState>()
+
 @Composable
 internal fun rememberSourceAvatar(source: PatchSource): SourceAvatarState {
     val urls = remember(source.type, source.url) { AvatarLoader.resolveAvatarUrls(source) }
     if (urls.isEmpty()) return SourceAvatarState(null, null, 0f)
     val httpClient: HttpClient = koinInject()
-    var state by remember(urls) { mutableStateOf(SourceAvatarState(null, null, 0f)) }
+    var state by remember(urls) { mutableStateOf(shownAvatars[urls] ?: SourceAvatarState(null, null, 0f)) }
     LaunchedEffect(urls) {
         val bmp = AvatarLoader.loadFirstAvatar(urls, httpClient) ?: return@LaunchedEffect
-        val (hue, sat) = dominantHue(bmp) ?: (null to 0f)
-        state = SourceAvatarState(bmp, hue, sat)
+        if (bmp === state.bitmap) return@LaunchedEffect
+        val [hue, sat] = dominantHue(bmp) ?: (null to 0f)
+        state = SourceAvatarState(bmp, hue, sat).also { shownAvatars[urls] = it }
     }
     return state
 }
 
 @Composable
 internal fun sourceAccent(source: PatchSource, avatar: SourceAvatarState): Color {
-    val colors = MorpheTheme.colors
+    (val primary, val secondary) = MorpheTheme.colors
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     return when {
-        source.type == PatchSourceType.LOCAL -> colors.secondary
+        source.type == PatchSourceType.LOCAL -> secondary
         avatar.accentHue != null -> hueColor(avatar.accentHue, avatar.accentSaturation, dark)
         avatar.bitmap == null -> hueColor(hashHue(sourceOwner(source) ?: source.name), FALLBACK_SATURATION, dark)
-        else -> colors.primary
+        else -> primary
     }
 }
 
@@ -235,7 +239,7 @@ private fun dominantHue(bitmap: ImageBitmap): Pair<Float, Float>? {
                 val l = hsl[2]
                 if (s >= 0.3f && l in 0.15f..0.9f) {
                     val bucket = (hsl[0] / 20f).toInt() % 18
-                    val (n, sum) = buckets[bucket] ?: (0 to 0f)
+                    val [n, sum] = buckets[bucket] ?: (0 to 0f)
                     buckets[bucket] = (n + 1) to (sum + s)
                 }
             }

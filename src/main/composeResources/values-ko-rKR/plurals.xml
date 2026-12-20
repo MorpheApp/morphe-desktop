@@ -21,6 +21,12 @@
     <plurals name="patch_selection_group_patch_count">
         <item quantity="other">%1$d 개의 패치</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="other">%1$d개의 문제가 주의를 필요로 합니다</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="other">%1$d개의 설정이 "%2$s"와 일치합니다</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="other">%1$d 개의 카드가 이 설정을 재정의합니다</item>
     </plurals>
@@ -29,6 +35,9 @@
     </plurals>
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="other">%1$d 개의 코어</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="other">%1$d 개의 경고</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="other">%1$d 개의 변경</item>
@@ -47,9 +56,6 @@
     </plurals>
     <plurals name="settings_cache_category_summary">
         <item quantity="other">%1$s (%2$d 파일)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="other">총계: %1$s (%2$d 파일)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="other">%1$d개의 릴리스가 더 최신임</item>
@@ -74,6 +80,22 @@
     </plurals>
     <plurals name="batch_selected_count">
         <item quantity="other">%1$d개 선택됨</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="other">%1$d개의 기기</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="other">%1$s가 **%3$d개의 기기 중 %2$d개에 설치되었습니다.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="other">기기에 설치할 준비가 되었습니다</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="other">기기에 설치할 준비가 되었습니다. %2$s의 %1$s는 기존 위치에서 업데이트되며 앱 데이터가 유지됩니다</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="other">%1$s에 설치하는 중입니다. 기기 연결 상태를 유지해 주세요</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

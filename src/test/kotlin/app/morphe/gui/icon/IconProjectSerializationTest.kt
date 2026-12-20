@@ -7,8 +7,8 @@ package app.morphe.gui.icon
 
 import app.morphe.gui.data.model.GradientType
 import app.morphe.gui.data.model.MorpheFill
-import kotlinx.serialization.json.Json
 import kotlin.test.Test
+import kotlinx.serialization.json.Json
 
 class IconProjectSerializationTest {
     private val json = Json { ignoreUnknownKeys = true; prettyPrint = true; encodeDefaults = true; classDiscriminator = "#kind" }
@@ -50,9 +50,9 @@ class IconProjectSerializationTest {
             }
         """
         val decoded = json.decodeFromString(IconProject.serializer(), legacy)
-        val bg = decoded.background as MorpheFill.Gradient
-        check(bg.type == GradientType.CONIC) { "gradient type lost: ${bg.type}" }
-        check(bg.stops.size == 2) { "stops lost: ${bg.stops}" }
+        (val type, val stops) = decoded.background as MorpheFill.Gradient
+        check(type == GradientType.CONIC) { "gradient type lost: $type" }
+        check(stops.size == 2) { "stops lost: $stops" }
 
         val reEncoded = json.encodeToString(IconProject.serializer(), decoded)
         check("app.morphe.gui.icon.IconProject.Background.Gradient" in reEncoded) {

@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -32,10 +31,7 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
@@ -58,6 +54,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.apk.BundleFormats
+import app.morphe.engine.util.AdbDevice
 import app.morphe.engine.util.DownloadUrlResolver.openUrlAndFollowRedirects
 import app.morphe.gui.BatchPatcherScreenRoute
 import app.morphe.gui.LocalAdbPreference
@@ -66,6 +63,7 @@ import app.morphe.gui.LocalNavController
 import app.morphe.gui.LocalPatchingCompleted
 import app.morphe.gui.PatchSelectionParams
 import app.morphe.gui.PatchSelectionScreenRoute
+import app.morphe.gui.batch.BatchInstallPolicy
 import app.morphe.gui.batch.BatchPatchCoordinator
 import app.morphe.gui.batch.BatchPatchItem
 import app.morphe.gui.batch.BatchPhase
@@ -84,7 +82,6 @@ import app.morphe.gui.ui.components.MorpheDialogActions
 import app.morphe.gui.ui.components.MorpheDialogSurface
 import app.morphe.gui.ui.components.MorpheDialogText
 import app.morphe.gui.ui.components.MorpheErrorBar
-import app.morphe.gui.ui.components.MorphePanel
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.components.settings.SettingsGroup
 import app.morphe.gui.ui.components.settings.SettingsSegmentCard
@@ -96,9 +93,11 @@ import app.morphe.gui.ui.screens.batch.components.BatchPolicyCard
 import app.morphe.gui.ui.screens.batch.components.BatchRunningContent
 import app.morphe.gui.ui.screens.home.components.FullScreenDropZone
 import app.morphe.gui.ui.screens.patching.components.ExpertLinearProgressBar
+import app.morphe.gui.ui.screens.patching.components.PatchErrorDialog
+import app.morphe.gui.ui.screens.patching.components.PatchRunReportDialog
+import app.morphe.gui.ui.screens.patching.components.patchErrorDiagnosticsFromBatch
 import app.morphe.gui.ui.theme.Animations
 import app.morphe.gui.ui.theme.MorpheTheme
-import app.morphe.gui.ui.theme.panelFill
 import app.morphe.gui.ui.theme.screenScrim
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.MorpheFilePicker
@@ -128,18 +127,19 @@ fun BatchPatcherScreen() {
 
     val state by coordinator.state.collectAsState()
     val savedQueue by coordinator.savedQueue.collectAsState()
-    val monitorState by DeviceMonitor.state.collectAsState()
+    (val devices, val selectedDevice, val isAdbAvailable) = DeviceMonitor.state.collectAsState().value
 
     val isSimpleMode = modeState.isSimple
-    val selectedReadyDevice = monitorState.selectedDevice?.takeIf { it.isReady }
-        ?: monitorState.devices.firstOrNull { it.isReady }
-    val canInstallOnDevice = adbPreference.enabled && monitorState.isAdbAvailable == true && selectedReadyDevice != null
+    val selectedReadyDevice = selectedDevice?.takeIf { it.isReady }
+        ?: devices.firstOrNull { it.isReady }
+    val canInstallOnDevice = adbPreference.enabled && isAdbAvailable == true && selectedReadyDevice != null
 
     var isDragHovering by remember { mutableStateOf(false) }
     var showStopDialog by remember { mutableStateOf(false) }
     var showLeaveDialog by remember { mutableStateOf(false) }
     var showClearDialog by remember { mutableStateOf(false) }
     var errorDialogItem by remember { mutableStateOf<BatchPatchItem?>(null) }
+    var reportDialogItem by remember { mutableStateOf<BatchPatchItem?>(null) }
     var sourcePickerItem by remember { mutableStateOf<BatchPatchItem?>(null) }
     var snackbarError by remember { mutableStateOf<String?>(null) }
     var hadActiveState by remember { mutableStateOf(state != null) }
@@ -276,7 +276,7 @@ fun BatchPatcherScreen() {
                     onAddApksClick = ::openAddApksPicker,
                     onClearClick = { showClearDialog = true },
                     onRetryUnfinishedClick = { coordinator.retryUnfinished(isSimpleMode) },
-                    onStopClick = { showStopDialog = true },
+                    onStopClick = if (isSimpleMode) null else ({ showStopDialog = true }),
                 )
 
                 if (displayState == null) {
@@ -325,6 +325,7 @@ fun BatchPatcherScreen() {
                             BatchPhase.RUNNING -> BatchRunningContent(
                                 state = displayState,
                                 isSimpleMode = isSimpleMode,
+                                onStop = { showStopDialog = true },
                             )
                             BatchPhase.FINISHED -> BatchFinishedView(
                                 state = displayState,
@@ -334,6 +335,7 @@ fun BatchPatcherScreen() {
                                 onInstallItem = { item -> coordinator.installItem(item.id) },
                                 onOpenFolder = { item -> item.outputApkPath?.let { openInFolder(File(it)) } },
                                 onViewError = { item -> errorDialogItem = item },
+                                onViewReport = { item -> reportDialogItem = item },
                             )
                         }
                     }
@@ -464,62 +466,28 @@ fun BatchPatcherScreen() {
         }
     }
 
-    errorDialogItem?.let { failedItem ->
-        val detail = failedItem.failureDetail ?: failedItem.message.orEmpty()
-        MorpheDialog(
-            onDismiss = { errorDialogItem = null },
-            title = stringResource(Res.string.batch_patch_dialog_error_title, failedItem.appName),
-            subtitle = failedItem.failedPatch?.let { stringResource(Res.string.batch_patch_detail_failed_patch, it) },
-            icon = MorpheIcons.Error,
-            accent = MorpheTheme.colors.danger,
-            maxWidth = 600.dp,
-            actions = {
-                MorpheButton(
-                    label = stringResource(Res.string.copy),
-                    icon = MorpheIcons.ContentCopy,
-                    variant = MorpheButtonVariant.OUTLINED,
-                    onClick = {
-                        Toolkit.getDefaultToolkit().systemClipboard.setContents(StringSelection(detail), null)
-                    },
-                )
-                MorpheButton(
-                    label = stringResource(Res.string.close),
-                    variant = MorpheButtonVariant.PRIMARY,
-                    onClick = { errorDialogItem = null },
-                )
+    errorDialogItem?.let { item ->
+        val detail = item.failureDetail ?: item.message.orEmpty()
+        PatchErrorDialog(
+            diagnostics = patchErrorDiagnosticsFromBatch(item),
+            errorMessage = detail,
+            onCopy = { text ->
+                Toolkit.getDefaultToolkit().systemClipboard.setContents(StringSelection(text), null)
             },
-        ) {
-            val scrollState = rememberScrollState()
-            MorphePanel(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 320.dp),
-                color = panelFill,
-            ) {
-                Box(modifier = Modifier.fillMaxWidth()) {
-                    SelectionContainer {
-                        Text(
-                            text = detail,
-                            style = MorpheTheme.typography.codeSmall,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .verticalScroll(scrollState)
-                                .padding(12.dp),
-                        )
-                    }
-                    Box(
-                        modifier = Modifier.matchParentSize(),
-                        contentAlignment = Alignment.CenterEnd,
-                    ) {
-                        VerticalScrollbar(
-                            modifier = Modifier.fillMaxHeight(),
-                            adapter = rememberScrollbarAdapter(scrollState),
-                            style = MorpheScrollbarStyle(),
-                        )
-                    }
-                }
-            }
+            onDismiss = { errorDialogItem = null },
+        )
+    }
+
+    reportDialogItem?.let { (val appName, val report) ->
+        if (report != null) {
+            PatchRunReportDialog(
+                appName = appName,
+                report = report,
+                onCopy = { text ->
+                    Toolkit.getDefaultToolkit().systemClipboard.setContents(StringSelection(text), null)
+                },
+                onDismiss = { reportDialogItem = null },
+            )
         }
     }
 
@@ -627,8 +595,8 @@ private fun BatchPreflightView(
     state: BatchRunState,
     isSimpleMode: Boolean,
     canInstallOnDevice: Boolean,
-    selectedDevice: app.morphe.engine.util.AdbDevice?,
-    onPolicyChange: (app.morphe.gui.batch.BatchInstallPolicy) -> Unit,
+    selectedDevice: AdbDevice?,
+    onPolicyChange: (BatchInstallPolicy) -> Unit,
     onAttachApk: (BatchPatchItem) -> Unit,
     onDownloadApk: (BatchPatchItem) -> Unit,
     onEditPatches: (BatchPatchItem) -> Unit,
@@ -743,6 +711,7 @@ private fun BatchFinishedView(
     onInstallItem: (BatchPatchItem) -> Unit,
     onOpenFolder: (BatchPatchItem) -> Unit,
     onViewError: (BatchPatchItem) -> Unit,
+    onViewReport: (BatchPatchItem) -> Unit,
 ) {
     val gridState = rememberLazyGridState()
 
@@ -803,6 +772,7 @@ private fun BatchFinishedView(
                     onInstallItem = { onInstallItem(item) },
                     onOpenFolder = { onOpenFolder(item) },
                     onViewError = { onViewError(item) },
+                    onViewReport = { onViewReport(item) },
                 )
             }
 

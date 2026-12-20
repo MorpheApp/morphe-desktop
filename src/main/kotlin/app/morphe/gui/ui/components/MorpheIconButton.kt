@@ -60,15 +60,15 @@ fun MorpheIconButton(
     onClick: () -> Unit,
 ) {
     val shapes = MorpheTheme.shapes
-    val colors = MorpheTheme.colors
+    (val primary, val danger) = MorpheTheme.colors
     val hoverInteraction = remember { MutableInteractionSource() }
     val isHovered by hoverInteraction.collectIsHoveredAsState()
 
     val baseTint = tint ?: when (variant) {
-        MorpheIconButtonVariant.PRIMARY -> colors.primary
-        MorpheIconButtonVariant.DANGER -> if (isHovered && enabled) colors.danger else MaterialTheme.colorScheme.onSurfaceVariant
+        MorpheIconButtonVariant.PRIMARY -> primary
+        MorpheIconButtonVariant.DANGER -> if (isHovered && enabled) danger else MaterialTheme.colorScheme.onSurfaceVariant
         MorpheIconButtonVariant.SURFACE -> MaterialTheme.colorScheme.onSurfaceVariant
-        MorpheIconButtonVariant.OUTLINED -> if (isHovered && enabled) colors.primary.copy(alpha = 0.85f) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
+        MorpheIconButtonVariant.OUTLINED -> if (isHovered && enabled) primary.copy(alpha = 0.85f) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
         MorpheIconButtonVariant.GHOST -> MaterialTheme.colorScheme.onSurfaceVariant
     }
 
@@ -78,16 +78,16 @@ fun MorpheIconButton(
             if (isHovered && enabled) MaterialTheme.colorScheme.surfaceColorAtElevation(3.dp).copy(alpha = 0.8f) else base
         }
         MorpheIconButtonVariant.OUTLINED -> {
-            if (isHovered && enabled) colors.primary.copy(alpha = 0.08f) else Color.Transparent
+            if (isHovered && enabled) primary.copy(alpha = 0.08f) else Color.Transparent
         }
         MorpheIconButtonVariant.GHOST -> {
             if (isHovered && enabled) baseTint.copy(alpha = 0.10f) else Color.Transparent
         }
         MorpheIconButtonVariant.PRIMARY -> {
-            if (isHovered && enabled) colors.primary.copy(alpha = 0.20f) else colors.primary.copy(alpha = 0.10f)
+            if (isHovered && enabled) primary.copy(alpha = 0.20f) else primary.copy(alpha = 0.10f)
         }
         MorpheIconButtonVariant.DANGER -> {
-            if (isHovered && enabled) colors.danger.copy(alpha = 0.15f) else Color.Transparent
+            if (isHovered && enabled) danger.copy(alpha = 0.15f) else Color.Transparent
         }
     }
 
@@ -97,14 +97,14 @@ fun MorpheIconButton(
             else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
         }
         MorpheIconButtonVariant.OUTLINED -> {
-            if (isHovered && enabled) colors.primary.copy(alpha = 0.35f)
+            if (isHovered && enabled) primary.copy(alpha = 0.35f)
             else MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)
         }
         MorpheIconButtonVariant.PRIMARY -> {
-            colors.primary.copy(alpha = if (isHovered && enabled) 0.6f else 0.35f)
+            primary.copy(alpha = if (isHovered && enabled) 0.6f else 0.35f)
         }
         MorpheIconButtonVariant.DANGER -> {
-            if (isHovered && enabled) colors.danger.copy(alpha = 0.5f)
+            if (isHovered && enabled) danger.copy(alpha = 0.5f)
             else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.15f)
         }
         MorpheIconButtonVariant.GHOST -> Color.Transparent

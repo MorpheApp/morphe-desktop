@@ -1,3 +1,66 @@
+# [2.8.0-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.1-dev.6...v2.8.0-dev.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* Keep saved universal patch picks from other sources ([ab997e4](https://github.com/MorpheApp/morphe-desktop/commit/ab997e481449cb87a92409289768921d10e56675))
+* Make unselected patch source pill outlines visible ([ed55b7f](https://github.com/MorpheApp/morphe-desktop/commit/ed55b7f94751404e68b09539454d6a5b8e14231a))
+* Show all enabled patch sources when repatching ([75aecc8](https://github.com/MorpheApp/morphe-desktop/commit/75aecc852e5c6356d97185d55e238bfece4e7851))
+* Skip the middle tab when switching tabs ([28a565b](https://github.com/MorpheApp/morphe-desktop/commit/28a565bd1bb6dc906bb0c49276a4cbf75a03757c))
+* Stop download progress from flickering between parallel sources ([7575591](https://github.com/MorpheApp/morphe-desktop/commit/7575591eae3d50cba9906a3893dd092697b16b67))
+
+
+### Features
+
+* Redesign settings and the patch result screen ([#479](https://github.com/MorpheApp/morphe-desktop/issues/479)) ([ffb2d5f](https://github.com/MorpheApp/morphe-desktop/commit/ffb2d5f8c816b6aaff53d4c6196a2d1f840406b9))
+
+## [2.7.1-dev.6](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.1-dev.5...v2.7.1-dev.6) (2026-12-15)
+
+
+### Bug Fixes
+
+* Update ARSCLib to read APKs in parallel safely ([f2e0c86](https://github.com/MorpheApp/morphe-desktop/commit/f2e0c860396e09730768a714cfbf87ba37c1ff8b))
+* Update Patcher dependency ([e1bbf79](https://github.com/MorpheApp/morphe-desktop/commit/e1bbf794fd653346b4ffe9f82f8622cf459e606f))
+
+## [2.7.1-dev.5](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.1-dev.4...v2.7.1-dev.5) (2026-12-13)
+
+
+### Bug Fixes
+
+* Collapse hidden pin space and align patching action buttons ([f054b9c](https://github.com/MorpheApp/morphe-desktop/commit/f054b9ca6e56533099f30202a1766b5c2bd85415))
+* Install only for the main user and mention other profiles on signature mismatch ([#496](https://github.com/MorpheApp/morphe-desktop/issues/496)) ([a6d6474](https://github.com/MorpheApp/morphe-desktop/commit/a6d6474c439298c91833fedf97101697350f4062))
+* Show renamed apps by their patched name in Your apps ([fe3503a](https://github.com/MorpheApp/morphe-desktop/commit/fe3503a153201cd6d6fe05517c2b9d18bcde9ba4))
+* Stop logging cancelled release lookups as fetch errors ([a3cee5f](https://github.com/MorpheApp/morphe-desktop/commit/a3cee5f5471c74489cc92d26af07b16885992c17))
+
+## [2.7.1-dev.4](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.1-dev.3...v2.7.1-dev.4) (2026-12-13)
+
+
+### Bug Fixes
+
+* Update Patcher dependency ([2b091db](https://github.com/MorpheApp/morphe-desktop/commit/2b091dbdca1851711040248eb6c3492f666e3a40))
+
+## [2.7.1-dev.3](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.1-dev.2...v2.7.1-dev.3) (2026-12-13)
+
+
+### Bug Fixes
+
+* Avoid creating an empty output folder in the command preview ([#495](https://github.com/MorpheApp/morphe-desktop/issues/495)) ([c0e881a](https://github.com/MorpheApp/morphe-desktop/commit/c0e881aac1568aa9144b7d577f4d44999fcc223c))
+* Update Patcher dependency ([c30f8cf](https://github.com/MorpheApp/morphe-desktop/commit/c30f8cfa871df5ff89a1d9469491e61c6ccf0932))
+
+## [2.7.1-dev.2](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.1-dev.1...v2.7.1-dev.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* Update Patcher dependency ([f241759](https://github.com/MorpheApp/morphe-desktop/commit/f2417592462325bd7d2f56859a8f9f520a2ef58a))
+
+## [2.7.1-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.0...v2.7.1-dev.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* Update Patcher dependency ([bb53832](https://github.com/MorpheApp/morphe-desktop/commit/bb538324625122ae253b9172e151e9dba1e1a98d))
+
 # [2.7.0](https://github.com/MorpheApp/morphe-desktop/compare/v2.6.3...v2.7.0) (2026-12-11)
 
 

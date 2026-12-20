@@ -7,12 +7,12 @@ package app.morphe.gui.data.repository
 
 import app.morphe.engine.MorpheData
 import app.morphe.engine.util.Logger
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import java.io.File
 
 class SeenPatchesRepository {
 
@@ -26,7 +26,7 @@ class SeenPatchesRepository {
         if (!f.exists()) return mutableMapOf()
         return runCatching {
             json.decodeFromString<Map<String, Map<String, List<String>>>>(f.readText())
-                .mapValues { (_, v) -> v.toMutableMap() }
+                .mapValues { [_, v] -> v.toMutableMap() }
                 .toMutableMap()
         }.getOrElse {
             Logger.warn("Could not read seen-patches.json, starting empty")

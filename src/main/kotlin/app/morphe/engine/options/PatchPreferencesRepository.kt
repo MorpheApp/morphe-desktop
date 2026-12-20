@@ -35,7 +35,7 @@ class PatchPreferencesRepository(
         val parsed = try {
             if (file.exists()) {
                 json.decodeFromString<Map<String, Map<String, PatchBundle>>>(file.readText())
-                    .mapValues { (_, byPkg) -> byPkg.toMutableMap() }
+                    .mapValues { [_, byPkg] -> byPkg.toMutableMap() }
                     .toMutableMap()
             } else {
                 mutableMapOf()

@@ -7,7 +7,6 @@ package app.morphe.gui.util
 
 import app.morphe.engine.util.AdbErrorCode
 import app.morphe.engine.util.AdbException
-import app.morphe.engine.util.LinkHandlingProgress
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
@@ -59,13 +58,3 @@ fun AdbErrorCode.toStringResource(): StringResource = when (this) {
 /** Resolves localized message for an [AdbException]. */
 suspend fun AdbException.getUserMessage(): String =
     getString(errorCode.toStringResource(), *formatArgs.toTypedArray())
-
-/** Resolves localized progress text for link handling operations. */
-suspend fun LinkHandlingProgress.toUserMessage(): String = when (this) {
-    is LinkHandlingProgress.Patched ->
-        if (enable) getString(Res.string.adb_status_routing_links, packageName)
-        else getString(Res.string.adb_status_restoring_links)
-    is LinkHandlingProgress.Stock ->
-        if (enable) getString(Res.string.adb_status_disabling_links, packageName)
-        else getString(Res.string.adb_status_enabling_links, packageName)
-}

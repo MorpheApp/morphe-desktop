@@ -78,6 +78,7 @@ internal fun PatchingHeader(
                 icon = MorpheIcons.Close,
                 variant = MorpheButtonVariant.DANGER,
                 size = MorpheButtonSize.COMPACT,
+                modifier = Modifier.height(MorpheTheme.dimens.controlHeight),
                 onClick = onCancelClick
             )
 

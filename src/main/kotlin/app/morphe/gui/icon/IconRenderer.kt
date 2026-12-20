@@ -155,16 +155,16 @@ object IconRenderer {
             val lx = (cx - targetW / 2f).roundToInt()
             val ly = (cy - targetH / 2f).roundToInt()
 
-            layer.shadow?.let { sh ->
-                val (img, pad) = buildBlurredSilhouette(el, 0xFF000000.toInt(), sh.blur, sh.alpha, size)
-                g.drawImage(img, lx - pad + (sh.offsetX * size).roundToInt(), ly - pad + (sh.offsetY * size).roundToInt(), null)
+            layer.shadow?.let { (val blur, val alpha, val offsetX, val offsetY) ->
+                val [img, pad] = buildBlurredSilhouette(el, 0xFF000000.toInt(), blur, alpha, size)
+                g.drawImage(img, lx - pad + (offsetX * size).roundToInt(), ly - pad + (offsetY * size).roundToInt(), null)
             }
-            layer.glow?.let { gl ->
-                val (img, pad) = buildBlurredSilhouette(el, gl.color, gl.blur, gl.alpha, size)
+            layer.glow?.let { (val color, val blur, val alpha) ->
+                val [img, pad] = buildBlurredSilhouette(el, color, blur, alpha, size)
                 g.drawImage(img, lx - pad, ly - pad, null)
             }
-            layer.stroke?.let { st ->
-                val (img, pad) = buildStroke(el, st.color, st.width, size)
+            layer.stroke?.let { (val color, val width) ->
+                val [img, pad] = buildStroke(el, color, width, size)
                 g.drawImage(img, lx - pad, ly - pad, null)
             }
             g.drawImage(el, lx, ly, null)
@@ -306,10 +306,11 @@ object IconRenderer {
         if (t <= stops.first().position) return stops.first().argb
         if (t >= stops.last().position) return stops.last().argb
         for (i in 0 until stops.size - 1) {
-            val a = stops[i]; val b = stops[i + 1]
-            if (t >= a.position && t <= b.position) {
-                val f = if (b.position == a.position) 0f else (t - a.position) / (b.position - a.position)
-                return lerpArgb(a.argb, b.argb, f)
+            (val aPos = position, val aArgb = argb) = stops[i]
+            (val bPos = position, val bArgb = argb) = stops[i + 1]
+            if (t in aPos..bPos) {
+                val f = if (bPos == aPos) 0f else (t - aPos) / (bPos - aPos)
+                return lerpArgb(aArgb, bArgb, f)
             }
         }
         return stops.last().argb
@@ -433,7 +434,7 @@ object IconRenderer {
         val file = File(path)
         if (!file.exists()) return null
         val mtime = file.lastModified()
-        sourceCache[path]?.let { (cachedMtime, img) -> if (cachedMtime == mtime) return img }
+        sourceCache[path]?.let { [cachedMtime, img] -> if (cachedMtime == mtime) return img }
         return try {
             ImageIO.read(file)?.also { sourceCache[path] = mtime to it }
         } catch (_: Exception) {

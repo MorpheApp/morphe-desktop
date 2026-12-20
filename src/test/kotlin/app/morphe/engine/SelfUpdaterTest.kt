@@ -69,10 +69,10 @@ class SelfUpdaterTest {
             isDirWritable = { true },
             runningSignerFingerprints = { testSigners },
         )
-        val writableJar = assertIs<AppInstallation.WritableJar>(writable)
-        assertEquals(jar.canonicalFile, writableJar.jarFile)
-        assertEquals(testSigners, writableJar.signerFingerprints)
-        assertFalse(writableJar.isSymlink)
+        (val jarFile, val isSymlink, val signerFingerprints) = assertIs<AppInstallation.WritableJar>(writable)
+        assertEquals(jar.canonicalFile, jarFile)
+        assertEquals(testSigners, signerFingerprints)
+        assertFalse(isSymlink)
 
         val unsigned = SelfUpdater.detectInstallation(
             codeSourceLocation = jar.toURI().toURL(),

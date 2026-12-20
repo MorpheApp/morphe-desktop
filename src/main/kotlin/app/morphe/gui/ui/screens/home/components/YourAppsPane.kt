@@ -6,20 +6,11 @@
 package app.morphe.gui.ui.screens.home.components
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.semantics.Role
-import app.morphe.gui.ui.components.MorpheTooltip
-import app.morphe.gui.ui.components.handCursor
-import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,31 +20,40 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.model.PatchedAppRecord
-import app.morphe.patcher.patch.FormFactor
 import app.morphe.gui.ui.components.MorpheBanner
 import app.morphe.gui.ui.components.MorpheBannerAction
 import app.morphe.gui.ui.components.MorpheBannerTone
 import app.morphe.gui.ui.components.MorpheChoiceChip
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
+import app.morphe.gui.ui.components.MorpheTooltip
+import app.morphe.gui.ui.components.handCursor
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.DeviceAppInfo
 import app.morphe.gui.ui.screens.home.PatchedAppState
 import app.morphe.gui.ui.screens.home.RecallUpdateInfo
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.morphe_desktop.generated.resources.*
+import app.morphe.patcher.patch.FormFactor
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -127,32 +127,34 @@ private fun PinnableFilterChip(
         active = active,
         onClick = onClick,
         modifier = Modifier.hoverable(hover),
-        trailingContent = {
-            MorpheTooltip(
-                text = stringResource(if (pinned) Res.string.home_filter_pinned_tooltip else Res.string.home_filter_pin_tooltip),
-                enabled = pinned || hovered,
-            ) {
-                Icon(
-                    MorpheIcons.PushPin,
-                    contentDescription = stringResource(Res.string.home_filter_pin_description, text),
-                    tint = pinTint,
-                    modifier = Modifier
-                        .size(14.dp)
-                        .alpha(pinAlpha)
-                        .rotate(if (pinned) 0f else 30f)
-                        .hoverable(pinHover)
-                        .then(
-                            if (pinned) Modifier
-                            else Modifier.handCursor().clickable(
-                                interactionSource = pinHover,
-                                indication = null,
-                                role = Role.Button,
-                                onClick = onPin,
-                            )
-                        ),
-                )
+        trailingContent = if (pinned || hovered || pinAlpha > 0f) {
+            {
+                MorpheTooltip(
+                    text = stringResource(if (pinned) Res.string.home_filter_pinned_tooltip else Res.string.home_filter_pin_tooltip),
+                    enabled = pinned || hovered,
+                ) {
+                    Icon(
+                        MorpheIcons.PushPin,
+                        contentDescription = stringResource(Res.string.home_filter_pin_description, text),
+                        tint = pinTint,
+                        modifier = Modifier
+                            .size(14.dp)
+                            .alpha(pinAlpha)
+                            .rotate(if (pinned) 0f else 30f)
+                            .hoverable(pinHover)
+                            .then(
+                                if (pinned) Modifier
+                                else Modifier.handCursor().clickable(
+                                    interactionSource = pinHover,
+                                    indication = null,
+                                    role = Role.Button,
+                                    onClick = onPin,
+                                )
+                            ),
+                    )
+                }
             }
-        },
+        } else null,
     )
 }
 

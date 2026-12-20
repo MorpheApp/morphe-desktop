@@ -43,7 +43,7 @@ internal fun BatchPolicyCard(
     val anyMount = runnableItems.any { it.useMount }
     val anyStandard = runnableItems.any { !it.useMount }
 
-    val (title, description) = when {
+    val [title, description] = when {
         anyMount && anyStandard ->
             stringResource(Res.string.batch_patch_policy_mixed_title) to
                 stringResource(Res.string.batch_patch_policy_mixed_desc)

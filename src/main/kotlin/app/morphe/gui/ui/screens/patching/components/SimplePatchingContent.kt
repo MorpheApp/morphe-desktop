@@ -38,7 +38,8 @@ internal fun SimplePatchingContent(
     step: PatchStep?,
     isCompleted: Boolean,
     isActive: Boolean = true,
-    onCancel: (() -> Unit)? = null
+    onCancel: (() -> Unit)? = null,
+    cancelLabel: String = stringResource(Res.string.cancel),
 ) {
     var showSlowWarning by remember { mutableStateOf(false) }
     LaunchedEffect(step) {
@@ -147,7 +148,7 @@ internal fun SimplePatchingContent(
             val isWrappingUp = progress >= 1f
 
             MorpheButton(
-                label = stringResource(Res.string.cancel),
+                label = cancelLabel,
                 variant = MorpheButtonVariant.DANGER,
                 size = MorpheButtonSize.LARGE,
                 enabled = isActive && !isWrappingUp,

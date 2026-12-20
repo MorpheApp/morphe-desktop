@@ -35,6 +35,16 @@
         <item quantity="few">%1$d исправка</item>
         <item quantity="other">%1$d исправка</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d проблем захтева пажњу</item>
+        <item quantity="few">%1$d проблема захтева пажњу</item>
+        <item quantity="other">%1$d проблема захтева пажњу</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d подешавање одговара задражену вредност "%2$s"</item>
+        <item quantity="few">%1$d подешавања одговарају задражену вредност "%2$s"</item>
+        <item quantity="other">%1$d подешавања одговарају задражену вредност "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d картица има предност над овим</item>
         <item quantity="few">%1$d картице имају предност над овим</item>
@@ -49,6 +59,11 @@
         <item quantity="one">%1$d језгро</item>
         <item quantity="few">%1$d језгра</item>
         <item quantity="other">%1$d језгара</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d упозорење</item>
+        <item quantity="few">%1$d упозорења</item>
+        <item quantity="other">%1$d упозорења</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d измена</item>
@@ -79,11 +94,6 @@
         <item quantity="one">%1$s (%2$d датотека)</item>
         <item quantity="few">%1$s (%2$d датотеке)</item>
         <item quantity="other">%1$s (%2$d датотека)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Укупно: %1$s (%2$d датотека)</item>
-        <item quantity="few">Укупно: %1$s (%2$d датотеке)</item>
-        <item quantity="other">Укупно: %1$s (%2$d датотека)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d издање новије од</item>
@@ -124,6 +134,32 @@
         <item quantity="one">%1$d изабрано</item>
         <item quantity="few">%1$d изабрано</item>
         <item quantity="other">%1$d изабрано</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d уређај</item>
+        <item quantity="few">%1$d уређаја</item>
+        <item quantity="other">%1$d уређаја</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s је **на %2$d од %3$d уређаја.**</item>
+        <item quantity="few">%1$s је **на %2$d од %3$d уређаја.**</item>
+        <item quantity="other">%1$s је **на %2$d од %3$d уређаја.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Спремно за инсталацију на ваш уређај</item>
+        <item quantity="few">Спремно за инсталацију на ваши уређаје</item>
+        <item quantity="other">Спремно за инсталирање на ваше уређаје</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Спремно за инсталирање на ваш уређај. %1$s на %2$s ће бити ажуриран на месту и задржаће податке апликације</item>
+        <item quantity="few">Спремно за инсталирање на ваше уређаје. %1$s на %2$s ће бити ажуриран на месту и задржаће податке апликације</item>
+        <item quantity="other">Спремно за инсталирање на ваше уређаје. %1$s на %2$s ће бити ажуриран на месту и задржаће податке апликације</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Инсталирање на %1$s. Држите уређај повезаним</item>
+        <item quantity="few">Инсталирање на %1$s. Држите уређаје повезаним</item>
+        <item quantity="other">Инсталирање на %1$s. Држите уређаје повезаним</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

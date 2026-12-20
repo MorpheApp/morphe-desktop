@@ -14,6 +14,7 @@ import app.morphe.engine.network.TokenHost
 import app.morphe.engine.util.Logger
 import io.ktor.http.HttpStatusCode
 import java.io.File
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -37,6 +38,8 @@ class PullRequestPatchSource(
             val release = resolvePrRelease()
             cachedRelease = release
             Result.success(listOf(release))
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Result.failure(e)
         }
@@ -48,6 +51,8 @@ class PullRequestPatchSource(
             val release = resolvePrRelease()
             cachedRelease = release
             Result.success(release)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Result.failure(e)
         }
@@ -58,7 +63,7 @@ class PullRequestPatchSource(
     private suspend fun resolvePrRelease(): Release {
         val pat = getGitHubPat()
         Logger.info("GitHub PR: resolving artifact for $owner/$repo#$prNumber (auth=${pat != null})")
-        val prAsset = try {
+        (val downloadUrl, val headSha, val artifactName, val createdAt, val title) = try {
             http.getAssetFromPullRequest(owner, repo, prNumber, pat)
         } catch (e: HttpService.HttpException) {
             if (e.status == HttpStatusCode.Unauthorized && !pat.isNullOrBlank()) {
@@ -67,29 +72,29 @@ class PullRequestPatchSource(
             throw e
         }
 
-        val assetName = if (prAsset.artifactName.endsWith(".mpp", ignoreCase = true)) {
-            prAsset.artifactName
+        val assetName = if (artifactName.endsWith(".mpp", ignoreCase = true)) {
+            artifactName
         } else {
-            "${prAsset.artifactName}.mpp"
+            "$artifactName.mpp"
         }
 
         val releaseAsset = ReleaseAsset(
             id = 0L,
             name = assetName,
-            downloadUrl = prAsset.downloadUrl,
+            downloadUrl = downloadUrl,
             size = 0L, // 0L prevents cache checks from failing against unzipped file size
             contentType = "application/zip",
         )
 
         return Release(
             id = 0L,
-            tagName = "pr-$prNumber-${prAsset.headSha.take(7)}",
-            name = prAsset.title ?: "PR #$prNumber",
+            tagName = "pr-$prNumber-${headSha.take(7)}",
+            name = title ?: "PR #$prNumber",
             isPrerelease = true,
-            publishedAt = prAsset.createdAt,
-            createdAt = prAsset.createdAt,
+            publishedAt = createdAt,
+            createdAt = createdAt,
             assets = listOf(releaseAsset),
-            body = "Pull Request #$prNumber in $owner/$repo\nCommit: ${prAsset.headSha}",
+            body = "Pull Request #$prNumber in $owner/$repo\nCommit: $headSha",
         )
     }
 
@@ -115,6 +120,8 @@ class PullRequestPatchSource(
             }
             Logger.info("GitHub PR: downloaded ${file.length()} bytes to ${file.absolutePath}")
             Result.success(file)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Result.failure(e)
         }

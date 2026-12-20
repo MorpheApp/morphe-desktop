@@ -16,8 +16,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import app.morphe.gui.data.model.MorpheFill
 import app.morphe.gui.data.model.GradientType
+import app.morphe.gui.data.model.MorpheFill
 import app.morphe.gui.ui.components.MorpheAdjustRow
 import app.morphe.gui.ui.components.MorpheChoiceChip
 import app.morphe.gui.ui.components.MorpheIconButton
@@ -47,18 +47,18 @@ fun MorpheGradientEditor(
             }
         }
 
-        gradient.stops.forEachIndexed { index, stop ->
+        gradient.stops.forEachIndexed { index, (val position, val argb) ->
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                MorpheColorChip(stop.argb) { picked ->
+                MorpheColorChip(argb) { picked ->
                     onChange(gradient.mapStop(index) { it.copy(argb = picked) })
                 }
                 val sliderState = remember {
-                    SliderState(value = stop.position.coerceIn(0f, 1f), trackRange = 0f..1f)
+                    SliderState(value = position.coerceIn(0f, 1f), trackRange = 0f..1f)
                 }
-                sliderState.value = stop.position.coerceIn(0f, 1f)
+                sliderState.value = position.coerceIn(0f, 1f)
                 Slider(
                     state = sliderState,
                     onValueChange = { at -> onChange(gradient.mapStop(index) { it.copy(position = at) }) },

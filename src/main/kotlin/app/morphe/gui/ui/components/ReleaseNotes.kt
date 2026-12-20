@@ -86,7 +86,7 @@ fun ChangelogSectionView(
     modifier: Modifier = Modifier,
 ) {
     var expanded by remember { mutableStateOf(false) }
-    val style = sectionStyleOf(section.kind, section.title)
+    (val title, val icon, val dotColor, val badgeTone) = sectionStyleOf(section.kind, section.title)
     val changeCount = section.changeCount
     val isCollapsible = section.items.size > SECTION_PREVIEW_LIMIT
     val shownItems = if (isCollapsible && !expanded) section.items.take(SECTION_PREVIEW_SIZE) else section.items
@@ -105,19 +105,19 @@ fun ChangelogSectionView(
                 modifier = Modifier
                     .size(24.dp)
                     .clip(RoundedCornerShape(6.dp))
-                    .background(style.badgeTone.container),
+                    .background(badgeTone.container),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = style.icon,
+                    imageVector = icon,
                     contentDescription = null,
-                    tint = style.dotColor,
+                    tint = dotColor,
                     modifier = Modifier.size(14.dp),
                 )
             }
 
             Text(
-                text = style.title,
+                text = title,
                 style = MorpheTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f),
@@ -125,7 +125,7 @@ fun ChangelogSectionView(
 
             if (changeCount > 0) {
                 MorpheBadge(
-                    tone = style.badgeTone,
+                    tone = badgeTone,
                     variant = MorpheBadgeVariant.SUBTLE,
                 ) {
                     Text(text = changeCount.toString(), style = MorpheTheme.typography.labelSmall)
@@ -141,7 +141,7 @@ fun ChangelogSectionView(
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             shownItems.forEach { item ->
-                ChangelogItemRow(item = item, dotColor = style.dotColor)
+                ChangelogItemRow(item = item, dotColor = dotColor)
             }
 
             // Expander toggle for long sections
@@ -222,7 +222,7 @@ fun FormattedChangelogText(
             var position = 0
             for (match in INLINE_FORMATTING.findAll(text)) {
                 append(text, position, match.range.first)
-                val (code, bold, label, url) = match.destructured
+                val [code, bold, label, url] = match.destructured
                 when {
                     code.isNotEmpty() -> withAnnotation(CODE_TAG, code) {
                         append(CODE_CHIP_PADDING)
@@ -264,7 +264,7 @@ fun FormattedChangelogText(
             val result = layout ?: return@drawBehind
             val radius = CornerRadius(CodeChipRadius.toPx())
             val inset = CodeChipInset.toPx()
-            for ((_, rangeStart, rangeEnd) in codeRanges) {
+            for ([_, rangeStart, rangeEnd] in codeRanges) {
                 val firstLine = result.getLineForOffset(rangeStart)
                 val lastLine = result.getLineForOffset(rangeEnd - 1)
                 for (line in firstLine..lastLine) {

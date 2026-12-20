@@ -21,6 +21,12 @@
     <plurals name="patch_selection_group_patch_count">
         <item quantity="other">%1$d ແພັດ</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="other">%1$d ບັນຫາທີ່ຕ້ອງໄດ້ຮັບການເອົາໃຈໃສ່</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="other">%1$d ການຕັ້ງຄ່າທີ່ກົງກັບ "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="other">ມີ %1$d ການັດທີ່ຂ້າມການຕັ້ງຄ່ານີ້</item>
     </plurals>
@@ -29,6 +35,9 @@
     </plurals>
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="other">%1$d ຄໍ</item>
+    </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="other">%1$d ຄຳເຕືອນ</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="other">%1$d ການປ່ຽນແປງ</item>
@@ -47,9 +56,6 @@
     </plurals>
     <plurals name="settings_cache_category_summary">
         <item quantity="other">%1$s (%2$d ໄຟລ໌)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="other">ທັງໝົດ: %1$s (%2$d ໄຟລ໌)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="other">%1$d ເວີຊັນທີ່ໃໝ່ກວ່າ</item>
@@ -74,6 +80,22 @@
     </plurals>
     <plurals name="batch_selected_count">
         <item quantity="other">ເລືອກ %1$d ລາຍການ</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="other">%1$d ອຸປະກອນ</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="other">%1$s ແມ່ນ **ຢູ່ໃນ %2$d ຈາກ %3$d ອຸປະກອນ.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="other">ພ້ອມທີ່ຈະຕິດຕັ້ງໃນອຸປະກອນຂອງທ່ານ</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="other">ພ້ອມທີ່ຈະຕິດຕັ້ງໃນອຸປະກອນຂອງທ່ານ. %1$s ໃນ %2$s ຈະຖືກອັບເດດ ແລະ ຮັກສາຂໍ້ມູນແອັບໄວ້</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="other">ກຳລັງຕິດຕັ້ງໄປຍັງ %1$s. ກະລຸນາເຊື່ອມຕໍ່ອຸປະກອນໄວ້</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

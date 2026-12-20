@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -34,6 +35,7 @@ import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -48,15 +50,30 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Canvas
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.morphe.gui.data.constants.AppConstants
@@ -265,11 +282,7 @@ private fun LanguageOptionCard(
                     modifier = Modifier.size(22.dp),
                 )
             } else {
-                Text(
-                    text = option.flag,
-                    fontSize = 20.sp,
-                    lineHeight = 20.sp,
-                )
+                FlagImage(option.flag)
             }
         }
 
@@ -360,6 +373,38 @@ private fun LanguageCardContainer(
             content = content,
         )
     }
+}
+
+/** A flag drawn into [image], with [pad] px of room around its [size] text box for ink spilling past it. */
+private class FlagBitmap(val image: ImageBitmap, val size: IntSize, val pad: Int)
+
+/** Drawn flags, kept for the whole run so reopening the page doesn't draw them again. */
+private val flagBitmaps = HashMap<Triple<String, TextStyle, Density>, FlagBitmap>()
+
+/**
+ * The flag emoji drawn once into a bitmap. Color emoji glyphs are re-rasterized on every frame
+ * while a screen transition scales them, which made opening this page stutter; a bitmap just scales.
+ */
+@Composable
+private fun FlagImage(flag: String) {
+    val style = LocalTextStyle.current.copy(fontSize = 20.sp, lineHeight = 20.sp)
+    val density = LocalDensity.current
+    val measurer = rememberTextMeasurer(cacheSize = 0)
+    val bitmap = flagBitmaps.getOrPut(Triple(flag, style, density)) {
+        val layout = measurer.measure(flag, style)
+        val pad = with(density) { style.fontSize.roundToPx() } / 2
+        val image = ImageBitmap(layout.size.width + pad * 2, layout.size.height + pad * 2)
+        CanvasDrawScope().draw(density, LayoutDirection.Ltr, Canvas(image), Size(image.width.toFloat(), image.height.toFloat())) {
+            translate(pad.toFloat(), pad.toFloat()) { drawText(layout) }
+        }
+        FlagBitmap(image, layout.size, pad)
+    }
+
+    Spacer(
+        Modifier
+            .size(with(density) { DpSize(bitmap.size.width.toDp(), bitmap.size.height.toDp()) })
+            .drawBehind { drawImage(bitmap.image, Offset(-bitmap.pad.toFloat(), -bitmap.pad.toFloat())) },
+    )
 }
 
 private fun languageSecondaryLabel(option: LanguageOption): String? =

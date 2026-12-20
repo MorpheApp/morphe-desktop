@@ -27,6 +27,7 @@ import app.morphe.engine.util.Logger
 import app.morphe.engine.workspace.WorkspaceManager
 import app.morphe.gui.data.model.AppConfig
 import app.morphe.gui.ui.components.LocalFrameWindowScope
+import app.morphe.gui.util.AppNotifier
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.X11UiScale
 import io.github.vinceglb.filekit.FileKit
@@ -44,15 +45,17 @@ import org.jetbrains.skia.Image
 fun launchGui(args: Array<String>) {
     Logger.init()
     SelfUpdater.cleanupUpdatesDirAsync()
-    runCatching { WorkspaceManager.reapStaleWorkspaces() }
+    try {
+        WorkspaceManager.reapStaleWorkspaces()
+    } catch (_: Exception) {}
 
     // Initialize native file dialogs before use.
     FileKit.init(appId = "app.morphe.desktop")
 
     // Use native look and feel for Swing fallbacks.
-    runCatching {
+    try {
         UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName())
-    }
+    } catch (_: Exception) {}
 
     // Disk/resource reads run here on the launcher thread, before the UI thread starts composing.
     val initialSimplifiedMode = when {
@@ -84,9 +87,9 @@ fun launchGui(args: Array<String>) {
     // Shutdown hook to kill ADB daemon if Morphe spawned it.
     remember {
         Runtime.getRuntime().addShutdownHook(Thread {
-            runCatching {
+            try {
                 runBlocking { DeviceMonitor.stopMonitoringAndKillIfOwned() }
-            }
+            } catch (_: Exception) {}
         })
     }
 
@@ -101,6 +104,8 @@ fun launchGui(args: Array<String>) {
         state = windowState,
         icon = appIcon
     ) {
+        remember { AppNotifier.attach(window) }
+
         // Minimum dimensions to preserve side-by-side layout readability.
         window.minimumSize = Dimension((900 * uiScale).roundToInt(), (500 * uiScale).roundToInt())
 
