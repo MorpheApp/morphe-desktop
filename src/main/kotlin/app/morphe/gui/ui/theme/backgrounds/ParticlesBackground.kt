@@ -15,10 +15,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.sqrt
 import kotlin.random.Random
+import kotlinx.coroutines.launch
 
 /** Animated background rendering drifting particles and connection lines with completion burst. */
 @Composable

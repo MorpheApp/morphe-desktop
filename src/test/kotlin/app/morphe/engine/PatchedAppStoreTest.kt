@@ -7,7 +7,6 @@ package app.morphe.engine
 
 import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.patcher.patch.FormFactor
-import kotlinx.coroutines.runBlocking
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -15,6 +14,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.runBlocking
 
 class PatchedAppStoreTest {
 

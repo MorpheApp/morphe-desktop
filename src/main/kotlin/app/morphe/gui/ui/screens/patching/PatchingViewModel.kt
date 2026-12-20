@@ -6,7 +6,6 @@
 package app.morphe.gui.ui.screens.patching
 
 import androidx.compose.runtime.Immutable
-import app.morphe.gui.util.AppNotifier
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.morphe.engine.PatchEngine
@@ -20,6 +19,7 @@ import app.morphe.engine.util.Logger
 import app.morphe.engine.util.formatFileSize
 import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.repository.ConfigRepository
+import app.morphe.gui.util.AppNotifier
 import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.util.PatchSourceNaming
 import app.morphe.gui.util.TaskStatus
@@ -333,7 +333,10 @@ class PatchingViewModel(
                 }
                 val isSplit = BundleFormats.isBundle(inputApkFile) || inputApkFile.isDirectory
                 
-                val parentFile = config.outputApk?.parentFile ?: config.inputApk.parentFile ?: File(System.getProperty("user.home"))
+                val parentFile = config.outputBaseDir
+                    ?: config.outputApk?.parentFile
+                    ?: config.inputApk.parentFile
+                    ?: File(System.getProperty("user.home"))
                 val storageFreeInfo = "${formatFileSize(parentFile.usableSpace, loc)} / ${formatFileSize(parentFile.totalSpace, loc)}"
 
                 val desktopVersion = UpdateChecker.currentVersion() ?: "?"
@@ -441,7 +444,9 @@ class PatchingViewModel(
                 _uiState.value = failedState
                 sessionTracker.recordReport(
                     PatchRunReport(
-                        outputPath = config.outputApk?.absolutePath ?: config.inputApk.absolutePath,
+                        outputPath = config.outputApk?.absolutePath
+                            ?: config.outputBaseDir?.absolutePath
+                            ?: config.inputApk.absolutePath,
                         uiState = failedState,
                     )
                 )
@@ -457,7 +462,7 @@ class PatchingViewModel(
 
             if (engineResult.success) {
                 val elapsedMs = System.currentTimeMillis() - startTime
-                val outputApkFile = config.outputApk ?: File(engineResult.outputPath)
+                val outputApkFile = File(engineResult.outputPath)
                 val outSizeMb = if (outputApkFile.exists()) formatFileSize(outputApkFile.length(), locale) else "?"
                 val snapshotLogs = synchronized(recordedLogs) { recordedLogs.toList() }
 
@@ -500,7 +505,9 @@ class PatchingViewModel(
                 sessionTracker.recordReport(
                     PatchRunReport(
                         outputPath = engineResult.outputPath.ifBlank {
-                            config.outputApk?.absolutePath ?: config.inputApk.absolutePath
+                            config.outputApk?.absolutePath
+                                ?: config.outputBaseDir?.absolutePath
+                                ?: config.inputApk.absolutePath
                         },
                         uiState = failedState,
                     )

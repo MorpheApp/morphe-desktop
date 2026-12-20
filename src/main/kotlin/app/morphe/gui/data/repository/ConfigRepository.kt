@@ -14,12 +14,12 @@ import app.morphe.gui.batch.SavedBatchQueue
 import app.morphe.gui.data.model.AppConfig
 import app.morphe.gui.data.model.DEFAULT_PATCH_SOURCE
 import app.morphe.gui.data.model.FollowMode
+import app.morphe.gui.data.model.MorpheFill
 import app.morphe.gui.data.model.MotionPreference
 import app.morphe.gui.data.model.NotificationPreferences
-import app.morphe.gui.data.model.SourceVersionPref
 import app.morphe.gui.data.model.PatchSource
+import app.morphe.gui.data.model.SourceVersionPref
 import app.morphe.gui.data.model.UpdateChannelPreference
-import app.morphe.gui.data.model.MorpheFill
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeStyle
 import kotlinx.coroutines.CancellationException

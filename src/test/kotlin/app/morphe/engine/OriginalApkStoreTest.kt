@@ -6,7 +6,6 @@
 package app.morphe.engine
 
 import app.morphe.engine.model.PatchedAppRecord
-import kotlinx.coroutines.runBlocking
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -16,6 +15,7 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.runBlocking
 
 class OriginalApkStoreTest {
 

@@ -10,9 +10,9 @@ import app.morphe.engine.config.DeleteApkAfterInstall
 import app.morphe.engine.config.EngineConfig
 import app.morphe.engine.config.ForeignKeyAction
 import app.morphe.engine.model.PatchedAppRecord
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.io.File
 
 /** True when the install failed because the device has the app signed with a different key. */
 val Throwable.isForeignKeyConflict: Boolean

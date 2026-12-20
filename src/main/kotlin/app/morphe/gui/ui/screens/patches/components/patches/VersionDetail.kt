@@ -37,6 +37,7 @@ import app.morphe.engine.model.Release
 import app.morphe.engine.model.patchAssetSize
 import app.morphe.engine.model.publishedMillis
 import app.morphe.engine.patches.PatchResolver.Channel
+import app.morphe.gui.ui.components.FormattedReleaseNotes
 import app.morphe.gui.ui.components.MorpheBadge
 import app.morphe.gui.ui.components.MorpheBadgeTone
 import app.morphe.gui.ui.components.MorpheBadgeVariant

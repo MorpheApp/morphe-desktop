@@ -573,8 +573,10 @@ Located under **Settings → Advanced → Output file**, this section controls w
 | `{version}` | App version |
 | `{patches}` | Patches version |
 | `{package}` | Package name |
-| `{arch}` | Kept architectures (`+`-joined when stripped) |
+| `{arch}` | Architectures in the patched APK, `+`-joined: the kept ones when stripping, otherwise all of the APK's (`universal` if it has no native libraries) |
+| `{apkVerCode}` | Version code from the patched APK's manifest |
 | `{date}` | Patch date (`YYYY-MM-DD`) |
+| `{time}` | Patch time (`HH-mm-ss`) |
 
 <h4 id="gui-settings-signing">Signing</h4>
 

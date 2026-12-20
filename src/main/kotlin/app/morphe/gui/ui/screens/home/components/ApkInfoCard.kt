@@ -40,8 +40,8 @@ import app.morphe.gui.util.AppIconSource
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.StatusColorType
 import app.morphe.gui.util.currentLocale
-import app.morphe.gui.util.resolveStatusColorType
 import app.morphe.gui.util.rememberAppIcon
+import app.morphe.gui.util.resolveStatusColorType
 import app.morphe.gui.util.resolveVersionStatusDisplay
 import app.morphe.gui.util.toColor
 import app.morphe.morphe_desktop.generated.resources.*

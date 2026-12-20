@@ -10,11 +10,11 @@ import androidx.lifecycle.viewModelScope
 import app.morphe.engine.OriginalApkStore
 import app.morphe.engine.PatchedAppStore
 import app.morphe.engine.apk.ApkInspector
-import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.engine.config.DeleteApkAfterInstall
 import app.morphe.engine.config.EngineConfig
 import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.config.ForeignKeyAction
+import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.engine.util.AdbDevice
 import app.morphe.engine.util.AdbErrorCode
 import app.morphe.engine.util.AdbException
@@ -35,6 +35,7 @@ import app.morphe.gui.ui.screens.patching.PatchingSessionTracker
 import app.morphe.gui.util.AppNotifier
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.getUserMessage
+import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -47,7 +48,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 
 /** Where the handoff from this computer to the phone stands. */
 enum class HandoffPhase { ADB_OFF, NO_DEVICE, READY, INSTALLING, INSTALLED, FAILED }

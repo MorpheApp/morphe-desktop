@@ -44,8 +44,8 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.patches.components.selection.*
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.screenScrim
-import app.morphe.patcher.patch.InstallerType
 import app.morphe.morphe_desktop.generated.resources.*
+import app.morphe.patcher.patch.InstallerType
 import java.awt.Toolkit
 import java.awt.datatransfer.StringSelection
 import kotlinx.coroutines.launch

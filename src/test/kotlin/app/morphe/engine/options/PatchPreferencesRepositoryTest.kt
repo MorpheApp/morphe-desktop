@@ -5,9 +5,10 @@
 
 package app.morphe.engine.options
 
-import kotlinx.coroutines.runBlocking
+import kotlin.io.path.createTempDirectory
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlinx.coroutines.runBlocking
 
 /**
  * Builds of one app for different devices share saved preferences, while each run offers only the
@@ -15,7 +16,7 @@ import kotlin.test.assertEquals
  */
 class PatchPreferencesRepositoryTest {
     private fun <T> withRepository(block: suspend (PatchPreferencesRepository) -> T): T {
-        val directory = kotlin.io.path.createTempDirectory().toFile()
+        val directory = createTempDirectory().toFile()
         return try {
             runBlocking { block(PatchPreferencesRepository(directory.resolve("preferences.json"))) }
         } finally {

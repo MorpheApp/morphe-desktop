@@ -81,6 +81,7 @@ import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.gui.ui.theme.screenScrim
 import app.morphe.gui.util.AppIconSource
+import app.morphe.gui.util.AppIconState
 import app.morphe.gui.util.PatchSourceNaming
 import app.morphe.gui.util.currentLocale
 import app.morphe.gui.util.rememberAppIcon
@@ -135,7 +136,9 @@ internal fun PatchingFailureScreen(
     }
     val report = remember(uiState, config) {
         PatchRunReport(
-            outputPath = config.outputApk?.absolutePath ?: config.inputApk.absolutePath,
+            outputPath = config.outputApk?.absolutePath
+                ?: config.outputBaseDir?.absolutePath
+                ?: config.inputApk.absolutePath,
             uiState = uiState,
         )
     }
@@ -400,7 +403,7 @@ private fun FailureAppCard(
     packageName: String?,
     uiState: PatchingUiState,
     config: PatchEngine.Config,
-    icon: app.morphe.gui.util.AppIconState,
+    icon: AppIconState,
     isCancelled: Boolean,
     simple: Boolean,
     modifier: Modifier = Modifier,
