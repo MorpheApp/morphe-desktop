@@ -29,6 +29,8 @@ import app.morphe.gui.batch.BatchApkSource
 import app.morphe.gui.batch.BatchInstallOutcome
 import app.morphe.gui.batch.BatchItemState
 import app.morphe.gui.batch.BatchPatchItem
+import app.morphe.gui.batch.BatchHelperFetch
+import app.morphe.gui.helpers.ApkDownloadProblem
 import app.morphe.gui.batch.BatchPhase
 import app.morphe.gui.ui.components.FormFactorBadge
 import app.morphe.gui.ui.components.MorpheAppAvatar
@@ -216,6 +218,7 @@ internal fun BatchItemCard(
                                 icon = MorpheIcons.Download,
                                 variant = MorpheButtonVariant.OUTLINED,
                                 size = MorpheButtonSize.COMPACT,
+                                enabled = item.helperFetch?.isPending != true,
                                 onClick = onDownloadApk,
                             )
                         }
@@ -412,7 +415,7 @@ private fun ItemStatusBadges(item: BatchPatchItem) {
 }
 
 @Composable
-private fun buildDetailText(item: BatchPatchItem): String? = when (item.state) {
+private fun buildDetailText(item: BatchPatchItem): String? = item.helperFetch?.let { helperFetchText(it) } ?: when (item.state) {
     BatchItemState.NEEDS_APK -> {
         val wrongPkg = item.message
         if (!wrongPkg.isNullOrBlank()) {
@@ -450,5 +453,25 @@ private fun buildDetailText(item: BatchPatchItem): String? = when (item.state) {
             }
         }
         parts.takeIf { it.isNotEmpty() }?.joinToString(" · ")
+    }
+}
+
+@Composable
+private fun helperFetchText(fetch: BatchHelperFetch): String = when (fetch) {
+    BatchHelperFetch.Waiting -> stringResource(Res.string.batch_helper_waiting)
+    is BatchHelperFetch.Downloading -> {
+        val fraction = fetch.progress?.fraction
+        if (fraction != null) {
+            stringResource(Res.string.batch_helper_downloading_percent, "${(fraction * 100).toInt()}%")
+        } else {
+            stringResource(Res.string.batch_helper_downloading)
+        }
+    }
+    BatchHelperFetch.Checking -> stringResource(Res.string.download_helper_step_checking)
+    BatchHelperFetch.CancelledInHelper -> stringResource(Res.string.batch_helper_cancelled)
+    is BatchHelperFetch.Failed -> when (val problem = fetch.problem) {
+        is ApkDownloadProblem.Helper -> problem.message?.takeIf { it.isNotBlank() }
+            ?: stringResource(Res.string.batch_helper_failed)
+        is ApkDownloadProblem.WrongFile -> stringResource(Res.string.batch_helper_wrong_file)
     }
 }

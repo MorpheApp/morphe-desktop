@@ -39,6 +39,7 @@ import app.morphe.engine.patches.SupportedAppCatalog
 import app.morphe.engine.patches.resolveVersionStatus
 import app.morphe.engine.util.Logger
 import app.morphe.gui.batch.BatchPatchCoordinator
+import app.morphe.gui.helpers.ApkDownloadCoordinator
 import app.morphe.gui.batch.BatchTarget
 import app.morphe.gui.data.model.FollowMode
 import app.morphe.gui.data.model.PatchSource
@@ -100,6 +101,7 @@ class HomeViewModel(
     private val engineConfigRepository: EngineConfigRepository = EngineConfigRepository.shared,
     private val keystoreService: KeystoreService = KeystoreService.shared,
     private val batchPatchCoordinator: BatchPatchCoordinator,
+    private val apkDownloads: ApkDownloadCoordinator,
 ) : ViewModel() {
 
     private var patchRepository: PatchRepository = patchSourceManager.getActiveRepositorySync()
@@ -1647,6 +1649,12 @@ class HomeViewModel(
     // coroutines can run synchronously up to their first suspension, so this block must
     // stay below every property they touch.
     init {
+        viewModelScope.launch {
+            apkDownloads.delivered.collect { delivered ->
+                selectPage(HomePage.APPS)
+                onFileSelected(delivered.file)
+            }
+        }
         viewModelScope.launch {
             (val dismissedUpdateVersion, val multiSourceHintDismissed, val homeAppListFilter, val homeAppSortMode, val preferredPatchSourceByPackage) = configRepository.loadConfig()
             val info = updateCheckRepository.getUpdateInfo()

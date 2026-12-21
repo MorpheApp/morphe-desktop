@@ -47,6 +47,10 @@ object MorpheData {
     /** Directory for the kept original APKs of patched apps, see [OriginalApkStore]. */
     val originalApksDir: File get() = File(root, "original-apks")
 
+    val downloadedApksDir: File get() = File(root, "downloaded-apks")
+
+    val helperRequestsDir: File get() = File(root, "helper-requests")
+
     /** Configuration file path. */
     val configFile: File get() = File(root, "config.json")
 

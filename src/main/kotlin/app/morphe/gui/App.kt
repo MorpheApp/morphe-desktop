@@ -74,6 +74,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import org.koin.compose.KoinApplication
 import org.koin.compose.koinInject
+import app.morphe.gui.ui.components.DownloadHelperTrustPrompt
 import org.koin.core.logger.Level as KoinLevel
 import org.koin.core.logger.Logger as KoinLogger
 import org.koin.core.logger.MESSAGE
@@ -589,6 +590,7 @@ private fun appContent(
                                                 )
                                             }
                                         }
+                                        DownloadHelperTrustPrompt()
                                     }
                                 }
                             }

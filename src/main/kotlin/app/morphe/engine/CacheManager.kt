@@ -32,7 +32,8 @@ object CacheManager {
         LOGS("Logs"),
         TEMP("Temp"),
         AVATARS("Avatars"),
-        APP_ICONS("App icons");
+        APP_ICONS("App icons"),
+        DOWNLOADED_APKS("Downloaded APKs");
 
         val dir: File
             get() = when (this) {
@@ -41,6 +42,7 @@ object CacheManager {
                 TEMP -> WorkspaceManager.scratchDir
                 AVATARS -> MorpheData.avatarsDir
                 APP_ICONS -> MorpheData.appIconsDir
+                DOWNLOADED_APKS -> MorpheData.downloadedApksDir
             }
 
         /** Deletes all files in this category's folder. */

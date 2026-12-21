@@ -53,6 +53,7 @@ enum class SettingsSectionId(
     NETWORK(SettingsCategory.SYSTEM, Res.string.settings_section_network, MorpheIcons.Public),
     FILES(SettingsCategory.SYSTEM, Res.string.settings_section_files, MorpheIcons.Save, lockedWhilePatching = true),
     ADB(SettingsCategory.SYSTEM, Res.string.settings_section_adb_install, MorpheIcons.ADB, lockedWhilePatching = true),
+    DOWNLOAD_HELPERS(SettingsCategory.SYSTEM, Res.string.settings_section_download_helpers, MorpheIcons.Download, lockedWhilePatching = true),
     NOTIFICATIONS(SettingsCategory.SYSTEM, Res.string.settings_section_notifications, MorpheIcons.NewReleases),
     STORAGE(SettingsCategory.SYSTEM, Res.string.settings_section_storage, MorpheIcons.DeleteSweep),
 }

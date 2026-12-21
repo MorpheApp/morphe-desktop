@@ -6,6 +6,9 @@
 package app.morphe.gui.batch
 
 import app.morphe.engine.model.PatchedAppRecord
+import app.morphe.engine.model.SupportedApp
+import app.morphe.gui.helpers.ApkDownloadProblem
+import app.morphe.gui.helpers.HelperRunProgress
 import app.morphe.engine.model.VersionStatus
 import app.morphe.gui.ui.screens.patching.PatchRunReport
 import app.morphe.gui.ui.screens.patching.PatchingUiState
@@ -58,6 +61,16 @@ sealed interface BatchApkSource {
         override val versionCode: Int?,
         override val architectures: List<String> = emptyList(),
     ) : BatchApkSource
+}
+
+sealed interface BatchHelperFetch {
+    data object Waiting : BatchHelperFetch
+    data class Downloading(val progress: HelperRunProgress? = null) : BatchHelperFetch
+    data object Checking : BatchHelperFetch
+    data object CancelledInHelper : BatchHelperFetch
+    data class Failed(val problem: ApkDownloadProblem) : BatchHelperFetch
+
+    val isPending: Boolean get() = this == Waiting || this is Downloading || this == Checking
 }
 
 enum class BatchItemState {
@@ -150,6 +163,8 @@ data class BatchPatchItem(
     val versionStatus: VersionStatus = VersionStatus.UNKNOWN,
     val newerVersion: String? = null,
     val downloadUrl: String? = null,
+    val supportedApp: SupportedApp? = null,
+    val helperFetch: BatchHelperFetch? = null,
     val forceVersionMismatch: Boolean = false,
     val state: BatchItemState = BatchItemState.NEEDS_APK,
     val restoreState: BatchItemState? = null,

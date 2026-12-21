@@ -7,6 +7,7 @@ package app.morphe.gui.data.model
 
 import app.morphe.gui.batch.BatchInstallPolicy
 import app.morphe.gui.batch.SavedBatchQueue
+import app.morphe.gui.helpers.DownloadHelperPrefs
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeStyle
 import kotlinx.serialization.ExperimentalSerializationApi
@@ -94,6 +95,7 @@ data class AppConfig(
     val batchInstallPolicy: BatchInstallPolicy = BatchInstallPolicy.SAVE_ONLY,
     /** Pending batch queue kept for later across sessions. */
     val savedBatchQueue: SavedBatchQueue? = null,
+    val downloadHelpers: DownloadHelperPrefs = DownloadHelperPrefs(),
 ) {
 
     fun getUpdateChannelPreference(): UpdateChannelPreference? {

@@ -41,7 +41,8 @@ import androidx.compose.ui.unit.dp
 import app.morphe.engine.apk.BundleFormats
 import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.engine.model.SupportedApp
-import app.morphe.engine.util.DownloadUrlResolver.openUrlAndFollowRedirects
+import app.morphe.gui.helpers.ApkDownloadTarget
+import app.morphe.gui.ui.components.ApkDownloadChip
 import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.ui.components.FormFactorBadge
 import app.morphe.gui.ui.components.MorpheAppAvatar
@@ -63,7 +64,6 @@ import app.morphe.gui.ui.screens.home.PatchedAppState
 import app.morphe.gui.ui.screens.home.RecallUpdateInfo
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineBorder
-import app.morphe.gui.util.LocalPatchSourceHeader
 import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.morphe_desktop.generated.resources.*
 import app.morphe.patcher.patch.FormFactor
@@ -154,7 +154,6 @@ internal fun ApkSourceSection(
     onApkSelected: (String) -> Unit,
 ) {
     (val primary, val warning) = MorpheTheme.colors
-    val uriHandler = LocalUriHandler.current
     val recordedExists = remember(recordedApkPath) { File(recordedApkPath).exists() }
     val scope = rememberCoroutineScope()
 
@@ -242,20 +241,14 @@ internal fun ApkSourceSection(
         VersionChipGroup(
             label = stringResource(Res.string.version_label_stable),
             color = primary,
+            app = app,
             versions = app.supportedVersions,
-            packageName = app.packageName,
-            onOpenUrl = uriHandler::openUri,
-            requiredBuildCodesFor = app::requiredBuildCodes,
-            downloadUrlFor = app::downloadUrl,
         )
         VersionChipGroup(
             label = stringResource(Res.string.version_label_experimental),
             color = warning,
+            app = app,
             versions = app.experimentalVersions,
-            packageName = app.packageName,
-            onOpenUrl = uriHandler::openUri,
-            requiredBuildCodesFor = app::requiredBuildCodes,
-            downloadUrlFor = app::downloadUrl,
         )
     }
 
@@ -516,31 +509,24 @@ internal fun ChoiceRow(
 private fun VersionChipGroup(
     label: String,
     color: Color,
+    app: SupportedApp,
     versions: List<String>,
-    packageName: String,
-    onOpenUrl: (String) -> Unit,
-    requiredBuildCodesFor: (String) -> Set<Int> = { emptySet() },
-    downloadUrlFor: (String) -> String? = { SupportedApp.getDownloadUrl(packageName, it) },
 ) {
     if (versions.isEmpty()) return
-    val patchSourceHeader = LocalPatchSourceHeader.current
     SectionLabel(text = label, color = color)
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         versions.forEach { v ->
-            val url = remember(v) { downloadUrlFor(v) }
-            val buildCodes = remember(v) { requiredBuildCodesFor(v) }
+            val buildCodes = remember(app, v) { app.requiredBuildCodes(v) }
             val chipText = remember(v, buildCodes) { FormatUtils.formatVersionWithBuild(v, buildCodes) }
             val tooltip = if (buildCodes.size > 1) "$v (${buildCodes.joinToString(", ")})" else null
-            MorpheCardChip(
+            ApkDownloadChip(
                 text = chipText,
-                icon = if (url != null) MorpheIcons.OpenInNew else null,
+                target = remember(app, v) { ApkDownloadTarget.of(app, v) },
                 tooltip = tooltip,
                 onCard = false,
-                // Followed here rather than by the browser, which cannot send the patch source header
-                onClick = { url?.let { openUrlAndFollowRedirects(it, patchSourceHeader(packageName), onOpenUrl) } },
             )
         }
     }

@@ -17,14 +17,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.model.SupportedApp
-import app.morphe.engine.util.DownloadUrlResolver.openUrlAndFollowRedirects
 import app.morphe.gui.util.AppIconState
 import app.morphe.gui.util.FormatUtils
-import app.morphe.gui.util.LocalPatchSourceHeader
+import app.morphe.gui.helpers.ApkDownloadTarget
+import app.morphe.gui.ui.components.ApkDownloadChip
 import app.morphe.gui.ui.components.AppCard
 import app.morphe.gui.ui.components.FormFactorBadge
 import app.morphe.gui.ui.components.LocalCardFills
@@ -146,21 +145,19 @@ fun SupportedAppListRow(
         ) {
             // Fall back to general download URL when recommended version is null.
             VersionCardChip(
+                app = app,
                 channelLabel = stringResource(Res.string.version_label_latest_stable),
                 version = app.recommendedVersion,
-                downloadUrl = app.apkDownloadUrl,
-                packageName = app.packageName,
+                downloadable = app.apkDownloadUrl != null,
                 nullLabel = stringResource(Res.string.home_app_row_any),
-                buildCodes = app.recommendedVersion?.let { app.requiredBuildCodes(it) }.orEmpty(),
             )
             if (!isSimple) {
                 VersionCardChip(
+                    app = app,
                     channelLabel = stringResource(Res.string.home_app_row_latest_experimental),
                     version = latestExperimental,
-                    downloadUrl = app.experimentalDownloadUrl,
-                    packageName = app.packageName,
+                    downloadable = app.experimentalDownloadUrl != null,
                     nullLabel = stringResource(Res.string.home_app_row_na),
-                    buildCodes = latestExperimental?.let { app.requiredBuildCodes(it) }.orEmpty(),
                 )
             }
         }
@@ -222,29 +219,22 @@ internal fun PatchedStateBadge(
 
 @Composable
 private fun VersionCardChip(
+    app: SupportedApp,
     channelLabel: String,
     version: String?,
-    downloadUrl: String?,
-    packageName: String,
+    downloadable: Boolean,
     nullLabel: String,
-    buildCodes: Set<Int> = emptySet(),
 ) {
-    val uriHandler = LocalUriHandler.current
-    val patchSourceHeader = LocalPatchSourceHeader.current
+    val buildCodes = version?.let { app.requiredBuildCodes(it) }.orEmpty()
     val baseShown = version?.let { if (it.startsWith("v")) it else "v$it" } ?: nullLabel
     val shown = if (version != null) FormatUtils.formatVersionWithBuild(baseShown, buildCodes) else baseShown
     val tooltip = if (buildCodes.size > 1) {
         "$channelLabel · $baseShown (${buildCodes.joinToString(", ")})"
     } else null
-    MorpheCardChip(
+    ApkDownloadChip(
         text = "$channelLabel · $shown",
-        icon = if (downloadUrl != null) MorpheIcons.OpenInNew else null,
+        target = if (downloadable) ApkDownloadTarget.of(app, version) else null,
         tooltip = tooltip,
-        onClick = downloadUrl?.let {
-            {
-                openUrlAndFollowRedirects(it, patchSourceHeader(packageName)) { resolved -> uriHandler.openUri(resolved) }
-            }
-        },
     )
 }
 
@@ -256,8 +246,6 @@ private fun ExpandedBody(
     chipInk: Color,
     isSimple: Boolean = false,
 ) {
-    val uriHandler = LocalUriHandler.current
-
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -280,21 +268,15 @@ private fun ExpandedBody(
             VersionChipSection(
                 label = stringResource(Res.string.version_label_stable),
                 color = chipInk,
+                app = app,
                 versions = app.supportedVersions,
-                packageName = app.packageName,
-                onOpenUrl = uriHandler::openUri,
-                requiredBuildCodesFor = app::requiredBuildCodes,
-                downloadUrlFor = app::downloadUrl,
             )
 
             VersionChipSection(
                 label = stringResource(Res.string.version_label_experimental),
                 color = chipInk,
+                app = app,
                 versions = app.experimentalVersions,
-                packageName = app.packageName,
-                onOpenUrl = uriHandler::openUri,
-                requiredBuildCodesFor = app::requiredBuildCodes,
-                downloadUrlFor = app::downloadUrl,
             )
         }
     }
@@ -304,31 +286,24 @@ private fun ExpandedBody(
 private fun VersionChipSection(
     label: String,
     color: Color,
+    app: SupportedApp,
     versions: List<String>,
-    packageName: String,
-    onOpenUrl: (String) -> Unit,
     maxPills: Int = 16,
-    requiredBuildCodesFor: (String) -> Set<Int> = { emptySet() },
-    downloadUrlFor: (String) -> String? = { SupportedApp.getDownloadUrl(packageName, it) },
 ) {
     if (versions.isEmpty()) return
-    val patchSourceHeader = LocalPatchSourceHeader.current
     SectionLabel(text = label, color = color)
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         versions.take(maxPills).forEach { v ->
-            val url = remember(v) { downloadUrlFor(v) }
-            val buildCodes = remember(v) { requiredBuildCodesFor(v) }
+            val buildCodes = remember(app, v) { app.requiredBuildCodes(v) }
             val chipText = remember(v, buildCodes) { FormatUtils.formatVersionWithBuild(v, buildCodes) }
             val tooltip = if (buildCodes.size > 1) "$v (${buildCodes.joinToString(", ")})" else null
-            MorpheCardChip(
+            ApkDownloadChip(
                 text = chipText,
-                icon = if (url != null) MorpheIcons.OpenInNew else null,
+                target = remember(app, v) { ApkDownloadTarget.of(app, v) },
                 tooltip = tooltip,
-                // Followed here rather than by the browser, which cannot send the patch source header
-                onClick = url?.let { { openUrlAndFollowRedirects(it, patchSourceHeader(packageName), onOpenUrl) } },
             )
         }
         if (versions.size > maxPills) {

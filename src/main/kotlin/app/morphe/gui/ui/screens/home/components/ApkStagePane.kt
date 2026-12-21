@@ -21,6 +21,12 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.model.VersionStatus
+import app.morphe.engine.util.DownloadUrlResolver.openUrlAndFollowRedirects
+import app.morphe.gui.helpers.ApkDownloadCoordinator
+import app.morphe.gui.helpers.DeliveredApk
+import app.morphe.gui.util.LocalPatchSourceHeader
+import androidx.compose.ui.platform.LocalUriHandler
+import org.koin.compose.koinInject
 import app.morphe.gui.ui.components.DropPromptContent
 import app.morphe.gui.ui.components.MorpheButton
 import app.morphe.gui.ui.components.MorpheButtonSize
@@ -48,12 +54,36 @@ internal fun MiddleContent(
     onSelectPatchSource: ((String) -> Unit)? = null,
     isSimple: Boolean = false,
 ) {
+    val downloads: ApkDownloadCoordinator = koinInject()
+    val helperDownload by downloads.active.collectAsState()
+    val lastDelivered by downloads.lastDelivered.collectAsState()
+    val uriHandler = LocalUriHandler.current
+    val patchSourceHeader = LocalPatchSourceHeader.current
+    val download = helperDownload
     when {
+        download != null -> {
+            val target = download.target
+            HelperDownloadCard(
+                download = download,
+                onCancel = downloads::cancel,
+                onClose = downloads::dismiss,
+                onRetry = { downloads.start(target, download.helper, patchSourceHeader(target.packageName)) },
+                onTryVersion = { version ->
+                    downloads.start(target.withVersion(version), download.helper, patchSourceHeader(target.packageName))
+                },
+                onOpenInBrowser = {
+                    target.webSearchUrl?.let { url ->
+                        openUrlAndFollowRedirects(url, patchSourceHeader(target.packageName), uriHandler::openUri)
+                    }
+                },
+            )
+        }
         uiState.isAnalyzing -> {
             AnalyzingSection()
         }
         uiState.apkInfo != null -> {
             ApkSelectedSection(
+                deliveredBy = lastDelivered?.takeIf { it.file.absolutePath == uiState.apkInfo.filePath },
                 patchesLoaded = patchesLoaded,
                 apkInfo = uiState.apkInfo,
                 onClearClick = onClearClick,
@@ -118,6 +148,7 @@ internal fun DropPromptSection(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun ApkSelectedSection(
+    deliveredBy: DeliveredApk?,
     patchesLoaded: Boolean,
     apkInfo: ApkInfo,
     onClearClick: () -> Unit,
@@ -145,6 +176,7 @@ internal fun ApkSelectedSection(
     ) {
         ApkInfoCard(
             apkInfo = apkInfo,
+            deliveredBy = deliveredBy,
             onClearClick = onClearClick,
             modifier = Modifier.fillMaxWidth(),
             patchSourceNames = patchSourceNames,

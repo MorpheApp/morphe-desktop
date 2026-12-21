@@ -309,6 +309,7 @@ class BatchPlanResolver(
                 chosenSourceName = effectiveChosenSource,
                 useMount = useMount,
                 downloadUrl = downloadUrl,
+                supportedApp = supportedApp,
                 forceVersionMismatch = forceVersionMismatch,
                 state = BatchItemState.NO_PATCHES,
             )
@@ -326,6 +327,7 @@ class BatchPlanResolver(
                 chosenSourceName = effectiveChosenSource,
                 useMount = useMount,
                 downloadUrl = downloadUrl,
+                supportedApp = supportedApp,
                 forceVersionMismatch = forceVersionMismatch,
                 state = BatchItemState.NEEDS_APK,
                 message = wrongPackageName,
@@ -394,6 +396,7 @@ class BatchPlanResolver(
             versionStatus = status,
             newerVersion = newerVersion,
             downloadUrl = downloadUrl,
+            supportedApp = supportedApp,
             forceVersionMismatch = forceVersionMismatch,
             state = state,
         )

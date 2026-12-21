@@ -30,6 +30,12 @@ import app.morphe.engine.util.formatFileSize
 import app.morphe.engine.workspace.WorkspaceManager
 import app.morphe.gui.data.repository.ConfigRepository
 import app.morphe.gui.data.repository.SeenPatchesRepository
+import app.morphe.gui.helpers.ApkDownloadCoordinator
+import app.morphe.gui.helpers.ApkDownloadStage
+import app.morphe.gui.helpers.ApkDownloadTarget
+import app.morphe.gui.helpers.ApkFetchResult
+import app.morphe.gui.helpers.DownloadHelper
+import app.morphe.gui.helpers.DownloadHelperRepository
 import app.morphe.gui.ui.screens.patches.architecturesToKeep
 import app.morphe.gui.ui.screens.patches.computeStripLibsStatus
 import app.morphe.gui.ui.screens.patching.CpuUsageSampler
@@ -83,7 +89,11 @@ class BatchPatchCoordinator(
     private val preferencesRepository: PatchPreferencesRepository,
     private val seenPatchesRepository: SeenPatchesRepository,
     private val adbManager: AdbManager,
+    private val downloadHelpers: DownloadHelperRepository,
+    private val apkDownloads: ApkDownloadCoordinator,
 ) {
+    private var helperFetches = SupervisorJob()
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     private val _state = MutableStateFlow<BatchRunState?>(null)
@@ -203,6 +213,7 @@ class BatchPatchCoordinator(
                 kept = kept,
             )
             syncSavedQueue()
+            fetchMissingWithHelper(isSimpleMode)
         }
     }
 
@@ -232,6 +243,7 @@ class BatchPatchCoordinator(
                 kept = true,
             )
             syncSavedQueue()
+            fetchMissingWithHelper(isSimpleMode)
         }
     }
 
@@ -487,6 +499,58 @@ class BatchPatchCoordinator(
         }
     }
 
+    val canFetchWithHelper: Boolean get() = downloadHelpers.state.value.trusted.isNotEmpty()
+
+    fun fetchWithHelper(packageName: String, isSimpleMode: Boolean) {
+        val helper = downloadHelpers.state.value.trusted.firstOrNull() ?: return
+        queueHelperFetch(packageName, helper, isSimpleMode)
+    }
+
+    fun stopHelperFetches() {
+        helperFetches.cancel()
+        helperFetches = SupervisorJob()
+        _state.update { state ->
+            state?.copy(items = state.items.map { item ->
+                if (item.helperFetch?.isPending == true) item.copy(helperFetch = null) else item
+            })
+        }
+    }
+
+    private fun fetchMissingWithHelper(isSimpleMode: Boolean) {
+        val helper = downloadHelpers.state.value.batchHelper ?: return
+        _state.value?.items
+            ?.filter { it.state == BatchItemState.NEEDS_APK && it.supportedApp != null && it.helperFetch == null }
+            ?.forEach { queueHelperFetch(it.id, helper, isSimpleMode) }
+    }
+
+    private fun queueHelperFetch(packageName: String, helper: DownloadHelper, isSimpleMode: Boolean) {
+        val item = _state.value?.takeIf { it.phase == BatchPhase.PREFLIGHT }?.items?.firstOrNull { it.id == packageName } ?: return
+        val app = item.supportedApp ?: return
+        if (item.helperFetch?.isPending == true) return
+        val target = ApkDownloadTarget.of(app, item.newerVersion ?: app.recommendedVersion)
+        updateItemById(packageName) { it.copy(helperFetch = BatchHelperFetch.Waiting) }
+        scope.launch(helperFetches) {
+            val result = apkDownloads.fetch(target, helper, patchSources = null) { stage ->
+                val fetch = when (stage) {
+                    is ApkDownloadStage.Downloading -> BatchHelperFetch.Downloading(stage.progress)
+                    ApkDownloadStage.Checking -> BatchHelperFetch.Checking
+                    else -> null
+                }
+                if (fetch != null) updateItemById(packageName) { it.copy(helperFetch = fetch) }
+            }
+            when (result) {
+                is ApkFetchResult.Delivered -> {
+                    updateItemById(packageName) { it.copy(helperFetch = null) }
+                    attachApk(packageName, result.apk.file, isSimpleMode)
+                }
+                ApkFetchResult.CancelledInHelper ->
+                    updateItemById(packageName) { it.copy(helperFetch = BatchHelperFetch.CancelledInHelper) }
+                is ApkFetchResult.Failed ->
+                    updateItemById(packageName) { it.copy(helperFetch = BatchHelperFetch.Failed(result.problem)) }
+            }
+        }
+    }
+
     private inline fun withItemBusy(packageName: String, block: () -> Unit) {
         _state.update { state -> state?.copy(busyItemIds = state.busyItemIds + packageName) }
         try {
@@ -548,6 +612,7 @@ class BatchPatchCoordinator(
     /** Discards any non-running batch state and clears any persisted pending queue. */
     fun clear() {
         if (isRunning) return
+        stopHelperFetches()
         planJob?.cancel()
         installJob?.cancel()
         _state.value = null
@@ -600,6 +665,7 @@ class BatchPatchCoordinator(
         val current = _state.value ?: return
         if (current.phase != BatchPhase.PREFLIGHT || current.runnable.isEmpty()) return
         if (runJob?.isActive == true) return
+        stopHelperFetches()
 
         // A started queue is no longer a kept pending queue on disk.
         _savedQueue.value = null
