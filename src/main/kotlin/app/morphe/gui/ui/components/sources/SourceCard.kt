@@ -560,7 +560,7 @@ private fun SignedFact(
     var copied by remember(copyValue) { mutableStateOf(false) }
     val preview = remember(fingerprint) {
         val clean = fingerprint.replace(" ", "").trim()
-        if (clean.length > 4) "${clean.take(4)}..." else clean
+        if (clean.length > 4) "${clean.take(4)}…" else clean
     }
     val tip = if (copied) stringResource(Res.string.copied)
     else stringResource(Res.string.source_card_signed_tip, fingerprint)
