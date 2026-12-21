@@ -641,7 +641,6 @@
     <string name="source_card_apps">Apps</string>
     <string name="source_card_search_apps">Search %1$d apps</string>
     <string name="source_card_channel">Channel</string>
-    <string name="source_card_updates">Updates</string>
     <string name="source_card_updates_manual">Replace the file manually to update</string>
     <string name="source_card_loads_newest">Uses the newest .mpp in this folder</string>
     <string name="source_card_loads_pr">Auto-updates from the latest PR build</string>

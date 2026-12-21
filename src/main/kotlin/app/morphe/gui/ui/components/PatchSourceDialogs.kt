@@ -69,8 +69,10 @@ import app.morphe.engine.patches.PatchCache
 import app.morphe.engine.patches.PatchProvider
 import app.morphe.engine.patches.RemotePatchSourceFactory
 import app.morphe.engine.patches.SourceUrl
+import app.morphe.gui.data.constants.AppConstants
 import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.model.PatchSourceType
+import app.morphe.gui.data.repository.ConfigRepository
 import app.morphe.gui.ui.components.sources.Shimmer
 import app.morphe.gui.ui.components.sources.SourceAvatar
 import app.morphe.gui.ui.components.sources.SourceLogo
@@ -408,16 +410,28 @@ internal fun PatchSourceDialog(
 
         if (!isEdit) {
             val uriHandler = LocalUriHandler.current
+            val configRepository: ConfigRepository = koinInject()
             var showCommunityNotice by remember { mutableStateOf(false) }
             SourceMoreAppsCard(
-                onClick = { showCommunityNotice = true },
+                onClick = {
+                    scope.launch {
+                        if (configRepository.loadConfig().communityNoticeAcknowledged) {
+                            uriHandler.openUri(AppConstants.COMMUNITY_PATCHES_URL)
+                        } else {
+                            showCommunityNotice = true
+                        }
+                    }
+                },
             )
             if (showCommunityNotice) {
                 CommunityPatchesNoticeDialog(
                     onDismiss = { showCommunityNotice = false },
                     onConfirm = {
                         showCommunityNotice = false
-                        uriHandler.openUri("https://morphe-patches.software/")
+                        scope.launch {
+                            configRepository.setCommunityNoticeAcknowledged(true)
+                            uriHandler.openUri(AppConstants.COMMUNITY_PATCHES_URL)
+                        }
                     },
                 )
             }

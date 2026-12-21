@@ -436,7 +436,7 @@ private fun AppFilterDropdown(
                 selectedRow?.app != null -> MorpheAppAvatar(
                     name = selectedRow.app.displayName,
                     size = MorpheAvatarSize.SMALL,
-                    accentColor = parseHexColor(selectedRow.app.appIconColor, MorpheTheme.colors.primary),
+                    accentColor = appAccentColor(selectedRow.app.appIconColor),
                     icon = rememberAppIcon(emptyList(), selectedRow.app.packageName),
                 )
                 selectedRow != null -> Icon(
@@ -615,7 +615,7 @@ private fun AppFilterOptionRow(
             app != null -> MorpheAppAvatar(
                 name = app.displayName,
                 size = MorpheAvatarSize.SMALL,
-                accentColor = parseHexColor(app.appIconColor, MorpheTheme.colors.primary),
+                accentColor = appAccentColor(app.appIconColor),
                 icon = rememberAppIcon(emptyList(), app.packageName),
             )
             isUniversal -> MorpheAppAvatar(

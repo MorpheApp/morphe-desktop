@@ -30,15 +30,17 @@ import app.morphe.gui.util.openInFolder
 import app.morphe.gui.util.patchSourceHeaders
 import app.morphe.morphe_desktop.generated.resources.*
 import java.io.File
+import java.time.Instant
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
 
@@ -56,7 +58,7 @@ class PatchesViewModel(
 
     private var pendingOwnSourceUpdates = 0
     private var activeSource: PatchSource? = null
-    private val loadContentsJobs = mutableMapOf<String, kotlinx.coroutines.Job>()
+    private val loadContentsJobs = mutableMapOf<String, Job>()
 
     init {
         loadReleases()
@@ -110,7 +112,7 @@ class PatchesViewModel(
                 val localRelease = Release(
                     tagName = localTag,
                     name = resolvedFile.name,
-                    publishedAt = java.time.Instant.ofEpochMilli(resolvedFile.lastModified()).toString(),
+                    publishedAt = Instant.ofEpochMilli(resolvedFile.lastModified()).toString(),
                     assets = listOf(
                         app.morphe.engine.model.ReleaseAsset(
                             name = resolvedFile.name,

@@ -27,6 +27,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -534,7 +535,7 @@ private fun VersionBadgeIcon(
         Box(
             modifier = Modifier
                 .size(20.dp)
-                .clip(androidx.compose.foundation.shape.CircleShape)
+                .clip(CircleShape)
                 .background(tint.copy(alpha = 0.16f))
                 .hoverable(hover),
             contentAlignment = Alignment.Center,
@@ -918,7 +919,7 @@ private fun Footer(model: SourceCardModel, actions: SourceCardActions, enabled: 
         when {
             type == PatchSourceType.LOCAL -> FooterAction(actions.onShowInFolder, enabled, Modifier.weight(1f)) {
                 FooterLabel(stringResource(Res.string.source_card_show_in_folder))
-                model.details?.fileName?.let { FooterHint(it, Modifier.weight(1f)) }
+                model.details?.fileName?.let { FooterHint(it, Modifier.weight(1f)) } ?: Spacer(Modifier.weight(1f))
                 FooterIcon(MorpheIcons.OpenInNew)
             }
             on && model.signerChanged -> FooterAction(actions.onReviewSigner, enabled, Modifier.weight(1f)) {

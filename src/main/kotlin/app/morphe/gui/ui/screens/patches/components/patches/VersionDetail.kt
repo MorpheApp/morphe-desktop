@@ -77,9 +77,6 @@ private val SectionHeaderGap = 12.dp
 private val HeroGap = 14.dp
 private val StatusGap = 8.dp
 private val ActionGap = 10.dp
-private val MetaDotSize = 3.dp
-private val MetaDotSpacing = 10.dp
-private val MetaLineSpacing = 4.dp
 private val PanelPadding = 16.dp
 
 internal class VersionDetailActions(
