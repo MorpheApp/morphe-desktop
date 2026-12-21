@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Leagan paistí</string>
     <string name="settings_file_name_token_package">Ainm an phacáiste</string>
     <string name="settings_file_name_token_arch">Ailtireachtaí coinnithe</string>
+    <string name="settings_file_name_token_version_code">Cód leagáin remercie</string>
     <string name="settings_file_name_token_date">Dáta an phaiste</string>
+    <string name="settings_file_name_token_time">Am patchála</string>
     <string name="settings_after_install_subtitle">Teastaíonn gléas nasctha</string>
     <string name="settings_signing_subtitle">Stór eochracha a úsáidtear chun comhaid APK paiteáilte a shíniú</string>
     <string name="settings_signing_keystore_title">Stór eochracha</string>

@@ -830,7 +830,9 @@
     <string name="settings_file_name_token_patches">Έκδοση τροποποιήσεων</string>
     <string name="settings_file_name_token_package">Όνομα πακέτου</string>
     <string name="settings_file_name_token_arch">Διατηρημένες αρχιτεκτονικές</string>
+    <string name="settings_file_name_token_version_code">Κώδικας έκδοσης</string>
     <string name="settings_file_name_token_date">Ημερομηνία τροποποίησης</string>
+    <string name="settings_file_name_token_time">Ώρα τροποποίησης</string>
     <string name="settings_after_install_subtitle">Απαιτείται συνδεδεμένη συσκευή</string>
     <string name="settings_signing_subtitle">Keystore που χρησιμοποιείται για την υπογραφή τροποποιημένων APK</string>
     <string name="settings_signing_keystore_title">Χώρος αποθήκευσης κλειδιών</string>

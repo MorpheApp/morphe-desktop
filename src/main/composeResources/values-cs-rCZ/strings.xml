@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Verze záplat</string>
     <string name="settings_file_name_token_package">Název balíčku</string>
     <string name="settings_file_name_token_arch">Ponechané architektury</string>
+    <string name="settings_file_name_token_version_code">Kód verze</string>
     <string name="settings_file_name_token_date">Datum záplaty</string>
+    <string name="settings_file_name_token_time">Čas záplaty</string>
     <string name="settings_after_install_subtitle">Vyžaduje připojené zařízení</string>
     <string name="settings_signing_subtitle">Keystore použitý k podpisu upravených APK</string>
     <string name="settings_signing_keystore_title">Keystore</string>

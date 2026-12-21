@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Lisäosien versio</string>
     <string name="settings_file_name_token_package">Paketin nimi</string>
     <string name="settings_file_name_token_arch">Säilytetyt arkkitehtuurit</string>
+    <string name="settings_file_name_token_version_code">Versionkoodi</string>
     <string name="settings_file_name_token_date">Lisäosan päivämäärä</string>
+    <string name="settings_file_name_token_time">Paikkausaika</string>
     <string name="settings_after_install_subtitle">Vaatii yhdistetyn laitteen</string>
     <string name="settings_signing_subtitle">Muistotiedosto, jota käytetään muokattujen APK-tiedostojen allekirjoittamiseen</string>
     <string name="settings_signing_keystore_title">Muistotiedosto</string>

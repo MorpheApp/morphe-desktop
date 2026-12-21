@@ -61,6 +61,8 @@ import app.morphe.gui.ui.theme.ThemeStyle
 import app.morphe.gui.ui.theme.backgrounds.AnimatedBackground
 import app.morphe.gui.ui.theme.backgrounds.BackgroundType
 import app.morphe.gui.ui.theme.backgrounds.LocalParallaxState
+import app.morphe.gui.ui.theme.backgrounds.RandomBackground
+import app.morphe.gui.ui.theme.backgrounds.RandomBackgroundInterval
 import app.morphe.gui.ui.theme.backgrounds.rememberParallaxState
 import app.morphe.gui.ui.theme.screenScrim
 import app.morphe.gui.util.AppNotifier
@@ -263,6 +265,8 @@ private fun appContent(
     var autoStartAdb by remember { mutableStateOf(false) }
     var isLoading by remember { mutableStateOf(true) }
     val backgroundTypeState = remember { mutableStateOf(BackgroundType.CIRCLES) }
+    val randomBackgroundIntervalState = remember { mutableStateOf(RandomBackgroundInterval.DEFAULT) }
+    var previousLaunchRandomBackground by remember { mutableStateOf<BackgroundType?>(null) }
     var cardFills by remember { mutableStateOf(emptyMap<String, MorpheFill>()) }
     var globalCardFill by remember { mutableStateOf<MorpheFill?>(null) }
     val sharpCornersState = remember { mutableStateOf(false) }
@@ -281,11 +285,9 @@ private fun appContent(
         themePreference = config.getThemePreference()
         themeStyle = config.getThemeStyle()
         isSimpleMode = config.useSimpleMode
-        backgroundTypeState.value = try {
-            BackgroundType.valueOf(config.backgroundType)
-        } catch (_: Exception) {
-            BackgroundType.CIRCLES
-        }
+        previousLaunchRandomBackground = config.getLastRandomBackground()
+        randomBackgroundIntervalState.value = config.getRandomBackgroundInterval()
+        backgroundTypeState.value = config.getBackgroundType()
         enableParallaxState.value = config.enableParallax
         cardFills = config.cardFills
         globalCardFill = config.globalCardFill
@@ -395,6 +397,26 @@ private fun appContent(
         }
     }
 
+    val resolvedRandomBackground = if (backgroundTypeState.value == BackgroundType.RANDOM) {
+        remember(randomBackgroundIntervalState.value, previousLaunchRandomBackground) {
+            RandomBackground.resolve(
+                interval = randomBackgroundIntervalState.value,
+                previousLaunch = previousLaunchRandomBackground,
+            )
+        }
+    } else {
+        null
+    }
+
+    LaunchedEffect(backgroundTypeState.value, randomBackgroundIntervalState.value, resolvedRandomBackground) {
+        if (backgroundTypeState.value == BackgroundType.RANDOM &&
+            randomBackgroundIntervalState.value == RandomBackgroundInterval.ON_LAUNCH &&
+            resolvedRandomBackground != null
+        ) {
+            configRepository.setLastRandomBackground(resolvedRandomBackground.name)
+        }
+    }
+
     val settingsState = rememberSettingsStateHolder(
         configRepository = configRepository,
         engineConfigRepository = engineConfigRepository,
@@ -410,6 +432,8 @@ private fun appContent(
         outlinesState = outlinesState,
         customAccentColorState = customAccentColorState,
         backgroundTypeState = backgroundTypeState,
+        randomBackgroundIntervalState = randomBackgroundIntervalState,
+        resolvedRandomBackgroundProvider = { resolvedRandomBackground },
         enableParallaxState = enableParallaxState,
         downloadMissingAppIconsState = downloadMissingAppIconsState,
         motionPreferenceState = motionPreferenceState,
@@ -504,6 +528,7 @@ private fun appContent(
                             Box(modifier = Modifier.fillMaxWidth().weight(1f).then(parallaxMod)) {
                                 AnimatedBackground(
                                     type = backgroundTypeState.value,
+                                    resolvedType = resolvedRandomBackground,
                                     enableParallax = enableParallaxState.value,
                                     speedMultiplier = { backgroundSpeedState.floatValue },
                                     patchingCompleted = { patchingCompletedState.value }

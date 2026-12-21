@@ -870,7 +870,9 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="settings_file_name_token_patches">Verzija patcheva</string>
     <string name="settings_file_name_token_package">Naziv paketa</string>
     <string name="settings_file_name_token_arch">Zadržane arhitekture</string>
+    <string name="settings_file_name_token_version_code">Kod verzije</string>
     <string name="settings_file_name_token_date">Datum patchanja</string>
+    <string name="settings_file_name_token_time">Vrijeme patchanja</string>
     <string name="settings_after_install_subtitle">Potreban je povezan uređaj</string>
     <string name="settings_signing_subtitle">Keystore koji se koristi za potpisivanje patchanih APK-ova</string>
     <string name="settings_signing_keystore_title">Keystore</string>

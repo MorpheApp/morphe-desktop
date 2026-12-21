@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">የፓቾች ስሪት</string>
     <string name="settings_file_name_token_package">የፓኬጅ ስም</string>
     <string name="settings_file_name_token_arch">የተጠበቁ አርክቴክቸሮች</string>
+    <string name="settings_file_name_token_version_code">የቨርዥን ኮድ</string>
     <string name="settings_file_name_token_date">የፓች ቀን</string>
+    <string name="settings_file_name_token_time">የፓች ሰዓት</string>
     <string name="settings_after_install_subtitle">የተገናኘ መሳሪያ ያስፈልገዋል</string>
     <string name="settings_signing_subtitle">ፓች የተደረጉ APKዎችን ለመፈረም የሚያገለግል Keystore</string>
     <string name="settings_signing_keystore_title">ኪስቶር</string>

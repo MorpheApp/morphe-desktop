@@ -834,7 +834,9 @@
     <string name="settings_file_name_token_patches">Lāpījumu versija</string>
     <string name="settings_file_name_token_package">Paketes nosaukums</string>
     <string name="settings_file_name_token_arch">Saglabātās arhitektūras</string>
+    <string name="settings_file_name_token_version_code">Versijas kods</string>
     <string name="settings_file_name_token_date">Lāpījuma datums</string>
+    <string name="settings_file_name_token_time">Patchēšanas laiks</string>
     <string name="settings_after_install_subtitle">Nepieciešams pievienota ierīce</string>
     <string name="settings_signing_subtitle">Atslēgu krātuve, ko izmanto lāpīto APK parakstīšanai</string>
     <string name="settings_signing_keystore_title">Atslēgu glabātava</string>

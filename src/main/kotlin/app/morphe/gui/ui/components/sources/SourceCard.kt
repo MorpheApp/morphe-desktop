@@ -791,13 +791,24 @@ private fun AppTile(app: SourceApp) {
     }
 }
 
+internal fun resolveAppTileTint(
+    packageName: String,
+    iconColorHex: String?,
+    dark: Boolean,
+    isMonochrome: Boolean,
+    primary: Color,
+): Color {
+    if (isMonochrome) return primary
+    val fallback = hueColor(hashHue(packageName), 0.55f, dark)
+    return parseHexColor(iconColorHex, fallback).let { c ->
+        if (dark && c.luminance() < 0.18f) fallback else c
+    }
+}
+
 @Composable
 private fun AppTileMonogram(app: SourceApp, shape: Shape) {
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val fallback = hueColor(hashHue(app.packageName), 0.55f, dark)
-    val tint = parseHexColor(app.iconColorHex, fallback).let { c ->
-        if (dark && c.luminance() < 0.18f) fallback else c
-    }
+    val tint = resolveAppTileTint(app.packageName, app.iconColorHex, dark, MorpheTheme.isMonochrome, MorpheTheme.colors.primary)
     Box(
         modifier = Modifier
             .size(20.dp)

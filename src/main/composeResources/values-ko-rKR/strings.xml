@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">패치 버전</string>
     <string name="settings_file_name_token_package">앱 패키지명</string>
     <string name="settings_file_name_token_arch">유지된 아키텍처</string>
+    <string name="settings_file_name_token_version_code">버전 코드</string>
     <string name="settings_file_name_token_date">패치 날짜</string>
+    <string name="settings_file_name_token_time">패치 시간</string>
     <string name="settings_after_install_subtitle">연결된 기기가 필요합니다</string>
     <string name="settings_signing_subtitle">패치된 APK에 서명하는 데 사용되는 키스토어</string>
     <string name="settings_signing_keystore_title">키스토어</string>

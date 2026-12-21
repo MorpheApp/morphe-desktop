@@ -87,8 +87,8 @@ import app.morphe.gui.ui.components.MorphePopupSurface
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.components.MorpheTooltip
 import app.morphe.gui.ui.components.SlimSearchField
+import app.morphe.gui.ui.components.appAccentColor
 import app.morphe.gui.ui.components.handCursor
-import app.morphe.gui.ui.components.parseHexColor
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.components.DisclosureEnter
 import app.morphe.gui.ui.screens.home.components.DisclosureExit
@@ -741,7 +741,7 @@ private fun AppRow(
                 MorpheAppAvatar(
                     name = app.displayName,
                     size = MorpheAvatarSize.SMALL,
-                    accentColor = parseHexColor(app.appIconColor, MorpheTheme.colors.primary),
+                    accentColor = appAccentColor(app.appIconColor),
                     icon = rememberAppIcon(emptyList(), app.packageName),
                 )
             } else {

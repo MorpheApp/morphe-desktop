@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">პატჩების ვერსია</string>
     <string name="settings_file_name_token_package">პაკეტის სახელი</string>
     <string name="settings_file_name_token_arch">შენარჩუნებული არქიტექტურები</string>
+    <string name="settings_file_name_token_version_code">ვერსიის კოდი</string>
     <string name="settings_file_name_token_date">პატჩის თარიღი</string>
+    <string name="settings_file_name_token_time">პატჩის დრო</string>
     <string name="settings_after_install_subtitle">საჭიროა დაკავშირებული მოწყობილობა</string>
     <string name="settings_signing_subtitle">Keystore მოდიფიცირებული APK-ების დასადასტურებლად</string>
     <string name="settings_signing_keystore_title">საკვანძო საცავი</string>

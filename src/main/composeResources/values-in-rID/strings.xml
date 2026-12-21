@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Versi tambalan</string>
     <string name="settings_file_name_token_package">Nama paket</string>
     <string name="settings_file_name_token_arch">Arsitektur yang dipertahankan</string>
+    <string name="settings_file_name_token_version_code">Kode versi</string>
     <string name="settings_file_name_token_date">Tanggal tambalan</string>
+    <string name="settings_file_name_token_time">Waktu tambalan</string>
     <string name="settings_after_install_subtitle">Membutuhkan perangkat yang terhubung</string>
     <string name="settings_signing_subtitle">Keystore yang digunakan untuk menandatangani APK yang telah dipatch</string>
     <string name="settings_signing_keystore_title">Keystore</string>

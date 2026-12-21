@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Patch-versjon</string>
     <string name="settings_file_name_token_package">Pakkenavn</string>
     <string name="settings_file_name_token_arch">Beholdte arkitekturer</string>
+    <string name="settings_file_name_token_version_code">Versjonskode</string>
     <string name="settings_file_name_token_date">Patch-dato</string>
+    <string name="settings_file_name_token_time">Patch-tid</string>
     <string name="settings_after_install_subtitle">Krever en tilkoblet enhet</string>
     <string name="settings_signing_subtitle">Keystore som brukes til å signere patchede APK-er</string>
     <string name="settings_signing_keystore_title">Nøkkellager</string>

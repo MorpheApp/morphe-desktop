@@ -104,7 +104,11 @@ fun SettingsLivePreview(modifier: Modifier = Modifier) {
                             .clearAndSetSemantics { },
                     ) {
                         if (settings.backgroundType != BackgroundType.NONE) {
-                            AnimatedBackground(type = settings.backgroundType, enableParallax = settings.enableParallax)
+                            AnimatedBackground(
+                                type = settings.backgroundType,
+                                resolvedType = settings.resolvedRandomBackground,
+                                enableParallax = settings.enableParallax,
+                            )
                         }
                         Column(Modifier.fillMaxSize()) {
                             HeaderBar(uiState = homeState, onRetry = {})

@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Verzija patch-eva</string>
     <string name="settings_file_name_token_package">Ime paketa</string>
     <string name="settings_file_name_token_arch">Zadržane arhitekture</string>
+    <string name="settings_file_name_token_version_code">Kod verzije</string>
     <string name="settings_file_name_token_date">Datum patch-a</string>
+    <string name="settings_file_name_token_time">Vreme zakrpe</string>
     <string name="settings_after_install_subtitle">Zahteva povezan uređaj</string>
     <string name="settings_signing_subtitle">Keystore koji se koristi za potpisivanje modifikovanih APK-ova</string>
     <string name="settings_signing_keystore_title">Keystore</string>

@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">पॅचेस आवृत्ती</string>
     <string name="settings_file_name_token_package">पॅकेजचे नाव</string>
     <string name="settings_file_name_token_arch">जतन केलेली आर्किटेक्चर</string>
+    <string name="settings_file_name_token_version_code">वर्जन कोड</string>
     <string name="settings_file_name_token_date">पॅच तारीख</string>
+    <string name="settings_file_name_token_time">पॅच वेळ</string>
     <string name="settings_after_install_subtitle">कनेक्ट केलेल्या डिव्हाइसची आवश्यकता आहे</string>
     <string name="settings_signing_subtitle">पॅच केलेल्या APKs साइन करण्यासाठी वापरलेली कीस्टोर</string>
     <string name="settings_signing_keystore_title">कीस्टोअर</string>

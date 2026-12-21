@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">เวอร์ชันของแพตช์</string>
     <string name="settings_file_name_token_package">ชื่อแพ็กเกจ</string>
     <string name="settings_file_name_token_arch">สถาปัตยกรรมที่เก็บไว้</string>
+    <string name="settings_file_name_token_version_code">รหัสเวอร์ชัน</string>
     <string name="settings_file_name_token_date">วันที่แพตช์</string>
+    <string name="settings_file_name_token_time">เวลาที่แพตช์</string>
     <string name="settings_after_install_subtitle">ต้องเชื่อมต่ออุปกรณ์</string>
     <string name="settings_signing_subtitle">Keystore ที่ใช้สำหรับลงชื่อ APK ที่ถูกแพตช์</string>
     <string name="settings_signing_keystore_title">Keystore</string>

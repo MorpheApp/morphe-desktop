@@ -865,7 +865,9 @@
     <string name="settings_file_name_token_patches">Wersja modyfikacji</string>
     <string name="settings_file_name_token_package">Nazwa pakietu</string>
     <string name="settings_file_name_token_arch">Zachowane architektury</string>
+    <string name="settings_file_name_token_version_code">Kod wersji</string>
     <string name="settings_file_name_token_date">Data modyfikacji</string>
+    <string name="settings_file_name_token_time">Godzina modyfikacji</string>
     <string name="settings_after_install_subtitle">Wymaga podłączonego urządzenia</string>
     <string name="settings_signing_subtitle">Magazyn kluczy używany do podpisywania zmodyfikowanych plików APK</string>
     <string name="settings_signing_keystore_title">Magazyn kluczy</string>

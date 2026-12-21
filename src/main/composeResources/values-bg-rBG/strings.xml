@@ -868,7 +868,9 @@
     <string name="settings_file_name_token_patches">Версия на пачовете</string>
     <string name="settings_file_name_token_package">Име на пакета</string>
     <string name="settings_file_name_token_arch">Запазени архитектури</string>
+    <string name="settings_file_name_token_version_code">Код на версията</string>
     <string name="settings_file_name_token_date">Дата на пача</string>
+    <string name="settings_file_name_token_time">Време на пачване</string>
     <string name="settings_after_install_subtitle">Изисква свързано устройство</string>
     <string name="settings_signing_subtitle">Keystore, използван за подписване на пачваните APK</string>
     <string name="settings_signing_keystore_title">Keystore</string>

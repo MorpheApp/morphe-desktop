@@ -863,7 +863,9 @@
     <string name="settings_file_name_token_patches">பேட்ச் பதிப்பு</string>
     <string name="settings_file_name_token_package">பேக்கேஜ் பெயர்</string>
     <string name="settings_file_name_token_arch">வைத்திருக்கும் கட்டமைப்புகள்</string>
+    <string name="settings_file_name_token_version_code">பதிப்பு குறியீடு</string>
     <string name="settings_file_name_token_date">பேட்ச் தேதி</string>
+    <string name="settings_file_name_token_time">பேட்ச் நேரம்</string>
     <string name="settings_after_install_subtitle">இணைக்கப்பட்ட சாதனம் தேவை</string>
     <string name="settings_signing_subtitle">மாற்றியமைக்கப்பட்ட APK-களில் கையொப்பமிடப் பயன்படுத்தப்படும் கீஸ்டோர்</string>
     <string name="settings_signing_keystore_title">கீஸ்டோர்</string>

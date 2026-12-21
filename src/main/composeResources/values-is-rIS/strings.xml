@@ -831,7 +831,9 @@
     <string name="settings_file_name_token_patches">Útgáfa breytistillinga</string>
     <string name="settings_file_name_token_package">Nafn pakka</string>
     <string name="settings_file_name_token_arch">Haldnar arkitektúrar</string>
+    <string name="settings_file_name_token_version_code">Útgáfukóði</string>
     <string name="settings_file_name_token_date">Dagsetning plástrunar</string>
+    <string name="settings_file_name_token_time">Plástrunartími</string>
     <string name="settings_after_install_subtitle">Þarf tengt tæki</string>
     <string name="settings_signing_subtitle">Lyklageymsla notuð til að undirrita plástraðar APK-skrár</string>
     <string name="settings_signing_keystore_title">Lyklageymsla</string>

@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Версія патчаў</string>
     <string name="settings_file_name_token_package">Назва пакета</string>
     <string name="settings_file_name_token_arch">Захаваныя архітэктуры</string>
+    <string name="settings_file_name_token_version_code">Код версіі</string>
     <string name="settings_file_name_token_date">Дата патча</string>
+    <string name="settings_file_name_token_time">Час патча</string>
     <string name="settings_after_install_subtitle">Патрабуецца падключаная прылада</string>
     <string name="settings_signing_subtitle">Сховішча ключоў, якое выкарыстоўваецца для падпісання патчаных APK</string>
     <string name="settings_signing_keystore_title">Сховішча ключоў</string>

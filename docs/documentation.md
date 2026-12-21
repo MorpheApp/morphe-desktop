@@ -504,7 +504,7 @@ Settings uses a responsive layout:
 | **Accent color** | Custom accent color applied across the UI (available when Color style is Morphe) | Morphe Blue (`#A4C9FF`) | – |
 | **Sharp corners** *(Effects)* | Square off cards, dialogs, and buttons | Off | – |
 | **Outlines** *(Effects)* | Draw thin edges around cards, panels, and buttons | On | – |
-| **Background animation** *(Effects)* | Choose an animated background style (e.g. Circles, Rings, Mesh, Space) | Circles | – |
+| **Background animation** *(Effects)* | Choose an animated background style (e.g. Circles, Rings, Mesh, Space), **None**, or **Random** (with **Change background**: **On launch**, **Daily**, or **Every 3 days**) | Circles | – |
 | **Parallax effect** *(Effects)* | Background shifts smoothly with the mouse | On | – |
 | **Animations** *(Motion)* | Controls result-screen motion effects: **Follow system**, **Full**, or **Reduced** (simple fades) | Follow system | – |
 | **Color for every card** *(App cards)* | Customize default card color/gradient while keeping individually customized cards intact | Default | – |

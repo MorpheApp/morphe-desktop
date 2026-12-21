@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Različica popravkov</string>
     <string name="settings_file_name_token_package">Ime paketa</string>
     <string name="settings_file_name_token_arch">Ohranjene arhitekture</string>
+    <string name="settings_file_name_token_version_code">Koda različice</string>
     <string name="settings_file_name_token_date">Datum popravka</string>
+    <string name="settings_file_name_token_time">Čas popravka</string>
     <string name="settings_after_install_subtitle">Potrebuje povezano napravo</string>
     <string name="settings_signing_subtitle">Shramba ključev za podpisovanje popravljenih datotek APK</string>
     <string name="settings_signing_keystore_title">Shramba ključev</string>

@@ -870,7 +870,9 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_file_name_token_patches">Versión de los parches</string>
     <string name="settings_file_name_token_package">Nombre del paquete</string>
     <string name="settings_file_name_token_arch">Arquitecturas mantenidas</string>
+    <string name="settings_file_name_token_version_code">Código de versión</string>
     <string name="settings_file_name_token_date">Fecha del parche</string>
+    <string name="settings_file_name_token_time">Hora del parche</string>
     <string name="settings_after_install_subtitle">Requiere un dispositivo conectado</string>
     <string name="settings_signing_subtitle">Almacén de claves usado para firmar los APK parcheados</string>
     <string name="settings_signing_keystore_title">Almacén de claves</string>
@@ -1326,6 +1328,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="handoff_temp_cleaned">Archivos temporales limpiados</string>
     <string name="handoff_temp_cleaned_auto_hint">%1$s liberado inmediatamente después del parcheo</string>
     <string name="handoff_temp_cleaned_hint">Liberado %1$s</string>
+    <string name="handoff_temp_left">Quedan %1$s archivos temporales</string>
     <string name="handoff_temp_left_hint">La limpieza automática está desactivada. Los archivos permanecen hasta que se borren</string>
     <string name="handoff_clean_up">Limpiar</string>
     <string name="handoff_original_kept">APK original conservado</string>
