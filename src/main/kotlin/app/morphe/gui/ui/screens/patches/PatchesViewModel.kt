@@ -408,7 +408,7 @@ class PatchesViewModel(
                 _uiState.update {
                     it.copy(
                         loadingContents = it.loadingContents - tag,
-                        error = "Failed to delete ${file.name}",
+                        error = getString(Res.string.patches_error_failed_to_delete_patches, file.name),
                     )
                 }
                 return@launch

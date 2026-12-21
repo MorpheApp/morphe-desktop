@@ -367,7 +367,13 @@ internal fun PatchSourceDialog(
         }
 
          when {
-            duplicate != null -> DuplicateCard(duplicate, others.size + if (isEdit) 1 else 0, sourceVersions[duplicate.source.id])
+            duplicate != null -> DuplicateCard(
+                duplicate = duplicate,
+                total = others.size + if (isEdit) 1 else 0,
+                version = sourceVersions[duplicate.source.id],
+                dropHover = dropHover,
+                modifier = Modifier.dragAndDropTarget(shouldStartDragAndDrop = { !builtIn }, target = dropTarget),
+            )
             candidate != null -> PreviewCard(
                 candidate = candidate,
                 source = previewSource(candidate, name, editing),
@@ -380,6 +386,8 @@ internal fun PatchSourceDialog(
                 lookup = lookup,
                 local = local,
                 isNew = !isEdit,
+                dropHover = dropHover,
+                modifier = Modifier.dragAndDropTarget(shouldStartDragAndDrop = { !builtIn }, target = dropTarget),
             )
             else -> GhostCard(
                 position = position,
@@ -840,13 +848,24 @@ private fun PreviewCard(
     lookup: Lookup,
     local: LocalInfo?,
     isNew: Boolean,
+    dropHover: Boolean = false,
+    modifier: Modifier = Modifier,
 ) {
     (val primary, val warning) = MorpheTheme.colors
     val scheme = MaterialTheme.colorScheme
     val avatar = rememberSourceAvatar(source)
     val accent = sourceAccent(source, avatar)
     val ring = scheme.surfaceContainerLow
-    Column(cardShell(primary.copy(alpha = 0.3f)).padding(horizontal = 14.dp, vertical = 12.dp)) {
+    val borderColor = if (dropHover) primary else primary.copy(alpha = 0.3f)
+    val borderWidth = if (dropHover) 1.5.dp else 1.dp
+    Column(
+        modifier
+            .fillMaxWidth()
+            .clip(MorpheTheme.shapes.large)
+            .background(if (dropHover) primary.copy(alpha = 0.05f) else MaterialTheme.colorScheme.surfaceContainerLow)
+            .border(borderWidth, borderColor, MorpheTheme.shapes.large)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+    ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             SourceAvatar(source = source, avatar = avatar, tint = accent, position = position, round = false, muted = false, ringColor = ring)
             Column(Modifier.weight(1f)) {
@@ -1013,23 +1032,50 @@ private fun fixedNote(candidate: Candidate, local: LocalInfo?): String? = when {
 }
 
 @Composable
-private fun DuplicateCard(duplicate: Duplicate, total: Int, version: String?) {
+private fun DuplicateCard(
+    duplicate: Duplicate,
+    total: Int,
+    version: String?,
+    dropHover: Boolean = false,
+    modifier: Modifier = Modifier,
+) {
     val colors = MorpheTheme.colors
     val scheme = MaterialTheme.colorScheme
     val source = duplicate.source
     val avatar = rememberSourceAvatar(source)
     val accent = sourceAccent(source, avatar)
-    val bg = colors.warning.copy(alpha = 0.06f).compositeOverSurface(scheme.surfaceContainerLow)
-    Column(cardShell(colors.warning.copy(alpha = 0.7f), bg)) {
-        Row(
-            modifier = Modifier.fillMaxWidth().background(colors.warning.copy(alpha = 0.1f)).padding(horizontal = 14.dp, vertical = 7.dp),
+    val baseBg = colors.warning.copy(alpha = 0.06f).compositeOverSurface(scheme.surfaceContainerLow)
+    val bg = if (dropHover) colors.primary.copy(alpha = 0.08f).compositeOverSurface(scheme.surfaceContainerLow) else baseBg
+    val border = if (dropHover) colors.primary else colors.warning.copy(alpha = 0.7f)
+    val shape = MorpheTheme.shapes.large
+    Column(
+        modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(bg)
+            .border(if (dropHover) 1.5.dp else 1.dp, border, shape)
+    ) {
+       Row(
+            modifier = Modifier.fillMaxWidth().background((if (dropHover) colors.primary else colors.warning).copy(alpha = 0.1f)).padding(horizontal = 14.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Icon(MorpheIcons.ContentCopy, contentDescription = null, tint = colors.warning, modifier = Modifier.size(13.dp))
+            Icon(
+                if (dropHover) MorpheIcons.CloudUpload else MorpheIcons.ContentCopy,
+                contentDescription = null,
+                tint = if (dropHover) colors.primary else colors.warning,
+                modifier = Modifier.size(13.dp),
+            )
             val label = TextStyle(fontFamily = MorpheMonoFamily, fontSize = 10.sp, fontWeight = FontWeight.Medium, letterSpacing = 1.2.sp)
-            Text(stringResource(Res.string.patch_source_dialog_already_added).uppercase(), style = label, color = colors.warning, modifier = Modifier.weight(1f))
-            Text(stringResource(Res.string.patch_source_dialog_position_of, duplicate.position, total), style = label.copy(letterSpacing = 0.3.sp), color = colors.warning.copy(alpha = 0.7f))
+            Text(
+                (if (dropHover) stringResource(Res.string.release_to_drop) else stringResource(Res.string.patch_source_dialog_already_added)).uppercase(),
+                style = label,
+                color = if (dropHover) colors.primary else colors.warning,
+                modifier = Modifier.weight(1f),
+            )
+            if (!dropHover) {
+                Text(stringResource(Res.string.patch_source_dialog_position_of, duplicate.position, total), style = label.copy(letterSpacing = 0.3.sp), color = colors.warning.copy(alpha = 0.7f))
+            }
         }
         Row(
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),

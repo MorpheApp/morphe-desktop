@@ -314,6 +314,7 @@
     <string name="patches_error_local_file_not_found">Local patch file not found: %1$s</string>
     <string name="patches_error_failed_to_load_releases">Failed to load releases</string>
     <string name="patches_error_failed_to_download_patches">Failed to download patches</string>
+    <string name="patches_error_failed_to_delete_patches">Failed to delete %1$s</string>
     <string name="patches_error_failed_to_export_options">Failed to export options: %1$s</string>
 
     <!-- Patch Selection Screen -->

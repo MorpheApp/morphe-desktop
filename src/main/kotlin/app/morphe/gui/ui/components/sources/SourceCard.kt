@@ -930,8 +930,7 @@ private fun Footer(model: SourceCardModel, actions: SourceCardActions, enabled: 
         when {
             type == PatchSourceType.LOCAL -> FooterAction(actions.onShowInFolder, enabled, Modifier.weight(1f)) {
                 FooterLabel(stringResource(Res.string.source_card_show_in_folder))
-                model.details?.fileName?.let { FooterHint(it, Modifier.weight(1f, fill = false)) }
-                Spacer(Modifier.weight(1f))
+                model.details?.fileName?.let { FooterHint(it, Modifier.weight(1f)) }
                 FooterIcon(MorpheIcons.OpenInNew)
             }
             on && model.signerChanged -> FooterAction(actions.onReviewSigner, enabled, Modifier.weight(1f)) {
