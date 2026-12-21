@@ -108,13 +108,6 @@ import org.koin.compose.koinInject
 private val SourceDialogWidth = 500.dp
 private const val LINEUP_WINDOW = 7
 
-private val BannerLabelStyle = TextStyle(
-    fontFamily = MorpheMonoFamily,
-    fontSize = 10.sp,
-    fontWeight = FontWeight.Medium,
-    letterSpacing = 1.1.sp,
-)
-
 @Composable
 @OptIn(ExperimentalComposeUiApi::class)
 internal fun PatchSourceDialog(
@@ -455,6 +448,7 @@ private fun CardBanner(
     background: Color,
     trailing: String? = null,
 ) {
+    val labelStyle = MorpheTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -467,11 +461,11 @@ private fun CardBanner(
             imageVector = icon,
             contentDescription = null,
             tint = tint,
-            modifier = Modifier.size(13.dp),
+            modifier = Modifier.size(14.dp),
         )
         Text(
-            text = text.uppercase(),
-            style = BannerLabelStyle,
+            text = text,
+            style = labelStyle,
             color = tint,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -480,7 +474,7 @@ private fun CardBanner(
         if (trailing != null) {
             Text(
                 text = trailing,
-                style = BannerLabelStyle.copy(letterSpacing = 0.3.sp),
+                style = labelStyle,
                 color = tint.copy(alpha = 0.72f),
                 maxLines = 1,
             )
@@ -532,6 +526,7 @@ private fun SourceMoreAppsCard(
             .clip(shape)
             .background(scheme.surfaceContainerHigh)
             .outlineBorder(scheme.outlineVariant, shape)
+            .handCursor()
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -817,7 +812,7 @@ private fun SourceField(
                 modifier = Modifier.padding(start = 6.dp).size(18.dp),
             )
         }
-        val textStyle = TextStyle(fontFamily = MorpheMonoFamily, fontSize = 13.sp, color = scheme.onSurface)
+        val textStyle = MorpheTheme.typography.bodyMedium.copy(color = scheme.onSurface)
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
             if (filePath != null) {
                 Text(
