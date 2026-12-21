@@ -12,6 +12,7 @@ import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
+import io.ktor.client.plugins.logging.LoggingFormat
 import io.ktor.serialization.kotlinx.json.json
 import java.net.Inet4Address
 import kotlinx.serialization.json.Json
@@ -53,6 +54,7 @@ fun createHttpClient(
     if (onLog != null) {
         install(Logging) {
             level = LogLevel.INFO
+            format = LoggingFormat.OkHttp
             logger = object : Logger {
                 override fun log(message: String) {
                     onLog(message)
