@@ -38,7 +38,7 @@ fun SourceUpdateBanner(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val downloadPct = state.downloadFraction?.takeIf { it > 0f }
+    val downloadPct = state.downloadFraction?.takeIf { it > 0f && it < 1f }
     val countFraction = if (state.total > 1 && state.completed > 0) {
         state.completed.toFloat() / state.total
     } else {

@@ -14,9 +14,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.WavyProgressIndicatorDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -40,15 +37,8 @@ fun MorpheProgressRing(
     content: @Composable () -> Unit = {},
 ) {
     val reducedMotion = LocalReducedMotion.current
-    // Once a determinate value has been shown at least once, keep showing a determinate ring even if
-    // progress later reports null (e.g. completion fraction excluded, or between sources) — switching
-    // to the indeterminate indicator mid-flight swaps the whole composable out from under the animation
-    // instead of transitioning smoothly, which reads as a snap right when the ring should be settling.
-    var everDeterminate by remember { mutableStateOf(progress != null) }
-    if (progress != null) everDeterminate = true
-
     val animated by animateFloatAsState(
-        targetValue = progress ?: 1f,
+        targetValue = progress ?: 0f,
         animationSpec = MorpheMotion.mediumTween(),
         label = "progressRing",
     )
@@ -56,7 +46,7 @@ fun MorpheProgressRing(
     val wavelength = (size / 4).coerceIn(10.dp, 24.dp)
 
     Box(modifier = modifier.size(size), contentAlignment = Alignment.Center) {
-        if (everDeterminate) {
+        if (progress != null) {
             CircularWavyProgressIndicator(
                 progress = { animated },
                 modifier = Modifier.fillMaxSize(),

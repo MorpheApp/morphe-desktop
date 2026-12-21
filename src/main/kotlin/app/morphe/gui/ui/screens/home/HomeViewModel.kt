@@ -58,7 +58,6 @@ import app.morphe.gui.util.ChangelogParser
 import app.morphe.gui.util.ChecksumStatus
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.EnabledSourcesLoader
-import kotlinx.coroutines.delay
 import app.morphe.gui.util.PatchException
 import app.morphe.gui.util.PatchSourceNaming
 import app.morphe.gui.util.SourceSnapshots
@@ -90,8 +89,6 @@ import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
-
-private const val POST_DOWNLOAD_SETTLE_MS = 600L
 
 class HomeViewModel(
     private val patchSourceManager: PatchSourceManager,
@@ -582,34 +579,13 @@ class HomeViewModel(
                     },
                 )
 
-                 if (!result.anyLoaded) {
+                if (!result.anyLoaded) {
                     result.logIfFailed()
                     val firstThrowable = result.loaded.perSource.firstNotNullOfOrNull { it.error }
-                    // A truncated-archive read ("END header not found", "zip ... error") almost always
-                    // means a source's .mpp was still being written to disk when it was opened, not that
-                    // it's actually corrupted — a download in flight gets misread as a bad file. Retry
-                    // once before showing anything, since the write will usually have finished by then.
-                    val looksTruncatedMidWrite = firstThrowable?.message?.let { msg ->
-                        msg.contains("END header", ignoreCase = true) || msg.contains("zip", ignoreCase = true)
-                    } == true
-                    if (looksTruncatedMidWrite) {
-                        delay(POST_DOWNLOAD_SETTLE_MS)
-                        val retryResult = EnabledSourcesLoader.loadAll(
-                            enabled = enabled,
-                            prefsBySource = prefs,
-                            excludedMppPatterns = engineConfigRepository.loadConfig().excludedMppPatterns,
-                            forceRefresh = forceRefresh,
-                            forceRefreshIds = forceSourceIds,
-                        )
-                        if (retryResult.anyLoaded) {
-                            applyLoadedResult(retryResult, enabled, resolveKeys, snapshotKeys)
-                            return@launch
-                        }
-                    }
                     val firstError = result.resolved.firstNotNullOfOrNull { it.getUserErrorMessage() }
                         ?: firstThrowable?.let { humanizePatchLoadError(it) }
                         ?: getString(Res.string.error_could_not_load_patches)
-                    val friendlyError = if (looksTruncatedMidWrite) {
+                    val friendlyError = if (firstError.contains("zip", ignoreCase = true) || firstError.contains("END header", ignoreCase = true)) {
                         getString(Res.string.home_patch_file_corrupted)
                     } else {
                         firstError
@@ -634,7 +610,105 @@ class HomeViewModel(
                     return@launch
                 }
 
-                applyLoadedResult(result, enabled, resolveKeys, snapshotKeys)
+                cachedPatches = result.unionPatches
+                // Cache first resolved file for legacy single-file consumers.
+                val firstResolved = result.resolved.firstOrNull { it.patchFile != null }
+                cachedPatchesFile = firstResolved?.patchFile
+                cachedAllPatchFiles = result.resolved.mapNotNull { it.patchFile }
+                lastLoadedVersion = firstResolved?.resolvedVersion
+                cachedSourcesResult = result
+                patchSourceManager.updateLatestSnapshot(result)
+                lastResolveKeys = resolveKeys
+                viewModelScope.launch(Dispatchers.IO) { SourceSnapshots.write(result, snapshotKeys) }
+
+                for ((source, patchFile) in result.resolved) {
+                    if (patchFile != null && !PatchSourceNaming.isRawOrCorruptedName(source.name)) {
+                        patchSourceManager.syncSourceNameIfChanged(source.id, source.name)
+                    }
+                }
+
+                val (supportedApps, patchedStates, patchedRecords, updateInfoByPackage) = buildCatalog(result.unionPatches)
+
+                Logger.info(
+                    "Loaded ${supportedApps.size} supported apps from " +
+                            "${result.resolved.count { it.patchFile != null }} source(s): " +
+                            supportedApps.map { it.displayName }
+                )
+
+                // Consider offline only when all resolved sources used cache fallback.
+                val resolvedSources = result.resolved.filter { it.patchFile != null }
+                val isOffline = resolvedSources.isNotEmpty() && resolvedSources.all { it.isOffline }
+                val displayVersion = firstResolved?.resolvedVersion
+                val sourceName = sourceLabel(result)
+
+                latestResolvedApps = null // Invalidate eager-resolved apps cache
+
+                // Track failed source IDs across resolve and load phases for error banner.
+                val failedSourceIds = buildSet {
+                    result.resolved.forEach { (val source, val error) -> if (error != null) add(source.id) }
+                    result.loaded.perSource.forEach { if (!it.isSuccess) add(it.sourceId) }
+                }
+                if (failedSourceIds.isNotEmpty()) {
+                    // Log failure details for troubleshooting.
+                    val details = buildList {
+                        result.resolved.forEach { (val source, val error) -> error?.let { add("${source.name}: $it") } }
+                        result.loaded.perSource.forEach { s ->
+                            if (!s.isSuccess) {
+                                val err = s.error
+                                add("${s.sourceName}: ${err?.readableMessage() ?: "failed to load"}")
+                                if (err != null) {
+                                    Logger.error("Patch source '${s.sourceName}' failed to load", err)
+                                }
+                            }
+                        }
+                    }
+                    Logger.warn("Some patch sources failed to load, ${details.joinToString("; ")}")
+                }
+                if (failedSourceIds != lastFailedSourceIds) {
+                    sourcesFailedBannerDismissed = false
+                    lastFailedSourceIds = failedSourceIds
+                }
+
+                val showSuccessBanner = !isOffline && failedSourceIds.isEmpty()
+                _uiState.update { state ->
+                    state.copy(
+                        isLoadingPatches = false,
+                        isOffline = isOffline,
+                        supportedApps = supportedApps,
+                        patchedStates = patchedStates,
+                        patchedRecords = patchedRecords,
+                        updateInfoByPackage = updateInfoByPackage,
+                        patchesVersion = displayVersion,
+                        patchesChannel = firstResolved?.channel,
+                        patchSourceName = sourceName,
+                        patchLoadError = null,
+                        showSourcesFailedBanner = failedSourceIds.isNotEmpty() && !sourcesFailedBannerDismissed,
+                        failedSourcesCount = failedSourceIds.size,
+                        failedSourceIds = failedSourceIds,
+                        sourceUpdateBanner = if (showSuccessBanner) {
+                            SourceUpdateBannerState(
+                                visible = true,
+                                status = SourceUpdateStatus.Success,
+                                completed = enabled.size,
+                                total = enabled.size,
+                            )
+                        } else {
+                            state.sourceUpdateBanner.copy(visible = false)
+                        },
+                    )
+                }
+                if (showSuccessBanner) {
+                    sourceUpdateDismissJob?.cancel()
+                    sourceUpdateDismissJob = viewModelScope.launch {
+                        delay(3.seconds)
+                        _uiState.update {
+                            it.copy(sourceUpdateBanner = it.sourceUpdateBanner.copy(visible = false))
+                        }
+                    }
+                }
+                refreshDeviceInfo() // Refresh device layer after records load
+                reanalyzeSelectedApk()
+                eagerlyResolveLatestApps() // Update info against latest patch versions
             } catch (e: CancellationException) {
                 // Ignore normal coroutine cancellation so state is not overwritten.
                 throw e
@@ -650,115 +724,6 @@ class HomeViewModel(
                 }
             }
         }
-    }
-
-    /** Applies a successful [EnabledSourcesLoader] result to UI state — used both on the normal
-     * path and after the truncated-mid-write retry succeeds. */
-    private suspend fun applyLoadedResult(
-        result: EnabledSourcesLoader.Result,
-        enabled: List<Pair<PatchSource, PatchRepository?>>,
-        resolveKeys: Map<String, List<Any?>>,
-        snapshotKeys: Map<String, String>,
-    ) {
-        cachedPatches = result.unionPatches
-        // Cache first resolved file for legacy single-file consumers.
-        val firstResolved = result.resolved.firstOrNull { it.patchFile != null }
-        cachedPatchesFile = firstResolved?.patchFile
-        cachedAllPatchFiles = result.resolved.mapNotNull { it.patchFile }
-        lastLoadedVersion = firstResolved?.resolvedVersion
-        cachedSourcesResult = result
-        patchSourceManager.updateLatestSnapshot(result)
-        lastResolveKeys = resolveKeys
-        viewModelScope.launch(Dispatchers.IO) { SourceSnapshots.write(result, snapshotKeys) }
-
-        for ((source, patchFile) in result.resolved) {
-            if (patchFile != null && !PatchSourceNaming.isRawOrCorruptedName(source.name)) {
-                patchSourceManager.syncSourceNameIfChanged(source.id, source.name)
-            }
-        }
-
-        val (supportedApps, patchedStates, patchedRecords, updateInfoByPackage) = buildCatalog(result.unionPatches)
-
-        Logger.info(
-            "Loaded ${supportedApps.size} supported apps from " +
-                    "${result.resolved.count { it.patchFile != null }} source(s): " +
-                    supportedApps.map { it.displayName }
-        )
-
-        // Consider offline only when all resolved sources used cache fallback.
-        val resolvedSources = result.resolved.filter { it.patchFile != null }
-        val isOffline = resolvedSources.isNotEmpty() && resolvedSources.all { it.isOffline }
-        val displayVersion = firstResolved?.resolvedVersion
-        val sourceName = sourceLabel(result)
-
-        latestResolvedApps = null // Invalidate eager-resolved apps cache
-
-        // Track failed source IDs across resolve and load phases for error banner.
-        val failedSourceIds = buildSet {
-            result.resolved.forEach { (val source, val error) -> if (error != null) add(source.id) }
-            result.loaded.perSource.forEach { if (!it.isSuccess) add(it.sourceId) }
-        }
-        if (failedSourceIds.isNotEmpty()) {
-            // Log failure details for troubleshooting.
-            val details = buildList {
-                result.resolved.forEach { (val source, val error) -> error?.let { add("${source.name}: $it") } }
-                result.loaded.perSource.forEach { s ->
-                    if (!s.isSuccess) {
-                        val err = s.error
-                        add("${s.sourceName}: ${err?.readableMessage() ?: "failed to load"}")
-                        if (err != null) {
-                            Logger.error("Patch source '${s.sourceName}' failed to load", err)
-                        }
-                    }
-                }
-            }
-            Logger.warn("Some patch sources failed to load, ${details.joinToString("; ")}")
-        }
-        if (failedSourceIds != lastFailedSourceIds) {
-            sourcesFailedBannerDismissed = false
-            lastFailedSourceIds = failedSourceIds
-        }
-
-        val showSuccessBanner = !isOffline && failedSourceIds.isEmpty()
-        _uiState.update { state ->
-            state.copy(
-                isLoadingPatches = false,
-                isOffline = isOffline,
-                supportedApps = supportedApps,
-                patchedStates = patchedStates,
-                patchedRecords = patchedRecords,
-                updateInfoByPackage = updateInfoByPackage,
-                patchesVersion = displayVersion,
-                patchesChannel = firstResolved?.channel,
-                patchSourceName = sourceName,
-                patchLoadError = null,
-                showSourcesFailedBanner = failedSourceIds.isNotEmpty() && !sourcesFailedBannerDismissed,
-                failedSourcesCount = failedSourceIds.size,
-                failedSourceIds = failedSourceIds,
-                sourceUpdateBanner = if (showSuccessBanner) {
-                    SourceUpdateBannerState(
-                        visible = true,
-                        status = SourceUpdateStatus.Success,
-                        completed = enabled.size,
-                        total = enabled.size,
-                    )
-                } else {
-                    state.sourceUpdateBanner.copy(visible = false)
-                },
-            )
-        }
-        if (showSuccessBanner) {
-            sourceUpdateDismissJob?.cancel()
-            sourceUpdateDismissJob = viewModelScope.launch {
-                delay(3.seconds)
-                _uiState.update {
-                    it.copy(sourceUpdateBanner = it.sourceUpdateBanner.copy(visible = false))
-                }
-            }
-        }
-        refreshDeviceInfo() // Refresh device layer after records load
-        reanalyzeSelectedApk()
-        eagerlyResolveLatestApps() // Update info against latest patch versions
     }
 
     /** Shows a [SourceSnapshots] load, keeping the update banner up while the sources refresh. */
