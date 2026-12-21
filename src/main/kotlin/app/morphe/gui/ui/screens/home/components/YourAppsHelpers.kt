@@ -29,6 +29,7 @@ import app.morphe.gui.util.currentLocale
 import app.morphe.gui.util.rememberAppIcon
 import app.morphe.morphe_desktop.generated.resources.*
 import java.io.File
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -119,7 +120,7 @@ internal fun relativeOrShortDate(
                 elapsed < 86_400_000L -> 3_600_000L - (elapsed % 3_600_000L)
                 else -> break
             }
-            delay(nextDelay.coerceAtLeast(250L))
+            delay(nextDelay.coerceAtLeast(250L).milliseconds)
         }
     }
 

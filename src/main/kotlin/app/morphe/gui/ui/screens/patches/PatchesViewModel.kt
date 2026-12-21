@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import app.morphe.engine.ReleaseChannel
 import app.morphe.engine.model.PatchMetadata
 import app.morphe.engine.model.Release
+import app.morphe.engine.model.ReleaseAsset
 import app.morphe.engine.model.SupportedApp
 import app.morphe.engine.options.updateOptionsFileFromBundles
 import app.morphe.engine.patches.PatchBundleLoader
@@ -31,6 +32,7 @@ import app.morphe.gui.util.patchSourceHeaders
 import app.morphe.morphe_desktop.generated.resources.*
 import java.io.File
 import java.time.Instant
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -44,7 +46,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
 
-private const val COMPLETION_HOLD = 450L
+private val COMPLETION_HOLD = 450.milliseconds
 
 class PatchesViewModel(
     private val patchRepository: PatchRepository,
@@ -114,7 +116,7 @@ class PatchesViewModel(
                     name = resolvedFile.name,
                     publishedAt = Instant.ofEpochMilli(resolvedFile.lastModified()).toString(),
                     assets = listOf(
-                        app.morphe.engine.model.ReleaseAsset(
+                        ReleaseAsset(
                             name = resolvedFile.name,
                             downloadUrl = resolvedFile.toURI().toString(),
                             size = resolvedFile.length(),
@@ -407,9 +409,9 @@ class PatchesViewModel(
     }
 
     fun deleteSelected() {
-        val state = _uiState.value
-        val release = state.selectedRelease ?: return
-        if (release.tagName == state.inUseTag || state.isLocalSource) return
+        (val selectedRelease, val inUseTag, val isLocalSource) = _uiState.value
+        val release = selectedRelease ?: return
+        if (release.tagName == inUseTag || isLocalSource) return
         val file = PatchCache.getCachedFile(patchRepository.repoPath, release) ?: return
         val tag = release.tagName
         loadContentsJobs.remove(tag)?.cancel()

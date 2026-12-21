@@ -29,10 +29,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -40,7 +37,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
@@ -63,7 +59,6 @@ import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.morphe.engine.patches.DEFAULT_BUNDLE_FILE
 import app.morphe.engine.patches.PatchProvider
 import app.morphe.engine.patches.PatchResolver.Channel
 import app.morphe.engine.patches.RemotePatchSourceFactory
@@ -86,12 +81,10 @@ import app.morphe.gui.ui.components.handCursor
 import app.morphe.gui.ui.components.parseHexColor
 import app.morphe.gui.ui.components.rememberAppIconFadeIn
 import app.morphe.gui.ui.icons.MorpheIcons
-import app.morphe.gui.ui.icons.sourceIcon
 import app.morphe.gui.ui.screens.home.components.fullDate
 import app.morphe.gui.ui.screens.home.components.humanSize
 import app.morphe.gui.ui.screens.home.components.relativeOrShortDate
 import app.morphe.gui.ui.theme.MorpheTheme
-import app.morphe.gui.ui.theme.cardFill
 import app.morphe.gui.ui.theme.channelColor
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.FormatUtils
@@ -420,7 +413,6 @@ private fun Tag(text: String, color: Color? = null) {
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun Facts(
     model: SourceCardModel,
@@ -456,13 +448,13 @@ private fun Facts(
                     tipEnabled = badgeHoveredCount == 0,
                     trailing = MorpheIcons.KeyboardArrowRight,
                     labelContent = {
-                        val colors = MorpheTheme.colors
+                        (val primary, val warning) = MorpheTheme.colors
                         if (details?.isPinned == true) {
                             VersionBadgeIcon(
                                 icon = MorpheIcons.PushPin,
                                 contentDescription = stringResource(Res.string.source_card_pinned),
                                 tooltip = stringResource(Res.string.source_card_pinned),
-                                tint = colors.primary,
+                                tint = primary,
                                 onHoverChanged = onBadgeHoverChanged,
                             )
                         }
@@ -489,7 +481,7 @@ private fun Facts(
                                 icon = MorpheIcons.CloudOff,
                                 contentDescription = stringResource(Res.string.source_card_cached),
                                 tooltip = stringResource(Res.string.source_card_cached_tip),
-                                tint = colors.warning,
+                                tint = warning,
                                 onHoverChanged = onBadgeHoverChanged,
                             )
                         }
@@ -738,7 +730,7 @@ private fun AppsPopupContent(apps: List<SourceApp>) {
     val shown = remember(apps, query) {
         val needle = query.trim()
         if (needle.isEmpty()) apps
-        else apps.filter { app -> app.displayName.contains(needle, ignoreCase = true) || app.packageName.contains(needle, ignoreCase = true) }
+        else apps.filter { (val packageName, val displayName) -> displayName.contains(needle, ignoreCase = true) || packageName.contains(needle, ignoreCase = true) }
     }
     val listState = rememberLazyListState()
     val scrollbar = MorpheScrollbarStyle()

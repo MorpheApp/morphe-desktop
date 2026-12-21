@@ -5,14 +5,6 @@
 
 package app.morphe.gui.ui.screens.patches.components.patches
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.expandHorizontally
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
@@ -27,15 +19,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.ui.semantics.Role
-import app.morphe.gui.ui.components.handCursor
-import app.morphe.gui.util.rememberEasedProgress
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -47,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.model.Release
@@ -61,16 +50,19 @@ import app.morphe.gui.ui.components.MorpheButtonVariant
 import app.morphe.gui.ui.components.MorpheMenuItem
 import app.morphe.gui.ui.components.MorpheOverflowMenu
 import app.morphe.gui.ui.components.MorphePanel
+import app.morphe.gui.ui.components.handCursor
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.components.humanSize
 import app.morphe.gui.ui.screens.home.components.relativeOrShortDate
-import app.morphe.gui.ui.screens.patching.components.ExpertLinearProgressBar
 import app.morphe.gui.ui.screens.patches.BundleContents
 import app.morphe.gui.ui.screens.patches.PatchesUiState
+import app.morphe.gui.ui.screens.patching.components.ExpertLinearProgressBar
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.cardFill
 import app.morphe.gui.ui.theme.channelColor
 import app.morphe.gui.ui.theme.outlineBorder
+import app.morphe.gui.util.FormatUtils
+import app.morphe.gui.util.rememberEasedProgress
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -357,7 +349,7 @@ private fun CountWithDelta(text: String, delta: Int?) {
         Text(text, style = MorpheTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
         if (delta != null && delta != 0) {
             MorpheBadge(
-                text = app.morphe.gui.util.FormatUtils.formatSignedDelta(delta),
+                text = FormatUtils.formatSignedDelta(delta),
                 tone = if (delta > 0) MorpheBadgeTone.Success else MorpheBadgeTone.Neutral,
             )
         }
@@ -459,7 +451,7 @@ private fun PatchesAppsSection(
                                     color = muted,
                                     modifier = Modifier.weight(1f),
                                 )
-                                if (downloadingThis && downloadedBytes != null && totalBytes != null) {
+                                if (downloadingThis && downloadedBytes != null) {
                                     Text(
                                         text = stringResource(
                                             Res.string.update_banner_progress_size,

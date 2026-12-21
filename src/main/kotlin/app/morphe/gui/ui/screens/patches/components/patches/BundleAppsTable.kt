@@ -6,12 +6,8 @@
 package app.morphe.gui.ui.screens.patches.components.patches
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.graphics.graphicsLayer
-import kotlinx.coroutines.delay
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -39,11 +35,12 @@ import androidx.compose.foundation.lazy.items as lazyListItems
 import androidx.compose.foundation.lazy.itemsIndexed as lazyListItemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
-import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
+import androidx.compose.foundation.rememberScrollbarAdapter
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.v2.ScrollbarAdapter
 import androidx.compose.foundation.v2.maxScrollOffset
 import androidx.compose.material3.Icon
@@ -51,6 +48,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -61,15 +59,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.morphe.engine.model.PatchMetadata
@@ -80,9 +77,7 @@ import app.morphe.gui.ui.components.MorpheAvatarSize
 import app.morphe.gui.ui.components.MorpheBadge
 import app.morphe.gui.ui.components.MorpheBadgeTone
 import app.morphe.gui.ui.components.MorpheBadgeVariant
-import app.morphe.gui.ui.components.MorpheCardChip
 import app.morphe.gui.ui.components.MorpheChevron
-import app.morphe.gui.ui.components.MorphePanel
 import app.morphe.gui.ui.components.MorphePopupSurface
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.components.MorpheTooltip
@@ -94,9 +89,7 @@ import app.morphe.gui.ui.screens.home.components.DisclosureEnter
 import app.morphe.gui.ui.screens.home.components.DisclosureExit
 import app.morphe.gui.ui.screens.patches.BundleContents
 import app.morphe.gui.ui.theme.LocalReducedMotion
-import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
-import app.morphe.gui.ui.theme.cardFill
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.util.LocalPatchSourceHeader
@@ -104,6 +97,8 @@ import app.morphe.gui.util.rememberAppIcon
 import app.morphe.morphe_desktop.generated.resources.*
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -120,7 +115,6 @@ private val AppsListMaxHeight = 240.dp
 private val AppsRowHeight = 38.dp
 private val AppsRowGap = 10.dp
 private val AppsRowInset = 8.dp
-private val AppTileRadius = 6.dp
 private val RecommendedColumnWidth = 120.dp
 private val PatchesColumnWidth = 84.dp
 private val CellGap = 16.dp
@@ -207,7 +201,7 @@ internal fun BundleAppsTable(
     var entranceDone by remember(animationKey) { mutableStateOf(animationKey == null || reducedMotion) }
     LaunchedEffect(animationKey, reducedMotion) {
         if (animationKey != null && !reducedMotion) {
-            delay(550L)
+            delay(550.milliseconds)
             entranceDone = true
         }
     }
@@ -363,7 +357,7 @@ private fun ConnectedAppCard(
     val enterProgress = remember(animationKey, row.key) { Animatable(if (shouldAnimate) 0f else 1f) }
     LaunchedEffect(animationKey, row.key) {
         if (shouldAnimate) {
-            delay((index.coerceAtMost(10) * 28L))
+            delay((index.coerceAtMost(10) * 28).milliseconds)
             enterProgress.animateTo(1f, tween(durationMillis = 220))
         }
     }
@@ -551,15 +545,15 @@ private fun AppFilterPopupContent(
                             )
                         }
                     }
-                    lazyListItems(shown, key = { it.key }) { row ->
+                    lazyListItems(shown, key = { it.key }) { (val key, val app, val patches) ->
                         AppFilterOptionRow(
-                            label = row.app?.displayName ?: universalLabel,
-                            subtitle = row.app?.packageName,
-                            patchCount = row.patches.size,
-                            selected = selectedKey == row.key,
-                            app = row.app,
-                            isUniversal = row.app == null,
-                            onClick = { onSelect(row.key) },
+                            label = app?.displayName ?: universalLabel,
+                            subtitle = app?.packageName,
+                            patchCount = patches.size,
+                            selected = selectedKey == key,
+                            app = app,
+                            isUniversal = app == null,
+                            onClick = { onSelect(key) },
                         )
                     }
                 }
@@ -591,7 +585,6 @@ private fun AppFilterOptionRow(
     val hover = remember { MutableInteractionSource() }
     val hovered by hover.collectIsHoveredAsState()
     val shape = if (MorpheTheme.corners.isSharp) RoundedCornerShape(0.dp) else MorpheTheme.shapes.small
-    val tileShape = if (MorpheTheme.corners.isSharp) RoundedCornerShape(0.dp) else RoundedCornerShape(AppTileRadius)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1047,7 +1040,7 @@ private fun PatchCell(
         if (hasOptions) {
             AnimatedVisibility(visible = showOptions, enter = DisclosureEnter, exit = DisclosureExit) {
                 Column(verticalArrangement = Arrangement.spacedBy(PatchCellGap)) {
-                    patch.options.forEach { option ->
+                    patch.options.forEach { (val title, val description) ->
                         Column(
                             Modifier
                                 .fillMaxWidth()
@@ -1055,9 +1048,9 @@ private fun PatchCell(
                                 .background(scheme.onSurface.copy(alpha = MorpheTheme.alphas.hover))
                                 .padding(OptionPadding)
                         ) {
-                            Text(option.title, style = labelSmall.copy(fontWeight = FontWeight.SemiBold), color = scheme.onSurface)
-                            if (option.description.isNotBlank()) {
-                                Text(option.description, style = labelSmall, color = scheme.onSurfaceVariant)
+                            Text(title, style = labelSmall.copy(fontWeight = FontWeight.SemiBold), color = scheme.onSurface)
+                            if (description.isNotBlank()) {
+                                Text(description, style = labelSmall, color = scheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -1130,7 +1123,7 @@ internal fun computeStaggeredScrollMetrics(
 
     if (visible.size == totalCount) {
         val top = visible.minOf { it.top }
-        val bottom = visible.maxOf { item -> item.top + item.height }
+        val bottom = visible.maxOf { (val top, val height) -> top + height }
         val scrolled = if (!canScrollBackward) 0.0 else (beforePadding - top).coerceAtLeast(0).toDouble()
         val total = (bottom - top + padding).coerceAtLeast(0).toDouble()
         return StaggeredScrollMetrics(scrollOffset = scrolled, contentSize = total, averageLineStep = lineStep)
@@ -1141,21 +1134,21 @@ internal fun computeStaggeredScrollMetrics(
         visible.first().index == 0 -> (beforePadding - visible.minOf { it.top }).coerceAtLeast(0).toDouble()
         else -> {
             val topPerLane = visible.groupBy { it.lane }.values.map { laneItems -> laneItems.minBy { it.index } }
-            val avgEstimate = topPerLane.sumOf { item ->
-                (item.index / lanes) * lineStep - item.top + beforePadding
+            val avgEstimate = topPerLane.sumOf { (val index, val top) ->
+                (index / lanes) * lineStep - top + beforePadding
             } / topPerLane.size
             avgEstimate.coerceAtLeast(0.0)
         }
     }
 
-    val maxBottom = visible.maxOf { item -> item.top + item.height }
+    val maxBottom = visible.maxOf { (val top, val height) -> top + height }
     val visibleOverflow = (maxBottom + afterPadding - viewportHeight).coerceAtLeast(0).toDouble()
     val unseenTrailing = (totalCount - 1 - visible.last().index).coerceAtLeast(0)
     val remainingScroll = if (unseenTrailing == 0) {
         visibleOverflow
     } else {
         val bottomPerLane = visible.groupBy { it.lane }.values.map { laneItems ->
-            laneItems.maxOf { item -> item.top + item.height }
+            laneItems.maxOf { (val top, val height) -> top + height }
         }
         val trailingSpan = (unseenTrailing.toDouble() / lanes) * lineStep
         val estimatedOverflow = (bottomPerLane.average() + trailingSpan + afterPadding - viewportHeight).coerceAtLeast(0.0)

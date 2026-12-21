@@ -1209,14 +1209,14 @@ private fun DuplicateCard(
     dropHover: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
-    val colors = MorpheTheme.colors
+    (val primary, val warning) = MorpheTheme.colors
     val scheme = MaterialTheme.colorScheme
     val source = duplicate.source
     val avatar = rememberSourceAvatar(source)
     val accent = sourceAccent(source, avatar)
-    val baseBg = colors.warning.copy(alpha = 0.05f).compositeOverSurface(scheme.surfaceContainerLow)
-    val bg = if (dropHover) colors.primary.copy(alpha = 0.08f).compositeOverSurface(scheme.surfaceContainerLow) else baseBg
-    val border = if (dropHover) colors.primary else colors.warning.copy(alpha = 0.6f)
+    val baseBg = warning.copy(alpha = 0.05f).compositeOverSurface(scheme.surfaceContainerLow)
+    val bg = if (dropHover) primary.copy(alpha = 0.08f).compositeOverSurface(scheme.surfaceContainerLow) else baseBg
+    val border = if (dropHover) primary else warning.copy(alpha = 0.6f)
     val shape = MorpheTheme.shapes.large
     Column(
         modifier
@@ -1228,8 +1228,8 @@ private fun DuplicateCard(
         CardBanner(
             icon = if (dropHover) MorpheIcons.CloudUpload else MorpheIcons.ContentCopy,
             text = if (dropHover) stringResource(Res.string.release_to_drop) else stringResource(Res.string.patch_source_dialog_already_added),
-            tint = if (dropHover) colors.primary else colors.warning,
-            background = (if (dropHover) colors.primary else colors.warning).copy(alpha = 0.1f),
+            tint = if (dropHover) primary else warning,
+            background = (if (dropHover) primary else warning).copy(alpha = 0.1f),
             trailing = if (!dropHover) stringResource(Res.string.patch_source_dialog_position_of, duplicate.position, total) else null,
         )
         Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
@@ -1261,7 +1261,7 @@ private fun DuplicateCard(
                     Text(
                         channel,
                         style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                        color = if (source.usePreRelease) colors.warning else scheme.onSurfaceVariant,
+                        color = if (source.usePreRelease) warning else scheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 3.dp),
                     )
                 }
@@ -1277,7 +1277,7 @@ private fun DuplicateCard(
                     } else {
                         stringResource(Res.string.patch_source_dialog_duplicate_body)
                     },
-                    tint = colors.warning,
+                    tint = warning,
                 )
             }
         }

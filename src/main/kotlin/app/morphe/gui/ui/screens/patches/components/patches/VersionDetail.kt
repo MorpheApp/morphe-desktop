@@ -6,12 +6,10 @@
 package app.morphe.gui.ui.screens.patches.components.patches
 
 import androidx.compose.foundation.VerticalScrollbar
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,23 +18,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.model.Release
 import app.morphe.engine.model.patchAssetSize
-import app.morphe.engine.model.publishedMillis
-import app.morphe.engine.patches.PatchResolver.Channel
 import app.morphe.gui.ui.components.FormattedReleaseNotes
 import app.morphe.gui.ui.components.MorpheBadge
 import app.morphe.gui.ui.components.MorpheBadgeTone
@@ -51,18 +44,14 @@ import app.morphe.gui.ui.components.MorphePanel
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.components.MorpheSwitch
 import app.morphe.gui.ui.components.MorpheTooltip
-import app.morphe.gui.ui.components.FormattedReleaseNotes
-import app.morphe.gui.ui.screens.patching.components.ExpertLinearProgressBar
-import app.morphe.gui.util.rememberEasedProgress
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.components.humanSize
-import app.morphe.gui.ui.screens.home.components.relativeOrShortDate
 import app.morphe.gui.ui.screens.patches.BundleContents
 import app.morphe.gui.ui.screens.patches.PatchesUiState
+import app.morphe.gui.ui.screens.patching.components.ExpertLinearProgressBar
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.cardFill
-import app.morphe.gui.ui.theme.channelColor
-import app.morphe.gui.util.FormatUtils
+import app.morphe.gui.util.rememberEasedProgress
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -172,7 +161,7 @@ internal fun VersionDetail(
                                     color = muted,
                                     modifier = Modifier.weight(1f),
                                 )
-                                if (downloadingThis && downloadedBytes != null && totalBytes != null) {
+                                if (downloadingThis && downloadedBytes != null) {
                                     Text(
                                         text = stringResource(
                                             Res.string.update_banner_progress_size,
