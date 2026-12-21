@@ -7,6 +7,11 @@ package app.morphe.gui.ui.screens.patches.components.patches
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.graphics.graphicsLayer
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -88,6 +93,7 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.components.DisclosureEnter
 import app.morphe.gui.ui.screens.home.components.DisclosureExit
 import app.morphe.gui.ui.screens.patches.BundleContents
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.cardFill
@@ -193,9 +199,18 @@ internal fun BundleAppsTable(
     externalQuery: String? = null,
     externalSelectedAppKey: String? = null,
     showControls: Boolean = true,
+    animationKey: Any? = null,
     modifier: Modifier = Modifier,
 ) {
     val rows = remember(contents, base) { buildRows(contents, base) }
+    val reducedMotion = LocalReducedMotion.current
+    var entranceDone by remember(animationKey) { mutableStateOf(animationKey == null || reducedMotion) }
+    LaunchedEffect(animationKey, reducedMotion) {
+        if (animationKey != null && !reducedMotion) {
+            delay(550L)
+            entranceDone = true
+        }
+    }
     var expanded by remember { mutableStateOf(emptySet<String>()) }
     var internalQuery by remember { mutableStateOf("") }
     var internalSelectedAppKey by remember(contents) { mutableStateOf<String?>(null) }
@@ -277,6 +292,9 @@ internal fun BundleAppsTable(
                                 baseTag = baseTag,
                                 patchQuery = if (activeAppKey != null || byPatch) needle else "",
                                 onToggle = { expanded = if (row.key in expanded) expanded - row.key else expanded + row.key },
+                                index = index,
+                                animationKey = animationKey,
+                                shouldAnimate = !entranceDone,
                             )
                         }
                     }
@@ -306,6 +324,9 @@ internal fun BundleAppsTable(
                                 baseTag = baseTag,
                                 patchQuery = if (activeAppKey != null || byPatch) needle else "",
                                 onToggle = { expanded = if (row.key in expanded) expanded - row.key else expanded + row.key },
+                                index = index,
+                                animationKey = animationKey,
+                                shouldAnimate = !entranceDone,
                             )
                         }
                     }
@@ -333,12 +354,26 @@ private fun ConnectedAppCard(
     baseTag: String?,
     patchQuery: String,
     onToggle: () -> Unit,
+    index: Int = 0,
+    animationKey: Any? = null,
+    shouldAnimate: Boolean = false,
 ) {
     val scheme = MaterialTheme.colorScheme
     val borderColor = if (isOpen) scheme.outlineVariant else scheme.outlineVariant.copy(alpha = 0.6f)
+    val enterProgress = remember(animationKey, row.key) { Animatable(if (shouldAnimate) 0f else 1f) }
+    LaunchedEffect(animationKey, row.key) {
+        if (shouldAnimate) {
+            delay((index.coerceAtMost(10) * 28L))
+            enterProgress.animateTo(1f, tween(durationMillis = 220))
+        }
+    }
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .graphicsLayer {
+                alpha = enterProgress.value
+                translationY = (1f - enterProgress.value) * 14f
+            }
             .clip(shape)
             .background(scheme.surfaceContainer)
             .outlineBorder(borderColor, shape),

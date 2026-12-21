@@ -38,8 +38,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
+
+private const val COMPLETION_HOLD = 450L
 
 class PatchesViewModel(
     private val patchRepository: PatchRepository,
@@ -292,18 +295,27 @@ class PatchesViewModel(
     }
 
     private suspend fun download(release: Release): File? {
+        // handled below via COMPLETION_HOLD
         _uiState.update { it.copy(downloadingTag = release.tagName, downloadProgress = 0f, error = null) }
         val result = patchRepository.downloadPatches(release) { progress ->
             _uiState.update { it.copy(downloadProgress = progress) }
         }
         return result.fold(
             onSuccess = { file ->
+                // downloadingTag stays set through this update so displayProgress can actually
+                // animate up to 1f before the progress row unmounts — see COMPLETION_HOLD below.
+                _uiState.update {
+                    it.copy(
+                        downloadProgress = 1f,
+                        downloadedPatchFile = if (it.selectedRelease?.tagName == release.tagName) file else it.downloadedPatchFile,
+                    )
+                }
+                delay(COMPLETION_HOLD)
                 _uiState.update {
                     it.copy(
                         downloadingTag = null,
-                        downloadProgress = 1f,
                         cachedReleaseVersions = it.cachedReleaseVersions + release.tagName,
-                        downloadedPatchFile = if (it.selectedRelease?.tagName == release.tagName) file else it.downloadedPatchFile,
+                        loadingContents = it.loadingContents + release.tagName,
                     )
                 }
                 Logger.info("Patches downloaded: ${file.absolutePath}")
@@ -343,7 +355,7 @@ class PatchesViewModel(
 
     private fun loadContents(tag: String) {
         val state = _uiState.value
-        if (tag in state.contents || tag in state.loadingContents) return
+        if (tag in state.contents || tag in loadContentsJobs) return
         val release = state.allReleases.find { it.tagName == tag } ?: return
         val file = PatchCache.getCachedFile(patchRepository.repoPath, release) ?: return
         _uiState.update { it.copy(loadingContents = it.loadingContents + tag) }

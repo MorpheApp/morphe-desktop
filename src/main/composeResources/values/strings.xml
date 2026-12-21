@@ -642,10 +642,11 @@
     <string name="source_card_search_apps">Search %1$d apps</string>
     <string name="source_card_channel">Channel</string>
     <string name="source_card_updates">Updates</string>
-    <string name="source_card_updates_manual">Manual (replace file)</string>
-    <string name="source_card_loads_newest">Newest .mpp in folder</string>
-    <string name="source_card_loads_pr">Latest pull request build</string>
-    <string name="source_card_loads_json">From JSON manifest</string>
+    <string name="source_card_updates_manual">Replace the file manually to update</string>
+    <string name="source_card_loads_newest">Uses the newest .mpp in this folder</string>
+    <string name="source_card_loads_pr">Auto-updates from the latest PR build</string>
+    <string name="source_card_loads_json">Updates from the JSON manifest</string>
+    <string name="source_card_loads_channel">Auto-updates from the selected channel</string>
     <string name="source_card_disabled">This source is disabled. Enable it to load patches</string>
     <string name="source_card_disabled_tag">Disabled</string>
     <string name="source_card_last_enabled">At least one source must remain enabled</string>
@@ -739,6 +740,7 @@
     <string name="patch_source_dialog_priority_up">Move up</string>
     <string name="patch_source_dialog_priority_down">Move down</string>
     <string name="patch_source_dialog_move_to">Move to #%1$d, before %2$s</string>
+    <string name="patch_source_dialog_move_after">Move to #%1$d, after %2$s</string>
     <string name="patch_source_dialog_new_tag">New</string>
     <string name="patch_source_dialog_prerelease_warning">Pre-release builds can be unstable or break patching</string>
     <string name="patch_source_dialog_no_mpp">No .mpp found</string>

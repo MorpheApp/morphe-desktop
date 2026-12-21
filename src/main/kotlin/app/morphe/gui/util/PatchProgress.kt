@@ -144,7 +144,7 @@ fun rememberEasedProgress(progress: Float): Float {
     val shown = remember { Animatable(progress) }
     val target by rememberUpdatedState(progress)
     LaunchedEffect(shown) {
-        snapshotFlow { target }.collectLatest { shown.animateTo(it, spring(stiffness = Spring.StiffnessVeryLow)) }
+        snapshotFlow { target }.collectLatest { shown.animateTo(it, spring(stiffness = Spring.StiffnessMediumLow)) }
     }
     return shown.value
 }

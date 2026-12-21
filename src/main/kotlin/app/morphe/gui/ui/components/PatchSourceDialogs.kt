@@ -53,6 +53,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.asAwtTransferable
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -77,6 +78,7 @@ import app.morphe.gui.ui.components.sources.rememberSourceAvatar
 import app.morphe.gui.ui.components.sources.sourceAccent
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.icons.sourceIcon
+import app.morphe.gui.ui.screens.home.components.CommunityPatchesNoticeDialog
 import app.morphe.gui.ui.screens.home.components.relativeOrShortDate
 import app.morphe.gui.ui.theme.MorpheMonoFamily
 import app.morphe.gui.ui.theme.MorpheTheme
@@ -103,6 +105,13 @@ import org.koin.compose.koinInject
 
 private val SourceDialogWidth = 500.dp
 private const val LINEUP_WINDOW = 7
+
+private val BannerLabelStyle = TextStyle(
+    fontFamily = MorpheMonoFamily,
+    fontSize = 10.sp,
+    fontWeight = FontWeight.Medium,
+    letterSpacing = 1.1.sp,
+)
 
 @Composable
 @OptIn(ExperimentalComposeUiApi::class)
@@ -330,7 +339,7 @@ internal fun PatchSourceDialog(
                 duplicate = duplicate != null,
                 readOnly = builtIn,
                 developerOptions = developerOptions,
-                 preRelease = preRelease,
+                preRelease = preRelease,
                 onInput = {
                     input = it
                     filePath = null
@@ -361,12 +370,13 @@ internal fun PatchSourceDialog(
             SubLine(
                 candidate = candidate,
                 invalid = candidate == null && filePath == null && input.isNotBlank(),
+                duplicate = duplicate != null,
                 developerOptions = developerOptions,
                 builtIn = builtIn,
             )
         }
 
-         when {
+        when {
             duplicate != null -> DuplicateCard(
                 duplicate = duplicate,
                 total = others.size + if (isEdit) 1 else 0,
@@ -396,24 +406,144 @@ internal fun PatchSourceDialog(
             )
         }
 
-        if (duplicate != null) {
-            Note(
-                icon = MorpheIcons.ContentCopy,
-                tint = warning,
-                text = if (duplicate.channelDiffers) {
-                    stringResource(
-                        Res.string.patch_source_dialog_duplicate_channel,
-                        stringResource(if (duplicate.source.usePreRelease) Res.string.version_label_prerelease else Res.string.version_label_stable),
-                    )
-                } else {
-                    stringResource(Res.string.patch_source_dialog_duplicate_body)
-                },
+        if (!isEdit) {
+            val uriHandler = LocalUriHandler.current
+            var showCommunityNotice by remember { mutableStateOf(false) }
+            SourceMoreAppsCard(
+                onClick = { showCommunityNotice = true },
             )
-        } else if (related != null) {
+            if (showCommunityNotice) {
+                CommunityPatchesNoticeDialog(
+                    onDismiss = { showCommunityNotice = false },
+                    onConfirm = {
+                        showCommunityNotice = false
+                        uriHandler.openUri("https://morphe-patches.software/")
+                    },
+                )
+            }
+        }
+
+        if (duplicate == null && related != null) {
             Note(
                 icon = MorpheIcons.Info,
                 tint = primary,
                 text = stringResource(Res.string.patch_source_dialog_pr_of, related.second.name, related.first),
+            )
+        }
+    }
+}
+
+@Composable
+private fun CardBanner(
+    icon: ImageVector,
+    text: String,
+    tint: Color,
+    background: Color,
+    trailing: String? = null,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(background)
+            .padding(horizontal = 14.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(13.dp),
+        )
+        Text(
+            text = text.uppercase(),
+            style = BannerLabelStyle,
+            color = tint,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        if (trailing != null) {
+            Text(
+                text = trailing,
+                style = BannerLabelStyle.copy(letterSpacing = 0.3.sp),
+                color = tint.copy(alpha = 0.72f),
+                maxLines = 1,
+            )
+        }
+    }
+}
+
+@Composable
+private fun InlineCallout(
+    icon: ImageVector,
+    text: String,
+    tint: Color,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 10.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .background(tint.copy(alpha = 0.08f))
+            .padding(horizontal = 10.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(13.dp),
+        )
+        Text(
+            text = text,
+            style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp, lineHeight = 15.sp),
+            color = tint,
+        )
+    }
+}
+
+@Composable
+private fun SourceMoreAppsCard(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val shape = if (MorpheTheme.corners.isSharp) RoundedCornerShape(0.dp) else RoundedCornerShape(MorpheTheme.shapes.mediumDp)
+
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(scheme.surfaceContainerHigh)
+            .outlineBorder(scheme.outlineVariant, shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        MorpheAppAvatar(
+            name = stringResource(Res.string.home_more_apps_title),
+            size = MorpheAvatarSize.ROW,
+            onGradient = false,
+            vectorIcon = MorpheIcons.Add,
+        )
+        Spacer(Modifier.width(10.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(Res.string.home_more_apps_title),
+                style = MorpheTheme.typography.titleMedium.copy(
+                    color = scheme.onSurface,
+                    fontWeight = FontWeight.Bold,
+                ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = stringResource(Res.string.home_more_apps_subtitle),
+                style = MorpheTheme.typography.labelSmall.copy(color = scheme.onSurfaceVariant),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }
@@ -489,7 +619,12 @@ private fun PriorityLineup(
                 val other = others.getOrNull(if (number < position) slot else slot - 1) ?: continue
                 val hover = remember { MutableInteractionSource() }
                 val hovered by hover.collectIsHoveredAsState()
-                MorpheTooltip(text = stringResource(Res.string.patch_source_dialog_move_to, number, other.name)) {
+                val moveRes = if (number > position) {
+                    Res.string.patch_source_dialog_move_after
+                } else {
+                    Res.string.patch_source_dialog_move_to
+                }
+                MorpheTooltip(text = stringResource(moveRes, number, other.name)) {
                     Box(
                         modifier = Modifier
                             .alpha(if (hovered) 0.95f else 0.45f)
@@ -760,19 +895,19 @@ private fun KindPill(candidate: Candidate, preRelease: Boolean) {
 }
 
 @Composable
-private fun SubLine(candidate: Candidate?, invalid: Boolean, developerOptions: Boolean, builtIn: Boolean) {
+private fun SubLine(candidate: Candidate?, invalid: Boolean, duplicate: Boolean, developerOptions: Boolean, builtIn: Boolean) {
     (val warning, val danger) = MorpheTheme.colors
     val scheme = MaterialTheme.colorScheme
     when {
-        builtIn -> Note(MorpheIcons.Info, scheme.onSurfaceVariant, stringResource(Res.string.patch_source_dialog_builtin_note))
-        invalid -> Note(MorpheIcons.Error, danger, stringResource(Res.string.patch_source_dialog_error_invalid_url), textColor = danger)
+        builtIn -> FieldHintBar(MorpheIcons.Info, scheme.onSurfaceVariant, stringResource(Res.string.patch_source_dialog_builtin_note))
+        invalid -> FieldHintBar(MorpheIcons.Error, danger, stringResource(Res.string.patch_source_dialog_error_invalid_url))
+        duplicate -> return
         candidate != null -> candidate.via?.let { via ->
             val pre = via == Via.DEV_BRANCH || via == Via.DEV_BUNDLE
-            Note(
+            FieldHintBar(
                 icon = if (pre) MorpheIcons.Warning else MorpheIcons.Info,
                 tint = if (pre) warning else scheme.onSurfaceVariant,
                 text = viaText(via, candidate),
-                textColor = if (pre) warning else null,
             )
         }
         else -> FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -811,6 +946,26 @@ private fun viaText(via: Via, candidate: Candidate): String = when (via) {
 }
 
 @Composable
+private fun FieldHintBar(icon: ImageVector, tint: Color, text: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .background(tint.copy(alpha = 0.08f))
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
+    ) {
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(13.dp))
+        Text(
+            text = text,
+            style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp, lineHeight = 15.sp),
+            color = tint,
+        )
+    }
+}
+
+@Composable
 private fun Note(icon: ImageVector, tint: Color, text: String, textColor: Color? = null) {
     Row(
         modifier = Modifier.padding(horizontal = 2.dp),
@@ -823,16 +978,6 @@ private fun Note(icon: ImageVector, tint: Color, text: String, textColor: Color?
             color = textColor ?: MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
-}
-
-@Composable
-private fun cardShell(border: Color, background: Color? = null): Modifier {
-    val shape = MorpheTheme.shapes.large
-    return Modifier
-        .fillMaxWidth()
-        .clip(shape)
-        .background(background ?: MaterialTheme.colorScheme.surfaceContainerLow)
-        .border(1.dp, border, shape)
 }
 
 @Composable
@@ -855,60 +1000,71 @@ private fun PreviewCard(
     val scheme = MaterialTheme.colorScheme
     val avatar = rememberSourceAvatar(source)
     val accent = sourceAccent(source, avatar)
-    val ring = scheme.surfaceContainerLow
-    val borderColor = if (dropHover) primary else primary.copy(alpha = 0.3f)
+    val fixed = fixedNote(candidate, local)
+    val isPreReleaseWarning = !dropHover && preRelease && candidate.supportsPrerelease
+    val bg = if (dropHover) primary.copy(alpha = 0.08f).compositeOverSurface(scheme.surfaceContainerLow) else scheme.surfaceContainerLow
+    val borderColor = when {
+        dropHover -> primary
+        isPreReleaseWarning -> warning.copy(alpha = 0.5f)
+        else -> primary.copy(alpha = 0.3f)
+    }
     val borderWidth = if (dropHover) 1.5.dp else 1.dp
+
     Column(
         modifier
             .fillMaxWidth()
             .clip(MorpheTheme.shapes.large)
-            .background(if (dropHover) primary.copy(alpha = 0.05f) else MaterialTheme.colorScheme.surfaceContainerLow)
-            .border(borderWidth, borderColor, MorpheTheme.shapes.large)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .background(bg)
+            .border(borderWidth, borderColor, MorpheTheme.shapes.large),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            SourceAvatar(source = source, avatar = avatar, tint = accent, position = position, round = false, muted = false, ringColor = ring)
-            Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    NameField(name, nameEditable, onName, Modifier.weight(1f, fill = false))
-                    if (nameEditable) {
-                        Icon(MorpheIcons.Edit, contentDescription = null, tint = scheme.onSurfaceVariant.copy(alpha = 0.5f), modifier = Modifier.size(13.dp))
+        CardBanner(
+            icon = if (dropHover) MorpheIcons.CloudUpload else MorpheIcons.Info,
+            text = when {
+                dropHover -> stringResource(Res.string.release_to_drop)
+                fixed != null -> fixed
+                else -> stringResource(Res.string.source_card_loads_channel)
+            },
+            tint = if (dropHover) primary else scheme.onSurfaceVariant,
+            background = if (dropHover) primary.copy(alpha = 0.1f) else scheme.onSurface.copy(alpha = 0.05f),
+        )
+        Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                SourceAvatar(source = source, avatar = avatar, tint = accent, position = position, round = false, muted = false, ringColor = bg)
+                Column(Modifier.weight(1f)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        NameField(name, nameEditable, onName, Modifier.weight(1f, fill = false))
+                        if (nameEditable) {
+                            Icon(MorpheIcons.Edit, contentDescription = null, tint = scheme.onSurfaceVariant.copy(alpha = 0.5f), modifier = Modifier.size(13.dp))
+                        }
+                        if (isNew) NewTag()
                     }
-                    if (isNew) NewTag()
+                    Text(
+                        candidate.displayPath,
+                        style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                        color = scheme.onSurfaceVariant.copy(alpha = 0.8f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
                 }
-                Text(
-                    candidate.displayPath,
-                    style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                    color = scheme.onSurfaceVariant.copy(alpha = 0.8f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(top = 2.dp),
-                )
+                VersionSide(candidate, lookup, local)
             }
-            VersionSide(candidate, lookup, local)
-        }
-        Spacer(Modifier.height(12.dp))
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.heightIn(min = 28.dp)) {
-            val fixed = fixedNote(candidate, local)
-            Text(
-                stringResource(if (fixed != null) Res.string.source_card_updates else Res.string.source_card_channel),
-                style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
-                color = scheme.onSurfaceVariant,
-            )
-            if (fixed != null) {
-                Spacer(Modifier.weight(1f))
-                Text(fixed, style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.5.sp), color = scheme.onSurfaceVariant.copy(alpha = 0.8f), maxLines = 1)
-            } else {
-                MorpheChannelSwitch(preRelease = preRelease, onChange = onPreRelease, modifier = Modifier.weight(1f))
+            if (fixed == null) {
+                Spacer(Modifier.height(12.dp))
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.heightIn(min = 28.dp)) {
+                    Text(
+                        stringResource(Res.string.source_card_channel),
+                        style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
+                        color = scheme.onSurfaceVariant,
+                    )
+                    MorpheChannelSwitch(preRelease = preRelease, onChange = onPreRelease, modifier = Modifier.weight(1f))
+                }
             }
-        }
-        if (preRelease && candidate.supportsPrerelease) {
-            Row(Modifier.padding(top = 7.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Icon(MorpheIcons.Warning, contentDescription = null, tint = warning, modifier = Modifier.padding(top = 1.dp).size(13.dp))
-                Text(
-                    stringResource(Res.string.patch_source_dialog_prerelease_warning),
-                    style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                    color = warning,
+            if (isPreReleaseWarning) {
+                InlineCallout(
+                    icon = MorpheIcons.Warning,
+                    text = stringResource(Res.string.patch_source_dialog_prerelease_warning),
+                    tint = warning,
                 )
             }
         }
@@ -1044,70 +1200,70 @@ private fun DuplicateCard(
     val source = duplicate.source
     val avatar = rememberSourceAvatar(source)
     val accent = sourceAccent(source, avatar)
-    val baseBg = colors.warning.copy(alpha = 0.06f).compositeOverSurface(scheme.surfaceContainerLow)
+    val baseBg = colors.warning.copy(alpha = 0.05f).compositeOverSurface(scheme.surfaceContainerLow)
     val bg = if (dropHover) colors.primary.copy(alpha = 0.08f).compositeOverSurface(scheme.surfaceContainerLow) else baseBg
-    val border = if (dropHover) colors.primary else colors.warning.copy(alpha = 0.7f)
+    val border = if (dropHover) colors.primary else colors.warning.copy(alpha = 0.6f)
     val shape = MorpheTheme.shapes.large
     Column(
         modifier
             .fillMaxWidth()
             .clip(shape)
             .background(bg)
-            .border(if (dropHover) 1.5.dp else 1.dp, border, shape)
+            .border(if (dropHover) 1.5.dp else 1.dp, border, shape),
     ) {
-       Row(
-            modifier = Modifier.fillMaxWidth().background((if (dropHover) colors.primary else colors.warning).copy(alpha = 0.1f)).padding(horizontal = 14.dp, vertical = 7.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Icon(
-                if (dropHover) MorpheIcons.CloudUpload else MorpheIcons.ContentCopy,
-                contentDescription = null,
-                tint = if (dropHover) colors.primary else colors.warning,
-                modifier = Modifier.size(13.dp),
-            )
-            val label = TextStyle(fontFamily = MorpheMonoFamily, fontSize = 10.sp, fontWeight = FontWeight.Medium, letterSpacing = 1.2.sp)
-            Text(
-                (if (dropHover) stringResource(Res.string.release_to_drop) else stringResource(Res.string.patch_source_dialog_already_added)).uppercase(),
-                style = label,
-                color = if (dropHover) colors.primary else colors.warning,
-                modifier = Modifier.weight(1f),
-            )
+        CardBanner(
+            icon = if (dropHover) MorpheIcons.CloudUpload else MorpheIcons.ContentCopy,
+            text = if (dropHover) stringResource(Res.string.release_to_drop) else stringResource(Res.string.patch_source_dialog_already_added),
+            tint = if (dropHover) colors.primary else colors.warning,
+            background = (if (dropHover) colors.primary else colors.warning).copy(alpha = 0.1f),
+            trailing = if (!dropHover) stringResource(Res.string.patch_source_dialog_position_of, duplicate.position, total) else null,
+        )
+        Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                SourceAvatar(source = source, avatar = avatar, tint = accent, position = duplicate.position, round = false, muted = false, ringColor = bg)
+                Column(Modifier.weight(1f)) {
+                    Text(source.name, style = MorpheTheme.typography.bodyMedium.copy(fontSize = 14.sp, fontWeight = FontWeight.SemiBold), color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        source.filePath ?: source.url?.substringAfter("://").orEmpty(),
+                        style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                        color = scheme.onSurfaceVariant.copy(alpha = 0.8f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
+                }
+                Column(horizontalAlignment = Alignment.End) {
+                    version?.let {
+                        Text(it, style = TextStyle(fontFamily = MorpheMonoFamily, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = scheme.onSurface), maxLines = 1)
+                    }
+                    val channel = when {
+                        source.type == PatchSourceType.LOCAL -> stringResource(Res.string.patch_source_dialog_kind_local)
+                        source.usePreRelease -> stringResource(Res.string.version_label_prerelease)
+                        else -> stringResource(Res.string.version_label_stable)
+                    }
+                    Text(
+                        channel,
+                        style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                        color = if (source.usePreRelease) colors.warning else scheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 3.dp),
+                    )
+                }
+            }
             if (!dropHover) {
-                Text(stringResource(Res.string.patch_source_dialog_position_of, duplicate.position, total), style = label.copy(letterSpacing = 0.3.sp), color = colors.warning.copy(alpha = 0.7f))
-            }
-        }
-        Row(
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            SourceAvatar(source = source, avatar = avatar, tint = accent, position = duplicate.position, round = false, muted = false, ringColor = bg)
-            Column(Modifier.weight(1f)) {
-                Text(source.name, style = MorpheTheme.typography.bodyMedium.copy(fontSize = 14.sp, fontWeight = FontWeight.SemiBold), color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(
-                    source.filePath ?: source.url?.substringAfter("://").orEmpty(),
-                    style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                    color = scheme.onSurfaceVariant.copy(alpha = 0.8f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(top = 2.dp),
-                )
-            }
-            Column(horizontalAlignment = Alignment.End) {
-                version?.let {
-                    Text(it, style = TextStyle(fontFamily = MorpheMonoFamily, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = scheme.onSurface), maxLines = 1)
-                }
-                val channel = when {
-                    source.type == PatchSourceType.LOCAL -> stringResource(Res.string.patch_source_dialog_kind_local)
-                    source.usePreRelease -> stringResource(Res.string.version_label_prerelease)
-                    else -> stringResource(Res.string.version_label_stable)
-                }
-                Text(
-                    channel,
-                    style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                    color = if (source.usePreRelease) colors.warning else scheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 3.dp),
+                InlineCallout(
+                    icon = MorpheIcons.Info,
+                    text = if (duplicate.channelDiffers) {
+                        stringResource(
+                            Res.string.patch_source_dialog_duplicate_channel,
+                            stringResource(if (duplicate.source.usePreRelease) Res.string.version_label_prerelease else Res.string.version_label_stable),
+                        )
+                    } else {
+                        stringResource(Res.string.patch_source_dialog_duplicate_body)
+                    },
+                    tint = colors.warning,
                 )
             }
         }
@@ -1131,10 +1287,11 @@ private fun GhostCard(position: Int, dropHover: Boolean = false, modifier: Modif
     val shape = MorpheTheme.shapes.large
     val dashed = if (dropHover) colors.primary else scheme.outlineVariant
     val fill by animateColorAsState(if (dropHover) colors.primary.copy(alpha = 0.06f) else Color.Transparent)
-    Row(
+
+    Column(
         modifier = modifier
             .fillMaxWidth()
-            .height(62.dp)
+            .clip(shape)
             .background(fill, shape)
             .drawBehind {
                 drawOutline(
@@ -1142,42 +1299,48 @@ private fun GhostCard(position: Int, dropHover: Boolean = false, modifier: Modif
                     color = dashed,
                     style = Stroke(width = if (dropHover) 1.5.dp.toPx() else 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx()))),
                 )
-            }
-            .padding(horizontal = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+            },
     ) {
-        Box {
-            Box(
-                Modifier.size(36.dp).clip(RoundedCornerShape(11.dp)).border(1.dp, dashed, RoundedCornerShape(11.dp)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(MorpheIcons.Link, contentDescription = null, tint = dashed, modifier = Modifier.size(16.dp))
-            }
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .offset(5.dp, 5.dp)
-                    .defaultMinSize(minWidth = 17.dp)
-                    .height(17.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(colors.primary)
-                    .padding(horizontal = 4.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(position.toString(), style = MorpheTheme.typography.labelSmall.copy(fontSize = 9.5.sp, fontWeight = FontWeight.SemiBold), color = scheme.onPrimary)
-            }
-        }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-            Box(Modifier.fillMaxWidth(0.46f).height(9.dp).clip(RoundedCornerShape(5.dp)).background(scheme.onSurface.copy(alpha = 0.06f)))
-            Box(Modifier.fillMaxWidth(0.7f).height(7.dp).clip(RoundedCornerShape(5.dp)).background(scheme.onSurface.copy(alpha = 0.06f)))
-        }
-        Text(
-            stringResource(Res.string.patch_source_dialog_ghost_hint),
-            style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.sp, lineHeight = 15.sp),
-            color = scheme.onSurfaceVariant.copy(alpha = 0.5f),
-            modifier = Modifier.widthIn(max = 130.dp),
+        CardBanner(
+            icon = if (dropHover) MorpheIcons.CloudUpload else MorpheIcons.Description,
+            text = if (dropHover) stringResource(Res.string.release_to_drop) else stringResource(Res.string.patch_source_dialog_ghost_hint),
+            tint = if (dropHover) colors.primary else scheme.onSurfaceVariant,
+            background = (if (dropHover) colors.primary else scheme.onSurface).copy(alpha = if (dropHover) 0.1f else 0.04f),
         )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(68.dp)
+                .padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Box {
+                Box(
+                    Modifier.size(36.dp).clip(RoundedCornerShape(11.dp)).border(1.dp, dashed, RoundedCornerShape(11.dp)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(MorpheIcons.Link, contentDescription = null, tint = dashed, modifier = Modifier.size(16.dp))
+                }
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .offset(5.dp, 5.dp)
+                        .defaultMinSize(minWidth = 17.dp)
+                        .height(17.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(colors.primary)
+                        .padding(horizontal = 4.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(position.toString(), style = MorpheTheme.typography.labelSmall.copy(fontSize = 9.5.sp, fontWeight = FontWeight.SemiBold), color = scheme.onPrimary)
+                }
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                Box(Modifier.fillMaxWidth(0.46f).height(9.dp).clip(RoundedCornerShape(5.dp)).background(scheme.onSurface.copy(alpha = 0.06f)))
+                Box(Modifier.fillMaxWidth(0.7f).height(7.dp).clip(RoundedCornerShape(5.dp)).background(scheme.onSurface.copy(alpha = 0.06f)))
+            }
+        }
     }
 }
 

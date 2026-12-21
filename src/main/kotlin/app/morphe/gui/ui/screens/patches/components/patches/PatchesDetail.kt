@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -77,7 +78,7 @@ import org.jetbrains.compose.resources.stringResource
 private val DetailPaddingHorizontal = 16.dp
 private val DetailPaddingVertical = 16.dp
 private val SectionGap = 12.dp
-private val HeaderTopGap = 2.dp
+internal val ReleaseHeaderLineGap = 6.dp
 private val StatusGap = 8.dp
 private val ActionGap = 10.dp
 private val MetaDotSize = 3.dp
@@ -118,7 +119,6 @@ internal fun PatchesDetail(
             .padding(top = DetailPaddingVertical),
         verticalArrangement = Arrangement.spacedBy(SectionGap),
     ) {
-        val hasSubtitle = contents != null || isCached
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -126,54 +126,67 @@ internal fun PatchesDetail(
             verticalArrangement = Arrangement.spacedBy(SectionGap),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = if (hasSubtitle) Alignment.Top else Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(22.dp + ReleaseHeaderLineGap + 28.dp),
+                verticalAlignment = Alignment.Top,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(HeaderTopGap),
+                    verticalArrangement = Arrangement.spacedBy(ReleaseHeaderLineGap),
                 ) {
-                    Text(
-                        text = stringResource(Res.string.versions_apps_and_patches),
-                        style = MorpheTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                    )
-                    if (hasSubtitle) {
-                        PatchesMetaLine(
-                            release = release,
-                            contents = contents,
-                            base = base,
-                            isLocalSource = state.isLocalSource,
-                            showReleaseInfo = isCached,
+                    Box(
+                        modifier = Modifier.height(22.dp),
+                        contentAlignment = Alignment.CenterStart,
+                    ) {
+                        Text(
+                            text = if (isCached) {
+                                stringResource(Res.string.versions_apps_and_patches)
+                            } else {
+                                release.tagName
+                            },
+                            style = MorpheTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
                         )
                     }
+                    ReleaseMetaLine(
+                        release = release,
+                        contents = contents,
+                        base = base,
+                        isLocalSource = state.isLocalSource,
+                    )
                 }
-                if (isCached) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(ActionGap),
-                    ) {
-                        if (!isInUse && !state.isLocalSource) {
-                            MorpheButton(
-                                label = stringResource(Res.string.delete),
-                                icon = MorpheIcons.Delete,
-                                variant = MorpheButtonVariant.OUTLINED,
-                                size = MorpheButtonSize.COMPACT,
-                                onClick = onDelete,
-                            )
-                        }
-                        MorpheOverflowMenu(
-                            contentDescription = stringResource(Res.string.source_card_more_description),
-                        ) { close ->
-                            MorpheMenuItem(MorpheIcons.Download, stringResource(Res.string.patches_export_options_title)) {
-                                close()
-                                onExportOptions()
+                Box(
+                    modifier = Modifier.height(MorpheTheme.dimens.controlHeight),
+                    contentAlignment = Alignment.CenterEnd,
+                ) {
+                    if (isCached) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(ActionGap),
+                        ) {
+                            if (!isInUse && !state.isLocalSource) {
+                                MorpheButton(
+                                    label = stringResource(Res.string.delete),
+                                    icon = MorpheIcons.Delete,
+                                    variant = MorpheButtonVariant.OUTLINED,
+                                    size = MorpheButtonSize.COMPACT,
+                                    onClick = onDelete,
+                                )
                             }
-                            MorpheMenuItem(MorpheIcons.FolderOpen, stringResource(Res.string.source_card_show_in_folder)) {
-                                close()
-                                onShowInFolder()
+                            MorpheOverflowMenu(
+                                contentDescription = stringResource(Res.string.source_card_more_description),
+                            ) { close ->
+                                MorpheMenuItem(MorpheIcons.Download, stringResource(Res.string.patches_export_options_title)) {
+                                    close()
+                                    onExportOptions()
+                                }
+                                MorpheMenuItem(MorpheIcons.FolderOpen, stringResource(Res.string.source_card_show_in_folder)) {
+                                    close()
+                                    onShowInFolder()
+                                }
                             }
                         }
                     }
@@ -181,7 +194,9 @@ internal fun PatchesDetail(
             }
             if ((onToggleVersionRail != null && !state.isLocalSource) || contents != null || (isCached && !isInUse)) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(MorpheTheme.dimens.controlHeight),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(ActionGap),
                 ) {
@@ -258,12 +273,11 @@ internal fun PatchesDetail(
 }
 
 @Composable
-private fun PatchesMetaLine(
+internal fun ReleaseMetaLine(
     release: Release,
     contents: BundleContents?,
     base: BundleContents? = null,
     isLocalSource: Boolean = false,
-    showReleaseInfo: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
     val isDev = release.isDevRelease()
@@ -281,71 +295,77 @@ private fun PatchesMetaLine(
             else -> Res.string.version_label_stable
         }
     )
-    FlowRow(
-        modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(MetaLineSpacing),
-        itemVerticalAlignment = Alignment.CenterVertically,
-    ) {
-        AnimatedVisibility(
-            visible = showReleaseInfo,
-            enter = fadeIn() + expandHorizontally(),
-            exit = fadeOut() + shrinkHorizontally(),
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = channelLabel,
-                    style = style.copy(fontWeight = FontWeight.Medium),
-                    color = channelColor(channel),
-                )
-                release.publishedMillis()?.let { millis ->
-                    MetaDot()
-                    Text(relativeOrShortDate(millis, compact = false), style = style, color = muted)
-                }
-                if (contents != null) MetaDot()
+    val hasBadge = contents != null && base != null && (
+        contents.patches.size != base.patches.size ||
+        contents.apps.size != base.apps.size
+    )
+    val items = buildList<@Composable () -> Unit> {
+        // 1. Channel type
+        add {
+            Text(
+                text = channelLabel,
+                style = style.copy(fontWeight = FontWeight.Medium),
+                color = channelColor(channel),
+            )
+        }
+        // 2. Release date or time
+        release.publishedMillis()?.let { millis ->
+            add {
+                Text(relativeOrShortDate(millis, compact = false), style = style, color = muted)
+            }
+        }
+        // 3. Bundle size
+        release.patchAssetSize()?.let { size ->
+            add {
+                Text(humanSize(size), style = style, color = muted)
             }
         }
         if (contents != null) {
-            val patchDelta = base?.let { contents.patches.size - it.patches.size }
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(StatusGap),
-            ) {
-                Text(
+            // 4. Total patches
+            add {
+                CountWithDelta(
                     text = pluralStringResource(Res.plurals.versions_patch_count, contents.patches.size, contents.patches.size),
-                    style = style,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    delta = base?.let { contents.patches.size - it.patches.size },
                 )
-                if (patchDelta != null && patchDelta != 0) {
-                    MorpheBadge(
-                        text = app.morphe.gui.util.FormatUtils.formatSignedDelta(patchDelta),
-                        tone = if (patchDelta > 0) MorpheBadgeTone.Success else MorpheBadgeTone.Neutral,
-                    )
-                }
             }
-            MetaDot()
-            Text(
-                text = pluralStringResource(Res.plurals.versions_app_count, contents.apps.size, contents.apps.size),
-                style = style,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
+            // 5. Total apps
+            add {
+                CountWithDelta(
+                    text = pluralStringResource(Res.plurals.versions_app_count, contents.apps.size, contents.apps.size),
+                    delta = base?.let { contents.apps.size - it.apps.size },
+                )
+            }
         }
-        release.patchAssetSize()?.let { size ->
-            AnimatedVisibility(
-                visible = showReleaseInfo,
-                enter = fadeIn() + expandHorizontally(),
-                exit = fadeOut() + shrinkHorizontally(),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (contents != null) MetaDot()
-                    Text(humanSize(size), style = style, color = muted)
-                }
-            }
+    }
+    FlowRow(
+        modifier = modifier
+            .height(28.dp)
+            .padding(top = if (hasBadge) 0.dp else 4.dp),
+        verticalArrangement = Arrangement.spacedBy(MetaLineSpacing),
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
+        items.forEachIndexed { index, item ->
+            if (index > 0) MetaDot()
+            item()
         }
     }
 }
 
 @Composable
-private fun MetaDot() {
+private fun CountWithDelta(text: String, delta: Int?) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(StatusGap)) {
+        Text(text, style = MorpheTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
+        if (delta != null && delta != 0) {
+            MorpheBadge(
+                text = app.morphe.gui.util.FormatUtils.formatSignedDelta(delta),
+                tone = if (delta > 0) MorpheBadgeTone.Success else MorpheBadgeTone.Neutral,
+            )
+        }
+    }
+}
+
+@Composable
+internal fun MetaDot() {
     Box(
         Modifier
             .padding(horizontal = MetaDotSpacing)
@@ -378,6 +398,7 @@ private fun PatchesAppsSection(
                 externalQuery = query,
                 externalSelectedAppKey = activeAppKey,
                 showControls = false,
+                animationKey = release.tagName,
                 modifier = Modifier.fillMaxSize(),
             )
             release.tagName in state.loadingContents -> Row(
@@ -464,29 +485,7 @@ private fun PatchesAppsSection(
                             }
                         }
                     }
-                    Row(
-                        modifier = Modifier.padding(horizontal = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        release.publishedMillis()?.let { millis ->
-                            Text(
-                                text = relativeOrShortDate(millis, compact = false),
-                                style = MorpheTheme.typography.labelMedium,
-                                color = muted,
-                            )
-                        }
-                        if (release.publishedMillis() != null && totalBytes != null) {
-                            MetaDot()
-                        }
-                        totalBytes?.let { size ->
-                            Text(
-                                text = humanSize(size),
-                                style = MorpheTheme.typography.labelMedium,
-                                color = muted,
-                            )
-                        }
                     }
-                }
             }
             else -> MorphePanel(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = DetailPaddingHorizontal),

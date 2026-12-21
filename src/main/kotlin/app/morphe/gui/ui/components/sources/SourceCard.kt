@@ -490,8 +490,8 @@ private fun Facts(
                     }
                 },
             ) {
-                if (busy && model.version == null) {
-                    LoadingIndicator(modifier = Modifier.size(16.dp), color = MorpheTheme.colors.primary)
+                if (busy) {
+                    Shimmer()
                 } else {
                     FactValue(model.version ?: "—")
                 }
@@ -822,64 +822,41 @@ private fun ChannelRow(
     modifier: Modifier = Modifier,
 ) {
     val scheme = MaterialTheme.colorScheme
+    val fixedNote = when {
+        model.source.type == PatchSourceType.LOCAL -> stringResource(
+            if (model.source.filePath?.let { File(it).isDirectory } == true) Res.string.source_card_loads_newest
+            else Res.string.source_card_updates_manual
+        )
+        model.isPullRequest -> stringResource(Res.string.source_card_loads_pr)
+        !model.supportsPrerelease -> stringResource(Res.string.source_card_loads_json)
+        model.details?.isOffline == true -> stringResource(Res.string.source_card_cached_tip)
+        else -> null
+    }
     Row(
         modifier = modifier.padding(horizontal = CardPadding).heightIn(min = 32.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(if (fixedNote != null) 8.dp else 14.dp),
     ) {
-        val fixedNote = when {
-            model.source.type == PatchSourceType.LOCAL -> stringResource(
-                if (model.source.filePath?.let { File(it).isDirectory } == true) Res.string.source_card_loads_newest
-                else Res.string.source_card_updates_manual
-            )
-            model.isPullRequest -> stringResource(Res.string.source_card_loads_pr)
-            !model.supportsPrerelease -> stringResource(Res.string.source_card_loads_json)
-            else -> null
-        }
-        Text(
-            stringResource(if (fixedNote != null) Res.string.source_card_updates else Res.string.source_card_channel),
-            style = MorpheTheme.typography.bodySmall,
-            color = scheme.onSurfaceVariant,
-        )
         if (fixedNote != null) {
-            Spacer(Modifier.weight(1f))
-            val isLocalFile = model.source.type == PatchSourceType.LOCAL &&
-                model.source.filePath?.let { File(it).isDirectory } != true
-            if (isLocalFile) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Text(
-                        text = stringResource(Res.string.version_label_local),
-                        style = MorpheTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                        color = channelColor(Channel.LOCAL),
-                        maxLines = 1,
-                    )
-                    Box(
-                        Modifier
-                            .size(3.dp)
-                            .clip(pill())
-                            .background(scheme.outlineVariant)
-                    )
-                    Text(
-                        text = fixedNote,
-                        style = MorpheTheme.typography.bodySmall,
-                        color = scheme.onSurfaceVariant.copy(alpha = 0.8f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            } else {
-                Text(
-                    text = fixedNote,
-                    style = MorpheTheme.typography.bodySmall,
-                    color = scheme.onSurfaceVariant.copy(alpha = 0.8f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+            Icon(
+                imageVector = MorpheIcons.Info,
+                contentDescription = null,
+                tint = scheme.onSurfaceVariant.copy(alpha = 0.8f),
+                modifier = Modifier.size(15.dp),
+            )
+            Text(
+                text = fixedNote,
+                style = MorpheTheme.typography.bodySmall,
+                color = scheme.onSurfaceVariant.copy(alpha = 0.8f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         } else {
+            Text(
+                stringResource(Res.string.source_card_channel),
+                style = MorpheTheme.typography.bodySmall,
+                color = scheme.onSurfaceVariant,
+            )
             MorpheChannelSwitch(
                 preRelease = model.source.usePreRelease,
                 enabled = enabled,

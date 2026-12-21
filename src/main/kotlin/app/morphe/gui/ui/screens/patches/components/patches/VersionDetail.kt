@@ -73,7 +73,7 @@ private val DetailPaddingHorizontal = 16.dp
 private val DetailPaddingVertical = 16.dp
 private val SectionGap = 16.dp
 private val SectionHeaderGap = 12.dp
-private val HeroLineGap = 8.dp
+
 private val HeroGap = 14.dp
 private val StatusGap = 8.dp
 private val ActionGap = 10.dp
@@ -230,7 +230,7 @@ private fun Hero(
     (val codeSmall, val material) = MorpheTheme.typography
     BoxWithConstraints {
         val compact = maxWidth < HeroCompactWidth
-        Column(verticalArrangement = Arrangement.spacedBy(HeroLineGap)) {
+        Column(verticalArrangement = Arrangement.spacedBy(ReleaseHeaderLineGap)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(HeroGap),
@@ -253,7 +253,12 @@ private fun Hero(
                 Box(Modifier.weight(1f))
                 if (!compact) HeroActions(state = state, release = release, actions = actions)
             }
-            MetaLine(release = release, contents = contents, base = base)
+            ReleaseMetaLine(
+                release = release,
+                contents = contents,
+                base = base,
+                isLocalSource = state.isLocalSource,
+            )
             if (compact) HeroActions(state = state, release = release, actions = actions)
         }
     }
@@ -364,68 +369,6 @@ private fun HeroActions(
             }
         }
     }
-}
-
-@Composable
-private fun MetaLine(
-    release: Release,
-    contents: BundleContents?,
-    base: BundleContents?,
-) {
-    val isDev = release.isDevRelease()
-    val muted = MaterialTheme.colorScheme.onSurfaceVariant
-    val style = MorpheTheme.typography.labelMedium
-    val channelLabel = stringResource(
-        if (isDev) Res.string.version_label_prerelease else Res.string.version_label_stable
-    )
-    val items = buildList<@Composable () -> Unit> {
-        add {
-            Text(
-                text = channelLabel,
-                style = style.copy(fontWeight = FontWeight.Medium),
-                color = channelColor(if (isDev) Channel.PRERELEASE else Channel.STABLE),
-            )
-        }
-        release.publishedMillis()?.let { millis -> add { Text(relativeOrShortDate(millis, compact = false), style = style, color = muted) } }
-        if (contents != null) {
-            add { CountWithDelta(pluralStringResource(Res.plurals.versions_patch_count, contents.patches.size, contents.patches.size), base?.let { contents.patches.size - it.patches.size }) }
-            add { CountWithDelta(pluralStringResource(Res.plurals.versions_app_count, contents.apps.size, contents.apps.size), base?.let { contents.apps.size - it.apps.size }) }
-        }
-        release.patchAssetSize()?.let { size -> add { Text(humanSize(size), style = style, color = muted) } }
-    }
-    FlowRow(
-        verticalArrangement = Arrangement.spacedBy(MetaLineSpacing),
-        itemVerticalAlignment = Alignment.CenterVertically,
-    ) {
-        items.forEachIndexed { index, item ->
-            if (index > 0) MetaDot()
-            item()
-        }
-    }
-}
-
-@Composable
-private fun CountWithDelta(text: String, delta: Int?) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(StatusGap)) {
-        Text(text, style = MorpheTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
-        if (delta != null && delta != 0) {
-            MorpheBadge(
-                text = FormatUtils.formatSignedDelta(delta),
-                tone = if (delta > 0) MorpheBadgeTone.Success else MorpheBadgeTone.Neutral,
-            )
-        }
-    }
-}
-
-@Composable
-private fun MetaDot() {
-    Box(
-        Modifier
-            .padding(horizontal = MetaDotSpacing)
-            .size(MetaDotSize)
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.outlineVariant)
-    )
 }
 
 @Composable
