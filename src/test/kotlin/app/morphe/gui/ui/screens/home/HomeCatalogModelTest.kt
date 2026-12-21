@@ -16,7 +16,9 @@ import app.morphe.gui.ui.screens.home.components.buildCatalogGridRows
 import app.morphe.gui.ui.screens.home.components.buildHomeAppEntries
 import app.morphe.gui.ui.screens.home.components.computeCatalogGridColumns
 import app.morphe.gui.ui.screens.home.components.filterAndSortHomeAppEntries
+import app.morphe.gui.ui.screens.home.components.greetingPoolForHour
 import app.morphe.gui.ui.screens.home.components.groupHomeAppEntriesBySource
+import app.morphe.morphe_desktop.generated.resources.*
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -251,5 +253,20 @@ class HomeCatalogModelTest {
             val midDelta = if (kind == CatalogRowKind.MORE_APPS_DIVIDER) 4 else 12
             assertEquals(CatalogScrollTarget(firstItemIndex, midDelta), layout.findScrollTarget((top + midDelta).toDouble()))
         }
+    }
+
+    @Test
+    fun `greetingPoolForHour returns expected time-of-day pools for all 24 hours`() {
+        for (hour in 0..23) {
+            val pool = greetingPoolForHour(hour)
+            assertEquals(6, pool.size, "Expected 6 greetings for hour $hour")
+            assertEquals(6, pool.distinct().size, "Expected distinct greetings for hour $hour")
+            assertEquals(Res.string.home_greeting_1, pool.first(), "Expected home_greeting_1 first for hour $hour")
+        }
+        assertTrue(Res.string.home_greeting_morning_1 in greetingPoolForHour(8))
+        assertTrue(Res.string.home_greeting_afternoon_1 in greetingPoolForHour(14))
+        assertTrue(Res.string.home_greeting_evening_1 in greetingPoolForHour(19))
+        assertTrue(Res.string.home_greeting_late_night_1 in greetingPoolForHour(23))
+        assertTrue(Res.string.home_greeting_super_late_1 in greetingPoolForHour(2))
     }
 }

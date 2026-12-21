@@ -64,6 +64,7 @@ class SettingsStateHolder(
     private val motionPreferenceState: MutableState<MotionPreference>,
     private val notificationPreferencesState: MutableState<NotificationPreferences>,
     private val showMoreAppsCardState: MutableState<Boolean>,
+    private val showGreetingPhrasesState: MutableState<Boolean>,
 ) {
     var engineConfig by mutableStateOf(EngineConfig())
         internal set
@@ -91,6 +92,7 @@ class SettingsStateHolder(
     val motionPreference: MotionPreference get() = motionPreferenceState.value
     val notifications: NotificationPreferences get() = notificationPreferencesState.value
     val showMoreAppsCard: Boolean get() = showMoreAppsCardState.value
+    val showGreetingPhrases: Boolean get() = showGreetingPhrasesState.value
 
     fun setLanguage(code: String) {
         onLanguageChange(code)
@@ -176,6 +178,11 @@ class SettingsStateHolder(
         scope.launch { configRepository.setShowMoreAppsCard(enabled) }
     }
 
+    fun setShowGreetingPhrases(enabled: Boolean) {
+        showGreetingPhrasesState.value = enabled
+        scope.launch { configRepository.setShowGreetingPhrases(enabled) }
+    }
+
     fun resetAppearance() {
         setThemePreference(ThemePreference.SYSTEM)
         setThemeStyle(ThemeStyle.MORPHE)
@@ -187,6 +194,7 @@ class SettingsStateHolder(
         setEnableParallax(true)
         setMotionPreference(MotionPreference.SYSTEM)
         setShowMoreAppsCard(true)
+        setShowGreetingPhrases(true)
     }
 
     fun setExpertMode(enabled: Boolean) {
@@ -296,6 +304,7 @@ fun rememberSettingsStateHolder(
     motionPreferenceState: MutableState<MotionPreference>,
     notificationPreferencesState: MutableState<NotificationPreferences>,
     showMoreAppsCardState: MutableState<Boolean>,
+    showGreetingPhrasesState: MutableState<Boolean>,
 ): SettingsStateHolder {
     val scope = rememberCoroutineScope()
     val currentLanguageState = rememberUpdatedState(languageProvider())
@@ -335,6 +344,7 @@ fun rememberSettingsStateHolder(
             motionPreferenceState = motionPreferenceState,
             notificationPreferencesState = notificationPreferencesState,
             showMoreAppsCardState = showMoreAppsCardState,
+            showGreetingPhrasesState = showGreetingPhrasesState,
         )
     }
 

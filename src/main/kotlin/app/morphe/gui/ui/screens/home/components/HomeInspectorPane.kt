@@ -13,6 +13,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -39,7 +40,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -57,6 +61,7 @@ import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.engine.model.SupportedApp
 import app.morphe.engine.model.VersionStatus
 import app.morphe.engine.util.DownloadUrlResolver.openUrlAndFollowRedirects
+import app.morphe.gui.LocalShowGreetingPhrases
 import app.morphe.gui.ui.components.AppCard
 import app.morphe.gui.ui.components.FormFactorBadge
 import app.morphe.gui.ui.components.LocalCardFills
@@ -92,6 +97,8 @@ import app.morphe.gui.util.resolveStatusColorType
 import app.morphe.gui.util.toColor
 import app.morphe.morphe_desktop.generated.resources.*
 import java.io.File
+import java.time.LocalTime
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -663,6 +670,8 @@ private fun IdleInspector(
     onPatchOutdatedAll: () -> Unit,
 ) {
     val readyDevice = DeviceMonitor.state.collectAsState().value.selectedDevice?.takeIf { it.isReady }
+    val showGreeting = LocalShowGreetingPhrases.current.value
+    var greeting by remember { mutableStateOf(HomeGreetingSession.current()) }
     val outdatedEntries = remember(entries) { entries.filter { it.hasUpdate } }
     val installedPatchedCount = remember(entries) { entries.count { it.isPatched && it.isOnDevice } }
     val scrollState = rememberScrollState()
@@ -681,15 +690,32 @@ private fun IdleInspector(
         ) {
             if (isMinimalIdle) {
                 Spacer(Modifier.height(1.dp))
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    if (showGreeting) {
+                        IdleGreetingHeader(
+                            greeting = greeting,
+                            onCycle = { greeting = HomeGreetingSession.next() },
+                        )
+                    }
+                    DropPromptSection(
+                        isDragHovering = isDragHovering,
+                        onBrowseClick = onBrowseClick,
+                    )
+                }
+            } else {
+                if (showGreeting) {
+                    IdleGreetingHeader(
+                        greeting = greeting,
+                        onCycle = { greeting = HomeGreetingSession.next() },
+                    )
+                }
                 DropPromptSection(
                     isDragHovering = isDragHovering,
                     onBrowseClick = onBrowseClick,
                 )
-            } else {
-            DropPromptSection(
-                isDragHovering = isDragHovering,
-                onBrowseClick = onBrowseClick,
-            )
 
             if (outdatedEntries.isNotEmpty()) {
                 MorphePanel(
@@ -972,4 +998,87 @@ internal fun SectionLabel(
         style = MorpheTheme.typography.titleSmall,
         color = color,
     )
+}
+
+internal fun greetingPoolForHour(hour: Int): List<StringResource> = listOf(Res.string.home_greeting_1) + when (hour) {
+    in 5..11 -> listOf(
+        Res.string.home_greeting_4,
+        Res.string.home_greeting_7,
+        Res.string.home_greeting_10,
+        Res.string.home_greeting_morning_1,
+        Res.string.home_greeting_morning_2,
+    )
+    in 12..16 -> listOf(
+        Res.string.home_greeting_2,
+        Res.string.home_greeting_8,
+        Res.string.home_greeting_afternoon_1,
+        Res.string.home_greeting_afternoon_2,
+        Res.string.home_greeting_afternoon_3,
+    )
+    in 17..21 -> listOf(
+        Res.string.home_greeting_3,
+        Res.string.home_greeting_6,
+        Res.string.home_greeting_evening_1,
+        Res.string.home_greeting_evening_2,
+        Res.string.home_greeting_evening_3,
+    )
+    in 22..23 -> listOf(
+        Res.string.home_greeting_5,
+        Res.string.home_greeting_9,
+        Res.string.home_greeting_late_night_1,
+        Res.string.home_greeting_late_night_2,
+        Res.string.home_greeting_late_night_3,
+    )
+    else -> listOf(
+        Res.string.home_greeting_super_late_1,
+        Res.string.home_greeting_super_late_2,
+        Res.string.home_greeting_super_late_3,
+        Res.string.home_greeting_super_late_4,
+        Res.string.home_greeting_super_late_5,
+    )
+}
+
+private object HomeGreetingSession {
+    private var current: StringResource? = null
+
+    fun current(hour: Int = LocalTime.now().hour): StringResource {
+        val pool = greetingPoolForHour(hour)
+        return current?.takeIf { it in pool } ?: pool.random().also { current = it }
+    }
+
+    fun next(hour: Int = LocalTime.now().hour): StringResource {
+        val pool = greetingPoolForHour(hour)
+        val candidates = pool.filter { it != current }.ifEmpty { pool }
+        return candidates.random().also { current = it }
+    }
+}
+
+@Composable
+private fun IdleGreetingHeader(
+    greeting: StringResource,
+    onCycle: () -> Unit,
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    AnimatedContent(
+        targetState = greeting,
+        transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) },
+        label = "idleGreeting",
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp)
+            .handCursor()
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null,
+                onClick = onCycle,
+            ),
+    ) { res ->
+        Text(
+            text = stringResource(res),
+            style = MorpheTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
 }

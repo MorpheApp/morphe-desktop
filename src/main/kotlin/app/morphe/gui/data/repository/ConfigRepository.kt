@@ -145,6 +145,11 @@ open class ConfigRepository {
         saveConfig(current.copy(showMoreAppsCard = enabled))
     }
 
+    suspend fun setShowGreetingPhrases(enabled: Boolean) {
+        val current = loadConfig()
+        saveConfig(current.copy(showGreetingPhrases = enabled))
+    }
+
     suspend fun setCommunityNoticeAcknowledged(acknowledged: Boolean) {
         val current = loadConfig()
         saveConfig(current.copy(communityNoticeAcknowledged = acknowledged))

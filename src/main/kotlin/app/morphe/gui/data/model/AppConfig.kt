@@ -77,6 +77,7 @@ data class AppConfig(
     val motionPreference: MotionPreference = MotionPreference.SYSTEM,
     val notifications: NotificationPreferences = NotificationPreferences(),
     val showMoreAppsCard: Boolean = true,
+    val showGreetingPhrases: Boolean = true,
     val communityNoticeAcknowledged: Boolean = false,
     val homeAppSortMode: String = "RECOMMENDED",
     val preferredPatchChannel: String = "STABLE",
