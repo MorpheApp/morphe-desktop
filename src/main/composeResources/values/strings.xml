@@ -293,8 +293,10 @@
     <string name="home_detail_no_compatible_source">No compatible source enabled</string>
     <string name="home_detail_choose_source">Choose patch source</string>
     <string name="home_advice_unsupported_by_patches">v%1$s is no longer supported by the latest patches</string>
-    <string name="home_date_today">today</string>
     <string name="home_date_yesterday">yesterday</string>
+    <string name="home_date_seconds_ago">%1$ds ago</string>
+    <string name="home_date_minutes_ago">%1$dm ago</string>
+    <string name="home_date_hours_ago">%1$dh ago</string>
     <string name="home_date_days_ago">%1$dd ago</string>
     <string name="home_your_apps_empty_title">No patched apps yet</string>
     <string name="home_your_apps_empty_subtitle">Patch an app and it shows up here</string>
@@ -312,6 +314,7 @@
     <string name="patches_error_local_file_not_found">Local patch file not found: %1$s</string>
     <string name="patches_error_failed_to_load_releases">Failed to load releases</string>
     <string name="patches_error_failed_to_download_patches">Failed to download patches</string>
+    <string name="patches_error_failed_to_delete_patches">Failed to delete %1$s</string>
     <string name="patches_error_failed_to_export_options">Failed to export options: %1$s</string>
 
     <!-- Patch Selection Screen -->
@@ -613,7 +616,6 @@
     <string name="source_sheet_title">Patch sources</string>
     <string name="source_sheet_reload_description">Reload patches</string>
     <string name="source_sheet_builtin">Built-in</string>
-    <string name="source_sheet_status_resolving">Resolving…</string>
     <string name="source_sheet_edit_description">Edit</string>
     <string name="source_sheet_ignored_mpp_title">Ignored .mpp patterns</string>
     <string name="source_sheet_ignored_mpp_hint">Only affects folder sources, which autoload the newest .mpp in a folder. When picking that newest build, files whose name matches a pattern here are skipped. A plain word matches any file containing it (e.g. debug). Use * for globs (e.g. *-debug.mpp). *-sources.mpp and *-javadoc.mpp are always ignored</string>
@@ -629,20 +631,21 @@
     <string name="source_card_refresh_description">Check %1$s again</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Pinned</string>
-    <string name="source_card_pinned_tip">Pinned in All versions</string>
     <string name="source_card_cached">Cached</string>
     <string name="source_card_cached_tip">Could not reach this source. Using the downloaded copy</string>
     <string name="source_card_patches">Patches</string>
-    <string name="source_card_browse_patches_tip">Browse patches</string>
+    <string name="source_card_browse_patches_tip">Browse all patches</string>
+    <string name="source_card_browse_versions_tip">Browse all versions</string>
+    <string name="source_card_browse_apps_tip">Browse all apps</string>
     <string name="source_card_size">Size</string>
     <string name="source_card_apps">Apps</string>
     <string name="source_card_search_apps">Search %1$d apps</string>
     <string name="source_card_channel">Channel</string>
-    <string name="source_card_updates">Updates</string>
-    <string name="source_card_updates_manual">Manual (replace file)</string>
-    <string name="source_card_loads_newest">Newest .mpp in folder</string>
-    <string name="source_card_loads_pr">Latest pull request build</string>
-    <string name="source_card_loads_json">From JSON manifest</string>
+    <string name="source_card_updates_manual">Replace the file manually to update</string>
+    <string name="source_card_loads_newest">Uses the newest .mpp in this folder</string>
+    <string name="source_card_loads_pr">Auto-updates from the latest PR build</string>
+    <string name="source_card_loads_json">Updates from the JSON manifest</string>
+    <string name="source_card_loads_channel">Auto-updates from the selected channel</string>
     <string name="source_card_disabled">This source is disabled. Enable it to load patches</string>
     <string name="source_card_disabled_tag">Disabled</string>
     <string name="source_card_last_enabled">At least one source must remain enabled</string>
@@ -652,13 +655,12 @@
     <string name="source_card_signed">Signed</string>
     <string name="source_card_signed_tip">Signed by %1$s. Click to copy key</string>
     <string name="source_card_all_versions">All versions</string>
+    <string name="source_card_open_repo">Open repo</string>
     <string name="source_card_update_to">Update to %1$s</string>
     <string name="source_card_show_in_folder">Show in folder</string>
     <string name="source_card_more_description">More actions</string>
-    <string name="source_card_browse_patches">Browse patches</string>
     <string name="source_card_report_issue">Report an issue</string>
     <string name="source_card_priority">Priority %1$d</string>
-    <string name="source_card_open_link">Open %1$s in browser</string>
     <string name="source_card_enable_description">Enable %1$s</string>
     <string name="versions_search_hint">Search versions</string>
     <string name="versions_in_use">In use</string>
@@ -683,7 +685,6 @@
     <string name="versions_universal_scope">Any app</string>
     <string name="versions_new_app">New app</string>
     <string name="versions_search_apps_and_patches">Search apps and patches</string>
-    <string name="versions_search_patches">Search %1$d patches</string>
     <string name="versions_patch_removed">Removed</string>
     <string name="versions_patch_off">Off by default</string>
     <string name="versions_patch_off_tip">Disabled by default unless enabled manually</string>
@@ -692,6 +693,7 @@
     <string name="versions_version_new_tip">Not supported in %1$s (in use)</string>
     <string name="versions_version_dropped_tip">Supported in %1$s (in use), removed in this release</string>
     <string name="versions_locked">Download this release to view its apps and patches</string>
+    <string name="versions_locked_use">Download this bundle to use this version</string>
     <string name="versions_reading">Reading patches…</string>
     <string name="versions_whats_new">What's new</string>
     <string name="versions_column_released">Released</string>
@@ -737,6 +739,7 @@
     <string name="patch_source_dialog_priority_up">Move up</string>
     <string name="patch_source_dialog_priority_down">Move down</string>
     <string name="patch_source_dialog_move_to">Move to #%1$d, before %2$s</string>
+    <string name="patch_source_dialog_move_after">Move to #%1$d, after %2$s</string>
     <string name="patch_source_dialog_new_tag">New</string>
     <string name="patch_source_dialog_prerelease_warning">Pre-release builds can be unstable or break patching</string>
     <string name="patch_source_dialog_no_mpp">No .mpp found</string>

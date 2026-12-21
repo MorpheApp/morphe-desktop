@@ -572,10 +572,10 @@ fun HomeScreenContent(
                                 HomePage.SOURCES -> {
                                     val snapshot = viewModel.getResolvedSourcesSnapshot()
                                     val details = remember(snapshot) { snapshot.sourceDetailsMap() }
-                                    val openSourceScreen: (String) -> Unit = { sourceId ->
+                                    val openSourceScreen: (String, Boolean) -> Unit = { sourceId, changelogOnly ->
                                         coroutineScope.launch {
                                             patchSourceManager.switchSource(sourceId)
-                                            navController.navigate(PatchesScreenRoute)
+                                            navController.navigate(PatchesScreenRoute(showChangelogOnly = changelogOnly))
                                         }
                                     }
                                     SourcesPage(

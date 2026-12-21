@@ -6,7 +6,8 @@
 package app.morphe.gui.ui.screens.patches.components.patches
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -16,22 +17,30 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items as lazyListItems
+import androidx.compose.foundation.lazy.itemsIndexed as lazyListItemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
+import androidx.compose.foundation.rememberScrollbarAdapter
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.v2.ScrollbarAdapter
 import androidx.compose.foundation.v2.maxScrollOffset
 import androidx.compose.material3.Icon
@@ -39,6 +48,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -49,6 +59,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -56,6 +68,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.morphe.engine.model.PatchMetadata
 import app.morphe.engine.model.SupportedApp
 import app.morphe.engine.util.DownloadUrlResolver.openUrlAndFollowRedirects
@@ -65,7 +78,7 @@ import app.morphe.gui.ui.components.MorpheBadge
 import app.morphe.gui.ui.components.MorpheBadgeTone
 import app.morphe.gui.ui.components.MorpheBadgeVariant
 import app.morphe.gui.ui.components.MorpheChevron
-import app.morphe.gui.ui.components.MorphePanel
+import app.morphe.gui.ui.components.MorphePopupSurface
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.components.MorpheTooltip
 import app.morphe.gui.ui.components.SlimSearchField
@@ -75,9 +88,8 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.components.DisclosureEnter
 import app.morphe.gui.ui.screens.home.components.DisclosureExit
 import app.morphe.gui.ui.screens.patches.BundleContents
-import app.morphe.gui.ui.theme.MorpheMotion
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
-import app.morphe.gui.ui.theme.cardFill
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.util.LocalPatchSourceHeader
@@ -85,13 +97,24 @@ import app.morphe.gui.util.rememberAppIcon
 import app.morphe.morphe_desktop.generated.resources.*
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 private const val APP_COLUMN_WEIGHT = 1.1f
 private const val VERSIONS_COLUMN_WEIGHT = 1.7f
 private const val UNIVERSAL_KEY = "universal"
-private const val CELL_BORDER_ALPHA = 0.5f
+private val ConnectedGap = 2.dp
+private val ConnectedInnerRadius = 4.dp
+private val OuterHorizontalInset = 16.dp
+private val AppsPopupWidth = 300.dp
+private val AppsPopupInset = 4.dp
+private val AppsPopupGap = 8.dp
+private val AppsListMaxHeight = 240.dp
+private val AppsRowHeight = 38.dp
+private val AppsRowGap = 10.dp
+private val AppsRowInset = 8.dp
 private val RecommendedColumnWidth = 120.dp
 private val PatchesColumnWidth = 84.dp
 private val CellGap = 16.dp
@@ -115,7 +138,7 @@ private val PatchSearchMaxWidth = 320.dp
 private val OptionPadding = 8.dp
 private val HairlineWidth = 1.dp
 
-private data class AppRowModel(
+internal data class AppRowModel(
     val key: String,
     val app: SupportedApp?,
     val patches: List<PatchMetadata>,
@@ -128,56 +151,504 @@ private data class AppRowModel(
 )
 
 @Composable
+internal fun BundleAppsControls(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    rows: List<AppRowModel>,
+    totalUniquePatches: Int,
+    selectedKey: String?,
+    universalLabel: String,
+    onSelectApp: (String?) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        SlimSearchField(
+            value = query,
+            onValueChange = onQueryChange,
+            placeholder = stringResource(Res.string.versions_search_apps_and_patches),
+            maxWidth = PatchSearchMaxWidth,
+        )
+        if (rows.size > 1) {
+            AppFilterDropdown(
+                rows = rows,
+                totalUniquePatches = totalUniquePatches,
+                selectedKey = selectedKey,
+                universalLabel = universalLabel,
+                onSelect = onSelectApp,
+            )
+        }
+    }
+}
+
+@Composable
 internal fun BundleAppsTable(
     contents: BundleContents,
     base: BundleContents?,
     baseTag: String?,
+    scrollable: Boolean = false,
+    externalQuery: String? = null,
+    externalSelectedAppKey: String? = null,
+    showControls: Boolean = true,
+    animationKey: Any? = null,
     modifier: Modifier = Modifier,
 ) {
     val rows = remember(contents, base) { buildRows(contents, base) }
+    val reducedMotion = LocalReducedMotion.current
+    var entranceDone by remember(animationKey) { mutableStateOf(animationKey == null || reducedMotion) }
+    LaunchedEffect(animationKey, reducedMotion) {
+        if (animationKey != null && !reducedMotion) {
+            delay(550.milliseconds)
+            entranceDone = true
+        }
+    }
     var expanded by remember { mutableStateOf(emptySet<String>()) }
-    var query by remember { mutableStateOf("") }
+    var internalQuery by remember { mutableStateOf("") }
+    var internalSelectedAppKey by remember(contents) { mutableStateOf<String?>(null) }
+
+    val query = externalQuery ?: internalQuery
+    val rawSelectedKey = if (showControls) internalSelectedAppKey else externalSelectedAppKey
+    val activeAppKey = rawSelectedKey?.takeIf { key -> rows.any { it.key == key } }
     val needle = query.trim()
-    val matches = remember(rows, needle) { rows.associate { it.key to matchOf(it, needle) } }
-    val shownRows = rows.filter { matches[it.key] != RowMatch.NONE }
-    val divider = MaterialTheme.colorScheme.outlineVariant
+
+    val shownRows = remember(rows, activeAppKey, needle) {
+        if (activeAppKey != null) {
+            rows.filter { it.key == activeAppKey }
+        } else {
+            rows.filter { matchOf(it, needle) != RowMatch.NONE }
+        }
+    }
+    val matches = remember(rows, needle, activeAppKey) {
+        rows.associate { row ->
+            row.key to if (activeAppKey != null) {
+                if (needle.isNotEmpty()) RowMatch.PATCH else RowMatch.ALL
+            } else {
+                matchOf(row, needle)
+            }
+        }
+    }
+    val universalLabel = stringResource(Res.string.versions_universal)
+    val outerInsetModifier = if (scrollable) Modifier.padding(horizontal = OuterHorizontalInset) else Modifier
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(PanelGap)) {
-        SlimSearchField(
-            value = query,
-            onValueChange = { query = it },
-            placeholder = stringResource(Res.string.versions_search_apps_and_patches),
-            maxWidth = PatchSearchMaxWidth,
-        )
+        if (showControls) {
+            BundleAppsControls(
+                query = internalQuery,
+                onQueryChange = { internalQuery = it },
+                rows = rows,
+                totalUniquePatches = contents.patches.size,
+                selectedKey = activeAppKey,
+                universalLabel = universalLabel,
+                onSelectApp = { key ->
+                    internalSelectedAppKey = key
+                    if (key != null) {
+                        expanded = expanded + key
+                    }
+                },
+                modifier = outerInsetModifier,
+            )
+        }
         if (shownRows.isEmpty()) {
             Text(
                 text = stringResource(Res.string.no_matches),
                 style = MorpheTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = outerInsetModifier,
             )
             return@Column
         }
-        MorphePanel(modifier = Modifier.fillMaxWidth(), color = cardFill) {
-            Column {
+        if (scrollable) {
+            val listState = rememberLazyListState()
+            Column(Modifier.weight(1f).fillMaxWidth()) {
+                HeaderRow(modifier = outerInsetModifier)
+                Box(Modifier.weight(1f).fillMaxWidth()) {
+                    LazyColumn(
+                        state = listState,
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(
+                            start = OuterHorizontalInset,
+                            end = OuterHorizontalInset,
+                            bottom = OuterHorizontalInset,
+                        ),
+                        verticalArrangement = Arrangement.spacedBy(ConnectedGap),
+                    ) {
+                        lazyListItemsIndexed(shownRows, key = { _, row -> row.key }) { index, row ->
+                            val cardShape = connectedCardShape(index = index, total = shownRows.size)
+                            val byPatch = matches[row.key] == RowMatch.PATCH
+                            val isOpen = row.key in expanded || byPatch || row.key == activeAppKey
+                            ConnectedAppCard(
+                                row = row,
+                                shape = cardShape,
+                                isOpen = isOpen,
+                                baseTag = baseTag,
+                                patchQuery = if (activeAppKey != null || byPatch) needle else "",
+                                onToggle = { expanded = if (row.key in expanded) expanded - row.key else expanded + row.key },
+                                index = index,
+                                animationKey = animationKey,
+                                shouldAnimate = !entranceDone,
+                            )
+                        }
+                    }
+                    VerticalScrollbar(
+                        modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
+                        adapter = rememberScrollbarAdapter(listState),
+                        style = MorpheScrollbarStyle(),
+                    )
+                }
+            }
+        } else {
+            Column(Modifier.fillMaxWidth()) {
                 HeaderRow()
-                shownRows.forEach { row ->
-                    key(row.key) {
-                        Box(Modifier.fillMaxWidth().height(HairlineWidth).background(divider))
-                        val byPatch = matches[row.key] == RowMatch.PATCH
-                        val isOpen = row.key in expanded || byPatch
-                        AppRow(
-                            row = row,
-                            expanded = isOpen,
-                            baseTag = baseTag,
-                            onToggle = { expanded = if (row.key in expanded) expanded - row.key else expanded + row.key },
-                        )
-                        AnimatedVisibility(visible = isOpen, enter = DisclosureEnter, exit = DisclosureExit) {
-                            PatchPanel(row = row, baseTag = baseTag, initialQuery = if (byPatch) needle else "")
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(ConnectedGap),
+                ) {
+                    shownRows.forEachIndexed { index, row ->
+                        key(row.key) {
+                            val cardShape = connectedCardShape(index = index, total = shownRows.size)
+                            val byPatch = matches[row.key] == RowMatch.PATCH
+                            val isOpen = row.key in expanded || byPatch || row.key == activeAppKey
+                            ConnectedAppCard(
+                                row = row,
+                                shape = cardShape,
+                                isOpen = isOpen,
+                                baseTag = baseTag,
+                                patchQuery = if (activeAppKey != null || byPatch) needle else "",
+                                onToggle = { expanded = if (row.key in expanded) expanded - row.key else expanded + row.key },
+                                index = index,
+                                animationKey = animationKey,
+                                shouldAnimate = !entranceDone,
+                            )
                         }
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun connectedCardShape(index: Int, total: Int): RoundedCornerShape {
+    if (MorpheTheme.corners.isSharp) return RoundedCornerShape(0.dp)
+    val outer = MorpheTheme.shapes.largeDp
+    val inner = ConnectedInnerRadius
+    val top = if (index == 0) outer else inner
+    val bottom = if (index == total - 1) outer else inner
+    return RoundedCornerShape(topStart = top, topEnd = top, bottomEnd = bottom, bottomStart = bottom)
+}
+
+@Composable
+private fun ConnectedAppCard(
+    row: AppRowModel,
+    shape: RoundedCornerShape,
+    isOpen: Boolean,
+    baseTag: String?,
+    patchQuery: String,
+    onToggle: () -> Unit,
+    index: Int = 0,
+    animationKey: Any? = null,
+    shouldAnimate: Boolean = false,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val borderColor = if (isOpen) scheme.outlineVariant else scheme.outlineVariant.copy(alpha = 0.6f)
+    val enterProgress = remember(animationKey, row.key) { Animatable(if (shouldAnimate) 0f else 1f) }
+    LaunchedEffect(animationKey, row.key) {
+        if (shouldAnimate) {
+            delay((index.coerceAtMost(10) * 28).milliseconds)
+            enterProgress.animateTo(1f, tween(durationMillis = 220))
+        }
+    }
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .graphicsLayer {
+                alpha = enterProgress.value
+                translationY = (1f - enterProgress.value) * 14f
+            }
+            .clip(shape)
+            .background(scheme.surfaceContainer)
+            .outlineBorder(borderColor, shape),
+    ) {
+        AppRow(
+            row = row,
+            expanded = isOpen,
+            baseTag = baseTag,
+            onToggle = onToggle,
+        )
+        AnimatedVisibility(visible = isOpen, enter = DisclosureEnter, exit = DisclosureExit) {
+            PatchPanel(
+                row = row,
+                baseTag = baseTag,
+                query = patchQuery,
+            )
+        }
+    }
+}
+
+@Composable
+private fun AppFilterDropdown(
+    rows: List<AppRowModel>,
+    totalUniquePatches: Int,
+    selectedKey: String?,
+    universalLabel: String,
+    onSelect: (String?) -> Unit,
+) {
+    var open by remember { mutableStateOf(false) }
+    var anchorHeight by remember { mutableStateOf(0) }
+    val allLabel = stringResource(Res.string.patch_selection_mode_all)
+    val selectedRow = rows.firstOrNull { it.key == selectedKey }
+    val selectedName = selectedRow?.let { it.app?.displayName ?: universalLabel } ?: allLabel
+    val scheme = MaterialTheme.colorScheme
+    val shape = if (MorpheTheme.corners.isSharp) RoundedCornerShape(0.dp) else MorpheTheme.shapes.small
+    val hover = remember { MutableInteractionSource() }
+    val hovered by hover.collectIsHoveredAsState()
+
+    Box(Modifier.onSizeChanged { anchorHeight = it.height }) {
+        Row(
+            modifier = Modifier
+                .width(AppsPopupWidth)
+                .height(MorpheTheme.dimens.controlHeight)
+                .clip(shape)
+                .background(
+                    if (hovered || open) scheme.surfaceContainerHigh else scheme.surfaceContainer
+                )
+                .outlineBorder(
+                    if (open || selectedKey != null) MorpheTheme.colors.primary.copy(alpha = 0.5f) else scheme.outlineVariant,
+                    shape,
+                )
+                .hoverable(hover)
+                .handCursor()
+                .clickable(interactionSource = hover, indication = null, role = Role.Button) { open = !open }
+                .padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            when {
+                selectedRow?.app != null -> MorpheAppAvatar(
+                    name = selectedRow.app.displayName,
+                    size = MorpheAvatarSize.SMALL,
+                    accentColor = appAccentColor(selectedRow.app.appIconColor),
+                    icon = rememberAppIcon(emptyList(), selectedRow.app.packageName),
+                )
+                selectedRow != null -> Icon(
+                    imageVector = MorpheIcons.Public,
+                    contentDescription = null,
+                    tint = MorpheTheme.colors.primary,
+                    modifier = Modifier.size(16.dp),
+                )
+                else -> Icon(
+                    imageVector = MorpheIcons.Apps,
+                    contentDescription = null,
+                    tint = scheme.onSurfaceVariant,
+                    modifier = Modifier.size(16.dp),
+                )
+            }
+            Text(
+                text = selectedName,
+                style = MorpheTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
+                color = if (selectedKey != null) MorpheTheme.colors.primary else scheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            Icon(
+                imageVector = if (open) MorpheIcons.ArrowDropUp else MorpheIcons.KeyboardArrowDown,
+                contentDescription = null,
+                tint = scheme.onSurfaceVariant,
+                modifier = Modifier.size(18.dp),
+            )
+        }
+        if (open) {
+            MorphePopupSurface(
+                onDismiss = { open = false },
+                offsetY = anchorHeight,
+                alignEnd = true,
+                width = AppsPopupWidth,
+                scrollable = false,
+            ) {
+                AppFilterPopupContent(
+                    rows = rows,
+                    totalUniquePatches = totalUniquePatches,
+                    selectedKey = selectedKey,
+                    allLabel = allLabel,
+                    universalLabel = universalLabel,
+                    onSelect = { key ->
+                        onSelect(key)
+                        open = false
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun AppFilterPopupContent(
+    rows: List<AppRowModel>,
+    totalUniquePatches: Int,
+    selectedKey: String?,
+    allLabel: String,
+    universalLabel: String,
+    onSelect: (String?) -> Unit,
+) {
+    var query by remember { mutableStateOf("") }
+    val appRows = remember(rows) { rows.filter { it.app != null } }
+    val shown = remember(rows, query, universalLabel) {
+        val needle = query.trim()
+        if (needle.isEmpty()) rows
+        else rows.filter { row ->
+            val displayName = row.app?.displayName ?: universalLabel
+            val packageName = row.app?.packageName.orEmpty()
+            displayName.contains(needle, ignoreCase = true) || packageName.contains(needle, ignoreCase = true)
+        }
+    }
+    val listState = rememberLazyListState()
+    val scrollbar = MorpheScrollbarStyle()
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val metaStyle = MorpheTheme.typography.bodySmall.copy(fontSize = 12.sp)
+    val scrolls by remember { derivedStateOf { listState.canScrollForward || listState.canScrollBackward } }
+    val rowPadding = PaddingValues(start = AppsRowInset, end = AppsRowInset + if (scrolls) scrollbar.thickness + AppsPopupGap else 0.dp)
+
+    Column(
+        modifier = Modifier.padding(AppsPopupInset),
+        verticalArrangement = Arrangement.spacedBy(AppsPopupGap),
+    ) {
+        SlimSearchField(
+            value = query,
+            onValueChange = { query = it },
+            placeholder = stringResource(Res.string.source_card_search_apps, appRows.size),
+        )
+        Row(Modifier.fillMaxWidth().padding(rowPadding), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(pluralStringResource(Res.plurals.versions_app_count, appRows.size, appRows.size), style = metaStyle, color = muted)
+            Text(stringResource(Res.string.source_card_patches), style = metaStyle, color = muted)
+        }
+        if (shown.isEmpty()) {
+            Text(stringResource(Res.string.no_matches), style = MorpheTheme.typography.bodySmall, color = muted, modifier = Modifier.padding(rowPadding))
+        } else {
+            Box(Modifier.fillMaxWidth().heightIn(max = AppsListMaxHeight)) {
+                LazyColumn(
+                    state = listState,
+                    contentPadding = rowPadding,
+                ) {
+                    if (query.isBlank()) {
+                        item(key = "__all__") {
+                            AppFilterOptionRow(
+                                label = allLabel,
+                                patchCount = totalUniquePatches,
+                                selected = selectedKey == null,
+                                app = null,
+                                isUniversal = false,
+                                onClick = { onSelect(null) },
+                            )
+                        }
+                    }
+                    lazyListItems(shown, key = { it.key }) { (val key, val app, val patches) ->
+                        AppFilterOptionRow(
+                            label = app?.displayName ?: universalLabel,
+                            subtitle = app?.packageName,
+                            patchCount = patches.size,
+                            selected = selectedKey == key,
+                            app = app,
+                            isUniversal = app == null,
+                            onClick = { onSelect(key) },
+                        )
+                    }
+                }
+                if (scrolls) {
+                    VerticalScrollbar(
+                        modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
+                        adapter = rememberScrollbarAdapter(listState),
+                        style = scrollbar,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AppFilterOptionRow(
+    label: String,
+    patchCount: Int,
+    selected: Boolean,
+    app: SupportedApp?,
+    isUniversal: Boolean,
+    onClick: () -> Unit,
+    subtitle: String? = null,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val muted = scheme.onSurfaceVariant
+    val metaStyle = MorpheTheme.typography.bodySmall.copy(fontSize = 12.sp)
+    val hover = remember { MutableInteractionSource() }
+    val hovered by hover.collectIsHoveredAsState()
+    val shape = if (MorpheTheme.corners.isSharp) RoundedCornerShape(0.dp) else MorpheTheme.shapes.small
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(AppsRowHeight)
+            .clip(shape)
+            .background(
+                when {
+                    selected -> MorpheTheme.colors.primary.copy(alpha = 0.14f)
+                    hovered -> scheme.onSurface.copy(alpha = MorpheTheme.alphas.hover)
+                    else -> Color.Transparent
+                }
+            )
+            .hoverable(hover)
+            .handCursor()
+            .clickable(interactionSource = hover, indication = null, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AppsRowGap),
+    ) {
+        when {
+            app != null -> MorpheAppAvatar(
+                name = app.displayName,
+                size = MorpheAvatarSize.SMALL,
+                accentColor = appAccentColor(app.appIconColor),
+                icon = rememberAppIcon(emptyList(), app.packageName),
+            )
+            isUniversal -> MorpheAppAvatar(
+                name = label,
+                size = MorpheAvatarSize.SMALL,
+                vectorIcon = MorpheIcons.Public,
+                accentColor = muted,
+            )
+            else -> MorpheAppAvatar(
+                name = label,
+                size = MorpheAvatarSize.SMALL,
+                vectorIcon = MorpheIcons.Apps,
+                accentColor = MorpheTheme.colors.primary,
+            )
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = label,
+                style = MorpheTheme.typography.bodySmall.copy(
+                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                ),
+                color = if (selected) MorpheTheme.colors.primary else scheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (!subtitle.isNullOrBlank()) {
+                Text(
+                    text = subtitle,
+                    style = MorpheTheme.typography.codeExtraSmall.copy(fontSize = 10.sp),
+                    color = muted,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        Text(
+            text = patchCount.toString(),
+            style = metaStyle,
+            color = if (selected) MorpheTheme.colors.primary else muted,
+        )
     }
 }
 
@@ -199,11 +670,11 @@ private fun PatchMetadata.matches(needle: String) =
     name.contains(needle, ignoreCase = true) || description.contains(needle, ignoreCase = true)
 
 @Composable
-private fun HeaderRow() {
+private fun HeaderRow(modifier: Modifier = Modifier) {
     val style = MorpheTheme.typography.labelSmall
     val color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText)
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = RowPaddingHorizontal, vertical = HeaderPaddingVertical),
+        modifier = modifier.fillMaxWidth().padding(horizontal = RowPaddingHorizontal, vertical = HeaderPaddingVertical),
         horizontalArrangement = Arrangement.spacedBy(CellGap),
     ) {
         Text(stringResource(Res.string.versions_column_app), style = style, color = color, modifier = Modifier.weight(APP_COLUMN_WEIGHT))
@@ -240,7 +711,13 @@ private fun AppRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(if (hovered || expanded) scheme.onSurface.copy(alpha = alphas.hover) else Color.Transparent)
+            .background(
+                when {
+                    expanded -> scheme.surfaceContainerHigh
+                    hovered -> scheme.onSurface.copy(alpha = alphas.hover)
+                    else -> Color.Transparent
+                }
+            )
             .hoverable(hover)
             .handCursor()
             .clickable(interactionSource = hover, indication = null, role = Role.Button, onClick = onToggle)
@@ -377,8 +854,7 @@ private fun AppRow(
 }
 
 @Composable
-private fun PatchPanel(row: AppRowModel, baseTag: String?, initialQuery: String) {
-    var query by remember(row.key, initialQuery) { mutableStateOf(initialQuery) }
+private fun PatchPanel(row: AppRowModel, baseTag: String?, query: String) {
     val shown = remember(row, query) {
         val needle = query.trim()
         (row.patches + row.removed)
@@ -387,49 +863,91 @@ private fun PatchPanel(row: AppRowModel, baseTag: String?, initialQuery: String)
     }
     val gridState = rememberLazyStaggeredGridState()
     val scrollbar = MorpheScrollbarStyle()
+    val scheme = MaterialTheme.colorScheme
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = MorpheTheme.alphas.hover))
-            .padding(start = PanelIndent, end = RowPaddingHorizontal, bottom = RowPaddingVertical),
-        verticalArrangement = Arrangement.spacedBy(PanelGap),
+            .background(scheme.surfaceContainerLow.copy(alpha = 0.65f)),
     ) {
-        SlimSearchField(
-            value = query,
-            onValueChange = { query = it },
-            placeholder = stringResource(Res.string.versions_search_patches, row.patches.size),
-            maxWidth = PatchSearchMaxWidth,
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(HairlineWidth)
+                .background(scheme.outlineVariant.copy(alpha = 0.5f))
         )
-        if (shown.isEmpty()) {
-            Text(
-                text = stringResource(Res.string.no_matches),
-                style = MorpheTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        } else {
-            Box(Modifier.fillMaxWidth().heightIn(max = PatchListMaxHeight)) {
-                LazyVerticalStaggeredGrid(
-                    columns = StaggeredGridCells.Adaptive(PatchCellMinWidth),
-                    state = gridState,
-                    horizontalArrangement = Arrangement.spacedBy(PatchColumnGap),
-                    verticalItemSpacing = PatchRowGap,
-                    contentPadding = PaddingValues(end = scrollbar.thickness + PatchColumnGap, bottom = PatchListBottomClearance),
-                ) {
-                    items(shown, key = { patch -> patchKey(patch, row) }) { patch ->
-                        PatchCell(
-                            patch = patch,
-                            isAdded = patch.name in row.added,
-                            isRemoved = patch in row.removed,
-                            baseTag = baseTag,
-                        )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = PanelIndent, end = RowPaddingHorizontal, top = PanelGap, bottom = RowPaddingVertical),
+            verticalArrangement = Arrangement.spacedBy(PanelGap),
+        ) {
+            if (shown.isEmpty()) {
+                Text(
+                    text = stringResource(Res.string.no_matches),
+                    style = MorpheTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val columns = ((maxWidth + PatchColumnGap) / (PatchCellMinWidth + PatchColumnGap))
+                        .toInt()
+                        .coerceAtLeast(1)
+                    val rowCount = (shown.size + columns - 1) / columns
+                    val fitsWithoutScroll = rowCount <= 2
+
+                    if (fitsWithoutScroll) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(PatchRowGap),
+                        ) {
+                            shown.chunked(columns).forEach { rowPatches ->
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(PatchColumnGap),
+                                ) {
+                                    rowPatches.forEach { patch ->
+                                        Box(Modifier.weight(1f)) {
+                                            PatchCell(
+                                                patch = patch,
+                                                isAdded = patch.name in row.added,
+                                                isRemoved = patch in row.removed,
+                                                baseTag = baseTag,
+                                            )
+                                        }
+                                    }
+                                    repeat(columns - rowPatches.size) {
+                                        Box(Modifier.weight(1f))
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        Box(Modifier.fillMaxWidth().heightIn(max = PatchListMaxHeight)) {
+                            LazyVerticalStaggeredGrid(
+                                columns = StaggeredGridCells.Adaptive(PatchCellMinWidth),
+                                state = gridState,
+                                horizontalArrangement = Arrangement.spacedBy(PatchColumnGap),
+                                verticalItemSpacing = PatchRowGap,
+                                contentPadding = PaddingValues(end = scrollbar.thickness + PatchColumnGap, bottom = PatchListBottomClearance),
+                            ) {
+                                items(shown, key = { patch -> patchKey(patch, row) }) { patch ->
+                                    PatchCell(
+                                        patch = patch,
+                                        isAdded = patch.name in row.added,
+                                        isRemoved = patch in row.removed,
+                                        baseTag = baseTag,
+                                    )
+                                }
+                            }
+                            VerticalScrollbar(
+                                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
+                                adapter = remember(gridState) { LazyStaggeredGridScrollbarAdapter(gridState) },
+                                style = scrollbar,
+                            )
+                        }
                     }
                 }
-                VerticalScrollbar(
-                    modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                    adapter = remember(gridState) { LazyStaggeredGridScrollbarAdapter(gridState) },
-                    style = scrollbar,
-                )
             }
         }
     }
@@ -442,32 +960,27 @@ private fun PatchCell(
     isRemoved: Boolean,
     baseTag: String?,
 ) {
+    val bodySmall = MorpheTheme.typography.bodySmall
+    val labelSmall = MorpheTheme.typography.labelSmall
     val scheme = MaterialTheme.colorScheme
-    (val bodySmall, val labelSmall) = MorpheTheme.typography
     val hasOptions = patch.options.isNotEmpty()
-    var showOptions by remember(patch.name) { mutableStateOf(false) }
-    val hover = remember { MutableInteractionSource() }
-    val hovered by hover.collectIsHoveredAsState()
-    val shape = MorpheTheme.shapes.small
-    val highlighted = hasOptions && (hovered || showOptions)
-    val border by animateColorAsState(
-        if (highlighted) scheme.outlineVariant else scheme.outlineVariant.copy(alpha = CELL_BORDER_ALPHA),
-        animationSpec = MorpheMotion.fastTween(),
-    )
+    var showOptions by remember { mutableStateOf(false) }
+    val cellShape = if (MorpheTheme.corners.isSharp) RoundedCornerShape(0.dp) else MorpheTheme.shapes.small
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(if (highlighted) MorpheTheme.colors.primary.copy(alpha = MorpheTheme.alphas.hover) else Color.Transparent)
-            .outlineBorder(border, shape)
+            .clip(cellShape)
+            .background(scheme.surfaceContainer)
+            .outlineBorder(scheme.outlineVariant.copy(alpha = 0.45f), cellShape)
             .then(
                 if (hasOptions) {
                     Modifier
-                        .hoverable(hover)
                         .handCursor()
-                        .clickable(interactionSource = hover, indication = null, role = Role.Button) { showOptions = !showOptions }
-                } else Modifier
+                        .clickable(role = Role.Button) { showOptions = !showOptions }
+                } else {
+                    Modifier
+                }
             )
             .padding(PatchCellPadding),
         verticalArrangement = Arrangement.spacedBy(PatchCellGap),
@@ -531,7 +1044,7 @@ private fun PatchCell(
                         Column(
                             Modifier
                                 .fillMaxWidth()
-                                .clip(MorpheTheme.shapes.small)
+                                .clip(cellShape)
                                 .background(scheme.onSurface.copy(alpha = MorpheTheme.alphas.hover))
                                 .padding(OptionPadding)
                         ) {
@@ -610,7 +1123,7 @@ internal fun computeStaggeredScrollMetrics(
 
     if (visible.size == totalCount) {
         val top = visible.minOf { it.top }
-        val bottom = visible.maxOf { (val itemTop = top, val height) -> itemTop + height }
+        val bottom = visible.maxOf { (val top, val height) -> top + height }
         val scrolled = if (!canScrollBackward) 0.0 else (beforePadding - top).coerceAtLeast(0).toDouble()
         val total = (bottom - top + padding).coerceAtLeast(0).toDouble()
         return StaggeredScrollMetrics(scrollOffset = scrolled, contentSize = total, averageLineStep = lineStep)
@@ -702,7 +1215,7 @@ private class LazyStaggeredGridScrollbarAdapter(
     }
 }
 
-private fun buildRows(contents: BundleContents, base: BundleContents?): List<AppRowModel> {
+internal fun buildRows(contents: BundleContents, base: BundleContents?): List<AppRowModel> {
     fun patchesFor(source: BundleContents, packageName: String?) =
         if (packageName == null) source.patches.filter { it.isUniversal }
         else source.patches.filter { patch -> patch.compatiblePackages.any { it.name == packageName } }
