@@ -41,6 +41,8 @@ import app.morphe.gui.ui.components.MorpheButton
 import app.morphe.gui.ui.components.MorpheButtonSize
 import app.morphe.gui.ui.components.MorpheButtonVariant
 import app.morphe.gui.ui.components.MorpheChoiceChip
+import app.morphe.gui.ui.components.MorpheDropdown
+import app.morphe.gui.ui.components.MorpheDropdownItem
 import app.morphe.gui.ui.components.MorphePanel
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.components.SlimSearchField
@@ -56,8 +58,6 @@ import app.morphe.gui.ui.theme.panelFill
 import app.morphe.gui.util.AppIconSource
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.rememberAppIcon
-import app.morphe.gui.ui.components.MorpheDropdown
-import app.morphe.gui.ui.components.MorpheDropdownItem
 import app.morphe.morphe_desktop.generated.resources.*
 import java.io.File
 import kotlinx.coroutines.launch

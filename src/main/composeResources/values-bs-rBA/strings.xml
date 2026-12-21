@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Verzija zakrpa</string>
     <string name="settings_file_name_token_package">Naziv paketa</string>
     <string name="settings_file_name_token_arch">Zadržane arhitekture</string>
+    <string name="settings_file_name_token_version_code">Kod verzije</string>
     <string name="settings_file_name_token_date">Datum zakrpe</string>
+    <string name="settings_file_name_token_time">Vrijeme zakrpljivanja</string>
     <string name="settings_after_install_subtitle">Zahtijeva povezan uređaj</string>
     <string name="settings_signing_subtitle">Keystore koji se koristi za potpisivanje zakrpljenih APK-ova</string>
     <string name="settings_signing_keystore_title">Keystore</string>

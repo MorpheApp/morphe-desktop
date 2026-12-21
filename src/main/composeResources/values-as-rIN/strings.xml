@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">পেচসমূহৰ সংস্কৰণ</string>
     <string name="settings_file_name_token_package">পেকেজৰ নাম</string>
     <string name="settings_file_name_token_arch">ৰখা আৰ্কিটেকচাৰসমূহ</string>
+    <string name="settings_file_name_token_version_code">সংস্কৰণ ক’ড</string>
     <string name="settings_file_name_token_date">পেচ তাৰিখ</string>
+    <string name="settings_file_name_token_time">প্যাচ সময়</string>
     <string name="settings_after_install_subtitle">এটা সংযোগিত ডিভাইচৰ প্ৰয়োজন</string>
     <string name="settings_signing_subtitle">পেচ কৰা APKসমূহ স্বাক্ষৰ কৰিবলৈ ব্যৱহৃত কিষ্টষ্টৰ</string>
     <string name="settings_signing_keystore_title">কিষ্টষ্টৰ</string>

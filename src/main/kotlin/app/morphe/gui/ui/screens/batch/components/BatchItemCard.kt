@@ -41,7 +41,7 @@ import app.morphe.gui.ui.components.MorpheButton
 import app.morphe.gui.ui.components.MorpheButtonSize
 import app.morphe.gui.ui.components.MorpheButtonVariant
 import app.morphe.gui.ui.components.MorphePanel
-import app.morphe.gui.ui.components.parseHexColor
+import app.morphe.gui.ui.components.appAccentColor
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.patching.components.PatchingReportButton
 import app.morphe.gui.ui.theme.MorpheTheme
@@ -78,7 +78,7 @@ internal fun BatchItemCard(
     modifier: Modifier = Modifier,
 ) {
     val isExcluded = item.state == BatchItemState.EXCLUDED
-    val accentColor = parseHexColor(item.appIconColorHex, MorpheTheme.colors.primary)
+    val accentColor = appAccentColor(item.appIconColorHex)
     val iconSources = remember(
         item.outputApkPath,
         item.source?.file?.path,

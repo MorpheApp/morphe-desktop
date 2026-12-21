@@ -9,18 +9,18 @@ import app.morphe.engine.PlatformDetector
 import app.morphe.engine.util.Logger
 import app.morphe.gui.data.model.NotificationPreferences
 import app.morphe.morphe_desktop.generated.resources.*
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
-import kotlin.time.Duration.Companion.seconds
-import org.jetbrains.compose.resources.getString
 import java.awt.SystemTray
 import java.awt.Toolkit
 import java.awt.TrayIcon
 import java.awt.Window
 import java.lang.ref.WeakReference
 import java.util.concurrent.TimeUnit
+import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.getString
 
 /**
  * Sends system notifications for work that finishes while Morphe isn't the focused window, as

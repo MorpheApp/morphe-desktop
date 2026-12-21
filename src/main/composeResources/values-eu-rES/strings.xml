@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Patchak bertsioa</string>
     <string name="settings_file_name_token_package">Pakete-izena</string>
     <string name="settings_file_name_token_arch">Mantentutako arkitekturaak</string>
+    <string name="settings_file_name_token_version_code">Bertsio kodea</string>
     <string name="settings_file_name_token_date">Patch-aren dataa</string>
+    <string name="settings_file_name_token_time">Patch orasuna</string>
     <string name="settings_after_install_subtitle">Gailu konektatua behar du</string>
     <string name="settings_signing_subtitle">Patchatutako APK-ak sinatzeko</string>
     <string name="settings_signing_keystore_title">Keystore</string>

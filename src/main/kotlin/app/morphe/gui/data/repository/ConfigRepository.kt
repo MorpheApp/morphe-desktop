@@ -14,14 +14,15 @@ import app.morphe.gui.batch.SavedBatchQueue
 import app.morphe.gui.data.model.AppConfig
 import app.morphe.gui.data.model.DEFAULT_PATCH_SOURCE
 import app.morphe.gui.data.model.FollowMode
+import app.morphe.gui.data.model.MorpheFill
 import app.morphe.gui.data.model.MotionPreference
 import app.morphe.gui.data.model.NotificationPreferences
-import app.morphe.gui.data.model.SourceVersionPref
 import app.morphe.gui.data.model.PatchSource
+import app.morphe.gui.data.model.SourceVersionPref
 import app.morphe.gui.data.model.UpdateChannelPreference
-import app.morphe.gui.data.model.MorpheFill
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeStyle
+import app.morphe.gui.ui.theme.backgrounds.RandomBackgroundInterval
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -44,6 +45,7 @@ open class ConfigRepository {
 
     private var cachedConfig: AppConfig? = null
     private val loadMutex = Mutex()
+    private val updateMutex = Mutex()
 
     /**
      * Load config from file, or return default if not exists.
@@ -171,9 +173,26 @@ open class ConfigRepository {
         saveConfig(current.copy(cardFills = updated))
     }
 
+    private suspend fun updateConfig(transform: (AppConfig) -> AppConfig) {
+        updateMutex.withLock {
+            val current = loadConfig()
+            val updated = transform(current)
+            if (updated != current) {
+                saveConfig(updated)
+            }
+        }
+    }
+
     suspend fun setBackgroundType(type: String) {
-        val current = loadConfig()
-        saveConfig(current.copy(backgroundType = type))
+        updateConfig { it.copy(backgroundType = type) }
+    }
+
+    suspend fun setRandomBackgroundInterval(interval: RandomBackgroundInterval) {
+        updateConfig { it.copy(randomBackgroundInterval = interval.name) }
+    }
+
+    suspend fun setLastRandomBackground(type: String) {
+        updateConfig { it.copy(lastRandomBackground = type) }
     }
 
     suspend fun setEnableParallax(enabled: Boolean) {

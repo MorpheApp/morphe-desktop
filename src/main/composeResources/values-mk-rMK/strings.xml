@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Верзија на закрпи</string>
     <string name="settings_file_name_token_package">Име на пакетот</string>
     <string name="settings_file_name_token_arch">Задржани архитектури</string>
+    <string name="settings_file_name_token_version_code">Код на верзија</string>
     <string name="settings_file_name_token_date">Датум на закрпување</string>
+    <string name="settings_file_name_token_time">Време на закрпа</string>
     <string name="settings_after_install_subtitle">Потребен е поврзан уред</string>
     <string name="settings_signing_subtitle">Keystore што се користи за потпишување на модифицираните APK-а</string>
     <string name="settings_signing_keystore_title">Складиште на клучови</string>

@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Korrigeringsversion</string>
     <string name="settings_file_name_token_package">Paketnamn</string>
     <string name="settings_file_name_token_arch">Behållna arkitekturer</string>
+    <string name="settings_file_name_token_version_code">Versionskod</string>
     <string name="settings_file_name_token_date">Patchdatum</string>
+    <string name="settings_file_name_token_time">Patchtid</string>
     <string name="settings_after_install_subtitle">Kräver en ansluten enhet</string>
     <string name="settings_signing_subtitle">Keystore som används för att signera patchade APK:er</string>
     <string name="settings_signing_keystore_title">Nyckellager</string>

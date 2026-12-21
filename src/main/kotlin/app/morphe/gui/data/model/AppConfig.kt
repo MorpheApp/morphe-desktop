@@ -10,6 +10,8 @@ import app.morphe.gui.batch.SavedBatchQueue
 import app.morphe.gui.helpers.DownloadHelperPrefs
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeStyle
+import app.morphe.gui.ui.theme.backgrounds.BackgroundType
+import app.morphe.gui.ui.theme.backgrounds.RandomBackgroundInterval
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonNames
@@ -55,6 +57,8 @@ data class AppConfig(
     val themeStyle: String = ThemeStyle.MORPHE.name,
     val backgroundType: String = "CIRCLES",
     val enableParallax: Boolean = true,
+    val randomBackgroundInterval: String = RandomBackgroundInterval.DEFAULT.name,
+    val lastRandomBackground: String? = null,
     val customAccentColorArgb: Int? = null,
     val lastCliVersion: String? = null,
     /** Legacy single-source version pin kept for config migration. */
@@ -119,6 +123,28 @@ data class AppConfig(
             ThemeStyle.valueOf(themeStyle)
         } catch (_: Exception) {
             ThemeStyle.MORPHE
+        }
+    }
+    fun getBackgroundType(): BackgroundType {
+        return try {
+            BackgroundType.valueOf(backgroundType)
+        } catch (_: Exception) {
+            BackgroundType.DEFAULT
+        }
+    }
+    fun getRandomBackgroundInterval(): RandomBackgroundInterval {
+        return try {
+            RandomBackgroundInterval.valueOf(randomBackgroundInterval)
+        } catch (_: Exception) {
+            RandomBackgroundInterval.DEFAULT
+        }
+    }
+    fun getLastRandomBackground(): BackgroundType? {
+        val raw = lastRandomBackground ?: return null
+        return try {
+            BackgroundType.valueOf(raw)
+        } catch (_: Exception) {
+            null
         }
     }
 }

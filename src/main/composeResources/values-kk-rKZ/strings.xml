@@ -831,7 +831,9 @@
     <string name="settings_file_name_token_patches">Патчтар нұсқасы</string>
     <string name="settings_file_name_token_package">Пакет атауы</string>
     <string name="settings_file_name_token_arch">Сақталған архитектуралар</string>
+    <string name="settings_file_name_token_version_code">Нұсқа коды</string>
     <string name="settings_file_name_token_date">Патч күні</string>
+    <string name="settings_file_name_token_time">Патч уақыты</string>
     <string name="settings_after_install_subtitle">Қосылған құрылғы қажет</string>
     <string name="settings_signing_subtitle">Патчталған APK-ларды қол қою үшін қолданылатын Keystore</string>
     <string name="settings_signing_keystore_title">Кілт қоймасы</string>

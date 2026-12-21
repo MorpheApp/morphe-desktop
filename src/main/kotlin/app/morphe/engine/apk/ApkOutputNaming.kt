@@ -8,6 +8,8 @@ package app.morphe.engine.apk
 import app.morphe.patcher.patch.PatchBundleManifest
 import java.io.File
 import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
 /** Output path and filename helpers for patched APKs. */
@@ -86,15 +88,18 @@ object ApkOutputNaming {
         PATCHES("{patches}"),
         PACKAGE("{package}"),
         ARCH("{arch}"),
+        VERSION_CODE("{apkVerCode}"),
         DATE("{date}"),
+        TIME("{time}");
     }
 
     const val DEFAULT_PATTERN = "{app}-{version}-patches-{patches}"
     const val EXTENSION = "apk"
 
-    private val tokenRegex = Regex("""\{[a-z]+}""")
+    private val tokenRegex = Regex("""\{[A-Za-z]+}""")
     private val fileNameUnsafeRegex = Regex("""[<>:"/\\|?*\x00-\x1F]+""")
     private val dateFormat = DateTimeFormatter.ISO_LOCAL_DATE
+    private val timeFormat = DateTimeFormatter.ofPattern("HH-mm-ss")
 
     /** The values a [Format.pattern] is filled with. Blank values drop out with the text before them. */
     data class Values(
@@ -104,7 +109,15 @@ object ApkOutputNaming {
         val packageName: String?,
         val architectures: Set<String>,
         val date: LocalDate = LocalDate.now(),
+        val time: LocalTime = LocalTime.now(),
+        val versionCode: Int? = null,
     )
+
+    /** Tokens in [pattern] that don't match a known [Token]. */
+    fun unknownTokens(pattern: String): List<String> =
+        tokenRegex.findAll(pattern).map { it.value }
+            .filter { token -> Token.entries.none { it.key == token } }
+            .toList()
 
     /**
      * Fills [pattern] with [values]. A token without a value takes the literal text before it along
@@ -148,7 +161,9 @@ object ApkOutputNaming {
         Token.PATCHES.key -> values.patches.orEmpty()
         Token.PACKAGE.key -> values.packageName.orEmpty()
         Token.ARCH.key -> values.architectures.sorted().joinToString("+")
+        Token.VERSION_CODE.key -> values.versionCode?.toString().orEmpty()
         Token.DATE.key -> values.date.format(dateFormat)
+        Token.TIME.key -> values.time.format(timeFormat)
         else -> null
     }
 
@@ -166,6 +181,8 @@ object ApkOutputNaming {
         appVersion: String? = null,
         format: Format = Format(),
         createOutputDir: Boolean = true,
+        inspectedFile: File = inputApk,
+        patchDateTime: LocalDateTime = LocalDateTime.now(),
     ): File {
         val appFolderName = (appDisplayName ?: inputApk.nameWithoutExtension)
             .replace(appFolderNameUnsafeRegex, "-")
@@ -174,14 +191,16 @@ object ApkOutputNaming {
             ?: File("").absoluteFile
         val outputDir = if (format.folderPerApp) File(base, appFolderName) else base
         if (createOutputDir) outputDir.mkdirs()
-        val inspected = ApkInspector.inspect(inputApk)
+        val sourceInspected = ApkInspector.inspect(inputApk)
+        val patchedInspected = if (inspectedFile == inputApk) sourceInspected else ApkInspector.inspect(inspectedFile)
         val version = sanitizeForFilename(
             appVersion?.takeIf { it.isUsableVersion() }
-                ?: inspected?.versionName?.takeIf { it.isNotBlank() }
+                ?: sourceInspected?.versionName?.takeIf { it.isNotBlank() }
+                ?: patchedInspected?.versionName?.takeIf { it.isNotBlank() }
                 ?: extractApkVersionFromFilename(inputApk.name)
                 ?: "patched"
         )
-        val patchesVersion = patchesFile?.let { PatchBundleManifest.of(it)?.version }
+        val patchesVersion = patchesFile?.let { runCatching { PatchBundleManifest.of(it)?.version }.getOrNull() }
             ?: patchesFile?.name?.let { extractPatchesVersion(it) }
         val name = fileName(
             pattern = format.pattern,
@@ -189,8 +208,11 @@ object ApkOutputNaming {
                 app = appFolderName,
                 version = version,
                 patches = patchesVersion,
-                packageName = inspected?.packageName,
-                architectures = format.architectures,
+                packageName = sourceInspected?.packageName ?: patchedInspected?.packageName,
+                architectures = format.architectures.ifEmpty { patchedInspected?.architectures.orEmpty() },
+                date = patchDateTime.toLocalDate(),
+                time = patchDateTime.toLocalTime(),
+                versionCode = patchedInspected?.versionCode,
             ),
         )
         return File(outputDir, "$name.$EXTENSION")

@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Toleo la viraka</string>
     <string name="settings_file_name_token_package">Jina la kifurushi</string>
     <string name="settings_file_name_token_arch">Usanifu uliowekwa</string>
+    <string name="settings_file_name_token_version_code">Kodi ya toleo</string>
     <string name="settings_file_name_token_date">Tarehe ya kiraka</string>
+    <string name="settings_file_name_token_time">Wakati wa rambo</string>
     <string name="settings_after_install_subtitle">Inahitaji kifaa kilichounganishwa</string>
     <string name="settings_signing_subtitle">Keystore inayotumika kusaini APK zilizorekebishwa</string>
     <string name="settings_signing_keystore_title">Hifadhi ya funguo</string>

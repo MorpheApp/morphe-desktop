@@ -43,7 +43,6 @@ import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.engine.model.SupportedApp
 import app.morphe.gui.helpers.ApkDownloadTarget
 import app.morphe.gui.ui.components.ApkDownloadChip
-import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.ui.components.FormFactorBadge
 import app.morphe.gui.ui.components.MorpheAppAvatar
 import app.morphe.gui.ui.components.MorpheAvatarSize
@@ -64,6 +63,7 @@ import app.morphe.gui.ui.screens.home.PatchedAppState
 import app.morphe.gui.ui.screens.home.RecallUpdateInfo
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineBorder
+import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.morphe_desktop.generated.resources.*
 import app.morphe.patcher.patch.FormFactor

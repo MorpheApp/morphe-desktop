@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Yamaqların versiyası</string>
     <string name="settings_file_name_token_package">Paket adı</string>
     <string name="settings_file_name_token_arch">Saxlanılan quruluşlar</string>
+    <string name="settings_file_name_token_version_code">Versiya kodu</string>
     <string name="settings_file_name_token_date">Yamaq tarixi</string>
+    <string name="settings_file_name_token_time">Yamaq vaxtı</string>
     <string name="settings_after_install_subtitle">Qoşulmuş cihaz tələb olunur</string>
     <string name="settings_signing_subtitle">Yamaqlanmış APK-ları imzalamaq üçün istifadə olunan Keystore</string>
     <string name="settings_signing_keystore_title">Açar ehtiyatı</string>

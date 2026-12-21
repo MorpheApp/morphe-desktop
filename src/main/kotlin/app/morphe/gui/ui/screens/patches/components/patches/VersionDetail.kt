@@ -37,6 +37,7 @@ import app.morphe.engine.model.Release
 import app.morphe.engine.model.patchAssetSize
 import app.morphe.engine.model.publishedMillis
 import app.morphe.engine.patches.PatchResolver.Channel
+import app.morphe.gui.ui.components.FormattedReleaseNotes
 import app.morphe.gui.ui.components.MorpheBadge
 import app.morphe.gui.ui.components.MorpheBadgeTone
 import app.morphe.gui.ui.components.MorpheBadgeVariant
@@ -50,7 +51,6 @@ import app.morphe.gui.ui.components.MorphePanel
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.components.MorpheSwitch
 import app.morphe.gui.ui.components.MorpheTooltip
-import app.morphe.gui.ui.components.FormattedReleaseNotes
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.components.humanSize
 import app.morphe.gui.ui.screens.home.components.relativeOrShortDate

@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">修補版本</string>
     <string name="settings_file_name_token_package">套件名稱</string>
     <string name="settings_file_name_token_arch">保留的架構</string>
+    <string name="settings_file_name_token_version_code">版本代碼</string>
     <string name="settings_file_name_token_date">修補日期</string>
+    <string name="settings_file_name_token_time">修補時間</string>
     <string name="settings_after_install_subtitle">需要連接裝置</string>
     <string name="settings_signing_subtitle">用來簽署已修補 APK 的金鑰儲存庫</string>
     <string name="settings_signing_keystore_title">金鑰庫</string>

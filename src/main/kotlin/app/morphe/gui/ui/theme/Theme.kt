@@ -152,6 +152,7 @@ data class MorpheAlphas(
 val LocalMorpheAlphas = compositionLocalOf { MorpheAlphas() }
 
 val LocalMorpheOutlines = compositionLocalOf { true }
+val LocalMorpheMonochrome = compositionLocalOf { false }
 
 /** Design system accessors for typography, colors, shapes, dimensions, alphas, and outlines. */
 object MorpheTheme {
@@ -189,6 +190,11 @@ object MorpheTheme {
         @Composable
         @ReadOnlyComposable
         get() = LocalMorpheOutlines.current
+
+    val isMonochrome: Boolean
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalMorpheMonochrome.current
 }
 
 /** Panel background fill color. */
@@ -504,6 +510,7 @@ fun MorpheTheme(
         LocalMorpheDimens provides MorpheDimens(),
         LocalMorpheAlphas provides MorpheAlphas(),
         LocalMorpheOutlines provides useOutlines,
+        LocalMorpheMonochrome provides (themeStyle == ThemeStyle.MONOCHROME),
         LocalMorpheTypography provides typography,
     ) {
         MaterialTheme(

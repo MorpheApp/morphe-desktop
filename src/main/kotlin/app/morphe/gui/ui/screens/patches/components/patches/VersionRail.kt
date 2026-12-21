@@ -76,9 +76,9 @@ import app.morphe.gui.ui.screens.home.components.humanSize
 import app.morphe.gui.ui.screens.home.components.relativeOrShortDate
 import app.morphe.gui.ui.screens.patches.PatchesUiState
 import app.morphe.gui.ui.theme.MorpheTheme
-import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.cardFill
 import app.morphe.gui.ui.theme.contrastingForeground
+import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 

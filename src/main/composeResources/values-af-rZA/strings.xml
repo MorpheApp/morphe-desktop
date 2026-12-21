@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Patches-weergawe</string>
     <string name="settings_file_name_token_package">Pakketnaam</string>
     <string name="settings_file_name_token_arch">Behoue argitekture</string>
+    <string name="settings_file_name_token_version_code">Weergawekode</string>
     <string name="settings_file_name_token_date">Patch-datum</string>
+    <string name="settings_file_name_token_time">Korreksie-tyd</string>
     <string name="settings_after_install_subtitle">Benodig 'n gekoppelde toestel</string>
     <string name="settings_signing_subtitle">Keystore wat gebruik word om gepatchte APK's te onderteken</string>
     <string name="settings_signing_keystore_title">Sleutelbewaar</string>

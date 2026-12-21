@@ -12,13 +12,13 @@ import app.morphe.engine.workspace.WorkspaceManager
 import app.morphe.patcher.currentPatcherVersion
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.loadPatchesFromJar
+import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.util.concurrent.ConcurrentHashMap
 
 /** Loads patches in parallel from multiple patch bundle files. */
 object MultiSourceLoader {

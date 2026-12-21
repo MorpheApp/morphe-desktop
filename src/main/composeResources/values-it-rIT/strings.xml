@@ -831,7 +831,9 @@
     <string name="settings_file_name_token_patches">Versione delle patch</string>
     <string name="settings_file_name_token_package">Nome pacchetto</string>
     <string name="settings_file_name_token_arch">Architetture mantenute</string>
+    <string name="settings_file_name_token_version_code">Codice versione</string>
     <string name="settings_file_name_token_date">Data della patch</string>
+    <string name="settings_file_name_token_time">Ora patch</string>
     <string name="settings_after_install_subtitle">Richiede un dispositivo connesso</string>
     <string name="settings_signing_subtitle">Keystore utilizzato per firmare gli APK patchati</string>
     <string name="settings_signing_keystore_title">Keystore</string>

@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Inguqulo yama-patch</string>
     <string name="settings_file_name_token_package">Igama লে-package</string>
     <string name="settings_file_name_token_arch">Izakhiwo ezigcinwe</string>
+    <string name="settings_file_name_token_version_code">Ikhodi yenguqulo</string>
     <string name="settings_file_name_token_date">Usuku lwe-patch</string>
+    <string name="settings_file_name_token_time">Isikhathi se-patch</string>
     <string name="settings_after_install_subtitle">Kudingeka idivayisi exhunywe</string>
     <string name="settings_signing_subtitle">I-Keystore esetshenziswe ukusayina ama-APK epatchiwe</string>
     <string name="settings_signing_keystore_title">I-Keystore</string>

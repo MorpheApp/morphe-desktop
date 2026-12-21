@@ -13,9 +13,9 @@ import app.morphe.patcher.patch.FormFactor
 import app.morphe.patcher.patch.InstallerType
 import app.morphe.patcher.patch.PatchAvailability
 import app.morphe.patcher.patch.SupportedAbi
+import java.io.File
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
-import java.io.File
 
 /** Metadata for a single patch from a patch bundle. */
 @Serializable

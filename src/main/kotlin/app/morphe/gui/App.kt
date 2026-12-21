@@ -5,12 +5,6 @@
 
 package app.morphe.gui
 
-import app.morphe.gui.ui.components.settings.SettingsSectionId
-import app.morphe.gui.ui.theme.LocalReducedMotion
-import app.morphe.gui.util.AppNotifier
-import app.morphe.gui.util.SystemMotion
-import app.morphe.gui.data.model.NotificationPreferences
-import app.morphe.gui.data.model.MotionPreference
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.window.WindowDraggableArea
@@ -35,6 +29,8 @@ import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.util.Logger
 import app.morphe.gui.batch.BatchPatchCoordinator
 import app.morphe.gui.data.model.MorpheFill
+import app.morphe.gui.data.model.MotionPreference
+import app.morphe.gui.data.model.NotificationPreferences
 import app.morphe.gui.data.repository.ActiveMode
 import app.morphe.gui.data.repository.ConfigRepository
 import app.morphe.gui.data.repository.PatchSourceManager
@@ -46,6 +42,7 @@ import app.morphe.gui.ui.components.LocalFrameWindowScope
 import app.morphe.gui.ui.components.LocalSettingsState
 import app.morphe.gui.ui.components.SettingsPage
 import app.morphe.gui.ui.components.rememberSettingsStateHolder
+import app.morphe.gui.ui.components.settings.SettingsSectionId
 import app.morphe.gui.ui.screens.batch.BatchPatcherScreen
 import app.morphe.gui.ui.screens.home.HomeScreen
 import app.morphe.gui.ui.screens.patches.PatchSelectionScreen
@@ -55,17 +52,22 @@ import app.morphe.gui.ui.screens.patching.PatchingSessionTracker
 import app.morphe.gui.ui.screens.patching.PatchingStatus
 import app.morphe.gui.ui.screens.result.ResultScreen
 import app.morphe.gui.ui.theme.Animations
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.LocalThemeState
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeState
 import app.morphe.gui.ui.theme.ThemeStyle
-import app.morphe.gui.ui.theme.screenScrim
 import app.morphe.gui.ui.theme.backgrounds.AnimatedBackground
 import app.morphe.gui.ui.theme.backgrounds.BackgroundType
 import app.morphe.gui.ui.theme.backgrounds.LocalParallaxState
+import app.morphe.gui.ui.theme.backgrounds.RandomBackground
+import app.morphe.gui.ui.theme.backgrounds.RandomBackgroundInterval
 import app.morphe.gui.ui.theme.backgrounds.rememberParallaxState
+import app.morphe.gui.ui.theme.screenScrim
+import app.morphe.gui.util.AppNotifier
 import app.morphe.gui.util.DeviceMonitor
+import app.morphe.gui.util.SystemMotion
 import app.morphe.gui.util.applyTitleBarTint
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
@@ -262,6 +264,8 @@ private fun appContent(
     var autoStartAdb by remember { mutableStateOf(false) }
     var isLoading by remember { mutableStateOf(true) }
     val backgroundTypeState = remember { mutableStateOf(BackgroundType.CIRCLES) }
+    val randomBackgroundIntervalState = remember { mutableStateOf(RandomBackgroundInterval.DEFAULT) }
+    var previousLaunchRandomBackground by remember { mutableStateOf<BackgroundType?>(null) }
     var cardFills by remember { mutableStateOf(emptyMap<String, MorpheFill>()) }
     var globalCardFill by remember { mutableStateOf<MorpheFill?>(null) }
     val sharpCornersState = remember { mutableStateOf(false) }
@@ -280,11 +284,9 @@ private fun appContent(
         themePreference = config.getThemePreference()
         themeStyle = config.getThemeStyle()
         isSimpleMode = config.useSimpleMode
-        backgroundTypeState.value = try {
-            BackgroundType.valueOf(config.backgroundType)
-        } catch (_: Exception) {
-            BackgroundType.CIRCLES
-        }
+        previousLaunchRandomBackground = config.getLastRandomBackground()
+        randomBackgroundIntervalState.value = config.getRandomBackgroundInterval()
+        backgroundTypeState.value = config.getBackgroundType()
         enableParallaxState.value = config.enableParallax
         cardFills = config.cardFills
         globalCardFill = config.globalCardFill
@@ -394,6 +396,26 @@ private fun appContent(
         }
     }
 
+    val resolvedRandomBackground = if (backgroundTypeState.value == BackgroundType.RANDOM) {
+        remember(randomBackgroundIntervalState.value, previousLaunchRandomBackground) {
+            RandomBackground.resolve(
+                interval = randomBackgroundIntervalState.value,
+                previousLaunch = previousLaunchRandomBackground,
+            )
+        }
+    } else {
+        null
+    }
+
+    LaunchedEffect(backgroundTypeState.value, randomBackgroundIntervalState.value, resolvedRandomBackground) {
+        if (backgroundTypeState.value == BackgroundType.RANDOM &&
+            randomBackgroundIntervalState.value == RandomBackgroundInterval.ON_LAUNCH &&
+            resolvedRandomBackground != null
+        ) {
+            configRepository.setLastRandomBackground(resolvedRandomBackground.name)
+        }
+    }
+
     val settingsState = rememberSettingsStateHolder(
         configRepository = configRepository,
         engineConfigRepository = engineConfigRepository,
@@ -409,6 +431,8 @@ private fun appContent(
         outlinesState = outlinesState,
         customAccentColorState = customAccentColorState,
         backgroundTypeState = backgroundTypeState,
+        randomBackgroundIntervalState = randomBackgroundIntervalState,
+        resolvedRandomBackgroundProvider = { resolvedRandomBackground },
         enableParallaxState = enableParallaxState,
         downloadMissingAppIconsState = downloadMissingAppIconsState,
         motionPreferenceState = motionPreferenceState,
@@ -503,6 +527,7 @@ private fun appContent(
                             Box(modifier = Modifier.fillMaxWidth().weight(1f).then(parallaxMod)) {
                                 AnimatedBackground(
                                     type = backgroundTypeState.value,
+                                    resolvedType = resolvedRandomBackground,
                                     enableParallax = enableParallaxState.value,
                                     speedMultiplier = { backgroundSpeedState.floatValue },
                                     patchingCompleted = { patchingCompletedState.value }

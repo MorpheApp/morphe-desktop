@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">نسخه پچ‌ها</string>
     <string name="settings_file_name_token_package">نام بسته</string>
     <string name="settings_file_name_token_arch">معماری‌های حفظ شده</string>
+    <string name="settings_file_name_token_version_code">کد نسخه</string>
     <string name="settings_file_name_token_date">تاریخ پچ</string>
+    <string name="settings_file_name_token_time">زمان پچ</string>
     <string name="settings_after_install_subtitle">به یک دستگاه متصل نیاز است</string>
     <string name="settings_signing_subtitle">کی‌استوری مورد استفاده برای امضای APKهای پچ شده</string>
     <string name="settings_signing_keystore_title">مخزن کلید</string>

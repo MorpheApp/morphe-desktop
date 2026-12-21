@@ -37,9 +37,10 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.launch
+import app.morphe.gui.ui.theme.MorpheTheme
 import kotlin.math.ceil
 import kotlin.random.Random
+import kotlinx.coroutines.launch
 import org.jetbrains.skia.BlendMode
 import org.jetbrains.skia.Canvas as SkiaCanvas
 import org.jetbrains.skia.FilterTileMode
@@ -94,6 +95,13 @@ private const val MUTATION_INTERVAL_MS = 90f
 private const val CYCLE_MS = 120000f
 private const val CYCLE_FADE_MS = 1500f
 
+internal fun resolveMatrixGradientColors(
+    isMonochrome: Boolean,
+    primary: Color,
+    secondary: Color,
+): Pair<Color, Color> =
+    if (isMonochrome) primary to secondary else BRAND_START to BRAND_END
+
 @Composable
 fun MatrixBackground(
     modifier: Modifier = Modifier,
@@ -102,6 +110,11 @@ fun MatrixBackground(
     patchingCompleted: Boolean = false
 ) {
     val isDarkTheme = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val [startColor, endColor] = resolveMatrixGradientColors(
+        isMonochrome = MorpheTheme.isMonochrome,
+        primary = MaterialTheme.colorScheme.primary,
+        secondary = MaterialTheme.colorScheme.secondary,
+    )
     val coroutineScope = rememberCoroutineScope()
     val textMeasurer = rememberTextMeasurer()
 
@@ -158,7 +171,9 @@ fun MatrixBackground(
             }
         }
 
-        val tints = remember(columnCount, isDarkTheme) { ColumnTints(columnCount, isDarkTheme) }
+        val tints = remember(columnCount, isDarkTheme, startColor, endColor) {
+            ColumnTints(columnCount, isDarkTheme, startColor, endColor)
+        }
 
         val meshBatch = remember(columns, atlas) {
             val maxGlyphs = columns.sumOf { column -> column.streams.sumOf { it.tail } }
@@ -400,14 +415,19 @@ private class GlyphAtlas(glyphPx: Float, textMeasurer: TextMeasurer, density: De
     }
 }
 
-private class ColumnTints(columnCount: Int, isDarkTheme: Boolean) {
+private class ColumnTints(
+    columnCount: Int,
+    isDarkTheme: Boolean,
+    startColor: Color,
+    endColor: Color,
+) {
     val trailRgb = IntArray(columnCount)
     val headRgb = IntArray(columnCount)
 
     init {
         for (index in 0 until columnCount) {
             val position = if (columnCount == 1) 0f else index.toFloat() / (columnCount - 1)
-            val brand = BRAND_START.blendTowards(BRAND_END, position)
+            val brand = startColor.blendTowards(endColor, position)
             val trailColor = if (isDarkTheme) brand else brand.blendTowards(Color.Black, 0.3f)
             val headColor = trailColor.blendTowards(if (isDarkTheme) Color.White else Color.Black, 0.55f)
 

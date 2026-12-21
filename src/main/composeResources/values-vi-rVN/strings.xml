@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Phiên bản bản vá</string>
     <string name="settings_file_name_token_package">Tên gói</string>
     <string name="settings_file_name_token_arch">Các kiến trúc được giữ lại</string>
+    <string name="settings_file_name_token_version_code">Mã phiên bản</string>
     <string name="settings_file_name_token_date">Ngày vá lỗi</string>
+    <string name="settings_file_name_token_time">Thời gian vá</string>
     <string name="settings_after_install_subtitle">Cần một thiết bị đã kết nối</string>
     <string name="settings_signing_subtitle">Kho khóa dùng để ký các APK đã vá</string>
     <string name="settings_signing_keystore_title">Kho khoá</string>

@@ -585,7 +585,7 @@
     <string name="source_error_failed_to_load">Falha ao carregar</string>
     <string name="source_error_github_pat_required">É necessário um PAT do GitHub para baixar as fontes do pull request.</string>
     <string name="source_error_pr_no_artifact">Nenhum artefato encontrado para o pull request.</string>
-    <string name="source_error_patcher_incompatible">Esta fonte foi criada para o patcher %1$s, mas o Morphe %2$s já inclui o patcher %3$s. Atualize o Morphe para usá-la</string>
+    <string name="source_error_patcher_incompatible">Esta fonte foi criada para o patcher %1$s, mas o Morphe %2$s só inclui o patcher %3$s. Atualize o Morphe para usá-la</string>
     <string name="source_error_bundle_linkage">Esta fonte não funciona com o Morphe %1$s: não foi possível carregar %2$s. O autor pode precisar atualizá-la</string>
     <string name="version_label_local">Local</string>
     <string name="add_source">Adicionar fonte</string>
@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Versão das modificações</string>
     <string name="settings_file_name_token_package">Nome do pacote</string>
     <string name="settings_file_name_token_arch">Manter arquiteturas</string>
+    <string name="settings_file_name_token_version_code">Código da versão</string>
     <string name="settings_file_name_token_date">Data da modificação</string>
+    <string name="settings_file_name_token_time">Hora da modificação</string>
     <string name="settings_after_install_subtitle">Precisa de um dispositivo conectado</string>
     <string name="settings_signing_subtitle">Keystore usado para assinar APKs modificados</string>
     <string name="settings_signing_keystore_title">Keystore</string>

@@ -830,7 +830,9 @@
     <string name="settings_file_name_token_patches">Patchų versija</string>
     <string name="settings_file_name_token_package">Pakuotės pavadinimas</string>
     <string name="settings_file_name_token_arch">Išlaikytos architektūros</string>
+    <string name="settings_file_name_token_version_code">Versijos kodas</string>
     <string name="settings_file_name_token_date">Patchų data</string>
+    <string name="settings_file_name_token_time">Pataisos laikas</string>
     <string name="settings_after_install_subtitle">Reikia prijungto įrenginio</string>
     <string name="settings_signing_subtitle">Keystore, naudojamas pasirašyti modifikuotus APK</string>
     <string name="settings_signing_keystore_title">Keystore</string>

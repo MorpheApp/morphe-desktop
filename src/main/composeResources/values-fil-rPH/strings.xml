@@ -864,7 +864,9 @@
     <string name="settings_file_name_token_patches">Bersyon ng mga patch</string>
     <string name="settings_file_name_token_package">Pangalan ng pakete</string>
     <string name="settings_file_name_token_arch">Mga pinanatiling arkitektura</string>
+    <string name="settings_file_name_token_version_code">Kod ng bersyon</string>
     <string name="settings_file_name_token_date">Petsa ng patch</string>
+    <string name="settings_file_name_token_time">Oras ng patch</string>
     <string name="settings_after_install_subtitle">Kailangan ng nakakonektang device</string>
     <string name="settings_signing_subtitle">Keystore na ginamit para lagdaan ang mga patched APK</string>
     <string name="settings_signing_keystore_title">Keystore</string>

@@ -85,16 +85,26 @@ internal fun rememberSourceAvatar(source: PatchSource): SourceAvatarState {
     return state
 }
 
+internal fun resolveSourceAccent(
+    source: PatchSource,
+    avatar: SourceAvatarState,
+    dark: Boolean,
+    isMonochrome: Boolean,
+    primary: Color,
+    secondary: Color,
+): Color = when {
+    source.type == PatchSourceType.LOCAL -> secondary
+    isMonochrome -> primary
+    avatar.accentHue != null -> hueColor(avatar.accentHue, avatar.accentSaturation, dark)
+    avatar.bitmap == null -> hueColor(hashHue(sourceOwner(source) ?: source.name), FALLBACK_SATURATION, dark)
+    else -> primary
+}
+
 @Composable
 internal fun sourceAccent(source: PatchSource, avatar: SourceAvatarState): Color {
     (val primary, val secondary) = MorpheTheme.colors
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    return when {
-        source.type == PatchSourceType.LOCAL -> secondary
-        avatar.accentHue != null -> hueColor(avatar.accentHue, avatar.accentSaturation, dark)
-        avatar.bitmap == null -> hueColor(hashHue(sourceOwner(source) ?: source.name), FALLBACK_SATURATION, dark)
-        else -> primary
-    }
+    return resolveSourceAccent(source, avatar, dark, MorpheTheme.isMonochrome, primary, secondary)
 }
 
 @Composable

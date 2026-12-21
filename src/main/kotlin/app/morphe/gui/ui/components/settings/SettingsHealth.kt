@@ -5,14 +5,14 @@
 
 package app.morphe.gui.ui.components.settings
 
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import app.morphe.engine.network.GitHubTokenStatus
 import app.morphe.engine.network.checkGitHubToken
@@ -22,12 +22,12 @@ import app.morphe.gui.ui.components.SettingsStateHolder
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.morphe_desktop.generated.resources.*
 import io.ktor.client.HttpClient
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.StringResource
 import org.koin.compose.koinInject
-import kotlin.time.Duration.Companion.milliseconds
 
 private val TOKEN_CHECK_DEBOUNCE = 800.milliseconds
 
