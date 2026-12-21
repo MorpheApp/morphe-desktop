@@ -86,6 +86,23 @@ class DownloadHelperRunnerTest {
     }
 
     @Test
+    fun `oversized progress file is ignored`() = runBlocking {
+        val progress = mutableListOf<HelperRunProgress>()
+        DownloadHelperRunner.run(
+            helper(
+                """
+                printf '{"downloadedBytes":5,"totalBytes":10,"message":"%070000d"}' 0 > progress.tmp
+                mv progress.tmp progress.json
+                sleep 1
+                exit 1
+                """.trimIndent()
+            ),
+            ::request,
+        ) { progress += it }
+        assertTrue(progress.isEmpty())
+    }
+
+    @Test
     fun `exit code 2 means cancelled in the helper`() = runBlocking {
         val outcome = DownloadHelperRunner.run(helper("exit 2"), ::request) {}
         assertEquals(HelperRunOutcome.CancelledInHelper, outcome)

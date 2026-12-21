@@ -137,13 +137,13 @@ object DownloadHelperRunner {
     }
 
     private fun readProgress(folder: File): HelperRunProgress? {
-        val file = File(folder, "progress.json").takeIf { it.isFile } ?: return null
+        val file = File(folder, "progress.json").takeIf { it.isFile && it.length() < MAX_JSON_BYTES } ?: return null
         val progress = runCatching { HelperJson.decodeFromString<HelperProgress>(file.readText()) }.getOrNull() ?: return null
         return HelperRunProgress(progress.downloadedBytes, progress.totalBytes, progress.message?.take(MAX_MESSAGE_LENGTH))
     }
 
     private fun readResult(folder: File): HelperResult? {
-        val file = File(folder, "result.json").takeIf { it.isFile && it.length() < MAX_RESULT_BYTES } ?: return null
+        val file = File(folder, "result.json").takeIf { it.isFile && it.length() < MAX_JSON_BYTES } ?: return null
         return runCatching { HelperJson.decodeFromString<HelperResult>(file.readText()) }.getOrNull()
     }
 
@@ -152,7 +152,7 @@ object DownloadHelperRunner {
     private const val EXIT_CANCELLED = 2
     private const val STOP_GRACE_SECONDS = 5L
     private const val MAX_MESSAGE_LENGTH = 300
-    private const val MAX_RESULT_BYTES = 64 * 1024
+    private const val MAX_JSON_BYTES = 64 * 1024
     private const val MAX_LOGGED_BYTES = 1024 * 1024
     private val PROGRESS_INTERVAL = 500.milliseconds
     private val HOST_PATTERN = Regex("[A-Za-z0-9.-]{1,253}")
