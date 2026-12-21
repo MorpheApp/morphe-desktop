@@ -220,12 +220,12 @@ The page header displays a live summary (`N of M enabled, X patches across Y app
 
 In **Expert mode**, click **All versions ›**, the **Patches** count, or **`⋯` → Browse patches** on any enabled remote source card to open its two-pane **All versions** timeline screen. (Opening a local source shows a **Local patch file** banner with the active `.mpp` filename.)
 
-| Control                                                                               | What it does                                       | CLI equivalent                                                            |
-|---------------------------------------------------------------------------------------|----------------------------------------------------|---------------------------------------------------------------------------|
-| **Stable / Pre-release** switch + **Search versions** + timeline rail                 | Browse, filter, and inspect available releases     | `-p <repo-url>` (+ `--prerelease` for **Pre-release**)                    |
-| **Auto-update** switch / **Use `<version>`**                                          | Follow the channel automatically or pin a release  | `-p <repo-url>/releases/tag/<tag>` (when pinned)                          |
-| **`⋯` → Export options.json**                                                         | Save an `options.json` for the selected release    | [`options-create`](#subcommand-4-options-create) / `--options-file`       |
-| **`⋯` → Show in folder** / **Download only** / **Open release page**                  | Reveal cached `.mpp`, pre-fetch, or open in browser| –                                                                         |
+| Control                                                               | What it does                                        | CLI equivalent                                                      |
+|-----------------------------------------------------------------------|-----------------------------------------------------|---------------------------------------------------------------------|
+| **Stable / Pre-release** switch + **Search versions** + timeline rail | Browse, filter, and inspect available releases      | `-p <repo-url>` (+ `--prerelease` for **Pre-release**)              |
+| **Auto-update** switch / **Use `<version>`**                          | Follow the channel automatically or pin a release   | `-p <repo-url>/releases/tag/<tag>` (when pinned)                    |
+| **`⋯` → Export options.json**                                         | Save an `options.json` for the selected release     | [`options-create`](#subcommand-4-options-create) / `--options-file` |
+| **`⋯` → Show in folder** / **Download only** / **Open release page**  | Reveal cached `.mpp`, pre-fetch, or open in browser | –                                                                   |
 
 - **Left pane (Version timeline)**: Switch between **Stable** and **Pre-release** (with release counts; hidden when offline, showing cached releases instead) or filter with **Search versions** and `↑`/`↓` arrow keys. Releases are grouped around the active version (**Newer**, **In use** tagged as *Following stable*, *Following pre-release*, or *Pinned*, and **Older**), showing **Version**, **Released**, and **Size**. Selecting a different release draws an **upgrade** (`↑`) or **downgrade** (`↓`) timeline path from the in-use version, and cached releases show a green checkmark (**Downloaded**).
 - **Right pane (Version details)**:
@@ -254,18 +254,18 @@ To protect against tampered releases and compromised third-party repositories, M
 
 The full patch list from your selected bundle(s), with a running **"N of M selected"** count.
 
-| Control                                                   | What it does                                                     | CLI equivalent                                   |
-|-----------------------------------------------------------|------------------------------------------------------------------|--------------------------------------------------|
-| Patch toggle                                              | Enable / disable a patch                                         | `-e` / `-d` (or `--ei` / `--di`)                 |
-| Search                                                    | Filter the list                                                  | –                                                |
-| **Patch Bundle Pills**                                    | Switch between patch bundles with live selection counts          | –                                                |
-| Options editor                                            | Edit a patch's option values                                     | `-O key=value`                                   |
-| **Patch defaults** / **Your defaults**                    | Whether you've changed a patch's options                         | –                                                |
-| Strip-libs summary                                        | Which native-lib architectures will be kept                      | `--striplibs` (set in [Settings](#gui-settings)) |
+| Control                                                   | What it does                                                                | CLI equivalent                                   |
+|-----------------------------------------------------------|-----------------------------------------------------------------------------|--------------------------------------------------|
+| Patch toggle                                              | Enable / disable a patch                                                    | `-e` / `-d` (or `--ei` / `--di`)                 |
+| Search                                                    | Filter the list                                                             | –                                                |
+| **Patch Bundle Pills**                                    | Switch between patch bundles with live selection counts                     | –                                                |
+| Options editor                                            | Edit a patch's option values                                                | `-O key=value`                                   |
+| **Patch defaults** / **Your defaults**                    | Whether you've changed a patch's options                                    | –                                                |
+| Strip-libs summary                                        | Which native-lib architectures will be kept                                 | `--striplibs` (set in [Settings](#gui-settings)) |
 | **Root mount mode**                                       | Toggle root mount presets (locks required patches, disables MicroG/GmsCore) | `--mount`                                        |
-| **Continue patching even if a patch fails**               | Keep going when a patch errors instead of aborting the whole run | `--continue-on-error`                            |
-| **Command preview** (**Copy** / **Expand** / **Compact**) | The exact CLI command for your selections                        | – (it *is* the CLI command)                      |
-| **Patch (N)**                                             | Start patching the N selected patches                            | runs the `patch` command                         |
+| **Continue patching even if a patch fails**               | Keep going when a patch errors instead of aborting the whole run            | `--continue-on-error`                            |
+| **Command preview** (**Copy** / **Expand** / **Compact**) | The exact CLI command for your selections                                   | – (it *is* the CLI command)                      |
+| **Patch (N)**                                             | Start patching the N selected patches                                       | runs the `patch` command                         |
 
 - **Patch Bundle Pills & Grouping**: When multiple patch sources are loaded, Morphe presents each bundle in a pill capsule (`PatchBundlePill`) showing the bundle name, enabled patch count (`N / M`), and whether any patches match your search query. Within each bundle, patches are automatically organized into structured, collapsible categories (Universal, Ungrouped, and functional categories) by default.
 
@@ -374,15 +374,15 @@ On success, the UI advances to the result screen.
 
 After patching succeeds, Morphe lands on a unified PC-to-device **handoff screen** (`ResultScreen`) designed to show what sits on your computer, check what is already on your connected device(s), and install in one flow.
 
-| Control | What it does | CLI equivalent |
-|---|---|---|
-| **On this computer** card (**Open folder** / **Copy path**) | Locate or copy the patched APK path; Expert mode also shows **Patches**, **Signed** key & fingerprint, and **File** path tooltip | output path is set by `-o` / `--out` |
-| **Install / Update / Mount on `<device>`** (or **Enable ADB**) | Install to one or more ready ADB devices (shows multi-device picker when 2+ devices are connected), or enable ADB if off | `-i` / [`utility install`](#utility-install) |
-| **Open on device** / **Open on all** / **Unmount** / **Another device** | Launch the installed app on the device(s), unmount a root-mounted app, or install onto another connected device | – |
-| **"Also" status chips** *(Expert mode)* | Clickable status chips for temporary files (**Clean up**), kept original APK, web link routing (**Route now** / **Undo**), replaced app notice, and post-install APK deletion (**Delete now**) | `--disable-purge`, `--save-original`, `--route-links` |
-| **Run log** *(Expert mode)* | Opens a slide-over drawer with timestamped step-by-step logs for patching, signing, saving, cleanup, device checks, ADB install, link routing, and APK deletion | – |
-| **Patching report** *(Footer)* | Opens the `PatchRunReportDialog` with collapsible **Warnings** (with inline warning count badge when warnings occurred) and full patching **Logs** | – |
-| **Patch another** *(Footer)* | Return to the home screen to start over with a new APK | – |
+| Control                                                                 | What it does                                                                                                                                                                                   | CLI equivalent                                        |
+|-------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------|
+| **On this computer** card (**Open folder** / **Copy path**)             | Locate or copy the patched APK path; Expert mode also shows **Patches**, **Signed** key & fingerprint, and **File** path tooltip                                                               | output path is set by `-o` / `--out`                  |
+| **Install / Update / Mount on `<device>`** (or **Enable ADB**)          | Install to one or more ready ADB devices (shows multi-device picker when 2+ devices are connected), or enable ADB if off                                                                       | `-i` / [`utility install`](#utility-install)          |
+| **Open on device** / **Open on all** / **Unmount** / **Another device** | Launch the installed app on the device(s), unmount a root-mounted app, or install onto another connected device                                                                                | –                                                     |
+| **"Also" status chips** *(Expert mode)*                                 | Clickable status chips for temporary files (**Clean up**), kept original APK, web link routing (**Route now** / **Undo**), replaced app notice, and post-install APK deletion (**Delete now**) | `--disable-purge`, `--save-original`, `--route-links` |
+| **Run log** *(Expert mode)*                                             | Opens a slide-over drawer with timestamped step-by-step logs for patching, signing, saving, cleanup, device checks, ADB install, link routing, and APK deletion                                | –                                                     |
+| **Patching report** *(Footer)*                                          | Opens the `PatchRunReportDialog` with collapsible **Warnings** (with inline warning count badge when warnings occurred) and full patching **Logs**                                             | –                                                     |
+| **Patch another** *(Footer)*                                            | Return to the home screen to start over with a new APK                                                                                                                                         | –                                                     |
 
 - **Simple mode vs. Expert mode**: **Simple mode** keeps the screen focused on the app card (**Open folder** / **Copy path**), the main install / open action, warning-only pre-install checks, **Patching report**, and **Patch another**. **Expert mode** adds elapsed patch duration, full app card facts (package, patch count & source, signing key & short fingerprint, filename), detailed pre-install device checks, the **"Also"** status row, and the slide-over **Run log** drawer.
 - **Pre-install device checks**: Before installing, Morphe inspects each ready device to tell you whether it will be a fresh install, an in-place Morphe update (preserving app data), installed alongside the stock app, or blocked by a **signature conflict** (offering **Replace and install** with a data-wipe confirmation or a **Signing settings** shortcut). Root mount runs check that the matching stock app version is installed.
@@ -399,11 +399,11 @@ After patching succeeds, Morphe lands on a unified PC-to-device **handoff screen
 
 After installing to a device, Morphe can make the patched app handle its supported web links, so those links open in the patched app instead of your browser or the stock app. It's ADB-only and fully reversible.
 
-| Control | What it does | CLI equivalent |
-|---|---|---|
-| **Route links to patched app** (*Settings → Advanced → After installing with ADB*) | Automatically route the app's supported web links after every ADB install | [`utility install --route-links`](#utility-install) |
-| **Also disable stock app links** (*Settings → Advanced → After installing with ADB*) | Hand the stock app's links over too – applies when a rename patch is used and the stock app is installed | `--disable-stock <stockPackage>` |
-| **Link handling "Also" chip** (*Result screen, Expert mode*) | Shows current link routing state; click **Route now** after installing, **Undo** to restore default link handling, or click before install to open Settings | – |
+| Control                                                                              | What it does                                                                                                                                                | CLI equivalent                                      |
+|--------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------|
+| **Route links to patched app** (*Settings → Advanced → After installing with ADB*)   | Automatically route the app's supported web links after every ADB install                                                                                   | [`utility install --route-links`](#utility-install) |
+| **Also disable stock app links** (*Settings → Advanced → After installing with ADB*) | Hand the stock app's links over too – applies when a rename patch is used and the stock app is installed                                                    | `--disable-stock <stockPackage>`                    |
+| **Link handling "Also" chip** (*Result screen, Expert mode*)                         | Shows current link routing state; click **Route now** after installing, **Undo** to restore default link handling, or click before install to open Settings | –                                                   |
 
 Turn on **Route links to patched app** (and optionally **Also disable stock app links**) under **Settings → Advanced → After installing with ADB** to apply link routing automatically after every ADB install. On the Result screen in **Expert mode**, the **"Also"** row also lets you route links on demand with **Route now**, revert with **Undo**, or retry on failure.
 
@@ -425,8 +425,8 @@ Each entry is a card showing the app, the patched version, and when you patched 
 | Action        | What it does                                                                                      | CLI equivalent                            |
 |---------------|---------------------------------------------------------------------------------------------------|-------------------------------------------|
 | **Install**   | Install the patched APK to the connected device (shows **Install ready** when the build is ready) | [`utility install`](#utility-install)     |
-| **Update**    | Re-resolve patches and re-patch when a newer patch (or app version) is available                  | re-run [`patch`](#subcommand-1-patch)      |
-| **Re-patch**  | Patch the same app again with your saved settings                                                 | re-run [`patch`](#subcommand-1-patch)      |
+| **Update**    | Re-resolve patches and re-patch when a newer patch (or app version) is available                  | re-run [`patch`](#subcommand-1-patch)     |
+| **Re-patch**  | Patch the same app again with your saved settings                                                 | re-run [`patch`](#subcommand-1-patch)     |
 | **Uninstall** | Remove the patched app from the connected device                                                  | [`utility uninstall`](#utility-uninstall) |
 | **Forget**    | Remove the entry from Your apps (history only – doesn't touch the device)                         | –                                         |
 
@@ -463,18 +463,18 @@ You can start (or append to) a batch from **Home → Apps** in three ways:
 
 Once opened, Morphe inspects dropped APKs and automatically resolves local files for each queued package from files you attached, kept copies in `morphe-data/original-apks/`, and your patched-app history. Each app appears as a card showing its version, source APK, patch count, bundle names, and status badge (**Ready**, **APK needed**, **Unsupported version**, **Root mount**, etc.):
 
-| Control | What it does |
-|---|---|
-| **+ Add APKs** / drag & drop | Add more `.apk` / `.apkm` / `.xapk` / `.apks` files to the queue (dropping onto the window automatically attaches or appends) |
-| **Attach APK** / **Change APK** | Pick a local APK or split bundle for an app (or replace its current file) |
-| **Download APK** | Opens the app's download link when an APK is needed, outdated, or mismatched, or asks a trusted [download helper](#gui-download-helpers) for it |
-| **Force version** | Override a version mismatch and queue an **Unsupported version** APK anyway (marked **Forced**) |
-| **Source** *(Simple mode)* | Switch patch source when multiple enabled sources support the app |
-| **Edit patches** | Opens the full [Patch selection](#gui-expert-selection) screen in batch-edit mode (`Save selection (N)` syncs choices back to the queue) |
-| **# Mount** *(Expert mode)* | Toggle root mount mode for that app |
-| **Exclude** / **Include** | Temporarily skip an app without removing it from the queue |
-| **Install / Mount when finished** | Shown when ADB is enabled and a device is connected; automatically installs/mounts patched apps after the batch finishes |
-| **Start batch (N)** / **Clear** / **Close** | Run all ready apps, clear the queue, or leave preflight (**Keep queue** saves the queue across restarts; **Clear queue** discards it) |
+| Control                                     | What it does                                                                                                                                    |
+|---------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
+| **+ Add APKs** / drag & drop                | Add more `.apk` / `.apkm` / `.xapk` / `.apks` files to the queue (dropping onto the window automatically attaches or appends)                   |
+| **Attach APK** / **Change APK**             | Pick a local APK or split bundle for an app (or replace its current file)                                                                       |
+| **Download APK**                            | Opens the app's download link when an APK is needed, outdated, or mismatched, or asks a trusted [download helper](#gui-download-helpers) for it |
+| **Force version**                           | Override a version mismatch and queue an **Unsupported version** APK anyway (marked **Forced**)                                                 |
+| **Source** *(Simple mode)*                  | Switch patch source when multiple enabled sources support the app                                                                               |
+| **Edit patches**                            | Opens the full [Patch selection](#gui-expert-selection) screen in batch-edit mode (`Save selection (N)` syncs choices back to the queue)        |
+| **# Mount** *(Expert mode)*                 | Toggle root mount mode for that app                                                                                                             |
+| **Exclude** / **Include**                   | Temporarily skip an app without removing it from the queue                                                                                      |
+| **Install / Mount when finished**           | Shown when ADB is enabled and a device is connected; automatically installs/mounts patched apps after the batch finishes                        |
+| **Start batch (N)** / **Clear** / **Close** | Run all ready apps, clear the queue, or leave preflight (**Keep queue** saves the queue across restarts; **Clear queue** discards it)           |
 
 <p align="center">
   <img src="images/documentation/gui/batch-preflight.png" width="70%" alt="Batch patching preflight screen" style="vertical-align: middle"/>
@@ -491,60 +491,58 @@ Once opened, Morphe inspects dropped APKs and automatically resolves local files
 
 <h3 id="gui-download-helpers">APK download helpers</h3>
 
-Morphe doesn't ship APKs. Normally a version tag opens a download page in your browser, and you drop the file you get onto Morphe. A **download helper** is a separate app, made by someone else, that does the fetching for you: Morphe tells it which app, version and architecture it needs, the helper downloads it, and Morphe checks the file and loads it. Helpers are entirely optional. Without one, everything works exactly as before.
+A **download helper** is a separate third-party app that downloads original APKs for Morphe. Helpers are optional. Without one, version tags open a download page in your browser.
 
 #### Setting up a helper
 
-1. Put the helper where you want to keep it and run it once (for a `.jar` helper, double-click it). It registers itself in the [helpers folder](#helper-registering).
-2. Open Morphe, or click any version tag if it's already open. When Morphe finds a helper it hasn't seen, it asks **Trust this helper?**, showing the helper's name and version, the exact file it would run, and what Morphe does and doesn't send it. Click **Trust**, or **Not now** to decide later in Settings.
-3. You can also add a helper by hand from **Settings → System → APK download helpers → Add helper…**.
+1. Run the helper once. It registers itself with Morphe. You can also pick its file under **Settings → System → APK download helpers → Add helper…**.
+2. Open Morphe. If it's already open, click **Rescan** in the same Settings section.
+3. When Morphe asks **Trust this helper?**, check the file it shows and click **Trust**. If you choose **Not now**, you can trust it later in Settings.
 
-Morphe never starts a helper you haven't trusted, and only starts one when you ask for a download (or when a batch you started has **Download APKs automatically in batch** on).
+If you move the helper, run it again from its new place and trust it again.
 
 > [!WARNING]
-> A helper is a normal program running on your computer, not a sandbox, so only trust helpers from people you trust. Morphe never sends a helper your signing keys, passwords, settings or patched apps, and it checks the package and version of every file a helper returns.
+> A helper is a normal program with full access to your computer. Only trust helpers from people you trust.
 
 #### Getting an APK
 
-With at least one trusted helper, version tags in the **Supported apps** list and in the **Your apps** detail view open a small menu instead of the browser:
+Click a version tag in the **Supported apps** list or in the **Your apps** detail view:
 
-| Menu item | What it does |
-|---|---|
-| **Get with `<helper>`** | Starts that helper for this app and version (one per trusted helper; disabled while another download is running) |
-| **Open in browser** | Opens the download page yourself, like before |
-| **Review `<helper>`** | Shown when a helper was found but isn't trusted yet; opens the trust prompt |
+| Menu item               | What it does                                                         |
+|-------------------------|----------------------------------------------------------------------|
+| **Get with `<helper>`** | Downloads this version with that helper. One download runs at a time |
+| **Open in browser**     | Opens the download page                                              |
+| **Review `<helper>`**   | Opens the trust prompt for a helper you haven't trusted yet          |
 
-Turn on **Open helper right away** in Settings to skip the menu when exactly one helper is trusted.
+The Home screen shows the progress and a **Cancel** button. Morphe checks the package and version of the file, then loads it. It also accepts another version your patches support, and tells you when that happens. Any other file is deleted.
 
-While the helper works, the Home screen shows a download card with the steps (**Started**, **Downloading**, **Checking the file**), a progress bar when the helper reports one, and **Cancel**. The helper usually opens its own window too, and you can keep using Morphe meanwhile. When the file arrives, Morphe checks it's the app and version you asked for and loads it exactly as if you'd dropped it on the window. The APK card then shows a **Downloaded by** row with the helper's name and the site it came from. If the helper found a different version that your patches also support, Morphe accepts it and tells you.
-
-If it doesn't work out, the card says why: the helper's own message, or what Morphe found in the file. A file that's the wrong app or version is thrown away. From there you can **Close**, **Open in browser**, **Try `<version>`** with another compatible version, or **Try again**.
+If a download fails, the card shows the reason and lets you **Try again**, **Try `<version>`** or **Open in browser**.
 
 Downloaded APKs are kept in `morphe-data/downloaded-apks/`. Clear them under [Storage & cache](#gui-settings-storage).
 
 > [!NOTE]
-> The **Supported versions** chips on the [All versions](#gui-expert-source) screen still open the browser.
+> The **Supported versions** chips on the [All versions](#gui-expert-source) screen always open the browser.
 
 #### In batch patching
 
-In [Batch patching](#gui-batch) preflight, **Download APK** asks the first trusted helper for that app instead of opening the browser. With **Download APKs automatically in batch** on, Morphe does this by itself for every queued app that has no APK, one app at a time, and attaches each file to its card as it arrives. Each card shows where its download is at (*Waiting for the download helper*, *Downloading with the helper · 42%*, or why it failed). Starting or clearing the batch stops any downloads still running.
+In [Batch patching](#gui-batch), **Download APK** uses the first trusted helper. Turn on **Download APKs automatically in batch** to fetch every missing APK, one app at a time. Starting or clearing the batch stops any downloads still running.
 
 #### Settings
 
 **Settings → System → APK download helpers** lists every helper Morphe has found:
 
-| Control | What it does |
-|---|---|
-| **Rescan** | Read the helpers folder again |
-| **Open folder** | Open the [helpers folder](#helper-registering) in your file manager |
-| **Add helper…** | Pick a helper's `.jar` or executable yourself |
-| **Trust** / **Untrust** | Allow Morphe to use a helper, or stop using it |
-| **Forget** | Remove the helper from the list and delete its registration file (the helper itself stays where it is) |
-| **Open helper right away** | Skip the menu on a version tag when exactly one helper is trusted |
-| **Download APKs automatically in batch** | Fetch missing APKs in a batch with the first trusted helper |
-| **Building a helper?** | Opens [Writing a download helper](#download-helper-protocol) |
+| Control                                  | What it does                                                        |
+|------------------------------------------|---------------------------------------------------------------------|
+| **Rescan**                               | Look for new helpers                                                |
+| **Open folder**                          | Open the [helpers folder](#helper-registering)                      |
+| **Add helper…**                          | Add a helper by picking its `.jar` or executable                    |
+| **Trust** / **Untrust**                  | Allow or stop using a helper                                        |
+| **Forget**                               | Remove a helper from the list. The helper app itself is not deleted |
+| **Open helper right away**               | Skip the menu on a version tag when exactly one helper is trusted   |
+| **Download APKs automatically in batch** | Fetch missing APKs in a batch with the first trusted helper         |
+| **Building a helper?**                   | Opens [Writing a download helper](#download-helper-protocol)        |
 
-Each helper shows its name, version, author (as the helper describes itself), the file Morphe runs, and a tag: **Trusted**, **Not trusted**, **Missing** (its file is gone; run it again from its new place, or forget it), or **Updated from `<version>`**.
+A helper tagged **Missing** is no longer at its saved path. Run it again from its new place, or forget it.
 
 <h3 id="gui-settings">Settings</h3>
 
@@ -559,53 +557,53 @@ Settings uses a responsive layout:
 
 #### Appearance
 
-| Setting | What it does | Default | CLI equivalent |
-|---|---|---|---|
-| **Display language** | Switch the app language (opens an inline searchable language pane with a Crowdin link) | System | – |
-| **Theme mode** | App color scheme: System, Light, Dark, **Pure black** | System | – |
-| **Color style** | Palette style: **Morphe** (tinted Morphe palette) or **Monochrome** (grayscale monochrome) | Morphe | – |
-| **Accent color** | Custom accent color applied across the UI (available when Color style is Morphe) | Morphe Blue (`#A4C9FF`) | – |
-| **Sharp corners** *(Effects)* | Square off cards, dialogs, and buttons | Off | – |
-| **Outlines** *(Effects)* | Draw thin edges around cards, panels, and buttons | On | – |
-| **Background animation** *(Effects)* | Choose an animated background style (e.g. Circles, Rings, Mesh, Space), **None**, or **Random** (with **Change background**: **On launch**, **Daily**, or **Every 3 days**) | Circles | – |
-| **Parallax effect** *(Effects)* | Background shifts smoothly with the mouse | On | – |
-| **Animations** *(Motion)* | Controls result-screen motion effects: **Follow system**, **Full**, or **Reduced** (simple fades) | Follow system | – |
-| **Color for every card** *(App cards)* | Customize default card color/gradient while keeping individually customized cards intact | Default | – |
-| **More apps card** *(App cards)* | Show/hide the community patches card under your apps | On | – |
+| Setting                                | What it does                                                                                                                                                                | Default                 | CLI equivalent |
+|----------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------|----------------|
+| **Display language**                   | Switch the app language (opens an inline searchable language pane with a Crowdin link)                                                                                      | System                  | –              |
+| **Theme mode**                         | App color scheme: System, Light, Dark, **Pure black**                                                                                                                       | System                  | –              |
+| **Color style**                        | Palette style: **Morphe** (tinted Morphe palette) or **Monochrome** (grayscale monochrome)                                                                                  | Morphe                  | –              |
+| **Accent color**                       | Custom accent color applied across the UI (available when Color style is Morphe)                                                                                            | Morphe Blue (`#A4C9FF`) | –              |
+| **Sharp corners** *(Effects)*          | Square off cards, dialogs, and buttons                                                                                                                                      | Off                     | –              |
+| **Outlines** *(Effects)*               | Draw thin edges around cards, panels, and buttons                                                                                                                           | On                      | –              |
+| **Background animation** *(Effects)*   | Choose an animated background style (e.g. Circles, Rings, Mesh, Space), **None**, or **Random** (with **Change background**: **On launch**, **Daily**, or **Every 3 days**) | Circles                 | –              |
+| **Parallax effect** *(Effects)*        | Background shifts smoothly with the mouse                                                                                                                                   | On                      | –              |
+| **Animations** *(Motion)*              | Controls result-screen motion effects: **Follow system**, **Full**, or **Reduced** (simple fades)                                                                           | Follow system           | –              |
+| **Color for every card** *(App cards)* | Customize default card color/gradient while keeping individually customized cards intact                                                                                    | Default                 | –              |
+| **More apps card** *(App cards)*       | Show/hide the community patches card under your apps                                                                                                                        | On                      | –              |
 
 #### Advanced
 
-| Setting | What it does | Default | CLI equivalent |
-|---|---|---|---|
-| **Expert mode** *(Patching)* | Switch between Simple mode and Expert mode (locked from workflow sub-screens) | Off (Simple mode) | – |
-| **Save to** *(Output file)* | Save patched APKs in the **APK's folder** or a **Custom…** folder | APK's folder | `-o` / `--out` |
-| **Folder per app** *(Output file)* | Save each app's patched APKs in its own subfolder | On | applies when `-o` is omitted |
-| **File name** *(Output file)* | Tokenized filename template with live preview | `{app}-{version}-patches-{patches}` | applies when `-o` is omitted |
-| **Route links to patched app** *(After installing with ADB)* | Open supported web links in the patched app instead of the browser or stock app | Off | [`utility install --route-links`](#utility-install) |
-| **Also disable stock app links** *(After installing with ADB)* | Stop the stock app from opening those links (when a rename patch is used and stock app is installed) | Off | `--disable-stock <stockPackage>` |
-| **Signing** | Keystore, credentials, keystore generator, certificate viewer, and export | Shared `morphe.keystore`, alias `Morphe`, key password `Morphe`, store password empty | `--keystore`, `--keystore-password`, `--keystore-entry-alias`, `--keystore-entry-password` |
-| **Strip libs** | Native-lib architectures to keep in patched APKs | Keep all | `--striplibs` |
-| **Developer options** *(Developer)* | Unlock patch-developer workflows (folder local sources, **Fingerprint validation**, **Android SDK verification**, **Android SDK directory**) | Off | `--validate`, `--verify-with-sdk` |
-| **Patched app runtime logs** *(Diagnostics)* | Capture logcat from a connected device after a patched app misbehaves | – | – |
-| **Access tokens** | GitHub (`public_repo` / `repo`) and GitLab (`read_api`) Personal Access Tokens for PR sources, private repositories, and higher rate limits | – | `GITHUB_TOKEN` / `GH_TOKEN`, `GITLAB_TOKEN` / `GL_TOKEN` |
+| Setting                                                        | What it does                                                                                                                                 | Default                                                                               | CLI equivalent                                                                             |
+|----------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| **Expert mode** *(Patching)*                                   | Switch between Simple mode and Expert mode (locked from workflow sub-screens)                                                                | Off (Simple mode)                                                                     | –                                                                                          |
+| **Save to** *(Output file)*                                    | Save patched APKs in the **APK's folder** or a **Custom…** folder                                                                            | APK's folder                                                                          | `-o` / `--out`                                                                             |
+| **Folder per app** *(Output file)*                             | Save each app's patched APKs in its own subfolder                                                                                            | On                                                                                    | applies when `-o` is omitted                                                               |
+| **File name** *(Output file)*                                  | Tokenized filename template with live preview                                                                                                | `{app}-{version}-patches-{patches}`                                                   | applies when `-o` is omitted                                                               |
+| **Route links to patched app** *(After installing with ADB)*   | Open supported web links in the patched app instead of the browser or stock app                                                              | Off                                                                                   | [`utility install --route-links`](#utility-install)                                        |
+| **Also disable stock app links** *(After installing with ADB)* | Stop the stock app from opening those links (when a rename patch is used and stock app is installed)                                         | Off                                                                                   | `--disable-stock <stockPackage>`                                                           |
+| **Signing**                                                    | Keystore, credentials, keystore generator, certificate viewer, and export                                                                    | Shared `morphe.keystore`, alias `Morphe`, key password `Morphe`, store password empty | `--keystore`, `--keystore-password`, `--keystore-entry-alias`, `--keystore-entry-password` |
+| **Strip libs**                                                 | Native-lib architectures to keep in patched APKs                                                                                             | Keep all                                                                              | `--striplibs`                                                                              |
+| **Developer options** *(Developer)*                            | Unlock patch-developer workflows (folder local sources, **Fingerprint validation**, **Android SDK verification**, **Android SDK directory**) | Off                                                                                   | `--validate`, `--verify-with-sdk`                                                          |
+| **Patched app runtime logs** *(Diagnostics)*                   | Capture logcat from a connected device after a patched app misbehaves                                                                        | –                                                                                     | –                                                                                          |
+| **Access tokens**                                              | GitHub (`public_repo` / `repo`) and GitLab (`read_api`) Personal Access Tokens for PR sources, private repositories, and higher rate limits  | –                                                                                     | `GITHUB_TOKEN` / `GH_TOKEN`, `GITLAB_TOKEN` / `GL_TOKEN`                                   |
 
 #### System
 
-| Setting | What it does | Default | CLI equivalent |
-|---|---|---|---|
-| **About** | App version with live update badge, **View changelogs**, **Documentation**, and **Open Source licenses** | – | `-V` / `--version` |
-| **Check for updates** *(Updates)* | **Stable**, **Dev**, or **Off** app update checks | Dev on dev builds, else Stable | [`utility update --channel`](#utility-update) |
-| **Download missing app icons** *(Network)* | Fetch Play Store icons from `publicmetadata.co.uk` when not found locally or on a device | On | – |
-| **Auto-cleanup temp files** *(Files)* | Delete scratch files after patching | On | On by default; `--disable-purge` to turn off |
-| **Keep original APKs** *(Files)* | **Copy**, **Move**, or **Off**: keep each app's original APK in `morphe-data/original-apks/` | Copy | `--save-original` (`OFF` unless set here) |
-| **Kept original APKs** *(Files)* | Inspect disk usage and delete kept original APKs or open `original-apks/` | – | – |
-| **Auto-start ADB** *(ADB & installation)* | Start the ADB server on launch so connected devices are detected | Off | enables `-i` / install features |
-| **Auto-install after patching** *(ADB & installation)* | Automatically install or mount patched apps on the selected device once patching finishes | Off | `-i` / `--install`, `--mount` |
-| **Delete APK after installing** *(ADB & installation)* | **Keep**, **After success**, or **Always** delete the patched APK after ADB installation | Keep | – |
-| **On signature conflict** *(ADB & installation)* | **Ask every time** or **Replace** (uninstalls existing differently-signed app, erasing its data) | Ask every time | – |
-| **Helper apps** *(APK download helpers)* | Trust, add, or forget helper apps that download original APKs for you, plus **Open helper right away** and **Download APKs automatically in batch** ([more](#gui-download-helpers)) | No helpers, both toggles Off | – |
-| **System notifications** *(Notifications)* | Background-only alerts for **Patching finished**, **Install finished or failed**, and **Play a sound**, plus **Send test** | On (sound Off) | – |
-| **Storage & cache** | Live disk usage bar; opens the inline **Storage & cache** sub-page | – | [`utility clear-cache`](#utility-clear-cache) |
+| Setting                                                | What it does                                                                                                                                                                        | Default                        | CLI equivalent                                |
+|--------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------|-----------------------------------------------|
+| **About**                                              | App version with live update badge, **View changelogs**, **Documentation**, and **Open Source licenses**                                                                            | –                              | `-V` / `--version`                            |
+| **Check for updates** *(Updates)*                      | **Stable**, **Dev**, or **Off** app update checks                                                                                                                                   | Dev on dev builds, else Stable | [`utility update --channel`](#utility-update) |
+| **Download missing app icons** *(Network)*             | Fetch Play Store icons from `publicmetadata.co.uk` when not found locally or on a device                                                                                            | On                             | –                                             |
+| **Auto-cleanup temp files** *(Files)*                  | Delete scratch files after patching                                                                                                                                                 | On                             | On by default; `--disable-purge` to turn off  |
+| **Keep original APKs** *(Files)*                       | **Copy**, **Move**, or **Off**: keep each app's original APK in `morphe-data/original-apks/`                                                                                        | Copy                           | `--save-original` (`OFF` unless set here)     |
+| **Kept original APKs** *(Files)*                       | Inspect disk usage and delete kept original APKs or open `original-apks/`                                                                                                           | –                              | –                                             |
+| **Auto-start ADB** *(ADB & installation)*              | Start the ADB server on launch so connected devices are detected                                                                                                                    | Off                            | enables `-i` / install features               |
+| **Auto-install after patching** *(ADB & installation)* | Automatically install or mount patched apps on the selected device once patching finishes                                                                                           | Off                            | `-i` / `--install`, `--mount`                 |
+| **Delete APK after installing** *(ADB & installation)* | **Keep**, **After success**, or **Always** delete the patched APK after ADB installation                                                                                            | Keep                           | –                                             |
+| **On signature conflict** *(ADB & installation)*       | **Ask every time** or **Replace** (uninstalls existing differently-signed app, erasing its data)                                                                                    | Ask every time                 | –                                             |
+| **Helper apps** *(APK download helpers)*               | Trust, add, or forget helper apps that download original APKs for you, plus **Open helper right away** and **Download APKs automatically in batch** ([more](#gui-download-helpers)) | No helpers, both toggles Off   | –                                             |
+| **System notifications** *(Notifications)*             | Background-only alerts for **Patching finished**, **Install finished or failed**, and **Play a sound**, plus **Send test**                                                          | On (sound Off)                 | –                                             |
+| **Storage & cache**                                    | Live disk usage bar; opens the inline **Storage & cache** sub-page                                                                                                                  | –                              | [`utility clear-cache`](#utility-clear-cache) |
 
 <p align="center">
   <img src="images/documentation/gui/settings.png" width="75%" alt="Settings page" style="vertical-align: middle"/>
@@ -1893,10 +1891,10 @@ java -jar morphe-desktop-*-all.jar utility update [flag/s]
 ```
 
 
-| Flag          | Description                                                        |
-|---------------|--------------------------------------------------------------------|
-| `-c`, `--check` | Check for updates without downloading or installing                |
-| `--channel`   | Release channel to check (`STABLE` or `DEV`)                       |
+| Flag            | Description                                         |
+|-----------------|-----------------------------------------------------|
+| `-c`, `--check` | Check for updates without downloading or installing |
+| `--channel`     | Release channel to check (`STABLE` or `DEV`)        |
 
 ##### `-c`, `--check`:
 
@@ -1976,37 +1974,23 @@ This sets `stringKey` to the string `"1"` instead of the integer `1`.
 
 <h2 id="download-helper-protocol">🧩 Writing a download helper</h2>
 
-This part is for people who want to build an [APK download helper](#gui-download-helpers). You don't need any of it to use one.
+A download helper is any program Morphe can start with a request file. The current protocol version is **1**.
 
-A helper is any program Morphe can start with a request file. Morphe describes the app it needs, the helper downloads it into a folder, and Morphe checks whatever comes back before using it. A helper is a download convenience, never a trusted source.
-
-The request uses the same fields as the Android helper contract Morphe Manager uses (`ApkDownloadHelperContract`), so if you've written one, the other is mostly plumbing. Desktop operating systems have no equivalent of Android intents, so the plumbing is files and one child process: no network ports, no servers and no long-lived tokens. See [Differences from Android](#helper-android).
-
-The current protocol version is **1**.
-
-1. **The helper registers itself.** Every time it starts, it writes a small JSON file into a fixed per-user folder. Morphe reads that folder when it starts, when the user clicks a version tag, and when the user presses **Rescan** in Settings. The user can also add a helper by hand.
-2. **The user trusts it.** Morphe never runs a helper the user hasn't trusted.
-3. **Morphe asks.** When the user wants an APK, Morphe starts the helper in its own process and hands it a request file and an empty output folder.
-4. **The helper answers.** It puts the downloaded file in the output folder and exits. The exit code says whether it worked.
-5. **Morphe checks the file** and loads it, exactly as if the user had dropped it on the window.
+1. The helper [registers itself](#helper-registering) in a per-user folder.
+2. The user [trusts](#helper-trust) it.
+3. Morphe starts it with a [request](#helper-request) and an empty output folder.
+4. The helper puts one file in the output folder and [exits](#helper-answer).
+5. Morphe [checks the file](#helper-checks) and loads it.
 
 <h3 id="helper-registering">Registering a helper</h3>
 
-#### The helpers folder
+Each time the helper starts, write `<id>.json` to the helpers folder. Create the folder if it doesn't exist. Write to a temporary name first, then rename it, so Morphe never reads a half-written file.
 
-Helpers register in a fixed per-user folder. It is **not** `morphe-data/`, because that one moves (it lives next to the jar by default, and `MORPHE_DATA_DIR` can override it). Every Morphe install on the computer reads the same helpers folder.
-
-| OS | Folder |
-|---|---|
-| Windows | `%APPDATA%\Morphe\download-helpers\` |
-| macOS | `~/Library/Application Support/Morphe/download-helpers/` |
-| Linux | `$XDG_CONFIG_HOME/morphe/download-helpers/`, or `~/.config/morphe/download-helpers/` when `XDG_CONFIG_HOME` is unset |
-
-Create the folder if it doesn't exist.
-
-#### The registration file
-
-One file per helper, named after its id: `<id>.json`. Write it to a temporary name in the same folder and rename it into place, so Morphe never reads a half-written file. Rewrite it every time the helper starts, so the path and version stay current when the user moves or updates the helper.
+| OS      | Helpers folder                                                                                                       |
+|---------|----------------------------------------------------------------------------------------------------------------------|
+| Windows | `%APPDATA%\Morphe\download-helpers\`                                                                                 |
+| macOS   | `~/Library/Application Support/Morphe/download-helpers/`                                                             |
+| Linux   | `$XDG_CONFIG_HOME/morphe/download-helpers/`, or `~/.config/morphe/download-helpers/` when `XDG_CONFIG_HOME` is unset |
 
 ```json
 {
@@ -2023,48 +2007,30 @@ One file per helper, named after its id: `<id>.json`. Write it to a temporary na
 }
 ```
 
-| Field | Required | Meaning |
-|---|---|---|
-| `protocolVersion` | Yes | Highest protocol version the helper understands. `1` for now. |
-| `id` | Yes | Stable, unique id. Reverse-domain style, `[a-z0-9._-]`, at most 100 characters. Must match the file name. |
-| `name` | Yes | Shown to the user. Morphe trims it to 50 characters. |
-| `version` | Yes | Shown to the user. Any string. |
-| `author` | No | Shown to the user, labelled as what the helper says about itself. |
-| `website` | No | `https` only; anything else is ignored. |
-| `launch` | Yes | How Morphe starts the helper, see below. |
+| Field             | Required | Meaning                                                                            |
+|-------------------|----------|------------------------------------------------------------------------------------|
+| `protocolVersion` | Yes      | Highest protocol version the helper supports                                       |
+| `id`              | Yes      | Unique, stable id. `[a-z0-9._-]`, at most 100 characters. Must match the file name |
+| `name`            | Yes      | Shown to the user, cut at 50 characters                                            |
+| `version`         | Yes      | Shown to the user. Any string                                                      |
+| `author`          | No       | Shown to the user                                                                  |
+| `website`         | No       | Must be `https`                                                                    |
+| `launch.type`     | Yes      | `jar` runs with Morphe's own Java. `executable` runs directly                      |
+| `launch.path`     | Yes      | Absolute path to an existing file                                                  |
 
-`launch` is one of:
+Morphe ignores files that are invalid or over 64 KB.
 
-- `{"type": "jar", "path": "<absolute path to the .jar>"}`. Morphe runs it with the Java it runs on itself: `<java> -jar <path> …`. This is the recommended type: one file for every OS.
-- `{"type": "executable", "path": "<absolute path>"}`. For helpers that ship as a native app. Morphe runs the file directly with the same arguments.
+#### Adding by hand
 
-Morphe ignores a registration file that isn't valid JSON, is over 64 KB, is missing a required field, has an `id` that doesn't match its file name, or has a `launch.path` that isn't absolute or isn't an existing regular file.
-
-#### Adding one by hand
-
-**Settings → System → APK download helpers → Add helper…** lets the user pick a `.jar` or executable. Morphe runs it once with:
-
-```
---morphe-describe
-```
-
-The helper prints its registration JSON (the same object as above; `launch` may be left out) on standard output and exits with code `0`. Morphe fills in `launch` with the file the user picked, writes the registration file itself, and goes on to the trust step. A helper that doesn't answer within 10 seconds can't be added by hand.
+When the user picks a file with **Add helper…**, Morphe runs it with `--morphe-describe`. Print the registration JSON to standard output and exit with code `0` within 10 seconds. `launch` can be left out.
 
 <h3 id="helper-trust">Trust</h3>
 
-A helper Morphe hasn't seen before shows up as **Not trusted**, and Morphe asks the user whether to trust it, naming the helper and the file it would run. Until the user says yes, Morphe never starts it. If the user picks **Not now**, Morphe doesn't ask again for that id and path; they can still trust it from Settings.
-
-Trust is remembered per `id` **and** `launch.path`:
-
-- **Same id, same path, new version:** still trusted. Settings marks it as updated.
-- **Same id, different path:** not trusted until the user confirms again. Anything can write a registration file, so a known id pointing somewhere new has to be approved again.
-- **Registration file gone, or `launch.path` missing:** shown as **Missing** in Settings, with **Forget**.
-
-Morphe only starts a trusted helper in answer to something the user did: clicking a version, or running a batch with **Download APKs automatically in batch** turned on.
+Morphe never starts a registered helper the user hasn't trusted. Trust is tied to `id` and `launch.path`. A new version at the same path stays trusted. A new path has to be trusted again.
 
 <h3 id="helper-request">The request</h3>
 
-For every download, Morphe makes a fresh folder inside its data folder:
+Morphe creates a folder for each request and uses it as the working directory:
 
 ```
 morphe-data/helper-requests/<requestId>/
@@ -2072,17 +2038,15 @@ morphe-data/helper-requests/<requestId>/
     output/          (empty)
 ```
 
-and starts the helper as a separate process:
+It then starts the helper:
 
 ```
 <java> -jar <launch.path> --morphe-request <absolute path to request.json>
 ```
 
-For `executable` helpers, the same arguments follow the executable's path. The working directory is the request folder and standard input is closed. Standard output and standard error go to Morphe's log (the first 1 MB), so print whatever helps with debugging. Morphe sends one request at a time; a batch asks for its apps one after another.
+Executables get the same arguments. Standard input is closed. Standard output and standard error go to Morphe's log, up to 1 MB. Requests run one at a time, and the folder is deleted after each one.
 
 #### request.json
-
-Field names match the Android extras without the `app.morphe.manager.extra.` prefix, in camelCase.
 
 ```json
 {
@@ -2106,45 +2070,39 @@ Field names match the Android extras without the `app.morphe.manager.extra.` pre
 }
 ```
 
-| Field | Always there | Meaning |
-|---|---|---|
-| `protocolVersion` | Yes | Version of this request. Ignore fields you don't know. |
-| `requestId` | Yes | Unique per request. Useful in logs. |
-| `caller` | Yes | Who is asking. Informational. |
-| `packageName` | Yes | The app Morphe needs. |
-| `appName` | Yes | Its display name. |
-| `appColor` | No | Accent color the patches declare for the app, `#RRGGBB`. For theming the helper's window. |
-| `versionName` | No | The version the user asked for. Absent when any version will do. |
-| `versionCodes` | Yes | Build codes of `versionName`. Empty when the patches declare none. |
-| `deviceVersionCode` | No | The build code for the first of `supportedAbis` the patches declare one for. Download sites list one build per ABI; this is the one that runs on the device. |
-| `compatibleVersionNames` | Yes | Other versions Morphe can patch, for when the requested one isn't available. May be empty. |
-| `supportedAbis` | Yes | ABIs in preference order. Taken from the connected phone when there is one; otherwise the ABIs the patches have builds for, or all four with `arm64-v8a` first. |
-| `formFactor` | Yes | `mobile`, `tv`, `wearable` or `automotive`. `mobile` when the patches don't say. Download sites list TV and wearable builds separately, so don't ignore this. |
-| `allowSplitArchive` | Yes | Whether a split archive (`apkm`, `apks`, `xapk`) is acceptable. `false` means a plain `apk` only. Morphe Desktop merges split archives itself, so today it always sends `true`. |
-| `stockInstallRequired` | Yes | Whether the unpatched app also has to be installed on the phone (for a root mount install). Kept to match Android; Morphe Desktop always sends `false`. |
-| `webSearchUrl` | Yes | The link Morphe's **Open in browser** would open for this exact build. Morphe follows the API's redirect before sending it, so it usually points straight at a download page, but follow redirects anyway. Prefer it. |
-| `fallbackWebUrl` | Yes | A plain web search, for when `webSearchUrl` leads nowhere. |
-| `outputDir` | Yes | Where the downloaded file goes. Exists and is empty. |
+| Field                    | Always there | Meaning                                                                                |
+|--------------------------|--------------|----------------------------------------------------------------------------------------|
+| `protocolVersion`        | Yes          | Version of this request. Ignore fields you don't know                                  |
+| `requestId`              | Yes          | Unique per request                                                                     |
+| `caller`                 | Yes          | Name and version of the app asking                                                     |
+| `packageName`            | Yes          | The app to download                                                                    |
+| `appName`                | Yes          | Its display name                                                                       |
+| `appColor`               | No           | The app's accent color, `#RRGGBB`                                                      |
+| `versionName`            | No           | The version to download. Absent when any version works                                 |
+| `versionCodes`           | Yes          | Build codes of `versionName`. May be empty                                             |
+| `deviceVersionCode`      | No           | The build code to prefer, based on the order of `supportedAbis`                        |
+| `compatibleVersionNames` | Yes          | Other versions Morphe accepts. May be empty                                            |
+| `supportedAbis`          | Yes          | ABIs, most preferred first                                                             |
+| `formFactor`             | Yes          | `mobile`, `tv`, `wearable` or `automotive`                                             |
+| `allowSplitArchive`      | Yes          | Whether `apkm`, `apks` and `xapk` are accepted. `false` means `apk` only               |
+| `stockInstallRequired`   | Yes          | Whether the original app must also be installed on the phone. Currently always `false` |
+| `webSearchUrl`           | Yes          | Download page for this build. Try it first and follow redirects                        |
+| `fallbackWebUrl`         | Yes          | Web search to use when `webSearchUrl` doesn't work                                     |
+| `outputDir`              | Yes          | Where to put the downloaded file                                                       |
 
 <h3 id="helper-answer">The answer</h3>
 
-#### On success
+Put exactly one `.apk`, `.apkm`, `.apks` or `.xapk` file in `outputDir` and exit with code `0`. Use a name ending in `.part` while downloading, then rename it. Morphe ignores `.part` files.
 
-Put **exactly one** file in `outputDir`, named whatever you like with the right extension (`.apk`, `.apkm`, `.apks` or `.xapk`), then exit with code `0`.
+| Exit code     | Meaning                          |
+|---------------|----------------------------------|
+| `0`           | The file is in `outputDir`       |
+| `2`           | The user cancelled in the helper |
+| Anything else | The download failed              |
 
-Download to a name ending in `.part` and rename it when it's complete; Morphe ignores `.part` files. Morphe moves the file out of `outputDir` into `morphe-data/downloaded-apks/`, so you don't need to keep a copy.
+#### result.json
 
-#### Exit codes
-
-| Code | Meaning | What the user sees |
-|---|---|---|
-| `0` | Done, the file is in `outputDir`. | The file is checked and loaded. |
-| `2` | The user cancelled in the helper. | A quiet *Cancelled*, no error. |
-| Anything else | It failed. | The reason from `result.json`, or *The helper stopped without an answer.* |
-
-#### result.json (optional)
-
-To give the user a reason, or say where the file came from, write `result.json` next to `request.json` before exiting:
+Optional. Write it next to `request.json` before exiting. It must be under 64 KB.
 
 ```json
 {
@@ -2153,57 +2111,28 @@ To give the user a reason, or say where the file came from, write `result.json` 
 }
 ```
 
-| Field | Meaning |
-|---|---|
-| `message` | Shown to the user word for word on failure. One or two sentences of plain text; Morphe cuts it at 300 characters. |
-| `source` | Where the file came from, shown next to the helper's name on the APK card. Host name only. |
+| Field     | Meaning                                                                      |
+|-----------|------------------------------------------------------------------------------|
+| `message` | Shown to the user when the download fails. Plain text, cut at 300 characters |
+| `source`  | Host name of the site the file came from. Shown on the APK card              |
 
 <h3 id="helper-progress">Progress and cancelling</h3>
 
-To show a progress bar, keep a `progress.json` next to `request.json` up to date, written to a temporary name and renamed into place. Morphe reads it about twice a second.
+To show a progress bar, keep `progress.json` next to `request.json` up to date. Write to a temporary name first, then rename it. Morphe reads it twice a second. It must be under 64 KB, and all fields are optional.
 
 ```json
 { "downloadedBytes": 64012288, "totalBytes": 149527552, "message": "Downloading from apkmirror.com" }
 ```
 
-All fields are optional. Without the file, Morphe shows *Downloading in `<helper name>`*.
-
-When the user presses **Cancel**, Morphe asks the process to stop (`SIGTERM`, or the Windows equivalent) and forces it after 5 seconds. The exit code doesn't matter then, and whatever is in `outputDir` is thrown away. Clean up your temporary files on shutdown if you can, for example in a JVM shutdown hook.
+When the user clicks **Cancel** in Morphe, the helper is asked to stop (`SIGTERM` on macOS and Linux) and is killed after 5 seconds. Anything in `outputDir` is deleted.
 
 <h3 id="helper-checks">What Morphe checks</h3>
 
-Everything a helper returns goes through the same checks as a file the user dropped in, plus:
+- `outputDir` holds exactly one regular file with an allowed extension. Links are rejected.
+- The package is `packageName`.
+- The version is `versionName` or one of `compatibleVersionNames`. Any version is accepted when `versionName` is absent.
 
-- `outputDir` holds exactly one regular file (not a link) with an allowed extension. A split archive when `allowSplitArchive` is `false` is rejected.
-- Its package is `packageName`.
-- Its version is `versionName`, or one of `compatibleVersionNames`. A different compatible version is accepted and the user is told. When `versionName` is absent, any version of the package is accepted.
-
-A file that fails is deleted and the user sees why. The helper isn't told; it has already exited.
-
-<h3 id="helper-security">Security model</h3>
-
-- **A helper is a program running as the user.** Running it in a separate process keeps a crash or a bad library from taking Morphe down, and keeps it out of Morphe's memory (keystore passwords included). It is **not** a sandbox: the helper can do anything any other program the user runs can do. That is why trust is required, and why the trust prompt names the exact file Morphe will run.
-- **Anything can write a registration file.** So a new id, or a known id at a new path, always needs the user's confirmation before Morphe runs it.
-- **Morphe never runs a helper on its own.** Only in answer to a click, or a batch the user started with automatic downloads turned on.
-- **Files from helpers aren't trusted.** Morphe checks the package and version, not who signed the APK, so a helper should only download from sites that serve original APKs.
-- **Nothing listens on the network.** Morphe opens no ports for this.
-- **Request folders** live in `morphe-data/helper-requests/` and are deleted after each request, and any left over are deleted when Morphe starts.
-
-<h3 id="helper-versioning">Versioning</h3>
-
-`protocolVersion` starts at `1`. New optional fields can be added to any of these files without a bump, and both sides ignore fields they don't know. The number only goes up for a change a helper has to react to, and Morphe keeps sending requests that a helper's declared `protocolVersion` understands.
-
-<h3 id="helper-android">Differences from Android</h3>
-
-|  | Android (Morphe Manager) | Desktop |
-|---|---|---|
-| Finding helpers | Intent filter for `DOWNLOAD_ORIGINAL_APK`, found through `PackageManager` | Registration file in the helpers folder, or added by hand |
-| Trust | By package, in Settings | By id and path, in Settings or when a new helper is found |
-| Starting it | `startActivityForResult` with extras | Separate process with `--morphe-request request.json` |
-| Request fields | Intent extras | The same fields in `request.json` (`minSdk` and `fileType` aren't sent yet) |
-| Returning the file | `content://` URI with read permission | One file in `outputDir`, exit code `0` |
-| "Use the installed app" result | Supported | Not available on desktop |
-| Progress | None | Optional `progress.json` |
+A file that fails a check is deleted, and the user sees why. Morphe does not check who signed the APK, so only download from sites that serve original APKs.
 
 <h2 id="building">🔨️ Building</h2>
 
