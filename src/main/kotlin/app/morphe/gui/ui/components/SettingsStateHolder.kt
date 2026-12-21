@@ -32,6 +32,7 @@ import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeState
 import app.morphe.gui.ui.theme.ThemeStyle
 import app.morphe.gui.ui.theme.backgrounds.BackgroundType
+import app.morphe.gui.ui.theme.backgrounds.RandomBackgroundInterval
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -56,6 +57,8 @@ class SettingsStateHolder(
     private val outlinesState: MutableState<Boolean>,
     private val customAccentColorState: MutableState<Int?>,
     private val backgroundTypeState: MutableState<BackgroundType>,
+    private val randomBackgroundIntervalState: MutableState<RandomBackgroundInterval>,
+    private val resolvedRandomBackgroundProvider: () -> BackgroundType?,
     private val enableParallaxState: MutableState<Boolean>,
     private val downloadMissingAppIconsState: MutableState<Boolean>,
     private val motionPreferenceState: MutableState<MotionPreference>,
@@ -81,6 +84,8 @@ class SettingsStateHolder(
     val outlines: Boolean get() = outlinesState.value
     val customAccentColorArgb: Int? get() = customAccentColorState.value
     val backgroundType: BackgroundType get() = backgroundTypeState.value
+    val randomBackgroundInterval: RandomBackgroundInterval get() = randomBackgroundIntervalState.value
+    val resolvedRandomBackground: BackgroundType? get() = resolvedRandomBackgroundProvider()
     val enableParallax: Boolean get() = enableParallaxState.value
     val downloadMissingAppIcons: Boolean get() = downloadMissingAppIconsState.value
     val motionPreference: MotionPreference get() = motionPreferenceState.value
@@ -118,6 +123,11 @@ class SettingsStateHolder(
     fun setBackgroundType(type: BackgroundType) {
         backgroundTypeState.value = type
         scope.launch { configRepository.setBackgroundType(type.name) }
+    }
+
+    fun setRandomBackgroundInterval(interval: RandomBackgroundInterval) {
+        randomBackgroundIntervalState.value = interval
+        scope.launch { configRepository.setRandomBackgroundInterval(interval) }
     }
 
     fun setEnableParallax(enabled: Boolean) {
@@ -173,6 +183,7 @@ class SettingsStateHolder(
         setSharpCorners(false)
         setOutlines(true)
         setBackgroundType(BackgroundType.CIRCLES)
+        setRandomBackgroundInterval(RandomBackgroundInterval.DEFAULT)
         setEnableParallax(true)
         setMotionPreference(MotionPreference.SYSTEM)
         setShowMoreAppsCard(true)
@@ -278,6 +289,8 @@ fun rememberSettingsStateHolder(
     outlinesState: MutableState<Boolean>,
     customAccentColorState: MutableState<Int?>,
     backgroundTypeState: MutableState<BackgroundType>,
+    randomBackgroundIntervalState: MutableState<RandomBackgroundInterval>,
+    resolvedRandomBackgroundProvider: () -> BackgroundType?,
     enableParallaxState: MutableState<Boolean>,
     downloadMissingAppIconsState: MutableState<Boolean>,
     motionPreferenceState: MutableState<MotionPreference>,
@@ -292,6 +305,7 @@ fun rememberSettingsStateHolder(
     val currentOnSimpleModeChange by rememberUpdatedState(onSimpleModeChange)
     val currentAdbEnabledState = rememberUpdatedState(adbEnabledProvider())
     val currentOnAdbEnabledChange by rememberUpdatedState(onAdbEnabledChange)
+    val currentResolvedRandomBackground = rememberUpdatedState(resolvedRandomBackgroundProvider())
 
     val holder = remember(
         configRepository,
@@ -314,6 +328,8 @@ fun rememberSettingsStateHolder(
             outlinesState = outlinesState,
             customAccentColorState = customAccentColorState,
             backgroundTypeState = backgroundTypeState,
+            randomBackgroundIntervalState = randomBackgroundIntervalState,
+            resolvedRandomBackgroundProvider = { currentResolvedRandomBackground.value },
             enableParallaxState = enableParallaxState,
             downloadMissingAppIconsState = downloadMissingAppIconsState,
             motionPreferenceState = motionPreferenceState,
