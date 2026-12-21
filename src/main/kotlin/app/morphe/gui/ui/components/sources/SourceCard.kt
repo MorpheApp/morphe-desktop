@@ -49,6 +49,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
@@ -58,6 +59,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.morphe.engine.patches.DEFAULT_BUNDLE_FILE
@@ -444,65 +447,67 @@ private fun Facts(
             val onBadgeHoverChanged = remember {
                 { hovered: Boolean -> badgeHoveredCount = (badgeHoveredCount + if (hovered) 1 else -1).coerceAtLeast(0) }
             }
-            Fact(
-                label = stringResource(Res.string.source_card_version),
-                modifier = Modifier.weight(1f, fill = false),
-                onClick = onOpenVersions?.takeIf { details != null && model.source.type != PatchSourceType.LOCAL },
-                tip = stringResource(Res.string.source_card_browse_versions_tip),
-                tipEnabled = badgeHoveredCount == 0,
-                trailing = MorpheIcons.KeyboardArrowRight,
-                labelContent = {
-                    val colors = MorpheTheme.colors
-                    if (details?.isPinned == true) {
-                        VersionBadgeIcon(
-                            icon = MorpheIcons.PushPin,
-                            contentDescription = stringResource(Res.string.source_card_pinned),
-                            tooltip = stringResource(Res.string.source_card_pinned),
-                            tint = colors.primary,
-                            onHoverChanged = onBadgeHoverChanged,
-                        )
+            // Signed shows only when it fits whole beside Version, so Version is never cut short for it.
+            VersionWithSigned(Modifier.weight(1f, fill = false)) {
+                Fact(
+                    label = stringResource(Res.string.source_card_version),
+                    onClick = onOpenVersions?.takeIf { details != null && model.source.type != PatchSourceType.LOCAL },
+                    tip = stringResource(Res.string.source_card_browse_versions_tip),
+                    tipEnabled = badgeHoveredCount == 0,
+                    trailing = MorpheIcons.KeyboardArrowRight,
+                    labelContent = {
+                        val colors = MorpheTheme.colors
+                        if (details?.isPinned == true) {
+                            VersionBadgeIcon(
+                                icon = MorpheIcons.PushPin,
+                                contentDescription = stringResource(Res.string.source_card_pinned),
+                                tooltip = stringResource(Res.string.source_card_pinned),
+                                tint = colors.primary,
+                                onHoverChanged = onBadgeHoverChanged,
+                            )
+                        }
+                        if (model.source.type == PatchSourceType.LOCAL) {
+                            VersionBadgeIcon(
+                                icon = MorpheIcons.Folder,
+                                contentDescription = stringResource(Res.string.version_label_local),
+                                tooltip = stringResource(Res.string.version_label_local),
+                                tint = channelColor(Channel.LOCAL),
+                                onHoverChanged = onBadgeHoverChanged,
+                            )
+                        } else if (model.isPullRequest) {
+                            VersionBadgeIcon(
+                                icon = MorpheIcons.PullRequest,
+                                contentDescription = stringResource(Res.string.source_card_pull_request),
+                                tooltip = stringResource(Res.string.source_card_pull_request),
+                                tint = channelColor(Channel.PRERELEASE),
+                                iconSize = 11.dp,
+                                onHoverChanged = onBadgeHoverChanged,
+                            )
+                        }
+                        if (details?.isOffline == true) {
+                            VersionBadgeIcon(
+                                icon = MorpheIcons.CloudOff,
+                                contentDescription = stringResource(Res.string.source_card_cached),
+                                tooltip = stringResource(Res.string.source_card_cached_tip),
+                                tint = colors.warning,
+                                onHoverChanged = onBadgeHoverChanged,
+                            )
+                        }
+                    },
+                ) {
+                    if (busy) {
+                        Shimmer()
+                    } else {
+                        FactValue(model.version ?: "—")
                     }
-                    if (model.source.type == PatchSourceType.LOCAL) {
-                        VersionBadgeIcon(
-                            icon = MorpheIcons.Folder,
-                            contentDescription = stringResource(Res.string.version_label_local),
-                            tooltip = stringResource(Res.string.version_label_local),
-                            tint = channelColor(Channel.LOCAL),
-                            onHoverChanged = onBadgeHoverChanged,
-                        )
-                    } else if (model.isPullRequest) {
-                        VersionBadgeIcon(
-                            icon = MorpheIcons.PullRequest,
-                            contentDescription = stringResource(Res.string.source_card_pull_request),
-                            tooltip = stringResource(Res.string.source_card_pull_request),
-                            tint = channelColor(Channel.PRERELEASE),
-                            iconSize = 11.dp,
-                            onHoverChanged = onBadgeHoverChanged,
-                        )
-                    }
-                    if (details?.isOffline == true) {
-                        VersionBadgeIcon(
-                            icon = MorpheIcons.CloudOff,
-                            contentDescription = stringResource(Res.string.source_card_cached),
-                            tooltip = stringResource(Res.string.source_card_cached_tip),
-                            tint = colors.warning,
-                            onHoverChanged = onBadgeHoverChanged,
-                        )
-                    }
-                },
-            ) {
-                if (busy) {
-                    Shimmer()
-                } else {
-                    FactValue(model.version ?: "—")
                 }
-            }
-            if (fingerprint != null) {
-                VerticalDivider()
-                SignedFact(
-                    fingerprint = fingerprint,
-                    key = model.signingKey,
-                )
+                if (fingerprint != null) {
+                    VerticalDivider()
+                    SignedFact(
+                        fingerprint = fingerprint,
+                        key = model.signingKey,
+                    )
+                }
             }
             VerticalDivider()
             if (details == null || details.apps.isEmpty()) {
@@ -546,6 +551,31 @@ private fun VersionBadgeIcon(
                 tint = tint,
                 modifier = Modifier.size(iconSize),
             )
+        }
+    }
+}
+
+/**
+ * Places Version, then the divider and Signed after it only when they fit at full width.
+ * Otherwise they're left out and Version gets the whole space, ending in an ellipsis if needed.
+ */
+@Composable
+private fun VersionWithSigned(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Layout(content, modifier) { measurables, constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val version = measurables.first().measure(loose)
+        val signed = measurables.drop(1).map { it.measure(loose) }
+        val fits = version.width + signed.sumOf { it.width } <= constraints.maxWidth
+        val placeables = if (fits) listOf(version) + signed else listOf(version)
+        layout(
+            constraints.constrainWidth(placeables.sumOf { it.width }),
+            constraints.constrainHeight(placeables.maxOf { it.height }),
+        ) {
+            var x = 0
+            placeables.forEach {
+                it.placeRelative(x, 0)
+                x += it.width
+            }
         }
     }
 }
