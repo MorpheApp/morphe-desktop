@@ -55,6 +55,7 @@ import app.morphe.gui.ui.screens.patches.architecturesToKeep
 import app.morphe.gui.ui.screens.patches.computeStripLibsStatus
 import app.morphe.gui.util.AppNotifier
 import app.morphe.gui.util.ChangelogParser
+import app.morphe.gui.util.ChangelogSubject
 import app.morphe.gui.util.ChecksumStatus
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.EnabledSourcesLoader
@@ -952,7 +953,7 @@ class HomeViewModel(
             val record = records[app.packageName]
             val output = record?.let { File(it.outputApkPath) }
             val changedSources =
-                if (record == null) emptySet() else relevantUpdatedSources(record, app, latestBySource)
+                if (record == null) emptySet() else relevantUpdatedSources(record, app, apps, latestBySource)
             if (changedSources.isNotEmpty()) relevant[app.packageName] = changedSources
             val sourceUpdate = changedSources.isNotEmpty()
             app.packageName to when {
@@ -1216,28 +1217,62 @@ class HomeViewModel(
     private suspend fun relevantUpdatedSources(
         record: PatchedAppRecord,
         app: SupportedApp,
+        apps: List<SupportedApp>,
         latestBySource: Map<String, String?>,
     ): Set<String> {
-        val resolvedByName = cachedSourcesResult?.resolved?.associateBy { it.source.name }.orEmpty()
-        val names = appNameCandidates(app)
+        val allSources = patchSourceManager.allSources.value
+        val resolvedList = cachedSourcesResult?.resolved.orEmpty()
+        val resolvedById = resolvedList.associateBy { it.source.id }
+        val resolvedByName = resolvedList.associateBy { it.source.name }
+        val patchesBySource = cachedSourcesResult?.patchesBySource.orEmpty()
+        val displayNameByPackage = apps.associate { (val packageName, val displayName) -> packageName to displayName }
+        val baseNames = appNameCandidates(app) + listOfNotNull(record.displayName.takeIf { it.isNotBlank() })
         return buildSet {
-            for ((val sourceName, val version) in record.sourcesSnapshot) {
-                val latest = latestBySource[sourceName] ?: continue
+            for ((val sourceId, val sourceName, val version) in record.sourcesSnapshot) {
+                val sel = record.patchSelectionByBundle[sourceName]
+                if (sel != null && sel.isEmpty()) continue
+
+                val matchingSrc = allSources.firstOrNull { it.id == sourceId }
+                val cleanName = matchingSrc?.name ?: PatchSourceNaming.sanitize(sourceName, allSources)
+                val latest = latestBySource[cleanName] ?: latestBySource[sourceName] ?: continue
                 if (!isNewerVersion(latest, version)) continue
 
-                val resolved = resolvedByName[sourceName]
-                if (resolved == null) { add(sourceName); continue }
-                val prerelease = resolved.channel == PatchResolver.Channel.PRERELEASE
-                val entries = changelogRepository.entriesFor(resolved.source, prerelease)
-                if (entries == null) { add(sourceName); continue }
-                if (names.isEmpty()) { add(sourceName); continue }
+                val resolved = resolvedById[sourceId] ?: resolvedByName[cleanName] ?: resolvedByName[sourceName]
+                if (resolved == null) { add(cleanName); continue }
 
-                if (ChangelogParser.hasChangesFor(entries, version, names)) {
-                    add(sourceName)
+                val sourcePackages = patchesBySource[resolved.source.id]
+                    .orEmpty()
+                    .flatMap { p -> p.compatiblePackages.map { it.name } }
+                    .toSet()
+                if (sourcePackages.singleOrNull() == app.packageName) {
+                    add(cleanName)
+                    continue
+                }
+
+                val prerelease = resolved.channel == PatchResolver.Channel.PRERELEASE
+                val entries = changelogRepository.entriesSince(resolved.source, prerelease, version)
+                if (entries == null) { add(cleanName); continue }
+                if (baseNames.isEmpty()) { add(cleanName); continue }
+
+                val otherAppNames = sourcePackages
+                    .filter { it != app.packageName }
+                    .mapTo(mutableSetOf()) { pkg -> displayNameByPackage[pkg] ?: SupportedApp.getDisplayName(pkg) }
+                val patchNames = record.patchSelectionByBundle[cleanName]
+                    ?: record.patchSelectionByBundle[sourceName]
+                    ?: emptySet()
+                val subject = ChangelogSubject(
+                    appNames = baseNames,
+                    patchNames = patchNames,
+                    packageName = app.packageName,
+                    otherAppNames = otherAppNames,
+                )
+
+                if (ChangelogParser.hasChangesFor(entries, version, subject)) {
+                    add(cleanName)
                 } else {
                     Logger.debug(
-                        "Changelog: '$sourceName' $version -> $latest lists no scoped " +
-                            "changes for ${app.displayName} (tried ${names.joinToString(", ")}), no badge"
+                        "Changelog: '$cleanName' $version -> $latest lists no matching " +
+                            "changes for ${app.displayName} (tried ${baseNames.joinToString(", ")}), no badge"
                     )
                 }
             }

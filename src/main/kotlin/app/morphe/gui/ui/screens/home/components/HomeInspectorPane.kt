@@ -501,6 +501,14 @@ private fun AppDetailInspector(
                                 )
                             }
 
+                            val updateInfo = entry.updateInfo
+                            val advice = updateInfo?.let { appAdvice(it) }
+                            if (advice != null) {
+                                UpdateHint(advice.first, recommended = advice.second)
+                            } else if (updateInfo != null && updateInfo.sources.any { it.outdated } && !entry.hasUpdate) {
+                                InfoNote(stringResource(Res.string.home_detail_newer_patch_available_note))
+                            }
+
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
