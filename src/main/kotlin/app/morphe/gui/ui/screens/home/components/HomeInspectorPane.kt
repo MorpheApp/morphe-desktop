@@ -52,6 +52,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -62,6 +63,11 @@ import app.morphe.engine.model.SupportedApp
 import app.morphe.engine.model.VersionStatus
 import app.morphe.engine.util.DownloadUrlResolver.openUrlAndFollowRedirects
 import app.morphe.gui.LocalShowGreetingPhrases
+import app.morphe.gui.helpers.ApkDownload
+import app.morphe.gui.helpers.ApkDownloadCoordinator
+import app.morphe.gui.helpers.ApkDownloadTarget
+import app.morphe.gui.ui.components.ApkDownloadAction
+import app.morphe.gui.ui.components.ApkDownloadChip
 import app.morphe.gui.ui.components.AppCard
 import app.morphe.gui.ui.components.FormFactorBadge
 import app.morphe.gui.ui.components.LocalCardFills
@@ -72,7 +78,6 @@ import app.morphe.gui.ui.components.MorpheBadgeTone
 import app.morphe.gui.ui.components.MorpheButton
 import app.morphe.gui.ui.components.MorpheButtonSize
 import app.morphe.gui.ui.components.MorpheButtonVariant
-import app.morphe.gui.ui.components.MorpheCardChip
 import app.morphe.gui.ui.components.MorpheIconButton
 import app.morphe.gui.ui.components.MorpheIconButtonSize
 import app.morphe.gui.ui.components.MorpheIconButtonVariant
@@ -101,8 +106,10 @@ import java.time.LocalTime
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.koinInject
 
 private sealed interface InspectorMode {
+    data object HelperDownload : InspectorMode
     data object Analyzing : InspectorMode
     data class StagedApk(val filePath: String) : InspectorMode
     data class SelectedApp(val packageName: String) : InspectorMode
@@ -135,7 +142,10 @@ internal fun HomeInspectorPane(
     patchPrepProgress: Pair<String, Float>? = null,
     modifier: Modifier = Modifier,
 ) {
+    val downloads: ApkDownloadCoordinator = koinInject()
+    val helperDownload by downloads.active.collectAsState()
     val mode = when {
+        helperDownload != null -> InspectorMode.HelperDownload
         uiState.isAnalyzing -> InspectorMode.Analyzing
         inspectedEntry != null -> InspectorMode.SelectedApp(inspectedEntry.packageName)
         uiState.apkInfo != null -> InspectorMode.StagedApk(uiState.apkInfo.filePath)
@@ -156,6 +166,10 @@ internal fun HomeInspectorPane(
             modifier = Modifier.fillMaxSize(),
         ) { target ->
             when (target) {
+                InspectorMode.HelperDownload -> {
+                    val download = helperDownload ?: return@AnimatedContent
+                    HelperDownloadInspector(download = download, downloads = downloads)
+                }
                 InspectorMode.Analyzing -> {
                     Box(
                         modifier = Modifier.fillMaxSize(),
@@ -236,6 +250,7 @@ private fun StagedApkInspector(
     val hasCompatiblePatches = !apkInfo.isUnsupportedApp && patchSourceNames.isNotEmpty()
     val canProceed = patchesLoaded && (!isSimple || hasCompatiblePatches)
     val scrollState = rememberScrollState()
+    val lastDelivered by koinInject<ApkDownloadCoordinator>().lastDelivered.collectAsState()
 
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
@@ -265,6 +280,7 @@ private fun StagedApkInspector(
             ) {
                 ApkInfoCard(
                     apkInfo = apkInfo,
+                    deliveredBy = lastDelivered?.takeIf { it.file.absolutePath == apkInfo.filePath },
                     modifier = Modifier.fillMaxWidth(),
                     patchSourceNames = patchSourceNames,
                     selectedPatchSource = selectedPatchSource,
@@ -340,8 +356,6 @@ private fun AppDetailInspector(
     patchPrepProgress: Pair<String, Float>?,
 ) {
     val cardFills = LocalCardFills.current
-    val uriHandler = LocalUriHandler.current
-    val patchSourceHeader = LocalPatchSourceHeader.current
     val readyDevice = DeviceMonitor.state.collectAsState().value.selectedDevice?.takeIf { it.isReady }
     (val titleColor = title, val subtitleColor = subtitle, val isMonochrome) = appCardColors()
     val scrollState = rememberScrollState()
@@ -578,14 +592,7 @@ private fun AppDetailInspector(
                             title = "${stringResource(Res.string.version_label_latest_stable)} · $stableLabel",
                             subtitle = stringResource(Res.string.home_inspector_stable_hint),
                             accent = MorpheTheme.colors.primary,
-                            enabled = app.apkDownloadUrl != null,
-                            onClick = {
-                                app.apkDownloadUrl?.let { url ->
-                                    openUrlAndFollowRedirects(url, patchSourceHeader(app.packageName)) { resolved ->
-                                        uriHandler.openUri(resolved)
-                                    }
-                                }
-                            },
+                            target = app.apkDownloadUrl?.let { ApkDownloadTarget.of(app, app.recommendedVersion) },
                         )
 
                         val latestExp = app.experimentalVersions.firstOrNull()
@@ -594,36 +601,23 @@ private fun AppDetailInspector(
                                 title = "${stringResource(Res.string.home_app_row_latest_experimental)} · ${formatVersionTag(latestExp)}",
                                 subtitle = stringResource(Res.string.home_inspector_experimental_hint),
                                 accent = MorpheTheme.colors.warning,
-                                enabled = app.experimentalDownloadUrl != null,
-                                onClick = {
-                                    app.experimentalDownloadUrl?.let { url ->
-                                        openUrlAndFollowRedirects(url, patchSourceHeader(app.packageName)) { resolved ->
-                                            uriHandler.openUri(resolved)
-                                        }
-                                    }
-                                },
+                                target = app.experimentalDownloadUrl?.let { ApkDownloadTarget.of(app, latestExp) },
                             )
                         }
 
                         if (!isSimple && app.supportedVersions.size > 1) {
                             VersionChipSection(
                                 label = stringResource(Res.string.home_inspector_all_stable_versions),
+                                app = app,
                                 versions = app.supportedVersions,
-                                packageName = app.packageName,
-                                onOpenUrl = uriHandler::openUri,
-                                requiredBuildCodesFor = app::requiredBuildCodes,
-                                downloadUrlFor = app::downloadUrl,
                             )
                         }
 
                         if (!isSimple && app.experimentalVersions.size > 1) {
                             VersionChipSection(
                                 label = stringResource(Res.string.home_inspector_all_experimental_versions),
+                                app = app,
                                 versions = app.experimentalVersions,
-                                packageName = app.packageName,
-                                onOpenUrl = uriHandler::openUri,
-                                requiredBuildCodesFor = app::requiredBuildCodes,
-                                downloadUrlFor = app::downloadUrl,
                             )
                         }
                     }
@@ -870,20 +864,75 @@ private fun IdleInspector(
 }
 
 @Composable
+private fun HelperDownloadInspector(
+    download: ApkDownload,
+    downloads: ApkDownloadCoordinator,
+) {
+    val uriHandler = LocalUriHandler.current
+    val patchSourceHeader = LocalPatchSourceHeader.current
+    val target = download.target
+    val scrollState = rememberScrollState()
+    Box(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(scrollState)
+                .padding(16.dp),
+        ) {
+            HelperDownloadCard(
+                download = download,
+                onCancel = downloads::cancel,
+                onClose = downloads::dismiss,
+                onRetry = { downloads.start(target, download.helper, patchSourceHeader(target.packageName)) },
+                onTryVersion = { version ->
+                    downloads.start(target.withVersion(version), download.helper, patchSourceHeader(target.packageName))
+                },
+                onOpenInBrowser = {
+                    target.webSearchUrl?.let { url ->
+                        openUrlAndFollowRedirects(url, patchSourceHeader(target.packageName), uriHandler::openUri)
+                    }
+                },
+            )
+        }
+        VerticalScrollbar(
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .fillMaxHeight()
+                .padding(vertical = 8.dp, horizontal = 4.dp),
+            adapter = rememberScrollbarAdapter(scrollState),
+            style = MorpheScrollbarStyle(),
+        )
+    }
+}
+
+@Composable
 private fun DownloadLinkRow(
     title: String,
     subtitle: String,
     accent: Color,
-    enabled: Boolean,
-    onClick: () -> Unit,
+    target: ApkDownloadTarget?,
 ) {
+    ApkDownloadAction(target = target, modifier = Modifier.fillMaxWidth()) { icon, onClick ->
+        DownloadLinkRowContent(title = title, subtitle = subtitle, accent = accent, icon = icon, onClick = onClick)
+    }
+}
+
+@Composable
+private fun DownloadLinkRowContent(
+    title: String,
+    subtitle: String,
+    accent: Color,
+    icon: ImageVector?,
+    onClick: (() -> Unit)?,
+) {
+    val enabled = onClick != null
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(MorpheTheme.shapes.small)
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (enabled) 0.45f else 0.22f))
             .outlineBorder(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f), MorpheTheme.shapes.small)
-            .then(if (enabled) Modifier.handCursor().clickable(onClick = onClick) else Modifier)
+            .then(if (onClick != null) Modifier.handCursor().clickable(onClick = onClick) else Modifier)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -904,9 +953,9 @@ private fun DownloadLinkRow(
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        if (enabled) {
+        if (icon != null) {
             Icon(
-                imageVector = MorpheIcons.OpenInNew,
+                imageVector = icon,
                 contentDescription = null,
                 tint = accent,
                 modifier = Modifier.size(16.dp),
@@ -949,15 +998,11 @@ private fun MiniDropStrip(onClick: () -> Unit) {
 @Composable
 private fun VersionChipSection(
     label: String,
+    app: SupportedApp,
     versions: List<String>,
-    packageName: String,
-    onOpenUrl: (String) -> Unit,
     maxPills: Int = 16,
-    requiredBuildCodesFor: (String) -> Set<Int> = { emptySet() },
-    downloadUrlFor: (String) -> String? = { SupportedApp.getDownloadUrl(packageName, it) },
 ) {
     if (versions.isEmpty()) return
-    val patchSourceHeader = LocalPatchSourceHeader.current
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             text = label,
@@ -969,15 +1014,13 @@ private fun VersionChipSection(
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             versions.take(maxPills).forEach { v ->
-                val url = remember(v) { downloadUrlFor(v) }
-                val buildCodes = remember(v) { requiredBuildCodesFor(v) }
+                val buildCodes = remember(app, v) { app.requiredBuildCodes(v) }
                 val chipText = remember(v, buildCodes) { FormatUtils.formatVersionWithBuild(v, buildCodes) }
                 val tooltip = if (buildCodes.size > 1) "$v (${buildCodes.joinToString(", ")})" else null
-                MorpheCardChip(
+                ApkDownloadChip(
                     text = chipText,
-                    icon = if (url != null) MorpheIcons.OpenInNew else null,
+                    target = remember(app, v) { ApkDownloadTarget.of(app, v) },
                     tooltip = tooltip,
-                    onClick = url?.let { { openUrlAndFollowRedirects(it, patchSourceHeader(packageName), onOpenUrl) } },
                 )
             }
             if (versions.size > maxPills) {

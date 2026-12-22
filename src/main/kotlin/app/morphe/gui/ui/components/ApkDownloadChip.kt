@@ -14,6 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
@@ -38,6 +39,23 @@ fun ApkDownloadChip(
     tooltip: String? = null,
     onCard: Boolean = true,
 ) {
+    ApkDownloadAction(target = target, modifier = modifier) { icon, onClick ->
+        MorpheCardChip(
+            text = text,
+            icon = icon,
+            tooltip = tooltip,
+            onCard = onCard,
+            onClick = onClick,
+        )
+    }
+}
+
+@Composable
+fun ApkDownloadAction(
+    target: ApkDownloadTarget?,
+    modifier: Modifier = Modifier,
+    content: @Composable (icon: ImageVector?, onClick: (() -> Unit)?) -> Unit,
+) {
     val repository: DownloadHelperRepository = koinInject()
     val coordinator: ApkDownloadCoordinator = koinInject()
     val helpers by repository.state.collectAsState()
@@ -59,16 +77,13 @@ fun ApkDownloadChip(
     }
 
     Box(modifier.onSizeChanged { anchorHeight = it.height }) {
-        MorpheCardChip(
-            text = text,
-            icon = when {
+        content(
+            when {
                 url == null -> null
                 helpers.trusted.isNotEmpty() -> MorpheIcons.Download
                 else -> MorpheIcons.OpenInNew
             },
-            tooltip = tooltip,
-            onCard = onCard,
-            onClick = url?.let {
+            url?.let {
                 {
                     val direct = helpers.directHelper
                     when {

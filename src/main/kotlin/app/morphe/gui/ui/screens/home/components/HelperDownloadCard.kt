@@ -9,6 +9,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -125,23 +126,23 @@ internal fun HelperDownloadCard(
         }
 
         CardDivider {
-            Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(20.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 TechDataCell(
                     label = stringResource(Res.string.version),
                     value = versionLabel,
-                    modifier = Modifier.weight(1f),
                 )
                 if (target.versionCodes.isNotEmpty()) {
                     TechDataCell(
                         label = stringResource(Res.string.home_apk_info_build_label),
                         value = target.versionCodes.joinToString(", "),
-                        modifier = Modifier.weight(1f),
                     )
                 }
                 TechDataCell(
                     label = stringResource(Res.string.download_helper_for_label),
                     value = "${download.abis.first()} · ${formFactorLabel(target.app.formFactor)}",
-                    modifier = Modifier.weight(1.4f),
                 )
             }
         }
@@ -218,39 +219,62 @@ internal fun HelperDownloadCard(
                         onClick = onCancel,
                     )
                 } else {
-                    MorpheButton(
-                        label = stringResource(Res.string.close),
-                        variant = MorpheButtonVariant.GHOST,
-                        size = MorpheButtonSize.COMPACT,
-                        onClick = onClose,
-                    )
-                    Spacer(Modifier.weight(1f))
-                    MorpheButton(
-                        label = stringResource(Res.string.download_helper_open_in_browser),
-                        icon = MorpheIcons.OpenInNew,
-                        variant = MorpheButtonVariant.OUTLINED,
-                        size = MorpheButtonSize.COMPACT,
-                        onClick = onOpenInBrowser,
-                    )
-                    val otherVersion = target.compatibleVersions.firstOrNull()
-                    if (stage is ApkDownloadStage.Failed && stage.problem is ApkDownloadProblem.Helper && otherVersion != null) {
-                        MorpheButton(
-                            label = stringResource(Res.string.download_helper_try_version, otherVersion),
-                            variant = MorpheButtonVariant.OUTLINED,
-                            size = MorpheButtonSize.COMPACT,
-                            onClick = { onTryVersion(otherVersion) },
-                        )
-                    }
-                    MorpheButton(
-                        label = stringResource(Res.string.download_helper_try_again),
-                        icon = MorpheIcons.Refresh,
-                        variant = MorpheButtonVariant.PRIMARY,
-                        size = MorpheButtonSize.COMPACT,
-                        onClick = onRetry,
+                    FailedActions(
+                        stage = stage,
+                        otherVersion = target.compatibleVersions.firstOrNull(),
+                        onClose = onClose,
+                        onRetry = onRetry,
+                        onTryVersion = onTryVersion,
+                        onOpenInBrowser = onOpenInBrowser,
                     )
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun FailedActions(
+    stage: ApkDownloadStage,
+    otherVersion: String?,
+    onClose: () -> Unit,
+    onRetry: () -> Unit,
+    onTryVersion: (String) -> Unit,
+    onOpenInBrowser: () -> Unit,
+) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        MorpheButton(
+            label = stringResource(Res.string.close),
+            variant = MorpheButtonVariant.GHOST,
+            size = MorpheButtonSize.COMPACT,
+            onClick = onClose,
+        )
+        MorpheButton(
+            label = stringResource(Res.string.download_helper_open_in_browser),
+            icon = MorpheIcons.OpenInNew,
+            variant = MorpheButtonVariant.OUTLINED,
+            size = MorpheButtonSize.COMPACT,
+            onClick = onOpenInBrowser,
+        )
+        if (stage is ApkDownloadStage.Failed && stage.problem is ApkDownloadProblem.Helper && otherVersion != null) {
+            MorpheButton(
+                label = stringResource(Res.string.download_helper_try_version, otherVersion),
+                variant = MorpheButtonVariant.OUTLINED,
+                size = MorpheButtonSize.COMPACT,
+                onClick = { onTryVersion(otherVersion) },
+            )
+        }
+        MorpheButton(
+            label = stringResource(Res.string.download_helper_try_again),
+            icon = MorpheIcons.Refresh,
+            variant = MorpheButtonVariant.PRIMARY,
+            size = MorpheButtonSize.COMPACT,
+            onClick = onRetry,
+        )
     }
 }
 
