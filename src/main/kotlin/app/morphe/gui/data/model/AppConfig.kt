@@ -77,6 +77,7 @@ data class AppConfig(
     val motionPreference: MotionPreference = MotionPreference.SYSTEM,
     val notifications: NotificationPreferences = NotificationPreferences(),
     val showMoreAppsCard: Boolean = true,
+    val showGreetingPhrases: Boolean = true,
     val communityNoticeAcknowledged: Boolean = false,
     val homeAppSortMode: String = "RECOMMENDED",
     val preferredPatchChannel: String = "STABLE",
@@ -92,6 +93,8 @@ data class AppConfig(
     val multiSourceHintDismissed: Boolean = false,
     // Last viewed apps filter tab.
     val homeAppListFilter: String = "ALL",
+    // Group home apps catalog by primary patch source.
+    val homeGroupBySource: Boolean = false,
     /** Preferred patch source name per app package name for Simple mode. */
     val preferredPatchSourceByPackage: Map<String, String> = emptyMap(),
     /** Last chosen post-patch install policy for batch runs. */

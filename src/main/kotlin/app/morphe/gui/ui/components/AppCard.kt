@@ -182,6 +182,7 @@ fun AppCard(
     cornerRadius: Dp = MorpheTheme.shapes.mediumDp,
     appIconColorHex: String? = null,
     fill: MorpheFill? = null,
+    selected: Boolean = false,
     interactive: Boolean = true,
     onClick: () -> Unit = {},
     onCustomise: (() -> Unit)? = null,
@@ -205,6 +206,7 @@ fun AppCard(
     val isMonochrome = cardColors.isMonochrome
     val showOutlines = MorpheTheme.outlines
     val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val selectedBorderColor = MorpheTheme.colors.primary
 
     val fill = fill.resolveAccent(MorpheTheme.colors.primary)
     val (base, mid, end) = cardPalette(fill, appIconColorHex, defaultCardPalette())
@@ -231,7 +233,13 @@ fun AppCard(
                         cornerRadius = cr,
                     )
                     drawContent()
-                    if (showOutlines) {
+                    if (selected) {
+                        drawRoundRect(
+                            color = selectedBorderColor,
+                            cornerRadius = cr,
+                            style = Stroke(width = 2.dp.toPx())
+                        )
+                    } else if (showOutlines) {
                         drawRoundRect(
                             color = monoBorder,
                             cornerRadius = cr,
@@ -257,7 +265,13 @@ fun AppCard(
 
                     drawContent()
 
-                    if (showOutlines) {
+                    if (selected) {
+                        drawRoundRect(
+                            color = selectedBorderColor,
+                            cornerRadius = cr,
+                            style = Stroke(width = 2.dp.toPx())
+                        )
+                    } else if (showOutlines) {
                         val borderBrush = if (isFlatFill) {
                             Brush.linearGradient(
                                 listOf(Color.White.copy(alpha = 0.30f), Color.White.copy(alpha = 0.30f))

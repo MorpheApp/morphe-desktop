@@ -199,6 +199,10 @@ val LocalShowMoreAppsCard = compositionLocalOf<MutableState<Boolean>> {
     error("No LocalShowMoreAppsCard provided")
 }
 
+val LocalShowGreetingPhrases = compositionLocalOf<MutableState<Boolean>> {
+    error("No LocalShowGreetingPhrases provided")
+}
+
 /** Auto-start ADB preference state. */
 data class AdbPreferenceState(
     val enabled: Boolean,
@@ -276,6 +280,7 @@ private fun appContent(
     val notificationPreferencesState = remember { mutableStateOf(NotificationPreferences()) }
     val systemReducedMotion by produceState(false) { value = SystemMotion.prefersReducedMotion() }
     val showMoreAppsCardState = remember { mutableStateOf(true) }
+    val showGreetingPhrasesState = remember { mutableStateOf(true) }
     val backgroundSpeedState = remember { mutableFloatStateOf(1f) }
     val patchingCompletedState = remember { mutableStateOf(false) }
 
@@ -297,6 +302,7 @@ private fun appContent(
         motionPreferenceState.value = config.motionPreference
         notificationPreferencesState.value = config.notifications
         showMoreAppsCardState.value = config.showMoreAppsCard
+        showGreetingPhrasesState.value = config.showGreetingPhrases
 
         appLanguage = config.language
         applyLocale(config.language)
@@ -439,6 +445,7 @@ private fun appContent(
         motionPreferenceState = motionPreferenceState,
         notificationPreferencesState = notificationPreferencesState,
         showMoreAppsCardState = showMoreAppsCardState,
+        showGreetingPhrasesState = showGreetingPhrasesState,
     )
     LaunchedEffect(notificationPreferencesState.value) {
         AppNotifier.preferences = notificationPreferencesState.value
@@ -477,6 +484,7 @@ private fun appContent(
                     MotionPreference.REDUCED -> true
                 },
                 LocalShowMoreAppsCard provides showMoreAppsCardState,
+                LocalShowGreetingPhrases provides showGreetingPhrasesState,
                 LocalBackgroundSpeed provides backgroundSpeedState,
                 LocalPatchingCompleted provides patchingCompletedState
             ) {

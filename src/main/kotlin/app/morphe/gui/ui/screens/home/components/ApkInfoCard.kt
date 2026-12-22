@@ -16,6 +16,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -28,9 +29,6 @@ import app.morphe.gui.ui.components.MorpheBadge
 import app.morphe.gui.ui.components.MorpheBadgeTone
 import app.morphe.gui.ui.components.MorpheDropdown
 import app.morphe.gui.ui.components.MorpheDropdownItem
-import app.morphe.gui.ui.components.MorpheIconButton
-import app.morphe.gui.ui.components.MorpheIconButtonSize
-import app.morphe.gui.ui.components.MorpheIconButtonVariant
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.ApkInfo
 import app.morphe.gui.ui.theme.MorpheTheme
@@ -51,7 +49,6 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun ApkInfoCard(
     apkInfo: ApkInfo,
-    onClearClick: () -> Unit,
     modifier: Modifier = Modifier,
     /** Enabled patch sources providing patches for [ApkInfo.packageName]. */
     patchSourceNames: List<String> = emptyList(),
@@ -74,13 +71,14 @@ fun ApkInfoCard(
     val cardShape = MorpheTheme.shapes.medium
     val borderColor = MaterialTheme.colorScheme.outlineVariant
 
-    Box(
+    BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
             .clip(cardShape)
             .background(panelFill)
             .outlineBorder(borderColor, cardShape)
     ) {
+        val isCompact = maxWidth < 420.dp
         Column(
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -123,121 +121,102 @@ fun ApkInfoCard(
                         overflow = TextOverflow.Ellipsis
                     )
                 }
-
-                Spacer(Modifier.width(12.dp))
-
-                MorpheIconButton(
-                    icon = MorpheIcons.Close,
-                    contentDescription = stringResource(Res.string.home_apk_info_remove_description),
-                    size = MorpheIconButtonSize.LARGE,
-                    variant = MorpheIconButtonVariant.DANGER,
-                    onClick = onClearClick,
-                )
             }
 
-            // Shown when manifest parsing failed (e.g. split APKs), indicating details are approximate.
-            if (apkInfo.hasLimitedInfo) {
-                Row(
+            val showUnsupportedWarning = apkInfo.isUnsupportedApp || (isSimple && patchSourceNames.isEmpty())
+            if (apkInfo.hasLimitedInfo || showUnsupportedWarning) {
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .drawBehind {
-                            drawLine(
-                                color = borderColor,
-                                start = Offset(20.dp.toPx(), 0f),
-                                end = Offset(size.width - 20.dp.toPx(), 0f),
-                                strokeWidth = 1f
-                            )
-                        }
-                        .background(warning.copy(alpha = 0.06f))
-                        .padding(start = 23.dp, end = 20.dp, top = 10.dp, bottom = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        .padding(start = 20.dp, end = 20.dp, bottom = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Icon(
-                        imageVector = MorpheIcons.Info,
-                        contentDescription = null,
-                        tint = warning,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Text(
-                        text = stringResource(Res.string.home_apk_info_limited_info_warning),
-                        style = MorpheTheme.typography.bodySmall,
-                        color = warning,
-                    )
-                }
-            }
-
-            if (apkInfo.isUnsupportedApp || (isSimple && patchSourceNames.isEmpty())) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .drawBehind {
-                            drawLine(
-                                color = borderColor,
-                                start = Offset(20.dp.toPx(), 0f),
-                                end = Offset(size.width - 20.dp.toPx(), 0f),
-                                strokeWidth = 1f
-                            )
-                        }
-                        .background(warning.copy(alpha = 0.08f))
-                        .padding(start = 23.dp, end = 20.dp, top = 10.dp, bottom = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Icon(
-                        imageVector = MorpheIcons.Warning,
-                        contentDescription = null,
-                        tint = warning,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Text(
-                        text = stringResource(
-                            if (isSimple) Res.string.home_apk_info_unsupported_app_simple_warning
-                            else Res.string.home_apk_info_unsupported_app_warning
-                        ),
-                        style = MorpheTheme.typography.bodySmall,
-                        color = warning,
-                    )
-                }
-            }
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .drawBehind {
-                        drawLine(
-                            color = borderColor,
-                            start = Offset(20.dp.toPx(), 0f),
-                            end = Offset(size.width - 20.dp.toPx(), 0f),
-                            strokeWidth = 1f
+                    // Shown when manifest parsing failed (e.g. split APKs), indicating details are approximate.
+                    if (apkInfo.hasLimitedInfo) {
+                        ApkWarningBanner(
+                            icon = MorpheIcons.Info,
+                            text = stringResource(Res.string.home_apk_info_limited_info_warning),
+                            color = warning,
+                            fillAlpha = 0.06f,
                         )
                     }
-                    .padding(start = 23.dp, end = 20.dp, top = 14.dp, bottom = 14.dp),
-                horizontalArrangement = Arrangement.spacedBy(20.dp)
-            ) {
-                TechDataCell(
-                    label = stringResource(Res.string.version),
-                    value = apkInfo.versionName,
-                    modifier = Modifier.weight(1f)
-                )
+                    if (showUnsupportedWarning) {
+                        ApkWarningBanner(
+                            icon = MorpheIcons.Warning,
+                            text = stringResource(
+                                if (isSimple) Res.string.home_apk_info_unsupported_app_simple_warning
+                                else Res.string.home_apk_info_unsupported_app_warning
+                            ),
+                            color = warning,
+                            fillAlpha = 0.08f,
+                        )
+                    }
+                }
+            }
+
+            val versionLabel = stringResource(Res.string.version)
+            val buildLabel = stringResource(Res.string.home_apk_info_build_label)
+            val sizeLabel = stringResource(Res.string.home_apk_info_size_label)
+            val minSdkLabel = stringResource(Res.string.app_info_min_sdk_label)
+            val minSdkValue = apkInfo.minSdk?.let { stringResource(Res.string.home_apk_info_value_api, it) }
+            val locale = currentLocale()
+            val metadataCells = buildList {
+                add(versionLabel to apkInfo.versionName)
                 if (apkInfo.versionCode != null) {
-                    TechDataCell(
-                        label = stringResource(Res.string.home_apk_info_build_label),
-                        value = apkInfo.versionCode.toString(),
-                        modifier = Modifier.weight(1f)
+                    add(buildLabel to apkInfo.versionCode.toString())
+                }
+                add(sizeLabel to formatFileSize(apkInfo.fileSize, locale))
+                if (minSdkValue != null) {
+                    add(minSdkLabel to minSdkValue)
+                }
+            }
+            val metadataModifier = Modifier
+                .fillMaxWidth()
+                .drawBehind {
+                    drawLine(
+                        color = borderColor,
+                        start = Offset(20.dp.toPx(), 0f),
+                        end = Offset(size.width - 20.dp.toPx(), 0f),
+                        strokeWidth = 1f
                     )
                 }
-                TechDataCell(
-                    label = stringResource(Res.string.home_apk_info_size_label),
-                    value = formatFileSize(apkInfo.fileSize, currentLocale()),
-                    modifier = Modifier.weight(1f)
-                )
-                if (apkInfo.minSdk != null) {
-                    TechDataCell(
-                        label = stringResource(Res.string.app_info_min_sdk_label),
-                        value = stringResource(Res.string.home_apk_info_value_api, apkInfo.minSdk),
-                        modifier = Modifier.weight(1f)
-                    )
+                .padding(start = 23.dp, end = 20.dp, top = 14.dp, bottom = 14.dp)
+
+            if (isCompact) {
+                Column(
+                    modifier = metadataModifier,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    metadataCells.chunked(2).forEach { pair ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        ) {
+                            pair.forEach { [label, value] ->
+                                TechDataCell(
+                                    label = label,
+                                    value = value,
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                            if (pair.size == 1) {
+                                Spacer(Modifier.weight(1f))
+                            }
+                        }
+                    }
+                }
+            } else {
+                Row(
+                    modifier = metadataModifier,
+                    horizontalArrangement = Arrangement.spacedBy(20.dp),
+                ) {
+                    metadataCells.forEach { [label, value] ->
+                        TechDataCell(
+                            label = label,
+                            value = value,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
                 }
             }
 
@@ -268,15 +247,20 @@ fun ApkInfoCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(Modifier.width(4.dp))
-                    apkInfo.architectures.forEach { arch ->
-                        val isDeviceArch = highlightArch != null && arch == highlightArch
-                        val dimmed = highlightArch != null && !isDeviceArch
-                        MorpheBadge(
-                            text = arch,
-                            tone = MorpheBadgeTone.Primary,
-                            containerColor = if (dimmed) primary.copy(alpha = 0.04f) else primary.copy(alpha = 0.16f),
-                            contentColor = if (dimmed) primary.copy(alpha = 0.35f) else primary,
-                        )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        apkInfo.architectures.forEach { arch ->
+                            val isDeviceArch = highlightArch != null && arch == highlightArch
+                            val dimmed = highlightArch != null && !isDeviceArch
+                            MorpheBadge(
+                                text = arch,
+                                tone = MorpheBadgeTone.Primary,
+                                containerColor = if (dimmed) primary.copy(alpha = 0.04f) else primary.copy(alpha = 0.16f),
+                                contentColor = if (dimmed) primary.copy(alpha = 0.35f) else primary,
+                            )
+                        }
                     }
                 }
             }
@@ -357,7 +341,9 @@ private fun TechDataCell(
         Text(
             text = label,
             style = MorpheTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
         Spacer(Modifier.height(3.dp))
         Text(
@@ -378,36 +364,67 @@ private fun StatusBar(
     detail: String?,
     color: Color
 ) {
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .background(color.copy(alpha = 0.04f))
             .padding(horizontal = 20.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Box(
-            modifier = Modifier
-                .size(6.dp)
-                .background(color, CircleShape)
-        )
-
-        Spacer(Modifier.width(10.dp))
-
-        Text(
-            text = label,
-            style = MorpheTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-            color = color
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(6.dp)
+                    .background(color, CircleShape)
+            )
+            Text(
+                text = label,
+                style = MorpheTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
+                color = color,
+            )
+        }
 
         if (detail != null) {
-            Spacer(Modifier.width(12.dp))
             Text(
                 text = detail,
                 style = MorpheTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
             )
         }
+    }
+}
+
+@Composable
+private fun ApkWarningBanner(
+    icon: ImageVector,
+    text: String,
+    color: Color,
+    fillAlpha: Float,
+) {
+    val shape = MorpheTheme.shapes.small
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(color.copy(alpha = fillAlpha))
+            .outlineBorder(color.copy(alpha = 0.28f), shape)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = color,
+            modifier = Modifier.size(16.dp),
+        )
+        Text(
+            text = text,
+            style = MorpheTheme.typography.bodySmall,
+            color = color,
+        )
     }
 }
