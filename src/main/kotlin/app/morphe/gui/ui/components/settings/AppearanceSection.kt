@@ -321,6 +321,15 @@ internal fun AppearanceSettings(
                 defaultChecked = true,
                 onCheckedChange = settings::setShowMoreAppsCard,
             )
+            toggleItem(
+                key = "greeting_phrases",
+                title = stringResource(Res.string.settings_appearance_greeting_phrases),
+                description = stringResource(Res.string.settings_appearance_greeting_phrases_subtitle),
+                keywords = listOf("greeting", "message", "welcome", "home"),
+                checked = settings.showGreetingPhrases,
+                defaultChecked = true,
+                onCheckedChange = settings::setShowGreetingPhrases,
+            )
         }
     }
 }

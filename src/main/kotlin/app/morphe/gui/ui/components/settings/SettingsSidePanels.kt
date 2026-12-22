@@ -114,7 +114,6 @@ fun SettingsLivePreview(modifier: Modifier = Modifier) {
                             HeaderBar(uiState = homeState, onRetry = {})
                             HomeSplitLayout(
                                 uiState = homeState,
-                                padding = 24.dp,
                                 sourceNamesByPackage = emptyMap(),
                                 patchSourcesForSelectedApk = emptyList(),
                                 patchesLoaded = true,

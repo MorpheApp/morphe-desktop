@@ -145,6 +145,11 @@ open class ConfigRepository {
         saveConfig(current.copy(showMoreAppsCard = enabled))
     }
 
+    suspend fun setShowGreetingPhrases(enabled: Boolean) {
+        val current = loadConfig()
+        saveConfig(current.copy(showGreetingPhrases = enabled))
+    }
+
     suspend fun setCommunityNoticeAcknowledged(acknowledged: Boolean) {
         val current = loadConfig()
         saveConfig(current.copy(communityNoticeAcknowledged = acknowledged))
@@ -355,6 +360,13 @@ open class ConfigRepository {
         val current = loadConfig()
         if (current.homeAppListFilter == value) return
         saveConfig(current.copy(homeAppListFilter = value))
+    }
+
+    /** Persists whether the home apps catalog is grouped by patch source. */
+    suspend fun setHomeGroupBySource(enabled: Boolean) {
+        val current = loadConfig()
+        if (current.homeGroupBySource == enabled) return
+        saveConfig(current.copy(homeGroupBySource = enabled))
     }
 
     /** Persists the preferred patch source name for a given app package in Simple mode. */
