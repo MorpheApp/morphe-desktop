@@ -31,6 +31,7 @@ import app.morphe.gui.helpers.DownloadHelperFolder
 import app.morphe.gui.helpers.DownloadHelperRepository
 import app.morphe.gui.helpers.HelperTrust
 import app.morphe.gui.ui.components.DownloadHelperIdentity
+import app.morphe.gui.ui.components.DownloadHelperRunFileDialog
 import app.morphe.gui.ui.components.MorpheBadge
 import app.morphe.gui.ui.components.MorpheBadgeTone
 import app.morphe.gui.ui.components.MorpheButton
@@ -41,6 +42,7 @@ import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.morphe_desktop.generated.resources.*
 import java.awt.Desktop
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -54,6 +56,20 @@ internal fun DownloadHelpersSection() {
     val uriHandler = LocalUriHandler.current
     val pickTitle = stringResource(Res.string.settings_download_helpers_add_title)
     var addProblem by remember { mutableStateOf<AddHelperResult?>(null) }
+    var pendingFile by remember { mutableStateOf<File?>(null) }
+
+    pendingFile?.let { file ->
+        DownloadHelperRunFileDialog(
+            file = file,
+            onRun = {
+                pendingFile = null
+                scope.launch {
+                    addProblem = repository.add(file).takeUnless { it is AddHelperResult.Added }
+                }
+            },
+            onCancel = { pendingFile = null },
+        )
+    }
 
     SettingsSection(
         id = SettingsSectionId.DOWNLOAD_HELPERS,
@@ -122,8 +138,7 @@ internal fun DownloadHelpersSection() {
                             enabled = enabled,
                             onClick = {
                                 scope.launch {
-                                    val file = MorpheFilePicker.pickFile(title = pickTitle) ?: return@launch
-                                    addProblem = repository.add(file).takeUnless { it is AddHelperResult.Added }
+                                    pendingFile = MorpheFilePicker.pickFile(title = pickTitle) ?: return@launch
                                 }
                             },
                         )

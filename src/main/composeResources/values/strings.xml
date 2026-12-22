@@ -1475,6 +1475,10 @@
     <string name="download_helper_trust_never_sends_keys">Your signing keys or passwords</string>
     <string name="download_helper_trust_never_sends_settings">Your settings or patched apps</string>
     <string name="download_helper_trust_warning">A helper is a normal program on your computer, so only trust ones you know. Morphe still checks the package and version of every file it sends.</string>
+    <string name="download_helper_run_file_title">Run this file?</string>
+    <string name="download_helper_run_file_subtitle">Morphe starts it once to read its name and version.</string>
+    <string name="download_helper_run_file_warning">This runs the file before you've trusted it, with full access to your computer. Only run files you know. Morphe asks whether to trust it afterwards.</string>
+    <string name="download_helper_run_file_confirm">Run it</string>
     <string name="download_helper_not_now">Not now</string>
     <string name="download_helper_trust">Trust</string>
     <string name="download_helper_getting_with">Getting with %1$s</string>

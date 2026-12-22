@@ -28,6 +28,7 @@ import app.morphe.gui.helpers.DownloadHelperRepository
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.morphe_desktop.generated.resources.*
+import java.io.File
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
@@ -109,6 +110,41 @@ fun DownloadHelperTrustDialog(
             )
             MorpheDialogText(stringResource(Res.string.download_helper_trust_warning))
         }
+    }
+}
+
+@Composable
+fun DownloadHelperRunFileDialog(
+    file: File,
+    onRun: () -> Unit,
+    onCancel: () -> Unit,
+) {
+    MorpheDialog(
+        onDismiss = onCancel,
+        title = stringResource(Res.string.download_helper_run_file_title),
+        subtitle = stringResource(Res.string.download_helper_run_file_subtitle),
+        icon = MorpheIcons.Warning,
+        accent = MorpheTheme.colors.warning,
+        actions = {
+            MorpheDialogActions(
+                confirmLabel = stringResource(Res.string.download_helper_run_file_confirm),
+                onDismiss = onCancel,
+                onConfirm = onRun,
+            )
+        },
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = stringResource(Res.string.download_helper_trust_runs),
+                style = MorpheTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            MorpheBadge(text = file.absolutePath, tone = MorpheBadgeTone.Code)
+        }
+        MorpheDialogText(stringResource(Res.string.download_helper_run_file_warning))
     }
 }
 

@@ -495,7 +495,7 @@ A **download helper** is a separate third-party app that downloads original APKs
 
 #### Setting up a helper
 
-1. Run the helper once. It registers itself with Morphe. You can also pick its file under **Settings → System → APK download helpers → Add helper…**.
+1. Run the helper once. It registers itself with Morphe. You can also pick its file under **Settings → System → APK download helpers → Add helper…**. Morphe asks before it runs the file once to read its name and version.
 2. Open Morphe. If it's already open, click **Rescan** in the same Settings section.
 3. When Morphe asks **Trust this helper?**, check the file it shows and click **Trust**. If you choose **Not now**, you can trust it later in Settings.
 
@@ -2022,7 +2022,7 @@ Morphe ignores files that are invalid or over 64 KB.
 
 #### Adding by hand
 
-When the user picks a file with **Add helper…**, Morphe runs it with `--morphe-describe`. Print the registration JSON to standard output and exit with code `0` within 10 seconds. `launch` can be left out.
+When the user picks a file with **Add helper…** and confirms, Morphe runs it with `--morphe-describe`. Print the registration JSON to standard output and exit with code `0` within 10 seconds. `launch` can be left out.
 
 <h3 id="helper-trust">Trust</h3>
 
