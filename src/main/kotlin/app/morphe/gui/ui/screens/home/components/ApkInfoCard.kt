@@ -16,6 +16,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -122,69 +123,34 @@ fun ApkInfoCard(
                 }
             }
 
-            // Shown when manifest parsing failed (e.g. split APKs), indicating details are approximate.
-            if (apkInfo.hasLimitedInfo) {
-                Row(
+            val showUnsupportedWarning = apkInfo.isUnsupportedApp || (isSimple && patchSourceNames.isEmpty())
+            if (apkInfo.hasLimitedInfo || showUnsupportedWarning) {
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .drawBehind {
-                            drawLine(
-                                color = borderColor,
-                                start = Offset(20.dp.toPx(), 0f),
-                                end = Offset(size.width - 20.dp.toPx(), 0f),
-                                strokeWidth = 1f
-                            )
-                        }
-                        .background(warning.copy(alpha = 0.06f))
-                        .padding(start = 23.dp, end = 20.dp, top = 10.dp, bottom = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        .padding(start = 20.dp, end = 20.dp, bottom = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Icon(
-                        imageVector = MorpheIcons.Info,
-                        contentDescription = null,
-                        tint = warning,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Text(
-                        text = stringResource(Res.string.home_apk_info_limited_info_warning),
-                        style = MorpheTheme.typography.bodySmall,
-                        color = warning,
-                    )
-                }
-            }
-
-            if (apkInfo.isUnsupportedApp || (isSimple && patchSourceNames.isEmpty())) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .drawBehind {
-                            drawLine(
-                                color = borderColor,
-                                start = Offset(20.dp.toPx(), 0f),
-                                end = Offset(size.width - 20.dp.toPx(), 0f),
-                                strokeWidth = 1f
-                            )
-                        }
-                        .background(warning.copy(alpha = 0.08f))
-                        .padding(start = 23.dp, end = 20.dp, top = 10.dp, bottom = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Icon(
-                        imageVector = MorpheIcons.Warning,
-                        contentDescription = null,
-                        tint = warning,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Text(
-                        text = stringResource(
-                            if (isSimple) Res.string.home_apk_info_unsupported_app_simple_warning
-                            else Res.string.home_apk_info_unsupported_app_warning
-                        ),
-                        style = MorpheTheme.typography.bodySmall,
-                        color = warning,
-                    )
+                    // Shown when manifest parsing failed (e.g. split APKs), indicating details are approximate.
+                    if (apkInfo.hasLimitedInfo) {
+                        ApkWarningBanner(
+                            icon = MorpheIcons.Info,
+                            text = stringResource(Res.string.home_apk_info_limited_info_warning),
+                            color = warning,
+                            fillAlpha = 0.06f,
+                        )
+                    }
+                    if (showUnsupportedWarning) {
+                        ApkWarningBanner(
+                            icon = MorpheIcons.Warning,
+                            text = stringResource(
+                                if (isSimple) Res.string.home_apk_info_unsupported_app_simple_warning
+                                else Res.string.home_apk_info_unsupported_app_warning
+                            ),
+                            color = warning,
+                            fillAlpha = 0.08f,
+                        )
+                    }
                 }
             }
 
@@ -428,5 +394,37 @@ private fun StatusBar(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+    }
+}
+
+@Composable
+private fun ApkWarningBanner(
+    icon: ImageVector,
+    text: String,
+    color: Color,
+    fillAlpha: Float,
+) {
+    val shape = MorpheTheme.shapes.small
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(color.copy(alpha = fillAlpha))
+            .outlineBorder(color.copy(alpha = 0.28f), shape)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = color,
+            modifier = Modifier.size(16.dp),
+        )
+        Text(
+            text = text,
+            style = MorpheTheme.typography.bodySmall,
+            color = color,
+        )
     }
 }
