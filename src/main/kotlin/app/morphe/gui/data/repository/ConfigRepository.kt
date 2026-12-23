@@ -20,6 +20,7 @@ import app.morphe.gui.data.model.NotificationPreferences
 import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.model.SourceVersionPref
 import app.morphe.gui.data.model.UpdateChannelPreference
+import app.morphe.gui.helpers.DownloadHelperPrefs
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeStyle
 import app.morphe.gui.ui.theme.backgrounds.RandomBackgroundInterval
@@ -88,7 +89,7 @@ open class ConfigRepository {
     /**
      * Save config to file.
      */
-    suspend fun saveConfig(config: AppConfig) = withContext(Dispatchers.IO) {
+    open suspend fun saveConfig(config: AppConfig) = withContext(Dispatchers.IO) {
         try {
             val configFile = MorpheData.configFile
             val guiObj = json.encodeToJsonElement(AppConfig.serializer(), config).jsonObject
@@ -186,6 +187,11 @@ open class ConfigRepository {
                 saveConfig(updated)
             }
         }
+    }
+
+    /** Applies [transform] to the download helper preferences and saves them if they changed. */
+    suspend fun updateDownloadHelpers(transform: (DownloadHelperPrefs) -> DownloadHelperPrefs) {
+        updateConfig { it.copy(downloadHelpers = transform(it.downloadHelpers)) }
     }
 
     suspend fun setBackgroundType(type: String) {

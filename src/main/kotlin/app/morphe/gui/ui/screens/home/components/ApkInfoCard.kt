@@ -22,6 +22,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.model.VersionStatus
 import app.morphe.engine.util.formatFileSize
+import app.morphe.gui.helpers.DeliveredApk
 import app.morphe.gui.ui.components.FormFactorBadge
 import app.morphe.gui.ui.components.MorpheAppAvatar
 import app.morphe.gui.ui.components.MorpheAvatarSize
@@ -55,6 +56,7 @@ fun ApkInfoCard(
     selectedPatchSource: String? = null,
     onSelectPatchSource: ((String) -> Unit)? = null,
     isSimple: Boolean = false,
+    deliveredBy: DeliveredApk? = null,
 ) {
     (val primary, val warning) = MorpheTheme.colors
     val statusColorType = resolveStatusColorType(apkInfo.versionStatus, apkInfo.checksumStatus)
@@ -314,6 +316,45 @@ fun ApkInfoCard(
                 }
             }
 
+            if (deliveredBy != null) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .drawBehind {
+                            drawLine(
+                                color = borderColor,
+                                start = Offset(20.dp.toPx(), 0f),
+                                end = Offset(size.width - 20.dp.toPx(), 0f),
+                                strokeWidth = 1f
+                            )
+                        }
+                        .padding(start = 23.dp, end = 20.dp, top = 10.dp, bottom = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = stringResource(Res.string.download_helper_downloaded_by),
+                        style = MorpheTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.width(4.dp))
+                    MorpheBadge(
+                        text = listOfNotNull(deliveredBy.helper.name, deliveredBy.source).joinToString(" · "),
+                        icon = MorpheIcons.Download,
+                        tone = MorpheBadgeTone.Primary,
+                    )
+                    if (deliveredBy.isOtherVersion) {
+                        Text(
+                            text = stringResource(Res.string.download_helper_other_version, deliveredBy.target.version.orEmpty()),
+                            style = MorpheTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+            }
+
             val statusDisplay = if (apkInfo.isUnsupportedApp) null else resolveVersionStatusDisplay(
                 versionStatus = apkInfo.versionStatus,
                 checksumStatus = apkInfo.checksumStatus,
@@ -332,7 +373,7 @@ fun ApkInfoCard(
 }
 
 @Composable
-private fun TechDataCell(
+internal fun TechDataCell(
     label: String,
     value: String,
     modifier: Modifier = Modifier

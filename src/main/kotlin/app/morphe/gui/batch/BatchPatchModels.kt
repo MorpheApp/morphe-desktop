@@ -6,7 +6,9 @@
 package app.morphe.gui.batch
 
 import app.morphe.engine.model.PatchedAppRecord
+import app.morphe.engine.model.SupportedApp
 import app.morphe.engine.model.VersionStatus
+import app.morphe.gui.helpers.ApkDownloadStage
 import app.morphe.gui.ui.screens.patching.PatchRunReport
 import app.morphe.gui.ui.screens.patching.PatchingUiState
 import app.morphe.patcher.patch.FormFactor
@@ -150,6 +152,9 @@ data class BatchPatchItem(
     val versionStatus: VersionStatus = VersionStatus.UNKNOWN,
     val newerVersion: String? = null,
     val downloadUrl: String? = null,
+    val supportedApp: SupportedApp? = null,
+    /** Stage of the download helper getting the APK, null if none was asked or it delivered. */
+    val helperFetch: ApkDownloadStage? = null,
     val forceVersionMismatch: Boolean = false,
     val state: BatchItemState = BatchItemState.NEEDS_APK,
     val restoreState: BatchItemState? = null,
@@ -169,6 +174,8 @@ data class BatchPatchItem(
     val patchCount: Int get() = enabledPatchNames.size
     val experimentalVersion: Boolean get() = versionStatus == VersionStatus.EXPERIMENTAL
 
+    val isFetching: Boolean get() = helperFetch?.isRunning == true
+
     val activeBundles: List<BatchBundleRef>
         get() = bundles.filter { selectedByBundle[it.sourceName]?.isNotEmpty() == true }
 
@@ -181,6 +188,10 @@ data class BatchPatchItem(
     fun excluded(): BatchPatchItem = copy(state = BatchItemState.EXCLUDED, restoreState = state)
 
     fun included(): BatchPatchItem = copy(state = restoreState ?: BatchItemState.READY, restoreState = null)
+
+    /** Takes over the helper download that is still running for [previous], the same app before it was resolved again. */
+    fun keepingFetchOf(previous: BatchPatchItem?): BatchPatchItem =
+        if (previous?.isFetching == true) copy(helperFetch = previous.helperFetch) else this
 }
 
 data class BatchRunState(

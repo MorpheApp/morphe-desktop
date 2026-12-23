@@ -107,6 +107,11 @@ private enum class CacheKind(
         Res.string.settings_cache_category_avatars, Res.string.settings_cache_desc_avatars,
         Res.string.settings_cache_confirm_avatars_title, Res.string.settings_cache_confirm_avatars_message,
     ),
+    DOWNLOADED_APKS(
+        CacheManager.Category.DOWNLOADED_APKS, Color(0xFF5C6BC0), MorpheIcons.Download,
+        Res.string.settings_cache_category_downloaded_apks, Res.string.settings_cache_desc_downloaded_apks,
+        Res.string.settings_cache_confirm_downloaded_apks_title, Res.string.settings_cache_confirm_downloaded_apks_message,
+    ),
 }
 
 /** Cache sizes and free disk space, shared by the sidebar footer, the System page and the Storage page. */
@@ -206,7 +211,7 @@ fun SettingsStoragePage(
             CacheManager.Category.PATCHES -> patchSourceManager.notifyCacheCleared()
             CacheManager.Category.AVATARS -> AvatarLoader.clearMemoryCache()
             CacheManager.Category.APP_ICONS -> AppIconLoader.clearMemoryCache()
-            CacheManager.Category.LOGS, CacheManager.Category.TEMP -> Unit
+            CacheManager.Category.LOGS, CacheManager.Category.TEMP, CacheManager.Category.DOWNLOADED_APKS -> Unit
         }
     }
 

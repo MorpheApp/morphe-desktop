@@ -38,6 +38,7 @@ import app.morphe.gui.data.repository.UpdateCheckRepository
 import app.morphe.gui.data.repository.isRtlLanguage
 import app.morphe.gui.di.appModule
 import app.morphe.gui.ui.components.CardFillHost
+import app.morphe.gui.ui.components.DownloadHelperTrustPrompt
 import app.morphe.gui.ui.components.LocalFrameWindowScope
 import app.morphe.gui.ui.components.LocalSettingsState
 import app.morphe.gui.ui.components.SettingsPage
@@ -625,6 +626,7 @@ private fun appContent(
                                                 )
                                             }
                                         }
+                                        DownloadHelperTrustPrompt()
                                     }
                                 }
                             }

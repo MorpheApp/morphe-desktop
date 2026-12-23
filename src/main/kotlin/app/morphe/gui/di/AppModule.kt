@@ -23,6 +23,8 @@ import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.data.repository.PeopleRepository
 import app.morphe.gui.data.repository.SeenPatchesRepository
 import app.morphe.gui.data.repository.UpdateCheckRepository
+import app.morphe.gui.helpers.ApkDownloadCoordinator
+import app.morphe.gui.helpers.DownloadHelperRepository
 import app.morphe.gui.ui.screens.home.HomeViewModel
 import app.morphe.gui.ui.screens.patches.PatchSelectionViewModel
 import app.morphe.gui.ui.screens.patches.PatchesViewModel
@@ -67,10 +69,12 @@ val appModule = module {
     single { AdbManager() }
     single { PatchingSessionTracker() }
     single { BatchPlanResolver(get(), get(), get(), get(), get(), get(), get()) }
-    single { BatchPatchCoordinator(get(), get(), get(), get(), get(), get(), get()) }
+    single { DownloadHelperRepository(get()) }
+    single { ApkDownloadCoordinator() }
+    single { BatchPatchCoordinator(get(), get(), get(), get(), get(), get(), get(), get(), get()) }
 
     viewModel {
-        HomeViewModel(get(), get(), get(), get(), get(), batchPatchCoordinator = get())
+        HomeViewModel(get(), get(), get(), get(), get(), batchPatchCoordinator = get(), apkDownloads = get())
     }
     viewModel {
         val psm = get<PatchSourceManager>()

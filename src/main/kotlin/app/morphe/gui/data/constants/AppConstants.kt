@@ -34,5 +34,7 @@ object AppConstants {
         val branch = if (IS_DEV_BUILD) "dev" else "main"
         "https://github.com/MorpheApp/morphe-desktop/blob/$branch/docs/documentation.md"
     }
+
+    val DOWNLOAD_HELPERS_DOCS_URL: String by lazy { "$DOCUMENTATION_URL#download-helper-protocol" }
     // TODO: Re-enable checksum verification when checksums are added to .mpp files.
 }

@@ -310,8 +310,12 @@ fun BatchPatcherScreen() {
                                 onPolicyChange = coordinator::setPolicy,
                                 onAttachApk = ::attachApkForItem,
                                 onDownloadApk = { item ->
-                                    item.downloadUrl?.let { url ->
-                                        openUrlAndFollowRedirects(url = url, handleResolvedUrl = uriHandler::openUri)
+                                    if (coordinator.canFetchWithHelper && item.supportedApp != null) {
+                                        coordinator.fetchWithHelper(item.id, isSimpleMode)
+                                    } else {
+                                        item.downloadUrl?.let { url ->
+                                            openUrlAndFollowRedirects(url = url, handleResolvedUrl = uriHandler::openUri)
+                                        }
                                     }
                                 },
                                 onEditPatches = ::openEditPatches,
