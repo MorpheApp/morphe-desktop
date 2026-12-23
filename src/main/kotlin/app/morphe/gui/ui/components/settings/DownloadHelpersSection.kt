@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import app.morphe.engine.util.Logger
 import app.morphe.gui.data.constants.AppConstants
 import app.morphe.gui.helpers.AddHelperResult
 import app.morphe.gui.helpers.DownloadHelper
@@ -57,14 +58,18 @@ internal fun DownloadHelpersSection() {
     val pickTitle = stringResource(Res.string.settings_download_helpers_add_title)
     var addProblem by remember { mutableStateOf<AddHelperResult?>(null) }
     var pendingFile by remember { mutableStateOf<File?>(null) }
+    var isAdding by remember { mutableStateOf(false) }
 
     pendingFile?.let { file ->
         DownloadHelperRunFileDialog(
             file = file,
             onRun = {
                 pendingFile = null
+                addProblem = null
+                isAdding = true
                 scope.launch {
                     addProblem = repository.add(file).takeUnless { it is AddHelperResult.Added }
+                    isAdding = false
                 }
             },
             onCancel = { pendingFile = null },
@@ -123,9 +128,11 @@ internal fun DownloadHelpersSection() {
                             enabled = enabled,
                             onClick = {
                                 scope.launch(Dispatchers.IO) {
-                                    runCatching {
+                                    try {
                                         val folder = DownloadHelperFolder.dir.apply { mkdirs() }
-                                        Desktop.getDesktop().open(folder)
+                                        if (Desktop.isDesktopSupported()) Desktop.getDesktop().open(folder)
+                                    } catch (e: Exception) {
+                                        Logger.error("Failed to open download helpers folder", e)
                                     }
                                 }
                             },
@@ -135,7 +142,7 @@ internal fun DownloadHelpersSection() {
                             icon = MorpheIcons.Add,
                             variant = MorpheButtonVariant.PRIMARY,
                             size = MorpheButtonSize.COMPACT,
-                            enabled = enabled,
+                            enabled = enabled && !isAdding,
                             onClick = {
                                 scope.launch {
                                     pendingFile = MorpheFilePicker.pickFile(title = pickTitle) ?: return@launch
@@ -146,8 +153,11 @@ internal fun DownloadHelpersSection() {
                     addProblem?.let { problem ->
                         Text(
                             text = stringResource(
-                                if (problem == AddHelperResult.NoAnswer) Res.string.settings_download_helpers_add_no_answer
-                                else Res.string.settings_download_helpers_add_invalid
+                                when (problem) {
+                                    AddHelperResult.NoAnswer -> Res.string.settings_download_helpers_add_no_answer
+                                    AddHelperResult.NotSaved -> Res.string.settings_download_helpers_add_not_saved
+                                    else -> Res.string.settings_download_helpers_add_invalid
+                                }
                             ),
                             style = MorpheTheme.typography.bodySmall,
                             color = MorpheTheme.colors.danger,

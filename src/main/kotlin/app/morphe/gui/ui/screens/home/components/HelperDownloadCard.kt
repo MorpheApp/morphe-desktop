@@ -36,7 +36,7 @@ import app.morphe.gui.helpers.ApkDownload
 import app.morphe.gui.helpers.ApkDownloadProblem
 import app.morphe.gui.helpers.ApkDownloadStage
 import app.morphe.gui.helpers.HelperFailure
-import app.morphe.gui.helpers.HelperRunProgress
+import app.morphe.gui.helpers.HelperProgress
 import app.morphe.gui.ui.components.MorpheAppAvatar
 import app.morphe.gui.ui.components.MorpheAvatarSize
 import app.morphe.gui.ui.components.MorpheButton
@@ -74,7 +74,7 @@ internal fun HelperDownloadCard(
     val versionLabel = target.version ?: stringResource(Res.string.download_helper_any_version)
 
     val (eyebrow, eyebrowColor) = when (stage) {
-        is ApkDownloadStage.Downloading, ApkDownloadStage.Checking ->
+        ApkDownloadStage.Waiting, is ApkDownloadStage.Downloading, ApkDownloadStage.Checking ->
             stringResource(Res.string.download_helper_getting_with, helperName) to colors.primary
         ApkDownloadStage.CancelledInHelper ->
             stringResource(Res.string.download_helper_cancelled_title, helperName) to scheme.onSurfaceVariant
@@ -83,6 +83,8 @@ internal fun HelperDownloadCard(
                 stringResource(Res.string.download_helper_wrong_file_title, target.appName, versionLabel) to colors.danger
             is ApkDownloadProblem.Helper ->
                 stringResource(Res.string.download_helper_failed_title, helperName) to colors.danger
+            ApkDownloadProblem.NotSaved ->
+                stringResource(Res.string.download_helper_not_saved_title, target.appName, versionLabel) to colors.danger
         }
     }
 
@@ -149,12 +151,19 @@ internal fun HelperDownloadCard(
 
         CardDivider {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                StepRow(
-                    state = StepState.DONE,
-                    label = stringResource(Res.string.download_helper_step_started, helperName),
-                    trailing = "v${download.helper.version}",
-                )
+                if (stage != ApkDownloadStage.Waiting && !stage.couldNotStart) {
+                    StepRow(
+                        state = StepState.DONE,
+                        label = stringResource(Res.string.download_helper_step_started, helperName),
+                        trailing = stringResource(Res.string.download_helper_version, download.helper.version),
+                    )
+                }
                 when (stage) {
+                    ApkDownloadStage.Waiting -> {
+                        StepRow(StepState.RUNNING, stringResource(Res.string.batch_helper_waiting))
+                        StepRow(StepState.PENDING, stringResource(Res.string.download_helper_step_download))
+                        StepRow(StepState.PENDING, stringResource(Res.string.download_helper_step_checking))
+                    }
                     is ApkDownloadStage.Downloading -> {
                         DownloadingStep(helperName, stage.progress)
                         StepRow(StepState.PENDING, stringResource(Res.string.download_helper_step_checking))
@@ -165,11 +174,11 @@ internal fun HelperDownloadCard(
                     }
                     ApkDownloadStage.CancelledInHelper ->
                         StepRow(StepState.FAILED, stringResource(Res.string.download_helper_step_cancelled))
-                    is ApkDownloadStage.Failed -> if (stage.problem is ApkDownloadProblem.WrongFile) {
+                    is ApkDownloadStage.Failed -> if (stage.problem is ApkDownloadProblem.Helper) {
+                        StepRow(StepState.FAILED, stringResource(Res.string.download_helper_step_download))
+                    } else {
                         StepRow(StepState.DONE, stringResource(Res.string.download_helper_step_downloaded))
                         StepRow(StepState.FAILED, stringResource(Res.string.download_helper_step_checking))
-                    } else {
-                        StepRow(StepState.FAILED, stringResource(Res.string.download_helper_step_download))
                     }
                 }
             }
@@ -233,6 +242,10 @@ internal fun HelperDownloadCard(
     }
 }
 
+private val ApkDownloadStage.couldNotStart: Boolean
+    get() = this is ApkDownloadStage.Failed && problem is ApkDownloadProblem.Helper &&
+        problem.failure == HelperFailure.COULD_NOT_START
+
 @Composable
 private fun FailedActions(
     stage: ApkDownloadStage,
@@ -260,7 +273,8 @@ private fun FailedActions(
             size = MorpheButtonSize.COMPACT,
             onClick = onOpenInBrowser,
         )
-        if (stage is ApkDownloadStage.Failed && stage.problem is ApkDownloadProblem.Helper && otherVersion != null) {
+        val isHelperProblem = stage is ApkDownloadStage.Failed && stage.problem is ApkDownloadProblem.Helper
+        if (isHelperProblem && !stage.couldNotStart && otherVersion != null) {
             MorpheButton(
                 label = stringResource(Res.string.download_helper_try_version, otherVersion),
                 variant = MorpheButtonVariant.OUTLINED,
@@ -286,20 +300,17 @@ private fun problemText(
     packageName: String,
     versionLabel: String,
 ): Pair<String?, String> = when (problem) {
-    is ApkDownloadProblem.Helper -> {
-        val said = problem.message?.takeIf { it.isNotBlank() }
-        if (said != null) {
-            stringResource(Res.string.download_helper_said, helperName) to said
-        } else {
-            null to stringResource(
-                when (problem.failure) {
-                    HelperFailure.COULD_NOT_START -> Res.string.download_helper_could_not_start
-                    HelperFailure.HELPER_FAILED -> Res.string.download_helper_failed_no_reason
-                    HelperFailure.NO_FILE -> Res.string.download_helper_no_file
-                    HelperFailure.SPLIT_NOT_ALLOWED -> Res.string.download_helper_split_not_allowed
-                }
-            )
-        }
+    is ApkDownloadProblem.Helper -> if (problem.message != null) {
+        stringResource(Res.string.download_helper_said, helperName) to problem.message
+    } else {
+        null to stringResource(
+            when (problem.failure) {
+                HelperFailure.COULD_NOT_START -> Res.string.download_helper_could_not_start
+                HelperFailure.HELPER_FAILED -> Res.string.download_helper_failed_no_reason
+                HelperFailure.NO_FILE -> Res.string.download_helper_no_file
+                HelperFailure.SPLIT_NOT_ALLOWED -> Res.string.download_helper_split_not_allowed
+            }
+        )
     }
     is ApkDownloadProblem.WrongFile -> stringResource(Res.string.download_helper_checked_file) to
         if (problem.foundPackage == null) {
@@ -311,6 +322,7 @@ private fun problemText(
                 "$packageName $versionLabel",
             )
         }
+    ApkDownloadProblem.NotSaved -> null to stringResource(Res.string.download_helper_not_saved_body)
 }
 
 @Composable
@@ -324,7 +336,7 @@ private fun formFactorLabel(formFactor: FormFactor?): String = stringResource(
 )
 
 @Composable
-private fun DownloadingStep(helperName: String, progress: HelperRunProgress?) {
+private fun DownloadingStep(helperName: String, progress: HelperProgress?) {
     val locale = currentLocale()
     val bytes = progress?.downloadedBytes?.let { done ->
         val total = progress.totalBytes?.takeIf { it > 0 }

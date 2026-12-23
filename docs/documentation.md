@@ -514,18 +514,18 @@ Click a version tag in the **Supported apps** list or in the **Your apps** detai
 | **Open in browser**     | Opens the download page                                              |
 | **Review `<helper>`**   | Opens the trust prompt for a helper you haven't trusted yet          |
 
-The Home screen shows the progress and a **Cancel** button. Morphe checks the package and version of the file, then loads it. It also accepts another version your patches support, and tells you when that happens. Any other file is deleted.
+The Home screen shows the progress and a **Cancel** button. You can look at other apps in the list while it downloads. Morphe checks the package and version of the file, then loads it. It also accepts another version your patches support, and tells you when that happens. Any other file is deleted.
 
 If a download fails, the card shows the reason and lets you **Try again**, **Try `<version>`** or **Open in browser**.
 
-Downloaded APKs are kept in `morphe-data/downloaded-apks/`. Clear them under [Storage & cache](#gui-settings-storage).
+Downloaded APKs are kept in `morphe-data/downloaded-apks/`, named `<package>-<version>.<ext>`. Clear them under [Storage & cache](#gui-settings-storage). Patched APKs are never saved in that folder: when no **Save to** output folder is set, they go where the app's previous patched APK was saved, or to your home folder.
 
 > [!NOTE]
 > The **Supported versions** chips on the [All versions](#gui-expert-source) screen always open the browser.
 
 #### In batch patching
 
-In [Batch patching](#gui-batch), **Download APK** uses the first trusted helper. Turn on **Download APKs automatically in batch** to fetch every missing APK, one app at a time. Starting or clearing the batch stops any downloads still running.
+In [Batch patching](#gui-batch), **Download APK** uses the first trusted helper. Turn on **Download APKs automatically in batch** to fetch every missing APK, one app at a time. Starting or clearing the batch stops any downloads still running. Excluding an app or picking an APK for it yourself stops its download.
 
 #### Settings
 
@@ -625,7 +625,7 @@ A couple of items worth expanding on:
 
 Located under **Settings → Advanced → Output file**, this section controls where patched APKs are saved and how they are named (previewed live in **Your next patch** and honored by both the GUI and CLI when `-o` / `--out` is omitted):
 
-- **Save to**: Choose **APK's folder** (default, saves next to the input APK) or **Custom…** to pick a fixed output directory.
+- **Save to**: Choose **APK's folder** (default, saves next to the input APK) or **Custom…** to pick a fixed output directory. APKs kept or [downloaded](#gui-download-helpers) by Morphe are the exception: their patched APKs go where the app's previous one was saved, or to your home folder.
 - **Folder per app**: When on (default), creates a subfolder named after the app inside the output directory.
 - **File name**: Editable filename template (default `{app}-{version}-patches-{patches}`) with clickable token chips, a live example preview, unknown-token validation, and a **Reset** button. Tokens without a value automatically drop the literal separator immediately before them:
 
@@ -1861,14 +1861,15 @@ java -jar morphe-desktop-*-all.jar utility clear-cache [flag/s]
 ```
 
 
-| Flag          | Description                                         |
-|---------------|-----------------------------------------------------|
-| `--info`      | Show current cache usage breakdown without clearing |
-| `--patches`   | Target only cached patch bundles (`patches/`)       |
-| `--logs`      | Target only log files (`logs/`)                     |
-| `--temp`      | Target only temporary scratch files (`tmp/`)        |
-| `--avatars`   | Target only cached remote avatars (`avatars/`)      |
-| `--app-icons` | Target only cached app icons (`app-icons/`)         |
+| Flag                | Description                                                       |
+|---------------------|-------------------------------------------------------------------|
+| `--info`            | Show current cache usage breakdown without clearing               |
+| `--patches`         | Target only cached patch bundles (`patches/`)                     |
+| `--logs`            | Target only log files (`logs/`)                                   |
+| `--temp`            | Target only temporary scratch files (`tmp/`)                      |
+| `--avatars`         | Target only cached remote avatars (`avatars/`)                    |
+| `--app-icons`       | Target only cached app icons (`app-icons/`)                       |
+| `--downloaded-apks` | Target only APKs fetched by download helpers (`downloaded-apks/`) |
 
 ##### `--info`:
 
@@ -2012,8 +2013,8 @@ Each time the helper starts, write `<id>.json` to the helpers folder. Create the
 | `protocolVersion` | Yes      | Highest protocol version the helper supports                                       |
 | `id`              | Yes      | Unique, stable id. `[a-z0-9._-]`, at most 100 characters. Must match the file name |
 | `name`            | Yes      | Shown to the user, cut at 50 characters                                            |
-| `version`         | Yes      | Shown to the user. Any string                                                      |
-| `author`          | No       | Shown to the user                                                                  |
+| `version`         | Yes      | Shown to the user. Any string, cut at 50 characters                                |
+| `author`          | No       | Shown to the user, cut at 50 characters                                            |
 | `website`         | No       | Must be `https`                                                                    |
 | `launch.type`     | Yes      | `jar` runs with Morphe's own Java. `executable` runs directly                      |
 | `launch.path`     | Yes      | Absolute path to an existing file                                                  |
@@ -2124,7 +2125,7 @@ To show a progress bar, keep `progress.json` next to `request.json` up to date. 
 { "downloadedBytes": 64012288, "totalBytes": 149527552, "message": "Downloading from apkmirror.com" }
 ```
 
-When the user clicks **Cancel** in Morphe, the helper is asked to stop (`SIGTERM` on macOS and Linux) and is killed after 5 seconds. Anything in `outputDir` is deleted.
+When the user clicks **Cancel** in Morphe, the helper and every process it started are asked to stop (`SIGTERM` on macOS and Linux) and are killed after 5 seconds. Anything in `outputDir` is deleted.
 
 <h3 id="helper-checks">What Morphe checks</h3>
 

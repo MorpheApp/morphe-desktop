@@ -1552,6 +1552,8 @@
     <string name="download_helper_cancelled_body">You cancelled in the helper before it finished. Nothing was downloaded.</string>
     <string name="download_helper_checked_file">Morphe checked the file</string>
     <string name="download_helper_wrong_file_body">The helper sent %1$s. Morphe asked for %2$s, so the file was thrown away.</string>
+    <string name="download_helper_not_saved_title">Couldn't save %1$s %2$s</string>
+    <string name="download_helper_not_saved_body">Morphe couldn't save the file the helper sent. Check that there is enough free disk space.</string>
     <string name="download_helper_unreadable_file">Morphe couldn't read the file the helper sent, so it was thrown away.</string>
     <string name="download_helper_try_again">Try again</string>
     <string name="download_helper_try_version">Try %1$s</string>
@@ -1574,6 +1576,7 @@
     <string name="settings_download_helpers_add_title">Choose a helper app</string>
     <string name="settings_download_helpers_add_no_answer">That file didn't answer --morphe-describe, so Morphe can't add it.</string>
     <string name="settings_download_helpers_add_invalid">That file answered, but not with a valid helper description.</string>
+    <string name="settings_download_helpers_add_not_saved">Morphe couldn't save this helper to the helpers folder.</string>
     <string name="settings_download_helpers_empty_title">No helper apps yet</string>
     <string name="settings_download_helpers_empty_desc">Run a helper app once and it shows up here, or add its jar yourself. Morphe asks whether you trust it before using it.</string>
     <string name="settings_download_helpers_untrust">Untrust</string>

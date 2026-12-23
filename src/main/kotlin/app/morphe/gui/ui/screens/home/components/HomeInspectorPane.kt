@@ -144,8 +144,12 @@ internal fun HomeInspectorPane(
 ) {
     val downloads: ApkDownloadCoordinator = koinInject()
     val helperDownload by downloads.active.collectAsState()
+    val isDownloading = helperDownload?.stage?.isRunning == true
+    // The download card covers the app it was started from. Picking another app while it runs shows that app.
+    val downloadStartedFrom = remember(helperDownload?.target, isDownloading) { inspectedEntry?.packageName }
+    val pickedOtherApp = inspectedEntry != null && inspectedEntry.packageName != downloadStartedFrom
     val mode = when {
-        helperDownload != null -> InspectorMode.HelperDownload
+        helperDownload != null && !(isDownloading && pickedOtherApp) -> InspectorMode.HelperDownload
         uiState.isAnalyzing -> InspectorMode.Analyzing
         inspectedEntry != null -> InspectorMode.SelectedApp(inspectedEntry.packageName)
         uiState.apkInfo != null -> InspectorMode.StagedApk(uiState.apkInfo.filePath)
@@ -592,7 +596,7 @@ private fun AppDetailInspector(
                             title = "${stringResource(Res.string.version_label_latest_stable)} · $stableLabel",
                             subtitle = stringResource(Res.string.home_inspector_stable_hint),
                             accent = MorpheTheme.colors.primary,
-                            target = app.apkDownloadUrl?.let { ApkDownloadTarget.of(app, app.recommendedVersion) },
+                            target = app.apkDownloadUrl?.let { ApkDownloadTarget(app, app.recommendedVersion) },
                         )
 
                         val latestExp = app.experimentalVersions.firstOrNull()
@@ -601,7 +605,7 @@ private fun AppDetailInspector(
                                 title = "${stringResource(Res.string.home_app_row_latest_experimental)} · ${formatVersionTag(latestExp)}",
                                 subtitle = stringResource(Res.string.home_inspector_experimental_hint),
                                 accent = MorpheTheme.colors.warning,
-                                target = app.experimentalDownloadUrl?.let { ApkDownloadTarget.of(app, latestExp) },
+                                target = app.experimentalDownloadUrl?.let { ApkDownloadTarget(app, latestExp) },
                             )
                         }
 
@@ -885,7 +889,7 @@ private fun HelperDownloadInspector(
                 onClose = downloads::dismiss,
                 onRetry = { downloads.start(target, download.helper, patchSourceHeader(target.packageName)) },
                 onTryVersion = { version ->
-                    downloads.start(target.withVersion(version), download.helper, patchSourceHeader(target.packageName))
+                    downloads.start(target.copy(version = version), download.helper, patchSourceHeader(target.packageName))
                 },
                 onOpenInBrowser = {
                     target.webSearchUrl?.let { url ->
@@ -1019,7 +1023,7 @@ private fun VersionChipSection(
                 val tooltip = if (buildCodes.size > 1) "$v (${buildCodes.joinToString(", ")})" else null
                 ApkDownloadChip(
                     text = chipText,
-                    target = remember(app, v) { ApkDownloadTarget.of(app, v) },
+                    target = remember(app, v) { ApkDownloadTarget(app, v) },
                     tooltip = tooltip,
                 )
             }

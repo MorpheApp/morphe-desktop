@@ -32,8 +32,8 @@ data class SupportedApp(
      * every device uses, or another declared build if there is none.
      */
     fun downloadUrl(version: String?): String? {
-        val codes = version?.let { versionAbiBuildCodes[it.removePrefix("v")] ?: versionAbiBuildCodes[it] }
-        val buildCode = codes?.let { it[SupportedAbi.ARM64_V8A] ?: it.values.firstOrNull() }
+        val codes = version?.let(::abiBuildCodes).orEmpty()
+        val buildCode = codes[SupportedAbi.ARM64_V8A] ?: codes.values.firstOrNull()
         return getDownloadUrl(packageName, version, buildCode, formFactor)
     }
 
@@ -48,6 +48,13 @@ data class SupportedApp(
         return versionBuildCodes[version.removePrefix("v")]
             ?: versionBuildCodes[version]
             ?: emptySet()
+    }
+
+    /** The build code of each ABI [version] declares one for. */
+    fun abiBuildCodes(version: String): Map<SupportedAbi, Int> {
+        return versionAbiBuildCodes[version.removePrefix("v")]
+            ?: versionAbiBuildCodes[version]
+            ?: emptyMap()
     }
 
     companion object {

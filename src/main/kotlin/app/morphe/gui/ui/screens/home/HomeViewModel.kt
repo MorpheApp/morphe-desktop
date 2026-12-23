@@ -38,7 +38,6 @@ import app.morphe.engine.util.installPatchedApk
 import app.morphe.engine.util.isNewerVersion
 import app.morphe.engine.util.linkTargets
 import app.morphe.gui.batch.BatchPatchCoordinator
-import app.morphe.gui.helpers.ApkDownloadCoordinator
 import app.morphe.gui.batch.BatchTarget
 import app.morphe.gui.data.model.FollowMode
 import app.morphe.gui.data.model.PatchSource
@@ -48,6 +47,7 @@ import app.morphe.gui.data.repository.ChangelogRepository
 import app.morphe.gui.data.repository.ConfigRepository
 import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.data.repository.UpdateCheckRepository
+import app.morphe.gui.helpers.ApkDownloadCoordinator
 import app.morphe.gui.ui.components.SourceUpdateBannerState
 import app.morphe.gui.ui.components.SourceUpdateStatus
 import app.morphe.gui.ui.screens.home.components.AppListFilter

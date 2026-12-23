@@ -8,7 +8,7 @@ package app.morphe.gui.helpers
 import app.morphe.engine.util.Logger
 import app.morphe.gui.data.repository.ConfigRepository
 import java.io.File
-import java.io.OutputStream
+import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.util.concurrent.TimeUnit
@@ -25,13 +25,16 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 
+/** What Morphe remembers about a helper the user trusted or declined. Trust is tied to [id] and the path in [launch]. */
 @Serializable
 data class KnownDownloadHelper(
     val id: String,
     val name: String,
     val version: String,
     val launch: HelperLaunch,
-)
+) {
+    fun isSameAs(id: String, launch: HelperLaunch): Boolean = this.id == id && this.launch.path == launch.path
+}
 
 @Serializable
 data class DownloadHelperPrefs(
@@ -54,7 +57,6 @@ data class DownloadHelper(
     val updatedFrom: String? = null,
 ) {
     val isTrusted: Boolean get() = trust == HelperTrust.TRUSTED
-    val file: File get() = File(launch.path)
 }
 
 data class DownloadHelpersState(
@@ -66,7 +68,11 @@ data class DownloadHelpersState(
 ) {
     val trusted: List<DownloadHelper> get() = helpers.filter { it.isTrusted }
     val untrusted: List<DownloadHelper> get() = helpers.filter { it.trust == HelperTrust.UNTRUSTED }
+
+    /** The helper a version tag starts without showing its menu first. */
     val directHelper: DownloadHelper? get() = trusted.singleOrNull()?.takeIf { openRightAway }
+
+    /** The helper that fetches missing APKs in a batch without being asked. */
     val batchHelper: DownloadHelper? get() = trusted.firstOrNull()?.takeIf { autoDownloadInBatch }
 }
 
@@ -74,16 +80,20 @@ sealed interface AddHelperResult {
     data class Added(val helper: DownloadHelper) : AddHelperResult
     data object NoAnswer : AddHelperResult
     data object InvalidAnswer : AddHelperResult
+    data object NotSaved : AddHelperResult
 }
 
+/** Finds the helpers registered in [DownloadHelperFolder] and keeps which of them the user trusts. */
 class DownloadHelperRepository(
     private val configRepository: ConfigRepository,
+    private val folder: File = DownloadHelperFolder.dir,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val mutex = Mutex()
     private val _state = MutableStateFlow(DownloadHelpersState())
     val state: StateFlow<DownloadHelpersState> = _state.asStateFlow()
 
+    /** Version each helper had before it was updated, by helper id. Guarded by [mutex]. */
     private val updatedThisSession = mutableMapOf<String, String>()
 
     init {
@@ -94,41 +104,47 @@ class DownloadHelperRepository(
         scope.launch { scan() }
     }
 
-    suspend fun scan() = mutex.withLock {
+    private suspend fun scan() = mutex.withLock {
         _state.update { it.copy(isScanning = true) }
-        val registrations = withContext(Dispatchers.IO) { readRegistrations() }
-        var prefs = loadPrefs()
-
-        val bumped = prefs.trusted.map { known ->
-            val current = registrations.firstOrNull { it.id == known.id && it.launch?.path == known.launch.path }
-            if (current != null && current.version != known.version) {
-                updatedThisSession[known.id] = known.version
-                known.copy(name = current.name, version = current.version)
-            } else {
-                known
-            }
+        try {
+            applyScan(readRegistrations())
+        } finally {
+            _state.update { it.copy(isScanning = false) }
         }
-        if (bumped != prefs.trusted) {
-            prefs = prefs.copy(trusted = bumped)
-            savePrefs(prefs)
-        }
+    }
 
-        val found = registrations.map { registration ->
-            val launch = registration.launch!!
-            val isTrusted = prefs.trusted.any { it.id == registration.id && it.launch.path == launch.path }
+    private suspend fun applyScan(registrations: List<HelperRegistration>) {
+        val registered = registrations.mapNotNull { registration -> registration.launch?.let { registration to it } }
+
+        // A new version at the trusted path stays trusted, and is shown as updated
+        configRepository.updateDownloadHelpers { prefs ->
+            prefs.copy(
+                trusted = prefs.trusted.map { known ->
+                    val [current, _] = registered.firstOrNull { [registration, launch] -> known.isSameAs(registration.id, launch) }
+                        ?: return@map known
+                    if (current.version == known.version) return@map known
+                    updatedThisSession[known.id] = known.version
+                    known.copy(name = current.name, version = current.version)
+                }
+            )
+        }
+        val prefs = configRepository.loadConfig().downloadHelpers
+
+        val found = registered.map { [registration, launch] ->
+            val isTrusted = prefs.trusted.any { it.isSameAs(registration.id, launch) }
             DownloadHelper(
                 id = registration.id,
-                name = registration.name.take(MAX_NAME_LENGTH),
+                name = registration.name,
                 version = registration.version,
-                author = registration.author?.takeIf { it.isNotBlank() },
-                website = registration.website?.takeIf { it.startsWith("https://") },
+                author = registration.author,
+                website = registration.website,
                 launch = launch,
                 trust = if (isTrusted) HelperTrust.TRUSTED else HelperTrust.UNTRUSTED,
                 updatedFrom = if (isTrusted) updatedThisSession[registration.id] else null,
             )
         }
         val missing = prefs.trusted
-            .filter { known -> found.none { it.id == known.id && it.launch.path == known.launch.path } }
+            .filter { known -> found.none { known.isSameAs(it.id, it.launch) } }
             .map { known ->
                 DownloadHelper(
                     id = known.id,
@@ -142,17 +158,16 @@ class DownloadHelperRepository(
             }
 
         val helpers = (found + missing).sortedWith(compareBy({ it.trust.ordinal }, { it.name.lowercase() }))
-        val awaiting = _state.value.awaitingTrust?.takeIf { pending -> found.any { it.matches(pending) && !it.isTrusted } }
-            ?: found.firstOrNull { helper ->
-                !helper.isTrusted && prefs.declined.none { it.id == helper.id && it.launch.path == helper.launch.path }
-            }
-        _state.update {
-            it.copy(
+        val untrusted = found.filterNot { it.isTrusted }
+        _state.update { state ->
+            state.copy(
                 helpers = helpers,
                 openRightAway = prefs.openRightAway,
                 autoDownloadInBatch = prefs.autoDownloadInBatch,
-                awaitingTrust = awaiting,
-                isScanning = false,
+                // Keeps the prompt that is open, otherwise asks about the first helper the user hasn't decided on
+                awaitingTrust = state.awaitingTrust?.let { pending ->
+                    untrusted.firstOrNull { it.id == pending.id && it.launch.path == pending.launch.path }
+                } ?: untrusted.firstOrNull { helper -> prefs.declined.none { it.isSameAs(helper.id, helper.launch) } },
             )
         }
     }
@@ -171,21 +186,22 @@ class DownloadHelperRepository(
 
     fun decline(helper: DownloadHelper) = edit { prefs ->
         prefs.copy(
-            trusted = prefs.trusted.filterNot { it.id == helper.id && it.launch.path == helper.launch.path },
+            trusted = prefs.trusted.filterNot { it.isSameAs(helper.id, helper.launch) },
             declined = prefs.declined.filterNot { it.id == helper.id } + helper.toKnown(),
         )
     }
 
     fun forget(helper: DownloadHelper) {
         scope.launch {
-            withContext(Dispatchers.IO) {
-                val registration = DownloadHelperFolder.registrationFile(helper.id)
-                if (registration.isFile) runCatching { registration.delete() }
+            // A helper that moved is registered again under the same id, and that registration stays
+            val file = registrationFile(helper.id)
+            if (readRegistration(file)?.launch?.path == helper.launch.path && !file.delete()) {
+                Logger.warn("Could not delete download helper registration ${file.name}")
             }
             edit { prefs ->
                 prefs.copy(
-                    trusted = prefs.trusted.filterNot { it.id == helper.id },
-                    declined = prefs.declined.filterNot { it.id == helper.id },
+                    trusted = prefs.trusted.filterNot { it.isSameAs(helper.id, helper.launch) },
+                    declined = prefs.declined.filterNot { it.isSameAs(helper.id, helper.launch) },
                 )
             }
         }
@@ -195,17 +211,24 @@ class DownloadHelperRepository(
 
     fun setAutoDownloadInBatch(enabled: Boolean) = edit { it.copy(autoDownloadInBatch = enabled) }
 
+    /** Runs [file] once to read its registration, saves it and asks whether to trust it. */
     suspend fun add(file: File): AddHelperResult = withContext(Dispatchers.IO) {
         val launch = HelperLaunch(
             type = if (file.extension.equals("jar", ignoreCase = true)) HelperLaunchType.JAR else HelperLaunchType.EXECUTABLE,
             path = file.absolutePath,
         )
         val answer = describe(launch) ?: return@withContext AddHelperResult.NoAnswer
-        val registration = runCatching { HelperJson.decodeFromString<HelperRegistration>(answer) }.getOrNull()
+        val registration = decodeRegistration(answer, launch.path)
             ?.copy(launch = launch)
             ?.takeIf { it.isValid() }
+            ?.trimmed()
             ?: return@withContext AddHelperResult.InvalidAnswer
-        writeRegistration(registration)
+        try {
+            writeRegistration(registration)
+        } catch (e: IOException) {
+            Logger.error("Could not save the registration of download helper ${registration.id}", e)
+            return@withContext AddHelperResult.NotSaved
+        }
         edit { prefs -> prefs.copy(declined = prefs.declined.filterNot { it.id == registration.id }) }.join()
         val added = _state.value.helpers.firstOrNull { it.id == registration.id && it.launch == launch }
             ?: return@withContext AddHelperResult.InvalidAnswer
@@ -215,23 +238,17 @@ class DownloadHelperRepository(
 
     private fun edit(transform: (DownloadHelperPrefs) -> DownloadHelperPrefs) = scope.launch {
         mutex.withLock {
-            val prefs = loadPrefs()
-            val updated = transform(prefs)
-            if (updated != prefs) savePrefs(updated)
+            configRepository.updateDownloadHelpers(transform)
             _state.update { it.copy(awaitingTrust = null) }
         }
         scan()
     }
 
-    private suspend fun loadPrefs(): DownloadHelperPrefs = configRepository.loadConfig().downloadHelpers
-
-    private suspend fun savePrefs(prefs: DownloadHelperPrefs) {
-        configRepository.saveConfig(configRepository.loadConfig().copy(downloadHelpers = prefs))
-    }
-
     private fun describe(launch: HelperLaunch): String? {
         val process = try {
-            ProcessBuilder(launch.command("--morphe-describe")).redirectErrorStream(false).start()
+            ProcessBuilder(launch.command("--morphe-describe"))
+                .redirectError(ProcessBuilder.Redirect.DISCARD)
+                .start()
         } catch (e: Exception) {
             Logger.warn("Could not start ${launch.path} to describe it: ${e.message}")
             return null
@@ -239,7 +256,7 @@ class DownloadHelperRepository(
         process.outputStream.close()
         val output = StringBuilder()
         val reader = Thread {
-            runCatching {
+            try {
                 process.inputStream.bufferedReader().use { input ->
                     val buffer = CharArray(4096)
                     while (output.length < MAX_REGISTRATION_BYTES) {
@@ -248,43 +265,66 @@ class DownloadHelperRepository(
                         output.appendRange(buffer, 0, read)
                     }
                 }
+            } catch (e: IOException) {
+                Logger.warn("Could not read the --morphe-describe answer of ${launch.path}: ${e.message}")
             }
         }.apply { isDaemon = true; start() }
-        Thread { runCatching { process.errorStream.transferTo(OutputStream.nullOutputStream()) } }
-            .apply { isDaemon = true; start() }
-        val finished = process.waitFor(DESCRIBE_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-        if (!finished) {
-            process.destroyForcibly()
+        if (!process.waitFor(DESCRIBE_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
             Logger.warn("${launch.path} did not answer --morphe-describe in time")
+            process.stopTree()
             return null
         }
         reader.join(1_000)
-        if (process.exitValue() != 0) return null
+        if (process.exitValue() != 0) {
+            Logger.warn("${launch.path} answered --morphe-describe with exit code ${process.exitValue()}")
+            return null
+        }
         return output.toString().trim().substringFrom('{')
     }
 
+    private fun registrationFile(id: String): File = File(folder, "$id.json")
+
     private fun readRegistrations(): List<HelperRegistration> {
-        val files = DownloadHelperFolder.dir.listFiles { file -> file.isFile && file.extension == "json" }.orEmpty()
+        val files = folder.listFiles { file -> file.isFile && file.extension == "json" }.orEmpty()
         return files.mapNotNull { file ->
-            if (file.length() > MAX_REGISTRATION_BYTES) return@mapNotNull null
-            val registration = runCatching { HelperJson.decodeFromString<HelperRegistration>(file.readText()) }
-                .onFailure { Logger.warn("Ignoring download helper registration ${file.name}: ${it.message}") }
-                .getOrNull()
-                ?: return@mapNotNull null
-            registration.takeIf { it.isValid() && file.nameWithoutExtension == it.id }
+            readRegistration(file)
+                ?.takeIf { it.isValid() && file.nameWithoutExtension == it.id }
+                ?.trimmed()
         }
     }
 
+    private fun readRegistration(file: File): HelperRegistration? {
+        if (!file.isFile || file.length() > MAX_REGISTRATION_BYTES) return null
+        val text = try {
+            file.readText()
+        } catch (e: IOException) {
+            Logger.warn("Could not read download helper registration ${file.name}: ${e.message}")
+            return null
+        }
+        return decodeRegistration(text, file.name)
+    }
+
+    private fun decodeRegistration(text: String, origin: String): HelperRegistration? = try {
+        HelperJson.decodeFromString<HelperRegistration>(text)
+    } catch (e: IllegalArgumentException) {
+        Logger.warn("Ignoring invalid download helper registration from $origin: ${e.message}")
+        null
+    }
+
     private fun writeRegistration(registration: HelperRegistration) {
-        val folder = DownloadHelperFolder.dir.apply { mkdirs() }
+        folder.mkdirs()
         val temp = File.createTempFile(".${registration.id}", ".tmp", folder)
-        temp.writeText(HelperJson.encodeToString(HelperRegistration.serializer(), registration))
-        Files.move(
-            temp.toPath(),
-            DownloadHelperFolder.registrationFile(registration.id).toPath(),
-            StandardCopyOption.REPLACE_EXISTING,
-            StandardCopyOption.ATOMIC_MOVE,
-        )
+        try {
+            temp.writeText(HelperJson.encodeToString(HelperRegistration.serializer(), registration))
+            Files.move(
+                temp.toPath(),
+                registrationFile(registration.id).toPath(),
+                StandardCopyOption.REPLACE_EXISTING,
+                StandardCopyOption.ATOMIC_MOVE,
+            )
+        } finally {
+            Files.deleteIfExists(temp.toPath())
+        }
     }
 
     private fun HelperRegistration.isValid(): Boolean {
@@ -296,20 +336,27 @@ class DownloadHelperRepository(
             File(launch.path).let { it.isAbsolute && it.isFile }
     }
 
-    private fun DownloadHelper.toKnown() = KnownDownloadHelper(id = id, name = name, version = version, launch = launch)
+    /** Cuts what the helper says about itself to a length that is fine to show. */
+    private fun HelperRegistration.trimmed() = copy(
+        name = name.trim().take(MAX_TEXT_LENGTH),
+        version = version.trim().take(MAX_TEXT_LENGTH),
+        author = author?.trim()?.take(MAX_TEXT_LENGTH)?.ifEmpty { null },
+        website = website?.takeIf { it.startsWith("https://") },
+    )
 
-    private fun DownloadHelper.matches(other: DownloadHelper) = id == other.id && launch.path == other.launch.path
+    private fun DownloadHelper.toKnown() = KnownDownloadHelper(id = id, name = name, version = version, launch = launch)
 
     private fun String.substringFrom(char: Char): String = indexOf(char).let { if (it < 0) this else substring(it) }
 
     private companion object {
         val ID_PATTERN = Regex("[a-z0-9._-]{1,100}")
-        const val MAX_NAME_LENGTH = 50
+        const val MAX_TEXT_LENGTH = 50
         const val MAX_REGISTRATION_BYTES = 64 * 1024
         const val DESCRIBE_TIMEOUT_SECONDS = 10L
     }
 }
 
+/** Command line that starts the helper with [arguments], running a jar with the Java Morphe runs on. */
 fun HelperLaunch.command(vararg arguments: String): List<String> = when (type) {
     HelperLaunchType.JAR -> listOf(File(System.getProperty("java.home"), "bin/java").absolutePath, "-jar", path)
     HelperLaunchType.EXECUTABLE -> listOf(path)

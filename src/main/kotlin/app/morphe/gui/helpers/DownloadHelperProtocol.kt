@@ -75,7 +75,15 @@ data class HelperProgress(
     val downloadedBytes: Long? = null,
     val totalBytes: Long? = null,
     val message: String? = null,
-)
+) {
+    /** Downloaded share from 0 to 1, or null until the helper reports both sizes. */
+    val fraction: Float?
+        get() {
+            val done = downloadedBytes ?: return null
+            val total = totalBytes?.takeIf { it > 0 } ?: return null
+            return (done.toFloat() / total).coerceIn(0f, 1f)
+        }
+}
 
 internal val HelperJson = Json {
     ignoreUnknownKeys = true
@@ -84,6 +92,7 @@ internal val HelperJson = Json {
     prettyPrint = true
 }
 
+/** Per-user folder helpers register in, shared by every Morphe install on the computer. */
 object DownloadHelperFolder {
     val dir: File
         get() {
@@ -101,6 +110,4 @@ object DownloadHelperFolder {
                 }
             }
         }
-
-    fun registrationFile(id: String): File = File(dir, "$id.json")
 }

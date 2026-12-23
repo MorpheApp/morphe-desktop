@@ -524,7 +524,7 @@ private fun VersionChipGroup(
             val tooltip = if (buildCodes.size > 1) "$v (${buildCodes.joinToString(", ")})" else null
             ApkDownloadChip(
                 text = chipText,
-                target = remember(app, v) { ApkDownloadTarget.of(app, v) },
+                target = remember(app, v) { ApkDownloadTarget(app, v) },
                 tooltip = tooltip,
                 onCard = false,
             )

@@ -6,6 +6,8 @@
 package app.morphe.gui.helpers
 
 import app.morphe.engine.MorpheData
+import app.morphe.engine.OriginalApkStore
+import app.morphe.engine.apk.AndroidArchitectures
 import app.morphe.engine.apk.ApkInspector
 import app.morphe.engine.model.SupportedApp
 import app.morphe.engine.util.DownloadUrlResolver
@@ -16,11 +18,16 @@ import app.morphe.gui.util.DeviceMonitor
 import app.morphe.patcher.patch.FormFactor
 import app.morphe.patcher.patch.SupportedAbi
 import java.io.File
+import java.io.IOException
 import java.net.URLEncoder
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -28,11 +35,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
+/** The [version] of [app] to download, or any version when null. */
 data class ApkDownloadTarget(
     val app: SupportedApp,
     val version: String?,
@@ -41,7 +50,7 @@ data class ApkDownloadTarget(
     val appName: String get() = app.displayName
     val versionCodes: List<Int> get() = version?.let { app.requiredBuildCodes(it).sorted() }.orEmpty()
     val abiBuildCodes: Map<String, Int>
-        get() = version?.let { app.versionAbiBuildCodes[it] }.orEmpty().mapKeys { it.key.abiName }
+        get() = version?.let(app::abiBuildCodes).orEmpty().mapKeys { it.key.abiName }
     val compatibleVersions: List<String>
         get() = (app.supportedVersions + app.experimentalVersions).filter { it != version }.distinct()
     val webSearchUrl: String?
@@ -49,50 +58,59 @@ data class ApkDownloadTarget(
 
     fun supportedAbis(deviceAbi: String?): List<String> {
         if (deviceAbi != null) {
-            return if (deviceAbi == ARM64) listOf(ARM64, ARMEABI) else listOf(deviceAbi)
+            return if (deviceAbi == AndroidArchitectures.ARM64_V8A) {
+                listOf(AndroidArchitectures.ARM64_V8A, AndroidArchitectures.ARMEABI_V7A)
+            } else {
+                listOf(deviceAbi)
+            }
         }
         val declared = ABI_ORDER.filter { it in abiBuildCodes }
         return declared.ifEmpty { ABI_ORDER }
     }
 
-    fun withVersion(other: String) = copy(version = other.removePrefix("v"))
-
-    companion object {
-        fun of(app: SupportedApp, version: String?) = ApkDownloadTarget(app, version?.removePrefix("v"))
-    }
+    /** Whether an APK of [packageName] and [version] is what was asked for, or another version the patches support. */
+    fun accepts(packageName: String, version: String?): Boolean =
+        packageName == this.packageName &&
+            (this.version == null || version == this.version || version in compatibleVersions)
 }
 
-private const val ARM64 = "arm64-v8a"
-private const val ARMEABI = "armeabi-v7a"
-private val ABI_ORDER = listOf(ARM64, ARMEABI, "x86_64", "x86")
+private val ABI_ORDER = listOf(
+    AndroidArchitectures.ARM64_V8A,
+    AndroidArchitectures.ARMEABI_V7A,
+    AndroidArchitectures.X86_64,
+    AndroidArchitectures.X86,
+)
 
 private val SupportedAbi.abiName: String
     get() = when (this) {
-        SupportedAbi.ARM64_V8A -> ARM64
-        SupportedAbi.ARMEABI_V7A -> ARMEABI
-        SupportedAbi.X86_64 -> "x86_64"
-        SupportedAbi.X86 -> "x86"
+        SupportedAbi.ARM64_V8A -> AndroidArchitectures.ARM64_V8A
+        SupportedAbi.ARMEABI_V7A -> AndroidArchitectures.ARMEABI_V7A
+        SupportedAbi.X86_64 -> AndroidArchitectures.X86_64
+        SupportedAbi.X86 -> AndroidArchitectures.X86
     }
 
 sealed interface ApkDownloadProblem {
     data class Helper(val failure: HelperFailure, val message: String?) : ApkDownloadProblem
     data class WrongFile(val foundPackage: String?, val foundVersion: String?) : ApkDownloadProblem
+    data object NotSaved : ApkDownloadProblem
 }
 
 sealed interface ApkDownloadStage {
-    data class Downloading(val progress: HelperRunProgress? = null) : ApkDownloadStage
+    /** Another helper download is running, only one runs at a time. */
+    data object Waiting : ApkDownloadStage
+    data class Downloading(val progress: HelperProgress? = null) : ApkDownloadStage
     data object Checking : ApkDownloadStage
     data class Failed(val problem: ApkDownloadProblem) : ApkDownloadStage
     data object CancelledInHelper : ApkDownloadStage
 
-    val isRunning: Boolean get() = this is Downloading || this == Checking
+    val isRunning: Boolean get() = this == Waiting || this is Downloading || this == Checking
 }
 
 data class ApkDownload(
     val target: ApkDownloadTarget,
     val helper: DownloadHelper,
     val abis: List<String>,
-    val stage: ApkDownloadStage = ApkDownloadStage.Downloading(),
+    val stage: ApkDownloadStage = ApkDownloadStage.Waiting,
 )
 
 data class DeliveredApk(
@@ -111,7 +129,11 @@ sealed interface ApkFetchResult {
     data class Failed(val problem: ApkDownloadProblem) : ApkFetchResult
 }
 
-class ApkDownloadCoordinator {
+/** App-scoped runner of helper downloads, so one keeps going while the user navigates. */
+class ApkDownloadCoordinator(
+    private val resolveUrl: (url: String, patchSources: PatchSourceHeaders?) -> String =
+        { url, patchSources -> DownloadUrlResolver.resolveRedirects(url, patchSources = patchSources) },
+) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val helperLock = Mutex()
     private var job: Job? = null
@@ -126,7 +148,13 @@ class ApkDownloadCoordinator {
     val delivered: SharedFlow<DeliveredApk> = _delivered.asSharedFlow()
 
     init {
-        scope.launch(Dispatchers.IO) { MorpheData.helperRequestsDir.deleteRecursively() }
+        // Requests an earlier session left behind, listed now so that none started from here on is among them
+        val leftovers = MorpheData.helperRequestsDir.listFiles().orEmpty()
+        if (leftovers.isNotEmpty()) {
+            scope.launch(Dispatchers.IO) {
+                leftovers.filterNot { it.deleteRecursively() }.forEach { Logger.warn("Could not delete old download helper request $it") }
+            }
+        }
     }
 
     val isBusy: Boolean get() = _active.value?.stage?.isRunning == true
@@ -136,9 +164,11 @@ class ApkDownloadCoordinator {
         val abis = target.supportedAbis(deviceAbi())
         _active.value = ApkDownload(target, helper, abis)
         job = scope.launch {
-            val result = fetch(target, helper, patchSources) { progress ->
-                _active.update { it?.copy(stage = progress) }
+            val result = fetch(target, helper, patchSources, abis) { stage ->
+                // A cancelled download must not touch the one started after it
+                _active.update { if (isActive) it?.copy(stage = stage) else it }
             }
+            ensureActive()
             when (result) {
                 is ApkFetchResult.Delivered -> {
                     _active.value = null
@@ -162,54 +192,70 @@ class ApkDownloadCoordinator {
         _active.value = null
     }
 
+    /** Gets [target] with [helper] once no other helper is running, and keeps the APK if it is the right one. */
     suspend fun fetch(
         target: ApkDownloadTarget,
         helper: DownloadHelper,
         patchSources: PatchSourceHeaders?,
+        abis: List<String> = target.supportedAbis(deviceAbi()),
         onStage: (ApkDownloadStage) -> Unit,
-    ): ApkFetchResult {
-        return helperLock.withLock {
-            onStage(ApkDownloadStage.Downloading())
-            val webSearchUrl = resolveWebSearchUrl(target, patchSources)
-            val abis = target.supportedAbis(deviceAbi())
-            val outcome = DownloadHelperRunner.run(
-                helper = helper,
-                request = { requestId, outputDir -> buildRequest(target, abis, webSearchUrl, requestId, outputDir) },
-                onProgress = { onStage(ApkDownloadStage.Downloading(it)) },
-            )
+    ): ApkFetchResult = helperLock.withLock {
+        onStage(ApkDownloadStage.Downloading())
+        val webSearchUrl = resolveWebSearchUrl(target, patchSources)
+        DownloadHelperRunner.run(
+            helper = helper,
+            request = { requestId, outputDir -> buildRequest(target, abis, webSearchUrl, requestId, outputDir) },
+            onProgress = { onStage(ApkDownloadStage.Downloading(it)) },
+        ) { outcome ->
             when (outcome) {
                 HelperRunOutcome.CancelledInHelper -> ApkFetchResult.CancelledInHelper
                 is HelperRunOutcome.Failed -> ApkFetchResult.Failed(ApkDownloadProblem.Helper(outcome.failure, outcome.helperMessage))
                 is HelperRunOutcome.Delivered -> {
                     onStage(ApkDownloadStage.Checking)
-                    check(target, helper, outcome)
+                    checkAndKeep(target, helper, outcome)
                 }
             }
         }
     }
 
-    private suspend fun check(
+    /**
+     * Moves the delivered file to the downloaded APKs only after it passed the checks, so a wrong
+     * one never replaces an earlier download.
+     */
+    private suspend fun checkAndKeep(
         target: ApkDownloadTarget,
         helper: DownloadHelper,
         outcome: HelperRunOutcome.Delivered,
-    ): ApkFetchResult = withContext(Dispatchers.IO) {
+    ): ApkFetchResult {
         val inspection = ApkInspector.inspect(outcome.file)
         val version = inspection?.versionName
-        val acceptedVersions = listOfNotNull(target.version) + target.compatibleVersions
-        val packageMatches = inspection?.packageName == target.packageName
-        val versionMatches = target.version == null || version in acceptedVersions
-        if (!packageMatches || !versionMatches) {
+        if (inspection == null || !target.accepts(inspection.packageName, version)) {
             Logger.warn(
                 "Download helper ${helper.id} sent ${inspection?.packageName} $version, " +
                     "expected ${target.packageName} ${target.version ?: "any"}; deleting it"
             )
-            outcome.file.delete()
-            return@withContext ApkFetchResult.Failed(ApkDownloadProblem.WrongFile(inspection?.packageName, version))
+            return ApkFetchResult.Failed(ApkDownloadProblem.WrongFile(inspection?.packageName, version))
         }
-        Logger.info("Download helper ${helper.id} delivered ${target.packageName} $version (${outcome.file.length()} bytes)")
-        ApkFetchResult.Delivered(
+        currentCoroutineContext().ensureActive()
+
+        // Named after the version it is, which can be another one than was asked for
+        val name = OriginalApkStore.fileNameFor(
+            packageName = target.packageName,
+            version = version ?: inspection.versionCode?.toString().orEmpty(),
+            extension = outcome.file.extension,
+        )
+        val kept = File(MorpheData.downloadedApksDir, name)
+        try {
+            kept.parentFile.mkdirs()
+            Files.move(outcome.file.toPath(), kept.toPath(), StandardCopyOption.REPLACE_EXISTING)
+        } catch (e: IOException) {
+            Logger.error("Could not save the APK download helper ${helper.id} delivered to $kept", e)
+            return ApkFetchResult.Failed(ApkDownloadProblem.NotSaved)
+        }
+        Logger.info("Download helper ${helper.id} delivered $name (${kept.length()} bytes)")
+        return ApkFetchResult.Delivered(
             DeliveredApk(
-                file = outcome.file,
+                file = kept,
                 target = target,
                 helper = helper,
                 source = outcome.source,
@@ -221,7 +267,7 @@ class ApkDownloadCoordinator {
     private suspend fun resolveWebSearchUrl(target: ApkDownloadTarget, patchSources: PatchSourceHeaders?): String =
         withContext(Dispatchers.IO) {
             val url = target.webSearchUrl ?: return@withContext fallbackUrl(target)
-            DownloadUrlResolver.resolveRedirects(url, patchSources = patchSources)
+            resolveUrl(url, patchSources)
         }
 
     private fun buildRequest(
