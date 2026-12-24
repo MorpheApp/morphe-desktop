@@ -36,9 +36,7 @@ data class SavedBatchQueue(
     val targets: List<BatchTarget>,
     val excluded: Set<String> = emptySet(),
     val policy: BatchInstallPolicy = BatchInstallPolicy.SAVE_ONLY,
-) {
-    val queued: List<BatchTarget> get() = targets.filter { it.id !in excluded }
-}
+)
 
 /** Where the unpatched local APK/bundle for a queued app comes from. */
 sealed interface BatchApkSource {

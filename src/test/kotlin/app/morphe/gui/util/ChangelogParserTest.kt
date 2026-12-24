@@ -36,6 +36,12 @@ class ChangelogParserTest {
 
     private val entries = ChangelogParser.parse(sample)
 
+    private fun hasChangesFor(
+        entries: List<ChangelogEntry>,
+        installedVersion: String?,
+        appNames: Collection<String>,
+    ): Boolean = ChangelogParser.hasChangesFor(entries, installedVersion, ChangelogSubject(appNames.toSet()))
+
     @Test
     fun `parses every heading style newest first`() {
         assertEquals(listOf("1.39.0", "1.38.0", "1.37.0"), entries.map { it.version })
@@ -57,25 +63,25 @@ class ChangelogParserTest {
 
     @Test
     fun `sub-scope matches its parent app`() {
-        assertTrue(ChangelogParser.hasChangesFor(entries, "1.38.0", listOf("YouTube")))
+        assertTrue(hasChangesFor(entries, "1.38.0", listOf("YouTube")))
     }
 
     @Test
     fun `only newer entries count`() {
-        assertTrue(ChangelogParser.hasChangesFor(entries, "1.38.0", listOf("Reddit")))
-        assertFalse(ChangelogParser.hasChangesFor(entries, "1.39.0", listOf("Reddit")))
+        assertTrue(hasChangesFor(entries, "1.38.0", listOf("Reddit")))
+        assertFalse(hasChangesFor(entries, "1.39.0", listOf("Reddit")))
     }
 
     @Test
     fun `an app untouched by newer entries gets no badge`() {
-        assertFalse(ChangelogParser.hasChangesFor(entries, "1.38.0", listOf("YouTube Music")))
-        assertTrue(ChangelogParser.hasChangesFor(entries, "1.37.0", listOf("YouTube Music")))
+        assertFalse(hasChangesFor(entries, "1.38.0", listOf("YouTube Music")))
+        assertTrue(hasChangesFor(entries, "1.37.0", listOf("YouTube Music")))
     }
 
     @Test
     fun `experimental support additions alone do not count`() {
         val onlyExperimental = entries.filter { it.version == "1.37.0" }
-        assertFalse(ChangelogParser.hasChangesFor(onlyExperimental, "1.36.0", listOf("YouTube")))
+        assertFalse(hasChangesFor(onlyExperimental, "1.36.0", listOf("YouTube")))
     }
 
     @Test
@@ -88,17 +94,17 @@ class ChangelogParserTest {
             * **YouTube:** Fix seekbar rendering
             """.trimIndent()
         )
-        assertTrue(ChangelogParser.hasChangesFor(mixed, "1.0.0", listOf("YouTube")))
+        assertTrue(hasChangesFor(mixed, "1.0.0", listOf("YouTube")))
     }
 
     @Test
     fun `empty name list never matches`() {
-        assertFalse(ChangelogParser.hasChangesFor(entries, "1.36.0", emptyList()))
+        assertFalse(hasChangesFor(entries, "1.36.0", emptyList()))
     }
 
     @Test
     fun `scope matching is case insensitive`() {
-        assertTrue(ChangelogParser.hasChangesFor(entries, "1.38.0", listOf("reddit")))
+        assertTrue(hasChangesFor(entries, "1.38.0", listOf("reddit")))
     }
 
     @Test
@@ -152,8 +158,8 @@ class ChangelogParserTest {
             + General update for Telegram users
         """.trimIndent()
         val parsed = ChangelogParser.parse(md)
-        assertTrue(ChangelogParser.hasChangesFor(parsed, "1.0.0", listOf("ZArchiver")))
-        assertTrue(ChangelogParser.hasChangesFor(parsed, "1.0.0", listOf("Telegram")))
+        assertTrue(hasChangesFor(parsed, "1.0.0", listOf("ZArchiver")))
+        assertTrue(hasChangesFor(parsed, "1.0.0", listOf("Telegram")))
     }
 
     @Test
@@ -255,6 +261,6 @@ class ChangelogParserTest {
         assertFalse(ChangelogParser.stopsAbove(devEntries, "1.20.0"))
         val merged = ChangelogParser.entriesSince(devEntries, "1.18.0", stableHistory)
         assertEquals(listOf("1.21.0-dev.1", "1.20.0", "1.19.0"), merged.map { it.version })
-        assertTrue(ChangelogParser.hasChangesFor(merged, "1.18.0", listOf("ZArchiver")))
+        assertTrue(hasChangesFor(merged, "1.18.0", listOf("ZArchiver")))
     }
 }

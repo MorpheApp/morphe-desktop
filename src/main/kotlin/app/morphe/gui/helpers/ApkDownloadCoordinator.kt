@@ -26,7 +26,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -226,7 +225,7 @@ class ApkDownloadCoordinator(
         target: ApkDownloadTarget,
         helper: DownloadHelper,
         outcome: HelperRunOutcome.Delivered,
-    ): ApkFetchResult {
+    ): ApkFetchResult = withContext(Dispatchers.IO) {
         val inspection = ApkInspector.inspect(outcome.file)
         val version = inspection?.versionName
         if (inspection == null || !target.accepts(inspection.packageName, version)) {
@@ -234,9 +233,9 @@ class ApkDownloadCoordinator(
                 "Download helper ${helper.id} sent ${inspection?.packageName} $version, " +
                     "expected ${target.packageName} ${target.version ?: "any"}; deleting it"
             )
-            return ApkFetchResult.Failed(ApkDownloadProblem.WrongFile(inspection?.packageName, version))
+            return@withContext ApkFetchResult.Failed(ApkDownloadProblem.WrongFile(inspection?.packageName, version))
         }
-        currentCoroutineContext().ensureActive()
+        ensureActive()
 
         // Named after the version it is, which can be another one than was asked for
         val name = OriginalApkStore.fileNameFor(
@@ -250,10 +249,10 @@ class ApkDownloadCoordinator(
             Files.move(outcome.file.toPath(), kept.toPath(), StandardCopyOption.REPLACE_EXISTING)
         } catch (e: IOException) {
             Logger.error("Could not save the APK download helper ${helper.id} delivered to $kept", e)
-            return ApkFetchResult.Failed(ApkDownloadProblem.NotSaved)
+            return@withContext ApkFetchResult.Failed(ApkDownloadProblem.NotSaved)
         }
         Logger.info("Download helper ${helper.id} delivered $name (${kept.length()} bytes)")
-        return ApkFetchResult.Delivered(
+        ApkFetchResult.Delivered(
             DeliveredApk(
                 file = kept,
                 target = target,

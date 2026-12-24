@@ -323,7 +323,7 @@ class PatchSourceManager(
         val blocked = all.mapNotNull { src ->
             blockedEntryFor(src)?.let { src.id to it }
         }.toMap()
-        val enabled = all.filter { it.enabled && it.id !in blocked }
+        val enabled = all.filter { (val id, val enabled) -> enabled && id !in blocked }
         _blockedSources.value = blocked
         cachedEnabledSources = enabled
         _allSources.value = all

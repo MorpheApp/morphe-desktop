@@ -28,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.util.formatFileSize
@@ -64,27 +63,27 @@ internal fun HelperDownloadCard(
     onOpenInBrowser: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = MorpheTheme.colors
+    (val primary, val danger) = MorpheTheme.colors
     val scheme = MaterialTheme.colorScheme
     val target = download.target
     val helperName = download.helper.name
     val stage = download.stage
     val shape = MorpheTheme.shapes.medium
-    val accent = parseHexColor(target.app.appIconColor, colors.primary)
+    val accent = parseHexColor(target.app.appIconColor, primary)
     val versionLabel = target.version ?: stringResource(Res.string.home_card_any_version)
 
-    val (eyebrow, eyebrowColor) = when (stage) {
+    val [eyebrow, eyebrowColor] = when (stage) {
         ApkDownloadStage.Waiting, is ApkDownloadStage.Downloading, ApkDownloadStage.Checking ->
-            stringResource(Res.string.download_helper_getting_with, helperName) to colors.primary
+            stringResource(Res.string.download_helper_getting_with, helperName) to primary
         ApkDownloadStage.CancelledInHelper ->
             stringResource(Res.string.download_helper_cancelled_title, helperName) to scheme.onSurfaceVariant
         is ApkDownloadStage.Failed -> when (stage.problem) {
             is ApkDownloadProblem.WrongFile ->
-                stringResource(Res.string.download_helper_wrong_file_title, target.appName, versionLabel) to colors.danger
+                stringResource(Res.string.download_helper_wrong_file_title, target.appName, versionLabel) to danger
             is ApkDownloadProblem.Helper ->
-                stringResource(Res.string.download_helper_failed_title, helperName) to colors.danger
+                stringResource(Res.string.download_helper_failed_title, helperName) to danger
             ApkDownloadProblem.NotSaved ->
-                stringResource(Res.string.download_helper_not_saved_title, target.appName, versionLabel) to colors.danger
+                stringResource(Res.string.download_helper_not_saved_title, target.appName, versionLabel) to danger
         }
     }
 
@@ -186,7 +185,7 @@ internal fun HelperDownloadCard(
 
         val reason = when (stage) {
             ApkDownloadStage.CancelledInHelper -> null to stringResource(Res.string.download_helper_cancelled_body)
-            is ApkDownloadStage.Failed -> problemText(stage.problem, helperName, target.appName, target.packageName, versionLabel)
+            is ApkDownloadStage.Failed -> problemText(stage.problem, helperName, target.packageName, versionLabel)
             else -> null
         }
         if (reason != null) {
@@ -296,7 +295,6 @@ private fun FailedActions(
 private fun problemText(
     problem: ApkDownloadProblem,
     helperName: String,
-    appName: String,
     packageName: String,
     versionLabel: String,
 ): Pair<String?, String> = when (problem) {
@@ -368,13 +366,13 @@ private fun DownloadingStep(helperName: String, progress: HelperProgress?) {
 
 @Composable
 private fun StepRow(state: StepState, label: String, trailing: String? = null) {
-    val colors = MorpheTheme.colors
+    (val primary, val secondary, val danger) = MorpheTheme.colors
     val scheme = MaterialTheme.colorScheme
     val tint = when (state) {
-        StepState.DONE -> colors.secondary
-        StepState.RUNNING -> colors.primary
+        StepState.DONE -> secondary
+        StepState.RUNNING -> primary
         StepState.PENDING -> scheme.onSurfaceVariant.copy(alpha = 0.5f)
-        StepState.FAILED -> colors.danger
+        StepState.FAILED -> danger
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(16.dp), contentAlignment = Alignment.Center) {

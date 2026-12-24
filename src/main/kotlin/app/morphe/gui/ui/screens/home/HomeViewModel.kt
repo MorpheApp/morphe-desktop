@@ -1673,7 +1673,7 @@ class HomeViewModel(
     // private fun verifyChecksum(
     //     file: File, packageName: String, version: String,
     //     architectures: List<String>, recommendedVersion: String?
-    // ): app.morphe.gui.util.ChecksumStatus { ... }
+    // ): ChecksumStatus { ... }
 
     // Kotlin runs property initializers and init blocks in declaration order, and these
     // coroutines can run synchronously up to their first suspension, so this block must

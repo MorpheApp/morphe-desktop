@@ -25,7 +25,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 /**
@@ -88,8 +87,8 @@ class BlocklistRepository(
 
             val fresh = response.blocked
                 .asSequence()
-                .filter { it.provider.isNotBlank() && it.repo.isNotBlank() }
-                .associateBy { key(it.provider, it.repo) }
+                .filter { (val provider, val repo) -> provider.isNotBlank() && repo.isNotBlank() }
+                .associateBy { (val provider, val repo) -> key(provider, repo) }
             _entries.value = fresh
 
             val cacheFile = cacheFileProvider()
@@ -106,21 +105,15 @@ class BlocklistRepository(
     fun entryForKey(key: String): BlockedEntry? =
         _entries.value[key.lowercase(Locale.US)]
 
-    fun isBlocked(key: String): Boolean =
-        entryForKey(key) != null
-
     fun entryForUrl(rawUrl: String): BlockedEntry? =
         toBlocklistKey(rawUrl)?.let(::entryForKey)
-
-    fun isBlockedUrl(rawUrl: String): Boolean =
-        entryForUrl(rawUrl) != null
 
     private fun decode(cached: String): Map<String, BlockedEntry> {
         if (cached.isBlank()) return emptyMap()
         return try {
             json.decodeFromString<List<BlockedEntry>>(cached)
-                .filter { it.provider.isNotBlank() && it.repo.isNotBlank() }
-                .associateBy { key(it.provider, it.repo) }
+                .filter { (val provider, val repo) -> provider.isNotBlank() && repo.isNotBlank() }
+                .associateBy { (val provider, val repo) -> key(provider, repo) }
         } catch (e: Exception) {
             Logger.warn("Failed to decode cached source blocklist", e)
             emptyMap()

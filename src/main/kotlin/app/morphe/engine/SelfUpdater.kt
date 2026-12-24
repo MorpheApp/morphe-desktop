@@ -91,8 +91,8 @@ object SelfUpdater {
     )
 
     class IncompatibleJavaVersionException(
-        val requiredJavaVersion: Int,
-        val currentJavaVersion: Int,
+        requiredJavaVersion: Int,
+        currentJavaVersion: Int,
         targetVersion: String,
     ) : IOException(
         "Update v$targetVersion requires Java $requiredJavaVersion or newer (currently running Java $currentJavaVersion)"

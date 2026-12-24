@@ -5,6 +5,7 @@
 
 package app.morphe.gui.ui.screens.home.components
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -439,7 +440,7 @@ internal fun SupportedAppsListPane(
             }
 
             // Floating bottom multi-select bar so entering selection never shifts the grid.
-            androidx.compose.animation.AnimatedVisibility(
+            this@Column.AnimatedVisibility(
                 visible = isSelecting,
                 enter = fadeIn() + slideInVertically { it / 2 },
                 exit = fadeOut() + slideOutVertically { it / 2 },

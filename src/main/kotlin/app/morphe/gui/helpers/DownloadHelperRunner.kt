@@ -57,7 +57,7 @@ object DownloadHelperRunner {
         folder: File,
         request: HelperRequest,
         onProgress: (HelperProgress) -> Unit,
-    ): HelperRunOutcome {
+    ): HelperRunOutcome = withContext(Dispatchers.IO) {
         val process = try {
             File(request.outputDir).mkdirs()
             val requestFile = File(folder, "request.json")
@@ -68,7 +68,7 @@ object DownloadHelperRunner {
                 .start()
         } catch (e: Exception) {
             Logger.error("Could not start download helper ${helper.id}", e)
-            return HelperRunOutcome.Failed(HelperFailure.COULD_NOT_START)
+            return@withContext HelperRunOutcome.Failed(HelperFailure.COULD_NOT_START)
         }
         Logger.info("Started download helper ${helper.id} ${helper.version} for ${request.packageName} ${request.versionName ?: "any"}")
 
@@ -94,7 +94,7 @@ object DownloadHelperRunner {
         val exitCode = process.exitValue()
         val result = readHelperFile(File(folder, "result.json"))?.let { decodeOrNull<HelperResult>(it, "result.json") }
         Logger.info("Download helper ${helper.id} exited with $exitCode")
-        return when (exitCode) {
+        when (exitCode) {
             0 -> findOutput(request, result)
             EXIT_CANCELLED -> HelperRunOutcome.CancelledInHelper
             else -> HelperRunOutcome.Failed(HelperFailure.HELPER_FAILED, result?.message?.asHelperMessage())

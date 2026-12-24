@@ -25,7 +25,7 @@ import app.morphe.gui.helpers.InMemoryConfigRepository
 import app.morphe.gui.helpers.writeApk
 import app.morphe.gui.helpers.writeHelperScript
 import app.morphe.gui.util.EnabledSourcesLoader
-import app.morphe.patcher.patch.rawResourcePatch
+import app.morphe.patcher.patch.patch
 import io.ktor.client.HttpClient
 import java.io.File
 import java.nio.file.Files
@@ -33,6 +33,7 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -90,7 +91,7 @@ class BatchHelperFetchTest {
         )
         return EnabledSourcesLoader.Result(
             resolved = listOf(EnabledSourcesLoader.ResolvedSource(DEFAULT_PATCH_SOURCE, patchFile = File(scratch, "patches.mpp"))),
-            loaded = MultiSourceLoader.Result(emptyList(), setOf(rawResourcePatch(name = "Test patch") {}), emptyMap()),
+            loaded = MultiSourceLoader.Result(emptyList(), setOf(patch(name = "Test patch") {}), emptyMap()),
             unionPatches = patches,
             patchesBySource = mapOf(DEFAULT_PATCH_SOURCE.id to patches),
         )
@@ -100,15 +101,15 @@ class BatchHelperFetchTest {
     private suspend fun trustHelper() {
         listOf(FIRST, SECOND).forEach { File(scratch, "$it.apk").writeApk(it, "1.0") }
         val script = File(scratch, "helper.sh").writeHelperScript(
-            """
+            $$"""
             if [ "$1" = "--morphe-describe" ]; then
                 echo '{"protocolVersion":1,"id":"com.example.batch","name":"Batch","version":"1.0"}'
                 exit 0
             fi
-            app=${'$'}(sed -n 's/.*"packageName": "\(.*\)".*/\1/p' "$2")
-            echo "${'$'}app" >> "${runs.absolutePath}"
-            while [ ! -e "${release.absolutePath}" ]; do sleep 0.1; done
-            cp "${scratch.absolutePath}/${'$'}app.apk" output/app.apk
+            app=$(sed -n 's/.*"packageName": "\(.*\)".*/\1/p' "$2")
+            echo "$app" >> "$${runs.absolutePath}"
+            while [ ! -e "$${release.absolutePath}" ]; do sleep 0.1; done
+            cp "$${scratch.absolutePath}/$app.apk" output/app.apk
             """.trimIndent()
         )
         helpers.add(script)
@@ -126,7 +127,7 @@ class BatchHelperFetchTest {
     }
 
     private suspend fun awaitRuns(count: Int) = withTimeout(TIMEOUT) {
-        while (runs.readLines().size < count) delay(50)
+        while (runs.readLines().size < count) delay(50.milliseconds)
     }
 
     private fun BatchRunState.item(packageName: String) = items.single { it.id == packageName }
@@ -138,7 +139,7 @@ class BatchHelperFetchTest {
         release.writeText("")
         coordinator.enqueue(listOf(BatchTarget(FIRST), BatchTarget(SECOND)), isSimpleMode = false)
 
-        val queue = awaitQueue { state -> state.items.all { it.source != null } && state.busyItemIds.isEmpty() }
+        val queue = awaitQueue { (val items, val busyItemIds) -> items.all { it.source != null } && busyItemIds.isEmpty() }
         assertEquals("$FIRST-1.0.apk", queue.item(FIRST).source?.file?.name)
         assertEquals("$SECOND-1.0.apk", queue.item(SECOND).source?.file?.name)
         assertEquals(listOf(null, null), queue.items.map { it.helperFetch })

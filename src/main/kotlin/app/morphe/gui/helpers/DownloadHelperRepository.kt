@@ -128,10 +128,10 @@ class DownloadHelperRepository(
                 }
             )
         }
-        val prefs = configRepository.loadConfig().downloadHelpers
+        (val trusted, val declined, val openRightAway, val autoDownloadInBatch) = configRepository.loadConfig().downloadHelpers
 
         val found = registered.map { [registration, launch] ->
-            val isTrusted = prefs.trusted.any { it.isSameAs(registration.id, launch) }
+            val isTrusted = trusted.any { it.isSameAs(registration.id, launch) }
             DownloadHelper(
                 id = registration.id,
                 name = registration.name,
@@ -143,16 +143,16 @@ class DownloadHelperRepository(
                 updatedFrom = if (isTrusted) updatedThisSession[registration.id] else null,
             )
         }
-        val missing = prefs.trusted
-            .filter { known -> found.none { known.isSameAs(it.id, it.launch) } }
-            .map { known ->
+        val missing = trusted
+            .filter { known -> found.none { (val id, val launch) -> known.isSameAs(id, launch) } }
+            .map { (val id, val name, val version, val launch) ->
                 DownloadHelper(
-                    id = known.id,
-                    name = known.name,
-                    version = known.version,
+                    id = id,
+                    name = name,
+                    version = version,
                     author = null,
                     website = null,
-                    launch = known.launch,
+                    launch = launch,
                     trust = HelperTrust.MISSING,
                 )
             }
@@ -162,12 +162,12 @@ class DownloadHelperRepository(
         _state.update { state ->
             state.copy(
                 helpers = helpers,
-                openRightAway = prefs.openRightAway,
-                autoDownloadInBatch = prefs.autoDownloadInBatch,
+                openRightAway = openRightAway,
+                autoDownloadInBatch = autoDownloadInBatch,
                 // Keeps the prompt that is open, otherwise asks about the first helper the user hasn't decided on
-                awaitingTrust = state.awaitingTrust?.let { pending ->
-                    untrusted.firstOrNull { it.id == pending.id && it.launch.path == pending.launch.path }
-                } ?: untrusted.firstOrNull { helper -> prefs.declined.none { it.isSameAs(helper.id, helper.launch) } },
+                awaitingTrust = state.awaitingTrust?.let { (val pendingId = id, val pendingLaunch = launch) ->
+                    untrusted.firstOrNull { (val id, val launch) -> id == pendingId && launch.path == pendingLaunch.path }
+                } ?: untrusted.firstOrNull { (val id, val launch) -> declined.none { it.isSameAs(id, launch) } },
             )
         }
     }
@@ -230,7 +230,7 @@ class DownloadHelperRepository(
             return@withContext AddHelperResult.NotSaved
         }
         edit { prefs -> prefs.copy(declined = prefs.declined.filterNot { it.id == registration.id }) }.join()
-        val added = _state.value.helpers.firstOrNull { it.id == registration.id && it.launch == launch }
+        val added = _state.value.helpers.firstOrNull { (val id, val helperLaunch = launch) -> id == registration.id && helperLaunch == launch }
             ?: return@withContext AddHelperResult.InvalidAnswer
         if (!added.isTrusted) _state.update { it.copy(awaitingTrust = added) }
         AddHelperResult.Added(added)
@@ -279,7 +279,9 @@ class DownloadHelperRepository(
             Logger.warn("${launch.path} answered --morphe-describe with exit code ${process.exitValue()}")
             return null
         }
-        return output.toString().trim().substringFrom('{')
+        val trimmed = output.toString().trim()
+        val jsonStart = trimmed.indexOf('{')
+        return if (jsonStart < 0) trimmed else trimmed.substring(jsonStart)
     }
 
     private fun registrationFile(id: String): File = File(folder, "$id.json")
@@ -345,8 +347,6 @@ class DownloadHelperRepository(
     )
 
     private fun DownloadHelper.toKnown() = KnownDownloadHelper(id = id, name = name, version = version, launch = launch)
-
-    private fun String.substringFrom(char: Char): String = indexOf(char).let { if (it < 0) this else substring(it) }
 
     private companion object {
         val ID_PATTERN = Regex("[a-z0-9._-]{1,100}")

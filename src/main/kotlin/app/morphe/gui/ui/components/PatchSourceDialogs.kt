@@ -270,8 +270,8 @@ internal fun PatchSourceDialog(
                 )
                 Spacer(Modifier.weight(1f))
             }
-            when {
-                blockedEntry == null && duplicate != null && duplicate.channelDiffers -> {
+            when (blockedEntry) {
+                null if duplicate != null && duplicate.channelDiffers -> {
                     MorpheButton(
                         label = stringResource(Res.string.patch_source_dialog_show, duplicate.position),
                         variant = MorpheButtonVariant.GHOST,
@@ -290,7 +290,7 @@ internal fun PatchSourceDialog(
                         onClick = { onSwitchExisting(duplicate.source, preRelease) },
                     )
                 }
-                blockedEntry == null && duplicate != null -> {
+                null if duplicate != null -> {
                     MorpheDialogActions(
                         confirmLabel = stringResource(Res.string.patch_source_dialog_show, duplicate.position),
                         customConfirmColor = warning,

@@ -135,7 +135,7 @@ class BatchPatchModelsTest {
         val saved = kept.savedQueue
         assertNotNull(saved)
         assertEquals(setOf("com.app.2"), saved.excluded)
-        assertEquals(listOf("com.app.1"), saved.queued.map { it.id })
+        assertEquals(listOf("com.app.1", "com.app.2"), saved.targets.map { it.id })
         assertEquals(BatchInstallPolicy.INSTALL_AFTER, saved.policy)
 
         val encoded = json.encodeToString(SavedBatchQueue.serializer(), saved)

@@ -89,10 +89,10 @@ class DownloadHelperRepositoryTest {
         val new = program("new")
         register(registration(new))
         repository.rescan()
-        val moved = awaitState { it.helpers.size == 2 }
-        assertEquals(new.path, moved.awaitingTrust?.launch?.path, "the new path has to be trusted again")
+        (val helpers, val awaitingTrust) = awaitState { it.helpers.size == 2 }
+        assertEquals(new.path, awaitingTrust?.launch?.path, "the new path has to be trusted again")
 
-        repository.forget(moved.helpers.single { it.trust == HelperTrust.MISSING })
+        repository.forget(helpers.single { it.trust == HelperTrust.MISSING })
         assertEquals(new.path, awaitState { it.helpers.size == 1 }.helpers.single().launch.path)
     }
 

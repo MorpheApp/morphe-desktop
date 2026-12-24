@@ -83,9 +83,9 @@ class BlocklistRepositoryTest {
                 assertTrue(seenUserAgent!!.startsWith("Morphe-Desktop/"))
                 assertEquals(2, repo.entries.value.size)
                 assertEquals("malware distribution", repo.entryForKey("github=badorg/badrepo")?.reason)
-                assertTrue(repo.isBlocked("GITHUB=BADORG/BADREPO"))
-                assertTrue(repo.isBlockedUrl("https://github.com/badorg/badrepo"))
-                assertTrue(repo.isBlockedUrl("Group/Sub/Repo".let { "https://gitlab.com/$it" }))
+                assertNotNull(repo.entryForKey("GITHUB=BADORG/BADREPO"))
+                assertNotNull(repo.entryForUrl("https://github.com/badorg/badrepo"))
+                assertNotNull(repo.entryForUrl("Group/Sub/Repo".let { "https://gitlab.com/$it" }))
                 assertTrue(cacheFile.exists())
 
                 val offlineRepo = BlocklistRepository(
@@ -106,7 +106,7 @@ class BlocklistRepositoryTest {
     }
 
     @Test
-    fun `refresh preserves previous entries on server error malformed json and unreachable host`() = runBlocking {
+    fun `refresh preserves previous entries on server error malformed json and unreachable host`(): Unit = runBlocking {
         var mode = "ok"
         val validPayload = """
             { "version": 1, "blocked": [ { "provider": "github", "repo": "evil/repo", "reason": "blocked" } ] }
@@ -127,15 +127,15 @@ class BlocklistRepositoryTest {
                 endpointUrl = url,
             )
             assertTrue(repo.refresh())
-            assertTrue(repo.isBlocked("github=evil/repo"))
+            assertNotNull(repo.entryForKey("github=evil/repo"))
 
             mode = "error"
             assertFalse(repo.refresh())
-            assertTrue(repo.isBlocked("github=evil/repo"))
+            assertNotNull(repo.entryForKey("github=evil/repo"))
 
             mode = "bad-json"
             assertFalse(repo.refresh())
-            assertTrue(repo.isBlocked("github=evil/repo"))
+            assertNotNull(repo.entryForKey("github=evil/repo"))
 
             val unreachablePort = server.address.port
             server.stop(0)
@@ -147,7 +147,7 @@ class BlocklistRepositoryTest {
             )
             unreachableRepo.loadFromCache()
             assertFalse(unreachableRepo.refresh())
-            assertTrue(unreachableRepo.isBlocked("github=evil/repo"))
+            assertNotNull(unreachableRepo.entryForKey("github=evil/repo"))
         } finally {
             server.stop(0)
             http.close()

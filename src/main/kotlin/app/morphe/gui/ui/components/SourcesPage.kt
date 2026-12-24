@@ -126,7 +126,7 @@ fun SourcesPage(
         if (draggingId == null) workingOrder = sources.map { it.id }
     }
     val canReorder = enabled && sources.size > 1
-    val enabledCount = sources.count { it.enabled && it.id !in blockedSources }
+    val enabledCount = sources.count { (val id, val isEnabled = enabled) -> isEnabled && id !in blockedSources }
     val ordered = workingOrder.mapNotNull { sourcesById[it] }
 
     var entranceShown by rememberSaveable { mutableStateOf(false) }

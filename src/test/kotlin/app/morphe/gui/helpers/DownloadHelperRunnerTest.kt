@@ -77,14 +77,14 @@ class DownloadHelperRunnerTest {
             content = (outcome as? HelperRunOutcome.Delivered)?.file?.readText()
             outcome
         }
-        val delivered = assertIs<HelperRunOutcome.Delivered>(outcome)
-        assertEquals("example.com", delivered.source)
-        assertEquals("app.apk", delivered.file.name)
+        (val file, val source) = assertIs<HelperRunOutcome.Delivered>(outcome)
+        assertEquals("example.com", source)
+        assertEquals("app.apk", file.name)
         assertEquals("apk-bytes", content)
         assertEquals(0.5f, progress.single().fraction)
-        val sent = HelperJson.decodeFromString<HelperRequest>(captured.readText())
-        assertEquals("com.example.app", sent.packageName)
-        assertEquals("1.2.3", sent.versionName)
+        (val packageName, val versionName) = HelperJson.decodeFromString<HelperRequest>(captured.readText())
+        assertEquals("com.example.app", packageName)
+        assertEquals("1.2.3", versionName)
         assertTrue(MorpheData.helperRequestsDir.listFiles().orEmpty().isEmpty())
     }
 

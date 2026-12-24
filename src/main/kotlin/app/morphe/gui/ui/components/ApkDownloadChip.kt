@@ -68,7 +68,7 @@ fun ApkDownloadAction(
     val url = target?.webSearchUrl
     val busy = active?.stage?.isRunning == true
     val openInBrowser: () -> Unit = {
-        if (url != null && target != null) {
+        if (url != null) {
             openUrlAndFollowRedirects(url, patchSourceHeader(target.packageName), uriHandler::openUri)
         }
     }

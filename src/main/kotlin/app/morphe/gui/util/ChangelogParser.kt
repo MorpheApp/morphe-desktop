@@ -228,12 +228,6 @@ object ChangelogParser {
     fun hasChangesFor(
         entries: List<ChangelogEntry>,
         installedVersion: String?,
-        appNames: Collection<String>,
-    ): Boolean = hasChangesFor(entries, installedVersion, ChangelogSubject(appNames.toSet()))
-
-    fun hasChangesFor(
-        entries: List<ChangelogEntry>,
-        installedVersion: String?,
         subject: ChangelogSubject,
     ): Boolean {
         if (subject.appNames.isEmpty()) return false

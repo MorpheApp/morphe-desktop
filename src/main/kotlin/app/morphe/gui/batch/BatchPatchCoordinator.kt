@@ -539,7 +539,9 @@ class BatchPatchCoordinator(
     private fun fetchMissingWithHelper(isSimpleMode: Boolean) {
         val helper = downloadHelpers.state.value.batchHelper ?: return
         _state.value?.items
-            ?.filter { it.state == BatchItemState.NEEDS_APK && it.supportedApp != null && it.helperFetch == null }
+            ?.filter { (val state, val supportedApp, val helperFetch) ->
+                state == BatchItemState.NEEDS_APK && supportedApp != null && helperFetch == null
+            }
             ?.forEach { queueHelperFetch(it.id, helper, isSimpleMode) }
     }
 
