@@ -108,7 +108,7 @@ fun ApkDownloadAction(
                 width = MenuWidth,
             ) {
                 MorpheMenuHeader(
-                    "${target.appName} · ${target.version ?: stringResource(Res.string.download_helper_any_version)}"
+                    "${target.appName} · ${target.version ?: stringResource(Res.string.home_card_any_version)}"
                 )
                 helpers.trusted.forEach { helper ->
                     MorpheMenuItem(

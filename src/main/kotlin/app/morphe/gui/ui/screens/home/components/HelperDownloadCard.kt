@@ -71,7 +71,7 @@ internal fun HelperDownloadCard(
     val stage = download.stage
     val shape = MorpheTheme.shapes.medium
     val accent = parseHexColor(target.app.appIconColor, colors.primary)
-    val versionLabel = target.version ?: stringResource(Res.string.download_helper_any_version)
+    val versionLabel = target.version ?: stringResource(Res.string.home_card_any_version)
 
     val (eyebrow, eyebrowColor) = when (stage) {
         ApkDownloadStage.Waiting, is ApkDownloadStage.Downloading, ApkDownloadStage.Checking ->
@@ -161,7 +161,7 @@ internal fun HelperDownloadCard(
                 when (stage) {
                     ApkDownloadStage.Waiting -> {
                         StepRow(StepState.RUNNING, stringResource(Res.string.batch_helper_waiting))
-                        StepRow(StepState.PENDING, stringResource(Res.string.download_helper_step_download))
+                        StepRow(StepState.PENDING, stringResource(Res.string.download))
                         StepRow(StepState.PENDING, stringResource(Res.string.download_helper_step_checking))
                     }
                     is ApkDownloadStage.Downloading -> {
@@ -175,7 +175,7 @@ internal fun HelperDownloadCard(
                     ApkDownloadStage.CancelledInHelper ->
                         StepRow(StepState.FAILED, stringResource(Res.string.download_helper_step_cancelled))
                     is ApkDownloadStage.Failed -> if (stage.problem is ApkDownloadProblem.Helper) {
-                        StepRow(StepState.FAILED, stringResource(Res.string.download_helper_step_download))
+                        StepRow(StepState.FAILED, stringResource(Res.string.download))
                     } else {
                         StepRow(StepState.DONE, stringResource(Res.string.download_helper_step_downloaded))
                         StepRow(StepState.FAILED, stringResource(Res.string.download_helper_step_checking))
@@ -283,7 +283,7 @@ private fun FailedActions(
             )
         }
         MorpheButton(
-            label = stringResource(Res.string.download_helper_try_again),
+            label = stringResource(Res.string.retry),
             icon = MorpheIcons.Refresh,
             variant = MorpheButtonVariant.PRIMARY,
             size = MorpheButtonSize.COMPACT,

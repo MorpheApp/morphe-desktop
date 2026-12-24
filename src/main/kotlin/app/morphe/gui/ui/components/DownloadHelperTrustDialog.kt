@@ -60,7 +60,7 @@ fun DownloadHelperTrustDialog(
         icon = MorpheIcons.Download,
         actions = {
             MorpheDialogActions(
-                confirmLabel = stringResource(Res.string.download_helper_trust),
+                confirmLabel = stringResource(Res.string.trust),
                 dismissLabel = stringResource(Res.string.download_helper_not_now),
                 onDismiss = onNotNow,
                 onConfirm = onTrust,

@@ -121,7 +121,7 @@ internal fun DownloadHelpersSection() {
                             onClick = repository::rescan,
                         )
                         MorpheButton(
-                            label = stringResource(Res.string.settings_download_helpers_open_folder),
+                            label = stringResource(Res.string.open_folder),
                             icon = MorpheIcons.FolderOpen,
                             variant = MorpheButtonVariant.OUTLINED,
                             size = MorpheButtonSize.COMPACT,
@@ -259,7 +259,7 @@ private fun HelperRow(
                         onClick = onUntrust,
                     )
                     HelperTrust.UNTRUSTED -> MorpheButton(
-                        label = stringResource(Res.string.download_helper_trust),
+                        label = stringResource(Res.string.trust),
                         variant = MorpheButtonVariant.PRIMARY,
                         size = MorpheButtonSize.COMPACT,
                         enabled = enabled,
@@ -268,7 +268,7 @@ private fun HelperRow(
                     HelperTrust.MISSING -> Unit
                 }
                 MorpheButton(
-                    label = stringResource(Res.string.settings_download_helpers_forget),
+                    label = stringResource(Res.string.home_dialog_forget_button),
                     variant = MorpheButtonVariant.GHOST,
                     size = MorpheButtonSize.COMPACT,
                     enabled = enabled,
