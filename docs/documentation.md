@@ -14,7 +14,7 @@ Now that you've done your first run, let's dig deeper into how the magic happens
   - [Simple mode](#gui-simple)
   - [Expert mode](#gui-expert)
   - [Managing patch sources](#gui-expert-sources)
-  - [Patch versions timeline](#gui-expert-source)
+  - [Browsing patches & versions](#gui-expert-source)
   - [Signing key verification & trust](#gui-signing-trust)
   - [Custom app icons (Icon Studio)](#gui-icon-studio)
   - [Link handling ("open with")](#gui-expert-links)
@@ -76,6 +76,7 @@ morphe-data/
   updates/         # temporary staging for self-updates (cleaned up on startup)
   morphe.keystore  # shared default signing key (see --keystore)
   config.json      # preferences + configured sources
+  blocked-sources.json # cached remote patch source blocklist (enforced offline too)
 ```
 
 Both the GUI and the CLI use this folder. In the GUI you can open it from **Settings → System → Storage & cache → Open app data** (located in the Storage sub-page header, with **Open logs** inline on the **Logs** row). On the CLI, `--temporary-files-path` defaults to `tmp/` (override it to send scratch elsewhere) and `--keystore` defaults to `morphe.keystore` here.
@@ -117,14 +118,14 @@ On first launch you're in **Simple** mode. Switch anytime in **Settings → Adva
 <h3 id="gui-simple">Simple mode</h3>
 
 Simple mode is the beginner path, covered step-by-step in the [first-run guide](../README.md#first-run):
-1. On the **Apps** page, drag and drop an APK (or select one from the **Supported apps** list).
+1. On the **Apps** page, drag and drop an APK anywhere on the window, or click any app card to open its right-hand **Inspector** with compatible APK download links and a drop strip.
 2. Morphe analyzes the package and checks patch compatibility across your enabled sources.
-3. If multiple patch sources support the app, an inline source picker on the APK card lets you choose your preferred source (Morphe remembers your choice per app).
+3. If multiple patch sources support the app, an inline source picker on the **Staged APK** card lets you choose your preferred source (Morphe remembers your choice per app).
 4. Click **Patch** to immediately begin patching using tested default patches.
 5. The patching screen streams progress in a clean circular indicator, and on completion brings you straight to the handoff result screen where you can open the output folder, copy the path, install to connected ADB devices, launch the patched app on your device, or view the **Patching report**. If a patch run fails or is cancelled, a dedicated failure screen appears with a root-cause summary, an **Error details** diagnostics dialog, and the **Patching report**.
 
 > [!NOTE]
-> In Simple mode, per-release version browsing (**All versions** / **Browse patches**) is hidden on the **Sources** page, and any source pinned to a specific version in Expert mode automatically follows its configured release channel (**Stable** or **Pre-release**) while in Simple mode.
+> In Simple mode, clicking **Patches** or **Version** on a source card to browse patches or releases is disabled, and any source pinned to a specific version in Expert mode automatically follows its configured release channel (**Stable** or **Pre-release**) while in Simple mode.
 
 <h3 id="gui-expert">Expert mode</h3>
 
@@ -143,7 +144,7 @@ The **Navigation Pill** sits in the center of the bar on Home with an animated s
 | Control                   | What it does                                                                                                                                                                                                                                                           |
 |---------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Sources** tab           | Opens the **Sources page** to add, edit, reorder, refresh, or remove patch sources, switch release channels (**Stable** / **Pre-release**), browse versions (Expert mode), and review signing keys – see [Managing patch sources](#gui-expert-sources). |
-| **Apps** tab              | Opens the **Apps page** with the APK staging area, Supported apps catalog, and Your apps patching history.                                                                                                                                                             |
+| **Apps** tab              | Opens the **Apps page** with the unified apps catalog grid and the contextual right-hand Inspector (APK staging, app details, updates summary, and device status). |
 | **Settings** tab / button | Opens the integrated **Settings page** for preferences, storage & cache management, signing, native lib stripping, and about info – see [Settings](#gui-settings).                                                                                                     |
 | **Loading indicator**     | Displays an animated loading pill while patch manifests and releases are being fetched.                                                                                                                                                                               |
 | **Offline badge**         | Appears when internet connectivity is unavailable; click to retry loading remote sources.                                                                                                                                                                              |
@@ -151,45 +152,51 @@ The **Navigation Pill** sits in the center of the bar on Home with an animated s
 
 <h4 id="gui-expert-home">1. Pick your APK</h4>
 
+The **Apps** page uses a responsive master–detail workspace: an adaptive **apps catalog grid** on the left and a smart contextual **Inspector** on the right.
 
-| Control                                          | What it does                                                                           | CLI equivalent                                                             |
-|--------------------------------------------------|----------------------------------------------------------------------------------------|----------------------------------------------------------------------------|
-| Drag & drop / **Browse files**                   | Choose one APK to patch, or drop/select 2+ files (`.apk`, `.apkm`, `.xapk`, `.apks`) to open [Batch patching](#gui-batch) | positional `<apk>` argument                                                |
-| **Supported apps** list                          | The apps your patches target, each tagged with compatibility status                    | informational – compare with [`list-versions`](#subcommand-3-list-versions) |
-| **Patch source selector**                        | Choose which enabled source to patch with (in Simple mode when multiple sources exist) | `-p <source>`                                                              |
-| **Change APK**                                   | Swap the selected file                                                                 | –                                                                          |
-| **Patch** (Simple mode)                          | Immediately patch using default patches and selected source                            | runs the `patch` command with defaults                                     |
-| **Continue** / **Continue anyway** (Expert mode) | Proceed to patch selection                                                             | `--force` (when it reads *Continue anyway*)                                |
+| Control                                          | What it does                                                                                                               | CLI equivalent                                                             |
+|--------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------|
+| Drag & drop / **Browse files**                   | Drop or select one APK to stage it in the Inspector, or 2+ files (`.apk`, `.apkm`, `.xapk`, `.apks`) to open [Batch patching](#gui-batch) | positional `<apk>` argument                                                |
+| **Apps catalog grid** & filters                  | Browse supported and patched apps with **All**, **Patched**, **Updates**, and **On device** chips, **By source**, **Select**, and sort | informational – compare with [`list-versions`](#subcommand-3-list-versions) |
+| **Patch source selector**                        | Choose which enabled source to patch with (in Simple mode when multiple sources support the staged APK)                    | `-p <source>`                                                              |
+| **Change APK**                                   | Swap the staged file                                                                                                       | –                                                                          |
+| **Patch** (Simple mode)                          | Immediately patch using default patches and selected source                                                                | runs the `patch` command with defaults                                     |
+| **Continue** / **Continue anyway** (Expert mode) | Proceed to patch selection                                                                                                 | `--force` (when it reads *Continue anyway*)                                |
 
-Drop an APK anywhere on the window (the zone reads **Drop APK(s) here** → **Release to drop**) or click it to browse. Picking one file stages it for single-app patching; dropping or selecting 2+ files opens [Batch patching](#gui-batch) directly with all of them queued. Split-APK bundles (`.apkm` / `.xapk` / `.apks`) are merged into a single APK automatically.
+Drag an APK anywhere onto the **Apps** page to bring up a full-window translucent overlay (**Drop APK(s) anywhere to patch** — dropping 1 file stages & inspects it, dropping 2+ files opens [Batch patching](#gui-batch) directly with all of them queued), or click the drop zone in the Inspector to browse. Split-APK bundles (`.apkm` / `.xapk` / `.apks`) are merged into a single APK automatically.
 
-The **Supported apps** list shows what your enabled patch sources can target, each tagged with its compatibility status:
-- **Recommended** (primary color): The exact version tested and targeted by the patch bundle.
-- **Supported** (primary color): Older supported app versions known to work.
-- **Experimental** (warning color): Beta or experimental app releases supported by experimental patches.
-- **Build unsupported** (error color): The app version is known, but the specific build code is not supported (the details show required build codes).
-- **Unsupported** (error color): Untested or incompatible version outside known patch targets.
+**Left pane (Apps catalog grid).** Displays supported and previously patched apps as compact cards in an adaptive multi-column grid, controlled by a unified toolbar:
+- **Pinnable filter chips**: **All**, **Patched**, contextual **Updates** (shown when updates are available), and contextual **On device** (shown when an ADB device is ready or apps are detected). Hover any chip to reveal a pin icon that sets it as the default Home view.
+- **Search**: Filters by app name or package name (shown when more than 4 apps are listed).
+- **By source**: Appears when multiple patch sources provide apps; groups cards under each app's highest-priority source (with an **Other** group for orphaned records).
+- **Select**: Switches cards to checkboxes and shows a floating bottom multi-select bar for [Batch patching](#gui-batch).
+- **Sort dropdown**: **Recommended**, **Name A–Z**, **Name Z–A**, **Updates first**, or **Recently patched**.
+
+Each card displays the app icon, name, form factor badge, a compact status line (*Recommended · v…*, *Any version*, *Patched · v…*, *Patched · v… · On device*, *Update available · v…*, *Modified*, or *APK missing*), a status dot, and a quick-update button or **Install ready** / **Patched** badge. Right-click (or customize) any card to change its color/gradient.
 
 <p align="center">
-  <img src="images/documentation/gui/supported_apps.png" width="70%" alt="Supported Apps" style="vertical-align: middle"/>
+  <img src="images/documentation/gui/supported_apps.png" width="70%" alt="Apps catalog grid" style="vertical-align: middle"/>
 </p>
 
-Once an APK is dropped, Morphe reads its metadata (**Analyzing** / "Reading app metadata…") and shows the APK card with the app name, package, version, and architecture info:
-- In **Simple mode**: The card displays the default patch count and an inline patch source dropdown if multiple sources support the app. Click **Patch** to immediately begin patching.
-- In **Expert mode**: The card displays native architecture details and a **Continue** (or **Continue anyway**) button to enter the patch selection pipeline.
+**Right pane (Contextual Inspector).** Adapts automatically across five states:
+- **Idle**: Shows a clickable time-of-day greeting phrase (toggleable under **Settings → Appearance → App cards → Greeting phrases**), the **Drop APK(s) here** zone, an **Updates available (N)** summary panel (with per-app `vOld → vNew` rows and **Patch all**) when updates exist, and a connected ADB device pill (*"N patched apps installed"*).
+- **App selected** *(click any app card)*: Displays the app identity card (with status and device badges), quick actions for patched apps (**Last patched**, update advice or newer-patch note, **Update** / **Re-patch**, **Install (ADB)** / **Reinstall (ADB)**, **Open output folder**, and **Full options…**), **Download compatible APK** (**Latest Stable**; plus in Expert mode **Latest Experimental** and clickable **All supported stable versions** / **All supported experimental versions** chips), **Patches from** source badges, and a pinned mini drop strip (*"Downloaded the APK? Drop it here or click to browse"*).
+- **Helper download**: Shows live download progress and a **Cancel** button while letting you continue browsing other apps in the grid.
+- **Analyzing**: Displays a loading indicator (*"Analyzing"* / *"Reading app metadata…"*) while reading the APK.
+- **Staged APK**: Shows the **Staged APK** header with a close (`×`) button, a compact 2×2 metadata grid (**Version**, **Build**, **Size**, **Min SDK**), **Arch** badges (in Expert mode, highlighting your connected device's architecture when multiple are present), **From** source badges (or an inline dropdown in Simple mode when multiple sources apply), a **Downloaded by** badge when fetched by a [download helper](#gui-download-helpers), a compatibility status bar (**Recommended**, **Supported**, **Experimental**, **Build unsupported**, or **Unsupported**), and **Change APK** + **Patch** (Simple) / **Continue** (Expert) buttons.
 
 <p align="center">
-  <img src="images/documentation/gui/home-apk-selected.png" width="60%" alt="Selected Apk" style="vertical-align: middle"/>
+  <img src="images/documentation/gui/home-apk-selected.png" width="35%" alt="Staged APK inspector" style="vertical-align: middle"/>
 </p>
 
 > [!TIP]
-> Each version tag in the Supported apps list is a clickable shortcut. Click one to open that app's download page on [APKMirror](https://www.apkmirror.com/) or other related sites. Grab the **Recommended** version: matching versions ensures all default patches apply cleanly. With a trusted [download helper](#gui-download-helpers), the tag can fetch the APK and load it for you instead.
+> Click any app card to open its **Inspector**, where each link under **Download compatible APK** opens that app's download page on [APKMirror](https://www.apkmirror.com/) or other related sites. Grab the **Recommended** version: matching versions ensures all default patches apply cleanly. With a trusted [download helper](#gui-download-helpers), the links can fetch the APK and load it for you instead.
 
 > [!NOTE]
 > If your APK's version doesn't match what the patches expect, the button changes to **Continue anyway** (in Expert mode). Proceeding is the GUI's equivalent of the CLI's `--force`. Incompatible patches are skipped, and the ones that do apply may or may not work.
 
 <p align="center">
-  <img src="images/documentation/gui/home-version-warning.png" width="60%" alt="Selected Apk with warning" style="vertical-align: middle"/>
+  <img src="images/documentation/gui/home-version-warning.png" width="35%" alt="Staged APK inspector with version warning" style="vertical-align: middle"/>
 </p>
 
 <h4 id="gui-expert-sources">Managing patch sources</h4>
@@ -197,41 +204,57 @@ Once an APK is dropped, Morphe reads its metadata (**Analyzing** / "Reading app 
 The **Sources page** (accessed via the **Sources** tab in the top navigation pill) lets you manage the patch sources Morphe fetches from: add community sources (GitHub, GitLab, or Codeberg repos, GitHub pull requests, `.json` bundle manifest URLs, or `morphe.software/add-source` links), switch release channels, reorder priority, refresh, or remove them on demand. Adding more than one source is the GUI counterpart to passing several `-p` URLs on the CLI: their patches show up together, grouped by bundle, on the patch selection screen.
 
 The page header displays a live summary (`N of M enabled, X patches across Y apps`), a **Reload patches** refresh button, and an **Add source** button. Below it, enabled and disabled sources appear in a responsive grid of **source cards**, each displaying:
-- **Header**: source avatar with its priority number (`1`, `2`, …), source name, status tags (**Built-in**, **Disabled**, **Failed**), clickable repository link (or local path), an enable/disable toggle (locked when only one source remains enabled), and a **`⋯` More actions** menu (**Browse patches** in Expert mode, **Report an issue**, **Edit**, and **Remove** for custom sources).
-- **Version & metadata**: the active version tag (or `Resolving…`), plus indicators for **Local** or **Pull request** sources, release date (hover for the exact timestamp), **Pinned** (when pinned in **All versions**), **Cached** (offline fallback), and a verified **Signed** badge (hover to view the fingerprint; click to copy the full key).
-- **Stats strip**: **Patches** count (clickable in Expert mode to open **All versions**), bundle **Size**, and **Apps** count with app icon tiles and a clickable **searchable Apps dropdown** listing every supported app and its patch count.
-- **Channel / Updates row**: a segmented **Stable / Pre-release** switch on remote repository sources (switching to **Pre-release** asks you to confirm, since pre-release builds are still in development). Local, developer folder, GitHub PR, and non-channel JSON sources show their fixed update behavior (*Manual (replace file)*, *Newest .mpp in folder*, *Latest pull request build*, or *From JSON manifest*).
-- **Footer bar**: contextual quick actions – **All versions ›** in Expert mode (and a highlighted **Update to `<version>`** action when a newer release is available), **Show in folder** for local sources, **Open pull request** for PR sources, **Review signing key ›** on signer mismatch, or **Retry** on load failure.
+- **Header**: source avatar with its priority number (`1`, `2`, …), source name, status tags (**Built-in**, **Disabled**, **Failed**, **Blocked**), inline bundle **size & release date** (hover for the exact timestamp), a per-card **Refresh** button, an enable/disable toggle (locked when only one source remains enabled), and a **`⋯` More actions** menu (**Report an issue**, **Edit**, and **Remove** for custom sources).
+- **Facts strip**:
+  - **Patches**: patch count (clickable in Expert mode for both remote and local sources to open the **Patches** view).
+  - **Version**: active version tag with circular icon badges for **Pinned**, **Local**, **Pull request**, and **Cached** (clickable in Expert mode on remote sources to open **All versions**).
+  - **Signed**: short fingerprint preview with a copy button (shown alongside **Version** when space allows; hover to inspect the fingerprint, click to copy the full key).
+  - **Apps**: app count; clickable to open a searchable **Apps** dropdown listing every supported app with its icon, name, and patch count.
+- **Channel / status row**: a segmented **Stable / Pre-release** switch on remote repository sources (switching to **Pre-release** asks you to confirm, since pre-release builds are still in development). Local, developer folder, GitHub PR, non-channel JSON, and offline sources show an info icon with their status note (*"Replace the file manually to update"*, *"Uses the newest .mpp in this folder"*, *"Auto-updates from the latest PR build"*, *"Updates from the JSON manifest"*, or the offline cached notice).
+- **Footer bar**: contextual quick actions – **Open repo** for remote sources, a highlighted **Update to `<version>`** paired with **Open repo** when a newer release is available, **Show in folder** (with the active `.mpp` filename) for local sources, **Open pull request** for PR sources, **Review signing key ›** on signer mismatch, or **Retry** on load failure.
 
 **Reordering.** Drag any source card directly to change its position in the grid. The priority number on each avatar represents **load priority** – lower numbers are loaded first. If two sources ship a patch or class with identical names, the higher-priority (lower-numbered) source wins.
 
-**Adding & editing sources.** Click **Add source** and choose **Remote** (accepts GitHub, GitLab - including nested groups such as `gitlab.com/group/subgroup/repo` - or Codeberg repo URLs, GitHub pull request URLs, `.json` bundle manifests, or `morphe.software/add-source` links with live URL validation; private GitHub/GitLab repositories and private `.json` manifests work when an access token is configured under **Settings → Advanced → Access tokens**) or **Local** (pick a `.mpp` file, or a build folder when [Developer options](#gui-settings-developer) is enabled).
+**Adding & editing sources.** Click **Add source** and choose **Remote** (accepts GitHub, GitLab - including nested groups such as `gitlab.com/group/subgroup/repo` - or Codeberg repo URLs, GitHub pull request URLs, `.json` bundle manifests, or `morphe.software/add-source` links with live URL validation; private GitHub/GitLab repositories and private `.json` manifests work when an access token is configured under **Settings → Advanced → Access tokens**) or **Local** (pick a `.mpp` file, or a build folder when [Developer options](#gui-settings-developer) is enabled — you can also drag a `.mpp` file or folder directly onto the preview card inside the dialog). The **Add source** dialog also includes a **More apps** card linking to community patches.
 
 **Local sources & Folder watching.** A local source can point at a `.mpp` file on disk. When [Developer options](#gui-settings-developer) is enabled, local sources can also point at a build **folder** and an **Ignored .mpp patterns** editor appears at the bottom of the Sources page. Morphe automatically loads the newest `.mpp` built into that directory, and clicking **Reload patches** re-scans on demand without restarting the app.
 
+**Remote source blocklist.** Morphe checks remote patch sources against a remote blocklist (cached in `morphe-data/blocked-sources.json` so offline launches still enforce it). Blocked sources cannot be added (showing the reason if provided). If an already-configured source is added to the blocklist, Morphe automatically disables it, marks the card with a **Blocked** tag (leaving only **Remove** available), and shows a non-dismissible **Blocked patch source detected** error banner on Home directing you to review and remove it in **Sources**.
+
 > [!NOTE]
-> In **Simple mode**, version browsing (**All versions** / **Browse patches**) is hidden, and any source pinned to a specific version in Expert mode automatically follows its configured channel.
+> In **Simple mode**, clicking **Patches** or **Version** on a source card to browse patches or releases is disabled, and any source pinned to a specific version in Expert mode automatically follows its configured channel.
 
 <p align="center">
   <img src="images/documentation/gui/sources-page.png" width="75%" alt="Patch sources page" style="vertical-align: middle"/>
 </p>
 
-<h4 id="gui-expert-source">Patch versions timeline (All versions)</h4>
+<h4 id="gui-expert-source">Browsing patches &amp; versions</h4>
 
-In **Expert mode**, click **All versions ›**, the **Patches** count, or **`⋯` → Browse patches** on any enabled remote source card to open its two-pane **All versions** timeline screen. (Opening a local source shows a **Local patch file** banner with the active `.mpp` filename.)
+In **Expert mode**, patch sources split browsing into two dedicated screens: click **Patches** on any enabled source card (remote or local) for the **Patches** browser, or click **Version** on any enabled remote source card for the **All versions** timeline.
+
+**Patches view** *(click **Patches** on a source card)*:
+- **Header & toolbar**: Displays the metadata bar (channel, release date, bundle size, patch and app counts with `+N` / `-N` deltas compared to the in-use release), a **Delete** button for cached non-in-use remote releases, and a **`⋯` menu** (**Export options.json**, **Show in folder**). Below it sit a collapsible **All versions** rail toggle (on remote sources, letting you inspect/compare other releases and click **Use `<version>`** in place), **Search apps and patches**, and an **App filter dropdown** (`All`, individual apps with icons, package names, and patch counts, plus **Universal patches**).
+- **Apps and patches table**: Connected cards for each supported app (plus **Universal patches**) showing **Recommended** versions, clickable **Supported versions** and experimental download chips (highlighting newly added versions, dropped versions with strikethrough, and experimental versions), and per-app patch counts with deltas. Expand any card to browse its adaptive staggered grid of patch cards with **New**, **Removed**, **Off by default**, and expandable **Options** badges. Uncached releases show a **Download** card with a live progress bar.
+
+<p align="center">
+  <img src="images/documentation/gui/patches-browser.png" width="75%" alt="Patches browser screen" style="vertical-align: middle"/>
+</p>
+
+**All versions timeline** *(click **Version** on a remote source card)*:
 
 | Control                                                               | What it does                                        | CLI equivalent                                                      |
 |-----------------------------------------------------------------------|-----------------------------------------------------|---------------------------------------------------------------------|
 | **Stable / Pre-release** switch + **Search versions** + timeline rail | Browse, filter, and inspect available releases      | `-p <repo-url>` (+ `--prerelease` for **Pre-release**)              |
 | **Auto-update** switch / **Use `<version>`**                          | Follow the channel automatically or pin a release   | `-p <repo-url>/releases/tag/<tag>` (when pinned)                    |
+| **Delete**                                                            | Remove a cached non-in-use release from disk        | –                                                                   |
 | **`⋯` → Export options.json**                                         | Save an `options.json` for the selected release     | [`options-create`](#subcommand-4-options-create) / `--options-file` |
 | **`⋯` → Show in folder** / **Download only** / **Open release page**  | Reveal cached `.mpp`, pre-fetch, or open in browser | –                                                                   |
 
 - **Left pane (Version timeline)**: Switch between **Stable** and **Pre-release** (with release counts; hidden when offline, showing cached releases instead) or filter with **Search versions** and `↑`/`↓` arrow keys. Releases are grouped around the active version (**Newer**, **In use** tagged as *Following stable*, *Following pre-release*, or *Pinned*, and **Older**), showing **Version**, **Released**, and **Size**. Selecting a different release draws an **upgrade** (`↑`) or **downgrade** (`↓`) timeline path from the in-use version, and cached releases show a green checkmark (**Downloaded**).
 - **Right pane (Version details)**:
-  - **Hero & actions**: Displays the selected tag, downloaded checkmark, **Latest** badge, and either **In use** + mode badges or a relative offset (*"N versions newer/older than"*) with a clickable chip to jump back to the in-use release. Use **Auto-update** (on the latest release of a channel) to toggle between following new releases and staying pinned, click **Use `<version>`** to download (if needed) and activate that release, or open **`⋯`** for **Export options.json**, **Show in folder**, **Download only**, and **Open release page**.
-  - **Metadata bar**: Shows the channel, release date, patch and app counts with `+N` / `-N` delta badges compared to the in-use release, and bundle size.
-  - **Apps and patches**: A searchable table of supported apps (plus **Universal patches**) showing **Recommended** versions, clickable **Supported versions** download chips (highlighting newly added versions, dropped versions with strikethrough, and experimental versions), and per-app patch counts with deltas. Expand any row to browse its searchable patch grid with **New**, **Removed**, **Off by default**, and expandable **Options** badges. Uncached releases show a **Download** prompt to inspect their contents.
+  - **Hero & actions**: Displays the selected tag, downloaded checkmark, **Latest** badge, and the metadata bar (channel, release date, bundle size, patch and app counts with `+N` / `-N` delta badges). Use **Auto-update** (on the latest release of a channel) to toggle between following new releases and staying pinned, click **Delete** to remove a cached non-in-use release, or open **`⋯`** for **Download only**, **Export options.json**, **Show in folder**, and **Open release page**.
+  - **Status row**: Shows **In use** + mode badges, or a relative offset (*"N versions newer/older than"*) with a clickable chip to jump back to the in-use release and a **Use `<version>`** button once the release is downloaded.
+  - **Download prompt**: Uncached releases show a *"Download this bundle to use this version"* card with a **Download** button and live progress bar.
   - **What's new**: Displays formatted markdown release notes for the selected version.
 
 <p align="center">
@@ -246,7 +269,7 @@ In **Expert mode**, click **All versions ›**, the **Patches** count, or **`⋯
 To protect against tampered releases and compromised third-party repositories, Morphe cryptographically verifies every patch bundle before loading it:
 
 - **Official Morphe Patches**: Automatically verified against Morphe's pinned official signing key.
-- **Community Sources**: Uses a Trust-On-First-Use (TOFU) model. When a signed bundle is first loaded from a source, its public key fingerprint is pinned and shown via the verified **Signed** badge on the source card's metadata line (hover to inspect the fingerprint; click to copy the full key).
+- **Community Sources**: Uses a Trust-On-First-Use (TOFU) model. When a signed bundle is first loaded from a source, its public key fingerprint is pinned and shown via the **Signed** cell in the source card's facts strip (when space allows; hover to inspect the fingerprint, click to copy the full key).
 - **Key Changes**: If a source's signing key changes, or if a release is unexpectedly unsigned or signed by an unknown key, Morphe refuses the unverified bundle, marks the card with a **Failed** tag and a signing-key-changed notice, and adds a **Review signing key ›** footer action.
 - **Reviewing & Trusting**: Clicking **Review signing key ›** opens the **Trust the new key?** (`SigningKeyTrustDialog`) dialog, showing the **Trusted key** fingerprint alongside the **New key** fingerprint (click to copy). Only click **Trust** if the developer has officially announced a key rotation.
 
@@ -413,13 +436,15 @@ Turn on **Route links to patched app** (and optionally **Also disable stock app 
 
 <h3 id="gui-your-apps">Your apps</h3>
 
-The home screen has two tabs: **All apps** (what your patches can target) and **Your apps**, a history of everything you've patched with Morphe. The "Your apps" tab carries a count badge, and when newer patches are available a banner (*"N patched apps have updates available"*) lets you click **View** to inspect them or **Patch all** to update every outdated app in one [Batch patching](#gui-batch) run. You can also toggle **Select** next to the filter chips to multi-select apps across both tabs.
+The **Apps** page unifies supported and previously patched apps into one catalog grid with pinnable filter chips: **All**, **Patched**, contextual **Updates** (when updates exist), and contextual **On device** (when an ADB device is ready or apps are detected). Outdated apps show a quick-update icon button right on the card and are summarized in the **Updates available (N)** panel inside the idle Home Inspector (with per-app `vOld → vNew` rows and **Patch all** to queue every outdated app in one [Batch patching](#gui-batch) run). You can also toggle **Select** in the toolbar to multi-select apps across any filter.
+
+Morphe checks release changelogs across versions when computing patch updates, so bundle releases that only affect other apps do not trigger false update badges (while the Inspector still shows a subtle note when a newer bundle is available).
 
 <p align="center">
   <img src="images/documentation/gui/your-apps.png" width="60%" alt="Your Apps section" style="vertical-align: middle"/>
 </p>
 
-Each entry is a card showing the app, the patched version, and when you patched it. Tap one for the full breakdown and actions:
+Click any patched app card to open the **App detail inspector** with its **Last patched** date and version, update advice (or newer-patch note), quick actions (**Update** / **Re-patch**, **Install (ADB)** / **Reinstall (ADB)**, **Open output folder**), and **Full options…**. Clicking **Full options…** opens the full details dialog with the complete breakdown and actions:
 
 
 | Action        | What it does                                                                                      | CLI equivalent                            |
@@ -451,9 +476,9 @@ Patch multiple apps in a single queued run instead of configuring them one by on
 
 You can start (or append to) a batch from **Home → Apps** in three ways:
 
-- **Multi-select (*Select*):** Click **Select** next to the **All apps** / **Your apps** filter chips to switch rows into checkboxes. Check apps across either or both tabs, use **Select all** / **Deselect all**, and click **Patch selected (N)** (or **Add to queue (N)** when a saved queue already exists).
-- **Update banner (*Patch all*):** When previously patched apps have patch updates available, click **Patch all** on the update banner to queue all outdated apps at once.
-- **Multi-APK drop or file picker:** Drag and drop 2 or more `.apk`, `.apkm`, `.xapk`, or `.apks` files onto **Drop APK(s) here**, or click to select multiple files at once.
+- **Multi-select (*Select*):** Click **Select** next to the catalog filter chips (**All**, **Patched**, **Updates**, **On device**) to switch cards into checkboxes and open the floating bottom selection bar. Check apps across any filter, use **Select all** / **Deselect all**, and click **Patch selected (N)** (or **Add to queue (N)** when a saved queue already exists).
+- **Updates panel (*Patch all*):** When previously patched apps have updates available, click **Patch all** in the **Updates available** panel inside the Home Inspector to queue all outdated apps at once.
+- **Multi-APK drop or file picker:** Drag and drop 2 or more `.apk`, `.apkm`, `.xapk`, or `.apks` files onto the **Apps** page (the full-window drop overlay reads *"Drop 2+ files to open Batch Patcher"*), or click to select multiple files at once.
 
 <p align="center">
   <img src="images/documentation/gui/batch-home-select.png" width="55%" alt="Home multi-select for batch patching" style="vertical-align: middle"/>
@@ -506,22 +531,22 @@ If you move the helper, run it again from its new place and trust it again.
 
 #### Getting an APK
 
-Click a version tag in the **Supported apps** list or in the **Your apps** detail view:
+Click a version tag in an app's **Inspector** on Home or in its **Full options…** details dialog:
 
-| Menu item               | What it does                                                         |
-|-------------------------|----------------------------------------------------------------------|
-| **Get with `<helper>`** | Downloads this version with that helper. One download runs at a time |
-| **Open in browser**     | Opens the download page                                              |
-| **Review `<helper>`**   | Opens the trust prompt for a helper you haven't trusted yet          |
+| Menu item                    | What it does                                                         |
+|------------------------------|----------------------------------------------------------------------|
+| **Download with `<helper>`** | Downloads this version with that helper. One download runs at a time |
+| **Open in browser**          | Opens the download page                                              |
+| **Review `<helper>`**        | Opens the trust prompt for a helper you haven't trusted yet          |
 
 The Home screen shows the progress and a **Cancel** button. You can look at other apps in the list while it downloads. Morphe checks the package and version of the file, then loads it. It also accepts another version your patches support, and tells you when that happens. Any other file is deleted.
 
-If a download fails, the card shows the reason and lets you **Try again**, **Try `<version>`** or **Open in browser**.
+If a download fails, the card shows the reason and lets you **Retry**, **Try `<version>`** or **Open in browser**.
 
 Downloaded APKs are kept in `morphe-data/downloaded-apks/`, named `<package>-<version>.<ext>`. Clear them under [Storage & cache](#gui-settings-storage). Patched APKs are never saved in that folder: when no **Save to** output folder is set, they go where the app's previous patched APK was saved, or to your home folder.
 
 > [!NOTE]
-> The **Supported versions** chips on the [All versions](#gui-expert-source) screen always open the browser.
+> The **Supported versions** chips on the [Patches](#gui-expert-source) browser screen always open the browser.
 
 #### In batch patching
 
@@ -543,6 +568,10 @@ In [Batch patching](#gui-batch), **Download APK** uses the first trusted helper.
 | **Building a helper?**                   | Opens [Writing a download helper](#download-helper-protocol)        |
 
 A helper tagged **Missing** is no longer at its saved path. Run it again from its new place, or forget it.
+
+<p align="center">
+  <img src="images/documentation/gui/download-helpers-setting.png" width="65%" alt="APK download helpers settings" style="vertical-align: middle"/>
+</p>
 
 <h3 id="gui-settings">Settings</h3>
 
@@ -570,6 +599,7 @@ Settings uses a responsive layout:
 | **Animations** *(Motion)*              | Controls result-screen motion effects: **Follow system**, **Full**, or **Reduced** (simple fades)                                                                           | Follow system           | –              |
 | **Color for every card** *(App cards)* | Customize default card color/gradient while keeping individually customized cards intact                                                                                    | Default                 | –              |
 | **More apps card** *(App cards)*       | Show/hide the community patches card under your apps                                                                                                                        | On                      | –              |
+| **Greeting phrases** *(App cards)*     | Show/hide the clickable time-of-day greeting message in the Home inspector                                                                                                  | On                      | –              |
 
 #### Advanced
 
@@ -845,7 +875,7 @@ Required: Yes
 
 Default: -
 
-This flag specifies the patch file(s) to apply to your APK. You can pass local `.mpp` file paths, directories containing `.mpp` files, or remote URLs (GitHub/GitLab/Codeberg repos, GitHub pull requests, or `.json` bundle manifests), and you can repeat `-p` to combine several bundles in one run (see [Using multiple patch bundles](#using-multiple-bundles) below). When a directory is provided, Morphe automatically detects and resolves the newest `.mpp` bundle inside it. When a remote URL is provided, Morphe downloads the bundle and caches it on disk for future runs.
+This flag specifies the patch file(s) to apply to your APK. You can pass local `.mpp` file paths, directories containing `.mpp` files, or remote URLs (GitHub/GitLab/Codeberg repos, GitHub pull requests, or `.json` bundle manifests), and you can repeat `-p` to combine several bundles in one run (see [Using multiple patch bundles](#using-multiple-bundles) below). When a directory is provided, Morphe automatically detects and resolves the newest `.mpp` bundle inside it. When a remote URL is provided, Morphe checks it against the remote source blocklist (cached in `morphe-data/blocked-sources.json` for offline runs), refuses blocked sources, and downloads and caches allowed bundles on disk for future runs.
 
 ```
 # Local file or directory:
