@@ -10,6 +10,7 @@ import app.morphe.engine.PatchedAppStore
 import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.network.createHttpClient
 import app.morphe.engine.options.PatchPreferencesRepository
+import app.morphe.engine.patches.BlocklistRepository
 import app.morphe.engine.util.AdbManager
 import app.morphe.engine.util.KeystoreService
 import app.morphe.engine.util.Logger
@@ -59,7 +60,8 @@ val appModule = module {
     single { LanguageRepository() }
     single { PatchPreferencesRepository() }
     single { SeenPatchesRepository() }
-    single { PatchSourceManager(get(), get()) }
+    single { BlocklistRepository(get(), get()) }
+    single { PatchSourceManager(get(), get(), get()) }
     single { UpdateCheckRepository(get()) }
     single { AppUpdateManager(get()) }
     single { ChangelogRepository(get()) }

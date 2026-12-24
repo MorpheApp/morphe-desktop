@@ -8,6 +8,10 @@
         <item quantity="one">%1$d patched app installed</item>
         <item quantity="other">%1$d patched apps installed</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d blocked patch source was disabled. Review and remove it in Sources</item>
+        <item quantity="other">%1$d blocked patch sources were disabled. Review and remove them in Sources</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Saved %1$d line to %2$s</item>
         <item quantity="other">Saved %1$d lines to %2$s</item>

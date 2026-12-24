@@ -110,6 +110,7 @@ fun HomeScreenContent(
     val batchPatchCoordinator: BatchPatchCoordinator = koinInject()
     val appUpdateManager: AppUpdateManager = koinInject()
     val allSources by patchSourceManager.allSources.collectAsState()
+    val blockedSources by patchSourceManager.blockedSources.collectAsState()
     val batchState by batchPatchCoordinator.state.collectAsState()
     val savedBatchQueue by batchPatchCoordinator.savedQueue.collectAsState()
     val isBatchRunning = batchState?.isActive == true
@@ -349,6 +350,7 @@ fun HomeScreenContent(
             activeSources = recordSources,
             compatibleSources = compSources,
             allSources = allSources,
+            blockedSourceIds = blockedSources.keys,
             bundleVersionsBySource = bundleVersionsBySource,
             isSimple = isSimple,
             onSetSourceEnabled = { id, enabled ->
@@ -563,6 +565,7 @@ fun HomeScreenContent(
                             installation = appUpdateManager.installation,
                             isPatching = isPatching,
                             hideUpdateBanner = isChangelogOpen && uiState.selectedPage == HomePage.SETTINGS,
+                            blockedSourcesCount = blockedSources.size,
                             onStartUpdate = { info ->
                                 appUpdateManager.startUpdate(info, { isPatching }, exitApplication)
                             },
@@ -612,6 +615,7 @@ fun HomeScreenContent(
                                     }
                                     SourcesPage(
                                         sources = allSources,
+                                        blockedSources = blockedSources,
                                         sourceDetails = details,
                                         totalPatches = snapshot?.unionPatches?.size ?: 0,
                                         totalApps = remember(details) { details.values.flatMap { d -> d.apps.map { it.packageName } }.toSet().size },

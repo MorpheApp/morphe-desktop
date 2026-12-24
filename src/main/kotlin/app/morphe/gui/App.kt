@@ -287,6 +287,9 @@ private fun appContent(
 
     LaunchedEffect(Unit) {
         patchSourceManager.initialize()
+        scope.launch(Dispatchers.IO) {
+            patchSourceManager.refreshBlocklist()
+        }
         val config = configRepository.loadConfig()
         themePreference = config.getThemePreference()
         themeStyle = config.getThemeStyle()

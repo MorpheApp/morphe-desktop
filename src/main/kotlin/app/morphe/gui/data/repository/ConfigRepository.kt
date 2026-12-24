@@ -24,6 +24,7 @@ import app.morphe.gui.helpers.DownloadHelperPrefs
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeStyle
 import app.morphe.gui.ui.theme.backgrounds.RandomBackgroundInterval
+import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -35,7 +36,9 @@ import kotlinx.serialization.json.jsonObject
 /**
  * Repository for managing app configuration (config.json)
  */
-open class ConfigRepository {
+open class ConfigRepository(
+    private val configFileProvider: (() -> File)? = null,
+) {
 
     private val json = Json {
         prettyPrint = true
@@ -58,11 +61,13 @@ open class ConfigRepository {
         loadMutex.withLock {
             cachedConfig?.let { return@withLock it }
 
-            // One-time migration from the legacy per-OS app-data path to the
-            // unified morphe-data location. Runs once and is a no-op thereafter.
-            ConfigMigration.runIfNeeded()
+            if (configFileProvider == null) {
+                // One-time migration from the legacy per-OS app-data path to the
+                // unified morphe-data location. Runs once and is a no-op thereafter.
+                ConfigMigration.runIfNeeded()
+            }
 
-            val configFile = MorpheData.configFile
+            val configFile = configFileProvider?.invoke() ?: MorpheData.configFile
 
             try {
                 if (configFile.exists()) {
@@ -91,7 +96,7 @@ open class ConfigRepository {
      */
     open suspend fun saveConfig(config: AppConfig) = withContext(Dispatchers.IO) {
         try {
-            val configFile = MorpheData.configFile
+            val configFile = configFileProvider?.invoke() ?: MorpheData.configFile
             val guiObj = json.encodeToJsonElement(AppConfig.serializer(), config).jsonObject
             mergeAndSaveJsonObject(configFile, json, guiObj)
             cachedConfig = config

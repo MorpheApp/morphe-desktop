@@ -67,6 +67,7 @@ internal fun HomeBanners(
     onDismissSourcesFailed: () -> Unit,
     modifier: Modifier = Modifier,
     hideUpdateBanner: Boolean = false,
+    blockedSourcesCount: Int = 0,
     onDismissSourceUpdate: () -> Unit = {},
     onShowChangelog: (() -> Unit)? = null,
     batchState: BatchRunState? = null,
@@ -100,7 +101,8 @@ internal fun HomeBanners(
     val showBatchPending = !showBatchRunning && !showBatchPlanning && !showBatchFinished && pendingQueueCount > 0
     val showBatchBanner = showBatchRunning || showBatchPlanning || showBatchFinished || showBatchPending
 
-    val anyVisible = showBatchBanner ||
+    val anyVisible = blockedSourcesCount > 0 ||
+        showBatchBanner ||
         uiState.sourceUpdateBanner.visible ||
         showUpdate ||
         uiState.showMultiSourceHint ||
@@ -121,6 +123,12 @@ internal fun HomeBanners(
                 },
         ) {
             MorpheBanners {
+                BannerSlot(visible = blockedSourcesCount > 0) {
+                    BlockedSourcesBanner(
+                        count = blockedSourcesCount,
+                        onManageSources = onManageSources,
+                    )
+                }
                 BannerSlot(visible = showBatchBanner) {
                     when {
                         showBatchRunning -> {

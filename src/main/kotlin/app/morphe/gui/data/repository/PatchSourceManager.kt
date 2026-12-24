@@ -5,6 +5,7 @@
 
 package app.morphe.gui.data.repository
 
+import app.morphe.engine.patches.BlocklistRepository
 import app.morphe.engine.patches.PatchProvider
 import app.morphe.engine.patches.PatchRepository
 import app.morphe.engine.patches.RemotePatchSourceFactory
@@ -24,7 +25,8 @@ enum class ActiveMode { SIMPLE, EXPERT }
 /** Manages [PatchRepository] instances and lifecycle for configured patch sources. */
 class PatchSourceManager(
     private val httpClient: HttpClient,
-    private val configRepository: ConfigRepository
+    private val configRepository: ConfigRepository,
+    private val blocklistRepository: BlocklistRepository,
 ) {
     private val repositories = mutableMapOf<String, PatchRepository>()
 
@@ -38,6 +40,9 @@ class PatchSourceManager(
 
     private val _allSources = MutableStateFlow<List<PatchSource>>(emptyList())
     val allSources: StateFlow<List<PatchSource>> = _allSources.asStateFlow()
+
+    private val _blockedSources = MutableStateFlow<Map<String, BlocklistRepository.BlockedEntry>>(emptyMap())
+    val blockedSources: StateFlow<Map<String, BlocklistRepository.BlockedEntry>> = _blockedSources.asStateFlow()
 
     private val _latestSnapshot = MutableStateFlow<EnabledSourcesLoader.Result?>(null)
     val latestSnapshot: StateFlow<EnabledSourcesLoader.Result?> = _latestSnapshot.asStateFlow()
@@ -58,15 +63,60 @@ class PatchSourceManager(
         }
     }
 
+    /** Returns the blocklist entry for [source], or null if allowed (built-in and local sources are never blocked). */
+    fun blockedEntryFor(source: PatchSource): BlocklistRepository.BlockedEntry? {
+        if (source.type == PatchSourceType.LOCAL || source.type == PatchSourceType.DEFAULT) return null
+        return source.url?.let(blocklistRepository::entryForUrl)
+    }
+
+    fun isBlocked(source: PatchSource): Boolean = blockedEntryFor(source) != null
+
     /** Loads active and enabled patch sources from configuration. */
     suspend fun initialize() {
+        blocklistRepository.loadFromCache()
         configRepository.migrateSourceChannelFlags()
-        val source = configRepository.getActivePatchSource()
-        cachedActiveSource = source
-        cachedActiveRepo = getRepositoryForSource(source)
         refreshEnabledSources()
-        Logger.info("PatchSourceManager initialized with source '${source.name}' (type=${source.type})")
+        val source = configRepository.getActivePatchSource()
+        if (isBlocked(source)) {
+            Logger.warn("Active patch source '${source.name}' is blocked; falling back to an allowed source")
+            fallBackActiveSource()
+        } else {
+            cachedActiveSource = source
+            cachedActiveRepo = getRepositoryForSource(source)
+        }
+        Logger.info("PatchSourceManager initialized with source '${cachedActiveSource?.name ?: "Morphe Patches"}' (type=${cachedActiveSource?.type})")
         Logger.info("Enabled sources: ${cachedEnabledSources.joinToString { it.name }}")
+    }
+
+    /** Refreshes the remote blocklist and reloads sources only if the effective enabled or active source set changed. */
+    suspend fun refreshBlocklist() {
+        val previousEnabledIds = cachedEnabledSources.map { it.id }
+        val previousActiveBlocked = cachedActiveSource?.let(::isBlocked) == true
+        blocklistRepository.refresh()
+        refreshEnabledSources()
+        val blocked = _blockedSources.value
+        if (blocked.isNotEmpty()) {
+            val sourcesById = _allSources.value.associateBy { it.id }
+            blocked.forEach { [id, entry] ->
+                val src = sourcesById[id]
+                Logger.warn(
+                    "Blocked patch source disabled: ${src?.name ?: id} url=${src?.url} reason=${entry.reason}"
+                )
+            }
+        }
+        val activeBecameBlocked = !previousActiveBlocked && cachedActiveSource?.let(::isBlocked) == true
+        if (cachedActiveSource?.let(::isBlocked) == true) {
+            fallBackActiveSource()
+        }
+        if (cachedEnabledSources.map { it.id } != previousEnabledIds || activeBecameBlocked) {
+            _sourceVersion.value++
+        }
+    }
+
+    private fun fallBackActiveSource() {
+        val fallback = cachedEnabledSources.firstOrNull()
+        cachedActiveSource = fallback
+        cachedActiveRepo = fallback?.let(::getRepositoryForSource) ?: defaultMorpheRepository()
     }
 
     /**
@@ -74,8 +124,18 @@ class PatchSourceManager(
      * enabled set is unchanged, so [sourceVersion] is not bumped (that would reload every source).
      */
     suspend fun switchSource(id: String) {
+        val target = configRepository.loadConfig().patchSource.find { it.id == id }
+        if (target != null && isBlocked(target)) {
+            Logger.warn("Refusing to switch active patch source to blocked source '${target.name}' (id=$id)")
+            return
+        }
         configRepository.setActivePatchSource(id)
         val source = configRepository.getActivePatchSource()
+        if (isBlocked(source)) {
+            Logger.warn("Refusing to activate blocked patch source '${source.name}' (id=${source.id})")
+            fallBackActiveSource()
+            return
+        }
         cachedActiveSource = source
         cachedActiveRepo = getRepositoryForSource(source)
         Logger.info("Switched active patch source to '${source.name}' (type=${source.type})")
@@ -178,14 +238,26 @@ class PatchSourceManager(
 
     /** Toggles enablement of a patch source and notifies observers. */
     suspend fun setSourceEnabled(id: String, enabled: Boolean) {
+        if (enabled) {
+            val target = _allSources.value.firstOrNull { it.id == id }
+                ?: configRepository.loadConfig().patchSource.firstOrNull { it.id == id }
+            if (target != null && isBlocked(target)) {
+                Logger.warn("Refusing to enable blocked patch source '${target.name}' (id=$id)")
+                return
+            }
+        }
         configRepository.setPatchSourceEnabled(id, enabled)
         refreshEnabledSources()
         _sourceVersion.value++
         Logger.info("Source '$id' enabled=$enabled. Enabled now: ${cachedEnabledSources.joinToString { it.name }}")
     }
 
-    /** Adds a new patch source at [index] (end when null), skipping exact duplicates. */
+    /** Adds a new patch source at [index] (end when null), skipping exact duplicates and blocked sources. */
     suspend fun addSource(source: PatchSource, index: Int? = null) {
+        if (isBlocked(source)) {
+            Logger.warn("Refusing to add blocked patch source '${source.name}' (url=${source.url})")
+            return
+        }
         val existing = configRepository.loadConfig().patchSource
         val duplicate = existing.any { (val id, val url, val filePath) ->
             id == source.id ||
@@ -218,6 +290,10 @@ class PatchSourceManager(
 
     /** Updates patch source configuration, dropping its cached repository when the URL or type changes. */
     suspend fun updateSource(updated: PatchSource) {
+        if (isBlocked(updated)) {
+            Logger.warn("Refusing to update patch source '${updated.name}' to blocked URL (url=${updated.url})")
+            return
+        }
         val previous = _allSources.value.firstOrNull { it.id == updated.id }
         configRepository.updatePatchSource(updated)
         if (previous == null || previous.type != updated.type || previous.url != updated.url) {
@@ -244,7 +320,11 @@ class PatchSourceManager(
 
     private suspend fun refreshEnabledSources() {
         val all = configRepository.loadConfig().patchSource
-        val enabled = all.filter { it.enabled }
+        val blocked = all.mapNotNull { src ->
+            blockedEntryFor(src)?.let { src.id to it }
+        }.toMap()
+        val enabled = all.filter { it.enabled && it.id !in blocked }
+        _blockedSources.value = blocked
         cachedEnabledSources = enabled
         _allSources.value = all
     }

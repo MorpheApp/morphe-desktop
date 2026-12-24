@@ -65,6 +65,7 @@ import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.model.Release
 import app.morphe.engine.patches.BRANCH_DEV
 import app.morphe.engine.patches.BRANCH_STABLE
+import app.morphe.engine.patches.BlocklistRepository
 import app.morphe.engine.patches.PatchCache
 import app.morphe.engine.patches.PatchProvider
 import app.morphe.engine.patches.RemotePatchSourceFactory
@@ -123,6 +124,8 @@ internal fun PatchSourceDialog(
     val scope = rememberCoroutineScope()
     val engineConfigRepository: EngineConfigRepository = koinInject()
     val httpClient: HttpClient = koinInject()
+    val blocklistRepository: BlocklistRepository = koinInject()
+    val blocklistEntries by blocklistRepository.entries.collectAsState()
     (val developerOptions, val lastLocalPatchDir, val excludedMppPatterns) = rememberLocalSourceConfig(engineConfigRepository)
     val clipboard = LocalClipboard.current
     (val primary, val warning, val danger) = MorpheTheme.colors
@@ -147,6 +150,9 @@ internal fun PatchSourceDialog(
     var positionFocused by remember { mutableStateOf(false) }
 
     val candidate = remember(input, filePath) { classify(input, filePath) }
+    val blockedEntry = remember(candidate, blocklistEntries) {
+        candidate?.takeIf { it.kind.remote }?.canonicalUrl?.let(blocklistRepository::entryForUrl)
+    }
     val duplicate = remember(candidate, others, preRelease) { candidate?.let { findDuplicate(others, it, preRelease) } }
     val related = remember(candidate, others) { candidate?.let { relatedOf(others, it) } }
 
@@ -162,7 +168,7 @@ internal fun PatchSourceDialog(
         local?.let { info -> if (!nameTouched) name = info.suggestedName }
     }
 
-    val lookupKey = candidate?.takeIf { it.kind.remote && duplicate == null }?.canonicalUrl?.let { it to preRelease }
+    val lookupKey = candidate?.takeIf { it.kind.remote && duplicate == null && blockedEntry == null }?.canonicalUrl?.let { it to preRelease }
     LaunchedEffect(lookupKey) {
         val [url, pre] = lookupKey ?: run { lookup = Lookup.Idle; return@LaunchedEffect }
         lookup = Lookup.Loading
@@ -197,6 +203,7 @@ internal fun PatchSourceDialog(
 
     fun submit() {
         (val kind, val canonicalUrl, val candidateFilePath = filePath, val sourceType, val supportsPrerelease) = candidate ?: return
+        if (blockedEntry != null) return
         if (duplicate != null) return
         if (kind.local && local?.file == null) return
         val trimmedName = name.trim().ifBlank { PatchSourceNaming.suggestNameFromUrl(canonicalUrl) ?: "Unnamed" }
@@ -217,7 +224,7 @@ internal fun PatchSourceDialog(
         onSubmit(result, position.coerceIn(1, total))
     }
 
-    val canSubmit = candidate != null && duplicate == null && (candidate.kind.remote || local?.file != null)
+    val canSubmit = candidate != null && blockedEntry == null && duplicate == null && (candidate.kind.remote || local?.file != null)
     val dropTarget = remember(developerOptions) {
         fileDropTarget(
             allowFolders = developerOptions,
@@ -241,6 +248,7 @@ internal fun PatchSourceDialog(
                 }
                 (event.key == Key.Enter || event.key == Key.NumPadEnter) && !positionFocused -> {
                     when {
+                        blockedEntry != null -> Unit
                         duplicate != null && duplicate.channelDiffers -> onSwitchExisting(duplicate.source, preRelease)
                         duplicate != null -> onShowExisting(duplicate.source)
                         canSubmit -> submit()
@@ -263,7 +271,7 @@ internal fun PatchSourceDialog(
                 Spacer(Modifier.weight(1f))
             }
             when {
-                duplicate != null && duplicate.channelDiffers -> {
+                blockedEntry == null && duplicate != null && duplicate.channelDiffers -> {
                     MorpheButton(
                         label = stringResource(Res.string.patch_source_dialog_show, duplicate.position),
                         variant = MorpheButtonVariant.GHOST,
@@ -282,7 +290,7 @@ internal fun PatchSourceDialog(
                         onClick = { onSwitchExisting(duplicate.source, preRelease) },
                     )
                 }
-                duplicate != null -> {
+                blockedEntry == null && duplicate != null -> {
                     MorpheDialogActions(
                         confirmLabel = stringResource(Res.string.patch_source_dialog_show, duplicate.position),
                         customConfirmColor = warning,
@@ -313,7 +321,7 @@ internal fun PatchSourceDialog(
             isEdit = isEdit,
             onClose = onDismiss,
         ) {
-            if (duplicate == null) {
+            if (blockedEntry == null && duplicate == null) {
                 PriorityLineup(
                     others = others,
                     position = position,
@@ -331,7 +339,8 @@ internal fun PatchSourceDialog(
                 filePath = filePath,
                 candidate = candidate,
                 invalid = candidate == null && filePath == null && input.isNotBlank(),
-                duplicate = duplicate != null,
+                blocked = blockedEntry != null,
+                duplicate = blockedEntry == null && duplicate != null,
                 readOnly = builtIn,
                 developerOptions = developerOptions,
                 preRelease = preRelease,
@@ -365,13 +374,19 @@ internal fun PatchSourceDialog(
             SubLine(
                 candidate = candidate,
                 invalid = candidate == null && filePath == null && input.isNotBlank(),
-                duplicate = duplicate != null,
+                blockedEntry = blockedEntry,
+                duplicate = blockedEntry == null && duplicate != null,
                 developerOptions = developerOptions,
                 builtIn = builtIn,
             )
         }
 
         when {
+            blockedEntry != null -> GhostCard(
+                position = position,
+                dropHover = dropHover,
+                modifier = Modifier.dragAndDropTarget(shouldStartDragAndDrop = { !builtIn }, target = dropTarget),
+            )
             duplicate != null -> DuplicateCard(
                 duplicate = duplicate,
                 total = others.size + if (isEdit) 1 else 0,
@@ -430,7 +445,7 @@ internal fun PatchSourceDialog(
             }
         }
 
-        if (duplicate == null && related != null) {
+        if (blockedEntry == null && duplicate == null && related != null) {
             Note(
                 icon = MorpheIcons.Info,
                 tint = primary,
@@ -747,6 +762,7 @@ private fun SourceField(
     filePath: String?,
     candidate: Candidate?,
     invalid: Boolean,
+    blocked: Boolean,
     duplicate: Boolean,
     readOnly: Boolean,
     developerOptions: Boolean,
@@ -777,8 +793,8 @@ private fun SourceField(
     }
     val border by animateColorAsState(
         when {
+            blocked || invalid -> danger.copy(alpha = 0.7f)
             duplicate -> warning.copy(alpha = 0.7f)
-            invalid -> danger.copy(alpha = 0.7f)
             focused -> primary
             else -> scheme.outlineVariant
         }
@@ -904,11 +920,28 @@ private fun KindPill(candidate: Candidate, preRelease: Boolean) {
 }
 
 @Composable
-private fun SubLine(candidate: Candidate?, invalid: Boolean, duplicate: Boolean, developerOptions: Boolean, builtIn: Boolean) {
+private fun SubLine(
+    candidate: Candidate?,
+    invalid: Boolean,
+    blockedEntry: BlocklistRepository.BlockedEntry?,
+    duplicate: Boolean,
+    developerOptions: Boolean,
+    builtIn: Boolean,
+) {
     (val warning, val danger) = MorpheTheme.colors
     val scheme = MaterialTheme.colorScheme
     when {
         builtIn -> FieldHintBar(MorpheIcons.Info, scheme.onSurfaceVariant, stringResource(Res.string.patch_source_dialog_builtin_note))
+        blockedEntry != null -> {
+            val reason = blockedEntry.reason?.trim()?.takeIf { it.isNotEmpty() }
+                ?.replaceFirstChar { it.uppercaseChar() }
+            val text = if (reason != null) {
+                stringResource(Res.string.patch_source_dialog_error_blocked_with_reason, reason)
+            } else {
+                stringResource(Res.string.patch_source_dialog_error_blocked)
+            }
+            FieldHintBar(MorpheIcons.Block, danger, text)
+        }
         invalid -> FieldHintBar(MorpheIcons.Error, danger, stringResource(Res.string.patch_source_dialog_error_invalid_url))
         duplicate -> return
         candidate != null -> candidate.via?.let { via ->

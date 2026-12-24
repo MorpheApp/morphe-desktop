@@ -83,6 +83,7 @@ fun PatchedAppDetailDialog(
     activeSources: List<ActivePatchSource> = emptyList(),
     compatibleSources: List<ActivePatchSource> = emptyList(),
     allSources: List<PatchSource> = emptyList(),
+    blockedSourceIds: Set<String> = emptySet(),
     bundleVersionsBySource: Map<String, List<BundleRelease>> = emptyMap(),
     onSetSourceEnabled: (String, Boolean) -> Unit = { _, _ -> },
     onAddSource: () -> Unit = {},
@@ -394,7 +395,9 @@ fun PatchedAppDetailDialog(
                             onToggle = if (isSimple) ({}) else ({ patchExpanded = !patchExpanded }),
                         ) {
                             if (!isSimple) {
-                                allSources.forEach { (val id, val name, val enabled) ->
+                                allSources
+                                    .filterNot { it.id in blockedSourceIds }
+                                    .forEach { (val id, val name, val enabled) ->
                                     val active = activeSources.firstOrNull { it.name == name }
                                     PatchSourceSection(
                                         sourceName = name,

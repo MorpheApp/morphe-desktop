@@ -56,6 +56,9 @@ object MorpheData {
     /** Configuration file path. */
     val configFile: File get() = File(root, "config.json")
 
+    /** Cached JSON payload of the remote source blocklist so offline launches still enforce it. */
+    val blockedSourcesCacheFile: File get() = File(root, "blocked-sources.json")
+
     /** Default signing keystore file. */
     val defaultKeystoreFile: File get() = File(root, "morphe.keystore")
 

@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.morphe.engine.patches.BlocklistRepository
 import app.morphe.engine.patches.PatchProvider
 import app.morphe.engine.patches.PatchResolver.Channel
 import app.morphe.engine.patches.RemotePatchSourceFactory
@@ -112,6 +113,7 @@ data class SourceCardModel(
     val signerChanged: Boolean,
     val isLoading: Boolean,
     val isLastEnabled: Boolean = false,
+    val blockedInfo: BlocklistRepository.BlockedEntry? = null,
 ) {
     val isPullRequest: Boolean =
         source.url?.let { RemotePatchSourceFactory.parse(it)?.provider == PatchProvider.GITHUB_PR } == true
@@ -165,7 +167,8 @@ fun SourceCard(
     val shapes = MorpheTheme.shapes
     val scheme = MaterialTheme.colorScheme
     val source = model.source
-    val on = source.enabled
+    val isBlocked = model.blockedInfo != null
+    val on = source.enabled && !isBlocked
     val failed = on && (model.error != null || model.signerChanged)
 
     val hover = remember { MutableInteractionSource() }
@@ -177,7 +180,7 @@ fun SourceCard(
     val border by animateColorAsState(
         when {
             isDragging -> primary
-            failed -> danger.copy(alpha = 0.5f)
+            isBlocked || failed -> danger.copy(alpha = 0.5f)
             on && hovered -> accent.copy(alpha = 0.6f)
             on -> accent.copy(alpha = 0.35f)
             hovered -> scheme.outlineVariant.copy(alpha = 0.7f)
@@ -193,7 +196,7 @@ fun SourceCard(
         modifier = modifier
             .clip(shapes.large)
             .background(cardBg)
-            .outlineBorder(border, shapes.large, enabled = isDragging || failed || MorpheTheme.outlines)
+            .outlineBorder(border, shapes.large, enabled = isDragging || isBlocked || failed || MorpheTheme.outlines)
             .hoverable(hover),
     ) {
         Row(
@@ -228,6 +231,7 @@ fun SourceCard(
                         Tag(stringResource(Res.string.source_sheet_builtin))
                     }
                     when {
+                        isBlocked -> Tag(stringResource(Res.string.source_card_blocked_tag), color = danger)
                         !on -> Tag(stringResource(Res.string.source_card_disabled_tag))
                         failed -> Tag(stringResource(Res.string.failed), color = danger)
                     }
@@ -285,7 +289,7 @@ fun SourceCard(
                     checked = on,
                     onCheckedChange = actions.onToggleEnabled,
                     accentColor = accent,
-                    enabled = enabled && !locked,
+                    enabled = enabled && !locked && !isBlocked,
                     modifier = Modifier
                         .scale(0.8f)
                         .semantics { contentDescription = switchLabel },
@@ -294,28 +298,37 @@ fun SourceCard(
             SourceMenuButton(model = model, actions = actions, enabled = enabled)
         }
 
-        if (on) {
-            Column(Modifier.alpha(contentAlpha)) {
-                when {
-                    model.signerChanged -> Notice(
-                        text = stringResource(Res.string.sources_management_signing_key_changed_hint),
-                        icon = MorpheIcons.GppBad,
-                    )
-                    model.error != null -> Notice(text = model.error, icon = MorpheIcons.Error)
-                    else -> {
-                        val busy = model.isLoading || model.details == null
-                        Facts(
-                            model = model,
-                            busy = busy,
-                            onOpenPatches = actions.onOpenPatches?.takeIf { enabled },
-                            onOpenVersions = actions.onOpenVersions?.takeIf { enabled },
+        when {
+            isBlocked -> {
+                val blockedLabel = stringResource(Res.string.source_card_blocked_tag)
+                val blockedReason = model.blockedInfo.reason?.trim()?.takeIf { it.isNotEmpty() }
+                    ?.replaceFirstChar { it.uppercaseChar() }
+                val blockedText = if (blockedReason != null) "$blockedLabel: $blockedReason" else blockedLabel
+                Notice(text = blockedText, icon = MorpheIcons.Block)
+                Spacer(Modifier.weight(1f).heightIn(min = 16.dp))
+            }
+            on -> {
+                Column(Modifier.alpha(contentAlpha)) {
+                    when {
+                        model.signerChanged -> Notice(
+                            text = stringResource(Res.string.sources_management_signing_key_changed_hint),
+                            icon = MorpheIcons.GppBad,
                         )
+                        model.error != null -> Notice(text = model.error, icon = MorpheIcons.Error)
+                        else -> {
+                            val busy = model.isLoading || model.details == null
+                            Facts(
+                                model = model,
+                                busy = busy,
+                                onOpenPatches = actions.onOpenPatches?.takeIf { enabled },
+                                onOpenVersions = actions.onOpenVersions?.takeIf { enabled },
+                            )
+                        }
                     }
                 }
+                Spacer(Modifier.weight(1f).heightIn(min = 16.dp))
             }
-            Spacer(Modifier.weight(1f).heightIn(min = 16.dp))
-        } else {
-            DisabledBody(Modifier.weight(1f).alpha(contentAlpha))
+            else -> DisabledBody(Modifier.weight(1f).alpha(contentAlpha))
         }
 
         ChannelRow(
@@ -325,7 +338,7 @@ fun SourceCard(
             modifier = Modifier.alpha(contentAlpha),
         )
         Spacer(Modifier.height(16.dp))
-        if (on) {
+        if (on || (isBlocked && actions.onRemove != null)) {
             Footer(model, actions, enabled)
         }
     }
@@ -472,7 +485,6 @@ private fun Facts(
                                 contentDescription = stringResource(Res.string.source_card_pull_request),
                                 tooltip = stringResource(Res.string.source_card_pull_request),
                                 tint = channelColor(Channel.PRERELEASE),
-                                iconSize = 11.dp,
                                 onHoverChanged = onBadgeHoverChanged,
                             )
                         }
@@ -933,12 +945,19 @@ private fun Footer(model: SourceCardModel, actions: SourceCardActions, enabled: 
     val openRepo: (() -> Unit)? = repoUrl?.let { url ->
         { uriHandler.openUri(url) }
     }
+    val isBlocked = model.blockedInfo != null
     val hasUpdate = on && model.updateVersion != null && !model.isLoading
-    val hasAction = type == PatchSourceType.LOCAL || (on && (model.signerChanged || model.error != null)) ||
+    val hasAction = (isBlocked && actions.onRemove != null) ||
+        type == PatchSourceType.LOCAL || (on && (model.signerChanged || model.error != null)) ||
         model.isPullRequest || hasUpdate || openRepo != null
     if (!hasAction) return
     FooterBar(highlighted = on && model.updateVersion != null && !model.isLoading && model.error == null) {
         when {
+            isBlocked && actions.onRemove != null -> FooterAction(actions.onRemove, enabled, Modifier.weight(1f)) {
+                FooterIcon(MorpheIcons.Delete, danger, size = 16.dp)
+                FooterLabel(stringResource(Res.string.remove), danger)
+                Spacer(Modifier.weight(1f))
+            }
             type == PatchSourceType.LOCAL -> FooterAction(actions.onShowInFolder, enabled, Modifier.weight(1f)) {
                 FooterLabel(stringResource(Res.string.source_card_show_in_folder))
                 model.details?.fileName?.let { FooterHint(it, Modifier.weight(1f)) } ?: Spacer(Modifier.weight(1f))
@@ -1068,8 +1087,10 @@ private fun FooterIcon(
 
 @Composable
 private fun SourceMenuButton(model: SourceCardModel, actions: SourceCardActions, enabled: Boolean) {
-    val canReportIssue = actions.onReportIssue != null
-    if (!canReportIssue && !model.source.deletable && actions.onRemove == null) return
+    val isBlocked = model.blockedInfo != null
+    val canReportIssue = !isBlocked && actions.onReportIssue != null
+    val canEdit = model.source.deletable && !isBlocked
+    if (!canReportIssue && !canEdit && actions.onRemove == null) return
     MorpheOverflowMenu(
         contentDescription = stringResource(Res.string.source_card_more_description),
         enabled = enabled,
@@ -1077,11 +1098,11 @@ private fun SourceMenuButton(model: SourceCardModel, actions: SourceCardActions,
         if (canReportIssue) {
             MorpheMenuItem(MorpheIcons.BugReport, stringResource(Res.string.source_card_report_issue)) { close(); actions.onReportIssue.invoke() }
         }
-        if (model.source.deletable) {
+        if (canEdit) {
             MorpheMenuItem(MorpheIcons.Edit, stringResource(Res.string.source_sheet_edit_description)) { close(); actions.onEdit() }
         }
         if (actions.onRemove != null) {
-            if (canReportIssue || model.source.deletable) MorpheMenuDivider()
+            if (canReportIssue || canEdit) MorpheMenuDivider()
             MorpheMenuItem(MorpheIcons.Delete, stringResource(Res.string.remove), danger = true) { close(); actions.onRemove.invoke() }
         }
     }

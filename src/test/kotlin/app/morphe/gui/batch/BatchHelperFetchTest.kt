@@ -13,6 +13,7 @@ import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.model.CompatiblePackage
 import app.morphe.engine.model.PatchMetadata
 import app.morphe.engine.options.PatchPreferencesRepository
+import app.morphe.engine.patches.BlocklistRepository
 import app.morphe.engine.util.AdbManager
 import app.morphe.gui.data.model.DEFAULT_PATCH_SOURCE
 import app.morphe.gui.data.repository.PatchSourceManager
@@ -65,7 +66,8 @@ class BatchHelperFetchTest {
         val originals = OriginalApkStore(File(scratch, "original-apks"), patchedApps)
         val preferences = PatchPreferencesRepository(File(scratch, "patch-preferences.json"))
         val seenPatches = SeenPatchesRepository()
-        val sources = PatchSourceManager(httpClient, config).apply { updateLatestSnapshot(snapshot()) }
+        val blocklist = BlocklistRepository(httpClient, cacheFileProvider = { File(scratch, "blocked-sources.json") })
+        val sources = PatchSourceManager(httpClient, config, blocklist).apply { updateLatestSnapshot(snapshot()) }
         return BatchPatchCoordinator(
             resolver = BatchPlanResolver(sources, config, engineConfig, originals, patchedApps, preferences, seenPatches),
             configRepository = config,

@@ -701,6 +701,7 @@
     <string name="source_card_loads_channel">Auto-updates from the selected channel</string>
     <string name="source_card_disabled">This source is disabled. Enable it to load patches</string>
     <string name="source_card_disabled_tag">Disabled</string>
+    <string name="source_card_blocked_tag">Blocked</string>
     <string name="source_card_last_enabled">At least one source must remain enabled</string>
     <string name="source_card_retry">Retry</string>
     <string name="source_card_review_key">Review signing key</string>
@@ -770,6 +771,8 @@
 
     <!-- Patch Source Dialogs -->
     <string name="patch_source_dialog_error_invalid_url">Enter a valid GitHub, GitLab, Codeberg, or .json URL</string>
+    <string name="patch_source_dialog_error_blocked">This patch source is blocked and cannot be added</string>
+    <string name="patch_source_dialog_error_blocked_with_reason">This patch source is blocked: %1$s</string>
     <string name="patch_source_dialog_edit_title">Edit source</string>
     <string name="patch_source_dialog_picker_select_folder">Select a folder (newest .mpp is used)</string>
     <string name="patch_source_dialog_field_placeholder">Paste a link, or owner/repo</string>
@@ -858,6 +861,7 @@
     <string name="home_update_success">Update sources complete</string>
     <string name="home_update_success_subtitle">Your sources are up to date</string>
     <string name="home_sources_failed_title">Some patch sources are unavailable</string>
+    <string name="home_blocked_source_title">Blocked patch source detected</string>
     <string name="home_multi_source_hint_title">Multiple patch sources enabled</string>
 
     <!-- Licenses Dialog -->
