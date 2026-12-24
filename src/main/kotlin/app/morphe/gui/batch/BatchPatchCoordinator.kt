@@ -1003,7 +1003,7 @@ class BatchPatchCoordinator(
             ?: File(System.getProperty("user.home"))
         val storageFreeInfo = "${formatFileSize(parentFile.usableSpace, locale)} / ${formatFileSize(parentFile.totalSpace, locale)}"
         val osBean = ManagementFactory.getOperatingSystemMXBean() as OperatingSystemMXBean
-        val ramFreeInfo = "${formatFileSize(osBean.freeMemorySize, locale)} / ${formatFileSize(osBean.totalMemorySize, locale)}"
+        val ramFreeInfo = "${formatFileSize(osBean.freePhysicalMemorySize, locale)} / ${formatFileSize(osBean.totalPhysicalMemorySize, locale)}"
         val activeBundles = item.activeBundles.ifEmpty { item.bundles }
         val sourcesName = activeBundles.joinToString(", ") { PatchSourceNaming.sanitize(it.sourceName) }
         val sourcesVersion = activeBundles.joinToString(", ") { (val version, val patchFile) ->

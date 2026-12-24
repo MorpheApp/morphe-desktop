@@ -45,7 +45,6 @@ import app.morphe.gui.util.X11UiScale
 import com.sun.jna.Native
 import com.sun.jna.NativeLong
 import com.sun.jna.platform.unix.X11
-import io.github.vinceglb.filekit.FileKit
 import java.awt.Canvas
 import java.awt.Color
 import java.awt.Component
@@ -76,9 +75,6 @@ fun launchGui(args: Array<String>) {
     try {
         WorkspaceManager.reapStaleWorkspaces()
     } catch (_: Exception) {}
-
-    // Initialize native file dialogs before use.
-    FileKit.init(appId = "app.morphe.desktop")
 
     // Use native look and feel for Swing fallbacks.
     try {

@@ -26,6 +26,7 @@ import java.security.MessageDigest
 import java.time.Instant
 import java.util.Locale
 import java.util.Properties
+import java.util.stream.Collectors
 import java.util.jar.JarFile
 import kotlin.system.exitProcess
 import kotlinx.coroutines.CancellationException
@@ -632,7 +633,7 @@ object SelfUpdater {
         val rootPath = updatesDir.toPath()
         if (!Files.exists(rootPath, LinkOption.NOFOLLOW_LINKS) || Files.isSymbolicLink(rootPath)) return
 
-        val entries = runCatching { Files.list(rootPath).use { it.toList() } }.getOrNull() ?: return
+        val entries = runCatching { Files.list(rootPath).use { it.collect(Collectors.toList()) } }.getOrNull() ?: return
         for (entry in entries) {
             if (Files.isSymbolicLink(entry) || Files.isDirectory(entry, LinkOption.NOFOLLOW_LINKS)) continue
             val name = entry.fileName.toString()

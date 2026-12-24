@@ -16,6 +16,7 @@ import java.util.UUID
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
+import java.util.stream.Collectors
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -163,7 +164,7 @@ private const val STOP_GRACE_SECONDS = 5L
 internal fun Process.stopTree() {
     // Collected first, since the children can't be found through a parent that is already gone. The
     // parent is stopped before them, so a script does not carry on with its next command.
-    val tree = listOf(toHandle()) + descendants().toList()
+    val tree = listOf(toHandle()) + descendants().collect(Collectors.toList())
     tree.forEach { it.destroy() }
     try {
         CompletableFuture.allOf(*tree.map { it.onExit() }.toTypedArray()).get(STOP_GRACE_SECONDS, TimeUnit.SECONDS)

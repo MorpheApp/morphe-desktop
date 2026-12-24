@@ -231,9 +231,6 @@ private fun PickerSlider(
     value: Float,
     onChange: (Float) -> Unit,
 ) {
-    val sliderState = remember { SliderState(value = value.coerceIn(0f, 1f), trackRange = 0f..1f) }
-    sliderState.value = value.coerceIn(0f, 1f)
-
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -245,7 +242,7 @@ private fun PickerSlider(
             modifier = Modifier.width(10.dp),
         )
         Slider(
-            state = sliderState,
+            value = value.coerceIn(0f, 1f),
             onValueChange = onChange,
             modifier = Modifier
                 .weight(1f)

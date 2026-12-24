@@ -30,9 +30,6 @@
 # Ktor (Networking - uses reflection/ServiceLoader)
 -keep class io.ktor.** { *; }
 
-# FileKit (Native file dialogs)
--keep class io.github.vinceglb.filekit.** { *; }
-
 # Keep SPI services (ServiceLoader)
 -keepnames class * {
     public static <fields>;

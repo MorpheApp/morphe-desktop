@@ -12,8 +12,10 @@ import app.morphe.gui.data.repository.LanguageRepository
 import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.chrono.IsoChronology
+import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeFormatterBuilder
 import java.time.format.FormatStyle
 import java.util.Date
@@ -115,6 +117,147 @@ object FormatUtils {
         val primaryCode = buildCodes.first()
         return "$version ($primaryCode)"
     }
+
+    /** Formats [date] as the locale's full month and day, e.g. "December 31" or "31. Dezember". */
+    fun formatMonthDay(date: LocalDate, locale: Locale = Locale.getDefault()): String =
+        localizedDateFormatter(locale, removeFields = setOf('y', 'u', 'G'), abbreviateMonth = false).format(date)
+
+    /** Formats [date] as the locale's abbreviated month and year, e.g. "Dec 2026" or "2026年12月". */
+    fun formatMonthYear(date: LocalDate, locale: Locale = Locale.getDefault()): String =
+        localizedDateFormatter(locale, removeFields = setOf('d', 'u', 'G'), abbreviateMonth = true).format(date)
+}
+
+private data class DatePatternPart(val field: Boolean, val raw: String, val text: String = raw) {
+    fun trimLeading(): DatePatternPart {
+        val trimmed = text.trimStart()
+        return if (field || trimmed == text) this else literal(trimmed)
+    }
+
+    fun trimTrailing(): DatePatternPart {
+        val trimmed = text.trimEnd()
+        return if (field || trimmed == text) this else literal(trimmed)
+    }
+
+    private fun literal(value: String): DatePatternPart {
+        val needsQuotes = value.any { it in 'A'..'Z' || it in 'a'..'z' || it == '\'' }
+        val rawValue = if (needsQuotes) "'" + value.replace("'", "''") + "'" else value
+        return DatePatternPart(false, rawValue, value)
+    }
+}
+
+/**
+ * Builds a formatter from the locale's long date pattern, removing fields Java 11 cannot format through
+ * `DateTimeFormatter.ofLocalizedPattern` (which is only available on Java 19+).
+ */
+private fun localizedDateFormatter(
+    locale: Locale,
+    removeFields: Set<Char>,
+    abbreviateMonth: Boolean,
+): DateTimeFormatter {
+    val pattern = DateTimeFormatterBuilder.getLocalizedDateTimePattern(
+        FormatStyle.LONG,
+        null,
+        IsoChronology.INSTANCE,
+        locale,
+    )
+    val parts = parseDatePattern(pattern).withoutFields(removeFields).map { part ->
+        if (abbreviateMonth && part.field && part.raw.all { it == 'M' || it == 'L' }) {
+            val standalone = if (part.raw.length >= 3) "LLL" else "L".repeat(part.raw.length)
+            part.copy(raw = standalone)
+        } else {
+            part
+        }
+    }
+    return DateTimeFormatter.ofPattern(parts.joinToString("") { it.raw }, locale)
+}
+
+private fun parseDatePattern(pattern: String): List<DatePatternPart> {
+    val parts = mutableListOf<DatePatternPart>()
+    val rawLiteral = StringBuilder()
+    val textLiteral = StringBuilder()
+    fun flushLiteral() {
+        if (rawLiteral.isNotEmpty()) {
+            parts += DatePatternPart(false, rawLiteral.toString(), textLiteral.toString())
+            rawLiteral.clear()
+            textLiteral.clear()
+        }
+    }
+
+    var i = 0
+    while (i < pattern.length) {
+        val c = pattern[i]
+        when {
+            c == '\'' -> {
+                if (i + 1 < pattern.length && pattern[i + 1] == '\'') {
+                    rawLiteral.append("''")
+                    textLiteral.append('\'')
+                    i += 2
+                } else {
+                    rawLiteral.append(c)
+                    i++
+                    while (i < pattern.length) {
+                        val q = pattern[i]
+                        if (q == '\'') {
+                            if (i + 1 < pattern.length && pattern[i + 1] == '\'') {
+                                rawLiteral.append("''")
+                                textLiteral.append('\'')
+                                i += 2
+                            } else {
+                                rawLiteral.append('\'')
+                                i++
+                                break
+                            }
+                        } else {
+                            rawLiteral.append(q)
+                            textLiteral.append(q)
+                            i++
+                        }
+                    }
+                }
+            }
+            c in 'A'..'Z' || c in 'a'..'z' -> {
+                flushLiteral()
+                val start = i
+                while (i < pattern.length && pattern[i] == c) i++
+                parts += DatePatternPart(true, pattern.substring(start, i))
+            }
+            else -> {
+                rawLiteral.append(c)
+                textLiteral.append(c)
+                i++
+            }
+        }
+    }
+    flushLiteral()
+    return parts
+}
+
+private fun List<DatePatternPart>.withoutFields(fields: Set<Char>): MutableList<DatePatternPart> {
+    val parts = toMutableList()
+    while (true) {
+        val index = parts.indexOfFirst { it.field && it.raw.all { c -> c in fields } }
+        if (index == -1) break
+        val hasFollowingField = parts.subList(index + 1, parts.size).any { it.field }
+        parts.removeAt(index)
+        if (hasFollowingField) {
+            if (index < parts.size && !parts[index].field) parts.removeAt(index)
+        } else if (index < parts.size && !parts[index].field) {
+            parts.removeAt(index)
+            if (index > 0 && !parts[index - 1].field) {
+                parts[index - 1] = parts[index - 1].trimTrailing()
+            }
+        } else if (index > 0 && !parts[index - 1].field) {
+            parts.removeAt(index - 1)
+        }
+    }
+    if (parts.isNotEmpty() && !parts.first().field) {
+        parts[0] = parts[0].trimLeading()
+    }
+    if (parts.isNotEmpty() && !parts.last().field) {
+        parts[parts.lastIndex] = parts.last().trimTrailing()
+    }
+    parts.removeAll { !it.field && it.text.isEmpty() }
+    return parts
 }
 
 /** Resolves current GUI [Locale] from [LocalLanguageState]. */

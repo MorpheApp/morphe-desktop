@@ -7,6 +7,7 @@ package app.morphe
 
 import app.morphe.desktop.command.MainCommand
 import app.morphe.engine.BootstrapDownloader
+import app.morphe.engine.PlatformDetector
 import app.morphe.engine.SelfUpdater
 import app.morphe.engine.util.Logger
 import app.morphe.engine.workspace.WorkspaceManager
@@ -18,6 +19,15 @@ import picocli.CommandLine
 fun main(args: Array<String>) {
     System.setProperty("awt.app.className", "Morphe")
     System.setProperty("APP_NAME", "Morphe")
+
+    // Skiko's default Windows renderer needs Direct3D 12 / DirectComposition (Windows 10+).
+    // Use the software renderer on Windows 7/8/8.1 unless the user explicitly chose one.
+    if (PlatformDetector.isLegacyWindows &&
+        System.getProperty("skiko.renderApi").isNullOrBlank() &&
+        System.getenv("SKIKO_RENDER_API").isNullOrBlank()
+    ) {
+        System.setProperty("skiko.renderApi", "SOFTWARE_FAST")
+    }
 
     val isInternalGuiSubprocess = args.contains("--internal-gui-subprocess")
     val isGuiIntent = (args.isEmpty() || isInternalGuiSubprocess) && !GraphicsEnvironment.isHeadless()

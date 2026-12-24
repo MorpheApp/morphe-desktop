@@ -8,14 +8,11 @@ package app.morphe.gui.ui.components
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RangeSlider
-import androidx.compose.material3.RangeSliderState
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
-import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -37,8 +34,6 @@ fun MorpheSliderOption(
 ) {
     val steps = calculateSliderSteps(min, max, step)
     val sliderColors = morpheSliderColors(showTicks = steps > 0)
-    val state = remember(steps, min, max) { SliderState(value.coerceIn(min, max), steps, min..max) }
-    state.value = value.coerceIn(min, max)
 
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -46,20 +41,15 @@ fun MorpheSliderOption(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Slider(
-            state = state,
+            value = value.coerceIn(min, max),
             onValueChange = { newVal ->
                 onValueChange(snapToStep(newVal, min, max, step))
             },
-            enabled = enabled,
-            colors = sliderColors,
-            track = { sliderState ->
-                SliderDefaults.Track(
-                    sliderState = sliderState,
-                    colors = sliderColors,
-                    enabled = enabled,
-                )
-            },
             modifier = Modifier.weight(1f).height(24.dp),
+            enabled = enabled,
+            valueRange = min..max,
+            steps = steps,
+            colors = sliderColors,
         )
 
         MorpheNumberField(
@@ -86,11 +76,6 @@ fun MorpheRangeSliderOption(
     val steps = calculateSliderSteps(min, max, step)
     val safeRange = (value.start.coerceIn(min, max))..(value.endInclusive.coerceIn(min, max))
     val sliderColors = morpheSliderColors(showTicks = steps > 0)
-    val state = remember(steps, min, max) {
-        RangeSliderState(safeRange.start, safeRange.endInclusive, steps, min..max)
-    }
-    state.startValue = safeRange.start
-    state.endValue = safeRange.endInclusive
 
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -98,22 +83,17 @@ fun MorpheRangeSliderOption(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         RangeSlider(
-            state = state,
+            value = safeRange,
             onValueChange = { newRange ->
                 val adjustedStart = snapToStep(newRange.start, min, max, step)
                 val adjustedEnd = snapToStep(newRange.endInclusive, min, max, step)
                 onValueChange(adjustedStart..adjustedEnd)
             },
-            enabled = enabled,
-            colors = sliderColors,
-            track = { rangeSliderState ->
-                SliderDefaults.Track(
-                    rangeSliderState = rangeSliderState,
-                    colors = sliderColors,
-                    enabled = enabled,
-                )
-            },
             modifier = Modifier.weight(1f).height(24.dp),
+            enabled = enabled,
+            valueRange = min..max,
+            steps = steps,
+            colors = sliderColors,
         )
 
         Row(

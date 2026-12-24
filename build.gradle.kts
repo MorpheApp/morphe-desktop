@@ -1,6 +1,7 @@
 import app.morphe.tasks.GenerateBootstrapConstantsTask
 import com.mikepenz.aboutlibraries.plugin.DuplicateMode
 import com.mikepenz.aboutlibraries.plugin.DuplicateRule
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import proguard.gradle.ProGuardTask
 
 plugins {
@@ -20,10 +21,25 @@ plugins {
 group = "app.morphe"
 
 kotlin {
+    // Build with the JDK 21 toolchain, but emit Java 11 bytecode so the
+    // launcher jar runs on the JDK 11 runtime available on Windows 7/8/8.1.
     jvmToolchain(21)
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_11)
+        freeCompilerArgs.add("-Xjdk-release=11")
+    }
     sourceSets.main {
         kotlin.srcDir(layout.buildDirectory.dir("generated/source/bootstrap/main"))
     }
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.release.set(11)
 }
 
 application {
@@ -45,6 +61,38 @@ repositories {
     // Obtain baksmali/smali from source builds - https://github.com/iBotPeaches/smali
     // Remove when official smali releases come out again.
     maven { url = uri("https://jitpack.io") }
+}
+
+// Skiko 0.150.2 is the last runtime whose Windows DLL imports only Windows 7-era APIs.
+// Newer Skiko releases import GetSystemTimePreciseAsFileTime (Windows 8+) and
+// DiscardVirtualMemory (Windows 8.1+), which prevents loading on Windows 7 and 8.
+val skikoVersion = "0.150.2"
+configurations.configureEach {
+    // The multi-platform runtime bundle did not exist for Skiko 0.150.2. The app downloads
+    // one platform runtime at startup and excludes bundled Skiko runtimes anyway.
+    exclude(group = "org.jetbrains.skiko", module = "skiko-awt-runtime-all")
+    resolutionStrategy.eachDependency {
+        if (requested.group == "org.jetbrains.skiko") {
+            useVersion(skikoVersion)
+        }
+
+    }
+}
+
+val skikoHostTarget: String? = run {
+    val os = System.getProperty("os.name").orEmpty().lowercase()
+    val arch = System.getProperty("os.arch").orEmpty().lowercase()
+    val isArm64 = arch == "aarch64" || arch == "arm64"
+    val isX64 = arch == "amd64" || arch == "x86_64"
+    when {
+        os.contains("mac") && isArm64 -> "macos-arm64"
+        os.contains("mac") && isX64 -> "macos-x64"
+        os.contains("linux") && isArm64 -> "linux-arm64"
+        os.contains("linux") && isX64 -> "linux-x64"
+        os.contains("windows") && isX64 -> "windows-x64"
+        os.contains("windows") && isArm64 -> "windows-arm64"
+        else -> null
+    }
 }
 
 // Resolves Skiko and JNA at build time to calculate SHA-256 hashes for the app's startup bootstrap.
@@ -99,8 +147,10 @@ dependencies {
     implementation(libs.jna.core)
     implementation(libs.jna.platform)
     implementation(libs.oshi.core)
-    implementation(libs.filekit.dialogs)
     implementation(libs.about.libraries.core)
+    // Keep local runs/tests able to load the host rendering runtime; the packaged JAR excludes it
+    // and BootstrapDownloader fetches the matching platform runtime into morphe-data/libs.
+    skikoHostTarget?.let { runtimeOnly("org.jetbrains.skiko:skiko-awt-runtime-$it:$skikoVersion") }
     testImplementation(libs.kotlin.test)
     testImplementation(libs.junit.params)
 }
@@ -207,9 +257,7 @@ tasks {
             exclude(dependency("com.squareup.okhttp3:.*"))
             exclude(dependency("io.insert-koin:.*"))
             exclude(dependency("org.jetbrains.kotlinx:kotlinx-coroutines-swing"))
-            exclude(dependency("io.github.vinceglb:.*"))
-            // dbus-java: SPI unix-socket transport used by FileKit on Linux
-            exclude(dependency("com.github.hypfvieh:.*"))
+
         }
 
         mergeServiceFiles()

@@ -391,9 +391,9 @@ class PeopleRepositoryTest {
 
         // Current and obsolete codes.
         assertEquals("iw-IL", file("he-IL"))
-        assertEquals("iw-IL", PeopleRepository.summaryLocale(Locale.of("iw", "IL")))
+        assertEquals("iw-IL", PeopleRepository.summaryLocale(Locale("iw", "IL")))
         assertEquals("in-ID", file("id"))
-        assertEquals("in-ID", PeopleRepository.summaryLocale(Locale.of("in", "ID")))
+        assertEquals("in-ID", PeopleRepository.summaryLocale(Locale("in", "ID")))
         assertEquals("fil-PH", file("tl"))
         assertEquals("fil-PH", file("fil-PH"))
 

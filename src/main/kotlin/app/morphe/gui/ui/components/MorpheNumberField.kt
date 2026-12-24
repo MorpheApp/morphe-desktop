@@ -25,7 +25,6 @@ import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -146,14 +145,11 @@ fun MorpheAdjustRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            val sliderState = remember(range) {
-                SliderState(value = value.coerceIn(range), trackRange = range)
-            }
-            sliderState.value = value.coerceIn(range)
             Slider(
-                state = sliderState,
+                value = value.coerceIn(range),
                 onValueChange = onChange,
                 modifier = Modifier.weight(1f).height(22.dp),
+                valueRange = range,
             )
             MorpheNumberField(value = value, range = range, decimals = decimals, onValue = onChange)
         }

@@ -146,7 +146,6 @@ import app.morphe.morphe_desktop.generated.resources.*
 import io.ktor.client.HttpClient
 import java.time.Instant
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 import kotlin.math.ceil
@@ -1446,10 +1445,9 @@ private fun ProfileRow(
  */
 private fun monthRange(first: Instant?, latest: Instant?, locale: Locale): Pair<String, String?>? {
     if (first == null || latest == null) return null
-    val formatter = DateTimeFormatter.ofLocalizedPattern("yMMM").withLocale(locale)
     val zone = ZoneId.systemDefault()
-    val firstMonth = first.atZone(zone).truncatedTo(ChronoUnit.DAYS).withDayOfMonth(1)
-    val latestMonth = latest.atZone(zone).truncatedTo(ChronoUnit.DAYS).withDayOfMonth(1)
-    val firstText = formatter.format(firstMonth)
-    return firstText to formatter.format(latestMonth).takeIf { latestMonth != firstMonth }
+    val firstMonth = first.atZone(zone).truncatedTo(ChronoUnit.DAYS).withDayOfMonth(1).toLocalDate()
+    val latestMonth = latest.atZone(zone).truncatedTo(ChronoUnit.DAYS).withDayOfMonth(1).toLocalDate()
+    val firstText = FormatUtils.formatMonthYear(firstMonth, locale)
+    return firstText to FormatUtils.formatMonthYear(latestMonth, locale).takeIf { latestMonth != firstMonth }
 }

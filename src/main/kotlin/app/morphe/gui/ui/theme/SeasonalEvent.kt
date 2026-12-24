@@ -6,10 +6,10 @@
 package app.morphe.gui.ui.theme
 
 import app.morphe.gui.ui.theme.backgrounds.BackgroundType
+import app.morphe.gui.util.FormatUtils
 import app.morphe.morphe_desktop.generated.resources.*
 import java.time.LocalDate
 import java.time.MonthDay
-import java.time.format.DateTimeFormatter
 import java.util.Locale
 import org.jetbrains.compose.resources.StringResource
 
@@ -78,7 +78,7 @@ enum class SeasonalEvent(
     }
 
     fun formatEndDate(today: LocalDate = LocalDate.now(), locale: Locale = Locale.getDefault()): String =
-        DateTimeFormatter.ofLocalizedPattern("MMMMd").withLocale(locale).format(endDate(today))
+        FormatUtils.formatMonthDay(endDate(today), locale)
 
     companion object {
         fun on(date: LocalDate = LocalDate.now()): SeasonalEvent? {

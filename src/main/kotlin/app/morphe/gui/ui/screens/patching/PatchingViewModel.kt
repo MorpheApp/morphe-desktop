@@ -347,7 +347,7 @@ class PatchingViewModel(
                 val nativeLibs = if (config.architecturesToKeep.isNotEmpty()) getString(Res.string.patching_banner_native_libs_kept) else getString(Res.string.patching_banner_native_libs_stripped)
 
                 val osBean = ManagementFactory.getOperatingSystemMXBean() as OperatingSystemMXBean
-                val ramFreeInfo = "${formatFileSize(osBean.freeMemorySize, loc)} / ${formatFileSize(osBean.totalMemorySize, loc)}"
+                val ramFreeInfo = "${formatFileSize(osBean.freePhysicalMemorySize, loc)} / ${formatFileSize(osBean.totalPhysicalMemorySize, loc)}"
 
                 val cpu = CpuUsageSampler()
                 val io = IoUsageSampler()
