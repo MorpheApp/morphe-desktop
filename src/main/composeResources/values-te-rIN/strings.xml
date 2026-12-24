@@ -13,6 +13,12 @@
     <!-- Home Screen - SupportedAppListRow -->
     <!-- Home Screen - SupportedAppsListPane -->
     <!-- Home Screen - YourAppsPane -->
+    <!-- Home Screen - Time-of-day greetings -->
+    <string name="home_greeting_3">సిద్ధమవ్వండి, ఇది ప్యాచ్ చేసే వేళ</string>
+    <string name="home_greeting_4">మరో రోజు, మరో ప్రకటన లేని కళాఖండం</string>
+    <string name="home_greeting_6">మీ ఆప్లకు క్రమశిక్షణ నేర్పిద్దామా</string>
+    <string name="home_greeting_morning_2">శుభోదయం! అప్లు వాటికవే ప్యాచ్ అవ్వవు </string>
+    <string name="home_greeting_evening_1">శుభ సాయంకాలం! సాయంకాలంలో ప్యాచులే వేరు</string>
     <!-- Patches Screen -->
     <!-- Patch Selection Screen -->
     <!-- Patching Screen -->

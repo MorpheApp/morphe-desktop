@@ -6,11 +6,11 @@
         <item quantity="many">%1$d źródeł modyfikacji nie zostało wczytanych. Używane są tylko te wczytane pomyślnie</item>
         <item quantity="other">%1$d źródeł modyfikacji nie zostało wczytanych. Używane są tylko te wczytane pomyślnie</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">%1$d zmodyfikowana aplikacja ma dostępną aktualizację</item>
-        <item quantity="few">%1$d zmodyfikowane aplikacje mają dostępne aktualizacje</item>
-        <item quantity="many">%1$d zmodyfikowanych aplikacji ma dostępne aktualizacje</item>
-        <item quantity="other">%1$d zmodyfikowanych aplikacji ma dostępne aktualizacje</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">Zainstalowano %1$d zmodyfikowaną aplikację</item>
+        <item quantity="few">Zainstalowano %1$d zmodyfikowane aplikacje</item>
+        <item quantity="many">Zainstalowano %1$d zmodyfikowanych aplikacji</item>
+        <item quantity="other">Zainstalowano %1$d zmodyfikowanych aplikacji</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Zapisano %1$d wiersz do %2$s</item>
@@ -83,6 +83,24 @@
         <item quantity="few">%1$d zmiany</item>
         <item quantity="many">%1$d zmian</item>
         <item quantity="other">%1$d zmian</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">%1$d sek. temu</item>
+        <item quantity="few">%1$d sek. temu</item>
+        <item quantity="many">%1$d sek. temu</item>
+        <item quantity="other">%1$d sek. temu</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">%1$d min. temu</item>
+        <item quantity="few">%1$d min. temu</item>
+        <item quantity="many">%1$d min. temu</item>
+        <item quantity="other">%1$d min. temu</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">%1$d godz. temu</item>
+        <item quantity="few">%1$d godz. temu</item>
+        <item quantity="many">%1$d godz. temu</item>
+        <item quantity="other">%1$d godz. temu</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d dzień temu</item>

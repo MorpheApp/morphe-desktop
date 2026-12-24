@@ -3,8 +3,8 @@
     <plurals name="home_header_sources_failed">
         <item quantity="other">%1$d 件のパッチソースの読み込みに失敗しました。正常に読み込まれたものを使用します</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="other">%1$d 個のパッチ適用済みアプリに利用可能なアップデートがあります</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="other">%1$d 個のパッチ適用済みアプリがインストールされています</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="other">%1$d 行を %2$s に保存しました</item>
@@ -41,6 +41,15 @@
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="other">%1$d 件の変更点</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="other">%1$d 秒前</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="other">%1$d 分前</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="other">%1$d 時間前</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="other">%1$d 日前</item>

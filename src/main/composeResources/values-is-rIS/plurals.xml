@@ -4,9 +4,9 @@
         <item quantity="one">Tókst ekki að hlaða %1$d plásturuppsprettu. Nota þær sem tókst að hlaða</item>
         <item quantity="other">Hlaðjun á %1$d plásturuppsprettum mistókst. Nota þær sem tókst að hlaða</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">%1$d plástrað forrit er með uppfærslu í boði</item>
-        <item quantity="other">%1$d plástuð forrit eru með uppfærslur í boði</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d lagað forrit uppsett</item>
+        <item quantity="other">%1$d lögð forrit uppsett</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Vistaði %1$d línu í %2$s</item>
@@ -55,6 +55,18 @@
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d breyting</item>
         <item quantity="other">%1$d breytingar</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">fyir %1$d sekúndu</item>
+        <item quantity="other">fyir %1$d sekúndur</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">fyir %1$d mínutu</item>
+        <item quantity="other">fyir %1$d mínútur</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">fyir %1$d klúkku</item>
+        <item quantity="other">fyir %1$d klúkkur</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">fyrir %1$d degi</item>
