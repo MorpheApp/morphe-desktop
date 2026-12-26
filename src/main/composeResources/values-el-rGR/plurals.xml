@@ -8,6 +8,10 @@
         <item quantity="one">%1$d τροποποιημένη εφαρμογή εγκαταστάθηκε</item>
         <item quantity="other">%1$d τροποποιημένες εφαρμογές εγκαταστάθηκαν</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d αποκλεισμένη πηγή διορθώματος απενεργοποιήθηκε. Ελέγξτε και αφαιρέστε την από τις Πηγές</item>
+        <item quantity="other">%1$d αποκλεισμένες πηγές διορθώματος απενεργοποιήθηκαν. Ελέγξτε και αφαιρέστε τις από τις Πηγές</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Αποθηκεύτηκε %1$d γραμμή στο %2$s</item>
         <item quantity="other">Αποθηκεύτηκαν %1$d γραμμές στο %2$s</item>

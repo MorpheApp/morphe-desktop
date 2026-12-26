@@ -8,6 +8,10 @@
         <item quantity="one">%1$d aplicativo modificado instalado</item>
         <item quantity="other">%1$d aplicativos modificados instalados</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d fonte de patch bloqueada foi desativada. Revise e remova-a em Fontes</item>
+        <item quantity="other">%1$d fontes de patch bloqueadas foram desativadas. Revise e remova-as em Fontes</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d linha salva em %2$s</item>
         <item quantity="other">%1$d linhas salvas em %2$s</item>

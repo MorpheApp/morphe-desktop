@@ -8,6 +8,10 @@
         <item quantity="one">%1$d aplikazio patched instalatuta</item>
         <item quantity="other">%1$d aplikazio patched instalatuta</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d patch-iturri blokeatuta desaktibatu da. Bertsatu eta kendu Iturrietan</item>
+        <item quantity="other">%1$d patch-iturri blokeatuta desaktibatu dira. Bertsatu eta kendu Iturrietan</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d lerrua %2$s-ean gorde da</item>
         <item quantity="other">%1$d lerrua %2$s-ean gorde dira</item>

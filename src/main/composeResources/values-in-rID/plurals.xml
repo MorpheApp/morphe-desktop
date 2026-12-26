@@ -6,6 +6,9 @@
     <plurals name="home_inspector_device_patched_count">
         <item quantity="other">%1$d aplikasi yang dipatch terpasang</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="other">%1$d sumber tambalan yang diblokir telah dinonaktifkan. Tinjau dan hapus di Sumber</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="other">Disimpan %1$d baris ke %2$s</item>
     </plurals>

@@ -8,6 +8,10 @@
         <item quantity="one">%1$d lagað forrit uppsett</item>
         <item quantity="other">%1$d lögð forrit uppsett</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d blokkuð upprunaforrit fyrir púðga var slökkuð. Endurskoðaðu og fjarlægðu það undir Uppruna</item>
+        <item quantity="other">%1$d blokkuð upprunaforrit fyrir púðga voru slökkuð. Endurskoðaðu og fjarlægðu þau undir Uppruna</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Vistaði %1$d línu í %2$s</item>
         <item quantity="other">Vistaði %1$d línur í %2$s</item>

@@ -8,6 +8,10 @@
         <item quantity="one">%1$d திருத்தப்பட்ட செயலி நிறுவப்பட்டது</item>
         <item quantity="other">%1$d திருத்தப்பட்ட செயலிகள் நிறுவப்பட்டன</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d தடுக்கப்பட்ட பேட்ச் மூலமானது முடக்கப்பட்டது. Sources-இல் அதை ஆய்வு செய்து நீக்கவும்</item>
+        <item quantity="other">%1$d தடுக்கப்பட்ட பேட்ச் மூலங்கள் முடக்கப்பட்டன. Sources-இல் அவற்றை ஆய்வு செய்து நீக்கவும்</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d வரி %2$s இல் சேமிக்கப்பட்டது</item>
         <item quantity="other">%1$d வரிகள் %2$s இல் சேமிக்கப்பட்டன</item>

@@ -8,6 +8,10 @@
         <item quantity="one">%1$d appê patched hatine sazkirin</item>
         <item quantity="other">%1$d appên patched hatine sazkirin</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d çavkaniya patchê ya blokekirî hat betalkirin. Li Çavkaniyan wê kontrol bike û jê bibe</item>
+        <item quantity="other">%1$d çavkaniyên patchê yên blokekirî hatin betalkirin. Li Çavkaniyan wan kontrol bike û jê bibe</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d xet hat parastin di %2$s de</item>
         <item quantity="other">%1$d xet hatin parastin di %2$s de</item>

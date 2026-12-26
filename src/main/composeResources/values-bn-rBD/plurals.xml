@@ -8,6 +8,10 @@
         <item quantity="one">%1$d টি প্যাচড অ্যাপ ইনস্টল করা হয়েছে</item>
         <item quantity="other">%1$d টি প্যাচড অ্যাপ ইনস্টল করা হয়েছে</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$dটি ব্লক করা প্যাচ সোর্স নিষ্ক্রিয় করা হয়েছে। সোর্সেস-এ গিয়ে এটি পর্যালোচনা এবং সরিয়ে ফেলুন</item>
+        <item quantity="other">%1$dটি ব্লক করা প্যাচ সোর্স নিষ্ক্রিয় করা হয়েছে। সোর্সেস-এ গিয়ে এগুলো পর্যালোচনা এবং সরিয়ে ফেলুন</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d লাইন %2$s-এ সংরক্ষণ করা হয়েছে</item>
         <item quantity="other">%1$d লাইন %2$s-এ সংরক্ষণ করা হয়েছে</item>

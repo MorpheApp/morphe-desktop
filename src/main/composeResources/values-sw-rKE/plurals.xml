@@ -8,6 +8,10 @@
         <item quantity="one">programu %1$d iliyorekebishwa imesakinishwa</item>
         <item quantity="other">programu %1$d zilizorekebishwa zimesakinishwa</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d chanzo cha patch kilichozuiwa kimezimwa. Kikague na ukiondoe kwenye Vyanzo</item>
+        <item quantity="other">Vyanzo %1$d vya patch vilivyozuiwa vimezimwa. Vikague na uviondoe kwenye Vyanzo</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Mstari %1$d umehifadhiwa kwenye %2$s</item>
         <item quantity="other">Mistari %1$d imehifadhiwa kwenye %2$s</item>

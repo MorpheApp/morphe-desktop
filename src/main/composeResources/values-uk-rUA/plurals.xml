@@ -12,6 +12,12 @@
         <item quantity="many">встановлено %1$d пропатчених застосунків</item>
         <item quantity="other">встановлено %1$d пропатченого застосунку</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d заблоковане джерело патчів було вимкнено. Перегляньте та видаліть його в розділі "Джерела"</item>
+        <item quantity="few">%1$d заблоковані джерела патчів було вимкнено. Перегляньте та видаліть їх у розділі "Джерела"</item>
+        <item quantity="many">%1$d заблокованих джерел патчів було вимкнено. Перегляньте та видаліть їх у розділі "Джерела"</item>
+        <item quantity="other">%1$d заблокованого джерела патчів було вимкнено. Перегляньте та видаліть його у розділі "Джерела"</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Збережено %1$d рядок у %2$s</item>
         <item quantity="few">Збережено %1$d рядки у %2$s</item>

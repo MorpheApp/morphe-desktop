@@ -12,6 +12,12 @@
         <item quantity="many">Установлено %1$d патченных приложений</item>
         <item quantity="other">Установлено %1$d патченных приложений</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d заблокированный источник патчей был отключен. Проверьте и удалите его в разделе «Источники»</item>
+        <item quantity="few">%1$d заблокированных источника патчей были отключены. Проверьте и удалите их в разделе «Источники»</item>
+        <item quantity="many">%1$d заблокированных источников патчей были отключены. Проверьте и удалите их в разделе «Источники»</item>
+        <item quantity="other">%1$d заблокированных источников патчей были отключены. Проверьте и удалите их в разделе «Источники»</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Сохранена %1$d строка в %2$s</item>
         <item quantity="few">Сохранены %1$d строки в %2$s</item>

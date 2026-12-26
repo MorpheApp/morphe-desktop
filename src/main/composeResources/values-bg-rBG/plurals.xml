@@ -8,6 +8,10 @@
         <item quantity="one">Инсталирано е %1$d пачнато приложение</item>
         <item quantity="other">Инсталирани са %1$d пачнати приложения</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d блокиран източник на пачове беше изключен. Прегледайте и го премахнете в "Източници"</item>
+        <item quantity="other">%1$d блокирани източника на пачове бяха изключени. Прегледайте и ги премахнете в "Източници"</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Запазен е %1$d ред в %2$s</item>
         <item quantity="other">Запазени са %1$d реда в %2$s</item>

@@ -8,6 +8,10 @@
         <item quantity="one">%1$d patchad app installerad</item>
         <item quantity="other">%1$d patchade appar installerade</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d blockerad källpatch inaktiverades. Granska och ta bort den i Källor</item>
+        <item quantity="other">%1$d blockerade källpatchar inaktiverades. Granska och ta bort dem i Källor</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Sparade %1$d rad till %2$s</item>
         <item quantity="other">Sparade %1$d rader till %2$s</item>

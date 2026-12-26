@@ -8,6 +8,10 @@
         <item quantity="one">%1$d gepatchte app geïnstalleerd</item>
         <item quantity="other">%1$d gepatchte apps geïnstalleerd</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d geblokkeerde patchbron is uitgeschakeld. Controleer en verwijder deze bij Bronnen</item>
+        <item quantity="other">%1$d geblokkeerde patchbronnen zijn uitgeschakeld. Controleer en verwijder deze bij Bronnen</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Opgeslagen %1$d regel in %2$s</item>
         <item quantity="other">Opgeslagen %1$d regels in %2$s</item>

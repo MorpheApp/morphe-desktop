@@ -8,6 +8,10 @@
         <item quantity="one">%1$d parandatud rakendus installitud</item>
         <item quantity="other">%1$d parandatud rakendust installitud</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d blokeeritud paranduste allikat keelati. Vaadake see üle ja eemaldage jaotisest allikad</item>
+        <item quantity="other">%1$d blokeeritud paranduseallikat keelati. Vaadake need üle ja eemaldage jaotises allikad</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Salvestatud %1$d rida faili %2$s</item>
         <item quantity="other">Salvestatud %1$d rida faili %2$s</item>

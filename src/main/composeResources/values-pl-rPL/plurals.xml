@@ -12,6 +12,12 @@
         <item quantity="many">Zainstalowano %1$d zmodyfikowanych aplikacji</item>
         <item quantity="other">Zainstalowano %1$d zmodyfikowanych aplikacji</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">Wyłączono %1$d zablokowane źródło modyfikacji. Sprawdź je i usuń w sekcji Źródła</item>
+        <item quantity="few">Wyłączono %1$d zablokowane źródła modyfikacji. Sprawdź je i usuń w sekcji Źródła</item>
+        <item quantity="many">Wyłączono %1$d zablokowanych źródeł modyfikacji. Sprawdź je i usuń w sekcji Źródła</item>
+        <item quantity="other">Wyłączono %1$d zablokowanych źródeł modyfikacji. Sprawdź je i usuń w sekcji Źródła</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Zapisano %1$d wiersz do %2$s</item>
         <item quantity="few">Zapisano %1$d wiersze do %2$s</item>

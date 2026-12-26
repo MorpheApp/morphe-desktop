@@ -8,6 +8,10 @@
         <item quantity="one">%1$d yamalı tətbiq quraşdırılıb</item>
         <item quantity="other">%1$d yamalı tətbiq quraşdırılıb</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d bloklanmış yama mənbəyi deaktiv edildi. Onu "Mənbələr" bölməsində nəzərdən keçirin və silin</item>
+        <item quantity="other">%1$d bloklanmış yama mənbəyi deaktiv edildi. Onları "Mənbələr" bölməsində nəzərdən keçirin və silin</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d sətir %2$s ünvanında saxlanıldı</item>
         <item quantity="other">%1$d sətir %2$s ünvanında saxlanıldı</item>

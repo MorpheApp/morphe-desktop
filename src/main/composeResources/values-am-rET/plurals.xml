@@ -8,6 +8,10 @@
         <item quantity="one">%1$d የተስተካከለ መተግበሪያ ተጭኗል</item>
         <item quantity="other">%1$d የተስተካከሉ መተግበሪያዎች ተጭነዋል</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d የታገደ የፓች ምንጭ ተዘግቷል። በምንጮች ውስጥ በመገምገም ያስወግዱት</item>
+        <item quantity="other">%1$d የታገዱ የፓች ምንጮች ተዘግተዋል። በምንጮች ውስጥ በመገምገም ያስወግዷቸው</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d መስመር ወደ %2$s ተቀምጧል</item>
         <item quantity="other">%1$d መስመሮች ወደ %2$s ተቀምጠዋል</item>

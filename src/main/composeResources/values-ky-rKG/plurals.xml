@@ -8,6 +8,10 @@
         <item quantity="one">%1$d патчтелген тиркеме орнотулду</item>
         <item quantity="other">%1$d патчтелген тиркеме орнотулду</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d бөгөттөлгөн патч булагы өчүрүлдү. Булактар бөлүмүнөн аны карап чыгып, өчүрүңүз</item>
+        <item quantity="other">%1$d бөгөттөлгөн патч булактары өчүрүлдү. Булактар бөлүмүнөн аларды карап чыгып, өчүрүңүз</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d сап %2$s файлына сакталды</item>
         <item quantity="other">%1$d сап %2$s файлына сакталды</item>

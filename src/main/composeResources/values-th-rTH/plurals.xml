@@ -6,6 +6,9 @@
     <plurals name="home_inspector_device_patched_count">
         <item quantity="other">ติดตั้งแอปที่ได้รับการแพตช์แล้ว %1$d แอป</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="other">แหล่งที่มาของแพตช์ที่ถูกบล็อก %1$d รายการถูกปิดใช้งาน โปรดตรวจสอบและนำรายการเหล่านั้นออกในส่วนแหล่งที่มา</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="other">บันทึก %1$d บรรทัดไปยัง %2$s แล้ว</item>
     </plurals>

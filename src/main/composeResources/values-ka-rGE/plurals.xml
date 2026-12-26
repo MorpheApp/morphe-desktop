@@ -8,6 +8,10 @@
         <item quantity="one">ინსტალირებულია %1$d პატჩირებული აპლიკაცია</item>
         <item quantity="other">ინსტალირებულია %1$d პატჩირებული აპლიკაცია</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d დაბლოკილი პატჩის წყარო გამორთულია. გადახედეთ და წაშალეთ იგი წყაროებში</item>
+        <item quantity="other">%1$d დაბლოკილი პატჩის წყარო გამორთულია. გადახედეთ და წაშალეთ ისინი წყაროებში</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d ხაზი შენახულია %2$s-ში</item>
         <item quantity="other">%1$d ხაზი შენახულია %2$s-ში</item>

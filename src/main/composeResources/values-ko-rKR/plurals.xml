@@ -6,6 +6,9 @@
     <plurals name="home_inspector_device_patched_count">
         <item quantity="other">%1$d 개의 패치된 앱이 설치됨</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="other">%1$d개의 차단된 패치 소스가 비활성화되었습니다. 소스에서 이를 검토하고 제거하십시오</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="other">%1$d 개의 줄을 %2$s에 저장하였습니다</item>
     </plurals>

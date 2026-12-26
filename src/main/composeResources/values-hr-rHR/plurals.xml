@@ -10,6 +10,11 @@
         <item quantity="few">%1$d zakrpljene aplikacije instalirane</item>
         <item quantity="other">%1$d zakrpljenih aplikacija instalirano</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d blokiran izvor zakrpa je onemogućen. Pregledajte ga i uklonite u Izvorima</item>
+        <item quantity="few">%1$d blokirana izvora zakrpa su onemogućena. Pregledajte ih i uklonite u Izvorima</item>
+        <item quantity="other">%1$d blokiranih izvora zakrpa je onemogućeno. Pregledajte ih i uklonite u Izvorima</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Spremljen %1$d redak u %2$s</item>
         <item quantity="few">Spremljeno %1$d retka u %2$s</item>

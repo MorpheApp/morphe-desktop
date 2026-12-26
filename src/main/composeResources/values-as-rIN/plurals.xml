@@ -8,6 +8,10 @@
         <item quantity="one">%1$d টা পেচড এপ ইনস্টল কৰা হৈছে</item>
         <item quantity="other">%1$d টা পেচড এপ ইনস্টল কৰা হৈছে</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d টা ব্লক কৰা পেচ উৎস নিষ্ক্ৰিয় কৰা হৈছে। উৎসসমূহত ইয়াৰ পৰীক্ষা কৰক আৰু ইয়াক আঁতৰ কৰক</item>
+        <item quantity="other">%1$d টা ব্লক কৰা পেচ উৎস নিষ্ক্ৰিয় কৰা হৈছে। উৎসসমূহত সেইবোৰ পৰীক্ষা কৰক আৰু আঁতৰ কৰক</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%2$s লৈ %1$d লাইন সংৰক্ষণ কৰা হৈছে</item>
         <item quantity="other">%2$s লৈ %1$d লাইন সংৰক্ষণ কৰা হৈছে</item>

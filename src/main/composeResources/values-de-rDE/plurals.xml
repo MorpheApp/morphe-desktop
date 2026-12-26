@@ -8,6 +8,10 @@
         <item quantity="one">%1$d gepatchte App installiert</item>
         <item quantity="other">%1$d gepatchte Apps installiert</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d blockierte Patch-Quelle wurde deaktiviert. Überprüfen und entfernen Sie diese unter Quellen</item>
+        <item quantity="other">%1$d blockierte Patch-Quellen wurden deaktiviert. Überprüfen und entfernen Sie diese unter Quellen</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">In %2$s wurde %1$d Zeile gespeichert</item>
         <item quantity="other">In %2$s wurden %1$d Zeilen gespeichert</item>

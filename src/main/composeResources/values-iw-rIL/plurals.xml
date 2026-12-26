@@ -10,6 +10,11 @@
         <item quantity="two">%1$d אפליקציות עם תיקון הותקנו</item>
         <item quantity="other">%1$d אפליקציות עם תיקון הותקנו</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d מקור תיקון חסום הופסק. סקירה והסרה שלו תתבצע במקורות</item>
+        <item quantity="two">%1$d מקורות תיקון חסומים הופסקו. סקירה והסרה שלהם תתבצע במקורות</item>
+        <item quantity="other">%1$d מקורות תיקון חסומים הופסקו. סקירה והסרה שלהם תתבצע במקורות</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">נשמרה %1$d שורה ל-%2$s</item>
         <item quantity="two">נשמרו %1$d שורות ל-%2$s</item>

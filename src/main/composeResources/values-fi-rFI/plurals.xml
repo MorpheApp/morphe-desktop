@@ -8,6 +8,10 @@
         <item quantity="one">%1$d korjattu sovellus asennettu</item>
         <item quantity="other">%1$d korjattua sovellusta asennettu</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d estetty päivityslähde poistettiin käytöstä. Tarkista ja poista se Lähdät-osiosta</item>
+        <item quantity="other">%1$d estettyä päivityslähdettä poistettiin käytöstä. Tarkista ja poista ne Lähdät-osiosta</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Tallennettu %1$d rivi kohteeseen %2$s</item>
         <item quantity="other">Tallennettu %1$d riviä kohteeseen %2$s</item>

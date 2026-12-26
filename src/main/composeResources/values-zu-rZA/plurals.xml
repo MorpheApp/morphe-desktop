@@ -8,6 +8,10 @@
         <item quantity="one">ifakelele i-app eyodwa efakelwe izilungiso %1$d</item>
         <item quantity="other">ifakelele i-app ezi-%1$d ezifakelwe izilungiso</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d umthombo we-patch ovimbiwe ukhishwa. Ubuyekeze futhi uwususe ku-Sources</item>
+        <item quantity="other">%1$d imithombo ye-patch ovimbiwe ikhishwa. Buyekeze futhi uyisuse ku-Sources</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Kulondlozwe umugqa owodwa (%1$d) ku %2$s</item>
         <item quantity="other">Kulondlozwe imigqa (%1$d) ku %2$s</item>

@@ -8,6 +8,10 @@
         <item quantity="one">%1$d app patchata installata</item>
         <item quantity="other">%1$d app patchate installate</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d sorgente patch bloccata è stata disabilitata. Revisionala e rimuovila in Sorgenti</item>
+        <item quantity="other">%1$d sorgenti patch bloccate sono state disabilitate. Revisionale e rimuovile in Sorgenti</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Salvata %1$d riga in %2$s</item>
         <item quantity="other">Salvate %1$d righe in %2$s</item>

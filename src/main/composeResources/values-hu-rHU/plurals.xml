@@ -8,6 +8,10 @@
         <item quantity="one">%1$d módosított alkalmazás telepítve</item>
         <item quantity="other">%1$d módosított alkalmazás telepítve</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d blokkolt javításforrás letiltva. Vizsgáld át és távolítsd el a Források menüpontban</item>
+        <item quantity="other">%1$d blokkolt javításforrás letiltva. Vizsgáld át és távolítsd el őket a Források menüpontban</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d sor elmentve ide: %2$s</item>
         <item quantity="other">%1$d sor elmentve ide: %2$s</item>

@@ -6,6 +6,9 @@
     <plurals name="home_inspector_device_patched_count">
         <item quantity="other">%1$d 個のパッチ適用済みアプリがインストールされています</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="other">%1$d 個のブロックされたパッチソースが無効化されました。「ソース」で内容を確認し、削除してください</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="other">%1$d 行を %2$s に保存しました</item>
     </plurals>

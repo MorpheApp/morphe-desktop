@@ -8,6 +8,10 @@
         <item quantity="one">%1$d патчтелген қолданба орнатылды</item>
         <item quantity="other">%1$d патчтелген қолданба орнатылды</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d бұғатталған патч дереккөзі өшірілді. Оны «Дереккөздер» бөлімінде қарап, жойыңыз</item>
+        <item quantity="other">%1$d бұғатталған патч дереккөзі өшірілді. Оларды «Дереккөздер» бөлімінде қарап, жойыңыз</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%2$s файлына %1$d жол сақталды</item>
         <item quantity="other">%2$s файлына %1$d жол сақталды</item>
