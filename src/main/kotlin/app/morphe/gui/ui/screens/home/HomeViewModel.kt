@@ -184,30 +184,32 @@ class HomeViewModel(
             cachedSourcesResult?.resolved?.filter { it.patchFile != null }
         }
         val allSources = patchSourceManager.allSources.value
-        val sourcesSnapshot = if (!resolvedSources.isNullOrEmpty()) {
-            resolvedSources.map { (val source, val patchFile, val resolvedVersion) ->
-                val resolvedName = PatchSourceNaming.resolveSourceName(
-                    file = patchFile,
-                    candidateName = source.name,
-                    sources = allSources
-                )
-                PatchedAppRecord.PatchedSourceSnapshot(
-                    sourceId = source.id,
-                    sourceName = resolvedName,
-                    version = resolvedVersion
-                        ?: patchFile?.name?.let { ApkOutputNaming.extractPatchesVersion(it) }
-                        ?: "unknown",
-                )
-            }
-        } else {
-            patchFiles.map { f ->
-                val resolvedName = PatchSourceNaming.resolveSourceName(file = f, sources = allSources)
-                val matchingSource = allSources.firstOrNull { it.name.equals(resolvedName, ignoreCase = true) }
-                PatchedAppRecord.PatchedSourceSnapshot(
-                    sourceId = matchingSource?.id ?: resolvedName,
-                    sourceName = resolvedName,
-                    version = ApkOutputNaming.extractPatchesVersion(f.name) ?: "unknown",
-                )
+        val sourcesSnapshot = withContext(Dispatchers.IO) {
+            if (!resolvedSources.isNullOrEmpty()) {
+                resolvedSources.map { (val source, val patchFile, val resolvedVersion) ->
+                    val resolvedName = PatchSourceNaming.resolveSourceName(
+                        file = patchFile,
+                        candidateName = source.name,
+                        sources = allSources
+                    )
+                    PatchedAppRecord.PatchedSourceSnapshot(
+                        sourceId = source.id,
+                        sourceName = resolvedName,
+                        version = resolvedVersion
+                            ?: patchFile?.name?.let { ApkOutputNaming.extractPatchesVersion(it) }
+                            ?: "unknown",
+                    )
+                }
+            } else {
+                patchFiles.map { f ->
+                    val resolvedName = PatchSourceNaming.resolveSourceName(file = f, sources = allSources)
+                    val matchingSource = allSources.firstOrNull { it.name.equals(resolvedName, ignoreCase = true) }
+                    PatchedAppRecord.PatchedSourceSnapshot(
+                        sourceId = matchingSource?.id ?: resolvedName,
+                        sourceName = resolvedName,
+                        version = ApkOutputNaming.extractPatchesVersion(f.name) ?: "unknown",
+                    )
+                }
             }
         }
 
@@ -281,24 +283,26 @@ class HomeViewModel(
             record.sourcesSnapshot.none { it.sourceName.equals(chosenSourceName, ignoreCase = true) }
 
         val allSources = patchSourceManager.allSources.value
-        val sourcesSnapshot = patchFiles.map { f ->
-            val resolvedName = PatchSourceNaming.resolveSourceName(
-                file = f,
-                candidateName = chosenSourceName,
-                sources = allSources
-            )
-            val matchingSrc = allSources.firstOrNull { it.name.equals(resolvedName, ignoreCase = true) }
-            val matching = record.sourcesSnapshot.firstOrNull {
-                PatchSourceNaming.sanitize(it.sourceName, allSources).equals(resolvedName, ignoreCase = true)
-            }
-            PatchedAppRecord.PatchedSourceSnapshot(
-                sourceId = matching?.sourceId ?: matchingSrc?.id ?: resolvedName,
-                sourceName = resolvedName,
-                version = ApkOutputNaming.extractPatchesVersion(f.name) ?: matching?.version ?: "unknown",
-            )
-        }.ifEmpty {
-            record.sourcesSnapshot.map {
-                it.copy(sourceName = PatchSourceNaming.sanitize(it.sourceName, allSources))
+        val sourcesSnapshot = withContext(Dispatchers.IO) {
+            patchFiles.map { f ->
+                val resolvedName = PatchSourceNaming.resolveSourceName(
+                    file = f,
+                    candidateName = chosenSourceName,
+                    sources = allSources
+                )
+                val matchingSrc = allSources.firstOrNull { it.name.equals(resolvedName, ignoreCase = true) }
+                val matching = record.sourcesSnapshot.firstOrNull {
+                    PatchSourceNaming.sanitize(it.sourceName, allSources).equals(resolvedName, ignoreCase = true)
+                }
+                PatchedAppRecord.PatchedSourceSnapshot(
+                    sourceId = matching?.sourceId ?: matchingSrc?.id ?: resolvedName,
+                    sourceName = resolvedName,
+                    version = ApkOutputNaming.extractPatchesVersion(f.name) ?: matching?.version ?: "unknown",
+                )
+            }.ifEmpty {
+                record.sourcesSnapshot.map {
+                    it.copy(sourceName = PatchSourceNaming.sanitize(it.sourceName, allSources))
+                }
             }
         }
 
@@ -1049,12 +1053,12 @@ class HomeViewModel(
             .orEmpty()
     }
 
-    fun isBundleCached(sourceName: String, tag: String): Boolean {
+    suspend fun isBundleCached(sourceName: String, tag: String): Boolean {
         val repo = patchSourceManager.getEnabledRepositories()
             .firstOrNull { [source, _] -> source.name == sourceName }
             ?.second
             ?: return true
-        return PatchCache.findCachedByVersion(repo.repoPath, tag) != null
+        return withContext(Dispatchers.IO) { PatchCache.findCachedByVersion(repo.repoPath, tag) } != null
     }
 
     private val bundleSupportCache = mutableMapOf<String, List<SupportedApp>>()
@@ -1076,7 +1080,9 @@ class HomeViewModel(
             when (val choice = overrides[source.name]) {
                 is BundleChoice.Version -> {
                     if (choice.tag != resolved?.resolvedVersion) isCurrent = false
-                    val cached = repo?.let { PatchCache.findCachedByVersion(it.repoPath, choice.tag) }
+                    val cached = repo?.let {
+                        withContext(Dispatchers.IO) { PatchCache.findCachedByVersion(it.repoPath, choice.tag) }
+                    }
                     when {
                         cached != null ->
                             inputs += MultiSourceLoader.SourceInput(source.id, source.name, cached)
@@ -1110,7 +1116,8 @@ class HomeViewModel(
 
         val key = inputs.map { it.patchFile.absolutePath }.sorted().joinToString("|")
         val apps = bundleSupportCache.getOrPut(key) {
-            SupportedAppCatalog.extractSupportedApps(MultiSourceLoader.load(inputs).allPatches)
+            val patches = MultiSourceLoader.load(inputs).allPatches
+            withContext(Dispatchers.Default) { SupportedAppCatalog.extractSupportedApps(patches) }
         }
         return BundleSupport(
             app = apps.firstOrNull { it.packageName == packageName },
@@ -1303,17 +1310,19 @@ class HomeViewModel(
                 .getOrNull() ?: return@launch
             val ourSignatureIds = morpheSignatureIds()
             // Key by original package, querying by installed package to handle renames.
-            val info = records.associate { record ->
-                val devicePkg = record.installedPackageName
-                val outputExists = File(record.outputApkPath).exists()
-                record.packageName to if (devicePkg !in installed) {
-                    DeviceAppInfo(installed = false, installedVersion = null, installPending = outputExists)
-                } else {
-                    val [version, sigId] = adbManager.getInstalledPackageInfo(device.id, devicePkg) ?: (null to null)
-                    val signed = if (sigId == null || ourSignatureIds.isEmpty()) null else sigId in ourSignatureIds
-                    // Mark pending if the device version is older than the patched APK.
-                    val pending = outputExists && version != null && isNewerVersion(record.apkVersion, version)
-                    DeviceAppInfo(installed = true, installedVersion = version, signedByMorphe = signed, installPending = pending)
+            val info = withContext(Dispatchers.IO) {
+                records.associate { record ->
+                    val devicePkg = record.installedPackageName
+                    val outputExists = File(record.outputApkPath).exists()
+                    record.packageName to if (devicePkg !in installed) {
+                        DeviceAppInfo(installed = false, installedVersion = null, installPending = outputExists)
+                    } else {
+                        val [version, sigId] = adbManager.getInstalledPackageInfo(device.id, devicePkg) ?: (null to null)
+                        val signed = if (sigId == null || ourSignatureIds.isEmpty()) null else sigId in ourSignatureIds
+                        // Mark pending if the device version is older than the patched APK.
+                        val pending = outputExists && version != null && isNewerVersion(record.apkVersion, version)
+                        DeviceAppInfo(installed = true, installedVersion = version, signedByMorphe = signed, installPending = pending)
+                    }
                 }
             }
             _uiState.value = _uiState.value.copy(deviceAppInfo = info)

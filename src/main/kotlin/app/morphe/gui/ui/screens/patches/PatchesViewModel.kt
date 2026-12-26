@@ -87,8 +87,10 @@ class PatchesViewModel(
             if (localPatchFilePath != null) {
                 val source = patchSourceManager?.getActiveSource()
                 activeSource = source
-                val resolvedFile = File(localPatchFilePath).let { f ->
-                    if (f.isDirectory) f.listFiles()?.filter { it.extension.equals("mpp", ignoreCase = true) }?.maxByOrNull { it.lastModified() } ?: f else f
+                val resolvedFile = withContext(Dispatchers.IO) {
+                    File(localPatchFilePath).let { f ->
+                        if (f.isDirectory) f.listFiles()?.filter { it.extension.equals("mpp", ignoreCase = true) }?.maxByOrNull { it.lastModified() } ?: f else f
+                    }
                 }
                 if (!resolvedFile.exists()) {
                     _uiState.update {
@@ -177,6 +179,9 @@ class PatchesViewModel(
                     val stable = releases.filter { !it.isDevRelease() }
                     val dev = releases.filter { it.isDevRelease() }
                     val inUse = resolveInUse(stable, dev, pref, usePreRelease)
+                    val cachedFiles = withContext(Dispatchers.IO) {
+                        releases.associate { r -> r.tagName to PatchCache.getCachedFile(patchRepository.repoPath, r) }
+                    }
                     _uiState.update {
                         it.copy(
                             isLoading = false,
@@ -184,17 +189,16 @@ class PatchesViewModel(
                             offlineReleases = emptyList(),
                             stableReleases = stable,
                             devReleases = dev,
-                            cachedReleaseVersions = releases
-                                .filter { r -> PatchCache.getCachedFile(patchRepository.repoPath, r) != null }
-                                .map { r -> r.tagName }
-                                .toSet(),
-                        ).withSource(source).withInUse(inUse, pref)
+                            cachedReleaseVersions = cachedFiles.filterValues { file -> file != null }.keys,
+                        ).withSource(source).withInUse(inUse, pref, cachedFiles[inUse?.tagName])
                     }
                     Logger.info("Loaded ${stable.size} stable and ${dev.size} dev releases, in use=${inUse?.tagName}")
                 },
                 onFailure = { e ->
                     val prNumber = (patchRepository.remoteSource as? PullRequestPatchSource)?.prNumber
-                    val offline = PatchCache.listOfflineReleases(patchRepository.repoPath, prNumber)
+                    val offline = withContext(Dispatchers.IO) {
+                        PatchCache.listOfflineReleases(patchRepository.repoPath, prNumber)
+                    }
                     if (offline.isEmpty()) {
                         _uiState.update {
                             it.copy(
@@ -210,6 +214,9 @@ class PatchesViewModel(
                             pref = pref,
                             usePreRelease = usePreRelease,
                         ) ?: offline.first()
+                        val inUseFile = withContext(Dispatchers.IO) {
+                            PatchCache.getCachedFile(patchRepository.repoPath, inUse)
+                        }
                         _uiState.update {
                             it.copy(
                                 isLoading = false,
@@ -217,7 +224,7 @@ class PatchesViewModel(
                                 offlineReleases = offline,
                                 cachedReleaseVersions = offline.map { r -> r.tagName }.toSet(),
                                 error = null,
-                            ).withSource(source).withInUse(inUse, pref)
+                            ).withSource(source).withInUse(inUse, pref, inUseFile)
                         }
                         Logger.info("Offline, found ${offline.size} cached release(s), in use=${inUse.tagName}")
                     }
@@ -245,12 +252,12 @@ class PatchesViewModel(
     private fun PatchesUiState.withSource(source: PatchSource?) =
         copy(source = source, sourceName = source?.name.orEmpty(), sourceUrl = source?.url)
 
-    private fun PatchesUiState.withInUse(inUse: Release?, pref: SourceVersionPref?) = copy(
+    private fun PatchesUiState.withInUse(inUse: Release?, pref: SourceVersionPref?, file: File?) = copy(
         inUseTag = inUse?.tagName,
         isFollowing = pref?.mode != FollowMode.PINNED,
         selectedRelease = inUse,
         selectedChannel = if (inUse?.isDevRelease() == true) ReleaseChannel.DEV else ReleaseChannel.STABLE,
-        downloadedPatchFile = inUse?.let { PatchCache.getCachedFile(patchRepository.repoPath, it) },
+        downloadedPatchFile = file,
         followOnUse = true,
     )
 

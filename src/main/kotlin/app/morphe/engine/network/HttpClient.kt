@@ -19,14 +19,14 @@ import kotlinx.serialization.json.Json
 import okhttp3.Dns
 import okhttp3.Protocol
 
-private val defaultHttpJson = Json {
+internal val defaultHttpJson = Json {
     prettyPrint = true
     ignoreUnknownKeys = true
     encodeDefaults = true
     isLenient = true
 }
 
-/** Shared [HttpClient] instance for CLI commands and engine utilities. */
+/** Shared [HttpClient] for CLI/engine use (the GUI injects its own via Koin). */
 val sharedHttpClient: HttpClient by lazy { createHttpClient() }
 
 /**

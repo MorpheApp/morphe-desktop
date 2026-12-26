@@ -26,11 +26,14 @@ import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
-import app.morphe.engine.MorpheData
 import app.morphe.engine.SelfUpdater
+import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.util.Logger
 import app.morphe.engine.workspace.WorkspaceManager
-import app.morphe.gui.data.model.AppConfig
+import app.morphe.gui.data.repository.ActiveMode
+import app.morphe.gui.data.repository.ConfigRepository
+import app.morphe.gui.data.repository.PatchSourceManager
+import app.morphe.gui.di.appModule
 import app.morphe.gui.ui.components.LocalFrameWindowScope
 import app.morphe.gui.ui.theme.baseColorScheme
 import app.morphe.gui.util.AppNotifier
@@ -52,8 +55,11 @@ import javax.swing.SwingUtilities
 import javax.swing.UIManager
 import kotlin.math.roundToInt
 import kotlinx.coroutines.runBlocking
-import kotlinx.serialization.json.Json
 import org.jetbrains.skia.Image
+import org.koin.core.context.startKoin
+import org.koin.core.logger.Level as KoinLevel
+import org.koin.core.logger.Logger as KoinLogger
+import org.koin.core.logger.MESSAGE
 
 /** Main GUI entry point invoked reflectively by [app.morphe.main] in `MorpheLauncher`. */
 @OptIn(ExperimentalComposeUiApi::class)
@@ -73,13 +79,24 @@ fun launchGui(args: Array<String>) {
         UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName())
     } catch (_: Exception) {}
 
-    // Disk/resource reads run here on the launcher thread, before the UI thread starts composing.
-    val config = loadConfigSync()
+    // Warm up Koin singletons, config, and icons on the launcher thread before UI composition starts.
+    val koin = startKoin {
+        logger(KoinLoggerAdapter)
+        modules(appModule)
+    }.koin
+    val patchSourceManager = koin.get<PatchSourceManager>()
+    val [config, engineConfig] = runBlocking {
+        patchSourceManager.initialize()
+        koin.get<ConfigRepository>().loadConfig() to koin.get<EngineConfigRepository>().loadConfig()
+    }
+    applyLocale(config.language)
     val initialSimplifiedMode = when {
         args.contains("--quick") || args.contains("-q") -> true
         args.contains("--full") || args.contains("-f") -> false
         else -> config.useSimpleMode
     }
+    // Set initial mode before HomeViewModel reads it (defaults to SIMPLE).
+    patchSourceManager.setActiveMode(if (initialSimplifiedMode) ActiveMode.SIMPLE else ActiveMode.EXPERT)
 
     val appIcon = loadAppIcon()
 
@@ -157,7 +174,9 @@ fun launchGui(args: Array<String>) {
             LocalDensity provides Density(density.density * uiScale, density.fontScale),
         ) {
             app(
+                initialConfig = config,
                 initialSimplifiedMode = initialSimplifiedMode,
+                initialAutoStartAdb = engineConfig.autoStartAdb,
                 onExitApplication = ::exitApplication,
                 onReady = {
                     // Hidden windows skip Compose frames; force a few renders so layout/state settle before showing.
@@ -224,18 +243,16 @@ private fun prepareX11Window(window: ComposeWindow, normalSize: DpSize, backgrou
 private fun Component.findCanvas(): Canvas? =
     this as? Canvas ?: (this as? Container)?.components?.firstNotNullOfOrNull { it.findCanvas() }
 
-/** Loads application configuration synchronously before GUI launch. */
-private fun loadConfigSync(): AppConfig {
-    return try {
-        val configFile = MorpheData.configFile
-        if (configFile.exists()) {
-            val json = Json { ignoreUnknownKeys = true }
-            json.decodeFromString<AppConfig>(configFile.readText())
-        } else {
-            AppConfig()
+private object KoinLoggerAdapter : KoinLogger(KoinLevel.INFO) {
+    override fun display(level: KoinLevel, msg: MESSAGE) {
+        val taggedMessage = "[Koin] $msg"
+        when (level) {
+            KoinLevel.ERROR -> Logger.error(taggedMessage)
+            KoinLevel.WARNING -> Logger.warn(taggedMessage)
+            KoinLevel.INFO -> Logger.info(taggedMessage)
+            KoinLevel.DEBUG -> Logger.debug(taggedMessage)
+            KoinLevel.NONE -> Unit
         }
-    } catch (_: Exception) {
-        AppConfig()
     }
 }
 

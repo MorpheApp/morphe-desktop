@@ -9,6 +9,7 @@ import app.morphe.engine.OriginalApkStore
 import app.morphe.engine.PatchedAppStore
 import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.network.createHttpClient
+import app.morphe.engine.network.defaultHttpJson
 import app.morphe.engine.options.PatchPreferencesRepository
 import app.morphe.engine.patches.BlocklistRepository
 import app.morphe.engine.util.AdbManager
@@ -32,21 +33,13 @@ import app.morphe.gui.ui.screens.patches.PatchesViewModel
 import app.morphe.gui.ui.screens.patching.PatchingSessionTracker
 import app.morphe.gui.ui.screens.patching.PatchingViewModel
 import app.morphe.gui.ui.screens.result.ResultViewModel
-import kotlinx.serialization.json.Json
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
-/** Dependency injection module bindings. */
-val appModule = module {
+/** Eagerly creates singletons on `startKoin` so they are initialized before the UI thread composes. */
+val appModule = module(createdAtStart = true) {
 
-    single {
-        Json {
-            prettyPrint = true
-            ignoreUnknownKeys = true
-            encodeDefaults = true
-            isLenient = true
-        }
-    }
+    single { defaultHttpJson }
 
     single {
         createHttpClient(json = get()) { message ->

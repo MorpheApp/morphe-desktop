@@ -8,6 +8,8 @@ package app.morphe.engine
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** How a run keeps the APK it patched in the [OriginalApkStore]. */
 enum class SaveOriginalApk {
@@ -70,16 +72,16 @@ class OriginalApkStore(
      * to those files, because clearing the downloaded APKs would delete them too. Returns null for
      * any other [inputApk].
      */
-    suspend fun outputBaseFor(inputApk: File): File? {
+    suspend fun outputBaseFor(inputApk: File): File? = withContext(Dispatchers.IO) {
         val isDownloaded = inputApk.isDirectlyIn(downloadsDir)
-        if (!isDownloaded && !contains(inputApk)) return null
+        if (!isDownloaded && !contains(inputApk)) return@withContext null
         val input = inputApk.canonicalFile
         val records = patchedApps.getAll()
         val previousRun = records.firstOrNull { File(it.inputApkPath).canonicalFile == input }
             // A new download has no run of its own yet, but an earlier version of the app may have one
             ?: records.firstOrNull { isDownloaded && input.name.startsWith(prefixFor(it.packageName)) }
         // Patched APKs are saved as <base>/<app name>/<file>
-        return previousRun
+        previousRun
             ?.let { File(it.outputApkPath).parentFile?.parentFile }
             ?.takeUnless { it.canonicalFile == downloadsDir.canonicalFile }
             ?: File(System.getProperty("user.home"))
