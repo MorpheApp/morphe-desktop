@@ -13,6 +13,8 @@
     <!-- Home Screen - SupportedAppListRow -->
     <!-- Home Screen - SupportedAppsListPane -->
     <!-- Home Screen - YourAppsPane -->
+    <!-- Home Screen - Time-of-day greetings -->
+    <string name="home_greeting_1">តើកម្មវិធីណាមួយដែលអ្នកចង់ធ្វើបំណេះ?</string>
     <string name="home_detail_source_disabled">បានផ្ដាច់</string>
     <!-- Patches Screen -->
     <!-- Patch Selection Screen -->
@@ -51,4 +53,6 @@
     <!-- More apps card & community patches -->
     <!-- Result screen: handoff -->
     <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <string name="download_helper_open_in_browser">បើកក្នុងកម្មវិធីច្បោល</string>
+    <string name="download_helper_step_download">ដោនឡូដ</string>
 </resources>

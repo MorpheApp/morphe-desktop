@@ -4,9 +4,9 @@
         <item quantity="one">Umthombo we-patch owodwa (%1$d) uhlele ukulayisha. Kusetshenziswa leyo elayishile ngempumelelo</item>
         <item quantity="other">Imithombo ye-patch (%1$d) ihlele ukulayisha. Kusetshenziswa leyo elayishile ngempumelelo</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">Uhlelo olu-patched olulodwa (%1$d) lunokuvuselelwa okutholakalayo</item>
-        <item quantity="other">Izinhlelo ezi-patched (%1$d) zinokuvuselelwa okutholakalayo</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">ifakelele i-app eyodwa efakelwe izilungiso %1$d</item>
+        <item quantity="other">ifakelele i-app ezi-%1$d ezifakelwe izilungiso</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Kulondlozwe umugqa owodwa (%1$d) ku %2$s</item>
@@ -55,6 +55,18 @@
     <plurals name="changelog_change_count">
         <item quantity="one">ushintsho olulodwa (%1$d)</item>
         <item quantity="other">izinguquko ezi-%1$d</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">imizuzwana u%1$d edlule</item>
+        <item quantity="other">imizuzwana u%1$d edlule</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">imizuzu u%1$d edlule</item>
+        <item quantity="other">imizuzu u%1$d edlule</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">amahora u%1$d adlule</item>
+        <item quantity="other">amahora u%1$d adlule</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">ilanga elilodwa elidlule (%1$d)</item>

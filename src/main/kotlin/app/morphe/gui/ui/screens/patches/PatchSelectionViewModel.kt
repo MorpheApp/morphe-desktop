@@ -45,7 +45,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
 
@@ -633,9 +632,12 @@ class PatchSelectionViewModel(
         }
     }
 
-    fun createPatchConfig(continueOnError: Boolean = false): PatchEngine.Config {
+    suspend fun createPatchConfig(continueOnError: Boolean = false): PatchEngine.Config {
         saveCurrentSelection()
-        (val bundles, val selectedByBundle, val stripLibsStatus, val isRootMode) = _uiState.value
+        // Snapshot UI state before suspending so the built config is internally consistent.
+        (val bundles, val selectedByBundle, val stripLibsStatus, val isRootMode, val patchOptionValues) = _uiState.value
+
+        val [selectedPatchNames, disabledPatchNames] = flattenSelection()
 
         // Name the output after the first bundle with selected patches, not the first enabled source.
         val namingPatchesFilePath = bundles
@@ -647,32 +649,31 @@ class PatchSelectionViewModel(
 
         val inputFile = File(apkPath)
         val outputBaseDir = defaultOutputDirectory?.let(::File)
-            ?: runBlocking { OriginalApkStore.shared.outputBaseFor(inputFile) }
-
-        // Flatten selections across bundles for patch engine execution.
-        val [selectedPatchNames, disabledPatchNames] = flattenSelection()
+            ?: OriginalApkStore.shared.outputBaseFor(inputFile)
 
         // Capture selection and source snapshots for history tracking.
         val selectionByBundle = bundles.associate { (val bundleId, val bundleName) ->
             bundleName to selectedByBundle[bundleId].orEmpty()
         }
-        val fullSourcesSnapshot = actualPatchesFilePaths.mapIndexed { i, path ->
-            val file = File(path)
-            val name = patchSourceNames.getOrNull(i)
-                ?.takeUnless { PatchSourceNaming.isRawOrCorruptedName(it) }
-                ?: PatchSourceNaming.resolveSourceName(file = file)
-            PatchedSourceSnapshot(
-                sourceId = sourceIdsByName[name] ?: name,
-                sourceName = name,
-                version = ApkOutputNaming.extractPatchesVersion(file.name) ?: "unknown",
-            )
+        val fullSourcesSnapshot = withContext(Dispatchers.IO) {
+            actualPatchesFilePaths.mapIndexed { i, path ->
+                val file = File(path)
+                val name = patchSourceNames.getOrNull(i)
+                    ?.takeUnless { PatchSourceNaming.isRawOrCorruptedName(it) }
+                    ?: PatchSourceNaming.resolveSourceName(file = file)
+                PatchedSourceSnapshot(
+                    sourceId = sourceIdsByName[name] ?: name,
+                    sourceName = name,
+                    version = ApkOutputNaming.extractPatchesVersion(file.name) ?: "unknown",
+                )
+            }
         }
 
         val activeSources = fullSourcesSnapshot.filter { snapshot ->
             selectionByBundle[snapshot.sourceName]?.isNotEmpty() == true
         }
 
-        val engineCfg = currentEngineConfig ?: runBlocking { engineConfigRepository.loadConfig() }
+        val engineCfg = currentEngineConfig ?: engineConfigRepository.loadConfig()
 
         return PatchEngine.Config(
             inputApk = inputFile,
@@ -682,7 +683,7 @@ class PatchSelectionViewModel(
             patchFiles = actualPatchesFilePaths.map { File(it) },
             enabledPatches = selectedPatchNames.toSet(),
             disabledPatches = disabledPatchNames.toSet(),
-            flatPatchOptions = _uiState.value.patchOptionValues,
+            flatPatchOptions = patchOptionValues,
             unsigned = isRootMode,
             mount = isRootMode,
             exclusiveMode = true,

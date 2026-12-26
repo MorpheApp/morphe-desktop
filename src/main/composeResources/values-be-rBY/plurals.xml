@@ -6,11 +6,11 @@
         <item quantity="many">Не ўдалося загрузіць %1$d крыніц патча. Выкарыстоўваюцца тыя, што загрузіліся паспяхова</item>
         <item quantity="other">Не ўдалося загрузіць %1$d крыніц патча. Выкарыстоўваюцца тыя, што загрузіліся паспяхова</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">Даступна абнаўленне для %1$d прапатчанай праграмы</item>
-        <item quantity="few">Даступны абнаўленні для %1$d прапатчаных праграм</item>
-        <item quantity="many">Даступны абнаўленні для %1$d прапатчаных праграм</item>
-        <item quantity="other">Даступны абнаўленні для %1$d прапатчаных праграм</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">ўсталявана %1$d патчаванае праграма</item>
+        <item quantity="few">ўсталявана %1$d патчаваныя праграмы</item>
+        <item quantity="many">ўсталявана %1$d патчаваных праграм</item>
+        <item quantity="other">ўсталявана %1$d патчаваных праграм</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Захован %1$d радок у %2$s</item>
@@ -83,6 +83,24 @@
         <item quantity="few">%1$d змены</item>
         <item quantity="many">%1$d змен</item>
         <item quantity="other">%1$d змены</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">%1$d сек. таму</item>
+        <item quantity="few">%1$d сек. таму</item>
+        <item quantity="many">%1$d сек. таму</item>
+        <item quantity="other">%1$d сек. таму</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">%1$d хв. таму</item>
+        <item quantity="few">%1$d хв. таму</item>
+        <item quantity="many">%1$d хв. таму</item>
+        <item quantity="other">%1$d хв. таму</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">%1$d гадзіну таму</item>
+        <item quantity="few">%1$d гадзіны таму</item>
+        <item quantity="many">%1$d гадзін таму</item>
+        <item quantity="other">%1$d гадзіны таму</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d дзень таму</item>

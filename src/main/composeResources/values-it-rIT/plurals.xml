@@ -4,9 +4,9 @@
         <item quantity="one">Non è stato possibile caricare %1$d fonte di patch. Utilizzo quelle caricate correttamente</item>
         <item quantity="other">Non è stato possibile caricare %1$d fonti di patch. Utilizzo quelle caricate correttamente</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">%1$d applicazione modificata ha un aggiornamento disponibile</item>
-        <item quantity="other">%1$d applicazioni modificate hanno aggiornamenti disponibili</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d app patchata installata</item>
+        <item quantity="other">%1$d app patchate installate</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Salvata %1$d riga in %2$s</item>
@@ -55,6 +55,18 @@
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d modifica</item>
         <item quantity="other">%1$d modifiche</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">%1$d sec fa</item>
+        <item quantity="other">%1$d sec fa</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">%1$d min fa</item>
+        <item quantity="other">%1$d min fa</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">%1$do fa</item>
+        <item quantity="other">%1$do fa</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d giorno fa</item>

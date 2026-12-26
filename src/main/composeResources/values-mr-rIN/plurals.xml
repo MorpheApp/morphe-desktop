@@ -4,9 +4,9 @@
         <item quantity="one">%1$d पॅच स्रोत लोड होऊ Didnी. यशस्वीरित्या लोड झालेल्या स्रोतांचा वापर करत आहे</item>
         <item quantity="other">%1$d पॅच स्रोत लोड होऊ Didnी. यशस्वीरित्या लोड झालेल्या स्रोतांचा वापर करत आहे</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">%1$d पॅच केलेल्या ॲपसाठी अपडेट उपलब्ध आहे</item>
-        <item quantity="other">%1$d पॅच केलेल्या ॲप्ससाठी अपडेट उपलब्ध आहेत</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d पॅच केलेले ॲप स्थापित आहे</item>
+        <item quantity="other">%1$d पॅच केलेली ॲप्स स्थापित आहेत</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d ओळ %2$s मध्ये जतन केली</item>
@@ -55,6 +55,18 @@
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d बदल</item>
         <item quantity="other">%1$d बदल</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">%1$d सेकंदपूर्वी</item>
+        <item quantity="other">%1$d सेकंदपूर्वी</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">%1$d मिनिटांपूर्वी</item>
+        <item quantity="other">%1$d मिनिटांपूर्वी</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">%1$d तासांपूर्वी</item>
+        <item quantity="other">%1$d तासांपूर्वी</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d दिवसपूर्वी</item>

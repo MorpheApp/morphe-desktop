@@ -4,9 +4,9 @@
         <item quantity="one">%1$d patchbron kon niet worden geladen. De bronnen die met succes zijn geladen, worden gebruikt</item>
         <item quantity="other">%1$d patchbronnen konden niet worden geladen. De bronnen die met succes zijn geladen, worden gebruikt</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">Er is een update beschikbaar voor %1$d gepatchte app</item>
-        <item quantity="other">Er zijn updates beschikbaar voor %1$d gepatchte apps</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d gepatchte app geïnstalleerd</item>
+        <item quantity="other">%1$d gepatchte apps geïnstalleerd</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Opgeslagen %1$d regel in %2$s</item>
@@ -55,6 +55,18 @@
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d wijziging</item>
         <item quantity="other">%1$d wijzigingen</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">%1$d sec geleden</item>
+        <item quantity="other">%1$d sec geleden</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">%1$d min geleden</item>
+        <item quantity="other">%1$d min geleden</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">%1$d uur geleden</item>
+        <item quantity="other">%1$d uur geleden</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d dag geleden</item>

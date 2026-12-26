@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import app.morphe.engine.ReleaseChannel
 import app.morphe.engine.model.PatchMetadata
 import app.morphe.engine.model.Release
+import app.morphe.engine.model.ReleaseAsset
 import app.morphe.engine.model.SupportedApp
 import app.morphe.engine.options.updateOptionsFileFromBundles
 import app.morphe.engine.patches.PatchBundleLoader
@@ -30,8 +31,12 @@ import app.morphe.gui.util.openInFolder
 import app.morphe.gui.util.patchSourceHeaders
 import app.morphe.morphe_desktop.generated.resources.*
 import java.io.File
+import java.time.Instant
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -40,6 +45,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
+
+private val COMPLETION_HOLD = 450.milliseconds
 
 class PatchesViewModel(
     private val patchRepository: PatchRepository,
@@ -53,6 +60,7 @@ class PatchesViewModel(
 
     private var pendingOwnSourceUpdates = 0
     private var activeSource: PatchSource? = null
+    private val loadContentsJobs = mutableMapOf<String, Job>()
 
     init {
         loadReleases()
@@ -77,13 +85,85 @@ class PatchesViewModel(
             _uiState.update { it.copy(isLoading = true, error = null) }
 
             if (localPatchFilePath != null) {
-                val localFile = File(localPatchFilePath)
-                _uiState.update {
-                    if (localFile.exists()) {
-                        it.copy(isLoading = false, isLocalSource = true, downloadedPatchFile = localFile)
-                    } else {
-                        it.copy(isLoading = false, error = getString(Res.string.patches_error_local_file_not_found, localFile.name))
+                val source = patchSourceManager?.getActiveSource()
+                activeSource = source
+                val resolvedFile = withContext(Dispatchers.IO) {
+                    File(localPatchFilePath).let { f ->
+                        if (f.isDirectory) f.listFiles()?.filter { it.extension.equals("mpp", ignoreCase = true) }?.maxByOrNull { it.lastModified() } ?: f else f
                     }
+                }
+                if (!resolvedFile.exists()) {
+                    _uiState.update {
+                        it.withSource(source).copy(
+                            isLoading = false,
+                            isLocalSource = true,
+                            error = getString(Res.string.patches_error_local_file_not_found, resolvedFile.name),
+                        )
+                    }
+                    return@launch
+                }
+                if (resolvedFile.isDirectory) {
+                    _uiState.update {
+                        it.withSource(source).copy(
+                            isLoading = false,
+                            isLocalSource = true,
+                            error = getString(Res.string.source_error_local_no_mpp, resolvedFile.path),
+                        )
+                    }
+                    return@launch
+                }
+                val localTag = resolvedFile.nameWithoutExtension
+                val localRelease = Release(
+                    tagName = localTag,
+                    name = resolvedFile.name,
+                    publishedAt = Instant.ofEpochMilli(resolvedFile.lastModified()).toString(),
+                    assets = listOf(
+                        ReleaseAsset(
+                            name = resolvedFile.name,
+                            downloadUrl = resolvedFile.toURI().toString(),
+                            size = resolvedFile.length(),
+                        )
+                    ),
+                )
+                val contents = try {
+                    withContext(Dispatchers.IO) {
+                        val patches = SupportedAppCatalog.loadPatches(resolvedFile)
+                        BundleContents(
+                            patches = patches.sortedBy { it.name.lowercase() },
+                            apps = SupportedAppCatalog.extractSupportedAppsFromMetadata(patches)
+                                .sortedBy { it.displayName.lowercase() },
+                        )
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Logger.error("Failed to read local patches from ${resolvedFile.name}", e)
+                    _uiState.update {
+                        it.withSource(source).copy(
+                            isLoading = false,
+                            isLocalSource = true,
+                            stableReleases = listOf(localRelease),
+                            selectedRelease = localRelease,
+                            inUseTag = localTag,
+                            downloadedPatchFile = resolvedFile,
+                            cachedReleaseVersions = setOf(localTag),
+                            contents = emptyMap(),
+                            error = e.message ?: getString(Res.string.home_patch_file_corrupted),
+                        )
+                    }
+                    return@launch
+                }
+                _uiState.update {
+                    it.withSource(source).copy(
+                        isLoading = false,
+                        isLocalSource = true,
+                        stableReleases = listOf(localRelease),
+                        selectedRelease = localRelease,
+                        inUseTag = localTag,
+                        downloadedPatchFile = resolvedFile,
+                        cachedReleaseVersions = setOf(localTag),
+                        contents = mapOf(localTag to contents),
+                    )
                 }
                 return@launch
             }
@@ -99,6 +179,9 @@ class PatchesViewModel(
                     val stable = releases.filter { !it.isDevRelease() }
                     val dev = releases.filter { it.isDevRelease() }
                     val inUse = resolveInUse(stable, dev, pref, usePreRelease)
+                    val cachedFiles = withContext(Dispatchers.IO) {
+                        releases.associate { r -> r.tagName to PatchCache.getCachedFile(patchRepository.repoPath, r) }
+                    }
                     _uiState.update {
                         it.copy(
                             isLoading = false,
@@ -106,17 +189,16 @@ class PatchesViewModel(
                             offlineReleases = emptyList(),
                             stableReleases = stable,
                             devReleases = dev,
-                            cachedReleaseVersions = releases
-                                .filter { r -> PatchCache.getCachedFile(patchRepository.repoPath, r) != null }
-                                .map { r -> r.tagName }
-                                .toSet(),
-                        ).withSource(source).withInUse(inUse, pref)
+                            cachedReleaseVersions = cachedFiles.filterValues { file -> file != null }.keys,
+                        ).withSource(source).withInUse(inUse, pref, cachedFiles[inUse?.tagName])
                     }
                     Logger.info("Loaded ${stable.size} stable and ${dev.size} dev releases, in use=${inUse?.tagName}")
                 },
                 onFailure = { e ->
                     val prNumber = (patchRepository.remoteSource as? PullRequestPatchSource)?.prNumber
-                    val offline = PatchCache.listOfflineReleases(patchRepository.repoPath, prNumber)
+                    val offline = withContext(Dispatchers.IO) {
+                        PatchCache.listOfflineReleases(patchRepository.repoPath, prNumber)
+                    }
                     if (offline.isEmpty()) {
                         _uiState.update {
                             it.copy(
@@ -132,6 +214,9 @@ class PatchesViewModel(
                             pref = pref,
                             usePreRelease = usePreRelease,
                         ) ?: offline.first()
+                        val inUseFile = withContext(Dispatchers.IO) {
+                            PatchCache.getCachedFile(patchRepository.repoPath, inUse)
+                        }
                         _uiState.update {
                             it.copy(
                                 isLoading = false,
@@ -139,7 +224,7 @@ class PatchesViewModel(
                                 offlineReleases = offline,
                                 cachedReleaseVersions = offline.map { r -> r.tagName }.toSet(),
                                 error = null,
-                            ).withSource(source).withInUse(inUse, pref)
+                            ).withSource(source).withInUse(inUse, pref, inUseFile)
                         }
                         Logger.info("Offline, found ${offline.size} cached release(s), in use=${inUse.tagName}")
                     }
@@ -167,12 +252,12 @@ class PatchesViewModel(
     private fun PatchesUiState.withSource(source: PatchSource?) =
         copy(source = source, sourceName = source?.name.orEmpty(), sourceUrl = source?.url)
 
-    private fun PatchesUiState.withInUse(inUse: Release?, pref: SourceVersionPref?) = copy(
+    private fun PatchesUiState.withInUse(inUse: Release?, pref: SourceVersionPref?, file: File?) = copy(
         inUseTag = inUse?.tagName,
         isFollowing = pref?.mode != FollowMode.PINNED,
         selectedRelease = inUse,
         selectedChannel = if (inUse?.isDevRelease() == true) ReleaseChannel.DEV else ReleaseChannel.STABLE,
-        downloadedPatchFile = inUse?.let { PatchCache.getCachedFile(patchRepository.repoPath, it) },
+        downloadedPatchFile = file,
         followOnUse = true,
     )
 
@@ -221,18 +306,27 @@ class PatchesViewModel(
     }
 
     private suspend fun download(release: Release): File? {
+        // handled below via COMPLETION_HOLD
         _uiState.update { it.copy(downloadingTag = release.tagName, downloadProgress = 0f, error = null) }
         val result = patchRepository.downloadPatches(release) { progress ->
             _uiState.update { it.copy(downloadProgress = progress) }
         }
         return result.fold(
             onSuccess = { file ->
+                // downloadingTag stays set through this update so displayProgress can actually
+                // animate up to 1f before the progress row unmounts — see COMPLETION_HOLD below.
+                _uiState.update {
+                    it.copy(
+                        downloadProgress = 1f,
+                        downloadedPatchFile = if (it.selectedRelease?.tagName == release.tagName) file else it.downloadedPatchFile,
+                    )
+                }
+                delay(COMPLETION_HOLD)
                 _uiState.update {
                     it.copy(
                         downloadingTag = null,
-                        downloadProgress = 1f,
                         cachedReleaseVersions = it.cachedReleaseVersions + release.tagName,
-                        downloadedPatchFile = if (it.selectedRelease?.tagName == release.tagName) file else it.downloadedPatchFile,
+                        loadingContents = it.loadingContents + release.tagName,
                     )
                 }
                 Logger.info("Patches downloaded: ${file.absolutePath}")
@@ -272,31 +366,40 @@ class PatchesViewModel(
 
     private fun loadContents(tag: String) {
         val state = _uiState.value
-        if (tag in state.contents || tag in state.loadingContents) return
+        if (tag in state.contents || tag in loadContentsJobs) return
         val release = state.allReleases.find { it.tagName == tag } ?: return
         val file = PatchCache.getCachedFile(patchRepository.repoPath, release) ?: return
         _uiState.update { it.copy(loadingContents = it.loadingContents + tag) }
-        viewModelScope.launch {
-            val contents = try {
-                withContext(Dispatchers.IO) {
-                    val patches = SupportedAppCatalog.loadPatches(file)
-                    BundleContents(
-                        patches = patches.sortedBy { it.name.lowercase() },
-                        apps = SupportedAppCatalog.extractSupportedAppsFromMetadata(patches)
-                            .sortedBy { it.displayName.lowercase() },
-                    )
+        loadContentsJobs[tag]?.cancel()
+        loadContentsJobs[tag] = viewModelScope.launch {
+            try {
+                val contents = try {
+                    withContext(Dispatchers.IO) {
+                        val patches = SupportedAppCatalog.loadPatches(file)
+                        BundleContents(
+                            patches = patches.sortedBy { it.name.lowercase() },
+                            apps = SupportedAppCatalog.extractSupportedAppsFromMetadata(patches)
+                                .sortedBy { it.displayName.lowercase() },
+                        )
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Logger.error("Failed to read patches of $tag", e)
+                    null
                 }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Logger.error("Failed to read patches of $tag", e)
-                null
-            }
-            _uiState.update {
-                it.copy(
-                    loadingContents = it.loadingContents - tag,
-                    contents = if (contents != null) it.contents + (tag to contents) else it.contents,
-                )
+                _uiState.update {
+                    if (tag !in it.cachedReleaseVersions) {
+                        it.copy(loadingContents = it.loadingContents - tag)
+                    } else {
+                        it.copy(
+                            loadingContents = it.loadingContents - tag,
+                            contents = if (contents != null) it.contents + (tag to contents) else it.contents,
+                        )
+                    }
+                }
+            } finally {
+                loadContentsJobs.remove(tag)
             }
         }
     }
@@ -310,6 +413,39 @@ class PatchesViewModel(
 
     fun showInFolder() {
         openInFolder(_uiState.value.downloadedPatchFile)
+    }
+
+    fun deleteSelected() {
+        (val selectedRelease, val inUseTag, val isLocalSource) = _uiState.value
+        val release = selectedRelease ?: return
+        if (release.tagName == inUseTag || isLocalSource) return
+        val file = PatchCache.getCachedFile(patchRepository.repoPath, release) ?: return
+        val tag = release.tagName
+        loadContentsJobs.remove(tag)?.cancel()
+        viewModelScope.launch {
+            val deleted = withContext(Dispatchers.IO) {
+                runCatching { !file.exists() || file.delete() }.getOrDefault(false)
+            }
+            if (!deleted) {
+                Logger.error("Failed to delete cached patches: ${file.absolutePath}")
+                _uiState.update {
+                    it.copy(
+                        loadingContents = it.loadingContents - tag,
+                        error = getString(Res.string.patches_error_failed_to_delete_patches, file.name),
+                    )
+                }
+                return@launch
+            }
+            _uiState.update {
+                it.copy(
+                    loadingContents = it.loadingContents - tag,
+                    cachedReleaseVersions = it.cachedReleaseVersions - tag,
+                    contents = it.contents - tag,
+                    downloadedPatchFile = if (it.downloadedPatchFile == file) null else it.downloadedPatchFile,
+                )
+            }
+            Logger.info("Deleted cached patches: ${file.absolutePath}")
+        }
     }
 
     fun exportOptionsJson(outputFile: File) {

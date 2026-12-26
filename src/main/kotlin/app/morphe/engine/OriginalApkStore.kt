@@ -8,6 +8,8 @@ package app.morphe.engine
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** How a run keeps the APK it patched in the [OriginalApkStore]. */
 enum class SaveOriginalApk {
@@ -22,10 +24,10 @@ enum class SaveOriginalApk {
 class OriginalApkStore(
     private val dir: File = MorpheData.originalApksDir,
     private val patchedApps: PatchedAppStore = PatchedAppStore.shared,
+    private val downloadsDir: File = MorpheData.downloadedApksDir,
 ) {
     /** Whether [file] is one of the kept originals. */
-    fun contains(file: File): Boolean =
-        file.absoluteFile.parentFile?.canonicalFile == dir.canonicalFile
+    fun contains(file: File): Boolean = file.isDirectlyIn(dir)
 
     /** Returns the kept original APK/bundle for [packageName], or null if none is stored. */
     fun findFor(packageName: String): File? {
@@ -46,10 +48,8 @@ class OriginalApkStore(
     fun save(apk: File, packageName: String, version: String): File? {
         if (contains(apk)) return null
         dir.mkdirs()
-        // UNSAFE_PACKAGE_CHARS strips '-', so this prefix matches a single app.
         val prefix = prefixFor(packageName)
-        val safeVersion = version.ifBlank { "unknown" }.replace(UNSAFE_VERSION_CHARS, "_")
-        val target = File(dir, "$prefix$safeVersion.${apk.extension.lowercase().ifEmpty { "apk" }}")
+        val target = File(dir, fileNameFor(packageName, version, apk.extension))
 
         // Written under another name first, so an interrupted copy is never taken for a kept original
         val staging = File(dir, target.name + STAGING_SUFFIX)
@@ -67,29 +67,46 @@ class OriginalApkStore(
     }
 
     /**
-     * Output base directory for a stored [inputApk], reusing the previous run's output folder
-     * (or `user.home`) instead of writing into this store. Returns null if [inputApk] isn't stored.
+     * Output base directory for an [inputApk] in this store or in the downloaded APKs, reusing the
+     * output folder of the app's previous run (or `user.home`). Patched APKs are never written next
+     * to those files, because clearing the downloaded APKs would delete them too. Returns null for
+     * any other [inputApk].
      */
-    suspend fun outputBaseFor(inputApk: File): File? {
-        if (!contains(inputApk)) return null
-        val kept = inputApk.canonicalFile
+    suspend fun outputBaseFor(inputApk: File): File? = withContext(Dispatchers.IO) {
+        val isDownloaded = inputApk.isDirectlyIn(downloadsDir)
+        if (!isDownloaded && !contains(inputApk)) return@withContext null
+        val input = inputApk.canonicalFile
+        val records = patchedApps.getAll()
+        val previousRun = records.firstOrNull { File(it.inputApkPath).canonicalFile == input }
+            // A new download has no run of its own yet, but an earlier version of the app may have one
+            ?: records.firstOrNull { isDownloaded && input.name.startsWith(prefixFor(it.packageName)) }
         // Patched APKs are saved as <base>/<app name>/<file>
-        return patchedApps.getAll()
-            .firstOrNull { File(it.inputApkPath).canonicalFile == kept }
+        previousRun
             ?.let { File(it.outputApkPath).parentFile?.parentFile }
+            ?.takeUnless { it.canonicalFile == downloadsDir.canonicalFile }
             ?: File(System.getProperty("user.home"))
     }
 
     /** Deletes [file] if it is a kept original, leaving any file outside the store alone. */
     fun delete(file: File): Boolean = contains(file) && file.delete()
 
-    private fun prefixFor(packageName: String): String =
-        "${packageName.replace(UNSAFE_PACKAGE_CHARS, "_")}-"
+    private fun File.isDirectlyIn(folder: File): Boolean =
+        absoluteFile.parentFile?.canonicalFile == folder.canonicalFile
 
     companion object {
         private const val STAGING_SUFFIX = ".part"
         private val UNSAFE_PACKAGE_CHARS = Regex("[^A-Za-z0-9._]")
         private val UNSAFE_VERSION_CHARS = Regex("[^A-Za-z0-9._-]")
+
+        // UNSAFE_PACKAGE_CHARS strips '-', so this prefix matches a single app.
+        private fun prefixFor(packageName: String): String =
+            "${packageName.replace(UNSAFE_PACKAGE_CHARS, "_")}-"
+
+        /** File name of an original APK, `<package>-<version>.<ext>` without characters unsafe in a path. */
+        fun fileNameFor(packageName: String, version: String, extension: String): String {
+            val safeVersion = version.ifBlank { "unknown" }.replace(UNSAFE_VERSION_CHARS, "_")
+            return "${prefixFor(packageName)}$safeVersion.${extension.lowercase().ifEmpty { "apk" }}"
+        }
 
         /** Shared instance using the default storage location. */
         val shared: OriginalApkStore by lazy { OriginalApkStore() }

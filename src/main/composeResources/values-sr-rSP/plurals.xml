@@ -5,10 +5,10 @@
         <item quantity="few">%1$d извора закрпа нису успела да се учитају. Користим оне који су се успешно учитали</item>
         <item quantity="other">%1$d извора закрпа није успело да се учита. Користим оне који су се успешно учитали</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">%1$d закрпљена апликација има доступно ажурирање</item>
-        <item quantity="few">%1$d закрпљене апликације имају доступна ажурирања</item>
-        <item quantity="other">%1$d закрпљених апликација има доступна ажурирања</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d patched aplikacija je instalirano</item>
+        <item quantity="few">%1$d patched aplikacije su instalirane</item>
+        <item quantity="other">%1$d patched aplikacija je instalirano</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Сачуван је %1$d ред у %2$s</item>
@@ -69,6 +69,21 @@
         <item quantity="one">%1$d измена</item>
         <item quantity="few">%1$d измене</item>
         <item quantity="other">%1$d измена</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">пре %1$d сек</item>
+        <item quantity="few">пре %1$d сек</item>
+        <item quantity="other">пре %1$d сек</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">пре %1$d мин</item>
+        <item quantity="few">пре %1$d мин</item>
+        <item quantity="other">пре %1$d мин</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">пре %1$d сат</item>
+        <item quantity="few">пре %1$d сат</item>
+        <item quantity="other">пре %1$d сат</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">пре %1$d дана</item>

@@ -148,6 +148,7 @@ fun MorpheMenuItem(
     label: String,
     enabled: Boolean = true,
     danger: Boolean = false,
+    description: String? = null,
     onClick: () -> Unit,
 ) {
     (val primary, val dangerColor = danger) = MorpheTheme.colors
@@ -159,7 +160,7 @@ fun MorpheMenuItem(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = MenuItemSpacing)
-            .height(MenuItemHeight)
+            .then(if (description == null) Modifier.height(MenuItemHeight) else Modifier.heightIn(min = MenuItemHeight))
             .clip(MorpheTheme.shapes.extraSmall)
             .background(
                 when {
@@ -171,7 +172,7 @@ fun MorpheMenuItem(
             .hoverable(hover)
             .then(if (enabled) Modifier.handCursor().clickable(role = Role.Button, onClick = onClick) else Modifier)
             .alpha(if (enabled) 1f else DISABLED_ALPHA)
-            .padding(horizontal = MenuItemInset),
+            .padding(horizontal = MenuItemInset, vertical = if (description == null) 0.dp else MenuItemInset),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(MenuItemGap),
     ) {
@@ -181,7 +182,52 @@ fun MorpheMenuItem(
             tint = if (danger) tint else scheme.onSurfaceVariant,
             modifier = Modifier.size(MorpheTheme.dimens.iconStandard),
         )
-        Text(label, style = MorpheTheme.typography.bodySmall, color = tint)
+        if (description == null) {
+            Text(label, style = MorpheTheme.typography.bodySmall, color = tint)
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(MenuItemSpacing)) {
+                Text(label, style = MorpheTheme.typography.bodySmall, color = tint)
+                Text(
+                    description,
+                    style = MorpheTheme.typography.labelSmall,
+                    color = scheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun MorpheMenuHeader(text: String) {
+    Text(
+        text = text,
+        style = MorpheTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(horizontal = MenuItemInset, vertical = MenuItemInset),
+    )
+}
+
+@Composable
+fun MorpheMenuNote(
+    text: String,
+    icon: ImageVector = MorpheIcons.Info,
+) {
+    val scheme = MaterialTheme.colorScheme
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = MenuItemInset, vertical = MenuItemInset),
+        horizontalArrangement = Arrangement.spacedBy(MenuItemGap),
+    ) {
+        Icon(
+            icon,
+            contentDescription = null,
+            tint = scheme.onSurfaceVariant,
+            modifier = Modifier.size(MorpheTheme.dimens.iconStandard),
+        )
+        Text(
+            text,
+            style = MorpheTheme.typography.labelSmall,
+            color = scheme.onSurfaceVariant,
+        )
     }
 }
 

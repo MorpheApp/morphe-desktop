@@ -4,9 +4,9 @@
         <item quantity="one">%1$d Patch-Quelle konnte nicht geladen werden. Die erfolgreich geladenen Quellen werden verwendet</item>
         <item quantity="other">%1$d Patch-Quellen konnten nicht geladen werden. Die erfolgreich geladenen Quellen werden verwendet</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">Für %1$d gepatchte App ist ein Update verfügbar</item>
-        <item quantity="other">Für %1$d gepatchte Apps sind Updates verfügbar</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d gepatchte App installiert</item>
+        <item quantity="other">%1$d gepatchte Apps installiert</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">In %2$s wurde %1$d Zeile gespeichert</item>
@@ -55,6 +55,18 @@
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d Änderung</item>
         <item quantity="other">%1$d Änderungen</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">vor %1$d Sek</item>
+        <item quantity="other">vor %1$d Sek</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">vor %1$d Min</item>
+        <item quantity="other">vor %1$d Min</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">vor %1$d Std</item>
+        <item quantity="other">vor %1$d Std</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">vor %1$d Tag</item>

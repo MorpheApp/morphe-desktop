@@ -17,6 +17,8 @@ import java.security.cert.X509Certificate
 import java.text.DateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class KeystoreService(
     private val configRepository: EngineConfigRepository = EngineConfigRepository.shared,
@@ -129,10 +131,12 @@ class KeystoreService(
     /**
      * Returns known Morphe signature hashes for both the default keystore and the configured keystore.
      */
-    suspend fun getKnownSignatureIds(): Set<String> = buildSet {
-        SignatureIdentity.idForKeystore(defaultSigningDetails)?.let { add(it) }
-        configRepository.loadConfig().toKeyStoreDetails()?.let { details ->
-            SignatureIdentity.idForKeystore(details)?.let { add(it) }
+    suspend fun getKnownSignatureIds(): Set<String> = withContext(Dispatchers.IO) {
+        buildSet {
+            SignatureIdentity.idForKeystore(defaultSigningDetails)?.let { add(it) }
+            configRepository.loadConfig().toKeyStoreDetails()?.let { details ->
+                SignatureIdentity.idForKeystore(details)?.let { add(it) }
+            }
         }
     }
 

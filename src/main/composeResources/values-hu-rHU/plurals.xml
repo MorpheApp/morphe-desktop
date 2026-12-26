@@ -4,9 +4,9 @@
         <item quantity="one">Nem sikerült betölteni %1$d javítási forrást. A sikeresen betöltötteket használjuk</item>
         <item quantity="other">Nem sikerült betölteni %1$d javítási forrást. A sikeresen betöltötteket használjuk</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">Frissítés elérhető %1$d javított alkalmazáshoz</item>
-        <item quantity="other">Frissítések elérhetők %1$d javított alkalmazáshoz</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d módosított alkalmazás telepítve</item>
+        <item quantity="other">%1$d módosított alkalmazás telepítve</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d sor elmentve ide: %2$s</item>
@@ -55,6 +55,18 @@
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d módosítás</item>
         <item quantity="other">%1$d módosítás</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">%1$d másodperccel ezelőtt</item>
+        <item quantity="other">%1$d másodperccel ezelőtt</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">%1$d perccel ezelőtt</item>
+        <item quantity="other">%1$d perccel ezelőtt</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">%1$d órával ezelőtt</item>
+        <item quantity="other">%1$d órával ezelőtt</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d nappal ezelőtt</item>

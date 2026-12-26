@@ -6,9 +6,6 @@
 package app.morphe.gui.ui.screens.home.components
 
 import androidx.compose.runtime.Composable
-import app.morphe.engine.model.PatchedAppRecord
-import app.morphe.engine.model.SupportedApp
-import app.morphe.gui.ui.screens.home.PatchedAppState
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -43,32 +40,13 @@ data class HomeSortKeys(
     val patchedAt: Long,
 )
 
-fun SupportedApp.sortKeys(
-    states: Map<String, PatchedAppState>,
-    installed: Set<String>,
-    patchedAt: Map<String, Long>,
-): HomeSortKeys {
-    val state = states[packageName]
-    return HomeSortKeys(
-        displayName = displayName,
-        packageName = packageName,
-        isPatched = state != null && state != PatchedAppState.NEVER_PATCHED,
-        isInstalled = packageName in installed,
-        hasPatchUpdate = state == PatchedAppState.PATCHED_WITH_UPDATES,
-        patchedAt = patchedAt[packageName] ?: Long.MIN_VALUE,
-    )
-}
-
-fun PatchedAppRecord.sortKeys(
-    states: Map<String, PatchedAppState>,
-    installed: Set<String>,
-): HomeSortKeys = HomeSortKeys(
-    displayName = installedAppName,
+fun HomeAppEntry.sortKeys(): HomeSortKeys = HomeSortKeys(
+    displayName = displayName,
     packageName = packageName,
-    isPatched = true,
-    isInstalled = packageName in installed,
-    hasPatchUpdate = states[packageName] == PatchedAppState.PATCHED_WITH_UPDATES,
-    patchedAt = patchedAt,
+    isPatched = isPatched,
+    isInstalled = isOnDevice,
+    hasPatchUpdate = hasUpdate,
+    patchedAt = patchedRecord?.patchedAt ?: Long.MIN_VALUE,
 )
 
 private val recommended: Comparator<HomeSortKeys> =

@@ -5,10 +5,10 @@
         <item quantity="two">%1$d מקורות טלאים נכשלו בטעינה. משתמש באלה שנטענו בהצלחה</item>
         <item quantity="other">%1$d מקורות טלאים נכשלו בטעינה. משתמש באלה שנטענו בהצלחה</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">יש עדכון זמין ל-%1$d אפליקציה מטולאת</item>
-        <item quantity="two">יש עדכונים זמינים ל-%1$d אפליקציות מטולאות</item>
-        <item quantity="other">יש עדכונים זמינים ל-%1$d אפליקציות מטולאות</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d אפליקציה עם תיקון הותקנה</item>
+        <item quantity="two">%1$d אפליקציות עם תיקון הותקנו</item>
+        <item quantity="other">%1$d אפליקציות עם תיקון הותקנו</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">נשמרה %1$d שורה ל-%2$s</item>
@@ -69,6 +69,21 @@
         <item quantity="one">%1$d שינוי</item>
         <item quantity="two">%1$d שינויים</item>
         <item quantity="other">%1$d שינויים</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">לפני %1$d שנייה</item>
+        <item quantity="two">לפני %1$d שניות</item>
+        <item quantity="other">לפני %1$d שניות</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">לפני %1$d דקה</item>
+        <item quantity="two">לפני %1$d דקות</item>
+        <item quantity="other">לפני %1$d דקות</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">לפני %1$d שעה</item>
+        <item quantity="two">לפני %1$d שעות</item>
+        <item quantity="other">לפני %1$d שעות</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">לפני %1$d יום</item>

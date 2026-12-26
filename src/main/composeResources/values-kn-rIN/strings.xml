@@ -13,6 +13,8 @@
     <!-- Home Screen - SupportedAppListRow -->
     <!-- Home Screen - SupportedAppsListPane -->
     <!-- Home Screen - YourAppsPane -->
+    <string name="home_card_any_version">ಯಾವುದೇ ಆವೃತ್ತಿ</string>
+    <!-- Home Screen - Time-of-day greetings -->
     <!-- Patches Screen -->
     <!-- Patch Selection Screen -->
     <!-- Patching Screen -->
@@ -43,4 +45,6 @@
     <!-- More apps card & community patches -->
     <!-- Result screen: handoff -->
     <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <string name="form_factor_phone">ಫೋನ್</string>
+    <string name="download_helper_any_version">ಯಾವುದೇ ಆವೃತ್ತಿ</string>
 </resources>

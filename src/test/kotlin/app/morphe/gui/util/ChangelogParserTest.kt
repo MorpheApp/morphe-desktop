@@ -36,6 +36,12 @@ class ChangelogParserTest {
 
     private val entries = ChangelogParser.parse(sample)
 
+    private fun hasChangesFor(
+        entries: List<ChangelogEntry>,
+        installedVersion: String?,
+        appNames: Collection<String>,
+    ): Boolean = ChangelogParser.hasChangesFor(entries, installedVersion, ChangelogSubject(appNames.toSet()))
+
     @Test
     fun `parses every heading style newest first`() {
         assertEquals(listOf("1.39.0", "1.38.0", "1.37.0"), entries.map { it.version })
@@ -57,25 +63,25 @@ class ChangelogParserTest {
 
     @Test
     fun `sub-scope matches its parent app`() {
-        assertTrue(ChangelogParser.hasChangesFor(entries, "1.38.0", listOf("YouTube")))
+        assertTrue(hasChangesFor(entries, "1.38.0", listOf("YouTube")))
     }
 
     @Test
     fun `only newer entries count`() {
-        assertTrue(ChangelogParser.hasChangesFor(entries, "1.38.0", listOf("Reddit")))
-        assertFalse(ChangelogParser.hasChangesFor(entries, "1.39.0", listOf("Reddit")))
+        assertTrue(hasChangesFor(entries, "1.38.0", listOf("Reddit")))
+        assertFalse(hasChangesFor(entries, "1.39.0", listOf("Reddit")))
     }
 
     @Test
     fun `an app untouched by newer entries gets no badge`() {
-        assertFalse(ChangelogParser.hasChangesFor(entries, "1.38.0", listOf("YouTube Music")))
-        assertTrue(ChangelogParser.hasChangesFor(entries, "1.37.0", listOf("YouTube Music")))
+        assertFalse(hasChangesFor(entries, "1.38.0", listOf("YouTube Music")))
+        assertTrue(hasChangesFor(entries, "1.37.0", listOf("YouTube Music")))
     }
 
     @Test
     fun `experimental support additions alone do not count`() {
         val onlyExperimental = entries.filter { it.version == "1.37.0" }
-        assertFalse(ChangelogParser.hasChangesFor(onlyExperimental, "1.36.0", listOf("YouTube")))
+        assertFalse(hasChangesFor(onlyExperimental, "1.36.0", listOf("YouTube")))
     }
 
     @Test
@@ -88,17 +94,17 @@ class ChangelogParserTest {
             * **YouTube:** Fix seekbar rendering
             """.trimIndent()
         )
-        assertTrue(ChangelogParser.hasChangesFor(mixed, "1.0.0", listOf("YouTube")))
+        assertTrue(hasChangesFor(mixed, "1.0.0", listOf("YouTube")))
     }
 
     @Test
     fun `empty name list never matches`() {
-        assertFalse(ChangelogParser.hasChangesFor(entries, "1.36.0", emptyList()))
+        assertFalse(hasChangesFor(entries, "1.36.0", emptyList()))
     }
 
     @Test
     fun `scope matching is case insensitive`() {
-        assertTrue(ChangelogParser.hasChangesFor(entries, "1.38.0", listOf("reddit")))
+        assertTrue(hasChangesFor(entries, "1.38.0", listOf("reddit")))
     }
 
     @Test
@@ -142,5 +148,119 @@ class ChangelogParserTest {
         val stableEntry = ChangelogEntry("1.20.0", "2026-10-27", "")
         assertTrue(devEntry.isPrerelease)
         assertFalse(stableEntry.isPrerelease)
+    }
+
+    @Test
+    fun `dash and plus bullets are parsed for both scoped and unscoped changes`() {
+        val md = """
+            ## [2.0.0](https://x/compare/v1.0.0...v2.0.0) (2026-09-01)
+            - **ZArchiver:** Fix archive extraction
+            + General update for Telegram users
+        """.trimIndent()
+        val parsed = ChangelogParser.parse(md)
+        assertTrue(hasChangesFor(parsed, "1.0.0", listOf("ZArchiver")))
+        assertTrue(hasChangesFor(parsed, "1.0.0", listOf("Telegram")))
+    }
+
+    @Test
+    fun `matches compact names multi-app scopes package segments and blocks other app names`() {
+        val md = """
+            ## [2.0.0](https://x/compare/v1.0.0...v2.0.0) (2026-09-01)
+            * **google-photos:** Fix backup toggle
+            * **YouTube / YouTube Music:** Shared player fix
+            * **zarchiver:** Fix dark icon
+            * **Facebook:** Fix feed crash
+        """.trimIndent()
+        val parsed = ChangelogParser.parse(md)
+        assertTrue(
+            ChangelogParser.hasChangesFor(
+                parsed,
+                "1.0.0",
+                ChangelogSubject(appNames = setOf("Google Photos")),
+            )
+        )
+        assertTrue(
+            ChangelogParser.hasChangesFor(
+                parsed,
+                "1.0.0",
+                ChangelogSubject(appNames = setOf("YouTube Music")),
+            )
+        )
+        assertTrue(
+            ChangelogParser.hasChangesFor(
+                parsed,
+                "1.0.0",
+                ChangelogSubject(appNames = setOf("Archive Tool"), packageName = "ru.zdevs.zarchiver"),
+            )
+        )
+        assertFalse(
+            ChangelogParser.hasChangesFor(
+                parsed,
+                "1.0.0",
+                ChangelogSubject(
+                    appNames = setOf("Messenger"),
+                    packageName = "com.facebook.orca",
+                    otherAppNames = setOf("Facebook"),
+                ),
+            )
+        )
+    }
+
+    @Test
+    fun `unscoped bullets match whole-word app name or quoted patch while ignoring shadowing apps`() {
+        val md = """
+            ## [2.0.0](https://x/compare/v1.0.0...v2.0.0) (2026-09-01)
+            * Fix crash in Telegram Web login
+            * Update `Hide ads` hook logic
+        """.trimIndent()
+        val parsed = ChangelogParser.parse(md)
+        assertFalse(
+            ChangelogParser.hasChangesFor(
+                parsed,
+                "1.0.0",
+                ChangelogSubject(
+                    appNames = setOf("Telegram"),
+                    otherAppNames = setOf("Telegram Web"),
+                ),
+            )
+        )
+        assertTrue(
+            ChangelogParser.hasChangesFor(
+                parsed,
+                "1.0.0",
+                ChangelogSubject(
+                    appNames = setOf("YouTube"),
+                    patchNames = setOf("Hide ads"),
+                ),
+            )
+        )
+    }
+
+    @Test
+    fun `stopsAbove and entriesSince fill missing intermediate stable releases`() {
+        val devEntries = ChangelogParser.parse(
+            """
+            ## [1.21.0-dev.1](https://x) (2026-09-10)
+            * **YouTube:** Dev fix
+            ## [1.20.0](https://x) (2026-09-05)
+            * **Reddit:** Stable bump
+            """.trimIndent()
+        )
+        val stableHistory = ChangelogParser.parse(
+            """
+            ## [1.20.0](https://x) (2026-09-05)
+            * **Reddit:** Stable bump
+            ## [1.19.0](https://x) (2026-09-01)
+            * **ZArchiver:** Important patch fix
+            ## [1.18.0](https://x) (2026-08-20)
+            * **ZArchiver:** Already installed
+            """.trimIndent()
+        )
+
+        assertTrue(ChangelogParser.stopsAbove(devEntries, "1.18.0"))
+        assertFalse(ChangelogParser.stopsAbove(devEntries, "1.20.0"))
+        val merged = ChangelogParser.entriesSince(devEntries, "1.18.0", stableHistory)
+        assertEquals(listOf("1.21.0-dev.1", "1.20.0", "1.19.0"), merged.map { it.version })
+        assertTrue(hasChangesFor(merged, "1.18.0", listOf("ZArchiver")))
     }
 }

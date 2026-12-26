@@ -14,11 +14,11 @@ import androidx.compose.ui.graphics.toComposeImageBitmap
 import app.morphe.engine.MorpheConstants
 import app.morphe.engine.MorpheData
 import app.morphe.engine.apk.BundleFormats
-import app.morphe.engine.network.sharedHttpClient
 import app.morphe.engine.util.AdbManager
 import app.morphe.engine.util.Logger
 import app.morphe.gui.LocalDownloadMissingAppIcons
 import app.morphe.patcher.apk.SplitArchive
+import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.statement.bodyAsBytes
@@ -42,6 +42,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Image
+import org.koin.compose.koinInject
 
 /** Source for extracting an app icon. */
 sealed interface AppIconSource {
@@ -158,7 +159,7 @@ object AppIconLoader {
      * device. Fetched when the one kept on disk is older than [PLAY_STORE_ICON_MAX_AGE], and the
      * kept one is still returned when that fetch fails.
      */
-    suspend fun playStoreIcon(packageName: String): ImageBitmap? = withContext(Dispatchers.IO) {
+    suspend fun playStoreIcon(packageName: String, httpClient: HttpClient): ImageBitmap? = withContext(Dispatchers.IO) {
         val file = playStoreIconFile(packageName)
         val maxAge = if (file.length() > 0) PLAY_STORE_ICON_MAX_AGE else PLAY_STORE_MISSING_MAX_AGE
         val fresh = file.isFile && (System.currentTimeMillis() - file.lastModified()).milliseconds < maxAge
@@ -166,7 +167,7 @@ object AppIconLoader {
         val retryLater = failedAt != null && (System.currentTimeMillis() - failedAt).milliseconds < PLAY_STORE_RETRY_AFTER
         if (fresh || retryLater) return@withContext keptPlayStoreIcon(packageName)
 
-        when (val fetched = fetchPlayStoreIcon(packageName)) {
+        when (val fetched = fetchPlayStoreIcon(packageName, httpClient)) {
             is PlayStoreIcon.Found -> {
                 writeAtomically(file, fetched.bytes)
                 playStoreFailures.remove(packageName)
@@ -197,9 +198,9 @@ object AppIconLoader {
         data object Failed : PlayStoreIcon
     }
 
-    private suspend fun fetchPlayStoreIcon(packageName: String): PlayStoreIcon = try {
+    private suspend fun fetchPlayStoreIcon(packageName: String, httpClient: HttpClient): PlayStoreIcon = try {
         // Follows the redirect to the icon itself
-        val response = sharedHttpClient.get("${MorpheConstants.PLAY_STORE_ICON_URL}/$packageName") {
+        val response = httpClient.get("${MorpheConstants.PLAY_STORE_ICON_URL}/$packageName") {
             header(HttpHeaders.UserAgent, MorpheConstants.MORPHE_USER_AGENT)
         }
         when {
@@ -390,6 +391,7 @@ data class AppIconState(
 @Composable
 fun rememberAppIcon(sources: List<AppIconSource>, packageName: String? = null): AppIconState {
     val playStore = LocalDownloadMissingAppIcons.current.value
+    val httpClient: HttpClient = koinInject()
     val initial = AppIconState(bitmap = AppIconLoader.cachedIcon(sources, packageName, includePlayStore = playStore))
     val state by produceState(initial, playStore, sources, packageName) {
         // Show the saved icon straight away, then refresh it from the sources.
@@ -404,7 +406,7 @@ fun rememberAppIcon(sources: List<AppIconSource>, packageName: String? = null): 
         } else {
             // With nothing shown yet, a Play Store icon found now was fetched rather than kept
             val shown = value.bitmap
-            val storeIcon = AppIconLoader.playStoreIcon(packageName)
+            val storeIcon = AppIconLoader.playStoreIcon(packageName, httpClient)
             AppIconState(bitmap = storeIcon, fadeIn = shown == null && storeIcon != null)
         }
     }

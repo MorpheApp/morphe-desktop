@@ -471,6 +471,7 @@ fun PatchSelectionScreenContent(
                 }
 
                 val isBatchEdit = batchEditPackageName != null
+                var preparingPatch by remember { mutableStateOf(false) }
                 PatchSelectionBottomBar(
                     selectedCount = uiState.selectedCount,
                     actionLabel = if (isBatchEdit) {
@@ -483,9 +484,16 @@ fun PatchSelectionScreenContent(
                         if (batchEditPackageName != null) {
                             batchCoordinator.updateSelection(batchEditPackageName, viewModel.captureBatchEditSnapshot())
                             navController.popBackStack()
-                        } else {
-                            val config = viewModel.createPatchConfig(continueOnError)
-                            navController.navigateComplex(PatchingScreenRoute, config)
+                        } else if (!preparingPatch) {
+                            preparingPatch = true
+                            coroutineScope.launch {
+                                try {
+                                    val config = viewModel.createPatchConfig(continueOnError)
+                                    navController.navigateComplex(PatchingScreenRoute, config)
+                                } finally {
+                                    preparingPatch = false
+                                }
+                            }
                         }
                     },
                 )

@@ -12,8 +12,8 @@ import java.io.File
 import java.io.PrintWriter
 import java.io.StringWriter
 import java.text.MessageFormat
-import java.text.SimpleDateFormat
-import java.util.Date
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 import java.util.Locale
 import java.util.logging.Handler
 import java.util.logging.Level as JulLevel
@@ -23,8 +23,8 @@ import java.util.logging.Logger as JulLogger
 /** Logs events to file and console. */
 object Logger {
 
-    private val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US)
-    private val fileTimestampFormat = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US)
+    private val dateFormat = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS", Locale.US)
+    private val fileTimestampFormat = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss", Locale.US)
     private var logFile: File? = null
     private var initialized = false
 
@@ -40,7 +40,7 @@ object Logger {
             installJulBridge()
 
             val logsDir = MorpheData.logsDir
-            val timestamp = fileTimestampFormat.format(Date())
+            val timestamp = LocalDateTime.now().format(fileTimestampFormat)
             logFile = File(logsDir, "morphe-$timestamp.log")
 
             val banner = buildString {
@@ -135,7 +135,7 @@ object Logger {
     /** Writes [message] to the console and to the session log file. */
     fun log(level: Level, message: String) {
         val logLine = if (logFile != null) {
-            val timestamp = dateFormat.format(Date())
+            val timestamp = LocalDateTime.now().format(dateFormat)
             "[$timestamp] [${level.name}] $message"
         } else {
             "${level.name}: $message"

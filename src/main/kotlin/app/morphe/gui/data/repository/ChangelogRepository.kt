@@ -56,6 +56,17 @@ class ChangelogRepository(
             }
         }
 
+    suspend fun entriesSince(
+        source: PatchSource,
+        prerelease: Boolean,
+        installedVersion: String?,
+    ): List<ChangelogEntry>? {
+        val entries = entriesFor(source, prerelease) ?: return null
+        if (!prerelease || !ChangelogParser.stopsAbove(entries, installedVersion)) return entries
+        val stableHistory = entriesFor(source, prerelease = false).orEmpty()
+        return ChangelogParser.entriesSince(entries, installedVersion, stableHistory)
+    }
+
     suspend fun desktopEntries(prerelease: Boolean): List<ChangelogEntry>? =
         withContext(Dispatchers.IO) {
             val branch = if (prerelease) BRANCH_DEV else BRANCH_STABLE

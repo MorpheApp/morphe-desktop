@@ -1,3 +1,19 @@
+# [2.9.0-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.8.0...v2.9.0-dev.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* Improve patch update detection and changelog matching ([cf2e2aa](https://github.com/MorpheApp/morphe-desktop/commit/cf2e2aab5089b669e530206cc1a8b8869c798181))
+* Keep app, source, and brand colors out of Monochrome mode ([1a27cfc](https://github.com/MorpheApp/morphe-desktop/commit/1a27cfc9d6f52f5fb54538c6ef17ce0bba13b52a))
+
+
+### Features
+
+* Add random background mode with rotation interval ([dfabaed](https://github.com/MorpheApp/morphe-desktop/commit/dfabaed097c0dc6eac354b2b57bf51f076369029))
+* Add support for APK download helpers ([#507](https://github.com/MorpheApp/morphe-desktop/issues/507)) ([e163b44](https://github.com/MorpheApp/morphe-desktop/commit/e163b4444a3b5795b09311b959eccfec2b3a9124))
+* Redesign home screen ([#505](https://github.com/MorpheApp/morphe-desktop/issues/505)) ([44ffe28](https://github.com/MorpheApp/morphe-desktop/commit/44ffe28f78b64cccd5f8e76855ea1d3c680330cf))
+* Redesign the patches table and source cards ([#498](https://github.com/MorpheApp/morphe-desktop/issues/498)) ([8cfcda1](https://github.com/MorpheApp/morphe-desktop/commit/8cfcda16ad77cc7115365b6cf281506e494350a2))
+
 # [2.8.0](https://github.com/MorpheApp/morphe-desktop/compare/v2.7.0...v2.8.0) (2026-12-20)
 
 

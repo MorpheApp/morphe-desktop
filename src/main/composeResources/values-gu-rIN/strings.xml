@@ -13,6 +13,17 @@
     <!-- Home Screen - SupportedAppListRow -->
     <!-- Home Screen - SupportedAppsListPane -->
     <!-- Home Screen - YourAppsPane -->
+    <string name="home_card_any_version">કોઈપણ સંસ્કરણ</string>
+    <!-- Home Screen - Time-of-day greetings -->
+    <string name="home_greeting_1">તમે કઈ એપ્લિકેશનને પેચ કરવા માંગો છો?</string>
+    <string name="home_greeting_3">બકલ અપ, પેચિંગનો સમય છે</string>
+    <string name="home_greeting_4">બીજા દિવસે, બીજી જાહેરાત-અવરોધિત માસ્ટરપીસ</string>
+    <string name="home_greeting_5">જાહેરાતો જોવા માંગો છો? હું પણ નહિ</string>
+    <string name="home_greeting_6">ચાલો તમારી એપને જીવંત બનાવીએ</string>
+    <string name="home_greeting_7">આજની આગાહી: પેચિંગની 100% તક</string>
+    <string name="home_greeting_8">શું તમે અશાંતતાને અદ્ભુતતામાં બદલવા માટે તૈયાર છો?</string>
+    <string name="home_greeting_9">આજથી એપ્સને પોતાની પાસેથી સેવ કરી રહ્યા છીએ</string>
+    <string name="home_greeting_10">કેફીન અને સારા પેચો દ્વારા સંચાલિત</string>
     <!-- Patches Screen -->
     <!-- Patch Selection Screen -->
     <!-- Patching Screen -->
@@ -53,4 +64,6 @@
     <string name="handoff_copy_error">ભૂલ કોપી કરો</string>
     <string name="handoff_log_check">તપાસો</string>
     <string name="handoff_toast_copied_error">ભૂલ ક્લિપબોર્ડ પર કૉપિ કરવામાં આવેલ છે</string>
+    <string name="download_helper_any_version">કોઈપણ સંસ્કરણ</string>
+    <string name="download_helper_open_in_browser">બ્રાઉઝરમાં ખોલો</string>
 </resources>
