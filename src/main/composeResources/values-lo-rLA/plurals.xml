@@ -6,6 +6,9 @@
     <plurals name="home_inspector_device_patched_count">
         <item quantity="other">ຕິດຕັ້ງແອັບທີ່ຖືກປັບແກ້ໄຂແລ້ວ %1$d ແອັບ</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="other">ແຫຼ່ງ patch ທີ່ຖືກບລັອກ %1$d ແຫ່ງ ຖືກປິດໃຊ້ງານແລ້ວ. ກະລຸນາກວດສອບ ແລະ ລຶບພວກມັນອອກໃນ Sources</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="other">ບັນທຶກ %1$d ແຖວ ໄປยัง %2$s ແລ້ວ</item>
     </plurals>

@@ -8,6 +8,10 @@
         <item quantity="one">Инсталирана е %1$d закрпена апликација</item>
         <item quantity="other">Инсталирани се %1$d закрпени апликации</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d блокиран извор на закрпи беше оневозможен. Прегледајте и отстранете го во Извори</item>
+        <item quantity="other">%1$d блокирани извори на закрпи беа оневозможени. Прегледајте и отстранете ги во Извори</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Зачувана е %1$d линија во %2$s</item>
         <item quantity="other">Зачувани се %1$d линии во %2$s</item>

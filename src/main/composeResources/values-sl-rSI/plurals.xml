@@ -12,6 +12,12 @@
         <item quantity="few">Namščeni %1$d popravljene aplikacije</item>
         <item quantity="other">Namščenih %1$d popravljenih aplikacij</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d blokiran vir popravkov je bil onemogočen. Preglejte ga in odstranite v Virih</item>
+        <item quantity="two">%1$d blokiran virja popravkov je bilo onemogočeno. Preglejte ju in odstranite v Virih</item>
+        <item quantity="few">%1$d blokiranih virov popravkov je bilo onemogočeno. Preglejte jih in odstranite v Virih</item>
+        <item quantity="other">%1$d blokiranih virov popravkov je bilo onemogočeno. Preglejte jih in odstranite v Virih</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Shranjena je bila %1$d vrstica v %2$s</item>
         <item quantity="two">Shranjeni sta bili %1$d vrstici v %2$s</item>

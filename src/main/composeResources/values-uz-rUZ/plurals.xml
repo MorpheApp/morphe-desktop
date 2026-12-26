@@ -8,6 +8,10 @@
         <item quantity="one">%1$d ta patchlangan ilova o'rnatilgan</item>
         <item quantity="other">%1$d ta patchlangan ilova o'rnatilgan</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d ta bloklangan patch manbai o'chirildi. Uni "Manbalar" bo'limida ko'rib chiqing va olib tashlang</item>
+        <item quantity="other">%1$d ta bloklangan patch manbalari o'chirildi. Ularni "Manbalar" bo'limida ko'rib chiqing va olib tashlang</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d qator %2$s fayliga saqlandi</item>
         <item quantity="other">%1$d qator %2$s fayliga saqlandi</item>

@@ -12,6 +12,12 @@
         <item quantity="many">ўсталявана %1$d патчаваных праграм</item>
         <item quantity="other">ўсталявана %1$d патчаваных праграм</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d заблакаванае крыніца патча была адключана. Праверце і выдаліце яе ў раздзеле "Крыніцы"</item>
+        <item quantity="few">%1$d заблакаваных крыніц патча былі адключаны. Праверце і выдаліце іх у раздзеле "Крыніцы"</item>
+        <item quantity="many">%1$d заблакаваных крыніц патча былі адключаны. Праверце і выдаліце іх у раздзеле "Крыніцы"</item>
+        <item quantity="other">%1$d заблакаваных крыніц патча былі адключаны. Праверце і выдаліце іх у раздзеле "Крыніцы"</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Захован %1$d радок у %2$s</item>
         <item quantity="few">Захавана %1$d радка у %2$s</item>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Common Components -->
+    <string name="form_factor_phone">ಫೋನ್</string>
     <!-- App Card Fill Dialog -->
     <!-- Patcher Steps -->
     <!-- ADB Installation Errors -->
@@ -37,6 +38,7 @@
     <!-- Settings - Keystore Info Dialog -->
     <!-- Settings - Runtime Logs -->
     <!-- Settings - Access Tokens -->
+    <!-- Settings - APK Download Helpers -->
     <!-- App Info Dialog -->
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
@@ -45,6 +47,9 @@
     <!-- More apps card & community patches -->
     <!-- Result screen: handoff -->
     <!-- Wrap the neon-highlighted status phrase in **...** -->
-    <string name="form_factor_phone">ಫೋನ್</string>
-    <string name="download_helper_any_version">ಯಾವುದೇ ಆವೃತ್ತಿ</string>
+    <!-- APK Download Helpers -->
+    <!-- Version and self-reported author of a download helper -->
+    <!-- Field label before the file path of the download helper -->
+    <!-- Field label above target ABI and device form factor, e.g. arm64-v8a · Phone -->
+    <!-- Label before the badge naming which download helper provided the APK -->
 </resources>

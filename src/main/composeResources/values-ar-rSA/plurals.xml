@@ -16,6 +16,14 @@
         <item quantity="many">تم تثبيت %1$d تطبيقات معدلة</item>
         <item quantity="other">تم تثبيت %1$d تطبيقات معدلة</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="zero">تم تعطيل %1$d من مصادر التصحيح المحظورة. راجعها وقم بإزالتها من المصادر</item>
+        <item quantity="one">تم تعطيل %1$d مصدر تصحيح محظور. راجعه وقم بإزالته من المصادر</item>
+        <item quantity="two">تم تعطيل %1$d مصدرين من مصادر التصحيح المحظورة. راجعهما وقم بإزالتهما من المصادر</item>
+        <item quantity="few">تم تعطيل %1$d من مصادر التصحيح المحظورة. راجعها وقم بإزالتها من المصادر</item>
+        <item quantity="many">تم تعطيل %1$d من مصادر التصحيح المحظورة. راجعها وقم بإزالتها من المصادر</item>
+        <item quantity="other">تم تعطيل %1$d من مصادر التصحيح المحظورة. راجعها وقم بإزالتها من المصادر</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="zero">تم حفظ %1$d سطرًا إلى %2$s</item>
         <item quantity="one">تم حفظ %1$d سطر إلى %2$s</item>

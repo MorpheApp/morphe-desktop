@@ -14,6 +14,13 @@
         <item quantity="many">%1$d aip phaisteáilte suiteáilte</item>
         <item quantity="other">%1$d aip phaisteáilte suiteáilte</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">Dínáiteodh %1$d anrainne patch blóciúil. Athbhreithní agus bain é as an gToiscithe</item>
+        <item quantity="two">Dínáiteodh %1$d anrainne patch blóciúla. Athbhreithní agus bain iad as an gToiscithe</item>
+        <item quantity="few">Dínáiteodh %1$d anrainne patch blóciúla. Athbhreithní agus bain iad as an gToiscithe</item>
+        <item quantity="many">Dínáiteodh %1$d anrainne patch blóciúla. Athbhreithní agus bain iad as an gToiscithe</item>
+        <item quantity="other">Dínáiteodh %1$d anrainne patch blóciúla. Athbhreithní agus bain iad as an gToiscithe</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Sábháladh %1$d líne chuig %2$s</item>
         <item quantity="two">Sábháladh %1$d líne chuig %2$s</item>

@@ -8,6 +8,10 @@
         <item quantity="one">%1$d पॅच केलेले ॲप स्थापित आहे</item>
         <item quantity="other">%1$d पॅच केलेली ॲप्स स्थापित आहेत</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d ब्लॉक केलेले पॅच सोर्स अक्षम करण्यात आले आहे. 'Sources' मध्ये जाऊन तपासा आणि ते काढून टाका</item>
+        <item quantity="other">%1$d ब्लॉक केलेले पॅच सोर्सेस अक्षम करण्यात आले आहेत. 'Sources' मध्ये जाऊन तपासा आणि ते काढून टाका</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d ओळ %2$s मध्ये जतन केली</item>
         <item quantity="other">%1$d ओळी %2$s मध्ये जतन केल्या</item>

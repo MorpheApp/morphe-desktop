@@ -8,6 +8,10 @@
         <item quantity="one">%1$d patchet app installert</item>
         <item quantity="other">%1$d patchede apper installert</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d blokkert patch-kilde ble deaktivert. Se over og fjern den i Kilder</item>
+        <item quantity="other">%1$d blokkerte patch-kilder ble deaktivert. Se over og fjern dem i Kilder</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Lagret %1$d linje til %2$s</item>
         <item quantity="other">Lagret %1$d linjer til %2$s</item>

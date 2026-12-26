@@ -6,6 +6,9 @@
     <plurals name="home_inspector_device_patched_count">
         <item quantity="other">%1$d ứng dụng đã vá lỗi được cài đặt</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="other">%1$d nguồn bản vá bị chặn đã bị vô hiệu hóa. Hãy xem lại và xóa chúng trong Nguồn</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="other">Đã lưu %1$d dòng vào %2$s</item>
     </plurals>

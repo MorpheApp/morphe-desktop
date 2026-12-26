@@ -10,6 +10,11 @@
         <item quantity="few">%1$d aplicații patchuite instalate</item>
         <item quantity="other">%1$d aplicații patchuite instalate</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d sursă de patch blocată a fost dezactivată. Revizuiește-o și elimin-o din Surse</item>
+        <item quantity="few">%1$d surse de patch blocate au fost dezactivate. Revizuiește-le și elimină-le din Surse</item>
+        <item quantity="other">%1$d surse de patch blocate au fost dezactivate. Revizuiește-le și elimină-le din Surse</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">S-a salvat %1$d linie în %2$s</item>
         <item quantity="few">S-au salvat %1$d linii în %2$s</item>

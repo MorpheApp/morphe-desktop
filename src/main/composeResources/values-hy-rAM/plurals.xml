@@ -8,6 +8,10 @@
         <item quantity="one">%1$d փոփոխված հավելված է տեղադրված</item>
         <item quantity="other">%1$d փոփոխված հավելվածներ են տեղադրված</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d արգելափակված փաթեթի աղբյուրն անջատվել է: Վերանայեք և հեռացրեք այն Աղբյուրներ բաժնում</item>
+        <item quantity="other">%1$d արգելափակված փաթեթի աղբյուրներն անջատվել են: Վերանայեք և հեռացրեք դրանք Աղբյուրներ բաժնում</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Պահպանվեց %1$d տող %2$s-ում</item>
         <item quantity="other">Պահպանվեց %1$d տող %2$s-ում</item>

@@ -8,6 +8,10 @@
         <item quantity="one">%1$d patched app na na-install</item>
         <item quantity="other">%1$d patched app na na-install</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d na blocked patch source ang na-disable. Suriin at tanggalin ito sa Sources</item>
+        <item quantity="other">%1$d na blocked patch sources ang na-disable. Suriin at tanggalin ang mga ito sa Sources</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Na-save ang %1$d na linya sa %2$s</item>
         <item quantity="other">Na-save ang %1$d na mga linya sa %2$s</item>

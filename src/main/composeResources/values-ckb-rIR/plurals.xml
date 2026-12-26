@@ -8,6 +8,10 @@
         <item quantity="one">%1$d ئەپی چاککراو دامەزراوە</item>
         <item quantity="other">%1$d ئەپی چاککراو دامەزراون</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d سەرچاوەی پاتچی بلۆکراو لادرا. لە بەشی سەرچاوەکان پێداچوونەوەی بکە و لابەری بکە</item>
+        <item quantity="other">%1$d سەرچاوەی پاتچی بلۆکراو لادران. لە بەشی سەرچاوەکان پێداچوونەوەیان بۆ بکە و لابەریان بە</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d هێڵ بۆ %2$s خەزنکرا</item>
         <item quantity="other">%1$d هێڵ خەزنکران بۆ %2$s</item>

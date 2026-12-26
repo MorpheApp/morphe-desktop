@@ -10,6 +10,11 @@
         <item quantity="one">%1$d patched app instalēta</item>
         <item quantity="other">%1$d patched apps installed</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="zero">%1$d bloķēti lāpīšanas avoti tika deaktivēti. Pārskatiet un dzēsiet tos sadaļā Avoti</item>
+        <item quantity="one">%1$d bloķēts lāpīšanas avots tika deaktivēts. Pārskatiet un dzēsiet to sadaļā Avoti</item>
+        <item quantity="other">%1$d bloķēti lāpīšanas avoti tika deaktivēti. Pārskatiet un dzēsiet tos sadaļā Avoti</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="zero">Saglabātas %1$d rindas failā %2$s</item>
         <item quantity="one">Saglabāta %1$d rinda failā %2$s</item>

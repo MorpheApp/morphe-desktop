@@ -8,6 +8,10 @@
         <item quantity="one">%1$d aplicación parcheada instalada</item>
         <item quantity="other">%1$d aplicacións parcheadas instaladas</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d fonte de parcheo bloqueada foi desactivada. Revísaa e elimínaa en Fontes</item>
+        <item quantity="other">%1$d fontes de parcheo bloqueadas foron desactivadas. Revísaas e elimínaas en Fontes</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Gardouse %1$d liña en %2$s</item>
         <item quantity="other">Gardáronse %1$d liñas en %2$s</item>

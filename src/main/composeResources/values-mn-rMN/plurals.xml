@@ -8,6 +8,10 @@
         <item quantity="one">%1$d зассан апп суурилуулагдсан байна</item>
         <item quantity="other">%1$d зассан апп суурилуулагдсан байна</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d хаагдсан патчийн эх сурвалжийг идэвхгүй болголоо. Sources хэсгээс хянаж, устгана уу</item>
+        <item quantity="other">%1$d хаагдсан патчийн эх сурвалжнуудыг идэвхгүй болголоо. Sources хэсгээс хянаж, устгана уу</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d мөрийг %2$s рүү хадгаллаа</item>
         <item quantity="other">%1$d мөрийг %2$s рүү хадгаллаа</item>

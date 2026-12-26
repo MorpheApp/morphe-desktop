@@ -6,6 +6,9 @@
     <plurals name="home_inspector_device_patched_count">
         <item quantity="other">已安裝 %1$d 個已修補的應用程式</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="other">%1$d 個被封鎖的補丁來源已被停用。請在「來源」中查看並將其移除</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="other">已將 %1$d 行儲存至 %2$s</item>
     </plurals>

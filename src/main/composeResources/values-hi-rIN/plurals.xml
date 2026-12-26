@@ -8,6 +8,10 @@
         <item quantity="one">%1$d पैच किया गया ऐप इंस्टॉल किया गया</item>
         <item quantity="other">%1$d पैच किए गए ऐप इंस्टॉल किए गए</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d ब्लॉक किया गया पैच स्रोत अक्षम कर दिया गया था। इसे Sources में देखें और हटा दें</item>
+        <item quantity="other">%1$d ब्लॉक किए गए पैच स्रोत अक्षम कर दिए गए थे। उन्हें Sources में देखें और हटा दें</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%2$s में %1$d लाइन सेव की गई</item>
         <item quantity="other">%2$s में %1$d लाइनें सेव की गईं</item>

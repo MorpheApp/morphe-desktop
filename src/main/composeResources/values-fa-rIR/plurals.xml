@@ -8,6 +8,10 @@
         <item quantity="one">%1$d برنامه اصلاح‌شده نصب شده است</item>
         <item quantity="other">%1$d برنامه اصلاح‌شده نصب شده است</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d منبع وصله مسدود شده غیرفعال شد. آن را در بخش Sources بررسی و حذف کنید</item>
+        <item quantity="other">%1$d منبع وصله مسدود شده غیرفعال شدند. آن‌ها را در بخش Sources بررسی و حذف کنید</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d خط در %2$s ذخیره شد</item>
         <item quantity="other">%1$d خط در %2$s ذخیره شدند</item>

@@ -8,6 +8,10 @@
         <item quantity="one">%1$d aplicació patxada instal·lada</item>
         <item quantity="other">%1$d aplicacions patxades instal·lades</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">S'ha deshabilitat %1$d font de pegats bloquejada. Revisa-la i elimina-la a Fonts</item>
+        <item quantity="other">S'han deshabilitat %1$d fonts de pegats bloquejades. Revisa-les i elimina-les a Fonts</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">S'ha desat la línia %1$d a %2$s</item>
         <item quantity="other">S'han desat les línies %1$d a %2$s</item>

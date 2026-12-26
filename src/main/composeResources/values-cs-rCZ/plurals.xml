@@ -12,6 +12,12 @@
         <item quantity="many">Instalováno %1$d upravených aplikací</item>
         <item quantity="other">Instalováno %1$d upravených aplikací</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d zablokovaný zdroj záplat byl deaktivován. Zkontrolujte jej a odstraňte v sekci Zdroje</item>
+        <item quantity="few">%1$d zablokovaných zdrojů záplat bylo deaktivováno. Zkontrolujte je a odstraňte v sekci Zdroje</item>
+        <item quantity="many">%1$d zablokovaných zdrojů záplat bylo deaktivováno. Zkontrolujte je a odstraňte v sekci Zdroje</item>
+        <item quantity="other">%1$d zablokovaných zdrojů záplat bylo deaktivováno. Zkontrolujte je a odstraňte v sekci Zdroje</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Uložen %1$d řádek do %2$s</item>
         <item quantity="few">Uloženy %1$d řádky do %2$s</item>

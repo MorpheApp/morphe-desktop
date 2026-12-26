@@ -6,6 +6,9 @@
     <plurals name="home_inspector_device_patched_count">
         <item quantity="other">已安装 %1$d 个补丁应用</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="other">%1$d 个被屏蔽的补丁源已被禁用。请在“源”中查看并删除它们</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="other">已将 %1$d 行保存到 %2$s</item>
     </plurals>

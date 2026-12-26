@@ -10,6 +10,11 @@
         <item quantity="few">%1$d patched aplikacije su instalirane</item>
         <item quantity="other">%1$d patched aplikacija je instalirano</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d блокиран извор за закрпе је онемогућен. Прегледајте га и уклоните у Изворима</item>
+        <item quantity="few">%1$d блокирана извора за закрпе су онемогућени. Прегледајте их и уклоните у Изворима</item>
+        <item quantity="other">%1$d блокираних извора за закрпе су онемогућени. Прегледајте их и уклоните у Изворима</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Сачуван је %1$d ред у %2$s</item>
         <item quantity="few">Сачувана су %1$d реда у %2$s</item>

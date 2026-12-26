@@ -12,6 +12,12 @@
         <item quantity="many">įdengta %1$d pataisytų programėlių</item>
         <item quantity="other">įdengta %1$d pataisytų programėlių</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d blokuotas pataikymo šaltinis buvo išjungtas. Peržiūrėkite ir pašalinkite jį skiltyje "Šaltiniai"</item>
+        <item quantity="few">%1$d blokuoti pataikymo šaltiniai buvo išjungti. Peržiūrėkite ir pašalinkite juos skiltyje "Šaltiniai"</item>
+        <item quantity="many">%1$d blokuoti pataikymo šaltiniai buvo išjungti. Peržiūrėkite ir pašalinkite juos skiltyje "Šaltiniai"</item>
+        <item quantity="other">%1$d blokuoti pataikymo šaltiniai buvo išjungti. Peržiūrėkite ir pašalinkite juos skiltyje "Šaltiniai"</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Išsaugota %1$d eilutė į %2$s</item>
         <item quantity="few">Išsaugotos %1$d eilutės į %2$s</item>

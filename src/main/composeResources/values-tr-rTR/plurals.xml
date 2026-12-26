@@ -8,6 +8,10 @@
         <item quantity="one">%1$d yamalanmış uygulama yüklendi</item>
         <item quantity="other">%1$d yamalanmış uygulama yüklendi</item>
     </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d engellenmiş yama kaynağı devre dışı bırakıldı. Kaynaklar kısmından inceleyin ve kaldırın</item>
+        <item quantity="other">%1$d engellenmiş yama kaynağı devre dışı bırakıldı. Kaynaklar kısmından inceleyin ve kaldırın</item>
+    </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%2$s konumuna %1$d satır kaydedildi</item>
         <item quantity="other">%2$s konumuna %1$d satır kaydedildi</item>
