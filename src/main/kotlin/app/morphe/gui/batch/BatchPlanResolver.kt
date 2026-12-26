@@ -6,6 +6,7 @@
 package app.morphe.gui.batch
 
 import app.morphe.engine.OriginalApkStore
+import app.morphe.engine.PatchEngine
 import app.morphe.engine.PatchedAppStore
 import app.morphe.engine.apk.ApkInspectionResult
 import app.morphe.engine.apk.ApkInspector
@@ -16,7 +17,9 @@ import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.engine.model.SupportedApp
 import app.morphe.engine.model.VersionResolution
 import app.morphe.engine.model.VersionStatus
+import app.morphe.engine.model.forBuildIn
 import app.morphe.engine.model.lockState
+import app.morphe.engine.model.patchDisplayName
 import app.morphe.engine.options.PatchPreferencesRepository
 import app.morphe.engine.options.optionValueFromJson
 import app.morphe.engine.patches.SupportedAppCatalog
@@ -52,6 +55,25 @@ internal fun newlyAddedDefaultIds(
     }.toSet()
 }
 
+/**
+ * Re-maps [recordedIds] onto current [patches] (falling back to patch name if a description-hash ID
+ * changed) plus compatible [newlyAddedDefaultIds]. Returns empty if [recordedIds] is empty so unused
+ * sources stay unselected.
+ */
+internal fun selectionFromRecord(
+    patches: List<PatchMetadata>,
+    recordedIds: Set<String>,
+    knownNames: Set<String>?,
+    installerType: InstallerType,
+    isCompatible: (PatchMetadata) -> Boolean = { true },
+): Set<String> {
+    if (recordedIds.isEmpty()) return emptySet()
+    val outdatedNames = (recordedIds - patches.mapTo(mutableSetOf()) { it.uniqueId })
+        .mapTo(mutableSetOf()) { patchDisplayName(it) }
+    return patches.filter { it.uniqueId in recordedIds || it.name in outdatedNames }.mapTo(mutableSetOf()) { it.uniqueId } +
+        newlyAddedDefaultIds(patches.filter(isCompatible), knownNames, installerType)
+}
+
 internal fun applyLockStates(
     patches: List<PatchMetadata>,
     selectedIds: Set<String>,
@@ -64,6 +86,35 @@ internal fun applyLockStates(
         PatchLockState.NONE -> patch.uniqueId.takeIf { it in selectedIds }
     }
 }.toSet()
+
+/**
+ * Runs [applyLockStates] per source. Required patches are only enforced when at most one source has
+ * selections (otherwise a locked-on patch would prevent deselecting a source); empty sources stay empty.
+ */
+internal fun applyLockStatesPerSource(
+    patchesBySource: Map<String, List<PatchMetadata>>,
+    selectedBySource: Map<String, Set<String>>,
+    installerType: InstallerType,
+): Map<String, Set<String>> {
+    val singleSource = selectedBySource.count { it.value.isNotEmpty() } <= 1
+    return selectedBySource.mapValues { [source, selectedIds] ->
+        applyLockStates(
+            patches = patchesBySource[source].orEmpty(),
+            selectedIds = selectedIds,
+            installerType = installerType,
+            enforceRequired = singleSource && selectedIds.isNotEmpty(),
+        )
+    }
+}
+
+/**
+ * Builds a [PatchEngine.BundleScope] for [bundleFile] from [selectedIds], explicitly disabling
+ * unselected patches in [allNames] so another source's selection doesn't enable them here.
+ */
+internal fun bundleScopeOf(bundleFile: File, selectedIds: Set<String>, allNames: Set<String>): PatchEngine.BundleScope {
+    val enabled = selectedIds.mapTo(mutableSetOf()) { patchDisplayName(it) }
+    return PatchEngine.BundleScope(bundleFile, enabledPatchNames = enabled, disabledPatchNames = allNames - enabled)
+}
 
 /** Resolves [BatchTarget]s into [BatchPatchItem]s using local APKs and enabled patch sources. */
 class BatchPlanResolver(
@@ -353,18 +404,20 @@ class BatchPlanResolver(
                 status == VersionStatus.BUILD_UNSUPPORTED
             )
 
+        val buildPatches = scopedSources.map { it.patches }.forBuildIn(packageName, source.file)
+        val buildSources = scopedSources.zip(buildPatches) { resolved, patches -> resolved.copy(patches = patches) }
         val installerType = if (useMount) InstallerType.MOUNT else InstallerType.STANDARD
         (val selectedByBundle, val enabledPatchNames, val disabledPatchNames, val patchOptionValues, val selectedByHand) = if (preservedSelection != null) {
             reconcilePreservedSelection(
                 preserved = preservedSelection,
-                scopedSources = scopedSources,
+                scopedSources = buildSources,
                 installerType = installerType,
             )
         } else {
             resolveSelection(
                 packageName = packageName,
                 apkVersion = source.version,
-                scopedSources = scopedSources,
+                scopedSources = buildSources,
                 isSimpleMode = isSimpleMode,
                 installerType = installerType,
                 historyRecord = historyRecord,
@@ -491,7 +544,7 @@ class BatchPlanResolver(
             src.patches.any { !it.isUniversal && it.isCompatibleWith(packageName, apkVersion) }
         }
 
-        val selectedByBundle = linkedMapOf<String, Set<String>>()
+        val candidatesByBundle = linkedMapOf<String, Set<String>>()
         val optionValues = linkedMapOf<String, String>()
         var anySavedOrManual = false
 
@@ -555,17 +608,24 @@ class BatchPlanResolver(
                         }
                     }
                 } else {
-                    val historySeed = historyRecord?.patchSelectionByBundle?.get(sourceName)
+                    val historySeed = historyRecord?.patchSelectionByBundle?.get(sourceName)?.let { recorded ->
+                        selectionFromRecord(
+                            patches = patches,
+                            recordedIds = recorded,
+                            knownNames = seenPatchesRepository.get(packageName, sourceName),
+                            installerType = installerType,
+                            isCompatible = { it.isUniversal || it.isCompatibleWith(packageName, apkVersion.ifBlank { null }) },
+                        )
+                    }
                     if (!historySeed.isNullOrEmpty() && !bundleIncompatible) {
                         anySavedOrManual = true
-                        val validIds = patches.mapTo(mutableSetOf()) { it.uniqueId }
                         historyRecord.patchOptionValues.forEach { [k, v] ->
                             val isCustomIcon = k.endsWith(".customIcon", ignoreCase = true)
                             if (!isCustomIcon || (v.isNotBlank() && File(v).exists())) {
                                 optionValues.putIfAbsent(k, v)
                             }
                         }
-                        historySeed.intersect(validIds)
+                        historySeed
                     } else if (!historySeed.isNullOrEmpty()) {
                         historySeed.intersect(universalIds)
                     } else {
@@ -574,12 +634,16 @@ class BatchPlanResolver(
                 }
             }
 
-            selectedByBundle[sourceName] = applyLockStates(
-                patches = patches,
-                selectedIds = candidateIds,
-                installerType = installerType,
-                enforceRequired = isSimpleMode,
-            )
+            candidatesByBundle[sourceName] = candidateIds
+        }
+
+        val patchesByBundle = scopedSources.associate { (val sourceName, val patches) -> sourceName to patches }
+        val selectedByBundle = if (isSimpleMode) {
+            candidatesByBundle.mapValues { [sourceName, candidateIds] ->
+                applyLockStates(patchesByBundle.getValue(sourceName), candidateIds, installerType, enforceRequired = true)
+            }
+        } else {
+            applyLockStatesPerSource(patchesByBundle, candidatesByBundle, installerType)
         }
 
         val [enabledNames, disabledNames] = flattenNames(scopedSources, selectedByBundle)
@@ -597,16 +661,15 @@ class BatchPlanResolver(
         scopedSources: List<ResolvedAppSource>,
         installerType: InstallerType,
     ): ResolvedSelection {
-        val selectedByBundle = scopedSources.associate { (val sourceName, val patches) ->
-            val current = preserved.selectedByBundle[sourceName].orEmpty()
-            val validIds = patches.mapTo(mutableSetOf()) { it.uniqueId }
-            val filtered = applyLockStates(
-                patches = patches,
-                selectedIds = current.intersect(validIds),
-                installerType = installerType,
-            )
-            sourceName to filtered
-        }
+        val selectedByBundle = applyLockStatesPerSource(
+            patchesBySource = scopedSources.associate { (val sourceName, val patches) -> sourceName to patches },
+            selectedBySource = scopedSources.associate { (val sourceName, val patches) ->
+                val current = preserved.selectedByBundle[sourceName].orEmpty()
+                val validIds = patches.mapTo(mutableSetOf()) { it.uniqueId }
+                sourceName to current.intersect(validIds)
+            },
+            installerType = installerType,
+        )
         val [enabledNames, disabledNames] = flattenNames(scopedSources, selectedByBundle)
         return ResolvedSelection(
             selectedByBundle = selectedByBundle,

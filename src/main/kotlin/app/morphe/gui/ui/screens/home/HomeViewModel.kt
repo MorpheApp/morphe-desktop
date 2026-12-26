@@ -265,7 +265,7 @@ class HomeViewModel(
         )
     }
 
-    /** Creates a [PatchEngine.Config] for simple repatching from a prior [PatchedAppRecord]. */
+    /** Builds a simple-mode repatch [PatchEngine.Config] using the source's default patches rather than the record's prior selection. */
     suspend fun createSimpleRepatchConfig(
         record: PatchedAppRecord,
         apkPath: String,
@@ -278,9 +278,6 @@ class HomeViewModel(
         val primaryPatchFile = patchFiles.firstOrNull() ?: cachedPatchesFile ?: inputFile
         val outputBaseDir = engineConfigData.resolvedDefaultOutputDirectory()
             ?: OriginalApkStore.shared.outputBaseFor(inputFile)
-
-        val isDifferentSource = chosenSourceName != null &&
-            record.sourcesSnapshot.none { it.sourceName.equals(chosenSourceName, ignoreCase = true) }
 
         val allSources = patchSourceManager.allSources.value
         val sourcesSnapshot = withContext(Dispatchers.IO) {
@@ -306,33 +303,28 @@ class HomeViewModel(
             }
         }
 
-        val enabledPatches = if (!isDifferentSource && record.patchSelectionByBundle.isNotEmpty()) {
-            record.patchSelectionByBundle.values.flatten().toSet()
-        } else {
-            val allSources = patchSourceManager.allSources.value
-            val targetSourceId = chosenSourceName?.let { name ->
-                allSources.firstOrNull { it.name.equals(name, ignoreCase = true) }?.id
-            }
-            val patchesBySource = cachedSourcesResult?.patchesBySource
-            val candidateSources = when {
-                patchesBySource == null -> listOf(cachedPatches)
-                targetSourceId != null ->
-                    listOfNotNull(patchesBySource[targetSourceId]).ifEmpty { patchesBySource.values }
-                else -> patchesBySource.values
-            }
-            val buildPatches = withContext(Dispatchers.IO) {
-                candidateSources.forBuildIn(record.packageName, inputFile).flatten()
-            }
-            val compatibleWithVersion = buildPatches.filter { patch ->
-                patch.isCompatibleWith(record.packageName, record.apkVersion) && patch.isEnabled
-            }
-            val resolvedPatches = compatibleWithVersion.ifEmpty {
-                buildPatches.filter { patch ->
-                    (patch.isUniversal || patch.isCompatibleWith(record.packageName)) && patch.isEnabled
-                }
-            }
-            resolvedPatches.map { it.name }.toSet()
+        val targetSourceId = chosenSourceName?.let { name ->
+            allSources.firstOrNull { it.name.equals(name, ignoreCase = true) }?.id
         }
+        val patchesBySource = cachedSourcesResult?.patchesBySource
+        val candidateSources = when {
+            patchesBySource == null -> listOf(cachedPatches)
+            targetSourceId != null ->
+                listOfNotNull(patchesBySource[targetSourceId]).ifEmpty { patchesBySource.values }
+            else -> patchesBySource.values
+        }
+        val buildPatches = withContext(Dispatchers.IO) {
+            candidateSources.forBuildIn(record.packageName, inputFile).flatten()
+        }
+        val compatibleWithVersion = buildPatches.filter { patch ->
+            patch.isCompatibleWith(record.packageName, record.apkVersion) && patch.isEnabled
+        }
+        val resolvedPatches = compatibleWithVersion.ifEmpty {
+            buildPatches.filter { patch ->
+                (patch.isUniversal || patch.isCompatibleWith(record.packageName)) && patch.isEnabled
+            }
+        }
+        val defaultPatches = resolvedPatches.map { it.name }.toSet()
 
         return PatchEngine.Config(
             inputApk = inputFile,
@@ -340,9 +332,8 @@ class HomeViewModel(
             outputNameFormat = engineConfigData.outputNameFormat(),
             namingPatchesFile = primaryPatchFile,
             patchFiles = patchFiles,
-            enabledPatches = enabledPatches,
+            enabledPatches = defaultPatches,
             disabledPatches = emptySet(),
-            flatPatchOptions = if (isDifferentSource) emptyMap() else record.patchOptionValues,
             exclusiveMode = false,
             forceCompatibility = true,
             architecturesToKeep = computeStripLibsStatus(apkArchitectures, engineConfigData.keepArchitectures)

@@ -93,9 +93,6 @@ internal fun DeviceLine(
     )
 }
 
-internal fun patchDisplayName(uniqueId: String): String =
-    uniqueId.substringBeforeLast('|').substringBeforeLast('|')
-
 @Composable
 internal fun fullDate(millis: Long): String =
     FormatUtils.formatDateTime(millis, currentLocale())

@@ -370,6 +370,7 @@
     <string name="patch_selection_cmd_preview">Command preview</string>
     <string name="patch_selection_root_mode_description">Root mount mode</string>
     <string name="patch_selection_lock_unavailable">Unavailable for root mount</string>
+    <string name="patch_selection_lock_required">Required</string>
     <string name="patch_selection_continue_on_error_tooltip">Continue patching even if a patch fails</string>
     <string name="patch_selection_continue_on_error_description">Continue on error</string>
     <string name="patch_selection_no_patches_found">No patches found</string>

@@ -101,6 +101,7 @@ val appModule = module(createdAtStart = true) {
             sourceIdsByName = enabledSources.associate { (val name, val id) -> name to id },
             enabledSources = enabledSources,
             initialUseMount = params.get(),
+            isBatchEdit = params.get(),
         )
     }
     viewModel { params ->

@@ -303,6 +303,7 @@ The full patch list from your selected bundle(s), with a running **"N of M selec
 </p>
 
 - **Strip libs**: A summary chip shows whether native libs will be stripped (**Stripping native libs** / **No stripping needed** / **No native libs**). Change the kept architectures under [Settings → Advanced → Strip libs](#gui-settings-striplibs).
+- **Required patches**: Patches the source requires for the chosen install type, such as MicroG support for a normal install, are marked **Required** and stay on while you use patches from a single source. With patches selected from several sources you can turn them off.
 - **Root mount mode**: When toggled on, configures patch selections for mounting over the official stock app on a rooted device. Patches required for root installation are locked on, while patches incompatible with root mounting (such as GmsCore / MicroG support) are locked off and marked as unavailable. Adds the `--mount` flag to the Command Preview.
 - **Continue patching even if a patch fails**: By default a failed patch aborts the whole run. Enable this to skip the failure and apply the rest. The GUI's equivalent of the CLI's `--continue-on-error`.
 - **Command preview**: The exact CLI invocation your choices produce. **Copy** it to reproduce this run in a terminal or drop it into a script. **Expand** / **Compact** toggles full vs condensed.
@@ -987,6 +988,9 @@ Enable a specific patch by its exact name. Can be used multiple times to enable 
 ```
 java -jar morphe-desktop-*-all.jar patch -p patches.mpp -e "Patch name" -e "Another patch" your_app.apk
 ```
+
+> [!NOTE]
+> If a bundle has several patches of the same name for your app, the plain name selects the one made for that app. The others are numbered, such as `"Patch name (2)"`, here and in `-d`. The log lists the ones left out by those names.
 
 #### `--ei`:
 

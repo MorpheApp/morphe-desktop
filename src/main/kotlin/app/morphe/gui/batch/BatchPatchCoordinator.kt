@@ -16,6 +16,7 @@ import app.morphe.engine.apk.BundleFormats
 import app.morphe.engine.config.EngineConfig
 import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.model.PatchedAppRecord
+import app.morphe.engine.model.forBuildIn
 import app.morphe.engine.options.PatchPreferencesRepository
 import app.morphe.engine.options.groupFlatOptionsToJson
 import app.morphe.engine.patches.SupportedAppCatalog
@@ -803,6 +804,13 @@ class BatchPatchCoordinator(
             outputNameFormat = engineCfg.outputNameFormat(),
             namingPatchesFile = primaryPatchFile,
             patchFiles = activeBundles.map { it.patchFile },
+            bundleScopes = activeBundles.map { (val sourceName, val patchFile) ->
+                bundleScopeOf(
+                    bundleFile = patchFile,
+                    selectedIds = item.selectedByBundle[sourceName].orEmpty(),
+                    allNames = item.enabledPatchNames + item.disabledPatchNames,
+                )
+            },
             enabledPatches = item.enabledPatchNames,
             disabledPatches = item.disabledPatchNames,
             flatPatchOptions = item.patchOptionValues,
@@ -1063,35 +1071,38 @@ class BatchPatchCoordinator(
 
     private suspend fun persistItemPreferences(item: BatchPatchItem) = withContext(Dispatchers.IO) {
         try {
-            val bundlePatches = item.bundles.map { bundle ->
-                val patches = try {
+            val allPatches = item.bundles.map { bundle ->
+                try {
                     SupportedAppCatalog.loadPatches(bundle.patchFile, item.packageName)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
                     emptyList()
                 }
-                bundle to patches
             }
-            val declaredTypes = bundlePatches
-                .flatMap { [_, patches] -> patches }
+            val buildPatches = item.source?.let { allPatches.forBuildIn(item.packageName, it.file) } ?: allPatches
+            val declaredTypes = buildPatches.flatten()
                 .associate { (val name, val options) -> name to options.associate { (val key, val valueType) -> key to valueType } }
             val groupedOptions = groupFlatOptionsToJson(item.patchOptionValues, declaredTypes)
 
-            for ([bundle, patches] in bundlePatches) {
+            for ([index, bundle] in item.bundles.withIndex()) {
+                val patches = buildPatches[index]
                 val selectedIds = item.selectedByBundle[bundle.sourceName].orEmpty()
                 val enabled = patches.filter { it.uniqueId in selectedIds }.mapTo(mutableSetOf()) { it.name }
                 val disabled = patches.filterNot { it.uniqueId in selectedIds }.mapTo(mutableSetOf()) { it.name }
                 val namesInBundle = patches.mapTo(mutableSetOf()) { it.name }.ifEmpty { bundle.patchNames }
                 val scopedOptions = groupedOptions.filterKeys { it in namesInBundle }
+                // Preferences are shared across form factors of the same app, so preserve patches from other builds.
+                val otherBuildPatches = allPatches[index].mapTo(mutableSetOf()) { it.name } - namesInBundle
 
-                seenPatchesRepository.save(item.packageName, bundle.sourceName, namesInBundle)
+                seenPatchesRepository.save(item.packageName, bundle.sourceName, namesInBundle, keeping = otherBuildPatches)
                 preferencesRepository.save(
                     sourceName = bundle.sourceName,
                     packageName = item.packageName,
                     enabledPatchNames = enabled,
                     disabledPatchNames = disabled,
                     options = scopedOptions,
+                    keeping = otherBuildPatches,
                 )
             }
         } catch (e: CancellationException) {

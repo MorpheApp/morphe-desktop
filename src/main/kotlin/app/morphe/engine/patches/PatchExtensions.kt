@@ -8,6 +8,7 @@ package app.morphe.engine.patches
 import app.morphe.patcher.patch.FormFactor
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.SupportedAbi
+import app.morphe.patcher.patch.appliesTo
 
 data class CompatiblePackageDisplay(
     val packageName: String?,
@@ -75,4 +76,37 @@ fun Patch.compatibleVersionsForDisplay(
             versions = versions,
         )
     }
+}
+
+/**
+ * Maps patches applying to [packageName] (optionally narrowed to [formFactor]) to unique selection
+ * names matching the UI list so saved selections resolve back to the same patch.
+ */
+fun Collection<Patch>.uniqueNamesFor(packageName: String, formFactor: FormFactor? = null): Map<Patch, String> {
+    val relevant = filter { it.name != null && it.appliesTo(packageName, formFactor) }
+    return relevant.zip(
+        uniqueNames(relevant, { it.name!! }) { patch -> patch.compatibility.orEmpty().mapNotNull { it.packageName } }
+    ).toMap()
+}
+
+/**
+ * Returns disambiguated names for [items] in order, suffixing duplicates as `"Name (2)"`, etc.
+ * Uses [packageNames] (empty for universal patches) to decide which duplicate keeps the plain name.
+ */
+fun <T> uniqueNames(items: List<T>, name: (T) -> String, packageNames: (T) -> List<String>): List<String> {
+    val names = items.mapTo(mutableListOf(), name)
+    val duplicates = items.withIndex().groupBy { name(it.value) }.filterValues { it.size > 1 }
+    if (duplicates.isEmpty()) return names
+
+    val taken = names.toMutableSet()
+    duplicates.forEach { [duplicateName, group] ->
+        // Package-specific patches sort ahead of universal ones so they keep the plain name for saved selections.
+        group.sortedByDescending { packageNames(it.value).toSortedSet().joinToString() }.drop(1).forEach { (val index) ->
+            var occurrence = 1
+            var unique = duplicateName
+            while (!taken.add(unique)) unique = "$duplicateName (${++occurrence})"
+            names[index] = unique
+        }
+    }
+    return names
 }

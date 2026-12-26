@@ -32,7 +32,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.model.PatchMetadata
-import app.morphe.engine.model.lockState
 import app.morphe.gui.LocalNavController
 import app.morphe.gui.PatchSelectionParams
 import app.morphe.gui.PatchingScreenRoute
@@ -45,7 +44,6 @@ import app.morphe.gui.ui.screens.patches.components.selection.*
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.screenScrim
 import app.morphe.morphe_desktop.generated.resources.*
-import app.morphe.patcher.patch.InstallerType
 import java.awt.Toolkit
 import java.awt.datatransfer.StringSelection
 import kotlinx.coroutines.launch
@@ -62,7 +60,7 @@ fun PatchSelectionScreen(
         parametersOf(
             params.apkPath, params.apkName, params.patchesFilePath, params.packageName, params.apkArchitectures,
             effectiveList, params.patchSourceNames, params.initialSelectionByBundle, params.initialPatchOptions,
-            params.apkVersion, params.initialUseMount,
+            params.apkVersion, params.initialUseMount, params.batchEditPackageName != null,
         )
     }
 ) {
@@ -433,11 +431,10 @@ fun PatchSelectionScreenContent(
                                                 items = group.items,
                                                 key = { it.uniqueId }
                                             ) { patch ->
-                                                val installerType = if (uiState.isRootMode) InstallerType.MOUNT else InstallerType.STANDARD
                                                 PatchListItem(
                                                     patch = patch,
                                                     isSelected = selectedInBundle.contains(patch.uniqueId),
-                                                    lockState = patch.lockState(installerType),
+                                                    lockState = uiState.lockStateOf(patch),
                                                     isNew = patch.uniqueId in newInBundle,
                                                     onToggle = { viewModel.togglePatch(bundle.bundleId, patch.uniqueId) },
                                                     sourceName = null,

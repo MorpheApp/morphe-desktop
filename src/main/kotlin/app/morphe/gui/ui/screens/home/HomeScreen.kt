@@ -270,7 +270,9 @@ fun HomeScreenContent(
                             detailRecord = null
                             if (isSimple) {
                                 val config = viewModel.createSimpleRepatchConfig(record, apkPath, files.map { File(it) }, chosenSource)
-                                navController.navigateComplex(PatchingScreenRoute, config)
+                                // Fall back to manual patch selection if the source has no default patches to apply.
+                                if (config.enabledPatches.isEmpty()) launchPatch(record, apkPath, files, names)
+                                else navController.navigateComplex(PatchingScreenRoute, config)
                             } else {
                                 launchPatch(record, apkPath, files, names)
                             }
