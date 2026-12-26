@@ -32,7 +32,7 @@ class DownloadHelperRepositoryTest {
     }
 
     private fun registration(path: File, version: String = "1.0", name: String = "Example") =
-        """{"protocolVersion":1,"id":"com.example","name":"$name","version":"$version","launch":{"type":"executable","path":"$path"}}"""
+        """{"protocolVersion":1,"id":"com.example","name":"$name","version":"$version","launch":{"type":"executable","path":${HelperJson.encodeToString(path.path)}}}"""
 
     private fun register(json: String) = File(folder.apply { mkdirs() }, "com.example.json").writeText(json)
 
