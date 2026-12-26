@@ -10,6 +10,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.ProvideTextStyle
@@ -416,15 +417,9 @@ enum class ThemePreference {
 }
 
 @Composable
-fun MorpheTheme(
-    themePreference: ThemePreference = ThemePreference.SYSTEM,
-    themeStyle: ThemeStyle = ThemeStyle.MORPHE,
-    customAccentColorArgb: Int? = null,
-    useSharpCorners: Boolean = false,
-    useOutlines: Boolean = true,
-    content: @Composable () -> Unit
-) {
-    val baseColorScheme = when (themeStyle) {
+@ReadOnlyComposable
+fun baseColorScheme(themePreference: ThemePreference, themeStyle: ThemeStyle): ColorScheme =
+    when (themeStyle) {
         ThemeStyle.MONOCHROME -> when (themePreference) {
             ThemePreference.DARK -> MonochromeDarkColorScheme
             ThemePreference.AMOLED -> MonochromeAmoledColorScheme
@@ -442,6 +437,17 @@ fun MorpheTheme(
             }
         }
     }
+
+@Composable
+fun MorpheTheme(
+    themePreference: ThemePreference = ThemePreference.SYSTEM,
+    themeStyle: ThemeStyle = ThemeStyle.MORPHE,
+    customAccentColorArgb: Int? = null,
+    useSharpCorners: Boolean = false,
+    useOutlines: Boolean = true,
+    content: @Composable () -> Unit
+) {
+    val baseColorScheme = baseColorScheme(themePreference, themeStyle)
 
     val customPrimary = customAccentColorArgb?.let { Color(it) }
 

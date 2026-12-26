@@ -33,8 +33,10 @@ object X11UiScale {
     private const val PROPERTY_CHANGE_MASK = 1L shl 22
     private const val PROPERTY_NOTIFY = 28
 
+    val isX11: Boolean get() = Toolkit.getDefaultToolkit().javaClass.name == "sun.awt.X11.XToolkit"
+
     private val x11: X11? by lazy {
-        if (Toolkit.getDefaultToolkit().javaClass.name != "sun.awt.X11.XToolkit") return@lazy null
+        if (!isX11) return@lazy null
         try {
             Native.load("X11", X11::class.java)
         } catch (_: Throwable) {

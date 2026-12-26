@@ -218,6 +218,7 @@ val LocalAdbPreference = staticCompositionLocalOf<AdbPreferenceState> {
 fun app(
     initialSimplifiedMode: Boolean = true,
     onExitApplication: () -> Unit = {},
+    onReady: () -> Unit = {},
 ) {
     KoinApplication(koinConfiguration {
         logger(KoinLoggerAdapter)
@@ -226,6 +227,7 @@ fun app(
         appContent(
             initialSimplifiedMode = initialSimplifiedMode,
             onExitApplication = onExitApplication,
+            onReady = onReady,
         )
     }
 }
@@ -247,6 +249,7 @@ private object KoinLoggerAdapter : KoinLogger(KoinLevel.INFO) {
 private fun appContent(
     initialSimplifiedMode: Boolean,
     onExitApplication: () -> Unit,
+    onReady: () -> Unit,
 ) {
     val configRepository: ConfigRepository = koinInject()
     val engineConfigRepository: EngineConfigRepository = koinInject()
@@ -317,6 +320,7 @@ private fun appContent(
             if (isSimpleMode) ActiveMode.SIMPLE else ActiveMode.EXPERT
         )
         isLoading = false
+        onReady()
     }
 
     val customAccentColorState = remember { mutableStateOf<Int?>(null) }
