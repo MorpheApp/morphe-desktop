@@ -33,8 +33,13 @@ import app.morphe.gui.ui.theme.ThemeState
 import app.morphe.gui.ui.theme.ThemeStyle
 import app.morphe.gui.ui.theme.backgrounds.BackgroundType
 import app.morphe.gui.ui.theme.backgrounds.RandomBackgroundInterval
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+
+private val ACCENT_SAVE_DEBOUNCE = 400.milliseconds
 
 val LocalSettingsState = compositionLocalOf<SettingsStateHolder> {
     error("No LocalSettingsState provided")
@@ -76,6 +81,8 @@ class SettingsStateHolder(
 
     var updateChannelRefreshTick by mutableIntStateOf(0)
         private set
+
+    private var accentSaveJob: Job? = null
 
     val language: String get() = languageProvider()
     val themeState: ThemeState get() = themeStateProvider()
@@ -119,7 +126,12 @@ class SettingsStateHolder(
 
     fun setCustomAccentColor(argb: Int?) {
         customAccentColorState.value = argb
-        scope.launch { configRepository.setCustomAccentColorArgb(argb) }
+        // The color picker calls this on every drag tick, so only save once the color settles.
+        accentSaveJob?.cancel()
+        accentSaveJob = scope.launch {
+            delay(ACCENT_SAVE_DEBOUNCE)
+            configRepository.setCustomAccentColorArgb(argb)
+        }
     }
 
     fun setBackgroundType(type: BackgroundType) {
