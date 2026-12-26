@@ -1737,10 +1737,15 @@ class HomeViewModel(
                 .collect { refreshDeviceInfo() }
         }
 
-        // Load patches on startup and whenever mode changes.
+        loadPatchesAndSupportedApps()
+
+        // Only reload on mode switch when a source is pinned (Simple mode ignores version pins).
         viewModelScope.launch {
-            patchSourceManager.activeMode.collect {
-                loadPatchesAndSupportedApps()
+            patchSourceManager.activeMode.drop(1).collect {
+                val prefs = configRepository.getSourceVersionPrefs()
+                if (patchSourceManager.getEnabledSourcesSync().any { prefs[it.id]?.mode == FollowMode.PINNED }) {
+                    loadPatchesAndSupportedApps()
+                }
             }
         }
 
@@ -1759,6 +1764,8 @@ class HomeViewModel(
                 val carriedAppListFilter = _uiState.value.appListFilter
                 val carriedPinnedAppListFilter = _uiState.value.pinnedAppListFilter
                 val carriedGroupBySource = _uiState.value.groupBySource
+                val carriedSortMode = _uiState.value.sortMode
+                val carriedPreferredPatchSources = _uiState.value.preferredPatchSourceByPackage
                 val carriedSourceUpdateBanner = _uiState.value.sourceUpdateBanner
                 _uiState.value = HomeUiState(
                     isDefaultSource = isDefaultSource,
@@ -1768,6 +1775,8 @@ class HomeViewModel(
                     appListFilter = carriedAppListFilter,
                     pinnedAppListFilter = carriedPinnedAppListFilter,
                     groupBySource = carriedGroupBySource,
+                    sortMode = carriedSortMode,
+                    preferredPatchSourceByPackage = carriedPreferredPatchSources,
                     sourceUpdateBanner = carriedSourceUpdateBanner,
                 )
                 loadPatchesAndSupportedApps()

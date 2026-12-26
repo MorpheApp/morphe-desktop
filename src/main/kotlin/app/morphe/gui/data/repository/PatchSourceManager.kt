@@ -59,7 +59,6 @@ class PatchSourceManager(
         if (_activeMode.value != mode) {
             Logger.info("PatchSourceManager: active mode → $mode")
             _activeMode.value = mode
-            _sourceVersion.value++
         }
     }
 
