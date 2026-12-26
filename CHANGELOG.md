@@ -1,3 +1,22 @@
+# [2.9.0-dev.2](https://github.com/MorpheApp/morphe-desktop/compare/v2.9.0-dev.1...v2.9.0-dev.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* Don't reload patch sources when switching modes ([0bebad2](https://github.com/MorpheApp/morphe-desktop/commit/0bebad23fa58c84f451899b23e4c0ed5dd59879f))
+* Keep renamed patches on Repatch and tell same-named ones apart ([0d35b21](https://github.com/MorpheApp/morphe-desktop/commit/0d35b21f1def25fb31574b26b933f3ac84fe879b))
+* Prevent window flash and resize jump on startup ([15e5088](https://github.com/MorpheApp/morphe-desktop/commit/15e5088c497e3ab8aa1285892750b4b46ae73c1b))
+
+
+### Features
+
+* Add remote patch source blocklist ([3c086ad](https://github.com/MorpheApp/morphe-desktop/commit/3c086ad765a6bc57f22d8464b130cddf48182554))
+
+
+### Performance Improvements
+
+* Save accent color once after dragging, not on every tick ([2c41128](https://github.com/MorpheApp/morphe-desktop/commit/2c4112809f018b4558e8b851bad300420c7296b1))
+
 # [2.9.0-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.8.0...v2.9.0-dev.1) (2026-12-24)
 
 
