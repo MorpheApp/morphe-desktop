@@ -279,6 +279,12 @@ internal object PatchCommand : Callable<Int> {
     )
     private var unsigned: Boolean = false
 
+    @CommandLine.Option(
+        names = ["--keep-signature"],
+        description = ["Keep the original APK signature instead of signing with the Morphe keystore (for rooted devices with signature verification disabled)."],
+    )
+    private var keepSignature: Boolean = false
+
     private var keepArchitectures: Set<CpuArchitecture> = emptySet()
     @CommandLine.Option(
         names = ["--striplibs"],
@@ -468,6 +474,7 @@ internal object PatchCommand : Callable<Int> {
             exclusiveMode = exclusive,
             forceCompatibility = force,
             unsigned = unsigned || mount,
+            keepSignature = keepSignature,
             signerName = signer,
             keystoreDetails = resolvedKeystoreDetails,
             architecturesToKeep = effectiveArchitectures,
