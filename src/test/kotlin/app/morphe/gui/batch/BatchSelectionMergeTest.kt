@@ -108,7 +108,7 @@ class BatchSelectionMergeTest {
         )
         assertEquals(setOf(hideAds.uniqueId), mountSelection)
 
-        // Switching to STANDARD with enforceRequired=true re-adds REQUIRED GmsCore support.
+        // With enforceRequired=true, STANDARD re-adds REQUIRED GmsCore support.
         val standardRequiredSelection = applyLockStates(
             patches = allPatches,
             selectedIds = setOf(hideAds.uniqueId),
@@ -117,13 +117,126 @@ class BatchSelectionMergeTest {
         )
         assertEquals(setOf(gmsSupport.uniqueId, hideAds.uniqueId), standardRequiredSelection)
 
-        // With enforceRequired=false (Expert mode), an explicitly unchecked REQUIRED patch stays off.
-        val standardExpertSelection = applyLockStates(
+        // With enforceRequired=false, an explicitly unchecked REQUIRED patch stays off.
+        val standardOptionalSelection = applyLockStates(
             patches = allPatches,
             selectedIds = setOf(hideAds.uniqueId),
             installerType = InstallerType.STANDARD,
             enforceRequired = false,
         )
-        assertEquals(setOf(hideAds.uniqueId), standardExpertSelection)
+        assertEquals(setOf(hideAds.uniqueId), standardOptionalSelection)
+    }
+
+    private val microGAvailability = AvailabilityResolver { installerType, _ ->
+        if (installerType == InstallerType.MOUNT) PatchAvailability.UNAVAILABLE else PatchAvailability.REQUIRED
+    }
+
+    @Test
+    fun `recorded selection picks up a renamed patch`() {
+        val recorded = patch("GmsCore support", availability = microGAvailability)
+        val renamed = patch("MicroG support", availability = microGAvailability)
+        val hideAds = patch("Hide Ads")
+
+        val restored = selectionFromRecord(
+            patches = listOf(renamed, hideAds),
+            recordedIds = setOf(recorded.uniqueId, hideAds.uniqueId),
+            knownNames = setOf(recorded.name, hideAds.name),
+            installerType = InstallerType.STANDARD,
+        )
+
+        assertEquals(setOf(renamed.uniqueId, hideAds.uniqueId), restored)
+    }
+
+    @Test
+    fun `patch new since the record is left out if it does not fit the APK`() {
+        val hideAds = patch("Hide Ads")
+        val added = patch("Added")
+
+        val restored = selectionFromRecord(
+            patches = listOf(hideAds, added),
+            recordedIds = setOf(hideAds.uniqueId),
+            knownNames = setOf(hideAds.name),
+            installerType = InstallerType.STANDARD,
+            isCompatible = { it.name != added.name },
+        )
+
+        assertEquals(setOf(hideAds.uniqueId), restored)
+    }
+
+    @Test
+    fun `recorded selection keeps a patch whose description changed`() {
+        val recorded = patch("Ambient mode", default = false)
+        val edited = recorded.copy(description = "edited")
+
+        val restored = selectionFromRecord(
+            patches = listOf(edited),
+            recordedIds = setOf(recorded.uniqueId),
+            knownNames = setOf(recorded.name),
+            installerType = InstallerType.STANDARD,
+        )
+
+        assertEquals(setOf(edited.uniqueId), restored)
+    }
+
+    @Test
+    fun `recorded selection tells patches of the same name apart`() {
+        val recorded = patch("Spoof signature")
+        val universal = recorded.copy(description = "universal", isEnabled = false)
+
+        val restored = selectionFromRecord(
+            patches = listOf(recorded, universal),
+            recordedIds = setOf(recorded.uniqueId),
+            knownNames = setOf(recorded.name),
+            installerType = InstallerType.STANDARD,
+        )
+
+        assertEquals(setOf(recorded.uniqueId), restored)
+    }
+
+    @Test
+    fun `recorded selection leaves out a default patch that was turned off`() {
+        val hideAds = patch("Hide Ads")
+        val turnedOff = patch("Theme")
+
+        val restored = selectionFromRecord(
+            patches = listOf(hideAds, turnedOff),
+            recordedIds = setOf(hideAds.uniqueId),
+            knownNames = setOf(hideAds.name, turnedOff.name),
+            installerType = InstallerType.STANDARD,
+        )
+
+        assertEquals(setOf(hideAds.uniqueId), restored)
+    }
+
+    @Test
+    fun `source nothing was recorded for stays empty`() {
+        val restored = selectionFromRecord(
+            patches = listOf(patch("Hide Ads")),
+            recordedIds = emptySet(),
+            knownNames = emptySet(),
+            installerType = InstallerType.STANDARD,
+        )
+
+        assertEquals(emptySet(), restored)
+    }
+
+    @Test
+    fun `required patch is enforced only while one source is selected from`() {
+        val microG = patch("MicroG support", availability = microGAvailability)
+        val hideAds = patch("Hide Ads")
+        val other = patch("Other")
+        val patches = mapOf("a" to listOf(microG, hideAds), "b" to listOf(microG, other))
+
+        fun locked(a: Set<String>, b: Set<String>) =
+            applyLockStatesPerSource(patches, mapOf("a" to a, "b" to b), InstallerType.STANDARD)
+
+        assertEquals(
+            mapOf("a" to setOf(microG.uniqueId, hideAds.uniqueId), "b" to emptySet()),
+            locked(setOf(hideAds.uniqueId), emptySet()),
+        )
+        assertEquals(
+            mapOf("a" to setOf(hideAds.uniqueId), "b" to setOf(other.uniqueId)),
+            locked(setOf(hideAds.uniqueId), setOf(other.uniqueId)),
+        )
     }
 }

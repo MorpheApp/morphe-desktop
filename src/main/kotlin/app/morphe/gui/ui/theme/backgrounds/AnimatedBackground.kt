@@ -27,10 +27,14 @@ enum class BackgroundType {
     PARTICLES,
     LAVA,
     MATRIX,
-    NONE;
+    NONE,
+    RANDOM;
 
     companion object {
         val DEFAULT = CIRCLES
+
+        /** All types that can be picked when [RANDOM] is active (excludes [NONE] and [RANDOM] itself). */
+        val RANDOMIZABLE: List<BackgroundType> = entries.filter { it != NONE && it != RANDOM }
     }
 
     val displayName: String
@@ -49,6 +53,7 @@ enum class BackgroundType {
             LAVA -> MorpheIcons.WaterDrop
             MATRIX -> MorpheIcons.Code
             NONE -> MorpheIcons.VisibilityOff
+            RANDOM -> MorpheIcons.Shuffle
         }
 }
 
@@ -56,10 +61,12 @@ enum class BackgroundType {
 @Composable
 fun AnimatedBackground(
     type: BackgroundType = BackgroundType.CIRCLES,
+    resolvedType: BackgroundType? = null,
     enableParallax: Boolean = true,
     speedMultiplier: () -> Float = { 1f },
     patchingCompleted: () -> Boolean = { false }
 ) {
+    val effectiveType = if (type == BackgroundType.RANDOM) resolvedType ?: BackgroundType.DEFAULT else type
     val resolvedSpeed = speedMultiplier()
     val resolvedPatchingCompleted = patchingCompleted()
 
@@ -71,7 +78,7 @@ fun AnimatedBackground(
                 compositingStrategy = CompositingStrategy.Offscreen
             }
     ) {
-        when (type) {
+        when (effectiveType) {
             BackgroundType.CIRCLES -> CirclesBackground(
                 modifier = Modifier.fillMaxSize(),
                 enableParallax = enableParallax,
@@ -132,7 +139,7 @@ fun AnimatedBackground(
                 speedMultiplier = resolvedSpeed,
                 patchingCompleted = resolvedPatchingCompleted
             )
-            BackgroundType.NONE -> Unit
+            BackgroundType.NONE, BackgroundType.RANDOM -> Unit
         }
     }
 }

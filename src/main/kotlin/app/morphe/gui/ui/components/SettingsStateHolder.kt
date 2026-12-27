@@ -32,8 +32,14 @@ import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeState
 import app.morphe.gui.ui.theme.ThemeStyle
 import app.morphe.gui.ui.theme.backgrounds.BackgroundType
+import app.morphe.gui.ui.theme.backgrounds.RandomBackgroundInterval
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+
+private val ACCENT_SAVE_DEBOUNCE = 400.milliseconds
 
 val LocalSettingsState = compositionLocalOf<SettingsStateHolder> {
     error("No LocalSettingsState provided")
@@ -56,11 +62,14 @@ class SettingsStateHolder(
     private val outlinesState: MutableState<Boolean>,
     private val customAccentColorState: MutableState<Int?>,
     private val backgroundTypeState: MutableState<BackgroundType>,
+    private val randomBackgroundIntervalState: MutableState<RandomBackgroundInterval>,
+    private val resolvedRandomBackgroundProvider: () -> BackgroundType?,
     private val enableParallaxState: MutableState<Boolean>,
     private val downloadMissingAppIconsState: MutableState<Boolean>,
     private val motionPreferenceState: MutableState<MotionPreference>,
     private val notificationPreferencesState: MutableState<NotificationPreferences>,
     private val showMoreAppsCardState: MutableState<Boolean>,
+    private val showGreetingPhrasesState: MutableState<Boolean>,
 ) {
     var engineConfig by mutableStateOf(EngineConfig())
         internal set
@@ -73,6 +82,8 @@ class SettingsStateHolder(
     var updateChannelRefreshTick by mutableIntStateOf(0)
         private set
 
+    private var accentSaveJob: Job? = null
+
     val language: String get() = languageProvider()
     val themeState: ThemeState get() = themeStateProvider()
     val useExpertMode: Boolean get() = !simpleModeProvider()
@@ -81,11 +92,14 @@ class SettingsStateHolder(
     val outlines: Boolean get() = outlinesState.value
     val customAccentColorArgb: Int? get() = customAccentColorState.value
     val backgroundType: BackgroundType get() = backgroundTypeState.value
+    val randomBackgroundInterval: RandomBackgroundInterval get() = randomBackgroundIntervalState.value
+    val resolvedRandomBackground: BackgroundType? get() = resolvedRandomBackgroundProvider()
     val enableParallax: Boolean get() = enableParallaxState.value
     val downloadMissingAppIcons: Boolean get() = downloadMissingAppIconsState.value
     val motionPreference: MotionPreference get() = motionPreferenceState.value
     val notifications: NotificationPreferences get() = notificationPreferencesState.value
     val showMoreAppsCard: Boolean get() = showMoreAppsCardState.value
+    val showGreetingPhrases: Boolean get() = showGreetingPhrasesState.value
 
     fun setLanguage(code: String) {
         onLanguageChange(code)
@@ -112,12 +126,22 @@ class SettingsStateHolder(
 
     fun setCustomAccentColor(argb: Int?) {
         customAccentColorState.value = argb
-        scope.launch { configRepository.setCustomAccentColorArgb(argb) }
+        // The color picker calls this on every drag tick, so only save once the color settles.
+        accentSaveJob?.cancel()
+        accentSaveJob = scope.launch {
+            delay(ACCENT_SAVE_DEBOUNCE)
+            configRepository.setCustomAccentColorArgb(argb)
+        }
     }
 
     fun setBackgroundType(type: BackgroundType) {
         backgroundTypeState.value = type
         scope.launch { configRepository.setBackgroundType(type.name) }
+    }
+
+    fun setRandomBackgroundInterval(interval: RandomBackgroundInterval) {
+        randomBackgroundIntervalState.value = interval
+        scope.launch { configRepository.setRandomBackgroundInterval(interval) }
     }
 
     fun setEnableParallax(enabled: Boolean) {
@@ -166,6 +190,11 @@ class SettingsStateHolder(
         scope.launch { configRepository.setShowMoreAppsCard(enabled) }
     }
 
+    fun setShowGreetingPhrases(enabled: Boolean) {
+        showGreetingPhrasesState.value = enabled
+        scope.launch { configRepository.setShowGreetingPhrases(enabled) }
+    }
+
     fun resetAppearance() {
         setThemePreference(ThemePreference.SYSTEM)
         setThemeStyle(ThemeStyle.MORPHE)
@@ -173,9 +202,11 @@ class SettingsStateHolder(
         setSharpCorners(false)
         setOutlines(true)
         setBackgroundType(BackgroundType.CIRCLES)
+        setRandomBackgroundInterval(RandomBackgroundInterval.DEFAULT)
         setEnableParallax(true)
         setMotionPreference(MotionPreference.SYSTEM)
         setShowMoreAppsCard(true)
+        setShowGreetingPhrases(true)
     }
 
     fun setExpertMode(enabled: Boolean) {
@@ -278,11 +309,14 @@ fun rememberSettingsStateHolder(
     outlinesState: MutableState<Boolean>,
     customAccentColorState: MutableState<Int?>,
     backgroundTypeState: MutableState<BackgroundType>,
+    randomBackgroundIntervalState: MutableState<RandomBackgroundInterval>,
+    resolvedRandomBackgroundProvider: () -> BackgroundType?,
     enableParallaxState: MutableState<Boolean>,
     downloadMissingAppIconsState: MutableState<Boolean>,
     motionPreferenceState: MutableState<MotionPreference>,
     notificationPreferencesState: MutableState<NotificationPreferences>,
     showMoreAppsCardState: MutableState<Boolean>,
+    showGreetingPhrasesState: MutableState<Boolean>,
 ): SettingsStateHolder {
     val scope = rememberCoroutineScope()
     val currentLanguageState = rememberUpdatedState(languageProvider())
@@ -292,6 +326,7 @@ fun rememberSettingsStateHolder(
     val currentOnSimpleModeChange by rememberUpdatedState(onSimpleModeChange)
     val currentAdbEnabledState = rememberUpdatedState(adbEnabledProvider())
     val currentOnAdbEnabledChange by rememberUpdatedState(onAdbEnabledChange)
+    val currentResolvedRandomBackground = rememberUpdatedState(resolvedRandomBackgroundProvider())
 
     val holder = remember(
         configRepository,
@@ -314,11 +349,14 @@ fun rememberSettingsStateHolder(
             outlinesState = outlinesState,
             customAccentColorState = customAccentColorState,
             backgroundTypeState = backgroundTypeState,
+            randomBackgroundIntervalState = randomBackgroundIntervalState,
+            resolvedRandomBackgroundProvider = { currentResolvedRandomBackground.value },
             enableParallaxState = enableParallaxState,
             downloadMissingAppIconsState = downloadMissingAppIconsState,
             motionPreferenceState = motionPreferenceState,
             notificationPreferencesState = notificationPreferencesState,
             showMoreAppsCardState = showMoreAppsCardState,
+            showGreetingPhrasesState = showGreetingPhrasesState,
         )
     }
 

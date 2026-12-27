@@ -68,6 +68,7 @@
     <string name="app_info_arch_label">معماری</string>
     <string name="app_info_min_sdk_label">حداقل SDK</string>
     <string name="app_info_extensions_label">.apk  ·  .apkm  ·  .xapk  ·  .apks</string>
+    <string name="form_factor_phone">تلفن</string>
     <string name="form_factor_tv">تلویزیون</string>
     <string name="form_factor_automotive">خودرویی</string>
     <string name="patches_search_hint">جستجوی پچ‌ها…</string>
@@ -199,13 +200,11 @@
     <!-- Home Screen - SupportedAppListRow -->
     <string name="home_app_row_latest_experimental">جدیدترین نسخه آزمایشی</string>
     <string name="home_app_row_any">هر نسخه‌ای</string>
-    <string name="home_app_row_na">ناموجود</string>
     <string name="home_app_row_not_on_device">روی این دستگاه نیست</string>
     <string name="home_app_row_on_device">روی دستگاه</string>
     <string name="home_app_row_on_device_with_version">روی دستگاه · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">روی دستگاه · بدون امضای Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">روی دستگاه · v%1$s · بدون امضای Morphe</string>
-    <string name="home_app_row_patched_as">پچ‌شده به عنوان %1$s</string>
     <string name="home_app_row_update_available_badge">به‌روزرسانی موجود است</string>
     <string name="home_app_row_modified_badge">تغییریافته</string>
     <string name="home_app_row_apk_missing_badge">APK موجود نیست</string>
@@ -225,8 +224,57 @@
     <string name="home_sort_recently_patched">به‌تازگی پچ‌شده</string>
     <string name="home_sort_recently_patched_desc">ابتدا جدیدترین پچشدهها</string>
     <!-- Home Screen - YourAppsPane -->
-    <string name="home_filter_all_apps">همهٔ برنامه‌ها</string>
-    <string name="home_filter_your_apps">برنامههای شما</string>
+    <string name="home_filter_all">همه</string>
+    <string name="home_filter_updates">به‌روزرسانی‌ها</string>
+    <string name="home_filter_on_device">روی دستگاه</string>
+    <string name="home_group_by_source">بر اساس منبع</string>
+    <string name="home_group_other">دیگر</string>
+    <string name="home_card_recommended_version">پیشنهادی · %1$s</string>
+    <string name="home_card_any_version">هر نسخه ای</string>
+    <string name="home_card_patched_version">پچ‌شده · %1$s</string>
+    <string name="home_card_update_to_version">به‌روزرسانی موجود است · %1$s</string>
+    <string name="home_inspector_staged_apk">APK مرحله‌بندی شده</string>
+    <string name="home_inspector_last_patched">آخرین پچ</string>
+    <string name="home_inspector_open_folder">باز کردن پوشه خروجی</string>
+    <string name="home_inspector_full_options">گزینه‌های کامل…</string>
+    <string name="home_inspector_download_apk">دانلود APK سازگار</string>
+    <string name="home_inspector_stable_hint">برای بهترین پایداری توصیه می‌شود</string>
+    <string name="home_inspector_experimental_hint">ممکن است شامل تغییرات تست‌نشده باشد</string>
+    <string name="home_inspector_all_stable_versions">تمام نسخه‌های پایدار پشتیبانی‌شده</string>
+    <string name="home_inspector_all_experimental_versions">تمام نسخه‌های آزمایشی پشتیبانی‌شده</string>
+    <string name="home_inspector_mini_drop_hint">APK را دانلود کرده‌اید؟ آن را اینجا رها کنید یا برای مرور کلیک کنید</string>
+    <string name="home_inspector_updates_title">به‌روزرسانی‌های موجود (%1$d)</string>
+    <string name="home_inspector_idle_hint">برای بررسی نسخه‌ها، منابع &amp; لینک‌های دانلود، هر برنامه‌ای را انتخاب کنید</string>
+    <!-- Home Screen - Time-of-day greetings -->
+    <string name="home_greeting_1">می‌خواهید کدام برنامه را پچ کنید؟</string>
+    <string name="home_greeting_2">آماده‌اید برنامه‌ها را دوباره افسانه‌ای کنید؟</string>
+    <string name="home_greeting_3">محکم بنشینید، وقت پچ کردن است</string>
+    <string name="home_greeting_4">روزی دیگر، شاهکاری دیگر بدون تبلیغ</string>
+    <string name="home_greeting_5">دوست دارید تبلیغ ببینید؟ من که نه</string>
+    <string name="home_greeting_6">بیایید رفتار برنامه‌هایتان را درست کنیم</string>
+    <string name="home_greeting_7">پیش‌بینی امروز: ۱۰۰٪ احتمال پچ کردن</string>
+    <string name="home_greeting_8">آماده‌اید که معمولی را به عالی تبدیل کنید؟</string>
+    <string name="home_greeting_9">از امروز، نجات برنامه‌ها از دست خودشان</string>
+    <string name="home_greeting_10">با سوخت کافئین و پچ‌های خوب</string>
+    <string name="home_greeting_morning_1">بیدار شوید و پچ کنید</string>
+    <string name="home_greeting_morning_2">صبح بخیر! برنامه‌ها خودشان پچ نمی‌شوند</string>
+    <string name="home_greeting_afternoon_1">بعدازظهر کسل‌کننده است؟ چیزی را پچ کن</string>
+    <string name="home_greeting_afternoon_2">پچ‌کردن بعد از ناهار حال‌وهوای دیگری دارد</string>
+    <string name="home_greeting_afternoon_3">شیفت بعدازظهر: نسخهٔ پچ</string>
+    <string name="home_greeting_evening_1">عصر بخیر! پچ‌های عصر حال‌وهوای دیگری دارند</string>
+    <string name="home_greeting_evening_2">می‌خواهی روز را تمام کنی؟ اول یک برنامه را پچ کن</string>
+    <string name="home_greeting_evening_3">می‌خواهی از کار خارج شوی؟ اول چیزی را پچ کن</string>
+    <string name="home_greeting_late_night_1">هنوز بیداری؟ برنامه‌هایی که باید پچ شوند هم بیدارند</string>
+    <string name="home_greeting_late_night_2">جلسهٔ پچ نیمه‌شب؟ قابل احترام است</string>
+    <string name="home_greeting_late_night_3">حالت شب‌زنده‌داری: فعال شد</string>
+    <string name="home_greeting_super_late_1">اوج ساعت‌های پچ… ظاهراً</string>
+    <string name="home_greeting_super_late_2">خوابت نمی‌برد؟ چیزی را پچ کن</string>
+    <string name="home_greeting_super_late_3">حالا که این‌طور شد، بیدار بمان و پچ کن</string>
+    <string name="home_greeting_super_late_4">هم تو بیداری، هم سرورها</string>
+    <string name="home_greeting_super_late_5">شب‌زنده‌دار و کارآمد</string>
+    <string name="home_action_reinstall_to_device">نصب دوباره (ADB)</string>
+    <string name="home_drag_overlay_title">برای پچ کردن، APK(ها) را در هر جای صفحه رها کنید</string>
+    <string name="home_drag_overlay_subtitle">رها کردن ۱ فایل برای آماده‌سازی &amp; بررسی · رها کردن ۲ فایل یا بیشتر برای باز کردن Batch Patcher</string>
     <string name="home_filter_pin_tooltip">باز کردن صفحه اصلی در این زبانه</string>
     <string name="home_filter_pinned_tooltip">صفحه اصلی در این زبانه باز می‌شود</string>
     <string name="home_filter_pin_description">باز کردن صفحه اصلی در %1$s</string>
@@ -279,12 +327,13 @@
     <string name="home_detail_no_compatible_source">هیچ منبع سازگاری فعال نیست</string>
     <string name="home_detail_choose_source">انتخاب منبع پچ</string>
     <string name="home_advice_unsupported_by_patches">v%1$s دیگر توسط آخرین پچ‌ها پشتیبانی نمی‌شود</string>
-    <string name="home_date_today">امروز</string>
     <string name="home_date_yesterday">دیروز</string>
+    <string name="home_date_seconds_ago">%1$d ثانیه پیش</string>
+    <string name="home_date_minutes_ago">%1$d دقیقه پیش</string>
+    <string name="home_date_hours_ago">%1$d ساعت پیش</string>
     <string name="home_date_days_ago">%1$d روز پیش</string>
     <string name="home_your_apps_empty_title">هنوز برنامه‌ای پچ نشده است</string>
     <string name="home_your_apps_empty_subtitle">یک برنامه را پچ کنید تا اینجا نمایش داده شود</string>
-    <string name="home_your_apps_no_matches_subtitle">هیچ موردی با «%1$s» مطابقت ندارد</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">خطا</string>
     <string name="patches_title_select_bundle_version">انتخاب نسخهٔ باندل</string>
@@ -297,6 +346,7 @@
     <string name="patches_error_local_file_not_found">فایل پچ محلی یافت نشد: %1$s</string>
     <string name="patches_error_failed_to_load_releases">دریافت انتشارها ناموفق بود</string>
     <string name="patches_error_failed_to_download_patches">دانلود پچ‌ها ناموفق بود</string>
+    <string name="patches_error_failed_to_delete_patches">حذف %1$s ناموفق بود</string>
     <string name="patches_error_failed_to_export_options">صدور options ناموفق بود: %1$s</string>
     <!-- Patch Selection Screen -->
     <string name="patch_selection_error_title">خطا در بارگذاری پچ‌ها</string>
@@ -512,6 +562,12 @@
     <string name="batch_home_multiselect_deselect_all">لغو انتخاب همه</string>
     <string name="batch_home_multiselect_patch">پچ‌کردن موارد انتخاب‌شده (%1$d)</string>
     <string name="batch_home_multiselect_add">افزودن به صف (%1$d)</string>
+    <string name="batch_helper_waiting">در انتظار برنامهٔ کمکی دانلود</string>
+    <string name="batch_helper_downloading">در حال دانلود با برنامهٔ کمکی…</string>
+    <string name="batch_helper_downloading_percent">در حال دانلود با برنامهٔ کمکی · %1$s</string>
+    <string name="batch_helper_cancelled">در برنامهٔ کمکی لغو شد</string>
+    <string name="batch_helper_failed">برنامهٔ کمکی در دانلود APK شکست خورد</string>
+    <string name="batch_helper_wrong_file">کمک‌کننده یک APK غیرمنتظره بازگرداند و آن رد شد</string>
     <!-- Icon Studio -->
     <string name="icon_studio_title">استودیو آیکون</string>
     <string name="icon_studio_shape_circle">دایره</string>
@@ -592,7 +648,6 @@
     <string name="source_sheet_title">منابع پچ </string>
     <string name="source_sheet_reload_description">بارگذاری مجدد پچ‌ها</string>
     <string name="source_sheet_builtin">توکار</string>
-    <string name="source_sheet_status_resolving">در حال حل…</string>
     <string name="source_sheet_edit_description">ویرایش</string>
     <string name="source_sheet_ignored_mpp_title">الگوهای .mpp نادیده‌گرفته‌شده</string>
     <string name="source_sheet_ignored_mpp_hint">فقط بر منابع پوشه‌ای اثر می‌گذارد که جدیدترین فایل .mpp در یک پوشه را به‌طور خودکار بارگذاری می‌کنند. هنگام انتخاب آن جدیدترین بیلد، فایل‌هایی که نامشان با یک الگو در اینجا مطابقت دارد، نادیده گرفته می‌شوند. یک کلمه ساده با هر فایلی که حاوی آن باشد مطابقت دارد (مثلاً debug). برای globs از * استفاده کنید (مثلاً *-debug.mpp). فایل‌های *-sources.mpp و *-javadoc.mpp همیشه نادیده گرفته می‌شوند</string>
@@ -608,22 +663,24 @@
     <string name="source_card_refresh_description">بررسی مجدد %1$s</string>
     <string name="source_card_pull_request">درخواست تغییر (Pull request)</string>
     <string name="source_card_pinned">سنجاق شده</string>
-    <string name="source_card_pinned_tip">سنجاق شده در همه نسخه‌ها</string>
     <string name="source_card_cached">کش شده</string>
     <string name="source_card_cached_tip">امکان دسترسی به این منبع وجود نداشت. از نسخه دانلود شده استفاده می‌شود</string>
     <string name="source_card_patches">پچ‌ها</string>
-    <string name="source_card_browse_patches_tip">مرور پچ‌ها</string>
+    <string name="source_card_browse_patches_tip">مرور همهٔ پچ‌ها</string>
+    <string name="source_card_browse_versions_tip">مرور همهٔ نسخه‌ها</string>
+    <string name="source_card_browse_apps_tip">مرور همهٔ اپلیکیشن‌ها</string>
     <string name="source_card_size">اندازه</string>
     <string name="source_card_apps">برنامه‌ها</string>
     <string name="source_card_search_apps">جستجوی %1$d برنامه</string>
     <string name="source_card_channel">کانال</string>
-    <string name="source_card_updates">به‌روزرسانی‌ها</string>
-    <string name="source_card_updates_manual">دستی (جایگزینی فایل)</string>
-    <string name="source_card_loads_newest">جدیدترین .mpp در پوشه</string>
-    <string name="source_card_loads_pr">آخرین بیلد pull request</string>
-    <string name="source_card_loads_json">از مانیفست JSON</string>
+    <string name="source_card_updates_manual">برای به‌روزرسانی، فایل را به‌صورت دستی جایگزین کنید</string>
+    <string name="source_card_loads_newest">از جدیدترین فایل .mpp در این پوشه استفاده می‌کند</string>
+    <string name="source_card_loads_pr">به‌روزرسانی خودکار از آخرین بیلد PR</string>
+    <string name="source_card_loads_json">به‌روزرسانی از مانیفست JSON</string>
+    <string name="source_card_loads_channel">به‌روزرسانی‌های خودکار از کانال انتخاب‌شده</string>
     <string name="source_card_disabled">این منبع غیرفعال است. برای بارگذاری پچ‌ها آن را فعال کنید</string>
     <string name="source_card_disabled_tag">غیرفعال</string>
+    <string name="source_card_blocked_tag">مسدودشده</string>
     <string name="source_card_last_enabled">حداقل یک منبع باید فعال بماند</string>
     <string name="source_card_retry">تلاش دوباره</string>
     <string name="source_card_review_key">بررسی کلید امضا</string>
@@ -631,13 +688,12 @@
     <string name="source_card_signed">امضا شده</string>
     <string name="source_card_signed_tip">امضا شده توسط %1$s. برای کپی کردن کلید کلیک کنید</string>
     <string name="source_card_all_versions">همه نسخه‌ها</string>
+    <string name="source_card_open_repo">باز کردن مخزن</string>
     <string name="source_card_update_to">به‌روزرسانی به %1$s</string>
     <string name="source_card_show_in_folder">نمایش در پوشه</string>
     <string name="source_card_more_description">عملیات بیشتر</string>
-    <string name="source_card_browse_patches">مرور پچ‌ها</string>
     <string name="source_card_report_issue">گزارش مشکل</string>
     <string name="source_card_priority">اولوییت %1$d</string>
-    <string name="source_card_open_link">باز کردن %1$s در مرورگر</string>
     <string name="source_card_enable_description">فعال کردن %1$s</string>
     <string name="versions_search_hint">جست‌وجوی نسخه‌ها</string>
     <string name="versions_in_use">در حال استفاده</string>
@@ -662,7 +718,6 @@
     <string name="versions_universal_scope">هر برنامه‌ای</string>
     <string name="versions_new_app">برنامه جدید</string>
     <string name="versions_search_apps_and_patches">جستجوی برنامه‌ها و پچ‌ها</string>
-    <string name="versions_search_patches">جستجوی %1$d پچ</string>
     <string name="versions_patch_removed">حذف شده</string>
     <string name="versions_patch_off">به طور پیش‌فرض خاموش</string>
     <string name="versions_patch_off_tip">به طور پیش‌فرض غیرفعال است مگر اینکه به صورت دستی فعال شود</string>
@@ -671,6 +726,7 @@
     <string name="versions_version_new_tip">در %1$s پشتیبانی نمی‌شود (در حال استفاده)</string>
     <string name="versions_version_dropped_tip">در %1$s پشتیبانی می‌شود (در حال استفاده)، در این نسخه حذف شده است</string>
     <string name="versions_locked">برای مشاهده اپلیکیشن‌ها و پچ‌های این نسخه، آن را دانلود کنید</string>
+    <string name="versions_locked_use">برای استفاده از این نسخه، این باندل را دانلود کنید</string>
     <string name="versions_reading">در حال خواندن پچ‌ها…</string>
     <string name="versions_whats_new">چه خبر؟</string>
     <string name="versions_column_released">منتشر شده</string>
@@ -692,6 +748,8 @@
     <string name="sources_signing_key_trusted">کلید مورد اعتماد</string>
     <!-- Patch Source Dialogs -->
     <string name="patch_source_dialog_error_invalid_url">یک آدرس URL معتبر از GitHub، GitLab، Codeberg یا .json وارد کنید</string>
+    <string name="patch_source_dialog_error_blocked">این منبع پچ مسدود شده و نمی‌توان آن را اضافه کرد</string>
+    <string name="patch_source_dialog_error_blocked_with_reason">این منبع پچ مسدود شده است: %1$s</string>
     <string name="patch_source_dialog_edit_title">ویرایش منبع</string>
     <string name="patch_source_dialog_picker_select_folder">یک پوشه انتخاب کنید (جدیدترین فایل .mpp استفاده می‌شود)</string>
     <string name="patch_source_dialog_field_placeholder">یک لینک، یا مالک/مخزن را جای‌گذاری کنید</string>
@@ -714,6 +772,7 @@
     <string name="patch_source_dialog_priority_up">حرکت به بالا</string>
     <string name="patch_source_dialog_priority_down">حرکت به پایین</string>
     <string name="patch_source_dialog_move_to">انتقال به #%1$d، قبل از %2$s</string>
+    <string name="patch_source_dialog_move_after">انتقال به #%1$d، بعد از %2$s</string>
     <string name="patch_source_dialog_new_tag">جدید</string>
     <string name="patch_source_dialog_prerelease_warning">بیلد‌های Pre-release می‌توانند ناپایدار باشند یا باعث خرابی پچ شوند</string>
     <string name="patch_source_dialog_no_mpp">هیچ فایل .mpp پیدا نشد</string>
@@ -776,6 +835,7 @@
     <string name="home_update_success">به روزرسانی منابع کامل شد</string>
     <string name="home_update_success_subtitle">منابع شما به‌روز هستند</string>
     <string name="home_sources_failed_title">برخی منابع پچ در دسترس نیستند</string>
+    <string name="home_blocked_source_title">منبع پچ مسدودشده شناسایی شد</string>
     <string name="home_multi_source_hint_title">چند منبع پچ فعال شده‌اند</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">مجوزهای متن‌باز</string>
@@ -919,6 +979,7 @@
     <string name="settings_cache_desc_logs">فایل‌های لاگ برنامه و دامپ‌های logcat دستگاه</string>
     <string name="settings_cache_desc_app_icons">آیکون‌های APKها، دستگاه‌ها و پلی‌استور</string>
     <string name="settings_cache_desc_avatars">آواتارهای ذخیره‌شده مشارکت‌کنندگان و حامیان</string>
+    <string name="settings_cache_desc_downloaded_apks">APKهای اصلی دانلود شده توسط برنامه‌های کمک‌کننده</string>
     <string name="settings_preview_title">پیش‌نمایش زنده</string>
     <string name="settings_preview_subtitle">تغییرات فوراً اعمال می‌شوند</string>
     <string name="settings_preview_footnote">پیش‌نمایش مقیاس‌شده از صفحه اصلی بر اساس تم، رنگ تأکید، گوشه‌ها، خطوط دور، انیمیشن پس‌زمینه و کارت‌های برنامه</string>
@@ -986,6 +1047,8 @@
     <string name="settings_toggle_app_icons_desc">آیکون‌های Play Store را از publicmetadata.co.uk برای برنامه‌هایی که به صورت محلی یا روی دستگاه متصل یافت نمی‌شوند، دریافت می‌کند و برای ۳۰ روز ذخیره می‌کند. نام بسته برنامه را ارسال می‌کند. در صورت خاموش بودن، برنامه‌ها آیکون اولیه خود را نشان می‌دهند</string>
     <string name="settings_appearance_more_apps_card">کارت برنامه‌های بیشتر</string>
     <string name="settings_appearance_more_apps_card_description">یک کارت در زیر برنامه‌های شما که به وصله‌های جامعه منجر می‌شود</string>
+    <string name="settings_appearance_greeting_phrases">عبارت‌های خوشامدگویی</string>
+    <string name="settings_appearance_greeting_phrases_subtitle">یک پیام خوش‌آمدگویی را نمایش می‌دهد</string>
     <string name="settings_section_effects">افکت‌ها</string>
     <string name="settings_appearance_background_animation">انیمیشن پس‌زمینه</string>
     <string name="settings_appearance_background_animation_description">پشت صفحات برنامه پخش می‌شود</string>
@@ -999,6 +1062,15 @@
     <string name="settings_background_particles">ذرات</string>
     <string name="settings_background_lava">چراغ گدازشی</string>
     <string name="settings_background_matrix">ماتریس</string>
+    <string name="settings_background_random">تصادفی</string>
+    <string name="settings_background_random_active">در حال پخش %1$s</string>
+    <string name="settings_background_random_interval_title">تغییر پس‌زمینه</string>
+    <string name="settings_background_random_interval_launch">هنگام اجرا</string>
+    <string name="settings_background_random_interval_daily">روزانه</string>
+    <string name="settings_background_random_interval_3days">هر ۳ روز</string>
+    <string name="settings_background_random_interval_desc_launch">هر بار که Morphe باز می‌شود، یک پس‌زمینه متفاوت انتخاب می‌کند</string>
+    <string name="settings_background_random_interval_desc_daily">هر روز تقویم محلی یک بار تغییر می‌کند</string>
+    <string name="settings_background_random_interval_desc_3days">هر سه روز تقویم محلی یک بار تغییر می‌کند</string>
     <string name="settings_toggle_parallax_label">افکت پارالاکس</string>
     <string name="settings_toggle_parallax_desc">پس‌زمینه با حرکت ماوس جابه‌جا می‌شود</string>
     <!-- Settings - Advanced -->
@@ -1061,10 +1133,13 @@
     <string name="settings_cache_confirm_avatars_message">این کار تمام تصاویر کش‌شده از آواتارهای ریموت را حذف می‌کند</string>
     <string name="settings_cache_confirm_app_icons_title">پاک‌کردن کش آیکون‌های برنامه؟</string>
     <string name="settings_cache_confirm_app_icons_message">این کار تمام آیکون‌های برنامه، از جمله مواردی که از Play Store دانلود شده‌اند را حذف می‌کند. با نمایش مجدد برنامه‌ها، آن‌ها بازمی‌گردند</string>
+    <string name="settings_cache_category_downloaded_apks">APKهای دانلود شده</string>
+    <string name="settings_cache_confirm_downloaded_apks_title">APKهای دانلود شده حذف شوند؟</string>
+    <string name="settings_cache_confirm_downloaded_apks_message">این کار APKهای اصلی دانلود شده توسط برنامه‌های کمک‌کننده را حذف می‌کند. نسخه‌های اصلی نگه داشته شده و برنامه‌های پچ شده تحت تأثیر قرار نمی‌گیرند</string>
     <string name="settings_cache_category_cleared">%1$s پاک شد</string>
     <string name="settings_cache_category_clear_failed">پاک‌سازی %1$s ناموفق بود</string>
     <string name="settings_cache_confirm_title">پاک‌کردن کش؟</string>
-    <string name="settings_cache_confirm_message">این کار پچ‌های دانلود شده، لاگ‌ها، فایل‌های موقت، آیکون‌های برنامه و آواتارها را حذف می‌کند. پچ‌ها، آیکون‌ها و آواتارها در صورت نیاز دوباره دانلود می‌شوند</string>
+    <string name="settings_cache_confirm_message">این کار پچ‌های دانلود شده، APKهای دانلود شده، لاگ‌ها، فایل‌های موقت، آیکون‌های برنامه و آواتارها را حذف می‌کند. پچ‌ها، آیکون‌ها و آواتارها در صورت نیاز دوباره دانلود می‌شوند</string>
     <string name="settings_storage_open_app_data_button">باز کردن داده‌های برنامه</string>
     <string name="settings_storage_open_logs_button">باز کردن گزارش‌ها</string>
     <string name="settings_section_about">درباره</string>
@@ -1142,6 +1217,33 @@
     <string name="settings_access_token_account">ورود به %1$s به عنوان %2$s</string>
     <string name="settings_access_token_rejected">%1$s این توکن را رد کرد. ممکن است منقضی شده یا ابطال شده باشد</string>
     <string name="settings_access_token_unreachable">برای بررسی این توکن امکان برقراری ارتباط با %1$s وجود نداشت</string>
+    <!-- Settings - APK Download Helpers -->
+    <string name="settings_section_download_helpers">برنامه‌های کمکی دانلود APK</string>
+    <string name="settings_download_helpers_subtitle">برنامه‌های کمکی می‌توانند APKهای اصلی را برای شما دانلود کنند</string>
+    <string name="settings_download_helpers_apps_title">برنامه‌های کمکی</string>
+    <string name="settings_download_helpers_apps_desc">برنامه‌های کمک‌کننده در اولین اجرای خود ثبت می‌شوند. فقط از کمک‌کنندگان مورد اعتماد استفاده می‌شود و Morphe هر فایل را قبل از پچ کردن بررسی می‌کند</string>
+    <string name="settings_download_helpers_trusted_count">مورد اعتماد: %1$d از %2$d</string>
+    <string name="settings_download_helpers_rescan">اسکن مجدد</string>
+    <string name="settings_download_helpers_add">افزودن برنامه کمکی…</string>
+    <string name="settings_download_helpers_add_title">انتخاب برنامه کمک‌کننده</string>
+    <string name="settings_download_helpers_add_no_answer">فایل انتخاب شده به عنوان یک کمک‌کننده دانلود پاسخ نداد</string>
+    <string name="settings_download_helpers_add_invalid">فایل انتخاب شده متادیتای نامعتبر کمک‌کننده را برگرداند</string>
+    <string name="settings_download_helpers_add_not_saved">امکان ذخیره کمک‌کننده در پوشه کمک‌کننده‌ها وجود نداشت</string>
+    <string name="settings_download_helpers_empty_title">هنوز هیچ برنامه کمکی وجود ندارد</string>
+    <string name="settings_download_helpers_empty_desc">یک بار یک اپلیکیشن کمک‌کننده را اجرا کنید تا در اینجا ثبت شود، یا آن را به صورت دستی اضافه کنید. Morphe قبل از استفاده، از شما خواهد پرسید که آیا به آن اعتماد کنید یا خیر</string>
+    <string name="settings_download_helpers_untrust">عدم اعتماد</string>
+    <string name="settings_download_helpers_tag_trusted">قابل اعتماد</string>
+    <string name="settings_download_helpers_tag_not_trusted">غیرقابل اعتماد</string>
+    <string name="settings_download_helpers_tag_missing">مفقود</string>
+    <string name="settings_download_helpers_tag_updated">به‌روزرسانی شده از %1$s</string>
+    <string name="settings_download_helpers_untrusted_desc">تا زمانی که مورد اعتماد قرار نگیرد، استفاده نمی‌شود</string>
+    <string name="settings_download_helpers_missing_desc">فایل کمک‌کننده یافت نشد. دوباره آن را از مکان جدیدش اجرا کنید یا آن را فراموش کنید</string>
+    <string name="settings_download_helpers_open_right_away">باز کردن فوری کمک‌کننده</string>
+    <string name="settings_download_helpers_open_right_away_desc">وقتی تنها یک مورد مورد اعتماد باشد، منوی دانلود را رد کرده و مستقیماً کمک‌کننده مورد اعتماد را باز می‌کند</string>
+    <string name="settings_download_helpers_batch">دانلود خودکار APKها به صورت دسته‌ای</string>
+    <string name="settings_download_helpers_batch_desc">APKهای مفقود برای اپلیکیشن‌های در صف را با استفاده از اولین کمک‌کننده مورد اعتماد دانلود می‌کند</string>
+    <string name="settings_download_helpers_docs">در حال ساخت یک helper هستید؟</string>
+    <string name="settings_download_helpers_docs_desc">مستندات برای ساخت یک JAR یا کمکی قابل اجرا و سازگار با Morphe</string>
     <!-- App Info Dialog -->
     <string name="about_component">دسکتاپ</string>
     <string name="about_version_patcher">پچر نسخه %1$s</string>
@@ -1397,4 +1499,58 @@
     <string name="handoff_toast_deleted">%1$s حذف شد</string>
     <string name="handoff_toast_links_restored">مدیریت لینک پیش‌فرض بازیابی شد</string>
     <string name="handoff_toast_pick_one">حداقل یک دستگاه را انتخاب کنید</string>
+    <!-- APK Download Helpers -->
+    <string name="download_helper_get_with">دانلود با %1$s</string>
+    <string name="download_helper_get_with_desc">APK اصلی را دانلود کرده و به‌طور خودکار بارگذاری می‌کند</string>
+    <string name="download_helper_busy_desc">دانلود دیگری در حال انجام است</string>
+    <string name="download_helper_open_in_browser">باز کردن در مرورگر</string>
+    <string name="download_helper_open_in_browser_desc">صفحه دانلود را در مرورگر خود باز کنید</string>
+    <string name="download_helper_untrusted_note">%1$s پیدا شد اما هنوز مورد اعتماد نیست، بنابراین در اینجا ارائه نشده است</string>
+    <string name="download_helper_review">بررسی %1$s</string>
+    <string name="download_helper_trust_title">به این کمکی اعتماد کنید؟</string>
+    <string name="download_helper_trust_subtitle">یک کمکی جدید برای دانلود APK در این کامپیوتر پیدا شد</string>
+    <string name="download_helper_version">v%1$s</string>
+    <!-- Version and self-reported author of a download helper -->
+    <string name="download_helper_version_by">v%1$s · توسط %2$s</string>
+    <!-- Field label before the file path of the download helper -->
+    <string name="download_helper_trust_runs">فایل</string>
+    <string name="download_helper_trust_sends">به اشتراک گذاشته شده با کمکیار</string>
+    <string name="download_helper_trust_sends_app">برنامه و نسخه منتخب</string>
+    <string name="download_helper_trust_sends_folder">پوشه دانلود موقت</string>
+    <string name="download_helper_trust_never_sends">هرگز به اشتراک گذاشته نشده</string>
+    <string name="download_helper_trust_never_sends_keys">کلیدهای امضا و رمزهای عبور</string>
+    <string name="download_helper_trust_never_sends_settings">تنظیمات برنامه و برنامه‌های پچ شده</string>
+    <string name="download_helper_trust_warning">برنامه‌های کمکی مستقیماً روی کامپیوتر شما اجرا می‌شوند، بنابراین فقط به برنامه‌هایی که می‌شناسید اعتماد کنید. Morphe همچنان بسته و نسخه هر فایل بازگشتی را پیش از پچ کردن بررسی می‌کند</string>
+    <string name="download_helper_run_file_title">اجرای این فایل؟</string>
+    <string name="download_helper_run_file_subtitle">Morphe این فایل را یک بار برای خواندن متادیتای کمکی آن اجرا می‌کند</string>
+    <string name="download_helper_run_file_warning">این کار فایل را پیش از آنکه به آن اعتماد کنید، با دسترسی کامل به کامپیوترتان اجرا می‌کند. فقط فایل‌هایی را اجرا کنید که می‌شناسید. Morphe بعداً از شما می‌پرسد که آیا به آن اعتماد دارید یا خیر</string>
+    <string name="download_helper_run_file_confirm">اجرا</string>
+    <string name="download_helper_not_now">اکنون نه</string>
+    <string name="download_helper_getting_with">در حال دانلود با %1$s</string>
+    <string name="download_helper_failed_title">دانلود %1$s ناموفق بود</string>
+    <string name="download_helper_cancelled_title">لغو شده در %1$s</string>
+    <string name="download_helper_wrong_file_title">APK با %1$s %2$s مطابقت ندارد</string>
+    <!-- Field label above target ABI and device form factor, e.g. arm64-v8a · Phone -->
+    <string name="download_helper_for_label">هدف</string>
+    <string name="download_helper_step_started">شروع شد %1$s</string>
+    <string name="download_helper_step_downloading">در حال دانلود با %1$s</string>
+    <string name="download_helper_step_downloaded">دانلود شد</string>
+    <string name="download_helper_step_checking">در حال تأیید APK</string>
+    <string name="download_helper_step_cancelled">لغوشده</string>
+    <string name="download_helper_keep_using">در حین دانلود APK می‌توانید به استفاده از Morphe ادامه دهید</string>
+    <string name="download_helper_said">پیامی از %1$s</string>
+    <string name="download_helper_failed_no_reason">برنامهٔ کمکی بدون بازگرداندن نتیجه بسته شد</string>
+    <string name="download_helper_could_not_start">امکان شروع برنامهٔ کمکی وجود نداشت. بررسی کنید که فایل هنوز موجود است و می‌تواند روی این کامپیوتر اجرا شود</string>
+    <string name="download_helper_no_file">برنامهٔ کمکی هیچ فایل معتبر .apk، .apkm، .xapk یا .apks بازنگرداند</string>
+    <string name="download_helper_split_not_allowed">برنامهٔ کمکی یک آرشیو APK تقسیم‌شده بازگرداند، اما یک APK کامل مورد نیاز است</string>
+    <string name="download_helper_cancelled_body">دانلود در برنامهٔ کمکی پیش از به پایان رسیدن، لغو شد</string>
+    <string name="download_helper_checked_file">تأیید ناموفق بود</string>
+    <string name="download_helper_wrong_file_body">برنامهٔ کمکی به جای %2$s، مقدار %1$s را بازگرداند. فایل دور ریخته شد</string>
+    <string name="download_helper_not_saved_title">امکان ذخیره %1$s %2$s وجود نداشت</string>
+    <string name="download_helper_not_saved_body">APK دانلود شده ذخیره نشد. بررسی کنید که فضای خالی کافی در دیسک وجود داشته باشد</string>
+    <string name="download_helper_unreadable_file">APK بازگشتی توسط اپلیکیشن کمکی قابل خواندن نبود. فایل دور ریخته شد</string>
+    <string name="download_helper_try_version">%1$s را امتحان کنید</string>
+    <!-- Label before the badge naming which download helper provided the APK -->
+    <string name="download_helper_downloaded_by">دانلود شده توسط</string>
+    <string name="download_helper_other_version">درخواست شده %1$s · این نسخه نیز پشتیبانی می‌شود</string>
 </resources>

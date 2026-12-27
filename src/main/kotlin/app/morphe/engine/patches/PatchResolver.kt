@@ -14,12 +14,16 @@ import app.morphe.engine.util.normalizeVersion
 import app.morphe.patcher.patch.PatchBundleManifest
 import io.ktor.client.HttpClient
 import java.io.File
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** Resolves local and remote patch sources into on-disk `.mpp` files. */
 object PatchResolver {
+
+    private val cliBlocklistRepository: BlocklistRepository by lazy { BlocklistRepository(sharedHttpClient) }
 
     enum class Channel { STABLE, PRERELEASE, LOCAL, UNKNOWN }
 
@@ -184,9 +188,19 @@ object PatchResolver {
         patchFiles: Iterable<File>,
         prerelease: Boolean,
         httpClient: HttpClient = sharedHttpClient,
+        blocklistRepository: BlocklistRepository? = null,
     ): Set<File> = runBlocking {
-        patchFiles.map { entry ->
-            resolveSingleCliEntry(entry, prerelease, httpClient)
+        val entries = patchFiles.toList()
+        val blocklist = if (entries.any { !it.exists() }) {
+            (blocklistRepository ?: if (httpClient === sharedHttpClient) cliBlocklistRepository else BlocklistRepository(httpClient)).also { repo ->
+                repo.loadFromCache()
+                withTimeoutOrNull(5.seconds) { repo.refresh() }
+            }
+        } else {
+            null
+        }
+        entries.map { entry ->
+            resolveSingleCliEntry(entry, prerelease, httpClient, blocklist)
         }.toCollection(LinkedHashSet())
     }
 
@@ -194,6 +208,7 @@ object PatchResolver {
         entry: File,
         prerelease: Boolean,
         httpClient: HttpClient,
+        blocklist: BlocklistRepository?,
     ): File {
         if (entry.exists()) {
             if (entry.isDirectory) {
@@ -209,6 +224,21 @@ object PatchResolver {
         val rawInput = entry.invariantSeparatorsPath
         val parsed = RemotePatchSourceFactory.parse(rawInput)
             ?: throw IllegalArgumentException("Unrecognized patch source or missing file: $rawInput")
+
+        val isDefaultRepo = parsed.provider == PatchProvider.GITHUB &&
+            parsed.repoPath.equals(RemotePatchSourceFactory.DEFAULT_REPO_PATH, ignoreCase = true)
+        if (!isDefaultRepo) {
+            val blocked = blocklist?.entryForUrl(parsed.canonicalUrl)
+            if (blocked != null) {
+                val reason = blocked.reason?.trim()?.takeIf { it.isNotEmpty() }
+                val message = if (reason != null) {
+                    "Patch source '${parsed.repoPath}' is blocked: $reason"
+                } else {
+                    "Patch source '${parsed.repoPath}' is blocked"
+                }
+                throw IllegalArgumentException(message)
+            }
+        }
 
         val source = parsed.instantiate(httpClient)
         val repo = PatchRepository(source)

@@ -291,6 +291,8 @@ internal fun SystemSettings(
         }
     }
 
+    DownloadHelpersSection()
+
     SettingsSection(
         id = SettingsSectionId.NOTIFICATIONS,
         subtitle = stringResource(Res.string.settings_notifications_subtitle),

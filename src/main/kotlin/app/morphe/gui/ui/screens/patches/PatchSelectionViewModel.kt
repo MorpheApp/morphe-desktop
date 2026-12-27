@@ -29,6 +29,9 @@ import app.morphe.engine.patches.PatchResolver
 import app.morphe.engine.patches.SupportedAppCatalog
 import app.morphe.engine.util.Logger
 import app.morphe.gui.batch.BatchSelectionEditResult
+import app.morphe.gui.batch.applyLockStatesPerSource
+import app.morphe.gui.batch.bundleScopeOf
+import app.morphe.gui.batch.selectionFromRecord
 import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.model.PatchSourceType
 import app.morphe.gui.data.repository.SeenPatchesRepository
@@ -45,7 +48,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
 
@@ -85,6 +87,8 @@ class PatchSelectionViewModel(
     private val sourceIdsByName: Map<String, String> = emptyMap(),
     private val enabledSources: List<PatchSource> = emptyList(),
     initialUseMount: Boolean = false,
+    /** True when [initialSelectionByBundle] comes from the batch queue, where it was already brought up to date. */
+    private val isBatchEdit: Boolean = false,
 ) : ViewModel() {
 
     // Resolved primary patch file path (may differ if redownloaded).
@@ -202,8 +206,18 @@ class PatchSelectionViewModel(
                         anyBundleHasSaved = true
                         for ((bundleId, bundleName, patches) in bundles) {
                             val seed = initialSelectionByBundle[bundleName] ?: continue
-                            val validIds = patches.mapTo(mutableSetOf()) { it.uniqueId }
-                            savedByBundle[bundleId] = seed.intersect(validIds)
+                            val seen = if (isBatchEdit) null else seenPatchesRepository.get(packageName, bundleName)
+                            savedByBundle[bundleId] = selectionFromRecord(
+                                patches = patches,
+                                recordedIds = seed,
+                                knownNames = seen,
+                                installerType = _uiState.value.installerType,
+                                isCompatible = ::isPatchCompatible,
+                            )
+                            val fresh = patches.filter { seen != null && it.name !in seen }
+                            if (fresh.isNotEmpty()) {
+                                newByBundle[bundleId] = fresh.mapTo(mutableSetOf()) { it.uniqueId }
+                            }
                         }
                         initialOptions.putAll(initialPatchOptions)
                         Logger.info("Repatch: seeded selection for $packageName from record")
@@ -267,7 +281,7 @@ class PatchSelectionViewModel(
                         } else {
                             savedByBundle[bundle.bundleId] ?: defaultsByBundle[bundle.bundleId].orEmpty()
                         }
-                        bundle.bundleId to adjustSelectionForLockState(bundle, initial)
+                        bundle.bundleId to initial
                     }
 
                     if (anyBundleHasSaved) {
@@ -279,13 +293,12 @@ class PatchSelectionViewModel(
                         isLoading = false,
                         bundles = bundles,
                         filteredBundles = bundles,
-                        selectedByBundle = initialSelectedByBundle,
                         defaultsByBundle = defaultsByBundle,
                         savedSelectedByBundle = savedByBundle.ifEmpty { null },
                         hasSavedSelection = anyBundleHasSaved,
                         newPatchesByBundle = newByBundle,
                         patchOptionValues = initialOptions,
-                    )
+                    ).withSelection(initialSelectedByBundle)
                 },
                 onFailure = { e ->
                     _uiState.value = _uiState.value.copy(
@@ -403,64 +416,35 @@ class PatchSelectionViewModel(
     }
 
     fun toggleRootMode() {
-        val newRootMode = !_uiState.value.isRootMode
-        val installerType = if (newRootMode) InstallerType.MOUNT else InstallerType.STANDARD
-        val currentSelected = _uiState.value.selectedByBundle.toMutableMap()
-
-        for ((val bundleId, val patches) in _uiState.value.bundles) {
-            val selected = currentSelected[bundleId].orEmpty().toMutableSet()
-            for (patch in patches) {
-                when (patch.lockState(installerType)) {
-                    PatchLockState.LOCKED_OFF -> selected.remove(patch.uniqueId)
-                    PatchLockState.LOCKED_ON -> selected.add(patch.uniqueId)
-                    PatchLockState.NONE -> Unit
-                }
-            }
-            currentSelected[bundleId] = selected
-        }
-
-        _uiState.value = _uiState.value.copy(
-            isRootMode = newRootMode,
-            selectedByBundle = currentSelected,
-        )
+        val state = _uiState.value
+        _uiState.value = state.copy(isRootMode = !state.isRootMode).withSelection(state.selectedByBundle)
     }
 
     fun togglePatch(bundleId: String, patchId: String) {
         val bundle = _uiState.value.bundles.firstOrNull { it.bundleId == bundleId } ?: return
         val patch = bundle.patches.firstOrNull { it.uniqueId == patchId } ?: return
-        val installerType = if (_uiState.value.isRootMode) InstallerType.MOUNT else InstallerType.STANDARD
-        if (patch.lockState(installerType) == PatchLockState.LOCKED_OFF) return
+        val bundleSet = _uiState.value.selectedByBundle[bundleId].orEmpty()
+        when (_uiState.value.lockStateOf(patch)) {
+            PatchLockState.LOCKED_OFF -> return
+            PatchLockState.LOCKED_ON -> if (patchId in bundleSet) return
+            PatchLockState.NONE -> Unit
+        }
 
-        val current = _uiState.value.selectedByBundle
-        val bundleSet = current[bundleId].orEmpty()
-        val newSet = if (patchId in bundleSet) bundleSet - patchId else bundleSet + patchId
-        _uiState.value = _uiState.value.copy(
-            selectedByBundle = current + (bundleId to newSet),
-        )
+        replaceSelection(bundleId, if (patchId in bundleSet) bundleSet - patchId else bundleSet + patchId)
     }
 
     fun selectAllInBundle(bundleId: String) {
         val bundle = _uiState.value.bundles.firstOrNull { it.bundleId == bundleId } ?: return
-        val installerType = if (_uiState.value.isRootMode) InstallerType.MOUNT else InstallerType.STANDARD
-        val all = bundle.patches
-            .filter { it.lockState(installerType) != PatchLockState.LOCKED_OFF }
-            .map { it.uniqueId }
-            .toSet()
-        _uiState.value = _uiState.value.copy(
-            selectedByBundle = _uiState.value.selectedByBundle + (bundleId to all),
-        )
+        replaceSelection(bundleId, bundle.patches.mapTo(mutableSetOf()) { it.uniqueId })
     }
 
     fun deselectAllInBundle(bundleId: String) {
         val bundle = _uiState.value.bundles.firstOrNull { it.bundleId == bundleId } ?: return
-        val installerType = if (_uiState.value.isRootMode) InstallerType.MOUNT else InstallerType.STANDARD
-        val kept = bundle.patches
-            .filter { it.lockState(installerType) == PatchLockState.LOCKED_ON }
-            .map { it.uniqueId }
-            .toSet()
-        _uiState.value = _uiState.value.copy(
-            selectedByBundle = _uiState.value.selectedByBundle + (bundleId to kept),
-        )
+        val state = _uiState.value
+        val locked = bundle.patches
+            .filter { state.lockStateOf(it) == PatchLockState.LOCKED_ON }
+            .mapTo(mutableSetOf()) { it.uniqueId }
+        replaceSelection(bundleId, state.selectedByBundle[bundleId].orEmpty() intersect locked)
     }
 
     /** Resets bundle selection to default enabled patches. */
@@ -469,34 +453,18 @@ class PatchSelectionViewModel(
         val anyBundleHasCompatible = apkVersion.isNotBlank() && _uiState.value.bundles.any { compatiblePatchCount(it) > 0 }
         val defaults = _uiState.value.defaultsByBundle[bundleId]
             ?: computeBundleDefaults(bundle, anyBundleHasCompatible)
-        val adjusted = adjustSelectionForLockState(bundle, defaults)
-        _uiState.value = _uiState.value.copy(
-            selectedByBundle = _uiState.value.selectedByBundle + (bundleId to adjusted),
-        )
+        replaceSelection(bundleId, defaults)
     }
 
     /** Restores saved patch selection for this bundle. */
     fun applySavedDefaultsInBundle(bundleId: String) {
-        val bundle = _uiState.value.bundles.firstOrNull { it.bundleId == bundleId } ?: return
         val saved = _uiState.value.savedSelectedByBundle?.get(bundleId) ?: return
-        val adjusted = adjustSelectionForLockState(bundle, saved)
-        _uiState.value = _uiState.value.copy(
-            selectedByBundle = _uiState.value.selectedByBundle + (bundleId to adjusted),
-        )
+        replaceSelection(bundleId, saved)
     }
 
-    private fun adjustSelectionForLockState(
-        bundle: BundlePatches,
-        candidateIds: Set<String>,
-    ): Set<String> {
-        val installerType = if (_uiState.value.isRootMode) InstallerType.MOUNT else InstallerType.STANDARD
-        return bundle.patches.mapNotNull { patch ->
-            when (patch.lockState(installerType)) {
-                PatchLockState.LOCKED_OFF -> null
-                PatchLockState.LOCKED_ON -> patch.uniqueId
-                PatchLockState.NONE -> patch.uniqueId.takeIf { it in candidateIds }
-            }
-        }.toSet()
+    private fun replaceSelection(bundleId: String, patchIds: Set<String>) {
+        val state = _uiState.value
+        _uiState.value = state.withSelection(state.selectedByBundle + (bundleId to patchIds))
     }
 
     fun setSearchQuery(query: String) {
@@ -633,9 +601,12 @@ class PatchSelectionViewModel(
         }
     }
 
-    fun createPatchConfig(continueOnError: Boolean = false): PatchEngine.Config {
+    suspend fun createPatchConfig(continueOnError: Boolean = false): PatchEngine.Config {
         saveCurrentSelection()
-        (val bundles, val selectedByBundle, val stripLibsStatus, val isRootMode) = _uiState.value
+        // Snapshot UI state before suspending so the built config is internally consistent.
+        (val bundles, val selectedByBundle, val stripLibsStatus, val isRootMode, val patchOptionValues) = _uiState.value
+
+        val [selectedPatchNames, disabledPatchNames] = flattenSelection()
 
         // Name the output after the first bundle with selected patches, not the first enabled source.
         val namingPatchesFilePath = bundles
@@ -647,32 +618,31 @@ class PatchSelectionViewModel(
 
         val inputFile = File(apkPath)
         val outputBaseDir = defaultOutputDirectory?.let(::File)
-            ?: runBlocking { OriginalApkStore.shared.outputBaseFor(inputFile) }
-
-        // Flatten selections across bundles for patch engine execution.
-        val [selectedPatchNames, disabledPatchNames] = flattenSelection()
+            ?: OriginalApkStore.shared.outputBaseFor(inputFile)
 
         // Capture selection and source snapshots for history tracking.
         val selectionByBundle = bundles.associate { (val bundleId, val bundleName) ->
             bundleName to selectedByBundle[bundleId].orEmpty()
         }
-        val fullSourcesSnapshot = actualPatchesFilePaths.mapIndexed { i, path ->
-            val file = File(path)
-            val name = patchSourceNames.getOrNull(i)
-                ?.takeUnless { PatchSourceNaming.isRawOrCorruptedName(it) }
-                ?: PatchSourceNaming.resolveSourceName(file = file)
-            PatchedSourceSnapshot(
-                sourceId = sourceIdsByName[name] ?: name,
-                sourceName = name,
-                version = ApkOutputNaming.extractPatchesVersion(file.name) ?: "unknown",
-            )
+        val fullSourcesSnapshot = withContext(Dispatchers.IO) {
+            actualPatchesFilePaths.mapIndexed { i, path ->
+                val file = File(path)
+                val name = patchSourceNames.getOrNull(i)
+                    ?.takeUnless { PatchSourceNaming.isRawOrCorruptedName(it) }
+                    ?: PatchSourceNaming.resolveSourceName(file = file)
+                PatchedSourceSnapshot(
+                    sourceId = sourceIdsByName[name] ?: name,
+                    sourceName = name,
+                    version = ApkOutputNaming.extractPatchesVersion(file.name) ?: "unknown",
+                )
+            }
         }
 
         val activeSources = fullSourcesSnapshot.filter { snapshot ->
             selectionByBundle[snapshot.sourceName]?.isNotEmpty() == true
         }
 
-        val engineCfg = currentEngineConfig ?: runBlocking { engineConfigRepository.loadConfig() }
+        val engineCfg = currentEngineConfig ?: engineConfigRepository.loadConfig()
 
         return PatchEngine.Config(
             inputApk = inputFile,
@@ -680,9 +650,16 @@ class PatchSelectionViewModel(
             outputNameFormat = engineCfg.outputNameFormat(),
             namingPatchesFile = File(namingPatchesFilePath),
             patchFiles = actualPatchesFilePaths.map { File(it) },
+            bundleScopes = bundles.mapNotNull { (val bundleId, val patchesFilePath) ->
+                bundleScopeOf(
+                    bundleFile = File(patchesFilePath ?: return@mapNotNull null),
+                    selectedIds = selectedByBundle[bundleId].orEmpty(),
+                    allNames = (selectedPatchNames + disabledPatchNames).toSet(),
+                )
+            },
             enabledPatches = selectedPatchNames.toSet(),
             disabledPatches = disabledPatchNames.toSet(),
-            flatPatchOptions = _uiState.value.patchOptionValues,
+            flatPatchOptions = patchOptionValues,
             unsigned = isRootMode,
             mount = isRootMode,
             exclusiveMode = true,
@@ -1004,6 +981,21 @@ data class PatchSelectionUiState(
 ) {
     /** Total count of patches selected across all bundles. */
     val selectedCount: Int get() = selectedByBundle.values.sumOf { it.size }
+
+    val installerType: InstallerType get() = if (isRootMode) InstallerType.MOUNT else InstallerType.STANDARD
+
+    /** Lock state of [patch] under the rule of [applyLockStatesPerSource]. */
+    fun lockStateOf(patch: PatchMetadata): PatchLockState =
+        patch.lockState(installerType, enforceRequired = selectedByBundle.count { it.value.isNotEmpty() } <= 1)
+
+    /** This state with [selection], settled by the locks of every bundle as they depend on how many are in use. */
+    fun withSelection(selection: Map<String, Set<String>>): PatchSelectionUiState = copy(
+        selectedByBundle = applyLockStatesPerSource(
+            patchesBySource = bundles.associate { (val bundleId, val patches) -> bundleId to patches },
+            selectedBySource = selection,
+            installerType = installerType,
+        ),
+    )
 
     /** Total count of patches across all bundles. */
     val totalCount: Int get() = bundles.sumOf { it.patches.size }

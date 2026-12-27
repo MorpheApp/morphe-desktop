@@ -13,7 +13,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -21,7 +23,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import app.morphe.engine.SelfUpdater.AppInstallation
 import app.morphe.engine.UpdateInfo
 import app.morphe.gui.batch.BatchPhase
@@ -32,6 +35,7 @@ import app.morphe.gui.data.repository.AppUpdateState
 import app.morphe.gui.data.repository.updateInfoOrNull
 import app.morphe.gui.ui.components.MorpheBanner
 import app.morphe.gui.ui.components.MorpheBannerAction
+import app.morphe.gui.ui.components.MorpheBannerDefaults
 import app.morphe.gui.ui.components.MorpheBannerProgressRing
 import app.morphe.gui.ui.components.MorpheBannerRingIcon
 import app.morphe.gui.ui.components.MorpheBannerTone
@@ -63,6 +67,7 @@ internal fun HomeBanners(
     onDismissSourcesFailed: () -> Unit,
     modifier: Modifier = Modifier,
     hideUpdateBanner: Boolean = false,
+    blockedSourcesCount: Int = 0,
     onDismissSourceUpdate: () -> Unit = {},
     onShowChangelog: (() -> Unit)? = null,
     batchState: BatchRunState? = null,
@@ -96,15 +101,34 @@ internal fun HomeBanners(
     val showBatchPending = !showBatchRunning && !showBatchPlanning && !showBatchFinished && pendingQueueCount > 0
     val showBatchBanner = showBatchRunning || showBatchPlanning || showBatchFinished || showBatchPending
 
-    val anyVisible = showBatchBanner ||
+    val anyVisible = blockedSourcesCount > 0 ||
+        showBatchBanner ||
         uiState.sourceUpdateBanner.visible ||
         showUpdate ||
         uiState.showMultiSourceHint ||
         uiState.showSourcesFailedBanner
 
+    val borderColor = MaterialTheme.colorScheme.outlineVariant
     BannerSlot(visible = anyVisible, modifier = modifier) {
-        Column {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .drawBehind {
+                    drawLine(
+                        color = borderColor,
+                        start = Offset(0f, size.height),
+                        end = Offset(size.width, size.height),
+                        strokeWidth = 1f,
+                    )
+                },
+        ) {
             MorpheBanners {
+                BannerSlot(visible = blockedSourcesCount > 0) {
+                    BlockedSourcesBanner(
+                        count = blockedSourcesCount,
+                        onManageSources = onManageSources,
+                    )
+                }
                 BannerSlot(visible = showBatchBanner) {
                     when {
                         showBatchRunning -> {
@@ -245,7 +269,7 @@ internal fun HomeBanners(
                     )
                 }
             }
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(MorpheBannerDefaults.Spacing))
         }
     }
 }

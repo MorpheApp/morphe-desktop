@@ -6,6 +6,7 @@
 package app.morphe.engine.model
 
 import app.morphe.engine.options.PatchOption
+import app.morphe.engine.patches.uniqueNames
 import app.morphe.patcher.apk.ApkFormFactor
 import app.morphe.patcher.patch.ApkArchitecture
 import app.morphe.patcher.patch.AvailabilityResolver
@@ -20,6 +21,7 @@ import kotlinx.serialization.Transient
 /** Metadata for a single patch from a patch bundle. */
 @Serializable
 data class PatchMetadata(
+    /** Selection/storage key, disambiguated per app via [forBuildIn] when names collide. */
     val name: String,
     val description: String = "",
     val compatiblePackages: List<CompatiblePackage> = emptyList(),
@@ -27,6 +29,8 @@ data class PatchMetadata(
     val isEnabled: Boolean = true,
     val category: String? = null,
     @Transient val availabilityResolver: AvailabilityResolver? = null,
+    /** Original patch name as declared by the source, shown in the UI. */
+    val displayName: String = name,
 ) {
     /** True if the patch applies to any app rather than specific packages. */
     val isUniversal: Boolean
@@ -57,6 +61,10 @@ data class PatchMetadata(
     }
 }
 
+/** Extracts [PatchMetadata.name] from a [PatchMetadata.uniqueId]. */
+fun patchDisplayName(uniqueId: String): String =
+    uniqueId.substringBeforeLast('|').substringBeforeLast('|')
+
 /**
  * This patch for the build of [packageName] made for [formFactor]: its entries for the other builds
  * are cut, and null comes back when none is left, as the patch is then for another build only.
@@ -86,14 +94,25 @@ fun List<PatchMetadata>.splitsBuildsOf(packageName: String): Boolean = formFacto
 /**
  * The patches of each source for the build of [packageName] in [apk], see [forBuild]. Only a source
  * that splits the app is narrowed, see [splitsBuildsOf], and [apk] is read only when one does.
+ * Within a source, the patches of the app get names of their own, see [uniqueNames].
  */
 fun Collection<List<PatchMetadata>>.forBuildIn(packageName: String, apk: File): List<List<PatchMetadata>> {
-    val splitting = firstOrNull { it.splitsBuildsOf(packageName) } ?: return toList()
-    val formFactor = ApkFormFactor.narrowing(splitting.formFactorsOf(packageName), apk) ?: return toList()
+    val formFactor = firstOrNull { it.splitsBuildsOf(packageName) }
+        ?.let { ApkFormFactor.narrowing(it.formFactorsOf(packageName), apk) }
     return map { patches ->
-        if (!patches.splitsBuildsOf(packageName)) patches
+        val narrowed = if (formFactor == null || !patches.splitsBuildsOf(packageName)) patches
         else patches.mapNotNull { it.forBuild(packageName, formFactor) }
+        narrowed.withUniqueNames(packageName)
     }
+}
+
+private fun List<PatchMetadata>.withUniqueNames(packageName: String): List<PatchMetadata> {
+    fun isRelevant(patch: PatchMetadata) = patch.isUniversal || patch.compatiblePackages.any { it.name == packageName }
+    val relevant = filter(::isRelevant)
+    val names = uniqueNames(relevant, { it.name }) { patch -> patch.compatiblePackages.map { it.name } }
+    if (names == relevant.map { it.name }) return this
+    val nextName = names.iterator()
+    return map { if (isRelevant(it)) it.copy(name = nextName.next()) else it }
 }
 
 @Serializable

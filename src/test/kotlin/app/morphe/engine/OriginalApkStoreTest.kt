@@ -23,7 +23,8 @@ class OriginalApkStoreTest {
     private val storeDir = File(tmpDir, "original-apks")
     private val downloads = File(tmpDir, "Downloads").also { it.mkdirs() }
     private val patchedApps = PatchedAppStore(File(tmpDir, PatchedAppStore.FILE_NAME))
-    private val store = OriginalApkStore(storeDir, patchedApps)
+    private val helperDownloads = File(tmpDir, "downloaded-apks").also { it.mkdirs() }
+    private val store = OriginalApkStore(storeDir, patchedApps, helperDownloads)
 
     @AfterTest
     fun cleanup() {
@@ -147,6 +148,24 @@ class OriginalApkStoreTest {
         patchedApps.upsert(record(inputApk = apk("other.apk"), outputApk = File(downloads, "App/App-1.0.apk")))
 
         assertEquals(File(System.getProperty("user.home")), store.outputBaseFor(kept))
+    }
+
+    @Test
+    fun `output base for a helper download is never the folder clearing the cache deletes`() = runBlocking {
+        val downloaded = File(helperDownloads, OriginalApkStore.fileNameFor("com.app", "2.0", "apk")).apply { writeText("v2") }
+        val home = File(System.getProperty("user.home"))
+        assertEquals(home, store.outputBaseFor(downloaded))
+
+        patchedApps.upsert(record(inputApk = downloaded, outputApk = File(helperDownloads, "App/App-2.0.apk")))
+        assertEquals(home, store.outputBaseFor(downloaded))
+    }
+
+    @Test
+    fun `output base for a helper download is where an earlier version of the app was saved`() = runBlocking {
+        val downloaded = File(helperDownloads, OriginalApkStore.fileNameFor("com.app", "2.0", "apk")).apply { writeText("v2") }
+        patchedApps.upsert(record(inputApk = apk("other.apk"), outputApk = File(downloads, "App/App-1.0.apk")))
+
+        assertEquals(downloads.absoluteFile, store.outputBaseFor(downloaded))
     }
 
     @Test

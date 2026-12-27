@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.zIndex
 import app.morphe.engine.config.EngineConfigRepository
+import app.morphe.engine.patches.BlocklistRepository
 import app.morphe.engine.patches.PatchBundleSignerChangedException
 import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.model.PatchSourceType
@@ -87,7 +88,7 @@ fun SourcesPage(
     onRemove: (id: String) -> Unit,
     onChannelChange: (source: PatchSource, preRelease: Boolean) -> Unit,
     onFollowLatest: (PatchSource) -> Unit,
-    onOpenPatches: ((sourceId: String) -> Unit)? = null,
+    onOpenPatches: ((sourceId: String, showChangelogOnly: Boolean) -> Unit)? = null,
     onRefresh: () -> Unit = {},
     onRefreshSource: (id: String) -> Unit = {},
     onReorder: (orderedIds: List<String>) -> Unit = {},
@@ -103,6 +104,7 @@ fun SourcesPage(
     sourceSigningKeyFingerprints: Map<String, String> = emptyMap(),
     sourceSigningKeys: Map<String, String> = emptyMap(),
     sourceSignerChanged: Map<String, PatchBundleSignerChangedException> = emptyMap(),
+    blockedSources: Map<String, BlocklistRepository.BlockedEntry> = emptyMap(),
     onTrustSigningKey: (sourceId: String, newKey: String?) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier,
 ) {
@@ -124,7 +126,7 @@ fun SourcesPage(
         if (draggingId == null) workingOrder = sources.map { it.id }
     }
     val canReorder = enabled && sources.size > 1
-    val enabledCount = sources.count { it.enabled }
+    val enabledCount = sources.count { (val id, val isEnabled = enabled) -> isEnabled && id !in blockedSources }
     val ordered = workingOrder.mapNotNull { sourcesById[it] }
 
     var entranceShown by rememberSaveable { mutableStateOf(false) }
@@ -145,6 +147,7 @@ fun SourcesPage(
             ) {
                 PageHeader(
                     sources = sources,
+                    enabledCount = enabledCount,
                     totalPatches = totalPatches,
                     totalApps = totalApps,
                     isLoading = isLoading && reloadingSourceIds.isNotEmpty(),
@@ -184,6 +187,7 @@ fun SourcesPage(
                                 signingKeyFingerprint = sourceSigningKeyFingerprints[id],
                                 signingKey = sourceSigningKeys[id],
                                 signerChanged = sourceSignerChanged.containsKey(id),
+                                blockedInfo = blockedSources[id],
                                 isLoading = isLoading && source.enabled && id in reloadingSourceIds,
                                 isLastEnabled = enabledCount == 1,
                             )
@@ -193,7 +197,8 @@ fun SourcesPage(
                                 onChannelChange = { pre -> if (pre) confirmingPrerelease = source else onChannelChange(source, false) },
                                 onEdit = { editingSource = source },
                                 onRemove = if (source.deletable) ({ removingSource = source }) else null,
-                                onOpenPatches = onOpenPatches?.let { open -> { open(id) } },
+                                onOpenPatches = onOpenPatches?.let { open -> { open(id, false) } },
+                                onOpenVersions = onOpenPatches?.let { open -> { open(id, true) } },
                                 onOpenPullRequest = {
                                     val url = source.url
                                     if (url != null) {
@@ -400,6 +405,7 @@ fun SourcesPage(
 @Composable
 private fun PageHeader(
     sources: List<PatchSource>,
+    enabledCount: Int,
     totalPatches: Int,
     totalApps: Int,
     isLoading: Boolean,
@@ -442,7 +448,7 @@ private fun PageHeader(
         }
         val counts = stringResource(
             Res.string.sources_page_summary,
-            sources.count { it.enabled }, sources.size, totalPatches, totalApps,
+            enabledCount, sources.size, totalPatches, totalApps,
         )
         val hint = stringResource(Res.string.sources_page_priority_hint)
         Text(

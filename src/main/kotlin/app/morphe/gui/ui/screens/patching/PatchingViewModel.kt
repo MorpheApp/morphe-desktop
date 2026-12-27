@@ -214,9 +214,12 @@ class PatchingViewModel(
 
     private var allConfiguredSources: List<PatchSource> = emptyList()
     private val initialSnapshot = config.historyMetadata?.sourcesSnapshot
-    private val fallbackSourceName = config.patchFiles.firstOrNull()?.let {
-        PatchSourceNaming.resolveSourceName(file = it)
-    } ?: PatchSourceNaming.FALLBACK_DEFAULT_NAME
+    // Lazy to avoid reading the patch file when initialSnapshot already provides the name.
+    private val fallbackSourceName by lazy {
+        config.patchFiles.firstOrNull()?.let {
+            PatchSourceNaming.resolveSourceName(file = it)
+        } ?: PatchSourceNaming.FALLBACK_DEFAULT_NAME
+    }
     private val initialSourceName = when {
         initialSnapshot.isNullOrEmpty() -> fallbackSourceName
         initialSnapshot.size == 1 -> PatchSourceNaming.sanitize(initialSnapshot.first().sourceName)

@@ -409,7 +409,7 @@ inline fun SettingsGroup(
     builder: @Composable SettingsGroupBuilder.() -> Unit,
 ) {
     val scope = SettingsGroupBuilder()
-    scope.builder()
+    builder(scope)
     SettingsGroupContent(entries = scope.entries, modifier = modifier)
 }
 

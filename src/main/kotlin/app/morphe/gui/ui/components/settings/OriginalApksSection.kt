@@ -20,7 +20,6 @@ import app.morphe.engine.util.Logger
 import app.morphe.engine.util.formatFileSize
 import app.morphe.gui.ui.components.*
 import app.morphe.gui.ui.icons.MorpheIcons
-import app.morphe.gui.ui.theme.MorpheColors
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.util.currentLocale
 import app.morphe.morphe_desktop.generated.resources.*
@@ -77,7 +76,7 @@ internal fun OriginalApksSection(enabled: Boolean) {
                 },
                 style = MorpheTheme.typography.bodySmall,
                 color = when (clearSucceeded) {
-                    true -> MorpheColors.Teal
+                    true -> MorpheTheme.colors.success
                     false -> MaterialTheme.colorScheme.error
                     null -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha)
                 },

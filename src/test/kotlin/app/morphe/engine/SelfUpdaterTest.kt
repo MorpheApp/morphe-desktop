@@ -192,8 +192,10 @@ class SelfUpdaterTest {
         val javaEx = assertFailsWith<SelfUpdater.IncompatibleJavaVersionException> {
             SelfUpdater.verifyUpdateJar(futureJavaJar, "2.5.0", setOf(fp), currentJavaFeature = 21)
         }
-        assertEquals(26, javaEx.requiredJavaVersion)
-        assertEquals(21, javaEx.currentJavaVersion)
+        assertEquals(
+            "Update v2.5.0 requires Java 26 or newer (currently running Java 21)",
+            javaEx.message,
+        )
         assertFalse(futureJavaJar.exists())
 
         val wrongVersionJar = tempDir.resolve("wrong-version.jar").toFile()

@@ -33,7 +33,6 @@ import app.morphe.gui.ui.components.MorpheButtonVariant
 import app.morphe.gui.ui.components.SlimPasswordField
 import app.morphe.gui.ui.components.SlimTextField
 import app.morphe.gui.ui.icons.MorpheIcons
-import app.morphe.gui.ui.theme.MorpheColors
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.MorpheFilePicker
@@ -293,7 +292,7 @@ internal fun SigningSection(
                 variant = MorpheButtonVariant.OUTLINED,
                 size = MorpheButtonSize.DEFAULT,
                 borderColor = when {
-                    verifySuccess -> MorpheColors.Teal.copy(alpha = 0.4f)
+                    verifySuccess -> MorpheTheme.colors.success.copy(alpha = 0.4f)
                     verifyResult != null -> MorpheTheme.colors.warning.copy(alpha = 0.4f)
                     else -> borderColor
                 },
@@ -318,7 +317,7 @@ internal fun SigningSection(
                 Text(
                     text = it,
                     style = MorpheTheme.typography.labelSmall,
-                    color = if (verifySuccess) MorpheColors.Teal else MorpheTheme.colors.warning,
+                    color = if (verifySuccess) MorpheTheme.colors.success else MorpheTheme.colors.warning,
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.Center
                 )
@@ -389,9 +388,9 @@ internal fun SigningSection(
                 variant = MorpheButtonVariant.OUTLINED,
                 size = MorpheButtonSize.DEFAULT,
                 borderColor = if (generateSuccess)
-                    MorpheColors.Teal.copy(alpha = 0.4f)
+                    MorpheTheme.colors.success.copy(alpha = 0.4f)
                 else MorpheTheme.colors.primary.copy(alpha = 0.3f),
-                contentColor = if (generateSuccess) MorpheColors.Teal else MorpheTheme.colors.primary,
+                contentColor = if (generateSuccess) MorpheTheme.colors.success else MorpheTheme.colors.primary,
             ) {
                 if (isGenerating) {
                     LoadingIndicator(
@@ -403,7 +402,7 @@ internal fun SigningSection(
                         imageVector = MorpheIcons.Add,
                         contentDescription = null,
                         modifier = Modifier.size(12.dp),
-                        tint = if (generateSuccess) MorpheColors.Teal else MorpheTheme.colors.primary
+                        tint = if (generateSuccess) MorpheTheme.colors.success else MorpheTheme.colors.primary
                     )
                 }
                 Text(

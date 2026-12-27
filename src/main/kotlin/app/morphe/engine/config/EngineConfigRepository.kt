@@ -54,8 +54,7 @@ open class EngineConfigRepository(
                 return@withContext default
             }
             try {
-                val element = json.parseToJsonElement(configFile.readText())
-                val config = json.decodeFromJsonElement<EngineConfig>(element)
+                val config = json.decodeFromJsonElement<EngineConfig>(readConfigJson(configFile, json))
                 cachedConfig = config
                 _configFlow.value = config
                 config
@@ -73,7 +72,7 @@ open class EngineConfigRepository(
         mutex.withLock {
             val current = cachedConfig ?: if (configFile.exists()) {
                 runCatching {
-                    json.decodeFromJsonElement<EngineConfig>(json.parseToJsonElement(configFile.readText()))
+                    json.decodeFromJsonElement<EngineConfig>(readConfigJson(configFile, json))
                 }.getOrDefault(EngineConfig())
             } else EngineConfig()
 
@@ -170,6 +169,14 @@ open class EngineConfigRepository(
 /** GUI and engine settings share one file, so all their read-merge-writes go through this one lock. */
 private val configFileLock = Any()
 
+/** Cached last read/saved config JSON so GUI and engine repos share one parse (guarded by [configFileLock]). */
+private var lastConfigJson: Pair<File, JsonObject>? = null
+
+internal fun readConfigJson(configFile: File, json: Json): JsonObject = synchronized(configFileLock) {
+    lastConfigJson?.takeIf { [file, _] -> file == configFile }?.second
+        ?: json.parseToJsonElement(configFile.readText()).jsonObject.also { lastConfigJson = configFile to it }
+}
+
 internal fun mergeAndSaveJsonObject(
     configFile: File,
     json: Json,
@@ -182,7 +189,8 @@ internal fun mergeAndSaveJsonObject(
 
         val mergedMap = existingObj.toMutableMap()
         newEntries.forEach { [k, v] -> mergedMap[k] = v }
-        val mergedJson = json.encodeToString(JsonObject.serializer(), JsonObject(mergedMap))
+        val merged = JsonObject(mergedMap)
+        val mergedJson = json.encodeToString(JsonObject.serializer(), merged)
 
         configFile.parentFile?.mkdirs()
         // Write to a temporary file before moving so readers never see a half-written file.
@@ -195,5 +203,6 @@ internal fun mergeAndSaveJsonObject(
             tmp.delete()
             configFile.writeText(mergedJson)
         }
+        lastConfigJson = configFile to merged
     }
 }

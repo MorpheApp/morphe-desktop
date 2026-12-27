@@ -68,6 +68,7 @@
     <string name="app_info_arch_label">Архітектура</string>
     <string name="app_info_min_sdk_label">Мін. SDK</string>
     <string name="app_info_extensions_label">.apk  ·  .apkm  ·  .xapk  ·  .apks</string>
+    <string name="form_factor_phone">Телефон</string>
     <string name="form_factor_tv">ТВ</string>
     <string name="form_factor_automotive">Автомобільний</string>
     <string name="patches_search_hint">Пошук патчів…</string>
@@ -199,13 +200,11 @@
     <!-- Home Screen - SupportedAppListRow -->
     <string name="home_app_row_latest_experimental">Остання експериментальна</string>
     <string name="home_app_row_any">Будь-яка</string>
-    <string name="home_app_row_na">Н/Д</string>
     <string name="home_app_row_not_on_device">Не на цьому пристрої</string>
     <string name="home_app_row_on_device">На пристрої</string>
     <string name="home_app_row_on_device_with_version">На пристрої · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">На пристрої · не підписано Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">На пристрої · v%1$s · не підписано Morphe</string>
-    <string name="home_app_row_patched_as">Пропатчено як %1$s</string>
     <string name="home_app_row_update_available_badge">Доступне оновлення</string>
     <string name="home_app_row_modified_badge">Змінено</string>
     <string name="home_app_row_apk_missing_badge">APK відсутній</string>
@@ -225,8 +224,57 @@
     <string name="home_sort_recently_patched">Нещодавно пропатчено</string>
     <string name="home_sort_recently_patched_desc">Спершу нещодавно пропатчені</string>
     <!-- Home Screen - YourAppsPane -->
-    <string name="home_filter_all_apps">Усі застосунки</string>
-    <string name="home_filter_your_apps">Ваші застосунки</string>
+    <string name="home_filter_all">Усі</string>
+    <string name="home_filter_updates">Оновлення</string>
+    <string name="home_filter_on_device">На пристрої</string>
+    <string name="home_group_by_source">За джерелом</string>
+    <string name="home_group_other">Інше</string>
+    <string name="home_card_recommended_version">Рекомендовано · %1$s</string>
+    <string name="home_card_any_version">Будь-яка версія</string>
+    <string name="home_card_patched_version">Пропатчено · %1$s</string>
+    <string name="home_card_update_to_version">Доступне оновлення · %1$s</string>
+    <string name="home_inspector_staged_apk">Підготовлений файл APK</string>
+    <string name="home_inspector_last_patched">Востаннє пропатчено</string>
+    <string name="home_inspector_open_folder">Відкрити вихідну теку</string>
+    <string name="home_inspector_full_options">Повні параметри…</string>
+    <string name="home_inspector_download_apk">Завантажити сумісний файл APK</string>
+    <string name="home_inspector_stable_hint">Рекомендовано для найкращої стабільності</string>
+    <string name="home_inspector_experimental_hint">Може містити непротестовані зміни</string>
+    <string name="home_inspector_all_stable_versions">Усі підтримувані стабільні версії</string>
+    <string name="home_inspector_all_experimental_versions">Усі підтримувані експериментальні версії</string>
+    <string name="home_inspector_mini_drop_hint">Завантажили файл APK? Перетягніть його сюди або натисніть, щоб вибрати файл</string>
+    <string name="home_inspector_updates_title">Доступні оновлення (%1$d)</string>
+    <string name="home_inspector_idle_hint">Виберіть будь-який застосунок, щоб перевірити версії, джерела та посилання для завантаження</string>
+    <!-- Home Screen - Time-of-day greetings -->
+    <string name="home_greeting_1">Який застосунок ви хочете пропатчити?</string>
+    <string name="home_greeting_2">Готові зробити застосунки знову легендарними?</string>
+    <string name="home_greeting_3">Пристебніть ремені, час патчити!</string>
+    <string name="home_greeting_4">Ще один день - ще один шедевр без реклами</string>
+    <string name="home_greeting_5">Бажаєте дивитися рекламу? Я теж ні</string>
+    <string name="home_greeting_6">Зробимо ваші застосунки слухняними</string>
+    <string name="home_greeting_7">Прогноз на сьогодні: патчинг з імовірністю 100%</string>
+    <string name="home_greeting_8">Готові перетворити посереднє на неймовірне?</string>
+    <string name="home_greeting_9">Рятуємо застосунки від них самих, починаючи від сьогодні</string>
+    <string name="home_greeting_10">Працює на каві та хороших патчах</string>
+    <string name="home_greeting_morning_1">Вставайте й патчте</string>
+    <string name="home_greeting_morning_2">Доброго ранку! Застосунки самі себе не пропатчать</string>
+    <string name="home_greeting_afternoon_1">Денний спад? Пропатчіть щось</string>
+    <string name="home_greeting_afternoon_2">Патчинг після обіду відчувається інакше</string>
+    <string name="home_greeting_afternoon_3">Денна зміна: видання патчингу</string>
+    <string name="home_greeting_evening_1">Добрий вечір! Вечірній патчинг відчувається інакше</string>
+    <string name="home_greeting_evening_2">Відпочиваєте? Спочатку пропатчіть застосунок</string>
+    <string name="home_greeting_evening_3">Завершуєте день? Спочатку пропатчіть щось</string>
+    <string name="home_greeting_late_night_1">Ще не спите? Застосунки, що потребують патчингу, теж</string>
+    <string name="home_greeting_late_night_2">Нічна сесія патчингу? Повага</string>
+    <string name="home_greeting_late_night_3">Режим нічної сови: активовано</string>
+    <string name="home_greeting_super_late_1">Пікові години патчингу… нібито</string>
+    <string name="home_greeting_super_late_2">Не спиться? Пропатчіть щось</string>
+    <string name="home_greeting_super_late_3">На цьому етапі просто не лягайте спати та патчіть</string>
+    <string name="home_greeting_super_late_4">Ви та сервери не спите</string>
+    <string name="home_greeting_super_late_5">Нічний та продуктивний</string>
+    <string name="home_action_reinstall_to_device">Перевстановити (ADB)</string>
+    <string name="home_drag_overlay_title">Перетягніть файли APK будь-куди, щоб пропатчити</string>
+    <string name="home_drag_overlay_subtitle">Перетягніть 1 файл для підготовки та перевірки · Перетягніть 2+ файли, щоб відкрити пакетний патчер</string>
     <string name="home_filter_pin_tooltip">Відкрити Головну на цій вкладці</string>
     <string name="home_filter_pinned_tooltip">Головна відкривається на цій вкладці</string>
     <string name="home_filter_pin_description">Відкрити Головну на %1$s</string>
@@ -279,12 +327,13 @@
     <string name="home_detail_no_compatible_source">Немає увімкненого сумісного джерела</string>
     <string name="home_detail_choose_source">Виберіть джерело патчів</string>
     <string name="home_advice_unsupported_by_patches">v%1$s більше не підтримується останніми патчами</string>
-    <string name="home_date_today">сьогодні</string>
     <string name="home_date_yesterday">вчора</string>
+    <string name="home_date_seconds_ago">%1$d с тому</string>
+    <string name="home_date_minutes_ago">%1$d хв тому</string>
+    <string name="home_date_hours_ago">%1$d год тому</string>
     <string name="home_date_days_ago">%1$d дн. тому</string>
     <string name="home_your_apps_empty_title">Поки немає пропатчених застосунків</string>
     <string name="home_your_apps_empty_subtitle">Застосуйте патч до застосунку, і він з'явиться тут</string>
-    <string name="home_your_apps_no_matches_subtitle">Нічого не відповідає "%1$s"</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Помилка</string>
     <string name="patches_title_select_bundle_version">Виберіть версію пакета</string>
@@ -297,6 +346,7 @@
     <string name="patches_error_local_file_not_found">Локальний файл патча не знайдено: %1$s</string>
     <string name="patches_error_failed_to_load_releases">Не вдалося завантажити релізи</string>
     <string name="patches_error_failed_to_download_patches">Не вдалося завантажити патчі</string>
+    <string name="patches_error_failed_to_delete_patches">Не вдалося видалити %1$s</string>
     <string name="patches_error_failed_to_export_options">Не вдалося експортувати параметри: %1$s</string>
     <!-- Patch Selection Screen -->
     <string name="patch_selection_error_title">Помилка завантаження патчів</string>
@@ -304,6 +354,7 @@
     <string name="patch_selection_cmd_preview">Попередній перегляд команди</string>
     <string name="patch_selection_root_mode_description">Режим root-монтування</string>
     <string name="patch_selection_lock_unavailable">Недоступно для root-монтування</string>
+    <string name="patch_selection_lock_required">Обов'язковий</string>
     <string name="patch_selection_continue_on_error_tooltip">Продовжувати патчинг, навіть якщо якийсь патч не спрацює</string>
     <string name="patch_selection_continue_on_error_description">Продовжувати при помилці</string>
     <string name="patch_selection_no_patches_found">Патчі не знайдено</string>
@@ -512,6 +563,12 @@
     <string name="batch_home_multiselect_deselect_all">Скасувати вибір усіх</string>
     <string name="batch_home_multiselect_patch">Пропатчити вибране (%1$d)</string>
     <string name="batch_home_multiselect_add">Додати до черги (%1$d)</string>
+    <string name="batch_helper_waiting">Очікування помічника завантаження</string>
+    <string name="batch_helper_downloading">Завантаження за допомогою помічника…</string>
+    <string name="batch_helper_downloading_percent">Завантаження за допомогою помічника · %1$s</string>
+    <string name="batch_helper_cancelled">Скасовано в помічнику</string>
+    <string name="batch_helper_failed">Помічнику не вдалося завантажити APK</string>
+    <string name="batch_helper_wrong_file">Допоміжний застосунок повернув неочікуваний APK, і він був відхилений</string>
     <!-- Icon Studio -->
     <string name="icon_studio_title">Студія значків</string>
     <string name="icon_studio_shape_circle">Коло</string>
@@ -592,7 +649,6 @@
     <string name="source_sheet_title">Джерела патчів</string>
     <string name="source_sheet_reload_description">Перезавантажити патчі</string>
     <string name="source_sheet_builtin">Вбудований</string>
-    <string name="source_sheet_status_resolving">Визначення…</string>
     <string name="source_sheet_edit_description">Редагувати</string>
     <string name="source_sheet_ignored_mpp_title">Ігноровані шаблони .mpp</string>
     <string name="source_sheet_ignored_mpp_hint">Впливає лише на джерела-теки, які автоматично завантажують найновіший .mpp у теці. Під час вибору найновішої збірки файли, назва яких відповідає наведеному тут шаблону, пропускаються. Просте слово відповідає будь-якому файлу, що його містить (наприклад, debug). Використовуйте * для масок (наприклад, *-debug.mpp). *-sources.mpp і *-javadoc.mpp ігноруються завжди</string>
@@ -608,22 +664,24 @@
     <string name="source_card_refresh_description">Перевірити %1$s ще раз</string>
     <string name="source_card_pull_request">Pull-запит</string>
     <string name="source_card_pinned">Закріплено</string>
-    <string name="source_card_pinned_tip">Закріплено у всіх версіях</string>
     <string name="source_card_cached">У кеші</string>
     <string name="source_card_cached_tip">Не вдалося зв'язатися з цим джерелом. Використовується завантажена копія</string>
     <string name="source_card_patches">Патчі</string>
-    <string name="source_card_browse_patches_tip">Переглянути патчі</string>
+    <string name="source_card_browse_patches_tip">Переглянути всі патчі</string>
+    <string name="source_card_browse_versions_tip">Переглянути всі версії</string>
+    <string name="source_card_browse_apps_tip">Переглянути всі застосунки</string>
     <string name="source_card_size">Розмір</string>
     <string name="source_card_apps">Застосунки</string>
     <string name="source_card_search_apps">Пошук серед застосунків: %1$d</string>
     <string name="source_card_channel">Канал</string>
-    <string name="source_card_updates">Оновлення</string>
-    <string name="source_card_updates_manual">Вручну (замінити файл)</string>
-    <string name="source_card_loads_newest">Найновіший .mpp у теці</string>
-    <string name="source_card_loads_pr">Остання збірка pull-запиту</string>
-    <string name="source_card_loads_json">З маніфесту JSON</string>
+    <string name="source_card_updates_manual">Замініть файл вручну, щоб оновити</string>
+    <string name="source_card_loads_newest">Використовує найновіший .mpp у цій теці</string>
+    <string name="source_card_loads_pr">Автоматично оновлюється з останньої PR-збірки</string>
+    <string name="source_card_loads_json">Оновлюється з JSON-маніфесту</string>
+    <string name="source_card_loads_channel">Автоматично оновлюється з вибраного каналу</string>
     <string name="source_card_disabled">Це джерело вимкнено. Увімкніть його, щоб завантажити патчі</string>
     <string name="source_card_disabled_tag">Вимкнено</string>
+    <string name="source_card_blocked_tag">Заблоковано</string>
     <string name="source_card_last_enabled">Принаймні одне джерело має залишатися увімкненим</string>
     <string name="source_card_retry">Повторити</string>
     <string name="source_card_review_key">Переглянути ключ підпису</string>
@@ -631,13 +689,12 @@
     <string name="source_card_signed">Підписано</string>
     <string name="source_card_signed_tip">Підписано: %1$s. Натисніть, щоб скопіювати ключ</string>
     <string name="source_card_all_versions">Усі версії</string>
+    <string name="source_card_open_repo">Відкрити репозиторій</string>
     <string name="source_card_update_to">Оновити до %1$s</string>
     <string name="source_card_show_in_folder">Показати в теці</string>
     <string name="source_card_more_description">Інші дії</string>
-    <string name="source_card_browse_patches">Переглянути патчі</string>
     <string name="source_card_report_issue">Повідомити про проблему</string>
     <string name="source_card_priority">Пріоритет %1$d</string>
-    <string name="source_card_open_link">Відкрити %1$s у браузері</string>
     <string name="source_card_enable_description">Увімкнути %1$s</string>
     <string name="versions_search_hint">Пошук версій</string>
     <string name="versions_in_use">Використовується</string>
@@ -662,7 +719,6 @@
     <string name="versions_universal_scope">Будь-який застосунок</string>
     <string name="versions_new_app">Новий застосунок</string>
     <string name="versions_search_apps_and_patches">Пошук застосунків і патчів</string>
-    <string name="versions_search_patches">Пошук серед патчів: %1$d</string>
     <string name="versions_patch_removed">Видалено</string>
     <string name="versions_patch_off">Типово вимкнено</string>
     <string name="versions_patch_off_tip">Типово вимкнено, доки не ввімкнено вручну</string>
@@ -671,6 +727,7 @@
     <string name="versions_version_new_tip">Не підтримується в %1$s (використовується)</string>
     <string name="versions_version_dropped_tip">Підтримується в %1$s (використовується), видалено в цьому релізі</string>
     <string name="versions_locked">Завантажте цей реліз, щоб переглянути його застосунки та патчі</string>
+    <string name="versions_locked_use">Завантажте цей пакет, щоб використовувати цю версію</string>
     <string name="versions_reading">Читання патчів…</string>
     <string name="versions_whats_new">Що нового</string>
     <string name="versions_column_released">Випущено</string>
@@ -692,6 +749,8 @@
     <string name="sources_signing_key_trusted">Довірений ключ</string>
     <!-- Patch Source Dialogs -->
     <string name="patch_source_dialog_error_invalid_url">Введіть дійсну URL-адресу GitHub, GitLab, Codeberg або .json</string>
+    <string name="patch_source_dialog_error_blocked">Це джерело патчів заблоковано і не може бути додано</string>
+    <string name="patch_source_dialog_error_blocked_with_reason">Це джерело патчів заблоковано: %1$s</string>
     <string name="patch_source_dialog_edit_title">Редагувати джерело</string>
     <string name="patch_source_dialog_picker_select_folder">Виберіть теку (буде використано найновіший .mpp)</string>
     <string name="patch_source_dialog_field_placeholder">Вставте посилання або власник/репозиторій</string>
@@ -714,6 +773,7 @@
     <string name="patch_source_dialog_priority_up">Перемістити вгору</string>
     <string name="patch_source_dialog_priority_down">Перемістити вниз</string>
     <string name="patch_source_dialog_move_to">Перемістити до #%1$d, перед %2$s</string>
+    <string name="patch_source_dialog_move_after">Перемістити до #%1$d, після %2$s</string>
     <string name="patch_source_dialog_new_tag">Нове</string>
     <string name="patch_source_dialog_prerelease_warning">Передрелізні збірки можуть бути нестабільними або порушувати патчинг</string>
     <string name="patch_source_dialog_no_mpp">Файл .mpp не знайдено</string>
@@ -776,6 +836,7 @@
     <string name="home_update_success">Оновлення джерел завершено</string>
     <string name="home_update_success_subtitle">Ваші джерела актуальні</string>
     <string name="home_sources_failed_title">Деякі джерела патчів недоступні</string>
+    <string name="home_blocked_source_title">Виявлено заблоковане джерело патчів</string>
     <string name="home_multi_source_hint_title">Увімкнено кілька джерел патчів</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Ліцензії з відкритим кодом</string>
@@ -919,6 +980,7 @@
     <string name="settings_cache_desc_logs">Лог-файли застосунку та дампи logcat пристрою</string>
     <string name="settings_cache_desc_app_icons">Значки з APK, пристроїв та Play Store</string>
     <string name="settings_cache_desc_avatars">Кешовані аватари контриб'юторів та спонсорів</string>
+    <string name="settings_cache_desc_downloaded_apks">Оригінальні APK, завантажені допоміжними застосунками</string>
     <string name="settings_preview_title">Попередній перегляд у реальному часі</string>
     <string name="settings_preview_subtitle">Зміни застосовуються миттєво</string>
     <string name="settings_preview_footnote">Масштабований попередній перегляд головного екрана відповідно до теми, акцентного кольору, кутів, контурів, анімації фону та карток застосунків</string>
@@ -986,6 +1048,8 @@
     <string name="settings_toggle_app_icons_desc">Отримує значки Play Store з publicmetadata.co.uk для застосунків, не знайдених локально або на підключеному пристрої, кешує їх на 30 днів. Надсилає ім'я пакета застосунку. Коли вимкнено, застосунки показують початкову літеру</string>
     <string name="settings_appearance_more_apps_card">Картка "Більше застосунків"</string>
     <string name="settings_appearance_more_apps_card_description">Картка під вашими застосунками, що веде до патчів спільноти</string>
+    <string name="settings_appearance_greeting_phrases">Вітальні фрази</string>
+    <string name="settings_appearance_greeting_phrases_subtitle">Показує вітальне повідомлення</string>
     <string name="settings_section_effects">Ефекти</string>
     <string name="settings_appearance_background_animation">Анімація фону</string>
     <string name="settings_appearance_background_animation_description">Відтворюється за екранами застосунку</string>
@@ -999,6 +1063,15 @@
     <string name="settings_background_particles">Частинки</string>
     <string name="settings_background_lava">Лава-лампа</string>
     <string name="settings_background_matrix">Matrix</string>
+    <string name="settings_background_random">Випадково</string>
+    <string name="settings_background_random_active">Зараз відтворюється %1$s</string>
+    <string name="settings_background_random_interval_title">Змінити фон</string>
+    <string name="settings_background_random_interval_launch">Під час запуску</string>
+    <string name="settings_background_random_interval_daily">Щодня</string>
+    <string name="settings_background_random_interval_3days">Кожні 3 дні</string>
+    <string name="settings_background_random_interval_desc_launch">Вибирає інший фон щоразу, коли відкривається Morphe</string>
+    <string name="settings_background_random_interval_desc_daily">Змінюється один раз на місцевий календарний день</string>
+    <string name="settings_background_random_interval_desc_3days">Змінюється кожні три місцевих календарних дні</string>
     <string name="settings_toggle_parallax_label">Ефект паралакса</string>
     <string name="settings_toggle_parallax_desc">Фон зміщується разом із мишею</string>
     <!-- Settings - Advanced -->
@@ -1061,10 +1134,13 @@
     <string name="settings_cache_confirm_avatars_message">Це видалить усі кешовані віддалені зображення аватарів</string>
     <string name="settings_cache_confirm_app_icons_title">Очистити кеш значків застосунків?</string>
     <string name="settings_cache_confirm_app_icons_message">Це видалить усі значки застосунків, включно з тими, що завантажені з Play Store. Вони з'являться знову, коли застосунки показуватимуться знову</string>
+    <string name="settings_cache_category_downloaded_apks">Завантажені APK</string>
+    <string name="settings_cache_confirm_downloaded_apks_title">Видалити завантажені APK?</string>
+    <string name="settings_cache_confirm_downloaded_apks_message">Це видалить оригінальні APK, завантажені допоміжними застосунками. Збережені оригінали та пропатчені застосунки не будуть зачеплені</string>
     <string name="settings_cache_category_cleared">%1$s очищено</string>
     <string name="settings_cache_category_clear_failed">Не вдалося очистити %1$s</string>
     <string name="settings_cache_confirm_title">Очистити кеш?</string>
-    <string name="settings_cache_confirm_message">Це видалить завантажені патчі, журнали, тимчасові файли, значки застосунків та аватари. Патчі, значки та аватари завантажаться знову, коли будуть потрібні</string>
+    <string name="settings_cache_confirm_message">Це видалить завантажені патчі, завантажені APK, журнали, тимчасові файли, значки застосунків та аватари. Патчі, значки та аватари завантажаться знову, коли будуть потрібні</string>
     <string name="settings_storage_open_app_data_button">Відкрити дані застосунку</string>
     <string name="settings_storage_open_logs_button">Відкрити журнали</string>
     <string name="settings_section_about">Про Morphe</string>
@@ -1142,6 +1218,33 @@
     <string name="settings_access_token_account">Виконано вхід у %1$s як %2$s</string>
     <string name="settings_access_token_rejected">%1$s відхилив цей токен. Він міг закінчитися або бути відкликаним</string>
     <string name="settings_access_token_unreachable">Не вдалося зв'язатися з %1$s, щоб перевірити цей токен</string>
+    <!-- Settings - APK Download Helpers -->
+    <string name="settings_section_download_helpers">Допоміжні застосунки для завантаження APK</string>
+    <string name="settings_download_helpers_subtitle">Допоміжні застосунки можуть завантажувати оригінальні APK для вас</string>
+    <string name="settings_download_helpers_apps_title">Допоміжні застосунки</string>
+    <string name="settings_download_helpers_apps_desc">Допоміжні застосунки реєструються під час першого запуску. Використовуються лише перевірені помічники, і Morphe перевіряє кожен файл перед патчингом</string>
+    <string name="settings_download_helpers_trusted_count">Довірено: %1$d з %2$d</string>
+    <string name="settings_download_helpers_rescan">Пересканувати</string>
+    <string name="settings_download_helpers_add">Додати помічника…</string>
+    <string name="settings_download_helpers_add_title">Вибрати допоміжний застосунок</string>
+    <string name="settings_download_helpers_add_no_answer">Вибраний файл не відповів як допоміжний застосунок для завантаження</string>
+    <string name="settings_download_helpers_add_invalid">Вибраний файл повернув некоректні метадані помічника</string>
+    <string name="settings_download_helpers_add_not_saved">Не вдалося зберегти помічника до теки помічників</string>
+    <string name="settings_download_helpers_empty_title">Поки немає застосунків-помічників</string>
+    <string name="settings_download_helpers_empty_desc">Запустіть допоміжний застосунок один раз, щоб зареєструвати його тут, або додайте його вручну. Morphe запитає, чи варто йому довіряти, перед використанням</string>
+    <string name="settings_download_helpers_untrust">Прибрати довіру</string>
+    <string name="settings_download_helpers_tag_trusted">Надійний</string>
+    <string name="settings_download_helpers_tag_not_trusted">Недовірений</string>
+    <string name="settings_download_helpers_tag_missing">Відсутній</string>
+    <string name="settings_download_helpers_tag_updated">Оновлено з %1$s</string>
+    <string name="settings_download_helpers_untrusted_desc">Не використовується, поки не отримає довіру</string>
+    <string name="settings_download_helpers_missing_desc">Файл помічника не знайдено. Запустіть його ще раз із нового розташування або видаліть його</string>
+    <string name="settings_download_helpers_open_right_away">Відразу відкривати допоміжний застосунок</string>
+    <string name="settings_download_helpers_open_right_away_desc">Пропускає меню завантаження та відкриває довірений помічник безпосередньо, якщо довірений лише один</string>
+    <string name="settings_download_helpers_batch">Автоматично завантажувати APK пакетно</string>
+    <string name="settings_download_helpers_batch_desc">Завантажує відсутні APK для застосунків у черзі за допомогою першого довіреного помічника</string>
+    <string name="settings_download_helpers_docs">Створюєте помічника?</string>
+    <string name="settings_download_helpers_docs_desc">Документація зі створення JAR або виконуваного помічника, сумісного з Morphe</string>
     <!-- App Info Dialog -->
     <string name="about_component">Десктоп</string>
     <string name="about_version_patcher">Патчер v%1$s</string>
@@ -1397,4 +1500,58 @@
     <string name="handoff_toast_deleted">Видалено %1$s</string>
     <string name="handoff_toast_links_restored">Типову обробку посилань відновлено</string>
     <string name="handoff_toast_pick_one">Виберіть принаймні один пристрій</string>
+    <!-- APK Download Helpers -->
+    <string name="download_helper_get_with">Завантажити за допомогою %1$s</string>
+    <string name="download_helper_get_with_desc">Завантажує оригінальний APK і автоматично додає його в Morphe</string>
+    <string name="download_helper_busy_desc">Триває інше завантаження</string>
+    <string name="download_helper_open_in_browser">Відкрити в браузері</string>
+    <string name="download_helper_open_in_browser_desc">Відкрити сторінку завантаження у браузері</string>
+    <string name="download_helper_untrusted_note">%1$s було знайдено, але йому ще не довіряють, тому його тут не пропонують</string>
+    <string name="download_helper_review">Переглянути %1$s</string>
+    <string name="download_helper_trust_title">Довіряти цьому допоміжному застосунку?</string>
+    <string name="download_helper_trust_subtitle">На цьому комп'ютері було знайдено новий допоміжний застосунок для завантаження APK</string>
+    <string name="download_helper_version">v%1$s</string>
+    <!-- Version and self-reported author of a download helper -->
+    <string name="download_helper_version_by">v%1$s · від %2$s</string>
+    <!-- Field label before the file path of the download helper -->
+    <string name="download_helper_trust_runs">Файл</string>
+    <string name="download_helper_trust_sends">Передається допоміжному застосунку</string>
+    <string name="download_helper_trust_sends_app">Вибраний застосунок і версія</string>
+    <string name="download_helper_trust_sends_folder">Тимчасова тека завантаження</string>
+    <string name="download_helper_trust_never_sends">Ніколи не передається</string>
+    <string name="download_helper_trust_never_sends_keys">Ключі підпису та паролі</string>
+    <string name="download_helper_trust_never_sends_settings">Налаштування застосунків та пропатчені застосунки</string>
+    <string name="download_helper_trust_warning">Допоміжні застосунки запускаються безпосередньо на вашому комп'ютері, тому довіряйте лише тим, які вам відомі. Morphe все одно перевіряє пакет і версію кожного отриманого файлу перед патчингом</string>
+    <string name="download_helper_run_file_title">Запустити цей файл?</string>
+    <string name="download_helper_run_file_subtitle">Morphe запускає цей файл один раз, щоб прочитати його допоміжні метадані</string>
+    <string name="download_helper_run_file_warning">Це запускає файл до того, як ви йому довірите, з повним доступом до вашого комп'ютера. Запускайте лише відомі вам файли. Після цього Morphe запитає, чи довіряти йому</string>
+    <string name="download_helper_run_file_confirm">Запустити</string>
+    <string name="download_helper_not_now">Не зараз</string>
+    <string name="download_helper_getting_with">Завантаження за допомогою %1$s</string>
+    <string name="download_helper_failed_title">Не вдалося завантажити %1$s</string>
+    <string name="download_helper_cancelled_title">Скасовано в %1$s</string>
+    <string name="download_helper_wrong_file_title">APK не відповідає %1$s %2$s</string>
+    <!-- Field label above target ABI and device form factor, e.g. arm64-v8a · Phone -->
+    <string name="download_helper_for_label">Ціль</string>
+    <string name="download_helper_step_started">Розпочато %1$s</string>
+    <string name="download_helper_step_downloading">Завантаження за допомогою %1$s</string>
+    <string name="download_helper_step_downloaded">Завантажено</string>
+    <string name="download_helper_step_checking">Перевірка APK</string>
+    <string name="download_helper_step_cancelled">Скасовано</string>
+    <string name="download_helper_keep_using">Ви можете продовжувати користуватися Morphe, поки завантажується APK</string>
+    <string name="download_helper_said">Повідомлення від %1$s</string>
+    <string name="download_helper_failed_no_reason">Допоміжний застосунок завершив роботу, не повернувши результату</string>
+    <string name="download_helper_could_not_start">Не вдалося запустити допоміжний застосунок. Перевірте, чи файл досі існує і чи може він бути запущений на цьому комп'ютері</string>
+    <string name="download_helper_no_file">Допоміжний застосунок не повернув жодного дійсного файлу .apk, .apkm, .xapk або .apks</string>
+    <string name="download_helper_split_not_allowed">Допоміжний застосунок повернув розділений архів APK, але потрібен повний APK</string>
+    <string name="download_helper_cancelled_body">Завантаження було скасовано в допоміжному застосунку до його завершення</string>
+    <string name="download_helper_checked_file">Перевірка не вдалася</string>
+    <string name="download_helper_wrong_file_body">Допоміжний застосунок повернув %1$s замість %2$s. Файл було відхилено</string>
+    <string name="download_helper_not_saved_title">Не вдалося зберегти %1$s %2$s</string>
+    <string name="download_helper_not_saved_body">Не вдалося зберегти завантажений APK. Перевірте, чи достатньо вільного місця на диску</string>
+    <string name="download_helper_unreadable_file">Не вдалося прочитати APK, отриманий від допоміжного застосунку. Файл було відхилено</string>
+    <string name="download_helper_try_version">Спробуйте %1$s</string>
+    <!-- Label before the badge naming which download helper provided the APK -->
+    <string name="download_helper_downloaded_by">Завантажено за допомогою</string>
+    <string name="download_helper_other_version">Запитано %1$s · ця версія також підтримується</string>
 </resources>

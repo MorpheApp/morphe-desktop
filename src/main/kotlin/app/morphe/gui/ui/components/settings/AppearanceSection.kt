@@ -71,6 +71,7 @@ import app.morphe.gui.ui.theme.THEME_PRESET_COLORS
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeStyle
 import app.morphe.gui.ui.theme.backgrounds.BackgroundType
+import app.morphe.gui.ui.theme.backgrounds.RandomBackgroundInterval
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.SystemMotion
 import app.morphe.morphe_desktop.generated.resources.*
@@ -199,10 +200,15 @@ internal fun AppearanceSettings(
                 defaultChecked = true,
                 onCheckedChange = settings::setOutlines,
             )
+            val resolvedRandom = settings.resolvedRandomBackground
             dropdownItem(
                 key = "background",
                 title = stringResource(Res.string.settings_appearance_background_animation),
-                description = stringResource(Res.string.settings_appearance_background_animation_description),
+                description = if (settings.backgroundType == BackgroundType.RANDOM && resolvedRandom != null) {
+                    stringResource(Res.string.settings_background_random_active, resolvedRandom.label())
+                } else {
+                    stringResource(Res.string.settings_appearance_background_animation_description)
+                },
                 changed = settings.backgroundType != BackgroundType.CIRCLES,
                 onReset = { settings.setBackgroundType(BackgroundType.CIRCLES) },
                 selectedLabel = settings.backgroundType.label(),
@@ -216,6 +222,22 @@ internal fun AppearanceSettings(
                         onClick = { settings.setBackgroundType(type) },
                     )
                 },
+            )
+            choiceItem(
+                key = "background_random_interval",
+                visible = settings.backgroundType == BackgroundType.RANDOM,
+                child = true,
+                title = stringResource(Res.string.settings_background_random_interval_title),
+                description = when (settings.randomBackgroundInterval) {
+                    RandomBackgroundInterval.ON_LAUNCH -> stringResource(Res.string.settings_background_random_interval_desc_launch)
+                    RandomBackgroundInterval.DAILY -> stringResource(Res.string.settings_background_random_interval_desc_daily)
+                    RandomBackgroundInterval.EVERY_3_DAYS -> stringResource(Res.string.settings_background_random_interval_desc_3days)
+                },
+                keywords = listOf("random", "rotate", "rotation", "interval", "shuffle"),
+                segments = RandomBackgroundInterval.entries.map { MorpheSegment(it, it.label()) },
+                selected = settings.randomBackgroundInterval,
+                default = RandomBackgroundInterval.DEFAULT,
+                onSelect = settings::setRandomBackgroundInterval,
             )
             toggleItem(
                 key = "parallax",
@@ -298,6 +320,15 @@ internal fun AppearanceSettings(
                 checked = settings.showMoreAppsCard,
                 defaultChecked = true,
                 onCheckedChange = settings::setShowMoreAppsCard,
+            )
+            toggleItem(
+                key = "greeting_phrases",
+                title = stringResource(Res.string.settings_appearance_greeting_phrases),
+                description = stringResource(Res.string.settings_appearance_greeting_phrases_subtitle),
+                keywords = listOf("greeting", "message", "welcome", "home"),
+                checked = settings.showGreetingPhrases,
+                defaultChecked = true,
+                onCheckedChange = settings::setShowGreetingPhrases,
             )
         }
     }
@@ -536,4 +567,12 @@ internal fun BackgroundType.label(): String = when (this) {
     BackgroundType.LAVA -> stringResource(Res.string.settings_background_lava)
     BackgroundType.MATRIX -> stringResource(Res.string.settings_background_matrix)
     BackgroundType.NONE -> stringResource(Res.string.none)
+    BackgroundType.RANDOM -> stringResource(Res.string.settings_background_random)
+}
+
+@Composable
+private fun RandomBackgroundInterval.label(): String = when (this) {
+    RandomBackgroundInterval.ON_LAUNCH -> stringResource(Res.string.settings_background_random_interval_launch)
+    RandomBackgroundInterval.DAILY -> stringResource(Res.string.settings_background_random_interval_daily)
+    RandomBackgroundInterval.EVERY_3_DAYS -> stringResource(Res.string.settings_background_random_interval_3days)
 }

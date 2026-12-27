@@ -68,6 +68,7 @@
     <string name="app_info_arch_label">สถาปัตยกรรม</string>
     <string name="app_info_min_sdk_label">SDK ขั้นต่ำ</string>
     <string name="app_info_extensions_label">.apk  ·  .apkm  ·  .xapk  ·  .apks</string>
+    <string name="form_factor_phone">โทรศัพท์</string>
     <string name="form_factor_tv">ทีวี</string>
     <string name="form_factor_automotive">ยานยนต์</string>
     <string name="patches_search_hint">ค้นหาแพตช์…</string>
@@ -199,13 +200,11 @@
     <!-- Home Screen - SupportedAppListRow -->
     <string name="home_app_row_latest_experimental">ทดลองล่าสุด</string>
     <string name="home_app_row_any">ใดก็ได้</string>
-    <string name="home_app_row_na">N/A</string>
     <string name="home_app_row_not_on_device">ไม่ได้อยู่ในอุปกรณ์นี้</string>
     <string name="home_app_row_on_device">บนอุปกรณ์</string>
     <string name="home_app_row_on_device_with_version">บนอุปกรณ์ · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">บนอุปกรณ์ · ไม่ได้เซ็นชื่อโดย Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">บนอุปกรณ์ · v%1$s · ไม่ได้เซ็นชื่อโดย Morphe</string>
-    <string name="home_app_row_patched_as">แพตช์เป็น %1$s</string>
     <string name="home_app_row_update_available_badge">มีอัปเดต</string>
     <string name="home_app_row_modified_badge">แก้ไขแล้ว</string>
     <string name="home_app_row_apk_missing_badge">ไม่พบ APK</string>
@@ -225,8 +224,57 @@
     <string name="home_sort_recently_patched">เพิ่งแพตช์ล่าสุด</string>
     <string name="home_sort_recently_patched_desc">เรียงตามเวลาที่แพตช์ล่าสุดก่อน</string>
     <!-- Home Screen - YourAppsPane -->
-    <string name="home_filter_all_apps">แอปทั้งหมด</string>
-    <string name="home_filter_your_apps">แอปของคุณ</string>
+    <string name="home_filter_all">ทั้งหมด</string>
+    <string name="home_filter_updates">อัปเดต</string>
+    <string name="home_filter_on_device">บนอุปกรณ์</string>
+    <string name="home_group_by_source">ตามแหล่งที่มา</string>
+    <string name="home_group_other">อื่น ๆ</string>
+    <string name="home_card_recommended_version">แนะนำ · %1$s</string>
+    <string name="home_card_any_version">เวอร์ชันใดก็ได้</string>
+    <string name="home_card_patched_version">แพตช์แล้ว · %1$s</string>
+    <string name="home_card_update_to_version">มีอัปเดตให้ใช้งาน · %1$s</string>
+    <string name="home_inspector_staged_apk">APK ที่เตรียมไว้</string>
+    <string name="home_inspector_last_patched">แพตช์ล่าสุดเมื่อ</string>
+    <string name="home_inspector_open_folder">เปิดโฟลเดอร์ผลลัพธ์</string>
+    <string name="home_inspector_full_options">ตัวเลือกทั้งหมด…</string>
+    <string name="home_inspector_download_apk">ดาวน์โหลด APK ที่เข้ากันได้</string>
+    <string name="home_inspector_stable_hint">แนะนำเพื่อความเสถียรสูงสุด</string>
+    <string name="home_inspector_experimental_hint">อาจมีการเปลี่ยนแปลงที่ยังไม่ได้ทดสอบ</string>
+    <string name="home_inspector_all_stable_versions">เวอร์ชันเสถียรที่รองรับทั้งหมด</string>
+    <string name="home_inspector_all_experimental_versions">เวอร์ชันทดลองที่รองรับทั้งหมด</string>
+    <string name="home_inspector_mini_drop_hint">ดาวน์โหลด APK แล้วหรือยัง? ลากมาวางที่นี่หรือคลิกเพื่อเรียกดู</string>
+    <string name="home_inspector_updates_title">มีการอัปเดตที่พร้อมใช้งาน (%1$d)</string>
+    <string name="home_inspector_idle_hint">เลือกแอปใดก็ได้เพื่อตรวจสอบเวอร์ชัน แหล่งที่มา &amp; ลิงก์ดาวน์โหลด</string>
+    <!-- Home Screen - Time-of-day greetings -->
+    <string name="home_greeting_1">คุณต้องการแพตช์แอปอะไร?</string>
+    <string name="home_greeting_2">พร้อมที่จะทำให้แอปกลับมาเป็นตำนานอีกครั้งหรือยัง</string>
+    <string name="home_greeting_3">รัดเข็มขัดซ่ะ ได้เวลาแพตช์แล้ว</string>
+    <string name="home_greeting_4">ก็อีกแค่วันนึงกับผลงานการบล็อกโฆษณาชิ้นโบว์แดง</string>
+    <string name="home_greeting_5">อยากดูโฆษณาไหม? ผมก็ไม่อยาก</string>
+    <string name="home_greeting_6">มาปรับตัวแอปของคุณให้มีพฤติกรรมดีขึ้นเถอะ</string>
+    <string name="home_greeting_7">พยากรณ์วันนี้: การแพตช์แอปมีโอกาส 100%</string>
+    <string name="home_greeting_8">พร้อมไหมที่จะเปลี่ยนแอปพลิเคชันดังเดิมที่แสนน่าเบื่อให้สุดยอดมากขึ้น</string>
+    <string name="home_greeting_9">ช่วยแอปให้รอดตัวตั้งแต่วันนี้</string>
+    <string name="home_greeting_10">สนับสนุนโดยกาแฟหนึ่งแก้วกับแพตช์ที่มีคุณภาพ</string>
+    <string name="home_greeting_morning_1">ตื่นเช้าแล้วก็แพตช์</string>
+    <string name="home_greeting_morning_2">อรุณสวัสดิ์! แอปจะไม่แพตช์ด้วยตัวเองหรอก</string>
+    <string name="home_greeting_afternoon_1">ช่วงบ่ายง่วงๆ? แพตช์อะไรสักอย่างหน่อยสิ</string>
+    <string name="home_greeting_afternoon_2">การแพตช์หลังอาหารกลางวันให้ความรู้สึกที่แตกต่าง</string>
+    <string name="home_greeting_afternoon_3">กะบ่าย: แพตช์อีดิชั่น</string>
+    <string name="home_greeting_evening_1">สวัสดีตอนเย็น! การแพตช์แอปตอนเย็นให้ความรู้สึกที่แตกต่าง</string>
+    <string name="home_greeting_evening_2">กำลังพักผ่อน? แพตช์แอปก่อนเลย</string>
+    <string name="home_greeting_evening_3">เลิกงานแล้ว? แพตช์อะไรก่อนก็ได้</string>
+    <string name="home_greeting_late_night_1">ยังไม่นอนเหรอ? แอปที่ต้องแพตช์ก็ยังรออยู่</string>
+    <string name="home_greeting_late_night_2">ช่วงดึกมาแพตช์แอป? โคตรนับถือ</string>
+    <string name="home_greeting_late_night_3">โหมดนกฮูก: เปิดใช้งานแล้ว</string>
+    <string name="home_greeting_super_late_1">ช่วงเวลาแพตช์แอปอย่างโหด… ว่ากันว่านะ</string>
+    <string name="home_greeting_super_late_2">นอนไม่หลับ? แพตช์อะไรสักอย่างสิ</string>
+    <string name="home_greeting_super_late_3">ถ้าจะขนาดนี้ ก็อยู่ตื่นแล้วแพตช์ไปเลยก็ได้</string>
+    <string name="home_greeting_super_late_4">คุณกับเซิร์ฟเวอร์ ต่างก็ยังตื่นอยู่</string>
+    <string name="home_greeting_super_late_5">ตื่นตัวและมีประสิทธิภาพในยามค่ำคืน</string>
+    <string name="home_action_reinstall_to_device">ติดตั้งใหม่ (ADB)</string>
+    <string name="home_drag_overlay_title">วาง APK(s) ไว้ที่ใดก็ได้เพื่อแพตช์</string>
+    <string name="home_drag_overlay_subtitle">วาง 1 ไฟล์เพื่อเตรียมการ &amp; ตรวจสอบ · วาง 2 ไฟล์ขึ้นไปเพื่อเปิด Batch Patcher</string>
     <string name="home_filter_pin_tooltip">เปิดหน้าหลักในแท็บนี้</string>
     <string name="home_filter_pinned_tooltip">หน้าหลักจะเปิดในแท็บนี้</string>
     <string name="home_filter_pin_description">เปิดหน้าหลักใน %1$s</string>
@@ -279,12 +327,13 @@
     <string name="home_detail_no_compatible_source">ไม่มีแหล่งที่มาที่เข้ากันได้ที่เปิดใช้งานอยู่</string>
     <string name="home_detail_choose_source">เลือกแหล่งที่มาของแพตช์</string>
     <string name="home_advice_unsupported_by_patches">v%1$s ไม่ถูกรองรับโดยแพตช์ล่าสุดอีกต่อไป</string>
-    <string name="home_date_today">วันนี้</string>
     <string name="home_date_yesterday">เมื่อวานนี้</string>
+    <string name="home_date_seconds_ago">%1$d วินาทีที่แล้ว</string>
+    <string name="home_date_minutes_ago">%1$d นาทีที่แล้ว</string>
+    <string name="home_date_hours_ago">%1$d ชั่วโมงที่แล้ว</string>
     <string name="home_date_days_ago">%1$d วันที่แล้ว</string>
     <string name="home_your_apps_empty_title">ยังไม่มีแอปที่แพตช์</string>
     <string name="home_your_apps_empty_subtitle">แพตช์แอปแล้วแอปจะแสดงที่นี่</string>
-    <string name="home_your_apps_no_matches_subtitle">ไม่มีรายการที่ตรงกับ "%1$s"</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">ข้อผิดพลาด</string>
     <string name="patches_title_select_bundle_version">เลือกเวอร์ชันชุดแพตช์</string>
@@ -297,6 +346,7 @@
     <string name="patches_error_local_file_not_found">ไม่พบไฟล์แพตช์ในเครื่อง: %1$s</string>
     <string name="patches_error_failed_to_load_releases">โหลดรีลีสไม่สำเร็จ</string>
     <string name="patches_error_failed_to_download_patches">ดาวน์โหลดแพตช์ไม่สำเร็จ</string>
+    <string name="patches_error_failed_to_delete_patches">ไม่สามารถลบ %1$s ได้</string>
     <string name="patches_error_failed_to_export_options">ส่งออกตัวเลือกไม่สำเร็จ: %1$s</string>
     <!-- Patch Selection Screen -->
     <string name="patch_selection_error_title">เกิดข้อผิดพลาดในการโหลดแพตช์</string>
@@ -512,6 +562,12 @@
     <string name="batch_home_multiselect_deselect_all">ยกเลิกการเลือกทั้งหมด</string>
     <string name="batch_home_multiselect_patch">แพตช์ที่ถูกเลือก (%1$d)</string>
     <string name="batch_home_multiselect_add">เพิ่มลงในคิว (%1$d)</string>
+    <string name="batch_helper_waiting">กำลังรอแอปตัวช่วยดาวน์โหลด</string>
+    <string name="batch_helper_downloading">กำลังดาวน์โหลดด้วยแอปตัวช่วย…</string>
+    <string name="batch_helper_downloading_percent">กำลังดาวน์โหลดด้วยแอปตัวช่วย · %1$s</string>
+    <string name="batch_helper_cancelled">ยกเลิกในแอปตัวช่วย</string>
+    <string name="batch_helper_failed">แอปตัวช่วยดาวน์โหลด APK ล้มเหลว</string>
+    <string name="batch_helper_wrong_file">Helper ส่งคืน APK ที่ไม่ถูกต้องและถูกละทิ้งแล้ว</string>
     <!-- Icon Studio -->
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_shape_circle">วงกลม</string>
@@ -592,7 +648,6 @@
     <string name="source_sheet_title">แหล่งที่มาแพตช์</string>
     <string name="source_sheet_reload_description">โหลดแพตช์ใหม่</string>
     <string name="source_sheet_builtin">ในตัว</string>
-    <string name="source_sheet_status_resolving">กำลังระบุ…</string>
     <string name="source_sheet_edit_description">แก้ไข</string>
     <string name="source_sheet_ignored_mpp_title">รูปแบบ .mpp ที่ไม่สนใจ</string>
     <string name="source_sheet_ignored_mpp_hint">มีผลเฉพาะกับแหล่งที่มาแบบโฟลเดอร์ ซึ่งจะโหลดไฟล์ .mpp ล่าสุดในโฟลเดอร์โดยอัตโนมัติ เมื่อเลือกบิลด์ล่าสุดนั้น ไฟล์ที่มีชื่อตรงตามรูปแบบที่ระบุที่นี่จะถูกข้ามไป คำทั่วไปจะตรงกับไฟล์ใดก็ตามที่มีคำนั้นอยู่ (เช่น debug) ใช้ * สำหรับ globs (เช่น *-debug.mpp) ส่วน *-sources.mpp และ *-javadoc.mpp จะถูกละเว้นเสมอ</string>
@@ -608,22 +663,24 @@
     <string name="source_card_refresh_description">ตรวจสอบ %1$s อีกครั้ง</string>
     <string name="source_card_pull_request">Pull Request</string>
     <string name="source_card_pinned">ปักหมุดแล้ว</string>
-    <string name="source_card_pinned_tip">ปักหมุดไว้ในทุกเวอร์ชัน</string>
     <string name="source_card_cached">แคชไว้</string>
     <string name="source_card_cached_tip">ไม่สามารถเชื่อมต่อกับแหล่งที่มานี้ได้ กำลังใช้สำเนาที่ดาวน์โหลดไว้</string>
     <string name="source_card_patches">แพตช์</string>
-    <string name="source_card_browse_patches_tip">เรียกดูแพตช์</string>
+    <string name="source_card_browse_patches_tip">เรียกดูแพตช์ทั้งหมด</string>
+    <string name="source_card_browse_versions_tip">เรียกดูเวอร์ชันทั้งหมด</string>
+    <string name="source_card_browse_apps_tip">เรียกดูแอปทั้งหมด</string>
     <string name="source_card_size">ขนาด</string>
     <string name="source_card_apps">แอป</string>
     <string name="source_card_search_apps">ค้นหาแอป %1$d แอป</string>
     <string name="source_card_channel">ช่อง</string>
-    <string name="source_card_updates">อัปเดต</string>
-    <string name="source_card_updates_manual">กำหนดเอง (แทนที่ไฟล์)</string>
-    <string name="source_card_loads_newest">ไฟล์ .mpp ล่าสุดในโฟลเดอร์</string>
-    <string name="source_card_loads_pr">บิลด์ pull request ล่าสุด</string>
-    <string name="source_card_loads_json">จาก JSON manifest</string>
+    <string name="source_card_updates_manual">แทนที่ไฟล์ด้วยตนเองเพื่ออัปเดต</string>
+    <string name="source_card_loads_newest">ใช้ .mpp ล่าสุดในโฟลเดอร์นี้</string>
+    <string name="source_card_loads_pr">อัปเดตอัตโนมัติจาก PR build ล่าสุด</string>
+    <string name="source_card_loads_json">อัปเดตจาก JSON manifest</string>
+    <string name="source_card_loads_channel">อัปเดตอัตโนมัติจากช่องทางที่เลือก</string>
     <string name="source_card_disabled">แหล่งที่มานี้ถูกปิดใช้งาน โปรดเปิดใช้งานเพื่อโหลดแพตช์</string>
     <string name="source_card_disabled_tag">ปิดใช้งาน</string>
+    <string name="source_card_blocked_tag">ถูกบล็อก</string>
     <string name="source_card_last_enabled">ต้องมีแหล่งที่มาอย่างน้อยหนึ่งแห่งที่เปิดใช้งานอยู่</string>
     <string name="source_card_retry">ลองใหม่</string>
     <string name="source_card_review_key">ตรวจสอบคีย์การลงนาม</string>
@@ -631,13 +688,12 @@
     <string name="source_card_signed">ลงนามแล้ว</string>
     <string name="source_card_signed_tip">ลงนามโดย %1$s คลิกเพื่อคัดลอกคีย์</string>
     <string name="source_card_all_versions">ทุกเวอร์ชัน</string>
+    <string name="source_card_open_repo">เปิด repo</string>
     <string name="source_card_update_to">อัปเดตเป็น %1$s</string>
     <string name="source_card_show_in_folder">แสดงในโฟลเดอร์</string>
     <string name="source_card_more_description">การดำเนินการเพิ่มเติม</string>
-    <string name="source_card_browse_patches">เรียกดูแพตช์</string>
     <string name="source_card_report_issue">รายงานปัญหา</string>
     <string name="source_card_priority">ลำดับความสำคัญ %1$d</string>
-    <string name="source_card_open_link">เปิด %1$s ในเบราว์เซอร์</string>
     <string name="source_card_enable_description">เปิดใช้งาน %1$s</string>
     <string name="versions_search_hint">ค้นหาเวอร์ชัน</string>
     <string name="versions_in_use">กำลังใช้งาน</string>
@@ -662,7 +718,6 @@
     <string name="versions_universal_scope">แอปใดก็ได้</string>
     <string name="versions_new_app">แอปใหม่</string>
     <string name="versions_search_apps_and_patches">ค้นหาแอปและแพตช์</string>
-    <string name="versions_search_patches">ค้นหา %1$d แพตช์</string>
     <string name="versions_patch_removed">ถูกนำออกแล้ว</string>
     <string name="versions_patch_off">ปิดเป็นค่าเริ่มต้น</string>
     <string name="versions_patch_off_tip">ปิดใช้งานเป็นค่าเริ่มต้น เว้นแต่จะเปิดใช้งานด้วยตนเอง</string>
@@ -671,6 +726,7 @@
     <string name="versions_version_new_tip">ไม่รองรับใน %1$s (กำลังใช้งาน)</string>
     <string name="versions_version_dropped_tip">รองรับใน %1$s (กำลังใช้งาน), ถูกนำออกในเวอร์ชันนี้</string>
     <string name="versions_locked">ดาวน์โหลดเวอร์ชันนี้เพื่อดูแอปและแพตช์</string>
+    <string name="versions_locked_use">ดาวน์โหลดชุดข้อมูลนี้เพื่อใช้เวอร์ชันนี้</string>
     <string name="versions_reading">กำลังอ่านแพตช์…</string>
     <string name="versions_whats_new">มีอะไรใหม่</string>
     <string name="versions_column_released">ปล่อยแล้ว</string>
@@ -692,6 +748,8 @@
     <string name="sources_signing_key_trusted">คีย์ที่เชื่อถือได้</string>
     <!-- Patch Source Dialogs -->
     <string name="patch_source_dialog_error_invalid_url">กรุณาป้อน URL ของ GitHub, GitLab, Codeberg หรือ .json ที่ถูกต้อง</string>
+    <string name="patch_source_dialog_error_blocked">แหล่งที่มาของแพตช์นี้ถูกบล็อกและไม่สามารถเพิ่มได้</string>
+    <string name="patch_source_dialog_error_blocked_with_reason">แหล่งที่มาของแพตช์นี้ถูกบล็อก: %1$s</string>
     <string name="patch_source_dialog_edit_title">แก้ไขแหล่ง</string>
     <string name="patch_source_dialog_picker_select_folder">เลือกโฟลเดอร์ (จะใช้ .mpp ใหม่สุด)</string>
     <string name="patch_source_dialog_field_placeholder">วางลิงก์ หรือ เจ้าของ/คลังเก็บข้อมูล</string>
@@ -714,6 +772,7 @@
     <string name="patch_source_dialog_priority_up">เลื่อนขึ้น</string>
     <string name="patch_source_dialog_priority_down">เลื่อนลง</string>
     <string name="patch_source_dialog_move_to">ย้ายไปที่ #%1$d, ก่อน %2$s</string>
+    <string name="patch_source_dialog_move_after">ย้ายไปที่ #%1$d หลังจาก %2$s</string>
     <string name="patch_source_dialog_new_tag">ใหม่</string>
     <string name="patch_source_dialog_prerelease_warning">บิลด์รุ่น Pre-release อาจไม่เสถียรหรือทำให้การแพตช์ขัดข้องได้</string>
     <string name="patch_source_dialog_no_mpp">ไม่พบ .mpp</string>
@@ -776,6 +835,7 @@
     <string name="home_update_success">อัปเดตแหล่งที่มาเสร็จสมบูรณ์</string>
     <string name="home_update_success_subtitle">แหล่งทีมาของคุณเป็นเวอร์ชันล่าสุดแล้ว</string>
     <string name="home_sources_failed_title">บางแหล่งแพตช์ไม่สามารถใช้งานได้</string>
+    <string name="home_blocked_source_title">ตรวจพบแหล่งแพตช์ที่ถูกบล็อก</string>
     <string name="home_multi_source_hint_title">เปิดใช้งานหลายแหล่งที่มาแพตช์</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">ใบอนุญาตโอเพนซอร์ส</string>
@@ -919,6 +979,7 @@
     <string name="settings_cache_desc_logs">ไฟล์บันทึกของแอปและการดัมพ์ logcat ของอุปกรณ์</string>
     <string name="settings_cache_desc_app_icons">ไอคอนจาก APK, อุปกรณ์ และ Play Store</string>
     <string name="settings_cache_desc_avatars">แคชอวตารของผู้สนับสนุนและผู้ช่วยเหลือ</string>
+    <string name="settings_cache_desc_downloaded_apks">APK ต้นฉบับที่ดาวน์โหลดโดยแอป helper</string>
     <string name="settings_preview_title">ตัวอย่างแบบเรียลไทม์</string>
     <string name="settings_preview_subtitle">การเปลี่ยนแปลงจะมีผลทันที</string>
     <string name="settings_preview_footnote">ตัวอย่างหน้าจอหลักแบบย่อตามธีม, สีเน้น, มุม, เส้นขอบ, แอนิเมชันพื้นหลัง และการ์ดแอป</string>
@@ -986,6 +1047,8 @@
     <string name="settings_toggle_app_icons_desc">ดึงไอคอน Play Store จาก publicmetadata.co.uk สำหรับแอปที่ไม่พบในเครื่องหรือในอุปกรณ์ที่เชื่อมต่อ โดยจะแคชไว้ 30 วัน และจะส่งชื่อแพ็กเกจของแอป เมื่อปิดการใช้งาน แอปจะแสดงไอคอนเริ่มต้น</string>
     <string name="settings_appearance_more_apps_card">การ์ดแอปเพิ่มเติม</string>
     <string name="settings_appearance_more_apps_card_description">การ์ดใต้แอปของคุณที่จะนำไปสู่แพตช์ชุมชน</string>
+    <string name="settings_appearance_greeting_phrases">วลีทักทาย</string>
+    <string name="settings_appearance_greeting_phrases_subtitle">แสดงข้อความทักทาย</string>
     <string name="settings_section_effects">เอฟเฟกต์</string>
     <string name="settings_appearance_background_animation">ภาพเคลื่อนไหวพื้นหลัง</string>
     <string name="settings_appearance_background_animation_description">เล่นอยู่เบื้องหลังหน้าจอของแอป</string>
@@ -999,6 +1062,15 @@
     <string name="settings_background_particles">อนุภาค</string>
     <string name="settings_background_lava">โคมไฟลาวา</string>
     <string name="settings_background_matrix">เมทริกซ์</string>
+    <string name="settings_background_random">สุ่ม</string>
+    <string name="settings_background_random_active">กำลังเล่น %1$s อยู่ในขณะนี้</string>
+    <string name="settings_background_random_interval_title">เปลี่ยนพื้นหลัง</string>
+    <string name="settings_background_random_interval_launch">เมื่อเริ่มใช้งาน</string>
+    <string name="settings_background_random_interval_daily">รายวัน</string>
+    <string name="settings_background_random_interval_3days">ทุกๆ 3 วัน</string>
+    <string name="settings_background_random_interval_desc_launch">เลือกพื้นหลังที่แตกต่างกันทุกครั้งที่เปิด Morphe</string>
+    <string name="settings_background_random_interval_desc_daily">เปลี่ยนหนึ่งครั้งต่อวันตามปฏิทินท้องถิ่น</string>
+    <string name="settings_background_random_interval_desc_3days">เปลี่ยนทุกๆ สามวันตามปฏิทินท้องถิ่น</string>
     <string name="settings_toggle_parallax_label">เอฟเฟกต์พารัลแลกซ์</string>
     <string name="settings_toggle_parallax_desc">พื้นหลังเคลื่อนที่ตามเมาส์</string>
     <!-- Settings - Advanced -->
@@ -1061,10 +1133,13 @@
     <string name="settings_cache_confirm_avatars_message">การดำเนินการนี้จะลบรูปโปรไฟล์จากรีโมทที่ถูกแคชไว้ทั้งหมด</string>
     <string name="settings_cache_confirm_app_icons_title">ล้างแคชไอคอนแอปหรือไม่?</string>
     <string name="settings_cache_confirm_app_icons_message">การดำเนินการนี้จะลบไอคอนแอปทั้งหมด รวมถึงไอคอนที่ดาวน์โหลดจาก Play Store โดยไอคอนจะกลับมาเมื่อมีการแสดงแอปอีกครั้ง</string>
+    <string name="settings_cache_category_downloaded_apks">APK ที่ดาวน์โหลดแล้ว</string>
+    <string name="settings_cache_confirm_downloaded_apks_title">ลบ APK ที่ดาวน์โหลดแล้วหรือไม่?</string>
+    <string name="settings_cache_confirm_downloaded_apks_message">การดำเนินการนี้จะลบ APK ต้นฉบับที่ดาวน์โหลดโดยแอป helper ส่วนไฟล์ต้นฉบับที่เก็บไว้และแอปที่แพตช์แล้วจะไม่ได้รับผลกระทบ</string>
     <string name="settings_cache_category_cleared">ล้าง %1$s แล้ว</string>
     <string name="settings_cache_category_clear_failed">ไม่สามารถล้าง %1$s ได้</string>
     <string name="settings_cache_confirm_title">ล้างแคชหรือไม่?</string>
-    <string name="settings_cache_confirm_message">การดำเนินการนี้จะลบแพตช์ที่ดาวน์โหลดแล้ว, บันทึก, ไฟล์ชั่วคราว, ไอคอนแอป และอวตาร โดยแพตช์ ไอคอน และอวตารจะถูกดาวน์โหลดอีกครั้งเมื่อจำเป็น</string>
+    <string name="settings_cache_confirm_message">การดำเนินการนี้จะลบแพตช์ที่ดาวน์โหลด, APK ที่ดาวน์โหลด, บันทึก, ไฟล์ชั่วคราว, ไอคอนแอป และรูปโปรไฟล์ โดยแพตช์ ไอคอน และรูปโปรไฟล์จะถูกดาวน์โหลดอีกครั้งเมื่อจำเป็น</string>
     <string name="settings_storage_open_app_data_button">เปิดข้อมูลแอป</string>
     <string name="settings_storage_open_logs_button">เปิดบันทึก</string>
     <string name="settings_section_about">เกี่ยวกับ</string>
@@ -1142,6 +1217,33 @@
     <string name="settings_access_token_account">ลงชื่อเข้าใช้ %1$s ในชื่อ %2$s</string>
     <string name="settings_access_token_rejected">%1$s ปฏิเสธโทเคนนี้ โทเคนอาจหมดอายุหรือถูกเพิกถอน</string>
     <string name="settings_access_token_unreachable">ไม่สามารถติดต่อ %1$s เพื่อตรวจสอบโทเคนนี้ได้</string>
+    <!-- Settings - APK Download Helpers -->
+    <string name="settings_section_download_helpers">ตัวช่วยดาวน์โหลด APK</string>
+    <string name="settings_download_helpers_subtitle">แอปตัวช่วยสามารถดาวน์โหลด APK ต้นฉบับให้คุณได้</string>
+    <string name="settings_download_helpers_apps_title">แอปตัวช่วย</string>
+    <string name="settings_download_helpers_apps_desc">แอป helper จะลงทะเบียนตัวเองในการรันครั้งแรก จะใช้เฉพาะ helper ที่เชื่อถือได้เท่านั้น และ Morphe จะตรวจสอบทุกไฟล์ก่อนทำการแพตช์</string>
+    <string name="settings_download_helpers_trusted_count">เชื่อถือได้: %1$d จาก %2$d</string>
+    <string name="settings_download_helpers_rescan">สแกนอีกครั้ง</string>
+    <string name="settings_download_helpers_add">เพิ่มตัวช่วย…</string>
+    <string name="settings_download_helpers_add_title">เลือกแอป helper</string>
+    <string name="settings_download_helpers_add_no_answer">ไฟล์ที่เลือกไม่มีการตอบสนองในฐานะตัวช่วยดาวน์โหลด</string>
+    <string name="settings_download_helpers_add_invalid">ไฟล์ที่เลือกส่งคืนข้อมูลเมตาของตัวช่วยที่ไม่ถูกต้อง</string>
+    <string name="settings_download_helpers_add_not_saved">ไม่สามารถบันทึกตัวช่วยลงในโฟลเดอร์ตัวช่วยได้</string>
+    <string name="settings_download_helpers_empty_title">ยังไม่มีแอปตัวช่วย</string>
+    <string name="settings_download_helpers_empty_desc">รันแอปตัวช่วยหนึ่งครั้งเพื่อลงทะเบียนที่นี่ หรือเพิ่มด้วยตนเอง Morphe จะถามว่าต้องการเชื่อถือแอปนี้หรือไม่ก่อนนำไปใช้งาน</string>
+    <string name="settings_download_helpers_untrust">ยกเลิกความเชื่อถือ</string>
+    <string name="settings_download_helpers_tag_trusted">เชื่อถือแล้ว</string>
+    <string name="settings_download_helpers_tag_not_trusted">ไม่เชื่อถือ</string>
+    <string name="settings_download_helpers_tag_missing">หายไป</string>
+    <string name="settings_download_helpers_tag_updated">อัปเดตจาก %1$s</string>
+    <string name="settings_download_helpers_untrusted_desc">จะไม่ถูกใช้งานจนกว่าจะได้รับความเชื่อถือ</string>
+    <string name="settings_download_helpers_missing_desc">ไม่พบไฟล์ตัวช่วย โปรดรันแอปอีกครั้งจากตำแหน่งใหม่ หรือลบออก</string>
+    <string name="settings_download_helpers_open_right_away">เปิดตัวช่วยทันที</string>
+    <string name="settings_download_helpers_open_right_away_desc">ข้ามเมนูดาวน์โหลดและเปิดตัวช่วยที่เชื่อถือได้โดยตรงเมื่อมีตัวช่วยที่เชื่อถือได้เพียงรายเดียว</string>
+    <string name="settings_download_helpers_batch">ดาวน์โหลด APK แบบกลุ่มโดยอัตโนมัติ</string>
+    <string name="settings_download_helpers_batch_desc">ดาวน์โหลด APK ที่ขาดหายไปสำหรับแอปที่อยู่ในคิวโดยใช้ตัวช่วยที่เชื่อถือได้รายแรก</string>
+    <string name="settings_download_helpers_docs">กำลังสร้างตัวช่วยอยู่ใช่ไหม?</string>
+    <string name="settings_download_helpers_docs_desc">เอกสารประกอบสำหรับการสร้าง JAR หรือ helper ที่สามารถรันได้ซึ่งเข้ากันได้กับ Morphe</string>
     <!-- App Info Dialog -->
     <string name="about_component">เดสก์ท็อป</string>
     <string name="about_version_patcher">ตัวแพตช์ v%1$s</string>
@@ -1397,4 +1499,58 @@
     <string name="handoff_toast_deleted">ลบ %1$s แล้ว</string>
     <string name="handoff_toast_links_restored">คืนค่าการจัดการลิงก์เริ่มต้นแล้ว</string>
     <string name="handoff_toast_pick_one">เลือกอุปกรณ์อย่างน้อยหนึ่งเครื่อง</string>
+    <!-- APK Download Helpers -->
+    <string name="download_helper_get_with">ดาวน์โหลดด้วย %1$s</string>
+    <string name="download_helper_get_with_desc">ดาวน์โหลด APK ต้นฉบับและโหลดโดยอัตโนมัติ</string>
+    <string name="download_helper_busy_desc">มีการดาวน์โหลดอื่นที่กำลังดำเนินอยู่</string>
+    <string name="download_helper_open_in_browser">เปิดในเบราว์เซอร์</string>
+    <string name="download_helper_open_in_browser_desc">เปิดหน้าดาวน์โหลดในเบราว์เซอร์ของคุณ</string>
+    <string name="download_helper_untrusted_note">พบ %1$s แต่ยังไม่ได้รับความเชื่อถือ จึงไม่มีตัวเลือกนี้ให้ใช้ที่นี่</string>
+    <string name="download_helper_review">ตรวจสอบ %1$s</string>
+    <string name="download_helper_trust_title">เชื่อถือตัวช่วยนี้หรือไม่?</string>
+    <string name="download_helper_trust_subtitle">พบตัวช่วยดาวน์โหลด APK ใหม่ในคอมพิวเตอร์เครื่องนี้</string>
+    <string name="download_helper_version">เวอร์ชัน %1$s</string>
+    <!-- Version and self-reported author of a download helper -->
+    <string name="download_helper_version_by">v%1$s · โดย %2$s</string>
+    <!-- Field label before the file path of the download helper -->
+    <string name="download_helper_trust_runs">ไฟล์</string>
+    <string name="download_helper_trust_sends">แชร์กับตัวช่วย</string>
+    <string name="download_helper_trust_sends_app">แอปและเวอร์ชันที่เลือก</string>
+    <string name="download_helper_trust_sends_folder">โฟลเดอร์ดาวน์โหลดชั่วคราว</string>
+    <string name="download_helper_trust_never_sends">ไม่เคยแชร์</string>
+    <string name="download_helper_trust_never_sends_keys">คีย์การลงนามและรหัสผ่าน</string>
+    <string name="download_helper_trust_never_sends_settings">การตั้งค่าแอปและแอปที่ถูกแพตช์</string>
+    <string name="download_helper_trust_warning">แอปตัวช่วยจะทำงานโดยตรงบนคอมพิวเตอร์ของคุณ ดังนั้นโปรดเชื่อถือเฉพาะแอปที่คุณรู้จักเท่านั้น Morphe ยังคงตรวจสอบแพ็คเกจและเวอร์ชันของทุกไฟล์ที่ได้รับคืนมาก่อนที่จะทำการแพตช์</string>
+    <string name="download_helper_run_file_title">รันไฟล์นี้หรือไม่?</string>
+    <string name="download_helper_run_file_subtitle">Morphe จะรันไฟล์นี้หนึ่งครั้งเพื่ออ่านข้อมูลเมตาของตัวช่วย</string>
+    <string name="download_helper_run_file_warning">การดำเนินการนี้จะรันไฟล์ก่อนที่คุณจะเชื่อถือไฟล์ โดยเข้าถึงคอมพิวเตอร์ของคุณได้อย่างเต็มที่ โปรดรันเฉพาะไฟล์ที่คุณรู้จักเท่านั้น Morphe จะถามว่าต้องการเชื่อถือไฟล์นี้หรือไม่ในภายหลัง</string>
+    <string name="download_helper_run_file_confirm">รัน</string>
+    <string name="download_helper_not_now">ไม่ใช่ตอนนี้</string>
+    <string name="download_helper_getting_with">กำลังดาวน์โหลดด้วย %1$s</string>
+    <string name="download_helper_failed_title">%1$s ดาวน์โหลดไม่สำเร็จ</string>
+    <string name="download_helper_cancelled_title">ยกเลิกใน %1$s</string>
+    <string name="download_helper_wrong_file_title">APK ไม่ตรงกับ %1$s %2$s</string>
+    <!-- Field label above target ABI and device form factor, e.g. arm64-v8a · Phone -->
+    <string name="download_helper_for_label">เป้าหมาย</string>
+    <string name="download_helper_step_started">เริ่มแล้ว %1$s</string>
+    <string name="download_helper_step_downloading">กำลังดาวน์โหลดด้วย %1$s</string>
+    <string name="download_helper_step_downloaded">ดาวน์โหลดแล้ว</string>
+    <string name="download_helper_step_checking">กำลังตรวจสอบ APK</string>
+    <string name="download_helper_step_cancelled">ยกเลิกแล้ว</string>
+    <string name="download_helper_keep_using">คุณสามารถใช้งาน Morphe ต่อได้ในขณะที่กำลังดาวน์โหลด APK</string>
+    <string name="download_helper_said">ข้อความจาก %1$s</string>
+    <string name="download_helper_failed_no_reason">แอปตัวช่วยปิดการทำงานโดยไม่ได้ส่งคืนผลลัพธ์</string>
+    <string name="download_helper_could_not_start">ไม่สามารถเริ่มต้นแอปตัวช่วยได้ โปรดตรวจสอบว่าไฟล์ยังคงอยู่และสามารถรันบนคอมพิวเตอร์เครื่องนี้ได้</string>
+    <string name="download_helper_no_file">แอปตัวช่วยไม่ได้ส่งคืนไฟล์ .apk, .apkm, .xapk หรือ .apks ที่ถูกต้องแม้แต่ไฟล์เดียว</string>
+    <string name="download_helper_split_not_allowed">แอปตัวช่วยส่งคืนไฟล์ APK แบบแยกส่วน แต่จำเป็นต้องใช้ APK แบบเต็ม</string>
+    <string name="download_helper_cancelled_body">การดาวน์โหลดถูกยกเลิกในแอปตัวช่วยก่อนที่จะเสร็จสิ้น</string>
+    <string name="download_helper_checked_file">การตรวจสอบล้มเหลว</string>
+    <string name="download_helper_wrong_file_body">แอปผู้ช่วยส่งคืน %1$s แทนที่จะเป็น %2$s ไฟล์ถูกยกเลิกแล้ว</string>
+    <string name="download_helper_not_saved_title">ไม่สามารถบันทึก %1$s %2$s ได้</string>
+    <string name="download_helper_not_saved_body">ไม่สามารถบันทึก APK ที่ดาวน์โหลดได้ โปรดตรวจสอบว่ามีพื้นที่ว่างในดิสก์เพียงพอ</string>
+    <string name="download_helper_unreadable_file">ไม่สามารถอ่าน APK ที่ส่งคืนโดยแอปผู้ช่วยได้ ไฟล์ถูกยกเลิกแล้ว</string>
+    <string name="download_helper_try_version">ลอง %1$s</string>
+    <!-- Label before the badge naming which download helper provided the APK -->
+    <string name="download_helper_downloaded_by">ดาวน์โหลดโดย</string>
+    <string name="download_helper_other_version">ขอ %1$s · เวอร์ชันนี้ได้รับการรองรับเช่นกัน</string>
 </resources>

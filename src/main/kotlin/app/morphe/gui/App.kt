@@ -28,16 +28,15 @@ import app.morphe.engine.PatchEngine
 import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.util.Logger
 import app.morphe.gui.batch.BatchPatchCoordinator
-import app.morphe.gui.data.model.MorpheFill
+import app.morphe.gui.data.model.AppConfig
 import app.morphe.gui.data.model.MotionPreference
-import app.morphe.gui.data.model.NotificationPreferences
 import app.morphe.gui.data.repository.ActiveMode
 import app.morphe.gui.data.repository.ConfigRepository
 import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.data.repository.UpdateCheckRepository
 import app.morphe.gui.data.repository.isRtlLanguage
-import app.morphe.gui.di.appModule
 import app.morphe.gui.ui.components.CardFillHost
+import app.morphe.gui.ui.components.DownloadHelperTrustPrompt
 import app.morphe.gui.ui.components.LocalFrameWindowScope
 import app.morphe.gui.ui.components.LocalSettingsState
 import app.morphe.gui.ui.components.SettingsPage
@@ -61,6 +60,8 @@ import app.morphe.gui.ui.theme.ThemeStyle
 import app.morphe.gui.ui.theme.backgrounds.AnimatedBackground
 import app.morphe.gui.ui.theme.backgrounds.BackgroundType
 import app.morphe.gui.ui.theme.backgrounds.LocalParallaxState
+import app.morphe.gui.ui.theme.backgrounds.RandomBackground
+import app.morphe.gui.ui.theme.backgrounds.RandomBackgroundInterval
 import app.morphe.gui.ui.theme.backgrounds.rememberParallaxState
 import app.morphe.gui.ui.theme.screenScrim
 import app.morphe.gui.util.AppNotifier
@@ -72,18 +73,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
-import org.koin.compose.KoinApplication
 import org.koin.compose.koinInject
-import org.koin.core.logger.Level as KoinLevel
-import org.koin.core.logger.Logger as KoinLogger
-import org.koin.core.logger.MESSAGE
-import org.koin.dsl.koinConfiguration
 
 @Serializable
 data object HomeScreenRoute
 
 @Serializable
-data object PatchesScreenRoute
+data class PatchesScreenRoute(
+    val showChangelogOnly: Boolean = false,
+)
 
 @Serializable
 data object PatchSelectionScreenRoute
@@ -133,7 +131,7 @@ fun <T : Any> NavBackStackEntry.getComplexArg(): T? = savedStateHandle["args"]
 
 private val systemDefaultLocale = Locale.getDefault()
 
-private fun applyLocale(language: String) {
+internal fun applyLocale(language: String) {
     Locale.setDefault(
         if (language.isNotBlank() && language != "system") {
             Locale.forLanguageTag(language)
@@ -195,6 +193,10 @@ val LocalShowMoreAppsCard = compositionLocalOf<MutableState<Boolean>> {
     error("No LocalShowMoreAppsCard provided")
 }
 
+val LocalShowGreetingPhrases = compositionLocalOf<MutableState<Boolean>> {
+    error("No LocalShowGreetingPhrases provided")
+}
+
 /** Auto-start ADB preference state. */
 data class AdbPreferenceState(
     val enabled: Boolean,
@@ -207,37 +209,11 @@ val LocalAdbPreference = staticCompositionLocalOf<AdbPreferenceState> {
 
 @Composable
 fun app(
-    initialSimplifiedMode: Boolean = true,
-    onExitApplication: () -> Unit = {},
-) {
-    KoinApplication(koinConfiguration {
-        logger(KoinLoggerAdapter)
-        modules(appModule)
-    }) {
-        appContent(
-            initialSimplifiedMode = initialSimplifiedMode,
-            onExitApplication = onExitApplication,
-        )
-    }
-}
-
-private object KoinLoggerAdapter : KoinLogger(KoinLevel.INFO) {
-    override fun display(level: KoinLevel, msg: MESSAGE) {
-        val taggedMessage = "[Koin] $msg"
-        when (level) {
-            KoinLevel.ERROR -> Logger.error(taggedMessage)
-            KoinLevel.WARNING -> Logger.warn(taggedMessage)
-            KoinLevel.INFO -> Logger.info(taggedMessage)
-            KoinLevel.DEBUG -> Logger.debug(taggedMessage)
-            KoinLevel.NONE -> Unit
-        }
-    }
-}
-
-@Composable
-private fun appContent(
+    initialConfig: AppConfig,
     initialSimplifiedMode: Boolean,
-    onExitApplication: () -> Unit,
+    initialAutoStartAdb: Boolean,
+    onExitApplication: () -> Unit = {},
+    onReady: () -> Unit = {},
 ) {
     val configRepository: ConfigRepository = koinInject()
     val engineConfigRepository: EngineConfigRepository = koinInject()
@@ -248,67 +224,39 @@ private fun appContent(
     val patchingSession by patchingSessionTracker.state.collectAsState()
     val batchState by batchPatchCoordinator.state.collectAsState()
     val scope = rememberCoroutineScope()
-    val enableParallaxState = remember { mutableStateOf(true) }
+    val enableParallaxState = remember { mutableStateOf(initialConfig.enableParallax) }
     val [parallaxState, parallaxMod] = rememberParallaxState(
         enableParallax = enableParallaxState.value,
         coroutineScope = scope
     )
 
-    var themePreference by remember { mutableStateOf(ThemePreference.SYSTEM) }
-    var themeStyle by remember { mutableStateOf(ThemeStyle.MORPHE) }
+    var themePreference by remember { mutableStateOf(initialConfig.getThemePreference()) }
+    var themeStyle by remember { mutableStateOf(initialConfig.getThemeStyle()) }
     var isSimpleMode by remember { mutableStateOf(initialSimplifiedMode) }
-    var appLanguage by remember { mutableStateOf("system") }
-    var autoStartAdb by remember { mutableStateOf(false) }
-    var isLoading by remember { mutableStateOf(true) }
-    val backgroundTypeState = remember { mutableStateOf(BackgroundType.CIRCLES) }
-    var cardFills by remember { mutableStateOf(emptyMap<String, MorpheFill>()) }
-    var globalCardFill by remember { mutableStateOf<MorpheFill?>(null) }
-    val sharpCornersState = remember { mutableStateOf(false) }
-    val outlinesState = remember { mutableStateOf(true) }
-    val downloadMissingAppIconsState = remember { mutableStateOf(true) }
-    val motionPreferenceState = remember { mutableStateOf(MotionPreference.SYSTEM) }
-    val notificationPreferencesState = remember { mutableStateOf(NotificationPreferences()) }
+    var appLanguage by remember { mutableStateOf(initialConfig.language) }
+    var autoStartAdb by remember { mutableStateOf(initialAutoStartAdb) }
+    val backgroundTypeState = remember { mutableStateOf(initialConfig.getBackgroundType()) }
+    val randomBackgroundIntervalState = remember { mutableStateOf(initialConfig.getRandomBackgroundInterval()) }
+    val previousLaunchRandomBackground = initialConfig.getLastRandomBackground()
+    var cardFills by remember { mutableStateOf(initialConfig.cardFills) }
+    var globalCardFill by remember { mutableStateOf(initialConfig.globalCardFill) }
+    val sharpCornersState = remember { mutableStateOf(initialConfig.useSharpCorners) }
+    val outlinesState = remember { mutableStateOf(initialConfig.useOutlines) }
+    val downloadMissingAppIconsState = remember { mutableStateOf(initialConfig.downloadMissingAppIcons) }
+    val motionPreferenceState = remember { mutableStateOf(initialConfig.motionPreference) }
+    val notificationPreferencesState = remember { mutableStateOf(initialConfig.notifications) }
     val systemReducedMotion by produceState(false) { value = SystemMotion.prefersReducedMotion() }
-    val showMoreAppsCardState = remember { mutableStateOf(true) }
+    val showMoreAppsCardState = remember { mutableStateOf(initialConfig.showMoreAppsCard) }
+    val showGreetingPhrasesState = remember { mutableStateOf(initialConfig.showGreetingPhrases) }
     val backgroundSpeedState = remember { mutableFloatStateOf(1f) }
     val patchingCompletedState = remember { mutableStateOf(false) }
+    val customAccentColorState = remember { mutableStateOf(initialConfig.customAccentColorArgb) }
 
     LaunchedEffect(Unit) {
-        patchSourceManager.initialize()
-        val config = configRepository.loadConfig()
-        themePreference = config.getThemePreference()
-        themeStyle = config.getThemeStyle()
-        isSimpleMode = config.useSimpleMode
-        backgroundTypeState.value = try {
-            BackgroundType.valueOf(config.backgroundType)
-        } catch (_: Exception) {
-            BackgroundType.CIRCLES
+        scope.launch(Dispatchers.IO) {
+            patchSourceManager.refreshBlocklist()
         }
-        enableParallaxState.value = config.enableParallax
-        cardFills = config.cardFills
-        globalCardFill = config.globalCardFill
-        sharpCornersState.value = config.useSharpCorners
-        outlinesState.value = config.useOutlines
-        downloadMissingAppIconsState.value = config.downloadMissingAppIcons
-        motionPreferenceState.value = config.motionPreference
-        notificationPreferencesState.value = config.notifications
-        showMoreAppsCardState.value = config.showMoreAppsCard
-
-        appLanguage = config.language
-        applyLocale(config.language)
-
-        autoStartAdb = engineConfigRepository.loadConfig().autoStartAdb
-        // Publish initial active mode before view models subscribe.
-        patchSourceManager.setActiveMode(
-            if (isSimpleMode) ActiveMode.SIMPLE else ActiveMode.EXPERT
-        )
-        isLoading = false
-    }
-
-    val customAccentColorState = remember { mutableStateOf<Int?>(null) }
-    LaunchedEffect(Unit) {
-        val config = configRepository.loadConfig()
-        customAccentColorState.value = config.customAccentColorArgb
+        onReady()
     }
 
     val onThemeChange: (ThemePreference) -> Unit = { newTheme ->
@@ -380,9 +328,9 @@ private fun appContent(
         onChange = onAutoStartAdbChange
     )
 
-    // Start DeviceMonitor once config loads if auto-start ADB is enabled.
-    LaunchedEffect(isLoading, autoStartAdb) {
-        if (!isLoading && autoStartAdb) {
+    // Start DeviceMonitor if auto-start ADB is enabled.
+    LaunchedEffect(autoStartAdb) {
+        if (autoStartAdb) {
             DeviceMonitor.startMonitoring()
         }
     }
@@ -390,6 +338,26 @@ private fun appContent(
     DisposableEffect(Unit) {
         onDispose {
             DeviceMonitor.stopMonitoring()
+        }
+    }
+
+    val resolvedRandomBackground = if (backgroundTypeState.value == BackgroundType.RANDOM) {
+        remember(randomBackgroundIntervalState.value, previousLaunchRandomBackground) {
+            RandomBackground.resolve(
+                interval = randomBackgroundIntervalState.value,
+                previousLaunch = previousLaunchRandomBackground,
+            )
+        }
+    } else {
+        null
+    }
+
+    LaunchedEffect(backgroundTypeState.value, randomBackgroundIntervalState.value, resolvedRandomBackground) {
+        if (backgroundTypeState.value == BackgroundType.RANDOM &&
+            randomBackgroundIntervalState.value == RandomBackgroundInterval.ON_LAUNCH &&
+            resolvedRandomBackground != null
+        ) {
+            configRepository.setLastRandomBackground(resolvedRandomBackground.name)
         }
     }
 
@@ -408,11 +376,14 @@ private fun appContent(
         outlinesState = outlinesState,
         customAccentColorState = customAccentColorState,
         backgroundTypeState = backgroundTypeState,
+        randomBackgroundIntervalState = randomBackgroundIntervalState,
+        resolvedRandomBackgroundProvider = { resolvedRandomBackground },
         enableParallaxState = enableParallaxState,
         downloadMissingAppIconsState = downloadMissingAppIconsState,
         motionPreferenceState = motionPreferenceState,
         notificationPreferencesState = notificationPreferencesState,
         showMoreAppsCardState = showMoreAppsCardState,
+        showGreetingPhrasesState = showGreetingPhrasesState,
     )
     LaunchedEffect(notificationPreferencesState.value) {
         AppNotifier.preferences = notificationPreferencesState.value
@@ -451,6 +422,7 @@ private fun appContent(
                     MotionPreference.REDUCED -> true
                 },
                 LocalShowMoreAppsCard provides showMoreAppsCardState,
+                LocalShowGreetingPhrases provides showGreetingPhrasesState,
                 LocalBackgroundSpeed provides backgroundSpeedState,
                 LocalPatchingCompleted provides patchingCompletedState
             ) {
@@ -502,6 +474,7 @@ private fun appContent(
                             Box(modifier = Modifier.fillMaxWidth().weight(1f).then(parallaxMod)) {
                                 AnimatedBackground(
                                     type = backgroundTypeState.value,
+                                    resolvedType = resolvedRandomBackground,
                                     enableParallax = enableParallaxState.value,
                                     speedMultiplier = { backgroundSpeedState.floatValue },
                                     patchingCompleted = { patchingCompletedState.value }
@@ -510,86 +483,86 @@ private fun appContent(
                                 val navController = rememberNavController()
 
                                 CompositionLocalProvider(LocalNavController provides navController) {
-                                    if (!isLoading) {
-                                        NavHost(
-                                            navController = navController,
-                                            startDestination = HomeScreenRoute,
-                                            enterTransition = { Animations.screenEnter },
-                                            exitTransition = { Animations.screenExit },
-                                            popEnterTransition = { Animations.screenEnter },
-                                            popExitTransition = { Animations.screenExit }
-                                        ) {
-                                            composable<HomeScreenRoute> {
-                                                HomeScreen()
-                                            }
-                                            composable<PatchesScreenRoute> {
-                                                PatchesScreen()
-                                            }
-                                            composable<PatchSelectionScreenRoute> { backStackEntry ->
-                                                val params = backStackEntry.getComplexArg<PatchSelectionParams>()
-                                                if (params != null) {
-                                                    PatchSelectionScreen(params = params)
-                                                }
-                                            }
-                                            composable<PatchingScreenRoute> { backStackEntry ->
-                                                val config = backStackEntry.getComplexArg<PatchEngine.Config>()
-                                                if (config != null) {
-                                                    PatchingScreen(config = config)
-                                                }
-                                            }
-                                            composable<ResultScreenRoute> { backStackEntry ->
-                                                (val outputPath, val isMount, val patchDuration) = backStackEntry.toRoute<ResultScreenRoute>()
-                                                ResultScreen(outputPath = outputPath, isMount = isMount, patchDuration = patchDuration)
-                                            }
-                                            composable<BatchPatcherScreenRoute> {
-                                                BatchPatcherScreen()
-                                            }
-                                            composable<SettingsScreenRoute>(
-                                                enterTransition = { Animations.pushEnter },
-                                                exitTransition = { Animations.pushExit },
-                                                popEnterTransition = { Animations.pushEnter },
-                                                popExitTransition = { Animations.pushExit }
-                                            ) { backStackEntry ->
-                                                val route = backStackEntry.toRoute<SettingsScreenRoute>()
-                                                SettingsPage(
-                                                    initialSection = route.section?.let { name -> SettingsSectionId.entries.firstOrNull { it.name == name } },
-                                                    showBackHeader = true,
-                                                    onBack = {
-                                                        val cameFromPatching = navController.previousBackStackEntry
-                                                            ?.destination
-                                                            ?.hasRoute<PatchingScreenRoute>() == true
-                                                        (val runId, val status, val completedOutput = outputPath, val isMount, val hasAutoNavigated) =
-                                                            patchingSessionTracker.state.value
-                                                        when {
-                                                            cameFromPatching &&
-                                                                status == PatchingStatus.COMPLETED &&
-                                                                !hasAutoNavigated &&
-                                                                completedOutput != null -> {
-                                                                patchingSessionTracker.markAutoNavigated(runId)
-                                                                navController.navigate(
-                                                                    ResultScreenRoute(
-                                                                        outputPath = completedOutput,
-                                                                        isMount = isMount,
-                                                                    )
-                                                                ) {
-                                                                    popUpTo<HomeScreenRoute> { inclusive = false }
-                                                                }
-                                                            }
-                                                            cameFromPatching &&
-                                                                (status == PatchingStatus.FAILED ||
-                                                                    status == PatchingStatus.CANCELLED) &&
-                                                                !hasAutoNavigated -> {
-                                                                patchingSessionTracker.markAutoNavigated(runId)
-                                                                navController.popBackStack()
-                                                            }
-                                                            else -> navController.popBackStack()
-                                                        }
-                                                    },
-                                                    modifier = Modifier.background(screenScrim),
-                                                )
+                                    NavHost(
+                                        navController = navController,
+                                        startDestination = HomeScreenRoute,
+                                        enterTransition = { Animations.screenEnter },
+                                        exitTransition = { Animations.screenExit },
+                                        popEnterTransition = { Animations.screenEnter },
+                                        popExitTransition = { Animations.screenExit }
+                                    ) {
+                                        composable<HomeScreenRoute> {
+                                            HomeScreen()
+                                        }
+                                        composable<PatchesScreenRoute> { backStackEntry ->
+                                            val route = backStackEntry.toRoute<PatchesScreenRoute>()
+                                            PatchesScreen(showChangelogOnly = route.showChangelogOnly)
+                                        }
+                                        composable<PatchSelectionScreenRoute> { backStackEntry ->
+                                            val params = backStackEntry.getComplexArg<PatchSelectionParams>()
+                                            if (params != null) {
+                                                PatchSelectionScreen(params = params)
                                             }
                                         }
+                                        composable<PatchingScreenRoute> { backStackEntry ->
+                                            val config = backStackEntry.getComplexArg<PatchEngine.Config>()
+                                            if (config != null) {
+                                                PatchingScreen(config = config)
+                                            }
+                                        }
+                                        composable<ResultScreenRoute> { backStackEntry ->
+                                            (val outputPath, val isMount, val patchDuration) = backStackEntry.toRoute<ResultScreenRoute>()
+                                            ResultScreen(outputPath = outputPath, isMount = isMount, patchDuration = patchDuration)
+                                        }
+                                        composable<BatchPatcherScreenRoute> {
+                                            BatchPatcherScreen()
+                                        }
+                                        composable<SettingsScreenRoute>(
+                                            enterTransition = { Animations.pushEnter },
+                                            exitTransition = { Animations.pushExit },
+                                            popEnterTransition = { Animations.pushEnter },
+                                            popExitTransition = { Animations.pushExit }
+                                        ) { backStackEntry ->
+                                            val route = backStackEntry.toRoute<SettingsScreenRoute>()
+                                            SettingsPage(
+                                                initialSection = route.section?.let { name -> SettingsSectionId.entries.firstOrNull { it.name == name } },
+                                                showBackHeader = true,
+                                                onBack = {
+                                                    val cameFromPatching = navController.previousBackStackEntry
+                                                        ?.destination
+                                                        ?.hasRoute<PatchingScreenRoute>() == true
+                                                    (val runId, val status, val completedOutput = outputPath, val isMount, val hasAutoNavigated) =
+                                                        patchingSessionTracker.state.value
+                                                    when {
+                                                        cameFromPatching &&
+                                                            status == PatchingStatus.COMPLETED &&
+                                                            !hasAutoNavigated &&
+                                                            completedOutput != null -> {
+                                                            patchingSessionTracker.markAutoNavigated(runId)
+                                                            navController.navigate(
+                                                                ResultScreenRoute(
+                                                                    outputPath = completedOutput,
+                                                                    isMount = isMount,
+                                                                )
+                                                            ) {
+                                                                popUpTo<HomeScreenRoute> { inclusive = false }
+                                                            }
+                                                        }
+                                                        cameFromPatching &&
+                                                            (status == PatchingStatus.FAILED ||
+                                                                status == PatchingStatus.CANCELLED) &&
+                                                            !hasAutoNavigated -> {
+                                                            patchingSessionTracker.markAutoNavigated(runId)
+                                                            navController.popBackStack()
+                                                        }
+                                                        else -> navController.popBackStack()
+                                                    }
+                                                },
+                                                modifier = Modifier.background(screenScrim),
+                                            )
+                                        }
                                     }
+                                    DownloadHelperTrustPrompt()
                                 }
                             }
                         }

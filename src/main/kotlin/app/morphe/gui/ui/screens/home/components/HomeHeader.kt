@@ -193,6 +193,28 @@ internal fun MultiSourceHintBanner(
     )
 }
 
+/** Non-dismissible error banner displayed when one or more configured patch sources are on the remote blocklist. */
+@Composable
+internal fun BlockedSourcesBanner(
+    count: Int,
+    onManageSources: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    MorpheBanner(
+        title = stringResource(Res.string.home_blocked_source_title),
+        subtitle = pluralStringResource(Res.plurals.home_blocked_source_subtitle, count, count),
+        tone = MorpheBannerTone.Error,
+        icon = MorpheIcons.Block,
+        onDismiss = null,
+        modifier = modifier,
+    ) {
+        MorpheBannerAction(
+            label = stringResource(Res.string.home_header_manage_sources_button),
+            onClick = onManageSources,
+        )
+    }
+}
+
 /** Warning banner displayed when one or more patch sources fail to load. */
 @Composable
 internal fun SourcesFailedBanner(

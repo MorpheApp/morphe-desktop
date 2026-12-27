@@ -13,6 +13,12 @@
     <!-- Home Screen - SupportedAppListRow -->
     <!-- Home Screen - SupportedAppsListPane -->
     <!-- Home Screen - YourAppsPane -->
+    <!-- Home Screen - Time-of-day greetings -->
+    <string name="home_greeting_3">సిద్ధమవ్వండి, ఇది ప్యాచ్ చేసే వేళ</string>
+    <string name="home_greeting_4">మరో రోజు, మరో ప్రకటన లేని కళాఖండం</string>
+    <string name="home_greeting_6">మీ ఆప్లకు క్రమశిక్షణ నేర్పిద్దామా</string>
+    <string name="home_greeting_morning_2">శుభోదయం! అప్లు వాటికవే ప్యాచ్ అవ్వవు </string>
+    <string name="home_greeting_evening_1">శుభ సాయంకాలం! సాయంకాలంలో ప్యాచులే వేరు</string>
     <!-- Patches Screen -->
     <!-- Patch Selection Screen -->
     <!-- Patching Screen -->
@@ -28,6 +34,7 @@
     <!-- Error Dialog -->
     <!-- Banners -->
     <string name="home_sources_failed_title">కొన్ని ప్యాచు మూలాలు అందుబాటులోలేవు</string>
+    <string name="home_blocked_source_title">నిషేధించిన ప్యాచు మూలం గుర్తించబడింది</string>
     <!-- Licenses Dialog -->
     <!-- Settings -->
     <!-- Settings - Appearance -->
@@ -38,6 +45,7 @@
     <!-- Settings - Keystore Info Dialog -->
     <!-- Settings - Runtime Logs -->
     <!-- Settings - Access Tokens -->
+    <!-- Settings - APK Download Helpers -->
     <!-- App Info Dialog -->
     <!-- Months of the first and the latest commit of a contributor, such as Jan 2025 and Mar 2026 -->
     <!-- Changelog Dialog -->
@@ -47,4 +55,9 @@
     <!-- More apps card & community patches -->
     <!-- Result screen: handoff -->
     <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <!-- APK Download Helpers -->
+    <!-- Version and self-reported author of a download helper -->
+    <!-- Field label before the file path of the download helper -->
+    <!-- Field label above target ABI and device form factor, e.g. arm64-v8a · Phone -->
+    <!-- Label before the badge naming which download helper provided the APK -->
 </resources>

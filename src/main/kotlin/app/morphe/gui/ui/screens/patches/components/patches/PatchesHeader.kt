@@ -36,6 +36,7 @@ internal fun PatchesHeader(
     onBackClick: () -> Unit,
     onRefreshClick: () -> Unit,
     modifier: Modifier = Modifier,
+    showRefresh: Boolean = true,
     leading: (@Composable () -> Unit)? = null,
 ) {
     val dividerColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.08f)
@@ -86,7 +87,7 @@ internal fun PatchesHeader(
             }
         }
 
-        if (!isLocalSource) {
+        if (!isLocalSource && showRefresh) {
             MorpheIconButton(
                 onClick = onRefreshClick,
                 icon = MorpheIcons.Refresh,
