@@ -360,6 +360,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="patch_selection_cmd_preview">Pregled naredbe</string>
     <string name="patch_selection_root_mode_description">Root mount način</string>
     <string name="patch_selection_lock_unavailable">Nedostupno za root mount</string>
+    <string name="patch_selection_lock_required">Potrebno</string>
     <string name="patch_selection_continue_on_error_tooltip">Nastavi s primjenom zakrpa čak i ako neka zakrpa ne uspije</string>
     <string name="patch_selection_continue_on_error_description">Nastavi unatoč pogrešci</string>
     <string name="patch_selection_no_patches_found">Nema pronađenih patcheva</string>

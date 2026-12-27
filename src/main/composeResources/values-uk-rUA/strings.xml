@@ -354,7 +354,7 @@
     <string name="patch_selection_cmd_preview">Попередній перегляд команди</string>
     <string name="patch_selection_root_mode_description">Режим root-монтування</string>
     <string name="patch_selection_lock_unavailable">Недоступно для root-монтування</string>
-    <string name="patch_selection_lock_required">Обов'язково</string>
+    <string name="patch_selection_lock_required">Обов'язковий</string>
     <string name="patch_selection_continue_on_error_tooltip">Продовжувати патчинг, навіть якщо якийсь патч не спрацює</string>
     <string name="patch_selection_continue_on_error_description">Продовжувати при помилці</string>
     <string name="patch_selection_no_patches_found">Патчі не знайдено</string>

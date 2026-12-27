@@ -354,6 +354,7 @@
     <string name="patch_selection_cmd_preview">Pratinjau perintah</string>
     <string name="patch_selection_root_mode_description">Mode pemasang root</string>
     <string name="patch_selection_lock_unavailable">Tidak tersedia untuk root mount</string>
+    <string name="patch_selection_lock_required">Diperlukan</string>
     <string name="patch_selection_continue_on_error_tooltip">Lanjutkan menambal meskipun ada tambalan yang gagal</string>
     <string name="patch_selection_continue_on_error_description">Lanjutkan saat terjadi kesalahan</string>
     <string name="patch_selection_no_patches_found">Tambalan tidak ditemukan</string>
