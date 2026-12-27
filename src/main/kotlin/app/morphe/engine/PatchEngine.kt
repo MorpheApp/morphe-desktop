@@ -39,6 +39,7 @@ import app.morphe.patcher.logging.toMorpheLogger
 import app.morphe.patcher.patch.FormFactor
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.appliesTo
+import app.morphe.patcher.patch.namedDependencies
 import app.morphe.patcher.patch.narrowingFormFactor
 import app.morphe.patcher.patch.setOptions
 import app.morphe.patcher.patch.supports
@@ -535,16 +536,21 @@ object PatchEngine {
                             writePatchBundles(config.optionsFile, patchesSnapshotForFinally)
                         }
                     }
-                    val filtered = filterPatches(
+                    val filtered = filterBundlePatches(
                         patches = config.patches,
+                        names = emptyMap(),
                         packageName = packageName,
                         packageVersion = packageVersion,
                         packageVersionCode = packageVersionCode,
                         formFactor = config.patches.narrowingFormFactor(packageName, config.inputApk),
-                        enabledPatches = config.enabledPatches,
-                        disabledPatches = config.disabledPatches,
-                        exclusiveMode = config.exclusiveMode,
-                        forceCompatibility = config.forceCompatibility,
+                        enabledNames = config.enabledPatches,
+                        enabledIndices = emptySet(),
+                        disabledNames = config.disabledPatches,
+                        disabledIndices = emptySet(),
+                        jsonEnabledPatches = emptySet(),
+                        jsonDisabledPatches = emptySet(),
+                        exclusive = config.exclusiveMode,
+                        force = config.forceCompatibility,
                         log = ::info,
                     )
                     val jsonOptions = config.optionsFile?.takeIf { it.exists() }?.let { file ->
@@ -836,7 +842,9 @@ object PatchEngine {
         exclusive: Boolean,
         force: Boolean,
         log: (String) -> Unit,
-    ): Set<Patch> = buildSet {
+    ): Set<Patch> {
+        val selected = mutableMapOf<Patch, String>()
+        val disabled = mutableMapOf<Patch, String>()
         val enabledLower = enabledNames.map { it.lowercase() }.toSet()
         val disabledLower = disabledNames.map { it.lowercase() }.toSet()
 
@@ -849,14 +857,14 @@ object PatchEngine {
 
             val isCliDisabled = patchNameLower in disabledLower || i in disabledIndices
             if (isCliDisabled) {
-                log("Skipping disabled: $patchName")
+                disabled[patch] = patchName
                 return@patchLoop
             }
 
             val isCliEnabled = patchNameLower in enabledLower || i in enabledIndices
             val isJsonDisabled = !isCliEnabled && patchNameLower in jsonDisabledPatches
             if (isJsonDisabled) {
-                log("Skipping disabled: $patchName (from options file)")
+                disabled[patch] = "$patchName (from options file)"
                 return@patchLoop
             }
 
@@ -864,50 +872,32 @@ object PatchEngine {
             val isEnabled = !exclusive && patch.default
 
             if (!(isEnabled || isCliEnabled || isJsonEnabled)) {
-                log("Skipping disabled: $patchName (default)")
+                disabled[patch] = "$patchName (default)"
                 return@patchLoop
             }
 
-            add(patch)
+            selected[patch] = patchName
         }
+
+        logDisabled(disabled, selected, log)
+        return selected.keys
     }
 
-    private fun filterPatches(
-        patches: Set<Patch>,
-        packageName: String,
-        packageVersion: String,
-        packageVersionCode: Long?,
-        formFactor: FormFactor?,
-        enabledPatches: Set<String>,
-        disabledPatches: Set<String>,
-        exclusiveMode: Boolean,
-        forceCompatibility: Boolean,
-        log: (String) -> Unit,
-    ): Set<Patch> = buildSet {
-        val disabledLower = disabledPatches.map { it.lowercase() }.toSet()
-        val enabledLower = enabledPatches.map { it.lowercase() }.toSet()
+    /**
+     * Logs the [disabled] patches, both maps holding the label of each patch. One that a [selected]
+     * patch depends on is still applied, so it is not logged as skipped.
+     */
+    private fun logDisabled(disabled: Map<Patch, String>, selected: Map<Patch, String>, log: (String) -> Unit) {
+        val dependents = selected
+            .flatMap { [patch, label] -> patch.namedDependencies().map { it to label } }
+            .groupBy({ it.first }, { it.second })
 
-        patches.forEach patchLoop@{ patch ->
-            val patchName = patch.name ?: return@patchLoop
-            val patchNameLower = patchName.lowercase()
-
-            if (!isPatchCompatible(patch, patchName, packageName, packageVersion, packageVersionCode, formFactor, forceCompatibility, log)) {
-                return@patchLoop
-            }
-
-            if (patchNameLower in disabledLower) {
-                log("Skipping disabled: $patchName")
-                return@patchLoop
-            }
-
-            val isManuallyEnabled = patchNameLower in enabledLower
-            val isEnabledByDefault = !exclusiveMode && patch.default
-
-            if (!(isEnabledByDefault || isManuallyEnabled)) {
-                return@patchLoop
-            }
-
-            add(patch)
+        disabled.forEach { [patch, label] ->
+            val requiredBy = dependents[patch]
+            log(
+                if (requiredBy == null) "Skipping disabled: $label"
+                else "Including disabled: $label, required by ${requiredBy.joinToString()}"
+            )
         }
     }
 
