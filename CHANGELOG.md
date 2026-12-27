@@ -1,3 +1,28 @@
+# [2.9.0](https://github.com/MorpheApp/morphe-desktop/compare/v2.8.0...v2.9.0) (2026-12-27)
+
+
+### Bug Fixes
+
+* Don't reload patch sources when switching modes ([0bebad2](https://github.com/MorpheApp/morphe-desktop/commit/0bebad23fa58c84f451899b23e4c0ed5dd59879f))
+* Improve patch update detection and changelog matching ([cf2e2aa](https://github.com/MorpheApp/morphe-desktop/commit/cf2e2aab5089b669e530206cc1a8b8869c798181))
+* Keep app, source, and brand colors out of Monochrome mode ([1a27cfc](https://github.com/MorpheApp/morphe-desktop/commit/1a27cfc9d6f52f5fb54538c6ef17ce0bba13b52a))
+* Keep renamed patches on Repatch and tell same-named ones apart ([0d35b21](https://github.com/MorpheApp/morphe-desktop/commit/0d35b21f1def25fb31574b26b933f3ac84fe879b))
+* Prevent window flash and resize jump on startup ([15e5088](https://github.com/MorpheApp/morphe-desktop/commit/15e5088c497e3ab8aa1285892750b4b46ae73c1b))
+
+
+### Features
+
+* Add random background mode with rotation interval ([dfabaed](https://github.com/MorpheApp/morphe-desktop/commit/dfabaed097c0dc6eac354b2b57bf51f076369029))
+* Add remote patch source blocklist ([3c086ad](https://github.com/MorpheApp/morphe-desktop/commit/3c086ad765a6bc57f22d8464b130cddf48182554))
+* Add support for APK download helpers ([#507](https://github.com/MorpheApp/morphe-desktop/issues/507)) ([e163b44](https://github.com/MorpheApp/morphe-desktop/commit/e163b4444a3b5795b09311b959eccfec2b3a9124))
+* Redesign home screen ([#505](https://github.com/MorpheApp/morphe-desktop/issues/505)) ([44ffe28](https://github.com/MorpheApp/morphe-desktop/commit/44ffe28f78b64cccd5f8e76855ea1d3c680330cf))
+* Redesign the patches table and source cards ([#498](https://github.com/MorpheApp/morphe-desktop/issues/498)) ([8cfcda1](https://github.com/MorpheApp/morphe-desktop/commit/8cfcda16ad77cc7115365b6cf281506e494350a2))
+
+
+### Performance Improvements
+
+* Save accent color once after dragging, not on every tick ([2c41128](https://github.com/MorpheApp/morphe-desktop/commit/2c4112809f018b4558e8b851bad300420c7296b1))
+
 # [2.9.0-dev.2](https://github.com/MorpheApp/morphe-desktop/compare/v2.9.0-dev.1...v2.9.0-dev.2) (2026-12-26)
 
 
