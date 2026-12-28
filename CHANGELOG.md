@@ -1,3 +1,16 @@
+# [2.10.0-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.9.0...v2.10.0-dev.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* Adapt Settings live preview to the 2-column Home layout ([d6ea6b6](https://github.com/MorpheApp/morphe-desktop/commit/d6ea6b62b7dba95eda45718537021d375b1d7c68))
+* Log which patches still include a disabled one ([7d5ad29](https://github.com/MorpheApp/morphe-desktop/commit/7d5ad2939d0e616055952af12e107a17d4c0ae48))
+
+
+### Features
+
+* Add seasonal themes with holiday backgrounds and greetings ([7cdb1d6](https://github.com/MorpheApp/morphe-desktop/commit/7cdb1d63a162694ec89bf95864ba0078a1f0e1e0))
+
 # [2.9.0](https://github.com/MorpheApp/morphe-desktop/compare/v2.8.0...v2.9.0) (2026-12-27)
 
 
