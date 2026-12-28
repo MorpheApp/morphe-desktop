@@ -10,6 +10,7 @@ package app.morphe.engine
 
 import app.morphe.engine.apk.ApkInspector
 import app.morphe.engine.apk.ApkOutputNaming
+import app.morphe.engine.apk.ApkSignature
 import app.morphe.engine.apk.BundleFormats
 import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.engine.options.PatchBundle
@@ -136,6 +137,8 @@ object PatchEngine {
         val patchOptions: Map<String, Map<String, Any?>> = emptyMap(),
         val flatPatchOptions: Map<String, String> = emptyMap(),
         val unsigned: Boolean = false,
+        /** Gives the output the signature of [inputApk] in place of a new one, even if [unsigned] is set. */
+        val keepSignature: Boolean = false,
         val mount: Boolean = false,
         val signerName: String = DEFAULT_SIGNER_NAME,
         val keystoreDetails: ApkUtils.KeyStoreDetails? = null,
@@ -158,7 +161,7 @@ object PatchEngine {
             get() = PatchStep.entries.filter { step ->
                 when (step) {
                     PatchStep.MERGING_SPLITS -> BundleFormats.isBundle(inputApk)
-                    PatchStep.SIGNING -> !unsigned
+                    PatchStep.SIGNING -> !unsigned || keepSignature
                     else -> true
                 }
             }
@@ -235,34 +238,26 @@ object PatchEngine {
             resolveOutputApk(config, outputBaseDir = outputBaseDir, createOutputDir = false).absolutePath
         }
 
+        fun signingFailure(message: String) = Result(
+            success = false,
+            outputPath = failureOutputPath,
+            packageName = "",
+            packageVersion = "",
+            stepResults = listOf(StepResult(PatchStep.SIGNING, false, message)),
+            failureReason = message,
+            failureDetail = message,
+        )
+
         // Verify custom keystore exists before starting.
-        if (!config.unsigned && config.keystoreDetails != null &&
+        if (!config.unsigned && !config.keepSignature && config.keystoreDetails != null &&
             config.keystoreDetails.keyStore != MorpheData.defaultKeystoreFile
         ) {
             val customKeystore = config.keystoreDetails.keyStore
             if (!customKeystore.exists()) {
-                val msg = "Keystore file not found at ${customKeystore.absolutePath}"
-                return@withContext Result(
-                    success = false,
-                    outputPath = failureOutputPath,
-                    packageName = "",
-                    packageVersion = "",
-                    stepResults = listOf(StepResult(PatchStep.SIGNING, false, msg)),
-                    failureReason = msg,
-                    failureDetail = msg,
-                )
+                return@withContext signingFailure("Keystore file not found at ${customKeystore.absolutePath}")
             }
             if (!customKeystore.canRead()) {
-                val msg = "Keystore file is not readable: ${customKeystore.absolutePath}"
-                return@withContext Result(
-                    success = false,
-                    outputPath = failureOutputPath,
-                    packageName = "",
-                    packageVersion = "",
-                    stepResults = listOf(StepResult(PatchStep.SIGNING, false, msg)),
-                    failureReason = msg,
-                    failureDetail = msg,
-                )
+                return@withContext signingFailure("Keystore file is not readable: ${customKeystore.absolutePath}")
             }
         }
 
@@ -320,6 +315,14 @@ object PatchEngine {
             patcherLogger.addHandler(patcherLogHandler)
 
             try {
+                // Read before patching, so that an APK with no signature to keep fails right away
+                val originalSignature = if (config.keepSignature) {
+                    ApkSignature.read(config.inputApk, tempDir)
+                        ?: return@withContext signingFailure("${config.inputApk.name} has no signature to keep")
+                } else {
+                    null
+                }
+
                 val actualInputApk = if (PatchStep.MERGING_SPLITS in config.steps) {
                     report(PatchEvent.StepStarted(PatchStep.MERGING_SPLITS))
                     info("Merging split APK bundle...")
@@ -661,29 +664,34 @@ object PatchEngine {
                         Config.DEFAULT_KEYSTORE_PASSWORD,
                     )
 
-                    if (!rawKeystore.keyStore.exists() && rawKeystore.keyStore != MorpheData.defaultKeystoreFile) {
+                    if (originalSignature == null && !rawKeystore.keyStore.exists() && rawKeystore.keyStore != MorpheData.defaultKeystoreFile) {
                         val msg = "Keystore file not found at ${rawKeystore.keyStore.absolutePath}"
                         stepResults.add(StepResult(PatchStep.SIGNING, false, msg))
                         return@withContext earlyResult("Signing failed: $msg", msg)
                     }
 
                     try {
-                        // The patcher reads PKCS12, BKS and JKS keystores as they are.
-                        // The APK is signed in place: a failed attempt, such as one with the wrong
-                        // keystore password, throws before the file is modified, so the legacy retry
-                        // signs the same unsigned APK.
-                        signWithLegacyFallback(
-                            primary = rawKeystore,
-                            allowLegacyFallback = config.keystoreDetails == null ||
-                                (rawKeystore.alias == Config.DEFAULT_KEYSTORE_ALIAS &&
-                                 rawKeystore.password == Config.DEFAULT_KEYSTORE_PASSWORD),
-                        ) { details ->
-                            ApkUtils.signApk(
-                                rebuiltApk,
-                                rebuiltApk,
-                                config.signerName,
-                                details,
-                            )
+                        if (originalSignature != null) {
+                            info("Keeping the original signature (${originalSignature.schemes.joinToString()})...")
+                            originalSignature.writeTo(rebuiltApk)
+                        } else {
+                            // The patcher reads PKCS12, BKS and JKS keystores as they are.
+                            // The APK is signed in place: a failed attempt, such as one with the wrong
+                            // keystore password, throws before the file is modified, so the legacy retry
+                            // signs the same unsigned APK.
+                            signWithLegacyFallback(
+                                primary = rawKeystore,
+                                allowLegacyFallback = config.keystoreDetails == null ||
+                                    (rawKeystore.alias == Config.DEFAULT_KEYSTORE_ALIAS &&
+                                     rawKeystore.password == Config.DEFAULT_KEYSTORE_PASSWORD),
+                            ) { details ->
+                                ApkUtils.signApk(
+                                    rebuiltApk,
+                                    rebuiltApk,
+                                    config.signerName,
+                                    details,
+                                )
+                            }
                         }
                         stepResults.add(StepResult(PatchStep.SIGNING, true))
                     } catch (e: CancellationException) {

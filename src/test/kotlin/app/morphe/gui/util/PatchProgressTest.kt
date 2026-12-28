@@ -24,6 +24,7 @@ class PatchProgressTest {
         )
         assertEquals(PatchStep.MERGING_SPLITS, PatchEngine.Config(inputApk = File("app.apks")).steps.first())
         assertTrue(PatchStep.SIGNING !in PatchEngine.Config(inputApk = File("app.apk"), unsigned = true).steps)
+        assertTrue(PatchStep.SIGNING in PatchEngine.Config(inputApk = File("app.apk"), unsigned = true, keepSignature = true).steps)
     }
 
     @Test
