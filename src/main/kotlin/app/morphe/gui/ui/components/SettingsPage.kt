@@ -238,17 +238,15 @@ fun SettingsPage(
                         if (target == SettingsSubView.NONE) {
                             if (mainPageInTransition) mainPage(layout, status.update, currentLanguage, showBackHeader)
                         } else {
-                            key(currentLanguage) {
-                                SettingsSubViewContent(
-                                    target = target,
-                                    page = page,
-                                    layout = layout,
-                                    storage = storage,
-                                    update = status.update,
-                                    lockExpertMode = showBackHeader,
-                                    onOpen = { subView = it },
-                                )
-                            }
+                            SettingsSubViewContent(
+                                target = target,
+                                page = page,
+                                layout = layout,
+                                storage = storage,
+                                update = status.update,
+                                lockExpertMode = showBackHeader,
+                                onOpen = { subView = it },
+                            )
                         }
                     }
                     if (!mainPageInTransition && mainPageBuilt) {

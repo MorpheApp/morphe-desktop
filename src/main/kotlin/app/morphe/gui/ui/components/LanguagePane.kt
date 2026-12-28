@@ -120,11 +120,12 @@ fun LanguagePane(
         initialValue = languageRepository.getCachedLanguages(currentLanguageCode) ?: emptyList(),
         key1 = currentLanguageCode,
     ) {
-        value = withContext(Dispatchers.Default) {
+        val languages = withContext(Dispatchers.Default) {
             languageRepository.filterLanguages("", currentLanguageCode)
         }
+        if (value.isEmpty()) value = languages
     }
-    val filteredLanguages = remember(searchQuery, allLanguages, currentLanguageCode) {
+    val filteredLanguages = remember(searchQuery, allLanguages) {
         when {
             allLanguages.isEmpty() -> emptyList()
             searchQuery.isBlank() -> allLanguages
