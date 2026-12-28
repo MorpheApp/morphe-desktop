@@ -494,6 +494,33 @@
     <string name="patching_banner_native_libs_stripped">Stripped</string>
     <string name="patching_error_failed_patches">Failed patches: %1$s</string>
 
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Morphing your app into something awesome… 🏆</string>
+    <string name="patcher_message_2">Teaching old apps new tricks… 🎩</string>
+    <string name="patcher_message_3">Giving your app a digital tune-up… 🔧</string>
+    <string name="patcher_message_4">Brewing digital magic… ☕</string>
+    <string name="patcher_message_5">Coffee break recommended… ☕</string>
+    <string name="patcher_message_6">Look outside, it's nice out there… 🌤️</string>
+    <string name="patcher_message_7">Adjusting 1s and 0s… 🤖</string>
+    <string name="patcher_message_8">Untangling digital spaghetti… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Fixing bugs in the unpatched app… 🪲</string>
+    <string name="patcher_message_10">Great patches are worth the wait… ⏳</string>
+    <string name="patcher_message_11">Polishing pixels until they shine… 💎</string>
+    <string name="patcher_message_12">Please remain seated until the captain turns off the "Patching in progress" sign… 💺✈️</string>
+    <string name="patcher_message_13">Cooking up your patched app, hot and fresh… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Negotiating politely with bytecode… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">All systems nominal… patching trajectory is stable… 🚀</string>
+    <string name="patcher_message_16">Squeezing out extra power, like juice from a digital lemon… 🍋</string>
+    <string name="patcher_message_17">Encouraging the app to accept its new, better self… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Changing the app superposition from unpatched to patched… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Your app has a fever, and the only prescription is more patches… 🩺🔔</string>
+    <string name="patcher_message_20">Removing nonsense. Please stand by… 🗑️</string>
+
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Patch another</string>
     <string name="patcher_report_title">Patching report</string>
