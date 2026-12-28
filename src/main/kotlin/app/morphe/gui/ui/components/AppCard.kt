@@ -24,7 +24,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -81,35 +83,61 @@ internal fun Color.onCardGradient(): Color =
     if (luminance() < CARD_CONTRAST_FLOOR) lerp(this, Color.White, 0.55f) else this
 
 private const val CARD_CONTRAST_FLOOR = 0.40f
+private const val CARD_LIGHT_FILL_LUMINANCE = 0.5f
 
 private const val CHIP_INK_WHITEN = 0.8f
+private const val CHIP_INK_DARKEN = 0.55f
 
 @Immutable
 data class AppCardColors(
     val title: Color,
     val subtitle: Color,
     val chipInk: Color,
+    val chipContainer: Color,
+    val chipContent: Color,
     val isMonochrome: Boolean,
+    val usesDarkContent: Boolean = false,
 )
 
+val LocalAppCardColors = compositionLocalOf<AppCardColors?> { null }
+
 @Composable
-fun appCardColors(): AppCardColors {
-    val isMonochrome = LocalThemeState.current.style == ThemeStyle.MONOCHROME
-    return AppCardColors(
-        title = if (isMonochrome) MaterialTheme.colorScheme.onSurface else Color.White,
-        subtitle = if (isMonochrome) {
-            MaterialTheme.colorScheme.onSurfaceVariant
-        } else {
-            Color.White.copy(alpha = MorpheTheme.alphas.secondaryText)
-        },
-        chipInk = if (isMonochrome) {
-            MaterialTheme.colorScheme.onSurfaceVariant
-        } else {
-            lerp(MorpheTheme.colors.primary, Color.White, CHIP_INK_WHITEN)
-        },
-        isMonochrome = isMonochrome,
+private fun resolveAppCardColors(isMonochrome: Boolean, usesDarkContent: Boolean): AppCardColors = when {
+    isMonochrome -> AppCardColors(
+        title = MaterialTheme.colorScheme.onSurface,
+        subtitle = MaterialTheme.colorScheme.onSurfaceVariant,
+        chipInk = MaterialTheme.colorScheme.onSurfaceVariant,
+        chipContainer = MaterialTheme.colorScheme.surfaceContainerHighest,
+        chipContent = MaterialTheme.colorScheme.onSurfaceVariant,
+        isMonochrome = true,
+        usesDarkContent = false,
+    )
+    usesDarkContent -> AppCardColors(
+        title = Color.Black,
+        subtitle = Color.Black.copy(alpha = 0.72f),
+        chipInk = lerp(MorpheTheme.colors.primary, Color.Black, CHIP_INK_DARKEN),
+        chipContainer = Color.Black.copy(alpha = 0.14f),
+        chipContent = Color.Black,
+        isMonochrome = false,
+        usesDarkContent = true,
+    )
+    else -> AppCardColors(
+        title = Color.White,
+        subtitle = Color.White.copy(alpha = MorpheTheme.alphas.secondaryText),
+        chipInk = lerp(MorpheTheme.colors.primary, Color.White, CHIP_INK_WHITEN),
+        chipContainer = Color.White.copy(alpha = 0.20f),
+        chipContent = Color.White,
+        isMonochrome = false,
+        usesDarkContent = false,
     )
 }
+
+@Composable
+fun appCardColors(): AppCardColors =
+    LocalAppCardColors.current ?: resolveAppCardColors(
+        isMonochrome = LocalThemeState.current.style == ThemeStyle.MONOCHROME,
+        usesDarkContent = false,
+    )
 
 fun MorpheFill?.resolveAccent(accent: Color): MorpheFill? {
     if (this !is MorpheFill.Accent) return this
@@ -127,10 +155,61 @@ fun MorpheFill?.resolveAccent(accent: Color): MorpheFill? {
     )
 }
 
-private fun Color.toArgbInt(): Int {
+internal fun Color.toArgbInt(): Int {
     fun channel(v: Float) = (v * 255f + 0.5f).toInt().coerceIn(0, 255)
     return (channel(alpha) shl 24) or (channel(red) shl 16) or (channel(green) shl 8) or channel(blue)
 }
+
+internal fun List<Color>.blend(): Color = when (size) {
+    0 -> Color.Black
+    1 -> first()
+    else -> Color(
+        red = map { it.red }.average().toFloat(),
+        green = map { it.green }.average().toFloat(),
+        blue = map { it.blue }.average().toFloat(),
+        alpha = 1f,
+    )
+}
+
+internal fun blendedCardFill(
+    fill: MorpheFill?,
+    appIconColorHex: String?,
+    fallback: CardPalette,
+): Color = when (fill) {
+    is MorpheFill.Solid -> Color(fill.argb)
+    is MorpheFill.Gradient -> {
+        if (fill.stops.isEmpty()) {
+            (val base, val mid, val end) = cardPalette(null, appIconColorHex, fallback)
+            listOf(
+                base.over(CARD_BASE_ALPHA),
+                mid.over(CARD_MID_ALPHA),
+                end.over(CARD_END_ALPHA),
+            ).blend()
+        } else {
+            fill.stops.map { Color(it.argb) }.blend()
+        }
+    }
+    null -> {
+        (val base, val mid, val end) = cardPalette(null, appIconColorHex, fallback)
+        listOf(
+            base.over(CARD_BASE_ALPHA),
+            mid.over(CARD_MID_ALPHA),
+            end.over(CARD_END_ALPHA),
+        ).blend()
+    }
+    else -> {
+        (val base, val mid, val end) = cardPalette(fill, appIconColorHex, fallback)
+        listOf(base, mid, end).blend()
+    }
+}
+
+internal fun usesDarkCardContent(
+    fill: MorpheFill?,
+    appIconColorHex: String?,
+    fallback: CardPalette,
+    isMonochrome: Boolean,
+): Boolean =
+    !isMonochrome && blendedCardFill(fill, appIconColorHex, fallback).luminance() >= CARD_LIGHT_FILL_LUMINANCE
 
 internal data class CardPalette(val base: Color, val mid: Color, val end: Color)
 
@@ -202,14 +281,16 @@ fun AppCard(
 
     val shape = RoundedCornerShape(cornerRadius)
 
-    val cardColors = appCardColors()
-    val isMonochrome = cardColors.isMonochrome
+    val isMonochrome = LocalThemeState.current.style == ThemeStyle.MONOCHROME
     val showOutlines = MorpheTheme.outlines
     val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val selectedBorderColor = MorpheTheme.colors.primary
 
-    val fill = fill.resolveAccent(MorpheTheme.colors.primary)
-    val (base, mid, end) = cardPalette(fill, appIconColorHex, defaultCardPalette())
+    val resolvedFill = fill.resolveAccent(MorpheTheme.colors.primary)
+    val fallbackPalette = defaultCardPalette()
+    val (base, mid, end) = cardPalette(resolvedFill, appIconColorHex, fallbackPalette)
+    val usesDarkContent = usesDarkCardContent(resolvedFill, appIconColorHex, fallbackPalette, isMonochrome)
+    val cardColors = resolveAppCardColors(isMonochrome = isMonochrome, usesDarkContent = usesDarkContent)
 
     val monoCardFill = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (isDark) 0.45f else 0.70f)
     val monoBorder = if (isHovered && interactive) {
@@ -247,8 +328,8 @@ fun AppCard(
                         )
                     }
                 } else {
-                    val userBrush = fill?.toBrush(size)
-                    val isFlatFill = fill is MorpheFill.Solid
+                    val userBrush = resolvedFill?.toBrush(size)
+                    val isFlatFill = resolvedFill is MorpheFill.Solid
                     val lift = hoverProgress * 0.03f
                     drawRoundRect(
                         brush = userBrush ?: Brush.linearGradient(
@@ -273,9 +354,8 @@ fun AppCard(
                         )
                     } else if (showOutlines) {
                         val borderBrush = if (isFlatFill) {
-                            Brush.linearGradient(
-                                listOf(Color.White.copy(alpha = 0.30f), Color.White.copy(alpha = 0.30f))
-                            )
+                            val flatEdge = (if (usesDarkContent) Color.Black else Color.White).copy(alpha = 0.30f)
+                            Brush.linearGradient(listOf(flatEdge, flatEdge))
                         } else {
                             Brush.linearGradient(
                                 colors = listOf(
@@ -302,7 +382,9 @@ fun AppCard(
                 .clickable(onClick = onClick)
             else Modifier)
     ) {
-        content()
+        CompositionLocalProvider(LocalAppCardColors provides cardColors) {
+            content()
+        }
 
         if (onCustomise != null && !isMonochrome) {
             val buttonShape = MorpheTheme.shapes.small

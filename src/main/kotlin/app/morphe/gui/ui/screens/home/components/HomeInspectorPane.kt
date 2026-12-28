@@ -365,7 +365,6 @@ private fun AppDetailInspector(
 ) {
     val cardFills = LocalCardFills.current
     val readyDevice = DeviceMonitor.state.collectAsState().value.selectedDevice?.takeIf { it.isReady }
-    (val titleColor = title, val subtitleColor = subtitle, val isMonochrome) = appCardColors()
     val scrollState = rememberScrollState()
 
     val iconSources = remember(entry.packageName, entry.patchedRecord, readyDevice?.id, entry.isOnDevice) {
@@ -401,6 +400,7 @@ private fun AppDetailInspector(
                     fill = cardFills[entry.packageName],
                     interactive = false,
                 ) {
+                    (val titleColor = title, val subtitleColor = subtitle, val chipContainer, val chipContent, val isMonochrome, val usesDarkContent) = appCardColors()
                     Column(
                         modifier = Modifier.fillMaxWidth().padding(14.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -447,6 +447,7 @@ private fun AppDetailInspector(
                                     .clip(MorpheTheme.shapes.small)
                                     .background(
                                         if (isMonochrome) MaterialTheme.colorScheme.surfaceVariant
+                                        else if (usesDarkContent) Color.Black.copy(alpha = 0.12f)
                                         else Color.Black.copy(alpha = 0.28f)
                                     )
                                     .handCursor()
@@ -477,8 +478,8 @@ private fun AppDetailInspector(
                                     MorpheBadge(
                                         text = deviceText,
                                         containerColor = if (isMonochrome) MorpheTheme.colors.success.copy(alpha = 0.16f)
-                                            else Color.White.copy(alpha = 0.20f),
-                                        contentColor = if (isMonochrome) MorpheTheme.colors.success else Color.White,
+                                            else chipContainer,
+                                        contentColor = if (isMonochrome) MorpheTheme.colors.success else chipContent,
                                         onGradient = false,
                                     )
                                 }

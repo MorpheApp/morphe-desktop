@@ -38,6 +38,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import app.morphe.gui.data.model.MorpheFill
 import app.morphe.gui.ui.components.AppCard
 import app.morphe.gui.ui.components.ContentWithTrailing
 import app.morphe.gui.ui.components.FormFactorBadge
@@ -61,6 +62,7 @@ import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 
 private val CardTextMinWidth = 116.dp
+private val DarkWarningDot = Color(0xFFB26A00)
 
 /** Compact, fixed-density style glass card for the adaptive home grid. */
 @Composable
@@ -72,9 +74,10 @@ fun HomeAppCard(
     selectionMode: Boolean = false,
     isSelected: Boolean = false,
     onUpdateClick: (() -> Unit)? = null,
+    fill: MorpheFill? = LocalCardFills.current[entry.packageName],
+    interactive: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
-    (val title, val subtitle, val chipInk, val isMonochrome) = appCardColors()
     val cardFills = LocalCardFills.current
 
     val onDeviceLabel = stringResource(Res.string.home_app_row_on_device)
@@ -128,15 +131,22 @@ fun HomeAppCard(
         modifier = modifier.fillMaxWidth().heightIn(min = 74.dp),
         cornerRadius = MorpheTheme.shapes.mediumDp,
         appIconColorHex = entry.appIconColorHex,
-        fill = cardFills[entry.packageName],
+        fill = fill,
         selected = isInspected && !selectionMode,
+        interactive = interactive,
         onClick = onClick,
-        onCustomise = if (selectionMode) null else {
+        onCustomise = if (selectionMode || !interactive) null else {
             {
                 cardFills.requestEdit(entry.packageName, entry.displayName, entry.appIconColorHex)
             }
         },
     ) {
+        (val title, val subtitle, val chipInk, val chipContainer, val chipContent, val isMonochrome, val usesDarkContent) = appCardColors()
+        val effectiveDotColor = if (!isMonochrome && usesDarkContent && statusDotColor == MorpheTheme.colors.warning) {
+            DarkWarningDot
+        } else {
+            statusDotColor
+        }
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -149,9 +159,11 @@ fun HomeAppCard(
                     checked = isSelected,
                     onCheckedChange = null,
                     colors = CheckboxDefaults.colors(
-                        checkedColor = if (isMonochrome) MorpheTheme.colors.primary else Color.White,
+                        checkedColor = if (isMonochrome) MorpheTheme.colors.primary else title,
                         checkmarkColor = if (isMonochrome) {
                             MorpheTheme.colors.primary.contrastingForeground()
+                        } else if (usesDarkContent) {
+                            Color.White
                         } else {
                             Color.Black
                         },
@@ -183,26 +195,35 @@ fun HomeAppCard(
                         when {
                             entry.hasUpdate -> {
                                 val updateLabel = stringResource(Res.string.home_action_update)
-                                MorpheTooltip(text = updateLabel) {
+                                val updateButton: @Composable () -> Unit = {
                                     Box(
                                         modifier = Modifier
                                             .size(32.dp)
                                             .clip(CircleShape)
                                             .background(
                                                 if (isMonochrome) MorpheTheme.colors.primary.copy(alpha = 0.16f)
-                                                else Color.White.copy(alpha = 0.20f)
+                                                else chipContainer
                                             )
-                                            .handCursor()
-                                            .clickable(onClick = onUpdateClick ?: onClick),
+                                            .then(
+                                                if (interactive) Modifier
+                                                    .handCursor()
+                                                    .clickable(onClick = onUpdateClick ?: onClick)
+                                                else Modifier
+                                            ),
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         Icon(
                                             imageVector = MorpheIcons.Update,
-                                            contentDescription = "$updateLabel ${entry.displayName}",
-                                            tint = if (isMonochrome) MorpheTheme.colors.primary else Color.White,
+                                            contentDescription = if (interactive) "$updateLabel ${entry.displayName}" else null,
+                                            tint = if (isMonochrome) MorpheTheme.colors.primary else chipContent,
                                             modifier = Modifier.size(16.dp),
                                         )
                                     }
+                                }
+                                if (interactive) {
+                                    MorpheTooltip(text = updateLabel) { updateButton() }
+                                } else {
+                                    updateButton()
                                 }
                             }
                             installPending -> {
@@ -210,6 +231,13 @@ fun HomeAppCard(
                                     MorpheBadge(
                                         text = stringResource(Res.string.home_your_apps_install_ready),
                                         tone = MorpheBadgeTone.Primary,
+                                    )
+                                } else if (usesDarkContent) {
+                                    MorpheBadge(
+                                        text = stringResource(Res.string.home_your_apps_install_ready),
+                                        containerColor = chipContainer,
+                                        contentColor = chipContent,
+                                        onGradient = false,
                                     )
                                 } else {
                                     MorpheBadge(
@@ -248,12 +276,12 @@ fun HomeAppCard(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(5.dp),
                     ) {
-                        if (statusDotColor != null) {
+                        if (effectiveDotColor != null) {
                             Box(
                                 modifier = Modifier
                                     .size(6.dp)
                                     .clip(CircleShape)
-                                    .background(statusDotColor),
+                                    .background(effectiveDotColor),
                             )
                         }
                         Text(
@@ -287,10 +315,11 @@ internal fun PatchedStateBadge(
         PatchedAppState.NEVER_PATCHED -> return
     }
     if (onGradient && !isMonochrome) {
+        (val chipContainer, val chipContent) = appCardColors()
         MorpheBadge(
             text = label,
-            containerColor = Color.White.copy(alpha = 0.20f),
-            contentColor = Color.White,
+            containerColor = chipContainer,
+            contentColor = chipContent,
             onGradient = false,
         )
     } else {

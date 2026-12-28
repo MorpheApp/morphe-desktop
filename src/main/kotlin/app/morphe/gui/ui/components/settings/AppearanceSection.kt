@@ -52,11 +52,8 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import app.morphe.gui.data.model.MotionPreference
 import app.morphe.gui.data.repository.LanguageRepository
-import app.morphe.gui.ui.components.AppCard
+import app.morphe.gui.ui.components.GlobalCardFillSelector
 import app.morphe.gui.ui.components.LocalCardFills
-import app.morphe.gui.ui.components.MorpheButton
-import app.morphe.gui.ui.components.MorpheButtonSize
-import app.morphe.gui.ui.components.MorpheButtonVariant
 import app.morphe.gui.ui.components.MorpheColorPickerCard
 import app.morphe.gui.ui.components.MorpheDropdownItem
 import app.morphe.gui.ui.components.MorpheSegment
@@ -77,7 +74,6 @@ import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.SystemMotion
 import app.morphe.gui.util.currentLocale
 import app.morphe.morphe_desktop.generated.resources.*
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
@@ -327,36 +323,24 @@ internal fun AppearanceSettings(
         }
     }
 
-    (val globalFill, val fills, val requestEditGlobal, val onClearAll) = LocalCardFills.current
+    (val globalFill, val fills, val onGlobalChange, val onClearAll) = LocalCardFills.current
     SettingsSection(id = SettingsSectionId.APP_CARDS) {
         SettingsGroup {
-            actionItem(
+            blockItem(
                 key = "card_fill",
                 visible = style != ThemeStyle.MONOCHROME,
                 title = stringResource(Res.string.settings_app_cards_color_all),
-                description = if (fills.isNotEmpty()) {
-                    pluralStringResource(Res.plurals.settings_app_cards_override_count, fills.size, fills.size)
-                } else {
-                    stringResource(Res.string.settings_app_cards_color_all_desc)
-                },
-                keywords = listOf("card", "fill", "gradient", "color"),
-                changed = globalFill != null || fills.isNotEmpty(),
-                onReset = onClearAll,
-                trailing = {
-                    AppCard(
-                        modifier = Modifier.width(72.dp).height(MorpheTheme.dimens.chipHeight),
-                        cornerRadius = MorpheTheme.shapes.smallDp,
-                        fill = globalFill,
-                        interactive = false,
-                    ) {}
-                    MorpheButton(
-                        label = stringResource(Res.string.customize),
-                        variant = MorpheButtonVariant.OUTLINED,
-                        size = MorpheButtonSize.COMPACT,
-                        onClick = requestEditGlobal,
-                    )
-                },
-            )
+                keywords = listOf("card", "fill", "gradient", "solid", "accent", "color", "preview"),
+                changed = globalFill != null,
+                onReset = { onGlobalChange(null) },
+            ) {
+                GlobalCardFillSelector(
+                    globalFill = globalFill,
+                    overrideCount = fills.size,
+                    onGlobalChange = onGlobalChange,
+                    onClearOverrides = onClearAll,
+                )
+            }
             toggleItem(
                 key = "more_apps",
                 title = stringResource(Res.string.settings_appearance_more_apps_card),

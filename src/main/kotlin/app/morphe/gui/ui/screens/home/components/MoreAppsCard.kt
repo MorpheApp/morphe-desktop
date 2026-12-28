@@ -41,14 +41,13 @@ internal fun MoreAppsCard(
     modifier: Modifier = Modifier,
     fill: MorpheFill? = LocalCardFills.current.globalFill,
 ) {
-    (val title, val subtitle, val isMonochrome) = appCardColors()
-
     AppCard(
         modifier = modifier.fillMaxWidth().heightIn(min = 74.dp),
         cornerRadius = MorpheTheme.shapes.mediumDp,
         fill = fill,
         onClick = onClick,
     ) {
+        (val title, val subtitle, val isMonochrome) = appCardColors()
         Row(
             modifier = Modifier
                 .fillMaxWidth()
