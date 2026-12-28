@@ -1,3 +1,10 @@
+# [2.10.0-dev.2](https://github.com/MorpheApp/morphe-desktop/compare/v2.10.0-dev.1...v2.10.0-dev.2) (2026-12-28)
+
+
+### Features
+
+* **cli:** Add `--keep-signature` option ([#509](https://github.com/MorpheApp/morphe-desktop/issues/509)) ([3f4f6f1](https://github.com/MorpheApp/morphe-desktop/commit/3f4f6f149b7ff2f72e0d6d2ea53587e8730469bf))
+
 # [2.10.0-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.9.0...v2.10.0-dev.1) (2026-12-28)
 
 
