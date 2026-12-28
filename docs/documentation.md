@@ -851,6 +851,7 @@ Here is a quick lookup for all the flags under this subcommand:
 | `--keystore-entry-password`    | Password for the keystore entry                                                    |
 | `--signer`                     | Signer name in the APK signature                                                   |
 | `--unsigned`                   | Skip signing the final APK                                                         |
+| `--keep-signature`             | Keep the signature of the input APK instead of signing the patched APK             |
 | `-t`, `--temporary-files-path` | Path to store temp files                                                           |
 | `--disable-purge`              | Keep this run's scratch files (deleted after patching by default)                  |
 | `--save-original`              | Keep the input APK in `morphe-data/original-apks/`: `COPY`, `MOVE`, or `OFF`        |
@@ -1204,6 +1205,21 @@ Skip signing the patched APK entirely. The output APK will not be signed and can
 ```
 java -jar morphe-desktop-*-all.jar patch -p patches.mpp --unsigned your_app.apk
 ```
+
+#### `--keep-signature`:
+
+Required: No
+
+Default: `false`
+
+Copy the signature of the input APK to the patched APK instead of signing it with a keystore. This covers the v1 signature files and the APK Signing Block with the v2 and v3 signatures. For a split bundle, the signature of its base APK is used. Patching fails right away if the input APK is not signed. Cannot be combined with `--unsigned`, and the `--keystore` and `--signer` options have no effect.
+
+```
+java -jar morphe-desktop-*-all.jar patch -p patches.mpp --keep-signature your_app.apk
+```
+
+> [!WARNING]
+> The original signature is not valid for the patched APK. Android refuses to install it unless the device is rooted and has signature verification disabled.
 
 #### `-t`, `--temporary-files-path`:
 

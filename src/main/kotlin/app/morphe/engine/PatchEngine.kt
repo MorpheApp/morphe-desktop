@@ -10,7 +10,7 @@ package app.morphe.engine
 
 import app.morphe.engine.apk.ApkInspector
 import app.morphe.engine.apk.ApkOutputNaming
-import app.morphe.engine.apk.ApkSignatureCopier
+import app.morphe.engine.apk.ApkSignature
 import app.morphe.engine.apk.BundleFormats
 import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.engine.options.PatchBundle
@@ -131,6 +131,7 @@ object PatchEngine {
         val patchOptions: Map<String, Map<String, Any?>> = emptyMap(),
         val flatPatchOptions: Map<String, String> = emptyMap(),
         val unsigned: Boolean = false,
+        /** Gives the output the signature of [inputApk] in place of a new one, even if [unsigned] is set. */
         val keepSignature: Boolean = false,
         val mount: Boolean = false,
         val signerName: String = DEFAULT_SIGNER_NAME,
@@ -231,34 +232,26 @@ object PatchEngine {
             resolveOutputApk(config, outputBaseDir = outputBaseDir, createOutputDir = false).absolutePath
         }
 
+        fun signingFailure(message: String) = Result(
+            success = false,
+            outputPath = failureOutputPath,
+            packageName = "",
+            packageVersion = "",
+            stepResults = listOf(StepResult(PatchStep.SIGNING, false, message)),
+            failureReason = message,
+            failureDetail = message,
+        )
+
         // Verify custom keystore exists before starting.
         if (!config.unsigned && !config.keepSignature && config.keystoreDetails != null &&
             config.keystoreDetails.keyStore != MorpheData.defaultKeystoreFile
         ) {
             val customKeystore = config.keystoreDetails.keyStore
             if (!customKeystore.exists()) {
-                val msg = "Keystore file not found at ${customKeystore.absolutePath}"
-                return@withContext Result(
-                    success = false,
-                    outputPath = failureOutputPath,
-                    packageName = "",
-                    packageVersion = "",
-                    stepResults = listOf(StepResult(PatchStep.SIGNING, false, msg)),
-                    failureReason = msg,
-                    failureDetail = msg,
-                )
+                return@withContext signingFailure("Keystore file not found at ${customKeystore.absolutePath}")
             }
             if (!customKeystore.canRead()) {
-                val msg = "Keystore file is not readable: ${customKeystore.absolutePath}"
-                return@withContext Result(
-                    success = false,
-                    outputPath = failureOutputPath,
-                    packageName = "",
-                    packageVersion = "",
-                    stepResults = listOf(StepResult(PatchStep.SIGNING, false, msg)),
-                    failureReason = msg,
-                    failureDetail = msg,
-                )
+                return@withContext signingFailure("Keystore file is not readable: ${customKeystore.absolutePath}")
             }
         }
 
@@ -316,6 +309,14 @@ object PatchEngine {
             patcherLogger.addHandler(patcherLogHandler)
 
             try {
+                // Read before patching, so that an APK with no signature to keep fails right away
+                val originalSignature = if (config.keepSignature) {
+                    ApkSignature.read(config.inputApk, tempDir)
+                        ?: return@withContext signingFailure("${config.inputApk.name} has no signature to keep")
+                } else {
+                    null
+                }
+
                 val actualInputApk = if (PatchStep.MERGING_SPLITS in config.steps) {
                     report(PatchEvent.StepStarted(PatchStep.MERGING_SPLITS))
                     info("Merging split APK bundle...")
@@ -643,40 +644,24 @@ object PatchEngine {
 
                 if (PatchStep.SIGNING in config.steps) {
                     report(PatchEvent.StepStarted(PatchStep.SIGNING))
-                    if (config.keepSignature) {
-                        try {
-                            info("Copying original APK signature...")
-                            val result = ApkSignatureCopier.copySignatures(config.inputApk, rebuiltApk)
-                            if (result.copiedAny) {
-                                info("Original APK signature preserved (${result.describe()})")
-                                stepResults.add(StepResult(PatchStep.SIGNING, true))
-                            } else {
-                                val msg = "No APK signature found in ${config.inputApk.name}"
-                                stepResults.add(StepResult(PatchStep.SIGNING, false, msg))
-                                return@withContext earlyResult("Keeping signature failed: $msg", msg)
-                            }
-                        } catch (e: CancellationException) {
-                            throw e
-                        } catch (e: Exception) {
-                            stepResults.add(StepResult(PatchStep.SIGNING, false, e.toString()))
-                            val sw = StringWriter().also { e.printStackTrace(PrintWriter(it)) }.toString()
-                            return@withContext earlyResult("Keeping signature failed: ${e.message}", sw)
-                        }
-                    } else {
-                        val rawKeystore = config.keystoreDetails ?: ApkUtils.KeyStoreDetails(
-                            MorpheData.defaultKeystoreFile,
-                            null,
-                            Config.DEFAULT_KEYSTORE_ALIAS,
-                            Config.DEFAULT_KEYSTORE_PASSWORD,
-                        )
+                    val rawKeystore = config.keystoreDetails ?: ApkUtils.KeyStoreDetails(
+                        MorpheData.defaultKeystoreFile,
+                        null,
+                        Config.DEFAULT_KEYSTORE_ALIAS,
+                        Config.DEFAULT_KEYSTORE_PASSWORD,
+                    )
 
-                        if (!rawKeystore.keyStore.exists() && rawKeystore.keyStore != MorpheData.defaultKeystoreFile) {
-                            val msg = "Keystore file not found at ${rawKeystore.keyStore.absolutePath}"
-                            stepResults.add(StepResult(PatchStep.SIGNING, false, msg))
-                            return@withContext earlyResult("Signing failed: $msg", msg)
-                        }
+                    if (originalSignature == null && !rawKeystore.keyStore.exists() && rawKeystore.keyStore != MorpheData.defaultKeystoreFile) {
+                        val msg = "Keystore file not found at ${rawKeystore.keyStore.absolutePath}"
+                        stepResults.add(StepResult(PatchStep.SIGNING, false, msg))
+                        return@withContext earlyResult("Signing failed: $msg", msg)
+                    }
 
-                        try {
+                    try {
+                        if (originalSignature != null) {
+                            info("Keeping the original signature (${originalSignature.schemes.joinToString()})...")
+                            originalSignature.writeTo(rebuiltApk)
+                        } else {
                             // The patcher reads PKCS12, BKS and JKS keystores as they are.
                             // The APK is signed in place: a failed attempt, such as one with the wrong
                             // keystore password, throws before the file is modified, so the legacy retry
@@ -694,14 +679,14 @@ object PatchEngine {
                                     details,
                                 )
                             }
-                            stepResults.add(StepResult(PatchStep.SIGNING, true))
-                        } catch (e: CancellationException) {
-                            throw e
-                        } catch (e: Exception) {
-                            stepResults.add(StepResult(PatchStep.SIGNING, false, e.toString()))
-                            val sw = StringWriter().also { e.printStackTrace(PrintWriter(it)) }.toString()
-                            return@withContext earlyResult("Signing failed: ${e.message}", sw)
                         }
+                        stepResults.add(StepResult(PatchStep.SIGNING, true))
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        stepResults.add(StepResult(PatchStep.SIGNING, false, e.toString()))
+                        val sw = StringWriter().also { e.printStackTrace(PrintWriter(it)) }.toString()
+                        return@withContext earlyResult("Signing failed: ${e.message}", sw)
                     }
                 }
 

@@ -281,7 +281,7 @@ internal object PatchCommand : Callable<Int> {
 
     @CommandLine.Option(
         names = ["--keep-signature"],
-        description = ["Keep the original APK signature instead of signing with the Morphe keystore (for rooted devices with signature verification disabled)."],
+        description = ["Keep the signature of the input APK instead of signing the patched APK. The signature is not valid for the patched APK, so it only installs on a rooted device with signature verification disabled."],
     )
     private var keepSignature: Boolean = false
 
@@ -366,6 +366,13 @@ internal object PatchCommand : Callable<Int> {
     private var updateOptions: Boolean = false
 
     override fun call(): Int {
+        if (unsigned && keepSignature) {
+            throw CommandLine.ParameterException(
+                spec.commandLine(),
+                "--unsigned and --keep-signature cannot be used together",
+            )
+        }
+
         // Check for any newer version while patching, and show it at the end.
         val updateCheck = FutureTask(UpdateChecker::check)
         Thread(updateCheck, "Update check").apply { isDaemon = true }.start()
