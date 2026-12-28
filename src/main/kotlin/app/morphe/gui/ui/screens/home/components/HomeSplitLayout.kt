@@ -17,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.gui.ui.screens.home.HomeUiState
@@ -80,12 +81,7 @@ internal fun HomeSplitLayout(
     }
 
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
-        val inspectorWidth = when {
-            maxWidth < 980.dp -> 340.dp
-            maxWidth < 1260.dp -> 350.dp
-            maxWidth < 1600.dp -> 360.dp
-            else -> 380.dp
-        }
+        val inspectorWidth = homeInspectorWidth(maxWidth)
 
         Row(modifier = Modifier.fillMaxSize()) {
             SupportedAppsListPane(
@@ -151,4 +147,11 @@ internal fun HomeSplitLayout(
             )
         }
     }
+}
+
+internal fun homeInspectorWidth(maxWidth: Dp): Dp = when {
+    maxWidth < 980.dp -> 340.dp
+    maxWidth < 1260.dp -> 350.dp
+    maxWidth < 1600.dp -> 360.dp
+    else -> 380.dp
 }

@@ -101,6 +101,7 @@ fun SettingsLivePreview(modifier: Modifier = Modifier) {
                             .graphicsLayer {
                                 scaleX = scale
                                 scaleY = scale
+                                clip = true
                             }
                             .clearAndSetSemantics { },
                     ) {
@@ -153,8 +154,8 @@ fun SettingsLivePreview(modifier: Modifier = Modifier) {
     }
 }
 
-private val PreviewHomeWidth = 900.dp
-private const val PREVIEW_ASPECT = 1.45f
+internal val PreviewHomeWidth = 1024.dp
+private const val PREVIEW_ASPECT = 1.6f
 
 private val PreviewApps = listOf(
     SupportedApp(
