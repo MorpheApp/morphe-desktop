@@ -40,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.icons.MorpheIcons
@@ -144,6 +145,8 @@ internal fun SlimTextField(
                             text = placeholder,
                             style = MorpheTheme.typography.bodySmall,
                             color = muted.copy(alpha = 0.5f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                     innerTextField()
@@ -240,6 +243,8 @@ internal fun SlimSearchField(
                             text = placeholder,
                             style = MorpheTheme.typography.bodySmall,
                             color = muted.copy(alpha = 0.4f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                     innerTextField()
@@ -354,6 +359,8 @@ internal fun SlimPasswordField(
                             text = placeholder,
                             style = MorpheTheme.typography.bodySmall,
                             color = muted.copy(alpha = 0.5f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                     innerTextField()

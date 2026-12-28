@@ -453,10 +453,11 @@ internal fun SupportedAppsListPane(
                     color = panelFill,
                     border = outlineStroke(MorpheTheme.colors.primary.copy(alpha = 0.45f)),
                 ) {
-                    Row(
+                    FlowRow(
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                        itemVerticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
                             text = pluralStringResource(Res.plurals.batch_selected_count, selectedPackages.size, selectedPackages.size),

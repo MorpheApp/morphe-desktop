@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -65,6 +66,7 @@ object MorpheBannerDefaults {
 }
 
 private const val BANNER_DETAIL_SEPARATOR = " · "
+private val BannerTextMinWidth = 260.dp
 
 enum class MorpheBannerTone {
     Neutral,
@@ -182,52 +184,63 @@ fun MorpheBanner(
                 icon != null -> MorpheBannerDisc(icon = icon, tone = tone)
             }
 
-            Column(
+            ContentWithTrailing(
+                minContentWidth = BannerTextMinWidth,
+                gap = 12.dp,
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
+                trailing = {
+                    if (badge != null || actions != null) {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            if (badge != null) {
+                                MorpheBannerCounterBadge(
+                                    text = badge,
+                                    tone = if (tone == MorpheBannerTone.Neutral) MorpheBannerTone.Info else tone,
+                                    contentKey = badgeKey,
+                                )
+                            }
+                            if (actions != null) {
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    itemVerticalAlignment = Alignment.CenterVertically,
+                                    content = actions,
+                                )
+                            }
+                        }
+                    }
+                },
             ) {
-                Crossfade(targetState = title, label = "bannerTitle") { shownTitle ->
-                    Text(
-                        text = shownTitle,
-                        style = MorpheTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-
-                if (!subtitle.isNullOrEmpty()) {
-                    AnimatedContent(
-                        targetState = subtitle,
-                        transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(200)) },
-                        contentKey = subtitleKey,
-                        label = "bannerSubtitle",
-                    ) { shownSubtitle ->
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Crossfade(targetState = title, label = "bannerTitle") { shownTitle ->
                         Text(
-                            text = shownSubtitle,
-                            style = MorpheTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 2,
+                            text = shownTitle,
+                            style = MorpheTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
+
+                    if (!subtitle.isNullOrEmpty()) {
+                        AnimatedContent(
+                            targetState = subtitle,
+                            transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(200)) },
+                            contentKey = subtitleKey,
+                            label = "bannerSubtitle",
+                        ) { shownSubtitle ->
+                            Text(
+                                text = shownSubtitle,
+                                style = MorpheTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
                 }
-            }
-
-            if (badge != null) {
-                MorpheBannerCounterBadge(
-                    text = badge,
-                    tone = if (tone == MorpheBannerTone.Neutral) MorpheBannerTone.Info else tone,
-                    contentKey = badgeKey,
-                )
-            }
-
-            if (actions != null) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    content = actions,
-                )
             }
 
             if (onDismiss != null) {

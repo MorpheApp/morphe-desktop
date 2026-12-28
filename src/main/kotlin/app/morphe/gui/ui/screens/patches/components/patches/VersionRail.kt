@@ -66,6 +66,7 @@ import app.morphe.engine.ReleaseChannel
 import app.morphe.engine.model.Release
 import app.morphe.engine.model.patchAssetSize
 import app.morphe.engine.model.publishedMillis
+import app.morphe.gui.ui.components.EndColumnLabel
 import app.morphe.gui.ui.components.MorpheChannelSwitch
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.components.MorpheTooltip
@@ -280,20 +281,8 @@ private fun ColumnHeader() {
             color = color,
             modifier = Modifier.weight(1f).padding(start = RailSlotWidth + RailContentGap),
         )
-        Text(
-            stringResource(Res.string.versions_column_released),
-            style = style,
-            color = color,
-            textAlign = TextAlign.End,
-            modifier = Modifier.width(DateColumnWidth),
-        )
-        Text(
-            stringResource(Res.string.source_card_size),
-            style = style,
-            color = color,
-            textAlign = TextAlign.End,
-            modifier = Modifier.width(SizeColumnWidth),
-        )
+        EndColumnLabel(stringResource(Res.string.versions_column_released), style, color, DateColumnWidth)
+        EndColumnLabel(stringResource(Res.string.source_card_size), style, color, SizeColumnWidth)
     }
 }
 
@@ -514,7 +503,8 @@ private fun CellText(text: String, width: Dp) {
         style = MorpheTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.End,
-        maxLines = 1,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
         modifier = Modifier.width(width),
     )
 }

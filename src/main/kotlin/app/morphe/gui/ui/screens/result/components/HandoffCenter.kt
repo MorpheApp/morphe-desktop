@@ -20,12 +20,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -42,9 +42,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.IntrinsicMeasurable
+import androidx.compose.ui.layout.IntrinsicMeasureScope
+import androidx.compose.ui.layout.LayoutModifier
+import androidx.compose.ui.layout.Measurable
+import androidx.compose.ui.layout.MeasureResult
+import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.morphe.engine.config.DeleteApkAfterInstall
@@ -56,6 +63,7 @@ import app.morphe.gui.ui.components.MorpheButtonSize
 import app.morphe.gui.ui.components.MorpheButtonVariant
 import app.morphe.gui.ui.components.MorphePanel
 import app.morphe.gui.ui.components.MorpheProgressRing
+import app.morphe.gui.ui.components.maxWidth
 import app.morphe.gui.ui.components.settings.SettingsSectionId
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.result.DeviceRun
@@ -75,6 +83,20 @@ import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+
+/**
+ * Prevents `FlowRow` intrinsic-height measurement from assuming a button will shrink instead of
+ * wrapping, by reporting its full width as `minIntrinsicWidth`.
+ */
+internal object WholeLabel : LayoutModifier {
+    override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
+        val placeable = measurable.measure(constraints)
+        return layout(placeable.width, placeable.height) { placeable.placeRelative(0, 0) }
+    }
+
+    override fun IntrinsicMeasureScope.minIntrinsicWidth(measurable: IntrinsicMeasurable, height: Int): Int =
+        measurable.maxIntrinsicWidth(height)
+}
 
 /** Everything the handoff can ask the screen to do. */
 class HandoffActions(
@@ -112,7 +134,7 @@ internal fun HandoffCenter(
         contentAlignment = Alignment.Center,
     ) { shown ->
         Column(
-            modifier = Modifier.widthIn(max = 330.dp),
+            modifier = Modifier.maxWidth(330.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -171,7 +193,7 @@ private fun Title(text: String, color: Color = MaterialTheme.colorScheme.onSurfa
 
 @Composable
 private fun LinkButton(label: String, onClick: () -> Unit) {
-    MorpheButton(label = label, variant = MorpheButtonVariant.GHOST, size = MorpheButtonSize.COMPACT, onClick = onClick)
+    MorpheButton(label = label, modifier = WholeLabel, variant = MorpheButtonVariant.GHOST, size = MorpheButtonSize.COMPACT, onClick = onClick)
 }
 
 @Composable
@@ -238,7 +260,7 @@ private fun OtherKeyWarning(state: ResultUiState, appName: String, actions: Hand
     Title(stringResource(Res.string.handoff_other_key_title, device.displayName, appName), MorpheTheme.colors.warning)
     Caption(stringResource(Res.string.handoff_other_key_desc))
     ReplaceAndInstall(state.confirmingReplace, appName, device.displayName, actions)
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    FlowRow(horizontalArrangement = Arrangement.Center) {
         LinkButton(stringResource(Res.string.handoff_install_anyway)) { actions.install(false) }
         LinkButton(stringResource(Res.string.handoff_signing_settings)) { actions.openSettings(SettingsSectionId.SIGNING) }
     }
@@ -278,15 +300,20 @@ private fun ReplaceAndInstall(confirming: Boolean, appName: String, deviceName: 
             )
         }
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         MorpheButton(
             label = stringResource(Res.string.handoff_uninstall_and_install),
+            modifier = WholeLabel,
             variant = MorpheButtonVariant.FILLED,
             customColor = danger,
             onClick = { actions.install(true) },
         )
         MorpheButton(
             label = stringResource(Res.string.cancel),
+            modifier = WholeLabel,
             variant = MorpheButtonVariant.OUTLINED,
             onClick = { actions.askToReplace(false) },
         )
@@ -298,10 +325,14 @@ private fun AdbOff(state: ResultUiState, actions: HandoffActions) {
     val missing = state.adbEnabled && state.adbAvailable == false
     Title(stringResource(if (missing) Res.string.handoff_adb_missing_title else Res.string.handoff_adb_off_title))
     Caption(stringResource(if (missing) Res.string.result_adb_not_found_hint else Res.string.handoff_adb_off_caption))
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         if (!missing) {
             MorpheButton(
                 label = stringResource(Res.string.handoff_turn_on_adb),
+                modifier = WholeLabel,
                 icon = MorpheIcons.ADB,
                 variant = MorpheButtonVariant.OUTLINED,
                 onClick = actions.turnOnAdb,
@@ -310,6 +341,7 @@ private fun AdbOff(state: ResultUiState, actions: HandoffActions) {
         if (state.apkExists) {
             MorpheButton(
                 label = stringResource(Res.string.handoff_copy_path),
+                modifier = WholeLabel,
                 icon = MorpheIcons.ContentCopy,
                 variant = MorpheButtonVariant.OUTLINED,
                 onClick = actions.copyPath,
@@ -452,19 +484,23 @@ private fun Installed(state: ResultUiState, appName: String, actions: HandoffAct
             else -> stringResource(Res.string.handoff_installed_caption)
         },
     )
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         if (state.isMount) {
-            MorpheButton(label = stringResource(Res.string.handoff_unmount), variant = MorpheButtonVariant.OUTLINED, onClick = actions.unmount)
+            MorpheButton(label = stringResource(Res.string.handoff_unmount), modifier = WholeLabel, variant = MorpheButtonVariant.OUTLINED, onClick = actions.unmount)
         } else {
             MorpheButton(
                 label = stringResource(if (names.size > 1) Res.string.handoff_open_on_all else Res.string.handoff_open_on_phone),
+                modifier = WholeLabel,
                 icon = MorpheIcons.OpenInNew,
                 variant = MorpheButtonVariant.OUTLINED,
                 onClick = actions.openOnPhone,
             )
         }
         if (state.apkExists) {
-            MorpheButton(label = stringResource(Res.string.handoff_another_phone), variant = MorpheButtonVariant.OUTLINED, onClick = actions.anotherPhone)
+            MorpheButton(label = stringResource(Res.string.handoff_another_phone), modifier = WholeLabel, variant = MorpheButtonVariant.OUTLINED, onClick = actions.anotherPhone)
         }
     }
 }
@@ -498,7 +534,7 @@ private fun Failed(state: ResultUiState, appName: String, simple: Boolean, actio
             textAlign = TextAlign.Center,
             maxLines = 4,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.widthIn(max = 300.dp),
+            modifier = Modifier.maxWidth(300.dp),
         )
     }
     when {
@@ -509,7 +545,7 @@ private fun Failed(state: ResultUiState, appName: String, simple: Boolean, actio
             onClick = { actions.install(false) },
         )
     }
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    FlowRow(horizontalArrangement = Arrangement.Center) {
         LinkButton(stringResource(Res.string.handoff_copy_error)) { actions.copyError(raw.ifBlank { message }) }
         if (kind == FailureKind.OTHER_KEY) {
             LinkButton(stringResource(Res.string.handoff_signing_settings)) { actions.openSettings(SettingsSectionId.SIGNING) }

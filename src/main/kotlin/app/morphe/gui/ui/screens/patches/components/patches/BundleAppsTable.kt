@@ -64,7 +64,6 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -72,6 +71,8 @@ import androidx.compose.ui.unit.sp
 import app.morphe.engine.model.PatchMetadata
 import app.morphe.engine.model.SupportedApp
 import app.morphe.engine.util.DownloadUrlResolver.openUrlAndFollowRedirects
+import app.morphe.gui.ui.components.ContentWithTrailing
+import app.morphe.gui.ui.components.EndColumnLabel
 import app.morphe.gui.ui.components.MorpheAppAvatar
 import app.morphe.gui.ui.components.MorpheAvatarSize
 import app.morphe.gui.ui.components.MorpheBadge
@@ -134,6 +135,7 @@ private val PatchRowGap = 8.dp
 private val PatchListBottomClearance = 2.dp
 private val PatchCellGap = 4.dp
 private val PatchColumnGap = 12.dp
+private val PatchSearchMinWidth = 200.dp
 private val PatchSearchMaxWidth = 320.dp
 private val OptionPadding = 8.dp
 private val HairlineWidth = 1.dp
@@ -161,10 +163,21 @@ internal fun BundleAppsControls(
     onSelectApp: (String?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(
+    ContentWithTrailing(
+        minContentWidth = PatchSearchMinWidth,
+        gap = 10.dp,
         modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
+        trailing = {
+            if (rows.size > 1) {
+                AppFilterDropdown(
+                    rows = rows,
+                    totalUniquePatches = totalUniquePatches,
+                    selectedKey = selectedKey,
+                    universalLabel = universalLabel,
+                    onSelect = onSelectApp,
+                )
+            }
+        },
     ) {
         SlimSearchField(
             value = query,
@@ -172,15 +185,6 @@ internal fun BundleAppsControls(
             placeholder = stringResource(Res.string.versions_search_apps_and_patches),
             maxWidth = PatchSearchMaxWidth,
         )
-        if (rows.size > 1) {
-            AppFilterDropdown(
-                rows = rows,
-                totalUniquePatches = totalUniquePatches,
-                selectedKey = selectedKey,
-                universalLabel = universalLabel,
-                onSelect = onSelectApp,
-            )
-        }
     }
 }
 
@@ -680,13 +684,7 @@ private fun HeaderRow(modifier: Modifier = Modifier) {
         Text(stringResource(Res.string.versions_column_app), style = style, color = color, modifier = Modifier.weight(APP_COLUMN_WEIGHT))
         Text(stringResource(Res.string.version_label_recommended), style = style, color = color, modifier = Modifier.width(RecommendedColumnWidth))
         Text(stringResource(Res.string.versions_column_supported), style = style, color = color, modifier = Modifier.weight(VERSIONS_COLUMN_WEIGHT))
-        Text(
-            stringResource(Res.string.source_card_patches),
-            style = style,
-            color = color,
-            textAlign = TextAlign.End,
-            modifier = Modifier.width(PatchesColumnWidth),
-        )
+        EndColumnLabel(stringResource(Res.string.source_card_patches), style, color, PatchesColumnWidth)
     }
 }
 

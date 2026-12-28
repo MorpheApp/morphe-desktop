@@ -87,6 +87,7 @@ import app.morphe.gui.ui.components.MorphePanel
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.components.appCardColors
 import app.morphe.gui.ui.components.handCursor
+import app.morphe.gui.ui.components.rememberLabelColumnWidth
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.ApkInfo
 import app.morphe.gui.ui.screens.home.HomeUiState
@@ -503,15 +504,16 @@ private fun AppDetailInspector(
                             modifier = Modifier.fillMaxWidth().padding(12.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            Row(
+                            FlowRow(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
+                                itemVerticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
                                     text = stringResource(Res.string.home_inspector_last_patched),
                                     style = MorpheTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(end = 8.dp),
                                 )
                                 Text(
                                     text = "${relativeOrShortDate(record.patchedAt)} · ${formatVersionTag(record.apkVersion)}",
@@ -530,45 +532,52 @@ private fun AppDetailInspector(
                                 InfoNote(stringResource(Res.string.home_detail_newer_patch_available_note))
                             }
 
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                val repatchLabel = when {
-                                    preparingPatch && patchPrepProgress != null ->
-                                        stringResource(Res.string.home_detail_downloading_percent, (patchPrepProgress.second * 100f).toInt())
-                                    preparingPatch -> stringResource(Res.string.home_action_preparing)
-                                    entry.hasUpdate -> stringResource(Res.string.home_action_update)
-                                    else -> stringResource(Res.string.home_action_repatch)
+                            val repatchLabel = when {
+                                preparingPatch && patchPrepProgress != null ->
+                                    stringResource(Res.string.home_detail_downloading_percent, (patchPrepProgress.second * 100f).toInt())
+                                preparingPatch -> stringResource(Res.string.home_action_preparing)
+                                entry.hasUpdate -> stringResource(Res.string.home_action_update)
+                                else -> stringResource(Res.string.home_action_repatch)
+                            }
+                            val installLabel = when {
+                                installing -> stringResource(Res.string.home_action_installing)
+                                entry.isOnDevice -> stringResource(Res.string.home_action_reinstall_to_device)
+                                else -> stringResource(Res.string.home_action_install_to_device)
+                            }
+                            val buttonMinWidth = rememberLabelColumnWidth(
+                                labels = listOf(repatchLabel, installLabel),
+                                style = MorpheTheme.typography.labelSmall,
+                                min = 0.dp,
+                            ) + MorpheButtonSize.COMPACT.horizontalPadding * 2
+                            BoxWithConstraints {
+                                FlowRow(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                    maxItemsInEachRow = if (buttonMinWidth * 2 + 8.dp <= maxWidth) 2 else 1,
+                                ) {
+                                    MorpheButton(
+                                        label = repatchLabel,
+                                        variant = MorpheButtonVariant.FILLED,
+                                        size = MorpheButtonSize.COMPACT,
+                                        enabled = !preparingPatch,
+                                        onClick = { onQuickRepatch(record) },
+                                        modifier = Modifier.weight(1f),
+                                    )
+                                    MorpheButton(
+                                        label = installLabel,
+                                        variant = MorpheButtonVariant.OUTLINED,
+                                        size = MorpheButtonSize.COMPACT,
+                                        enabled = readyDevice != null && outputExists && !installing,
+                                        onClick = { onInstallPatched(record.packageName) },
+                                        modifier = Modifier.weight(1f),
+                                    )
                                 }
-                                MorpheButton(
-                                    label = repatchLabel,
-                                    variant = MorpheButtonVariant.FILLED,
-                                    size = MorpheButtonSize.COMPACT,
-                                    enabled = !preparingPatch,
-                                    onClick = { onQuickRepatch(record) },
-                                    modifier = Modifier.weight(1f),
-                                )
-
-                                val installLabel = when {
-                                    installing -> stringResource(Res.string.home_action_installing)
-                                    entry.isOnDevice -> stringResource(Res.string.home_action_reinstall_to_device)
-                                    else -> stringResource(Res.string.home_action_install_to_device)
-                                }
-                                MorpheButton(
-                                    label = installLabel,
-                                    variant = MorpheButtonVariant.OUTLINED,
-                                    size = MorpheButtonSize.COMPACT,
-                                    enabled = readyDevice != null && outputExists && !installing,
-                                    onClick = { onInstallPatched(record.packageName) },
-                                    modifier = Modifier.weight(1f),
-                                )
                             }
 
-                            Row(
+                            FlowRow(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 MorpheButton(
                                     label = stringResource(Res.string.home_inspector_open_folder),
@@ -736,15 +745,17 @@ private fun IdleInspector(
                         modifier = Modifier.fillMaxWidth().padding(12.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Row(
+                        FlowRow(
                             modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                            itemVerticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
                                 text = stringResource(Res.string.home_inspector_updates_title, outdatedEntries.size),
                                 style = MorpheTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                                 color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.padding(end = 8.dp),
                             )
                             if (!isBatchRunning) {
                                 MorpheButton(
@@ -826,24 +837,29 @@ private fun IdleInspector(
                             .clip(CircleShape)
                             .background(MorpheTheme.colors.success),
                     )
-                    Text(
-                        text = readyDevice.displayName,
-                        style = MorpheTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium),
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                    FlowRow(
                         modifier = Modifier.weight(1f),
-                    )
-                    Text(
-                        text = pluralStringResource(
-                            Res.plurals.home_inspector_device_patched_count,
-                            installedPatchedCount,
-                            installedPatchedCount,
-                        ),
-                        style = MorpheTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                    )
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        itemVerticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = readyDevice.displayName,
+                            style = MorpheTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium),
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(end = 8.dp),
+                        )
+                        Text(
+                            text = pluralStringResource(
+                                Res.plurals.home_inspector_device_patched_count,
+                                installedPatchedCount,
+                                installedPatchedCount,
+                            ),
+                            style = MorpheTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
 
@@ -950,14 +966,14 @@ private fun DownloadLinkRowContent(
                 text = title,
                 style = MorpheTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
                 color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = subtitle,
                 style = MorpheTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }

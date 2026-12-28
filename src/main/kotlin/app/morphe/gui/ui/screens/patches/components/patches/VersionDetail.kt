@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -260,10 +261,11 @@ private fun Status(
     val inUse = state.inUseRelease ?: return
     val mode = modeLabel(state, inUse)
     val modeIcon = modeIcon(state)
-    Row(
+    FlowRow(
         modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
+        itemVerticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(StatusGap),
+        verticalArrangement = Arrangement.spacedBy(StatusGap),
     ) {
         if (release.tagName == inUse.tagName) {
             MorpheBadge(text = stringResource(Res.string.versions_in_use), tone = MorpheBadgeTone.Primary, variant = MorpheBadgeVariant.FILLED)

@@ -39,6 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.components.AppCard
+import app.morphe.gui.ui.components.ContentWithTrailing
 import app.morphe.gui.ui.components.FormFactorBadge
 import app.morphe.gui.ui.components.LocalCardFills
 import app.morphe.gui.ui.components.MorpheAppAvatar
@@ -58,6 +59,8 @@ import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.AppIconState
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
+
+private val CardTextMinWidth = 116.dp
 
 /** Compact, fixed-density style glass card for the adaptive home grid. */
 @Composable
@@ -168,96 +171,100 @@ fun HomeAppCard(
 
             Spacer(Modifier.width(10.dp))
 
-            Column(
+            val installPending = entry.deviceInfo?.installPending == true
+            ContentWithTrailing(
+                minContentWidth = CardTextMinWidth,
+                gap = 8.dp,
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Text(
-                        text = entry.displayName,
-                        style = MorpheTheme.typography.titleSmall.copy(
-                            color = title,
-                            fontWeight = FontWeight.SemiBold,
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                    FormFactorBadge(formFactor = entry.effectiveFormFactor, onGradient = !isMonochrome)
-                }
-
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                ) {
-                    if (statusDotColor != null) {
-                        Box(
-                            modifier = Modifier
-                                .size(6.dp)
-                                .clip(CircleShape)
-                                .background(statusDotColor),
-                        )
-                    }
-                    Text(
-                        text = statusLine,
-                        style = MorpheTheme.typography.labelSmall.copy(
-                            color = if (isEmphasized) title else subtitle,
-                            fontWeight = if (isEmphasized) FontWeight.Medium else FontWeight.Normal,
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-
-            if (!selectionMode) {
-                when {
-                    entry.hasUpdate -> {
-                        Spacer(Modifier.width(8.dp))
-                        val updateLabel = stringResource(Res.string.home_action_update)
-                        MorpheTooltip(text = updateLabel) {
-                            Box(
-                                modifier = Modifier
-                                    .size(32.dp)
-                                    .clip(CircleShape)
-                                    .background(
-                                        if (isMonochrome) MorpheTheme.colors.primary.copy(alpha = 0.16f)
-                                        else Color.White.copy(alpha = 0.20f)
+                // Status badge duplicates the status line, so drop it when space is tight.
+                trailingOptional = !entry.hasUpdate && !installPending,
+                trailing = {
+                    if (!selectionMode) {
+                        when {
+                            entry.hasUpdate -> {
+                                val updateLabel = stringResource(Res.string.home_action_update)
+                                MorpheTooltip(text = updateLabel) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(32.dp)
+                                            .clip(CircleShape)
+                                            .background(
+                                                if (isMonochrome) MorpheTheme.colors.primary.copy(alpha = 0.16f)
+                                                else Color.White.copy(alpha = 0.20f)
+                                            )
+                                            .handCursor()
+                                            .clickable(onClick = onUpdateClick ?: onClick),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Icon(
+                                            imageVector = MorpheIcons.Update,
+                                            contentDescription = "$updateLabel ${entry.displayName}",
+                                            tint = if (isMonochrome) MorpheTheme.colors.primary else Color.White,
+                                            modifier = Modifier.size(16.dp),
+                                        )
+                                    }
+                                }
+                            }
+                            installPending -> {
+                                if (isMonochrome) {
+                                    MorpheBadge(
+                                        text = stringResource(Res.string.home_your_apps_install_ready),
+                                        tone = MorpheBadgeTone.Primary,
                                     )
-                                    .handCursor()
-                                    .clickable(onClick = onUpdateClick ?: onClick),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Icon(
-                                    imageVector = MorpheIcons.Update,
-                                    contentDescription = "$updateLabel ${entry.displayName}",
-                                    tint = if (isMonochrome) MorpheTheme.colors.primary else Color.White,
-                                    modifier = Modifier.size(16.dp),
-                                )
+                                } else {
+                                    MorpheBadge(
+                                        text = stringResource(Res.string.home_your_apps_install_ready),
+                                        containerColor = chipInk,
+                                        onGradient = true,
+                                    )
+                                }
+                            }
+                            entry.isPatched -> {
+                                PatchedStateBadge(entry.patchedState)
                             }
                         }
                     }
-                    entry.deviceInfo?.installPending == true -> {
-                        Spacer(Modifier.width(8.dp))
-                        if (isMonochrome) {
-                            MorpheBadge(
-                                text = stringResource(Res.string.home_your_apps_install_ready),
-                                tone = MorpheBadgeTone.Primary,
-                            )
-                        } else {
-                            MorpheBadge(
-                                text = stringResource(Res.string.home_your_apps_install_ready),
-                                containerColor = chipInk,
-                                onGradient = true,
+                },
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text(
+                            text = entry.displayName,
+                            style = MorpheTheme.typography.titleSmall.copy(
+                                color = title,
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false),
+                        )
+                        FormFactorBadge(formFactor = entry.effectiveFormFactor, onGradient = !isMonochrome)
+                    }
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    ) {
+                        if (statusDotColor != null) {
+                            Box(
+                                modifier = Modifier
+                                    .size(6.dp)
+                                    .clip(CircleShape)
+                                    .background(statusDotColor),
                             )
                         }
-                    }
-                    entry.isPatched -> {
-                        Spacer(Modifier.width(8.dp))
-                        PatchedStateBadge(entry.patchedState)
+                        Text(
+                            text = statusLine,
+                            style = MorpheTheme.typography.labelSmall.copy(
+                                color = if (isEmphasized) title else subtitle,
+                                fontWeight = if (isEmphasized) FontWeight.Medium else FontWeight.Normal,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
             }

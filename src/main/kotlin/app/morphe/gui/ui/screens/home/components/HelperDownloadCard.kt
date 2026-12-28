@@ -106,7 +106,7 @@ internal fun HelperDownloadCard(
                     text = eyebrow,
                     style = MorpheTheme.typography.labelSmall,
                     color = eyebrowColor,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
@@ -387,7 +387,7 @@ private fun StepRow(state: StepState, label: String, trailing: String? = null) {
             text = label,
             style = MorpheTheme.typography.bodySmall,
             color = if (state == StepState.PENDING) scheme.onSurfaceVariant else scheme.onSurface,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )

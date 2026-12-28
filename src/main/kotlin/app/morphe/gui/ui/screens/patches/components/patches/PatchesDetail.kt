@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -120,7 +121,7 @@ internal fun PatchesDetail(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(22.dp + ReleaseHeaderLineGap + 28.dp),
+                    .heightIn(min = 22.dp + ReleaseHeaderLineGap + 28.dp),
                 verticalAlignment = Alignment.Top,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
@@ -188,8 +189,8 @@ internal fun PatchesDetail(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(MorpheTheme.dimens.controlHeight),
-                    verticalAlignment = Alignment.CenterVertically,
+                        .heightIn(min = MorpheTheme.dimens.controlHeight),
+                    verticalAlignment = Alignment.Top,
                     horizontalArrangement = Arrangement.spacedBy(ActionGap),
                 ) {
                     if (onToggleVersionRail != null && !state.isLocalSource) {
@@ -239,13 +240,15 @@ internal fun PatchesDetail(
                         Spacer(Modifier.weight(1f))
                     }
                     if (isCached && !isInUse) {
-                        MorpheButton(
-                            label = stringResource(Res.string.versions_use, release.tagName),
-                            variant = MorpheButtonVariant.PRIMARY,
-                            size = MorpheButtonSize.COMPACT,
-                            enabled = state.downloadingTag == null,
-                            onClick = onUse,
-                        )
+                        Box(Modifier.height(MorpheTheme.dimens.controlHeight), contentAlignment = Alignment.Center) {
+                            MorpheButton(
+                                label = stringResource(Res.string.versions_use, release.tagName),
+                                variant = MorpheButtonVariant.PRIMARY,
+                                size = MorpheButtonSize.COMPACT,
+                                enabled = state.downloadingTag == null,
+                                onClick = onUse,
+                            )
+                        }
                     }
                 }
             }
@@ -331,7 +334,7 @@ internal fun ReleaseMetaLine(
     }
     FlowRow(
         modifier = modifier
-            .height(28.dp)
+            .heightIn(min = 28.dp)
             .padding(top = if (hasBadge) 0.dp else 4.dp),
         verticalArrangement = Arrangement.spacedBy(MetaLineSpacing),
         itemVerticalAlignment = Alignment.CenterVertically,

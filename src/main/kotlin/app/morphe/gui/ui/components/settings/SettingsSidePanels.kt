@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -39,6 +40,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.morphe.engine.apk.ApkOutputNaming
@@ -54,6 +56,7 @@ import app.morphe.gui.ui.components.MorpheButtonSize
 import app.morphe.gui.ui.components.MorpheButtonVariant
 import app.morphe.gui.ui.components.MorpheStorageCylinder
 import app.morphe.gui.ui.components.handCursor
+import app.morphe.gui.ui.components.rememberLabelColumnWidth
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.HomeUiState
 import app.morphe.gui.ui.screens.home.components.HeaderBar
@@ -72,6 +75,7 @@ import org.jetbrains.compose.resources.stringResource
 private val MiniCylinderWidth = 104.dp
 private val MiniCylinderHeight = 140.dp
 private val MiniCylinderEllipse = 14.dp
+private val KeyColumnMinWidth = 78.dp
 private const val SAMPLE_PATCH_COUNT = 42
 
 /** The real home screen, scaled down and with sample apps, following the appearance settings as they change. */
@@ -220,15 +224,26 @@ fun SettingsNextPatch(modifier: Modifier = Modifier) {
                     PatchStep(stringResource(Res.string.settings_next_patch_step_verify), on = config.developerOptions && config.verifyWithSdk)
                     PatchStep(stringResource(Res.string.settings_next_patch_step_install), on = settings.autoStartAdb && config.autoInstallAfterPatching)
                 }
+                val patchesKey = stringResource(Res.string.settings_next_patch_patches)
+                val libsKey = stringResource(Res.string.settings_next_patch_libs)
+                val signedKey = stringResource(Res.string.settings_next_patch_signed)
+                val linksKey = stringResource(Res.string.settings_next_patch_links)
+                val savedKey = stringResource(Res.string.settings_next_patch_saved)
+                val keyWidth = rememberLabelColumnWidth(
+                    labels = listOf(patchesKey, libsKey, signedKey, linksKey, savedKey),
+                    style = MaterialTheme.typography.bodySmall,
+                    min = KeyColumnMinWidth,
+                )
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    KeyValue(stringResource(Res.string.settings_next_patch_patches), "$SAMPLE_PATCH_COUNT")
-                    KeyValue(stringResource(Res.string.settings_next_patch_libs), config.keepArchitectures.sorted().joinToString(", ").ifEmpty { "—" })
+                    KeyValue(patchesKey, "$SAMPLE_PATCH_COUNT", keyWidth)
+                    KeyValue(libsKey, config.keepArchitectures.sorted().joinToString(", ").ifEmpty { "—" }, keyWidth)
                     KeyValue(
-                        stringResource(Res.string.settings_next_patch_signed),
+                        signedKey,
                         stringResource(if (health.usesDefaultKeystore) Res.string.settings_footer_key_default else Res.string.settings_footer_key_custom),
+                        keyWidth,
                     )
                     KeyValue(
-                        stringResource(Res.string.settings_next_patch_links),
+                        linksKey,
                         stringResource(
                             when {
                                 !config.autoRouteLinksAfterInstall -> Res.string.settings_next_patch_links_unchanged
@@ -236,8 +251,9 @@ fun SettingsNextPatch(modifier: Modifier = Modifier) {
                                 else -> Res.string.settings_next_patch_links_patched
                             },
                         ),
+                        keyWidth,
                     )
-                    KeyValue(stringResource(Res.string.settings_next_patch_saved), folder, mono = true, problem = SettingsProblem.OUTPUT_FOLDER_MISSING in health)
+                    KeyValue(savedKey, folder, keyWidth, mono = true, problem = SettingsProblem.OUTPUT_FOLDER_MISSING in health)
                 }
             }
         }
@@ -358,13 +374,13 @@ private fun PatchStep(label: String, on: Boolean, problem: Boolean = false) {
 }
 
 @Composable
-private fun KeyValue(key: String, value: String, mono: Boolean = false, problem: Boolean = false) {
+private fun KeyValue(key: String, value: String, keyWidth: Dp, mono: Boolean = false, problem: Boolean = false) {
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
             text = key,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.width(78.dp),
+            modifier = Modifier.width(keyWidth),
         )
         Text(
             text = value,
@@ -378,16 +394,16 @@ private fun KeyValue(key: String, value: String, mono: Boolean = false, problem:
 @Composable
 private fun PanelHeader(title: String, subtitle: String) {
     Column(Modifier.fillMaxWidth()) {
-        Row(
+        FlowRow(
             Modifier.fillMaxWidth().padding(bottom = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                 color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.padding(end = 8.dp),
             )
             if (subtitle.isNotBlank()) {
                 Text(

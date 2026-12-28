@@ -6,8 +6,11 @@
 package app.morphe.gui.ui.screens.patches.components.selection
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -29,7 +32,7 @@ internal fun SelectionModeChips(
     modifier: Modifier = Modifier
 ) {
     Row(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().height(IntrinsicSize.Min),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         // Highlights SAVED preset when activeMode is explicitly set to SAVED.
@@ -39,28 +42,32 @@ internal fun SelectionModeChips(
             active = activeMode == SelectionMode.SAVED,
             enabled = hasSavedSelection,
             onClick = onApplySaved,
-            modifier = Modifier.weight(1f)
+            maxLines = 2,
+            modifier = Modifier.weight(1f).fillMaxHeight()
         )
         MorpheChoiceChip(
             text = stringResource(Res.string.patch_selection_mode_patch_defaults),
             icon = MorpheIcons.AutoAwesome,
             active = activeMode == SelectionMode.DEFAULTS,
             onClick = onApplyDefaults,
-            modifier = Modifier.weight(1f)
+            maxLines = 2,
+            modifier = Modifier.weight(1f).fillMaxHeight()
         )
         MorpheChoiceChip(
             text = stringResource(Res.string.patch_selection_mode_all),
             icon = MorpheIcons.DoneAll,
             active = activeMode == SelectionMode.ALL,
             onClick = onApplyAll,
-            modifier = Modifier.weight(1f)
+            maxLines = 2,
+            modifier = Modifier.weight(1f).fillMaxHeight()
         )
         MorpheChoiceChip(
             text = stringResource(Res.string.none),
             icon = MorpheIcons.RemoveDone,
             active = activeMode == SelectionMode.NONE,
             onClick = onApplyNone,
-            modifier = Modifier.weight(1f)
+            maxLines = 2,
+            modifier = Modifier.weight(1f).fillMaxHeight()
         )
     }
 }

@@ -26,6 +26,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -75,6 +76,7 @@ import app.morphe.gui.ui.components.MorpheButtonSize
 import app.morphe.gui.ui.components.MorpheButtonVariant
 import app.morphe.gui.ui.components.SlimSearchField
 import app.morphe.gui.ui.components.handCursor
+import app.morphe.gui.ui.components.rememberLabelColumnWidth
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheMotion
@@ -86,6 +88,7 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 private val SidebarWidth = 240.dp
+private val FooterKeyMinWidth = 48.dp
 private const val HOVER_ALPHA = 0.03f
 private const val FOOTER_HOVER_ALPHA = 0.05f
 private const val CHAPTER_REVEAL_DELAY = 90
@@ -412,7 +415,7 @@ private fun SettingsChapterLink(
                     fontWeight = if (active) FontWeight.Medium else FontWeight.Normal,
                 ),
                 color = if (locked) textColor.copy(alpha = 0.55f) else textColor,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false),
             )
@@ -446,6 +449,11 @@ private fun SettingsStatusFooter(
 ) {
     (val primary, val success, val warning, val danger) = MorpheTheme.colors
     val rule = settingsRuleColor()
+    val appKey = stringResource(Res.string.settings_footer_app)
+    val deviceKey = stringResource(Res.string.settings_footer_device)
+    val diskKey = stringResource(Res.string.settings_footer_disk)
+    val signingKey = stringResource(Res.string.settings_footer_key)
+    val keyWidth = rememberLabelColumnWidth(listOf(appKey, deviceKey, diskKey, signingKey), footerStyle(), FooterKeyMinWidth)
     Column(Modifier.fillMaxWidth()) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(rule))
         Column(
@@ -464,41 +472,49 @@ private fun SettingsStatusFooter(
                 }
             }
             FooterLine(onClick = { state.jumpTo(SettingsSectionId.ABOUT) }) { _ ->
-                FooterKey(stringResource(Res.string.settings_footer_app))
-                Text(status.version, style = footerStyle(FontWeight.Medium), color = primary, modifier = Modifier.weight(1f), maxLines = 1)
-                when (status.update) {
-                    is AppUpdateCheck.Available -> FooterState(stringResource(Res.string.settings_footer_update), warning)
-                    AppUpdateCheck.UpToDate -> FooterState(stringResource(Res.string.settings_footer_latest), success)
-                    else -> Unit
+                FooterKey(appKey, keyWidth)
+                FooterBody {
+                    Text(status.version, style = footerStyle(FontWeight.Medium), color = primary, modifier = Modifier.padding(end = 8.dp))
+                    when (status.update) {
+                        is AppUpdateCheck.Available -> FooterState(stringResource(Res.string.settings_footer_update), warning)
+                        AppUpdateCheck.UpToDate -> FooterState(stringResource(Res.string.settings_footer_latest), success)
+                        else -> Unit
+                    }
                 }
             }
             FooterLine(onClick = { state.jumpTo(SettingsSectionId.ADB) }) { hovered ->
-                FooterKey(stringResource(Res.string.settings_footer_device))
-                FooterValue(status.deviceName ?: stringResource(Res.string.settings_footer_no_device), hovered)
-                FooterState(
-                    text = stringResource(Res.string.settings_footer_adb),
-                    color = when {
-                        SettingsProblem.ADB_NOT_FOUND in health -> danger
-                        status.adbRunning -> success
-                        else -> rule
-                    },
-                )
+                FooterKey(deviceKey, keyWidth)
+                FooterBody {
+                    FooterValue(status.deviceName ?: stringResource(Res.string.settings_footer_no_device), hovered)
+                    FooterState(
+                        text = stringResource(Res.string.settings_footer_adb),
+                        color = when {
+                            SettingsProblem.ADB_NOT_FOUND in health -> danger
+                            status.adbRunning -> success
+                            else -> rule
+                        },
+                    )
+                }
             }
             FooterLine(onClick = onOpenStorage) { hovered ->
-                FooterKey(stringResource(Res.string.settings_footer_disk))
-                FooterValue(
-                    text = status.cacheBytes?.let { stringResource(Res.string.settings_footer_cache, formatFileSize(it, currentLocale())) } ?: "…",
-                    hovered = hovered,
-                )
-                SettingsStorageBar(storage, Modifier.width(36.dp))
+                FooterKey(diskKey, keyWidth)
+                FooterBody {
+                    FooterValue(
+                        text = status.cacheBytes?.let { stringResource(Res.string.settings_footer_cache, formatFileSize(it, currentLocale())) } ?: "…",
+                        hovered = hovered,
+                    )
+                    SettingsStorageBar(storage, Modifier.width(36.dp))
+                }
             }
             FooterLine(onClick = { state.jumpTo(SettingsSectionId.SIGNING) }) { hovered ->
-                FooterKey(stringResource(Res.string.settings_footer_key))
-                FooterValue(
-                    text = signingKeyLabel(health),
-                    hovered = hovered,
-                    color = if (SettingsProblem.KEYSTORE_LOCKED in health) danger else null,
-                )
+                FooterKey(signingKey, keyWidth)
+                FooterBody {
+                    FooterValue(
+                        text = signingKeyLabel(health),
+                        hovered = hovered,
+                        color = if (SettingsProblem.KEYSTORE_LOCKED in health) danger else null,
+                    )
+                }
             }
         }
     }
@@ -543,7 +559,19 @@ private fun FooterLine(onClick: () -> Unit, content: @Composable RowScope.(hover
 }
 
 @Composable
-private fun RowScope.FooterValue(text: String, hovered: Boolean, color: Color? = null) {
+private fun RowScope.FooterBody(content: @Composable () -> Unit) {
+    FlowRow(
+        modifier = Modifier.weight(1f),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalArrangement = Arrangement.spacedBy(3.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
+        content()
+    }
+}
+
+@Composable
+private fun FooterValue(text: String, hovered: Boolean, color: Color? = null) {
     val resting = MaterialTheme.colorScheme.onSurfaceVariant
     val animated by animateColorAsState(
         if (hovered) MaterialTheme.colorScheme.onSurface else resting,
@@ -554,19 +582,19 @@ private fun RowScope.FooterValue(text: String, hovered: Boolean, color: Color? =
         text = text,
         style = footerStyle(),
         color = color ?: animated,
-        modifier = Modifier.weight(1f),
-        maxLines = 1,
+        modifier = Modifier.padding(end = 8.dp),
+        maxLines = 2,
         overflow = TextOverflow.Ellipsis,
     )
 }
 
 @Composable
-private fun FooterKey(text: String) {
+private fun FooterKey(text: String, width: Dp) {
     Text(
         text = text,
         style = footerStyle(),
         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.tertiaryText),
-        modifier = Modifier.width(48.dp),
+        modifier = Modifier.width(width),
     )
 }
 

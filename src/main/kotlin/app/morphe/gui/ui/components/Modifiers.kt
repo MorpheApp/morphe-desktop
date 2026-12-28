@@ -15,6 +15,8 @@ import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheMotion
@@ -35,6 +37,21 @@ fun Modifier.dragCursor(active: Boolean): Modifier =
         icon = if (active) dragPointerIcon else PointerIcon.Default,
         overrideDescendants = active,
     )
+
+/**
+ * Caps width to [max], including during `IntrinsicSize` measurement (`widthIn` does not clamp
+ * width for intrinsic height queries, under-measuring wrapped text).
+ */
+fun Modifier.maxWidth(max: Dp): Modifier = layout { measurable, constraints ->
+    val limit = max.roundToPx()
+    val placeable = measurable.measure(
+        constraints.copy(
+            minWidth = constraints.minWidth.coerceAtMost(limit),
+            maxWidth = constraints.maxWidth.coerceAtMost(limit),
+        ),
+    )
+    layout(placeable.width, placeable.height) { placeable.placeRelative(0, 0) }
+}
 
 /** Fades and lifts the element in when first shown, [index] steps after the first one. Only fades with reduced motion. Does nothing unless [play]. */
 fun Modifier.staggeredEntrance(index: Int, stepMillis: Long = 40L, startMillis: Long = 80L, play: Boolean = true): Modifier = if (!play) this else composed {

@@ -910,7 +910,11 @@ private fun SettingsSectionLayout(
                 val labelWidth = if (split) SectionLabelWidth.roundToPx() else width
                 val bodyX = if (split) labelWidth + SectionColumnGap.roundToPx() else 0
                 val bodyWidth = width - bodyX
-                val header = headerMeasurables.map { it.measure(Constraints(maxWidth = labelWidth)) }
+                val header = headerMeasurables.map {
+                    // Allow a single wide header word to spill into SectionColumnGap without overlapping the body.
+                    val headerWidth = if (split) it.minIntrinsicWidth(Constraints.Infinity).coerceIn(labelWidth, bodyX) else width
+                    it.measure(Constraints(maxWidth = headerWidth))
+                }
                 val body = bodyMeasurables.map { it.measure(Constraints(minWidth = bodyWidth, maxWidth = bodyWidth)) }
                 val headerHeight = header.sumOf { it.height }
                 val bodyHeight = body.sumOf { it.height }

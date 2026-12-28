@@ -314,7 +314,12 @@ fun IconStudioDialog(
                         onClick = { redo() },
                     )
                 }
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(bottom = 14.dp)) {
+                FlowRow(
+                    itemVerticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.padding(bottom = 14.dp),
+                ) {
                     Label(stringResource(Res.string.icon_studio_templates))
                     MorpheChoiceChip(
                         text = stringResource(Res.string.icon_studio_background_gradient),

@@ -214,10 +214,11 @@ fun SourceCard(
                 ringColor = cardBg,
             )
             Column(Modifier.weight(1f)) {
-                Row(
-                    modifier = Modifier.height(21.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                FlowRow(
+                    modifier = Modifier.heightIn(min = 21.dp),
+                    itemVerticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
                 ) {
                     Text(
                         text = source.name,
@@ -225,7 +226,6 @@ fun SourceCard(
                         color = if (on) scheme.onSurface else scheme.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
                     )
                     if (source.type == PatchSourceType.DEFAULT) {
                         Tag(stringResource(Res.string.source_sheet_builtin))
@@ -268,6 +268,7 @@ fun SourceCard(
                                     style = metaStyle(),
                                     color = scheme.onSurfaceVariant,
                                     maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
                                 )
                             }
                         }
@@ -894,7 +895,7 @@ private fun ChannelRow(
                 text = fixedNote,
                 style = MorpheTheme.typography.bodySmall,
                 color = scheme.onSurfaceVariant.copy(alpha = 0.8f),
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         } else {
@@ -1049,7 +1050,7 @@ private fun FooterLabel(text: String, color: Color = MorpheTheme.colors.primary)
         text,
         style = MorpheTheme.typography.bodySmall.copy(fontSize = 12.5.sp, fontWeight = FontWeight.Medium),
         color = color,
-        maxLines = 1,
+        maxLines = 2,
         overflow = TextOverflow.Ellipsis,
     )
 }
