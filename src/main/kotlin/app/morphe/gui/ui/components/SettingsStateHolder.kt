@@ -28,6 +28,7 @@ import app.morphe.gui.data.model.NotificationPreferences
 import app.morphe.gui.data.model.UpdateChannelPreference
 import app.morphe.gui.data.repository.ConfigRepository
 import app.morphe.gui.data.repository.UpdateCheckRepository
+import app.morphe.gui.ui.theme.SeasonalEvent
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeState
 import app.morphe.gui.ui.theme.ThemeStyle
@@ -65,6 +66,8 @@ class SettingsStateHolder(
     private val randomBackgroundIntervalState: MutableState<RandomBackgroundInterval>,
     private val resolvedRandomBackgroundProvider: () -> BackgroundType?,
     private val enableParallaxState: MutableState<Boolean>,
+    private val seasonalThemesState: MutableState<Boolean>,
+    val seasonalEvent: SeasonalEvent?,
     private val downloadMissingAppIconsState: MutableState<Boolean>,
     private val motionPreferenceState: MutableState<MotionPreference>,
     private val notificationPreferencesState: MutableState<NotificationPreferences>,
@@ -95,6 +98,7 @@ class SettingsStateHolder(
     val randomBackgroundInterval: RandomBackgroundInterval get() = randomBackgroundIntervalState.value
     val resolvedRandomBackground: BackgroundType? get() = resolvedRandomBackgroundProvider()
     val enableParallax: Boolean get() = enableParallaxState.value
+    val seasonalThemes: Boolean get() = seasonalThemesState.value
     val downloadMissingAppIcons: Boolean get() = downloadMissingAppIconsState.value
     val motionPreference: MotionPreference get() = motionPreferenceState.value
     val notifications: NotificationPreferences get() = notificationPreferencesState.value
@@ -147,6 +151,11 @@ class SettingsStateHolder(
     fun setEnableParallax(enabled: Boolean) {
         enableParallaxState.value = enabled
         scope.launch { configRepository.setEnableParallax(enabled) }
+    }
+
+    fun setSeasonalThemes(enabled: Boolean) {
+        seasonalThemesState.value = enabled
+        scope.launch { configRepository.setSeasonalThemes(enabled) }
     }
 
     fun setDownloadMissingAppIcons(enabled: Boolean) {
@@ -204,6 +213,7 @@ class SettingsStateHolder(
         setBackgroundType(BackgroundType.CIRCLES)
         setRandomBackgroundInterval(RandomBackgroundInterval.DEFAULT)
         setEnableParallax(true)
+        setSeasonalThemes(true)
         setMotionPreference(MotionPreference.SYSTEM)
         setShowMoreAppsCard(true)
         setShowGreetingPhrases(true)
@@ -312,6 +322,8 @@ fun rememberSettingsStateHolder(
     randomBackgroundIntervalState: MutableState<RandomBackgroundInterval>,
     resolvedRandomBackgroundProvider: () -> BackgroundType?,
     enableParallaxState: MutableState<Boolean>,
+    seasonalThemesState: MutableState<Boolean>,
+    seasonalEvent: SeasonalEvent?,
     downloadMissingAppIconsState: MutableState<Boolean>,
     motionPreferenceState: MutableState<MotionPreference>,
     notificationPreferencesState: MutableState<NotificationPreferences>,
@@ -352,6 +364,8 @@ fun rememberSettingsStateHolder(
             randomBackgroundIntervalState = randomBackgroundIntervalState,
             resolvedRandomBackgroundProvider = { currentResolvedRandomBackground.value },
             enableParallaxState = enableParallaxState,
+            seasonalThemesState = seasonalThemesState,
+            seasonalEvent = seasonalEvent,
             downloadMissingAppIconsState = downloadMissingAppIconsState,
             motionPreferenceState = motionPreferenceState,
             notificationPreferencesState = notificationPreferencesState,

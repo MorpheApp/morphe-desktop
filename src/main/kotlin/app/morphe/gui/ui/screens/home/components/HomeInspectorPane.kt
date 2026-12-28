@@ -63,6 +63,7 @@ import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.engine.model.SupportedApp
 import app.morphe.engine.model.VersionStatus
 import app.morphe.engine.util.DownloadUrlResolver.openUrlAndFollowRedirects
+import app.morphe.gui.LocalSeasonalEvent
 import app.morphe.gui.LocalShowGreetingPhrases
 import app.morphe.gui.helpers.ApkDownload
 import app.morphe.gui.helpers.ApkDownloadCoordinator
@@ -91,6 +92,7 @@ import app.morphe.gui.ui.screens.home.ApkInfo
 import app.morphe.gui.ui.screens.home.HomeUiState
 import app.morphe.gui.ui.screens.home.PatchedAppState
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.SeasonalEvent
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.panelFill
 import app.morphe.gui.util.AppIconSource
@@ -678,7 +680,8 @@ private fun IdleInspector(
 ) {
     val readyDevice = DeviceMonitor.state.collectAsState().value.selectedDevice?.takeIf { it.isReady }
     val showGreeting = LocalShowGreetingPhrases.current.value
-    var greeting by remember { mutableStateOf(HomeGreetingSession.current()) }
+    val seasonalEvent = LocalSeasonalEvent.current
+    var greeting by remember(seasonalEvent) { mutableStateOf(HomeGreetingSession.current(event = seasonalEvent)) }
     val outdatedEntries = remember(entries) { entries.filter { it.hasUpdate } }
     val installedPatchedCount = remember(entries) { entries.count { it.isPatched && it.isOnDevice } }
     val scrollState = rememberScrollState()
@@ -704,7 +707,7 @@ private fun IdleInspector(
                     if (showGreeting) {
                         IdleGreetingHeader(
                             greeting = greeting,
-                            onCycle = { greeting = HomeGreetingSession.next() },
+                            onCycle = { greeting = HomeGreetingSession.next(event = seasonalEvent) },
                         )
                     }
                     DropPromptSection(
@@ -716,7 +719,7 @@ private fun IdleInspector(
                 if (showGreeting) {
                     IdleGreetingHeader(
                         greeting = greeting,
-                        onCycle = { greeting = HomeGreetingSession.next() },
+                        onCycle = { greeting = HomeGreetingSession.next(event = seasonalEvent) },
                     )
                 }
                 DropPromptSection(
@@ -1097,13 +1100,13 @@ internal fun greetingPoolForHour(hour: Int): List<StringResource> = listOf(Res.s
 private object HomeGreetingSession {
     private var current: StringResource? = null
 
-    fun current(hour: Int = LocalTime.now().hour): StringResource {
-        val pool = greetingPoolForHour(hour)
+    fun current(hour: Int = LocalTime.now().hour, event: SeasonalEvent? = null): StringResource {
+        val pool = event?.greetings ?: greetingPoolForHour(hour)
         return current?.takeIf { it in pool } ?: pool.random().also { current = it }
     }
 
-    fun next(hour: Int = LocalTime.now().hour): StringResource {
-        val pool = greetingPoolForHour(hour)
+    fun next(hour: Int = LocalTime.now().hour, event: SeasonalEvent? = null): StringResource {
+        val pool = event?.greetings ?: greetingPoolForHour(hour)
         val candidates = pool.filter { it != current }.ifEmpty { pool }
         return candidates.random().also { current = it }
     }

@@ -70,10 +70,12 @@ import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.THEME_PRESET_COLORS
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeStyle
+import app.morphe.gui.ui.theme.backgroundOver
 import app.morphe.gui.ui.theme.backgrounds.BackgroundType
 import app.morphe.gui.ui.theme.backgrounds.RandomBackgroundInterval
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.SystemMotion
+import app.morphe.gui.util.currentLocale
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -201,6 +203,8 @@ internal fun AppearanceSettings(
                 onCheckedChange = settings::setOutlines,
             )
             val resolvedRandom = settings.resolvedRandomBackground
+            val shownBackground = settings.seasonalEvent.backgroundOver(settings.backgroundType, settings.seasonalThemes)
+            val activeSeasonalOverride = settings.seasonalEvent?.takeIf { shownBackground != settings.backgroundType }
             dropdownItem(
                 key = "background",
                 title = stringResource(Res.string.settings_appearance_background_animation),
@@ -214,7 +218,39 @@ internal fun AppearanceSettings(
                 selectedLabel = settings.backgroundType.label(),
                 selectedIcon = settings.backgroundType.icon,
                 maxHeight = 340.dp,
-                items = BackgroundType.entries.map { type ->
+                detail = activeSeasonalOverride?.let { event ->
+                    {
+                        val noticeShape = MorpheTheme.shapes.small
+                        val primary = MorpheTheme.colors.primary
+                        Row(
+                            modifier = Modifier
+                                .padding(top = 8.dp)
+                                .clip(noticeShape)
+                                .background(primary.copy(alpha = 0.10f))
+                                .outlineBorder(primary.copy(alpha = 0.28f), noticeShape)
+                                .padding(horizontal = 10.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Icon(
+                                imageVector = MorpheIcons.Celebration,
+                                contentDescription = null,
+                                tint = primary,
+                                modifier = Modifier.size(14.dp),
+                            )
+                            Text(
+                                text = stringResource(
+                                    Res.string.settings_appearance_seasonal_background_notice,
+                                    event.background.label(),
+                                    event.formatEndDate(locale = currentLocale()),
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                    }
+                },
+                items = BackgroundType.PICKABLE.map { type ->
                     MorpheDropdownItem(
                         label = type.label(),
                         icon = type.icon,
@@ -249,6 +285,15 @@ internal fun AppearanceSettings(
                 checked = settings.enableParallax,
                 defaultChecked = true,
                 onCheckedChange = settings::setEnableParallax,
+            )
+            toggleItem(
+                key = "seasonal_themes",
+                title = stringResource(Res.string.settings_appearance_seasonal_themes),
+                description = stringResource(Res.string.settings_appearance_seasonal_themes_description),
+                keywords = listOf("holiday", "festive", "christmas", "snow", "halloween", "new year", "fireworks"),
+                checked = settings.seasonalThemes,
+                defaultChecked = true,
+                onCheckedChange = settings::setSeasonalThemes,
             )
         }
     }
@@ -566,6 +611,8 @@ internal fun BackgroundType.label(): String = when (this) {
     BackgroundType.PARTICLES -> stringResource(Res.string.settings_background_particles)
     BackgroundType.LAVA -> stringResource(Res.string.settings_background_lava)
     BackgroundType.MATRIX -> stringResource(Res.string.settings_background_matrix)
+    BackgroundType.HALLOWEEN -> stringResource(Res.string.settings_background_halloween)
+    BackgroundType.FIREWORKS -> stringResource(Res.string.settings_background_fireworks)
     BackgroundType.NONE -> stringResource(Res.string.none)
     BackgroundType.RANDOM -> stringResource(Res.string.settings_background_random)
 }

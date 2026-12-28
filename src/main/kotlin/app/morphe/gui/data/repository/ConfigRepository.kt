@@ -200,6 +200,10 @@ open class ConfigRepository(
     suspend fun setEnableParallax(enabled: Boolean) {
         updateConfig { it.copy(enableParallax = enabled) }
     }
+
+    suspend fun setSeasonalThemes(enabled: Boolean) {
+        updateConfig { it.copy(seasonalThemes = enabled) }
+    }
     
     suspend fun setCustomAccentColorArgb(color: Int?) {
         updateConfig { it.copy(customAccentColorArgb = color) }

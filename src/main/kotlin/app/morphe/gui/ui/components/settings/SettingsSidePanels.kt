@@ -60,6 +60,7 @@ import app.morphe.gui.ui.screens.home.components.HeaderBar
 import app.morphe.gui.ui.screens.home.components.HomeSplitLayout
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.backgroundOver
 import app.morphe.gui.ui.theme.backgrounds.AnimatedBackground
 import app.morphe.gui.ui.theme.backgrounds.BackgroundType
 import app.morphe.gui.ui.theme.outlineBorder
@@ -103,9 +104,13 @@ fun SettingsLivePreview(modifier: Modifier = Modifier) {
                             }
                             .clearAndSetSemantics { },
                     ) {
-                        if (settings.backgroundType != BackgroundType.NONE) {
+                        val previewBackground = settings.seasonalEvent.backgroundOver(
+                            settings.backgroundType,
+                            settings.seasonalThemes,
+                        )
+                        if (previewBackground != BackgroundType.NONE) {
                             AnimatedBackground(
-                                type = settings.backgroundType,
+                                type = previewBackground,
                                 resolvedType = settings.resolvedRandomBackground,
                                 enableParallax = settings.enableParallax,
                             )

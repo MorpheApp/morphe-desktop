@@ -286,6 +286,18 @@
     <string name="home_greeting_super_late_3">At this point, just stay up and patch</string>
     <string name="home_greeting_super_late_4">You and the servers, both awake</string>
     <string name="home_greeting_super_late_5">Nocturnal and productive</string>
+    <string name="home_greeting_halloween_1">Trick or patch?</string>
+    <string name="home_greeting_halloween_2">No ghosts in these APKs, we checked</string>
+    <string name="home_greeting_halloween_3">Spooky season, fresh patches</string>
+    <string name="home_greeting_halloween_4">Something wicked this way patches</string>
+    <string name="home_greeting_winter_1">Happy holidays, fresh patches</string>
+    <string name="home_greeting_winter_2">Let it snow, let it patch</string>
+    <string name="home_greeting_winter_3">New year, new patches</string>
+    <string name="home_greeting_winter_4">Patching through the snow</string>
+    <string name="home_greeting_new_year_1">Happy New Year!</string>
+    <string name="home_greeting_new_year_2">Counting down to fresh patches</string>
+    <string name="home_greeting_new_year_3">New year, same ad-free apps</string>
+    <string name="home_greeting_new_year_4">Out with the old versions, in with the new</string>
     <string name="home_action_reinstall_to_device">Reinstall (ADB)</string>
     <string name="home_drag_overlay_title">Drop APK(s) anywhere to patch</string>
     <string name="home_drag_overlay_subtitle">Drop 1 file to stage &amp; inspect · Drop 2+ files to open Batch Patcher</string>
@@ -1092,6 +1104,8 @@
     <string name="settings_background_particles">Particles</string>
     <string name="settings_background_lava">Lava lamp</string>
     <string name="settings_background_matrix">Matrix</string>
+    <string name="settings_background_halloween">Halloween</string>
+    <string name="settings_background_fireworks">Fireworks</string>
     <string name="settings_background_random">Random</string>
     <string name="settings_background_random_active">Currently playing %1$s</string>
     <string name="settings_background_random_interval_title">Change background</string>
@@ -1103,6 +1117,9 @@
     <string name="settings_background_random_interval_desc_3days">Changes every three local calendar days</string>
     <string name="settings_toggle_parallax_label">Parallax effect</string>
     <string name="settings_toggle_parallax_desc">Background shifts with the mouse</string>
+    <string name="settings_appearance_seasonal_themes">Seasonal themes</string>
+    <string name="settings_appearance_seasonal_themes_description">Festive backgrounds and greetings during holidays</string>
+    <string name="settings_appearance_seasonal_background_notice">The %1$s background is on until %2$s while seasonal themes are on</string>
 
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Expert mode</string>

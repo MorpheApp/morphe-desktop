@@ -318,6 +318,7 @@ class SettingsGroupBuilder {
         enabled: Boolean = true,
         selectedLabel: String,
         selectedIcon: ImageVector? = null,
+        detail: (@Composable ColumnScope.() -> Unit)? = null,
         items: List<MorpheDropdownItem>,
         dropdownWidth: Dp = 190.dp,
         maxHeight: Dp = 300.dp,
@@ -333,6 +334,7 @@ class SettingsGroupBuilder {
             onReset = onReset,
             problem = problem,
             enabled = enabled,
+            detail = detail,
             trailing = {
                 MorpheDropdown(
                     label = selectedLabel,

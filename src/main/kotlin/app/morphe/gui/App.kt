@@ -54,9 +54,11 @@ import app.morphe.gui.ui.theme.Animations
 import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.LocalThemeState
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.SeasonalEvent
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeState
 import app.morphe.gui.ui.theme.ThemeStyle
+import app.morphe.gui.ui.theme.backgroundOver
 import app.morphe.gui.ui.theme.backgrounds.AnimatedBackground
 import app.morphe.gui.ui.theme.backgrounds.BackgroundType
 import app.morphe.gui.ui.theme.backgrounds.LocalParallaxState
@@ -174,6 +176,8 @@ val LocalEnableParallax = compositionLocalOf<MutableState<Boolean>> {
     error("No LocalEnableParallax provided")
 }
 
+val LocalSeasonalEvent = compositionLocalOf<SeasonalEvent?> { null }
+
 val LocalBackgroundSpeed = compositionLocalOf { mutableFloatStateOf(1f) }
 val LocalPatchingCompleted = compositionLocalOf { mutableStateOf(false) }
 
@@ -236,6 +240,9 @@ fun app(
     var appLanguage by remember { mutableStateOf(initialConfig.language) }
     var autoStartAdb by remember { mutableStateOf(initialAutoStartAdb) }
     val backgroundTypeState = remember { mutableStateOf(initialConfig.getBackgroundType()) }
+    val seasonalThemesState = remember { mutableStateOf(initialConfig.seasonalThemes) }
+    // Evaluated once per launch so seasonal themes don't switch mid-session.
+    val seasonalEvent = remember { SeasonalEvent.on() }
     val randomBackgroundIntervalState = remember { mutableStateOf(initialConfig.getRandomBackgroundInterval()) }
     val previousLaunchRandomBackground = initialConfig.getLastRandomBackground()
     var cardFills by remember { mutableStateOf(initialConfig.cardFills) }
@@ -379,6 +386,8 @@ fun app(
         randomBackgroundIntervalState = randomBackgroundIntervalState,
         resolvedRandomBackgroundProvider = { resolvedRandomBackground },
         enableParallaxState = enableParallaxState,
+        seasonalThemesState = seasonalThemesState,
+        seasonalEvent = seasonalEvent,
         downloadMissingAppIconsState = downloadMissingAppIconsState,
         motionPreferenceState = motionPreferenceState,
         notificationPreferencesState = notificationPreferencesState,
@@ -412,6 +421,7 @@ fun app(
                 LocalExitApplication provides onExitApplication,
                 LocalBackgroundType provides backgroundTypeState,
                 LocalEnableParallax provides enableParallaxState,
+                LocalSeasonalEvent provides seasonalEvent.takeIf { seasonalThemesState.value },
                 LocalParallaxState provides parallaxState,
                 LocalCustomAccentColor provides customAccentColorState,
                 LocalSharpCorners provides sharpCornersState,
@@ -473,7 +483,7 @@ fun app(
 
                             Box(modifier = Modifier.fillMaxWidth().weight(1f).then(parallaxMod)) {
                                 AnimatedBackground(
-                                    type = backgroundTypeState.value,
+                                    type = seasonalEvent.backgroundOver(backgroundTypeState.value, seasonalThemesState.value),
                                     resolvedType = resolvedRandomBackground,
                                     enableParallax = enableParallaxState.value,
                                     speedMultiplier = { backgroundSpeedState.floatValue },

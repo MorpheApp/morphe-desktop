@@ -57,6 +57,7 @@ data class AppConfig(
     val themeStyle: String = ThemeStyle.MORPHE.name,
     val backgroundType: String = "CIRCLES",
     val enableParallax: Boolean = true,
+    val seasonalThemes: Boolean = true,
     val randomBackgroundInterval: String = RandomBackgroundInterval.DEFAULT.name,
     val lastRandomBackground: String? = null,
     val customAccentColorArgb: Int? = null,
@@ -130,7 +131,8 @@ data class AppConfig(
     }
     fun getBackgroundType(): BackgroundType {
         return try {
-            BackgroundType.valueOf(backgroundType)
+            BackgroundType.valueOf(backgroundType).takeUnless { it in BackgroundType.SEASONAL }
+                ?: BackgroundType.DEFAULT
         } catch (_: Exception) {
             BackgroundType.DEFAULT
         }
@@ -145,7 +147,7 @@ data class AppConfig(
     fun getLastRandomBackground(): BackgroundType? {
         val raw = lastRandomBackground ?: return null
         return try {
-            BackgroundType.valueOf(raw)
+            BackgroundType.valueOf(raw).takeUnless { it in BackgroundType.SEASONAL }
         } catch (_: Exception) {
             null
         }
