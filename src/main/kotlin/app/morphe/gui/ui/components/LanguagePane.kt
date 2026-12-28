@@ -32,9 +32,11 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollbarAdapter
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -82,8 +84,10 @@ import app.morphe.gui.data.repository.LanguageRepository
 import app.morphe.gui.ui.components.settings.SettingsSubViewHeader
 import app.morphe.gui.ui.components.settings.rememberSettingsCardBorderColor
 import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.icons.autoMirrored
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.contrastingForeground
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.morphe_desktop.generated.resources.*
@@ -106,6 +110,10 @@ fun LanguagePane(
     val uriHandler = LocalUriHandler.current
     val layoutDirection = LocalLayoutDirection.current
     val systemLabel = stringResource(Res.string.settings_theme_system)
+    val currentLanguageLabel = remember(currentLanguageCode, systemLabel) {
+        (val code, val displayName) = languageRepository.getLanguageByCode(currentLanguageCode, currentLanguageCode)
+        if (code == LanguageRepository.SYSTEM_CODE) systemLabel else displayName
+    }
     var searchQuery by remember { mutableStateOf("") }
 
     val allLanguages by produceState(
@@ -148,14 +156,26 @@ fun LanguagePane(
             backDescription = stringResource(Res.string.back),
             onBack = onBack,
             modifier = Modifier.padding(horizontalPadding),
+            subtitle = currentLanguageLabel,
             trailing = {
                 MorpheButton(
-                    label = stringResource(Res.string.settings_language_translate_title),
-                    icon = MorpheIcons.Translate,
                     onClick = { uriHandler.openUri("${AppConstants.WEBSITE_URL}/translate") },
                     variant = MorpheButtonVariant.OUTLINED,
                     size = MorpheButtonSize.COMPACT,
-                )
+                ) {
+                    Icon(
+                        imageVector = MorpheIcons.Translate,
+                        contentDescription = null,
+                        modifier = Modifier.size(MorpheButtonSize.COMPACT.iconSize),
+                    )
+                    Text(text = stringResource(Res.string.settings_language_translate_title))
+                    Icon(
+                        imageVector = MorpheIcons.OpenInNew,
+                        contentDescription = null,
+                        tint = LocalContentColor.current.copy(alpha = 0.7f),
+                        modifier = Modifier.size(MorpheButtonSize.COMPACT.iconSize).autoMirrored(),
+                    )
+                }
             },
         )
 
@@ -304,6 +324,23 @@ private fun LanguageOptionCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+
+        if (isSelected) {
+            Box(
+                modifier = Modifier
+                    .size(20.dp)
+                    .clip(CircleShape)
+                    .background(MorpheTheme.colors.primary),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = MorpheIcons.Check,
+                    contentDescription = null,
+                    tint = MorpheTheme.colors.primary.contrastingForeground(),
+                    modifier = Modifier.size(13.dp),
                 )
             }
         }
