@@ -5,7 +5,12 @@
 
 package app.morphe.gui.data.model
 
+import app.morphe.gui.data.repository.ConfigRepository
+import java.nio.file.Files
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 
 class AppConfigCardFillTest {
@@ -75,6 +80,46 @@ class AppConfigCardFillTest {
         val back = json.decodeFromString(AppConfig.serializer(), text)
         check(back.preferredPatchSourceByPackage == config.preferredPatchSourceByPackage) {
             "preferredPatchSourceByPackage did not round trip: ${back.preferredPatchSourceByPackage}"
+        }
+    }
+
+    @Test
+    fun hiddenPackagesRoundTripAndDefaultEmptyForLegacyConfigs() {
+        val legacy = """{ "themePreference": "DARK" }"""
+        val decodedLegacy = json.decodeFromString(AppConfig.serializer(), legacy)
+        assertTrue(decodedLegacy.hiddenPackages.isEmpty())
+
+        val config = AppConfig(hiddenPackages = setOf("com.example.one", "com.example.two"))
+        val text = json.encodeToString(AppConfig.serializer(), config)
+        val back = json.decodeFromString(AppConfig.serializer(), text)
+        assertEquals(config.hiddenPackages, back.hiddenPackages)
+    }
+
+    @Test
+    fun configRepositoryPersistsHideUnhideAndUnhideAll() {
+        val tempDir = Files.createTempDirectory("morphe-config-test").toFile()
+        try {
+            val configFile = tempDir.resolve("config.json")
+            runBlocking {
+                val repo = ConfigRepository(configFileProvider = { configFile })
+                repo.hidePackages(listOf("com.example.a", "com.example.b"))
+                assertEquals(setOf("com.example.a", "com.example.b"), repo.loadConfig().hiddenPackages)
+
+                repo.unhidePackages(listOf("com.example.a"))
+                assertEquals(setOf("com.example.b"), repo.loadConfig().hiddenPackages)
+
+                repo.hidePackages(listOf("com.example.c"))
+                assertEquals(setOf("com.example.b", "com.example.c"), repo.loadConfig().hiddenPackages)
+
+                repo.unhideAllPackages()
+                assertTrue(repo.loadConfig().hiddenPackages.isEmpty())
+
+                // Reload from disk via a fresh repository instance to verify persistence.
+                val reloaded = ConfigRepository(configFileProvider = { configFile }).loadConfig()
+                assertTrue(reloaded.hiddenPackages.isEmpty())
+            }
+        } finally {
+            tempDir.deleteRecursively()
         }
     }
 }

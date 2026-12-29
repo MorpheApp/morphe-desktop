@@ -74,6 +74,8 @@ fun HomeAppCard(
     selectionMode: Boolean = false,
     isSelected: Boolean = false,
     onUpdateClick: (() -> Unit)? = null,
+    isHidden: Boolean = false,
+    onToggleHidden: (() -> Unit)? = null,
     fill: MorpheFill? = LocalCardFills.current[entry.packageName],
     interactive: Boolean = true,
     modifier: Modifier = Modifier,
@@ -140,6 +142,8 @@ fun HomeAppCard(
                 cardFills.requestEdit(entry.packageName, entry.displayName, entry.appIconColorHex)
             }
         },
+        isHidden = isHidden,
+        onToggleHidden = if (selectionMode || !interactive) null else onToggleHidden,
     ) {
         (val title, val subtitle, val chipInk, val chipContainer, val chipContent, val isMonochrome, val usesDarkContent) = appCardColors()
         val effectiveDotColor = if (!isMonochrome && usesDarkContent && statusDotColor == MorpheTheme.colors.warning) {

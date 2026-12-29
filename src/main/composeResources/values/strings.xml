@@ -16,6 +16,9 @@
     <string name="close">Close</string>
     <string name="trust">Trust</string>
     <string name="delete">Delete</string>
+    <string name="hide">Hide</string>
+    <string name="hidden">Hidden</string>
+    <string name="unhide">Unhide</string>
     <string name="disabled_while_patching">Disabled while patching</string>
     <string name="drop_apk_here">Drop APK(s) here</string>
     <string name="release_to_drop">Release to drop</string>
@@ -204,6 +207,9 @@
     <string name="home_dialog_uninstall_title">Uninstall %1$s?</string>
     <string name="home_dialog_uninstall_message">This removes %1$s from the connected device. The patched APK on disk and your history are kept unless you choose otherwise below</string>
     <string name="home_dialog_uninstall_also_forget">Also remove from Your apps</string>
+    <string name="home_dialog_hide_title">Hide %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s will be hidden from the apps list. You can restore it anytime from the Hidden tab or find it via search</string>
+    <string name="home_dialog_unhide_all_title">Unhide all apps?</string>
 
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Manage sources</string>
@@ -241,6 +247,10 @@
     <string name="home_filter_all">All</string>
     <string name="home_filter_updates">Updates</string>
     <string name="home_filter_on_device">On device</string>
+    <string name="home_filter_hidden">Hidden</string>
+    <string name="home_all_apps_hidden_title">All apps are hidden</string>
+    <string name="home_all_apps_hidden_subtitle">You've hidden every app in the catalog</string>
+    <string name="home_no_hidden_apps">No hidden apps</string>
     <string name="home_group_by_source">By source</string>
     <string name="home_group_other">Other</string>
     <string name="home_card_recommended_version">Recommended · %1$s</string>
@@ -312,6 +322,9 @@
     <string name="home_action_update">Update</string>
     <string name="home_action_repatch">Repatch</string>
     <string name="home_action_uninstalling">Uninstalling…</string>
+    <string name="home_action_hide_app">Hide app</string>
+    <string name="home_action_unhide_app">Unhide app</string>
+    <string name="home_action_unhide_all">Unhide all</string>
     <string name="home_detail_source_apk_label">Source APK</string>
     <string name="home_detail_patch_bundle_label">Patch bundle</string>
     <string name="home_detail_no_sources_enabled">No sources enabled</string>

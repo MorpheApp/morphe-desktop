@@ -50,6 +50,7 @@ fun AppListFilterChips(
     modifier: Modifier = Modifier,
     updateCount: Int = 0,
     onDeviceCount: Int = 0,
+    hiddenCount: Int = 0,
     hasReadyDevice: Boolean = false,
     pinned: AppListFilter = AppListFilter.ALL,
     onPin: (AppListFilter) -> Unit = {},
@@ -94,6 +95,14 @@ fun AppListFilterChips(
                 pinned = pinned == AppListFilter.ON_DEVICE,
                 onClick = { onSelect(AppListFilter.ON_DEVICE) },
                 onPin = { onPin(AppListFilter.ON_DEVICE) },
+            )
+        }
+        if (hiddenCount > 0 || filter == AppListFilter.HIDDEN) {
+            val hiddenLabel = stringResource(Res.string.home_filter_hidden)
+            MorpheChoiceChip(
+                text = if (hiddenCount > 0) "$hiddenLabel · $hiddenCount" else hiddenLabel,
+                active = filter == AppListFilter.HIDDEN,
+                onClick = { onSelect(AppListFilter.HIDDEN) },
             )
         }
     }

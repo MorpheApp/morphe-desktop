@@ -41,6 +41,7 @@ import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.navigateComplex
 import app.morphe.gui.ui.components.LocalSettingsState
 import app.morphe.gui.ui.components.MorpheErrorBar
+import app.morphe.gui.ui.components.MorpheToastState
 import app.morphe.gui.ui.components.PatchSourceDialog
 import app.morphe.gui.ui.components.SettingsPage
 import app.morphe.gui.ui.components.SourcesPage
@@ -48,11 +49,15 @@ import app.morphe.gui.ui.screens.home.components.ForgetConfirmDialog
 import app.morphe.gui.ui.screens.home.components.FullScreenDropZone
 import app.morphe.gui.ui.screens.home.components.FullWindowDropOverlay
 import app.morphe.gui.ui.screens.home.components.HeaderBar
+import app.morphe.gui.ui.screens.home.components.HideAppConfirmDialog
+import app.morphe.gui.ui.screens.home.components.HomeAppEntry
 import app.morphe.gui.ui.screens.home.components.HomeBanners
 import app.morphe.gui.ui.screens.home.components.HomeSplitLayout
 import app.morphe.gui.ui.screens.home.components.PatchedAppDetailDialog
+import app.morphe.gui.ui.screens.home.components.UnhideAllConfirmDialog
 import app.morphe.gui.ui.screens.home.components.UninstallConfirmDialog
 import app.morphe.gui.ui.screens.home.components.VersionWarningDialog
+import app.morphe.gui.ui.screens.home.components.AppListFilter
 import app.morphe.gui.ui.screens.home.components.handleContinue
 import app.morphe.gui.ui.screens.home.components.openFilesPicker
 import app.morphe.gui.ui.screens.home.components.proceedToPatching
@@ -77,6 +82,7 @@ import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -109,6 +115,7 @@ fun HomeScreenContent(
     val patchSourceManager: PatchSourceManager = koinInject()
     val batchPatchCoordinator: BatchPatchCoordinator = koinInject()
     val appUpdateManager: AppUpdateManager = koinInject()
+    val toastState: MorpheToastState = koinInject()
     val allSources by patchSourceManager.allSources.collectAsState()
     val blockedSources by patchSourceManager.blockedSources.collectAsState()
     val batchState by batchPatchCoordinator.state.collectAsState()
@@ -231,6 +238,63 @@ fun HomeScreenContent(
 
     var detailRecord by remember { mutableStateOf<PatchedAppRecord?>(null) }
     var inspectedPackage by remember { mutableStateOf<String?>(null) }
+    var hideConfirmEntry by remember { mutableStateOf<HomeAppEntry?>(null) }
+    var unhideAllConfirmCount by remember { mutableStateOf<Int?>(null) }
+    val hidePackagesWithToast: (Collection<String>) -> Unit = { pkgs ->
+        val clean = pkgs.filter { it.isNotBlank() }.distinct()
+        if (clean.isNotEmpty()) {
+            viewModel.hidePackages(clean)
+            if (inspectedPackage in clean && uiState.appListFilter != AppListFilter.HIDDEN) {
+                inspectedPackage = null
+            }
+            coroutineScope.launch {
+                toastState.show(getPluralString(Res.plurals.home_apps_hidden_toast, clean.size, clean.size))
+            }
+        }
+    }
+    val unhidePackagesWithToast: (Collection<String>) -> Unit = { pkgs ->
+        val clean = pkgs.filter { it.isNotBlank() }.distinct()
+        if (clean.isNotEmpty()) {
+            viewModel.unhidePackages(clean)
+            if (inspectedPackage in clean && uiState.appListFilter == AppListFilter.HIDDEN) {
+                inspectedPackage = null
+            }
+            coroutineScope.launch {
+                toastState.show(getPluralString(Res.plurals.home_apps_unhidden_toast, clean.size, clean.size))
+            }
+        }
+    }
+    val unhideAllWithToast: (Int) -> Unit = { count ->
+        viewModel.unhideAllPackages()
+        if (uiState.appListFilter == AppListFilter.HIDDEN) {
+            inspectedPackage = null
+        }
+        if (count > 0) {
+            coroutineScope.launch {
+                toastState.show(getPluralString(Res.plurals.home_apps_unhidden_toast, count, count))
+            }
+        }
+    }
+    hideConfirmEntry?.let { entry ->
+        HideAppConfirmDialog(
+            entry = entry,
+            onDismiss = { hideConfirmEntry = null },
+            onConfirm = {
+                hideConfirmEntry = null
+                hidePackagesWithToast(listOf(entry.packageName))
+            },
+        )
+    }
+    unhideAllConfirmCount?.let { count ->
+        UnhideAllConfirmDialog(
+            count = count,
+            onDismiss = { unhideAllConfirmCount = null },
+            onConfirm = {
+                unhideAllConfirmCount = null
+                unhideAllWithToast(count)
+            },
+        )
+    }
     val onShowDetail: (PatchedAppRecord) -> Unit = { detailRecord = it }
     LaunchedEffect(uiState.isAnalyzing, uiState.apkInfo?.filePath) {
         if (uiState.isAnalyzing || uiState.apkInfo != null) inspectedPackage = null
@@ -695,6 +759,10 @@ fun HomeScreenContent(
                                         onBatchPatchSelected = { pkgs ->
                                             viewModel.enqueueBatchTargets(pkgs.map { BatchTarget(it) })
                                         },
+                                        onRequestHideApp = { hideConfirmEntry = it },
+                                        onHidePackages = hidePackagesWithToast,
+                                        onUnhidePackages = unhidePackagesWithToast,
+                                        onRequestUnhideAll = { unhideAllConfirmCount = it },
                                         selectedPackage = inspectedPackage,
                                         onSelectPackage = { inspectedPackage = it },
                                         groupBySource = uiState.groupBySource,

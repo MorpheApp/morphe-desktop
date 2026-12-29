@@ -366,6 +366,24 @@ open class ConfigRepository(
         updateConfig { it.copy(homeGroupBySource = enabled) }
     }
 
+    /** Adds [packageNames] to the globally hidden apps set. */
+    suspend fun hidePackages(packageNames: Collection<String>) {
+        if (packageNames.isEmpty()) return
+        updateConfig { it.copy(hiddenPackages = it.hiddenPackages + packageNames) }
+    }
+
+    /** Removes [packageNames] from the globally hidden apps set. */
+    suspend fun unhidePackages(packageNames: Collection<String>) {
+        if (packageNames.isEmpty()) return
+        val toRemove = packageNames.toSet()
+        updateConfig { it.copy(hiddenPackages = it.hiddenPackages - toRemove) }
+    }
+
+    /** Clears all globally hidden apps. */
+    suspend fun unhideAllPackages() {
+        updateConfig { it.copy(hiddenPackages = emptySet()) }
+    }
+
     /** Persists the preferred patch source name for a given app package in Simple mode. */
     suspend fun setPreferredPatchSource(packageName: String, sourceName: String) {
         updateConfig {

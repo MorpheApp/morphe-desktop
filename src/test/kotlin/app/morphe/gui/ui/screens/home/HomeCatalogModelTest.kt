@@ -16,8 +16,10 @@ import app.morphe.gui.ui.screens.home.components.buildCatalogGridRows
 import app.morphe.gui.ui.screens.home.components.buildHomeAppEntries
 import app.morphe.gui.ui.screens.home.components.computeCatalogGridColumns
 import app.morphe.gui.ui.screens.home.components.filterAndSortHomeAppEntries
+import app.morphe.gui.ui.screens.home.components.filterHiddenSearchMatches
 import app.morphe.gui.ui.screens.home.components.greetingPoolForHour
 import app.morphe.gui.ui.screens.home.components.groupHomeAppEntriesBySource
+import app.morphe.gui.ui.screens.home.components.partitionHomeAppEntries
 import app.morphe.morphe_desktop.generated.resources.*
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -57,6 +59,7 @@ class HomeCatalogModelTest {
         assertEquals(AppListFilter.PATCHED, AppListFilter.fromPreference("PATCHED"))
         assertEquals(AppListFilter.UPDATES, AppListFilter.fromPreference("UPDATES"))
         assertEquals(AppListFilter.ON_DEVICE, AppListFilter.fromPreference("ON_DEVICE"))
+        assertEquals(AppListFilter.ALL, AppListFilter.fromPreference("HIDDEN"))
         assertEquals(AppListFilter.ALL, AppListFilter.fromPreference("UNKNOWN"))
         assertEquals(AppListFilter.ALL, AppListFilter.fromPreference(null))
     }
@@ -268,5 +271,103 @@ class HomeCatalogModelTest {
         assertTrue(Res.string.home_greeting_evening_1 in greetingPoolForHour(19))
         assertTrue(Res.string.home_greeting_late_night_1 in greetingPoolForHour(23))
         assertTrue(Res.string.home_greeting_super_late_1 in greetingPoolForHour(2))
+    }
+
+    @Test
+    fun `partitionHomeAppEntries separates visible and hidden entries and ignores unknown packages`() {
+        val entries = buildHomeAppEntries(
+            supportedApps = listOf(
+                supportedApp("com.a.yt", "YouTube"),
+                supportedApp("com.b.reddit", "Reddit"),
+                supportedApp("com.c.music", "YouTube Music"),
+            ),
+            patchedRecords = emptyList(),
+            patchedStates = emptyMap(),
+            deviceAppInfo = emptyMap(),
+            updateInfoByPackage = emptyMap(),
+            sourceNamesByPackage = emptyMap(),
+        )
+
+        val [noHiddenVisible, noHidden] = partitionHomeAppEntries(entries, emptySet())
+        assertEquals(3, noHiddenVisible.size)
+        assertTrue(noHidden.isEmpty())
+
+        val [visible, hidden] = partitionHomeAppEntries(entries, setOf("com.b.reddit", "com.missing.app"))
+        assertEquals(listOf("com.a.yt", "com.c.music"), visible.map { it.packageName })
+        assertEquals(listOf("com.b.reddit"), hidden.map { it.packageName })
+    }
+
+    @Test
+    fun `filterHiddenSearchMatches surfaces hidden apps only while searching outside Hidden tab and respects status filters`() {
+        val hiddenEntries = buildHomeAppEntries(
+            supportedApps = listOf(
+                supportedApp("com.a.yt", "YouTube"),
+                supportedApp("com.b.music", "YouTube Music"),
+                supportedApp("com.c.reddit", "Reddit"),
+            ),
+            patchedRecords = listOf(
+                patchedRecord("com.b.music", "YouTube Music", patchedAt = 200L),
+            ),
+            patchedStates = mapOf(
+                "com.b.music" to PatchedAppState.PATCHED_WITH_UPDATES,
+            ),
+            deviceAppInfo = mapOf(
+                "com.b.music" to DeviceAppInfo(installed = true, installedVersion = "1.0.0"),
+            ),
+            updateInfoByPackage = emptyMap(),
+            sourceNamesByPackage = emptyMap(),
+        )
+
+        assertTrue(filterHiddenSearchMatches(hiddenEntries, AppListFilter.ALL, "", HomeAppSortMode.RECOMMENDED).isEmpty())
+        assertTrue(filterHiddenSearchMatches(hiddenEntries, AppListFilter.HIDDEN, "you", HomeAppSortMode.RECOMMENDED).isEmpty())
+        assertEquals(
+            listOf("com.b.music", "com.a.yt"),
+            filterHiddenSearchMatches(hiddenEntries, AppListFilter.ALL, "you", HomeAppSortMode.RECOMMENDED).map { it.packageName },
+        )
+        assertEquals(
+            listOf("com.b.music"),
+            filterHiddenSearchMatches(hiddenEntries, AppListFilter.PATCHED, "you", HomeAppSortMode.RECOMMENDED).map { it.packageName },
+        )
+        assertEquals(
+            listOf("com.b.music"),
+            filterHiddenSearchMatches(hiddenEntries, AppListFilter.UPDATES, "you", HomeAppSortMode.RECOMMENDED).map { it.packageName },
+        )
+        assertEquals(
+            listOf("com.b.music"),
+            filterHiddenSearchMatches(hiddenEntries, AppListFilter.ON_DEVICE, "you", HomeAppSortMode.RECOMMENDED).map { it.packageName },
+        )
+    }
+
+    @Test
+    fun `buildCatalogGridRows and CatalogGridLayout include hidden search header and rows`() {
+        val rows = buildCatalogGridRows(
+            columns = 2,
+            groupBySource = false,
+            flatItemCount = 3,
+            groupItemCounts = emptyList(),
+            includeMoreAppsFooter = false,
+            hiddenSearchItemCount = 3,
+        )
+        assertEquals(5, rows.size)
+        assertEquals(7, rows.sumOf { it.itemCount })
+        assertEquals(CatalogRowKind.APP_ROW, rows[0].kind)
+        assertEquals(CatalogRowKind.APP_ROW, rows[1].kind)
+        assertEquals(CatalogRowKind.SOURCE_HEADER, rows[2].kind)
+        assertEquals(3, rows[2].firstItemIndex)
+        assertEquals(CatalogRowKind.APP_ROW, rows[3].kind)
+        assertEquals(4, rows[3].firstItemIndex)
+        assertEquals(CatalogRowKind.APP_ROW, rows[4].kind)
+        assertEquals(6, rows[4].firstItemIndex)
+
+        val layout = buildCatalogGridLayout(
+            rows = rows,
+            spacingPx = 10,
+            appRowHeightPx = 74,
+            sourceHeaderHeightPx = 28,
+            dividerHeightPx = 9,
+        )
+        assertEquals((4 * 74 + 28 + 4 * 10).toDouble(), layout.contentSize(0, 0))
+        assertEquals(CatalogScrollTarget(3, 0), layout.findScrollTarget(layout.rowTops[2].toDouble()))
+        assertEquals(CatalogScrollTarget(4, 12), layout.findScrollTarget((layout.rowTops[3] + 12).toDouble()))
     }
 }

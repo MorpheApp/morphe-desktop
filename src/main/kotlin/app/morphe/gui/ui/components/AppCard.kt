@@ -16,8 +16,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -265,6 +267,8 @@ fun AppCard(
     interactive: Boolean = true,
     onClick: () -> Unit = {},
     onCustomise: (() -> Unit)? = null,
+    isHidden: Boolean = false,
+    onToggleHidden: (() -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit
 ) {
     val hoverInteraction = remember { MutableInteractionSource() }
@@ -386,32 +390,75 @@ fun AppCard(
             content()
         }
 
-        if (onCustomise != null && !isMonochrome) {
+        val showCustomiseButton = onCustomise != null && !isMonochrome
+        if (onToggleHidden != null || showCustomiseButton) {
             val buttonShape = MorpheTheme.shapes.small
-            val buttonFill = MorpheTheme.colors.primary.onCardGradient()
-            val buttonInk = buttonFill.contrastingForeground()
+            val buttonFill = if (isMonochrome) {
+                MaterialTheme.colorScheme.surfaceContainerHighest
+            } else {
+                MorpheTheme.colors.primary.onCardGradient()
+            }
+            val buttonInk = if (isMonochrome) {
+                MaterialTheme.colorScheme.onSurface
+            } else {
+                buttonFill.contrastingForeground()
+            }
+            val buttonBorder = if (isMonochrome) {
+                MaterialTheme.colorScheme.outlineVariant
+            } else {
+                buttonInk.copy(alpha = 0.25f)
+            }
             AnimatedVisibility(
                 visible = isHovered,
                 enter = fadeIn(),
                 exit = fadeOut(),
                 modifier = Modifier.align(Alignment.TopEnd).padding(6.dp),
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(36.dp)
-                        .clip(buttonShape)
-                        .background(buttonFill)
-                        .outlineBorder(buttonInk.copy(alpha = 0.25f), buttonShape)
-                        .handCursor()
-                        .clickable(onClick = onCustomise),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        imageVector = MorpheIcons.Settings,
-                        contentDescription = stringResource(Res.string.customize_card_description),
-                        tint = buttonInk,
-                        modifier = Modifier.size(20.dp),
-                    )
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    if (onToggleHidden != null) {
+                        val actionLabel = stringResource(
+                            if (isHidden) Res.string.home_action_unhide_app
+                            else Res.string.home_action_hide_app
+                        )
+                        MorpheTooltip(text = actionLabel) {
+                            Box(
+                                modifier = Modifier
+                                    .size(36.dp)
+                                    .clip(buttonShape)
+                                    .background(buttonFill)
+                                    .outlineBorder(buttonBorder, buttonShape)
+                                    .handCursor()
+                                    .clickable(onClick = onToggleHidden),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    imageVector = if (isHidden) MorpheIcons.Visibility else MorpheIcons.VisibilityOff,
+                                    contentDescription = actionLabel,
+                                    tint = buttonInk,
+                                    modifier = Modifier.size(20.dp),
+                                )
+                            }
+                        }
+                    }
+                    if (showCustomiseButton) {
+                        Box(
+                            modifier = Modifier
+                                .size(36.dp)
+                                .clip(buttonShape)
+                                .background(buttonFill)
+                                .outlineBorder(buttonBorder, buttonShape)
+                                .handCursor()
+                                .clickable(onClick = onCustomise),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = MorpheIcons.Settings,
+                                contentDescription = stringResource(Res.string.customize_card_description),
+                                tint = buttonInk,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
+                    }
                 }
             }
         }

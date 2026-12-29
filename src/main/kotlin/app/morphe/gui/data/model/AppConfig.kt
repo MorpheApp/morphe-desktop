@@ -100,6 +100,8 @@ data class AppConfig(
     val homeAppListFilter: String = "ALL",
     // Group home apps catalog by primary patch source.
     val homeGroupBySource: Boolean = false,
+    // Globally hidden app package names excluded from the main home catalog.
+    val hiddenPackages: Set<String> = emptySet(),
     /** Preferred patch source name per app package name for Simple mode. */
     val preferredPatchSourceByPackage: Map<String, String> = emptyMap(),
     /** Last chosen post-patch install policy for batch runs. */

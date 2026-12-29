@@ -466,9 +466,48 @@ class HomeViewModel(
     }
 
     fun pinAppListFilter(filter: AppListFilter) {
-        if (_uiState.value.pinnedAppListFilter == filter) return
+        if (filter == AppListFilter.HIDDEN || _uiState.value.pinnedAppListFilter == filter) return
         _uiState.value = _uiState.value.copy(pinnedAppListFilter = filter)
         viewModelScope.launch { configRepository.setHomeAppListFilter(filter.name) }
+    }
+
+    /** Hides [packageNames] globally from the home apps catalog. */
+    fun hidePackages(packageNames: Collection<String>) {
+        val clean = packageNames.filter { it.isNotBlank() }.toSet()
+        if (clean.isEmpty()) return
+        _uiState.update { it.copy(hiddenPackages = it.hiddenPackages + clean) }
+        viewModelScope.launch { configRepository.hidePackages(clean) }
+    }
+
+    /** Restores [packageNames] to the home apps catalog. */
+    fun unhidePackages(packageNames: Collection<String>) {
+        val clean = packageNames.filter { it.isNotBlank() }.toSet()
+        if (clean.isEmpty()) return
+        _uiState.update { state ->
+            val updated = state.hiddenPackages - clean
+            val catalogPackages = buildSet {
+                state.supportedApps.forEach { add(it.packageName) }
+                state.patchedRecords.forEach { add(it.packageName) }
+            }
+            val anyCatalogHidden = updated.any { it in catalogPackages }
+            val nextFilter = if (state.appListFilter == AppListFilter.HIDDEN && !anyCatalogHidden) {
+                AppListFilter.ALL
+            } else {
+                state.appListFilter
+            }
+            state.copy(hiddenPackages = updated, appListFilter = nextFilter)
+        }
+        viewModelScope.launch { configRepository.unhidePackages(clean) }
+    }
+
+    /** Restores all globally hidden apps to the home apps catalog. */
+    fun unhideAllPackages() {
+        if (_uiState.value.hiddenPackages.isEmpty()) return
+        _uiState.update { state ->
+            val nextFilter = if (state.appListFilter == AppListFilter.HIDDEN) AppListFilter.ALL else state.appListFilter
+            state.copy(hiddenPackages = emptySet(), appListFilter = nextFilter)
+        }
+        viewModelScope.launch { configRepository.unhideAllPackages() }
     }
 
     /** Toggles grouping the home apps grid by primary patch source and persists the preference. */
@@ -1441,12 +1480,14 @@ class HomeViewModel(
     }
 
     fun enqueueOutdatedApps() {
-        (val patchedStates, val patchedRecords, val updateInfoByPackage) = _uiState.value
+        (val patchedStates, val patchedRecords, val updateInfoByPackage, val hiddenPackages) = _uiState.value
         val outdatedPackages = patchedRecords
             .map { it.packageName }
             .filter { pkg ->
-                patchedStates[pkg] == PatchedAppState.PATCHED_WITH_UPDATES ||
-                    updateInfoByPackage[pkg]?.appOutdated == true
+                pkg !in hiddenPackages && (
+                    patchedStates[pkg] == PatchedAppState.PATCHED_WITH_UPDATES ||
+                        updateInfoByPackage[pkg]?.appOutdated == true
+                    )
             }
             .distinct()
         if (outdatedPackages.isEmpty()) return
@@ -1691,6 +1732,7 @@ class HomeViewModel(
                 val homeAppListFilter,
                 val dismissedUpdateVersion,
                 val homeGroupBySource,
+                val hiddenPackages,
                 val homeAppSortMode,
                 val preferredPatchSourceByPackage,
             ) = configRepository.loadConfig()
@@ -1705,6 +1747,7 @@ class HomeViewModel(
                 appListFilter = pinnedFilter,
                 pinnedAppListFilter = pinnedFilter,
                 groupBySource = homeGroupBySource,
+                hiddenPackages = hiddenPackages,
                 sortMode = HomeAppSortMode.fromPreference(homeAppSortMode),
                 preferredPatchSourceByPackage = preferredPatchSourceByPackage,
             )
@@ -1755,6 +1798,7 @@ class HomeViewModel(
                 val carriedAppListFilter = _uiState.value.appListFilter
                 val carriedPinnedAppListFilter = _uiState.value.pinnedAppListFilter
                 val carriedGroupBySource = _uiState.value.groupBySource
+                val carriedHiddenPackages = _uiState.value.hiddenPackages
                 val carriedSortMode = _uiState.value.sortMode
                 val carriedPreferredPatchSources = _uiState.value.preferredPatchSourceByPackage
                 val carriedSourceUpdateBanner = _uiState.value.sourceUpdateBanner
@@ -1766,6 +1810,7 @@ class HomeViewModel(
                     appListFilter = carriedAppListFilter,
                     pinnedAppListFilter = carriedPinnedAppListFilter,
                     groupBySource = carriedGroupBySource,
+                    hiddenPackages = carriedHiddenPackages,
                     sortMode = carriedSortMode,
                     preferredPatchSourceByPackage = carriedPreferredPatchSources,
                     sourceUpdateBanner = carriedSourceUpdateBanner,
@@ -1876,6 +1921,7 @@ data class HomeUiState(
     val appListFilter: AppListFilter = AppListFilter.ALL,
     val pinnedAppListFilter: AppListFilter = AppListFilter.ALL,
     val groupBySource: Boolean = false,
+    val hiddenPackages: Set<String> = emptySet(),
     val sortMode: HomeAppSortMode = HomeAppSortMode.RECOMMENDED,
     /** Package currently being installed to the device. */
     val installingPackage: String? = null,

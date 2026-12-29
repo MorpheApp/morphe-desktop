@@ -84,6 +84,7 @@ import app.morphe.gui.ui.components.MorpheIconButtonSize
 import app.morphe.gui.ui.components.MorpheIconButtonVariant
 import app.morphe.gui.ui.components.MorphePanel
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
+import app.morphe.gui.ui.components.MorpheTooltip
 import app.morphe.gui.ui.components.appCardColors
 import app.morphe.gui.ui.components.handCursor
 import app.morphe.gui.ui.components.rememberLabelColumnWidth
@@ -140,11 +141,17 @@ internal fun HomeInspectorPane(
     onOpenPatchedFolder: (PatchedAppRecord) -> Unit,
     onOpenFullOptions: (PatchedAppRecord) -> Unit,
     onPatchOutdatedAll: () -> Unit,
+    hiddenPackages: Set<String> = emptySet(),
+    onRequestHideApp: (HomeAppEntry) -> Unit = {},
+    onUnhideApp: (HomeAppEntry) -> Unit = {},
     installingPackage: String? = null,
     preparingPatch: Boolean = false,
     patchPrepProgress: Pair<String, Float>? = null,
     modifier: Modifier = Modifier,
 ) {
+    val visibleEntries = remember(entries, hiddenPackages) {
+        entries.filter { it.packageName !in hiddenPackages }
+    }
     val downloads: ApkDownloadCoordinator = koinInject()
     val helperDownload by downloads.active.collectAsState()
     val isDownloading = helperDownload?.stage?.isRunning == true
@@ -202,9 +209,15 @@ internal fun HomeInspectorPane(
                 is InspectorMode.SelectedApp -> {
                     val entry = entries.firstOrNull { it.packageName == target.packageName }
                         ?: return@AnimatedContent
+                    val isHidden = entry.packageName in hiddenPackages
                     AppDetailInspector(
                         entry = entry,
                         isSimple = isSimple,
+                        isHidden = isHidden,
+                        onToggleHidden = {
+                            if (isHidden) onUnhideApp(entry)
+                            else onRequestHideApp(entry)
+                        },
                         onClose = { onSelectPackage(null) },
                         onBrowseClick = onBrowseClick,
                         onQuickRepatch = onQuickRepatch,
@@ -218,7 +231,7 @@ internal fun HomeInspectorPane(
                 }
                 InspectorMode.Idle -> {
                     IdleInspector(
-                        entries = entries,
+                        entries = visibleEntries,
                         isDragHovering = uiState.isDragHovering,
                         isBatchRunning = isBatchRunning,
                         onBrowseClick = onBrowseClick,
@@ -352,6 +365,8 @@ private fun StagedApkInspector(
 private fun AppDetailInspector(
     entry: HomeAppEntry,
     isSimple: Boolean,
+    isHidden: Boolean,
+    onToggleHidden: () -> Unit,
     onClose: () -> Unit,
     onBrowseClick: () -> Unit,
     onQuickRepatch: (PatchedAppRecord) -> Unit,
@@ -440,15 +455,37 @@ private fun AppDetailInspector(
                                 )
                             }
                             Spacer(Modifier.width(6.dp))
+                            val headerActionBg = if (isMonochrome) MaterialTheme.colorScheme.surfaceVariant
+                            else if (usesDarkContent) Color.Black.copy(alpha = 0.12f)
+                            else Color.Black.copy(alpha = 0.28f)
+                            val hideLabel = stringResource(
+                                if (isHidden) Res.string.home_action_unhide_app
+                                else Res.string.home_action_hide_app
+                            )
+                            MorpheTooltip(text = hideLabel) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(28.dp)
+                                        .clip(MorpheTheme.shapes.small)
+                                        .background(headerActionBg)
+                                        .handCursor()
+                                        .clickable(onClick = onToggleHidden),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Icon(
+                                        imageVector = if (isHidden) MorpheIcons.Visibility else MorpheIcons.VisibilityOff,
+                                        contentDescription = hideLabel,
+                                        tint = titleColor,
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                }
+                            }
+                            Spacer(Modifier.width(4.dp))
                             Box(
                                 modifier = Modifier
                                     .size(28.dp)
                                     .clip(MorpheTheme.shapes.small)
-                                    .background(
-                                        if (isMonochrome) MaterialTheme.colorScheme.surfaceVariant
-                                        else if (usesDarkContent) Color.Black.copy(alpha = 0.12f)
-                                        else Color.Black.copy(alpha = 0.28f)
-                                    )
+                                    .background(headerActionBg)
                                     .handCursor()
                                     .clickable(onClick = onClose),
                                 contentAlignment = Alignment.Center,
@@ -462,11 +499,21 @@ private fun AppDetailInspector(
                             }
                         }
 
-                        if (entry.isPatched || entry.isOnDevice || entry.deviceInfo?.installPending == true) {
+                        if (isHidden || entry.isPatched || entry.isOnDevice || entry.deviceInfo?.installPending == true) {
                             FlowRow(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                                 verticalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
+                                if (isHidden) {
+                                    MorpheBadge(
+                                        text = stringResource(Res.string.hidden),
+                                        containerColor = if (isMonochrome) MaterialTheme.colorScheme.surfaceContainerHighest
+                                            else chipContainer,
+                                        contentColor = if (isMonochrome) MaterialTheme.colorScheme.onSurfaceVariant
+                                            else chipContent,
+                                        onGradient = false,
+                                    )
+                                }
                                 if (entry.patchedState != PatchedAppState.NEVER_PATCHED) {
                                     PatchedStateBadge(entry.patchedState)
                                 }
