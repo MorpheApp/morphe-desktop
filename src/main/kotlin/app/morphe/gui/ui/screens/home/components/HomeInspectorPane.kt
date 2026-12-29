@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -696,23 +695,20 @@ private fun IdleInspector(
     val installedPatchedCount = remember(entries) { entries.count { it.isPatched && it.isOnDevice } }
     val scrollState = rememberScrollState()
 
-    val isMinimalIdle = outdatedEntries.isEmpty() && readyDevice == null
-
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val viewportHeight = maxHeight
         Box(modifier = Modifier.fillMaxSize().verticalScroll(scrollState)) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = viewportHeight)
-                .padding(16.dp),
-            verticalArrangement = if (isMinimalIdle) Arrangement.SpaceBetween else Arrangement.spacedBy(14.dp),
-        ) {
-            if (isMinimalIdle) {
-                Spacer(Modifier.height(1.dp))
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = viewportHeight)
+                    .padding(16.dp),
+            ) {
+                Spacer(Modifier.weight(1f))
+
                 Column(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     if (showGreeting) {
                         IdleGreetingHeader(
@@ -724,157 +720,145 @@ private fun IdleInspector(
                         isDragHovering = isDragHovering,
                         onBrowseClick = onBrowseClick,
                     )
-                }
-            } else {
-                if (showGreeting) {
-                    IdleGreetingHeader(
-                        greeting = greeting,
-                        onCycle = { greeting = HomeGreetingSession.next(event = seasonalEvent) },
-                    )
-                }
-                DropPromptSection(
-                    isDragHovering = isDragHovering,
-                    onBrowseClick = onBrowseClick,
-                )
 
-            if (outdatedEntries.isNotEmpty()) {
-                MorphePanel(
-                    color = panelFill,
-                    border = outlineStrokeOrMuted(),
-                ) {
-                    Column(
-                        modifier = Modifier.fillMaxWidth().padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        FlowRow(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalArrangement = Arrangement.spacedBy(6.dp),
-                            itemVerticalAlignment = Alignment.CenterVertically,
+                    if (outdatedEntries.isNotEmpty()) {
+                        MorphePanel(
+                            color = panelFill,
+                            border = outlineStrokeOrMuted(),
                         ) {
-                            Text(
-                                text = stringResource(Res.string.home_inspector_updates_title, outdatedEntries.size),
-                                style = MorpheTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                                color = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.padding(end = 8.dp),
-                            )
-                            if (!isBatchRunning) {
-                                MorpheButton(
-                                    label = stringResource(Res.string.batch_home_updates_patch_all),
-                                    variant = MorpheButtonVariant.SECONDARY,
-                                    size = MorpheButtonSize.COMPACT,
-                                    onClick = onPatchOutdatedAll,
-                                )
-                            }
-                        }
-
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            outdatedEntries.forEach { (val packageName, val displayName, val supportedApp, val patchedRecord, val updateInfo) ->
-                                val fromVer = patchedRecord?.apkVersion?.let { formatVersionTag(it) }
-                                val toVer = (updateInfo?.appSuggestedVersion ?: supportedApp?.recommendedVersion)
-                                    ?.let { formatVersionTag(it) }
-                                val versionHint = if (fromVer != null && toVer != null) "$fromVer → $toVer" else toVer.orEmpty()
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clip(MorpheTheme.shapes.small)
-                                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
-                                        .handCursor()
-                                        .clickable { onSelectPackage(packageName) }
-                                        .padding(horizontal = 8.dp, vertical = 6.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            Column(
+                                modifier = Modifier.fillMaxWidth().padding(12.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                FlowRow(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    itemVerticalAlignment = Alignment.CenterVertically,
                                 ) {
-                                    MorpheAppAvatar(
-                                        name = displayName,
-                                        size = MorpheAvatarSize.SMALL,
-                                        icon = rememberAppIcon(
-                                            listOfNotNull(
-                                                patchedRecord?.let { AppIconSource.Apk(File(it.outputApkPath)) },
-                                                readyDevice?.id?.let { id ->
-                                                    AppIconSource.Device(id, patchedRecord?.installedPackageName ?: packageName)
-                                                },
-                                            ),
-                                            packageName = packageName,
-                                        ),
-                                    )
                                     Text(
-                                        text = displayName,
-                                        style = MorpheTheme.typography.bodySmall,
+                                        text = stringResource(Res.string.home_inspector_updates_title, outdatedEntries.size),
+                                        style = MorpheTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                                         color = MaterialTheme.colorScheme.onSurface,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.weight(1f),
+                                        modifier = Modifier.padding(end = 8.dp),
                                     )
-                                    if (versionHint.isNotEmpty()) {
-                                        Text(
-                                            text = versionHint,
-                                            style = MorpheTheme.typography.labelSmall,
-                                            color = MorpheTheme.colors.warning,
-                                            maxLines = 1,
+                                    if (!isBatchRunning) {
+                                        MorpheButton(
+                                            label = stringResource(Res.string.batch_home_updates_patch_all),
+                                            variant = MorpheButtonVariant.SECONDARY,
+                                            size = MorpheButtonSize.COMPACT,
+                                            onClick = onPatchOutdatedAll,
                                         )
+                                    }
+                                }
+
+                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    outdatedEntries.forEach { (val packageName, val displayName, val supportedApp, val patchedRecord, val updateInfo) ->
+                                        val fromVer = patchedRecord?.apkVersion?.let { formatVersionTag(it) }
+                                        val toVer = (updateInfo?.appSuggestedVersion ?: supportedApp?.recommendedVersion)
+                                            ?.let { formatVersionTag(it) }
+                                        val versionHint = if (fromVer != null && toVer != null) "$fromVer → $toVer" else toVer.orEmpty()
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .clip(MorpheTheme.shapes.small)
+                                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
+                                                .handCursor()
+                                                .clickable { onSelectPackage(packageName) }
+                                                .padding(horizontal = 8.dp, vertical = 6.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        ) {
+                                            MorpheAppAvatar(
+                                                name = displayName,
+                                                size = MorpheAvatarSize.SMALL,
+                                                icon = rememberAppIcon(
+                                                    listOfNotNull(
+                                                        patchedRecord?.let { AppIconSource.Apk(File(it.outputApkPath)) },
+                                                        readyDevice?.id?.let { id ->
+                                                            AppIconSource.Device(id, patchedRecord?.installedPackageName ?: packageName)
+                                                        },
+                                                    ),
+                                                    packageName = packageName,
+                                                ),
+                                            )
+                                            Text(
+                                                text = displayName,
+                                                style = MorpheTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurface,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                                modifier = Modifier.weight(1f),
+                                            )
+                                            if (versionHint.isNotEmpty()) {
+                                                Text(
+                                                    text = versionHint,
+                                                    style = MorpheTheme.typography.labelSmall,
+                                                    color = MorpheTheme.colors.warning,
+                                                    maxLines = 1,
+                                                )
+                                            }
+                                        }
                                     }
                                 }
                             }
                         }
                     }
-                }
-            }
 
-            if (readyDevice != null) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(MorpheTheme.shapes.medium)
-                        .background(MorpheTheme.colors.success.copy(alpha = 0.08f))
-                        .outlineBorder(MorpheTheme.colors.success.copy(alpha = 0.28f), MorpheTheme.shapes.medium)
-                        .padding(horizontal = 12.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(8.dp)
-                            .clip(CircleShape)
-                            .background(MorpheTheme.colors.success),
-                    )
-                    FlowRow(
-                        modifier = Modifier.weight(1f),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        itemVerticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = readyDevice.displayName,
-                            style = MorpheTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium),
-                            color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(end = 8.dp),
-                        )
-                        Text(
-                            text = pluralStringResource(
-                                Res.plurals.home_inspector_device_patched_count,
-                                installedPatchedCount,
-                                installedPatchedCount,
-                            ),
-                            style = MorpheTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                    if (readyDevice != null) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(MorpheTheme.shapes.medium)
+                                .background(MorpheTheme.colors.success.copy(alpha = 0.08f))
+                                .outlineBorder(MorpheTheme.colors.success.copy(alpha = 0.28f), MorpheTheme.shapes.medium)
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(8.dp)
+                                    .clip(CircleShape)
+                                    .background(MorpheTheme.colors.success),
+                            )
+                            FlowRow(
+                                modifier = Modifier.weight(1f),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                itemVerticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = readyDevice.displayName,
+                                    style = MorpheTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium),
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.padding(end = 8.dp),
+                                )
+                                Text(
+                                    text = pluralStringResource(
+                                        Res.plurals.home_inspector_device_patched_count,
+                                        installedPatchedCount,
+                                        installedPatchedCount,
+                                    ),
+                                    style = MorpheTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
                     }
                 }
-            }
 
-            Spacer(Modifier.weight(1f))
-            }
+                Spacer(Modifier.weight(1f))
 
-            Text(
-                text = stringResource(Res.string.home_inspector_idle_hint),
-                style = MorpheTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
-            )
-        }
+                Text(
+                    text = stringResource(Res.string.home_inspector_idle_hint),
+                    style = MorpheTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(top = 14.dp, start = 8.dp, end = 8.dp),
+                )
+            }
         }
 
         VerticalScrollbar(
