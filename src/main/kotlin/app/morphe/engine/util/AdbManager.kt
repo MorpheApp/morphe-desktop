@@ -8,10 +8,12 @@ package app.morphe.engine.util
 import app.morphe.engine.apk.AndroidArchitectures
 import app.morphe.engine.apk.ApkInspector
 import app.morphe.patcher.profile.DexMetadata
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.net.InetSocketAddress
 import java.net.Socket
 import java.nio.file.Files
+import java.util.Collections
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 import kotlinx.coroutines.CancellationException
@@ -67,21 +69,36 @@ class AdbManager {
             builder.redirectError(ProcessBuilder.Redirect.DISCARD)
         }
         val process = builder.start()
-        var outputBytes = ByteArray(0)
+        val collectedLines = if (!discardOutput && onLine != null) StringBuffer() else null
+        val collectedBytes = if (!discardOutput && onLine == null) ByteArrayOutputStream() else null
+
+        fun snapshotOutput(): ByteArray = when {
+            collectedLines != null -> collectedLines.toString().toByteArray()
+            collectedBytes != null -> synchronized(collectedBytes) { collectedBytes.toByteArray() }
+            else -> ByteArray(0)
+        }
+
         val readerThread = if (discardOutput) {
             null
         } else {
             thread(start = true, isDaemon = true, name = "adb-process-reader") {
                 try {
-                    if (onLine != null) {
-                        val collected = StringBuilder()
+                    if (onLine != null && collectedLines != null) {
                         process.inputStream.bufferedReader().forEachLine { line ->
-                            collected.appendLine(line)
+                            collectedLines.append(line).append(System.lineSeparator())
                             onLine(line)
                         }
-                        outputBytes = collected.toString().toByteArray()
-                    } else {
-                        outputBytes = process.inputStream.readBytes()
+                    } else if (collectedBytes != null) {
+                        val buffer = ByteArray(8192)
+                        process.inputStream.use { input ->
+                            while (true) {
+                                val read = input.read(buffer)
+                                if (read < 0) break
+                                synchronized(collectedBytes) {
+                                    collectedBytes.write(buffer, 0, read)
+                                }
+                            }
+                        }
                     }
                 } catch (_: Exception) {}
             }
@@ -98,10 +115,10 @@ class AdbManager {
                     Thread.currentThread().interrupt()
                 }
                 readerThread?.join(1_000)
-                ProcessResult(exitCode = -1, bytes = outputBytes, timedOut = true)
+                ProcessResult(exitCode = -1, bytes = snapshotOutput(), timedOut = true)
             } else {
                 readerThread?.join(1_000)
-                ProcessResult(exitCode = process.exitValue(), bytes = outputBytes, timedOut = false)
+                ProcessResult(exitCode = process.exitValue(), bytes = snapshotOutput(), timedOut = false)
             }
         } catch (e: InterruptedException) {
             process.destroyForcibly()
@@ -210,6 +227,7 @@ class AdbManager {
                 }
             }
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             Logger.debug("Could not find ADB in PATH: ${e.message}")
         }
 
@@ -260,6 +278,7 @@ class AdbManager {
             }
             Result.success(Unit)
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             Logger.error("Failed to start ADB server", e)
             Result.failure(
                 AdbException(
@@ -299,6 +318,7 @@ class AdbManager {
             Logger.info("ADB daemon killed by Morphe")
             Result.success(true)
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             Logger.error("Failed to kill ADB server", e)
             Result.failure(
                 AdbException(
@@ -339,6 +359,7 @@ class AdbManager {
             // DeviceMonitor.refreshDevices instead.
             Result.success(devices)
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             Logger.error("Error getting devices", e)
             Result.failure(
                 AdbException(
@@ -476,6 +497,13 @@ class AdbManager {
                 if (!res.timedOut && exitCode == 0 && outputStr.contains("Success")) {
                     Logger.info("APK installed successfully")
                     Result.success(Unit)
+                } else if (res.timedOut) {
+                    val detail = buildString {
+                        append("APK install timed out after ${TRANSFER_PROCESS_TIMEOUT_MS / 1000}s")
+                        if (outputStr.isNotBlank()) append(": ${outputStr.trim()}")
+                    }
+                    Logger.error(detail)
+                    Result.failure(AdbException(detail, AdbErrorCode.INSTALL_GENERIC, listOf(detail)))
                 } else {
                     (val technicalMessage, val errorCode, val formatArgs) = parseInstallError(outputStr)
                     Result.failure(AdbException(technicalMessage, errorCode, formatArgs))
@@ -649,12 +677,20 @@ class AdbManager {
             val pushOutput = pushRes.text.trim()
             val pushExit = pushRes.exitCode
             if (pushRes.timedOut || pushExit != 0) {
-                Logger.error("Failed to push APK to device: $pushOutput")
+                val detail = if (pushRes.timedOut) {
+                    buildString {
+                        append("timed out after ${TRANSFER_PROCESS_TIMEOUT_MS / 1000}s")
+                        if (pushOutput.isNotBlank()) append(": $pushOutput")
+                    }
+                } else {
+                    pushOutput
+                }
+                Logger.error("Failed to push APK to device: $detail")
                 return@withContext Result.failure(
                     AdbException(
-                        "Failed to push APK to device: $pushOutput",
+                        "Failed to push APK to device: $detail",
                         AdbErrorCode.ROOT_MOUNT_FAILED,
-                        listOf(pushOutput),
+                        listOf(detail),
                     )
                 )
             }
@@ -819,6 +855,8 @@ class AdbManager {
                         return@withContext Result.success(stockPath)
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Throwable) {
                 Logger.debug("pm path query failed for $packageName on $deviceId: ${e.message}")
             }
@@ -976,7 +1014,21 @@ class AdbManager {
             Logger.debug("uninstall $packageName on $targetDeviceId -> exit $exitCode: $output")
 
             when {
-                !res.timedOut && exitCode == 0 && output.contains("Success") -> {
+                res.timedOut -> {
+                    val detail = buildString {
+                        append("timed out after ${TRANSFER_PROCESS_TIMEOUT_MS / 1000}s")
+                        if (output.isNotBlank()) append(": $output")
+                    }
+                    Logger.error("Uninstall failed: $detail")
+                    Result.failure(
+                        AdbException(
+                            "Uninstall failed: $detail",
+                            AdbErrorCode.UNINSTALL_FAILED,
+                            listOf(detail),
+                        )
+                    )
+                }
+                exitCode == 0 && output.contains("Success") -> {
                     Logger.info("Uninstalled $packageName from $targetDeviceId")
                     Result.success(Unit)
                 }
@@ -999,6 +1051,7 @@ class AdbManager {
                 }
             }
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             Logger.error("Error uninstalling $packageName", e)
             Result.failure(
                 AdbException(
@@ -1039,6 +1092,7 @@ class AdbManager {
             Logger.info("Cleared logcat on $deviceId")
             Result.success(Unit)
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             Logger.error("Error clearing logcat", e)
             Result.failure(
                 AdbException(
@@ -1058,7 +1112,7 @@ class AdbManager {
         )
 
         try {
-            val kept = mutableListOf<String>()
+            val kept = Collections.synchronizedList(mutableListOf<String>())
             val res = runProcess(
                 ProcessBuilder(adb, "-s", deviceId, "logcat", "-d", "-b", "main,crash").redirectErrorStream(true),
                 timeoutMs = TRANSFER_PROCESS_TIMEOUT_MS,
@@ -1078,15 +1132,17 @@ class AdbManager {
                 )
             }
 
-            if (kept.isEmpty()) {
+            val snapshot = synchronized(kept) { kept.toList() }
+            if (snapshot.isEmpty()) {
                 Logger.info("No matching logcat lines on $deviceId, skipping file write")
             } else {
                 outputFile.parentFile?.mkdirs()
-                outputFile.writeText(kept.joinToString("\n") + "\n")
-                Logger.info("Captured ${kept.size} logcat line(s) to ${outputFile.absolutePath}")
+                outputFile.writeText(snapshot.joinToString("\n") + "\n")
+                Logger.info("Captured ${snapshot.size} logcat line(s) to ${outputFile.absolutePath}")
             }
-            Result.success(kept.size)
+            Result.success(snapshot.size)
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             Logger.error("Error capturing logcat", e)
             Result.failure(
                 AdbException(
@@ -1185,6 +1241,8 @@ class AdbManager {
                         )
                     )
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Throwable) {
                 Logger.error("Error running adb shell $cmd", e)
                 return@withContext Result.failure(
@@ -1230,6 +1288,7 @@ class AdbManager {
                 .toSet()
             Result.success(packages)
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             Result.failure(
                 AdbException(
                     "Error listing packages: ${e.message ?: ""}",
