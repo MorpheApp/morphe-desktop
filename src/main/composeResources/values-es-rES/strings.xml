@@ -278,6 +278,18 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="home_greeting_super_late_3">A estas alturas, simplemente quédate despierto y parchea</string>
     <string name="home_greeting_super_late_4">Tú y los servidores, ambos despiertos</string>
     <string name="home_greeting_super_late_5">Nocturno y productivo</string>
+    <string name="home_greeting_halloween_1">¿Truco o parche?</string>
+    <string name="home_greeting_halloween_2">No hay fantasmas en estos APK, comprobado</string>
+    <string name="home_greeting_halloween_3">Temporada escalofriante, parches recién salidos</string>
+    <string name="home_greeting_halloween_4">Algo maligno viene parcheando</string>
+    <string name="home_greeting_winter_1">Felices fiestas, parches recién salidos</string>
+    <string name="home_greeting_winter_2">Nieve y parches para todos</string>
+    <string name="home_greeting_winter_3">Año nuevo, parches nuevos</string>
+    <string name="home_greeting_winter_4">Parcheando entre la nieve</string>
+    <string name="home_greeting_new_year_1">¡Feliz Año Nuevo!</string>
+    <string name="home_greeting_new_year_2">Cuenta atrás para parches recién salidos</string>
+    <string name="home_greeting_new_year_3">Año nuevo, mismas aplicaciones sin anuncios</string>
+    <string name="home_greeting_new_year_4">Fuera versiones viejas, que entren las nuevas</string>
     <string name="home_action_reinstall_to_device">Reinstalar (ADB)</string>
     <string name="home_drag_overlay_title">Suelte APK(s) en cualquier lugar para parchear</string>
     <string name="home_drag_overlay_subtitle">Suelte 1 archivo para preparar &amp; inspeccionar · Suelte 2+ archivos para abrir el Parcheador por Lotes</string>
@@ -470,6 +482,32 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="patching_banner_native_libs_kept">Conservadas</string>
     <string name="patching_banner_native_libs_stripped">Eliminadas</string>
     <string name="patching_error_failed_patches">Parches fallidos: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Transformando tu aplicación en algo increíble… 🏆</string>
+    <string name="patcher_message_2">Enseñando trucos nuevos a aplicaciones viejas… 🎩</string>
+    <string name="patcher_message_3">Dándole una puesta a punto digital a tu aplicación… 🔧</string>
+    <string name="patcher_message_4">Preparando magia digital… ☕</string>
+    <string name="patcher_message_5">Se recomienda un descanso para tomar café… ☕</string>
+    <string name="patcher_message_6">Mira fuera, hace buen día… 🌤️</string>
+    <string name="patcher_message_7">Ajustando 1s y 0s… 🤖</string>
+    <string name="patcher_message_8">Desenredando los espaguetis digitales… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Arreglando fallos de la aplicación sin parchear… 🪲</string>
+    <string name="patcher_message_10">Los buenos parches merecen la espera… ⏳</string>
+    <string name="patcher_message_11">Puliendo píxeles hasta que brillen… 💎</string>
+    <string name="patcher_message_12">Por favor, permanezca sentado hasta que el capitán apague el letrero de "Parche en progreso"… 💺✈️</string>
+    <string name="patcher_message_13">Preparando tu aplicación parcheada, recién salida del horno… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Negociando educadamente con el bytecode… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Todos los sistemas en orden… la misión de parcheo sigue estable… 🚀</string>
+    <string name="patcher_message_16">Exprimiendo potencia extra, como zumo de un limón digital… 🍋</string>
+    <string name="patcher_message_17">Ayudando a la aplicación a aceptar su nueva y mejor versión… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Cambiando la superposición de la aplicación de no parcheada a parcheada… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Tu app tiene fiebre, y el único remedio son más parches… 🩺🔔</string>
+    <string name="patcher_message_20">Eliminando tonterías. Por favor, espera… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Parchear otra</string>
     <string name="patcher_report_title">Informe de parcheo</string>
@@ -986,6 +1024,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_cache_desc_logs">Archivos de registro de la aplicación y volcados de logcat del dispositivo</string>
     <string name="settings_cache_desc_app_icons">Iconos de APK, dispositivos y de la Play Store</string>
     <string name="settings_cache_desc_avatars">Avatares de colaboradores y patrocinadores almacenados en caché</string>
+    <string name="settings_cache_desc_translations">Traducciones almacenadas en caché de los registros de cambios y las descripciones de los parches</string>
     <string name="settings_cache_desc_downloaded_apks">APK originales descargados por aplicaciones asistentes</string>
     <string name="settings_preview_title">Vista previa en vivo</string>
     <string name="settings_preview_subtitle">Los cambios se aplican al instante</string>
@@ -1030,6 +1069,8 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_language_dialog_title">Idioma de la aplicación</string>
     <string name="settings_language_translate_title">Ayudar a traducir Morphe</string>
     <string name="settings_language_search_no_results">No se encontraron resultados</string>
+    <string name="settings_appearance_translation_language">Traducir contenido a</string>
+    <string name="settings_appearance_translation_language_automatic_description">Idioma de la aplicación, o el idioma del sistema mientras la aplicación esté en inglés</string>
     <string name="settings_section_theme">Tema</string>
     <string name="settings_appearance_theme_mode">Modo del tema</string>
     <string name="settings_theme_light">Claro</string>
@@ -1049,7 +1090,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_accent_remove_color_description">Eliminar color guardado</string>
     <string name="settings_section_app_cards">Tarjetas de aplicaciones</string>
     <string name="settings_app_cards_color_all">Color para todas las tarjetas</string>
-    <string name="settings_app_cards_color_all_desc">Las tarjetas que hayas personalizado individualmente conservan su propio color</string>
+    <string name="settings_app_cards_reset_overrides">Restablecer anulaciones</string>
     <string name="settings_toggle_app_icons_label">Descargar iconos de aplicaciones faltantes</string>
     <string name="settings_toggle_app_icons_desc">Obtiene iconos de Play Store de publicmetadata.co.uk para aplicaciones no encontradas localmente o en un dispositivo conectado, almacenados en caché durante 30 días. Envía el nombre del paquete de la aplicación. Cuando está desactivado, las aplicaciones muestran su inicial</string>
     <string name="settings_appearance_more_apps_card">Tarjeta de Más aplicaciones</string>
@@ -1069,6 +1110,8 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_background_particles">Partículas</string>
     <string name="settings_background_lava">Lámpara de lava</string>
     <string name="settings_background_matrix">Matrix</string>
+    <string name="settings_background_halloween">Halloween</string>
+    <string name="settings_background_fireworks">Fuegos artificiales</string>
     <string name="settings_background_random">Aleatorio</string>
     <string name="settings_background_random_active">Reproduciendo actualmente %1$s</string>
     <string name="settings_background_random_interval_title">Cambiar fondo</string>
@@ -1080,6 +1123,9 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_background_random_interval_desc_3days">Cambia cada tres días del calendario local</string>
     <string name="settings_toggle_parallax_label">Efecto parallax</string>
     <string name="settings_toggle_parallax_desc">El fondo se desplaza con el ratón</string>
+    <string name="settings_appearance_seasonal_themes">Temas de temporada</string>
+    <string name="settings_appearance_seasonal_themes_description">Fondos y saludos festivos durante las vacaciones</string>
+    <string name="settings_appearance_seasonal_background_notice">El fondo %1$s está activo hasta el %2$s mientras los temas de temporada estén activados</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Modo Experto</string>
     <string name="settings_toggle_expert_mode_desc">Control total sobre la selección y configuración de parches</string>
@@ -1141,12 +1187,15 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_cache_confirm_app_icons_title">¿Borrar caché de iconos de apps?</string>
     <string name="settings_cache_confirm_app_icons_message">Esto elimina todos los iconos de aplicaciones, incluidos los descargados de la Play Store. Volverán a aparecer cuando se muestren las aplicaciones nuevamente</string>
     <string name="settings_cache_category_downloaded_apks">APK descargados</string>
+    <string name="settings_cache_category_translations">Traducciones</string>
     <string name="settings_cache_confirm_downloaded_apks_title">¿Eliminar los APK descargados?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Esto eliminará los APK originales descargados por aplicaciones asistentes. Los originales conservados y las aplicaciones parcheadas no se verán afectados</string>
+    <string name="settings_cache_confirm_translations_title">¿Borrar traducciones?</string>
+    <string name="settings_cache_confirm_translations_message">Esto elimina las traducciones almacenadas en caché del registro de cambios y de la descripción del parche. Se volverán a obtener cuando sea necesario</string>
     <string name="settings_cache_category_cleared">%1$s limpiado</string>
     <string name="settings_cache_category_clear_failed">No se pudo limpiar %1$s</string>
     <string name="settings_cache_confirm_title">¿Borrar la caché?</string>
-    <string name="settings_cache_confirm_message">Esto elimina los parches descargados, los APK descargados, los registros, los archivos temporales, los iconos de aplicaciones y los avatares. Los parches, iconos y avatares se descargarán de nuevo cuando sea necesario</string>
+    <string name="settings_cache_confirm_message">Esto elimina los parches descargados, los APK descargados, los registros, los archivos temporales, los iconos de la aplicación, los avatares y las traducciones. Los parches, iconos, avatares y traducciones se descargan de nuevo cuando es necesario</string>
     <string name="settings_storage_open_app_data_button">Abrir datos de la aplicación</string>
     <string name="settings_storage_open_logs_button">Abrir registros</string>
     <string name="settings_section_about">Acerca de</string>
@@ -1560,4 +1609,10 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Descargado por</string>
     <string name="download_helper_other_version">Solicitado %1$s · también es compatible con esta versión</string>
+    <!-- Content translation -->
+    <string name="automatic">Automático</string>
+    <string name="content_translate">Traducir</string>
+    <string name="content_show_original">Original</string>
+    <string name="content_translation_failed">Error al traducir: %1$s</string>
+    <string name="content_translation_no_network">Sin conexión a internet</string>
 </resources>

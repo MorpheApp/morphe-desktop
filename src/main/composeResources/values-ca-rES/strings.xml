@@ -272,6 +272,12 @@
     <string name="home_greeting_super_late_3">A aquest pas, simplement queda despert i patxa</string>
     <string name="home_greeting_super_late_4">Tu i els servidors, tots dos desperts</string>
     <string name="home_greeting_super_late_5">Nocturn i productiu</string>
+    <string name="home_greeting_halloween_3">Temporada de sustos, patxes noves</string>
+    <string name="home_greeting_halloween_4">Alguna cosa malvada arriba amb patxes</string>
+    <string name="home_greeting_winter_1">Bones festes, patxes frescos</string>
+    <string name="home_greeting_winter_2">Que neviï, que patxi</string>
+    <string name="home_greeting_winter_3">Any nou, patxes noves</string>
+    <string name="home_greeting_new_year_2">Compte enrere per a nous patxes</string>
     <string name="home_action_reinstall_to_device">Reinstal·lar (ADB)</string>
     <string name="home_drag_overlay_title">Arrossega l'APK (o els APKs) a qualsevol lloc per patxar</string>
     <string name="home_drag_overlay_subtitle">Arrossega 1 fitxer per preparar &amp; inspeccionar · Arrossega 2+ fitxers per obrir el Patxador per Lots</string>
@@ -463,6 +469,32 @@
     <string name="patching_banner_native_libs_kept">Conservades</string>
     <string name="patching_banner_native_libs_stripped">Eliminades</string>
     <string name="patching_error_failed_patches">Pegats fallits: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Transformant la teva aplicació en alguna cosa increïble… 🏆</string>
+    <string name="patcher_message_2">Ensenyant trucos nous a apps velles… 🎩</string>
+    <string name="patcher_message_3">Fent una puesta a punt digital a la teva app… 🔧</string>
+    <string name="patcher_message_4">Preparant màgia digital… ☕</string>
+    <string name="patcher_message_5">Es recomana un descans per al cafè… ☕</string>
+    <string name="patcher_message_6">Mira fora, fa un dia maca… 🌤️</string>
+    <string name="patcher_message_7">Ajustant 1s i 0s… 🤖</string>
+    <string name="patcher_message_8">Destrestant espaguetis digitals… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Corregint errors a l'app sense patxar… 🪲</string>
+    <string name="patcher_message_10">Els millors retalls valen la pena l'espera… ⏳</string>
+    <string name="patcher_message_11">Polint píxels fins que brillin… 💎</string>
+    <string name="patcher_message_12">Si us plau, romaniu asseguts fins que el capità apagi el senyal "Patxatge en curs"… 💺✈️</string>
+    <string name="patcher_message_13">Cuinant la vostra aplicació patxada, calenta i fresca… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Negociant educadament amb el codi de l'app… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Tots els sistemes nominals… la trajectòria del patxatge és estable… 🚀</string>
+    <string name="patcher_message_16">Extraient potència extra, com suc d'una citrona digital… 🍋</string>
+    <string name="patcher_message_17">Animant l'app a acceptar la seva nova i millor versió… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Canviant la superposició de l'aplicació de no patxada a patxada… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">La vostra aplicació té febre, i l'únic remei són més patxes… 🩺🔔</string>
+    <string name="patcher_message_20">Eliminant les tonteries. Si us plau, espereu… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Aplicar pegats a un altre</string>
     <string name="patcher_report_title">Informe del patxat</string>
@@ -979,6 +1011,7 @@
     <string name="settings_cache_desc_logs">Fitxers de registre de l'aplicació i volcades del logcat del dispositiu</string>
     <string name="settings_cache_desc_app_icons">Icones d'APK, dispositius i de la Play Store</string>
     <string name="settings_cache_desc_avatars">Avatars de col·laboradors i patrocinadors emmagatzemats a la memòria cau</string>
+    <string name="settings_cache_desc_translations">Traduccions Emmagatzemades de registres de canvis i descripcions de correccions</string>
     <string name="settings_cache_desc_downloaded_apks">APKs originals descarregats per les aplicacions ajudants</string>
     <string name="settings_preview_title">Vista prèvia en directe</string>
     <string name="settings_preview_subtitle">Els canvis s'apliquen instantàniament</string>
@@ -1023,6 +1056,8 @@
     <string name="settings_language_dialog_title">Idioma de l'aplicació</string>
     <string name="settings_language_translate_title">Ajuda a traduir Morphe</string>
     <string name="settings_language_search_no_results">No s'han trobat resultats</string>
+    <string name="settings_appearance_translation_language">Traduir el contingut a</string>
+    <string name="settings_appearance_translation_language_automatic_description">Idioma de l'aplicació, o el idioma del sistema mentre l'aplicació està en anglès</string>
     <string name="settings_section_theme">Tema</string>
     <string name="settings_appearance_theme_mode">Mode del tema</string>
     <string name="settings_theme_light">Clar</string>
@@ -1042,7 +1077,7 @@
     <string name="settings_accent_remove_color_description">Eliminar el color desat</string>
     <string name="settings_section_app_cards">Targetes de l'app</string>
     <string name="settings_app_cards_color_all">Color per a cada targeta</string>
-    <string name="settings_app_cards_color_all_desc">Les targetes que hàgiu personalitzades individualment conserven el seu propi color</string>
+    <string name="settings_app_cards_reset_overrides">Restaurar substitucions</string>
     <string name="settings_toggle_app_icons_label">Descarrega les icones de les aplicacions que falten</string>
     <string name="settings_toggle_app_icons_desc">Obté les icones de Play Store de publicmetadata.co.uk per a les aplicacions que no s'han trobat localment o en un dispositiu connectat, amb un memòria cau de 30 dies. Envia el nom del paquet de l'aplicació. Quan està desactivat, les aplicacions mostren la seva inicial</string>
     <string name="settings_appearance_more_apps_card">Targeta de més aplicacions</string>
@@ -1134,12 +1169,15 @@
     <string name="settings_cache_confirm_app_icons_title">N'esteu segur que voleu esborrar la cache de icones d'aplicacions?</string>
     <string name="settings_cache_confirm_app_icons_message">Això esborra totes les icones de les aplicacions, incloses les descarregades de Play Store. Tornaran a aparèixer quan les aplicacions es tornin a mostrar</string>
     <string name="settings_cache_category_downloaded_apks">APKs descarregades</string>
+    <string name="settings_cache_category_translations">Traduccions</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Eliminar les APKs descarregades?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Això eliminarà els APKs originals descarregats per les aplicacions ajudants. Els originals conservats i les aplicacions retallades no s'en veuran afectades</string>
+    <string name="settings_cache_confirm_translations_title">Es borren les traduccions?</string>
+    <string name="settings_cache_confirm_translations_message">Això elimina les traduccions emmagatzemades del registre de canvis i de la descripció dels pegats. Es tornaran a descarregar quan sigui necessari</string>
     <string name="settings_cache_category_cleared">%1$s netejat</string>
     <string name="settings_cache_category_clear_failed">Error en netejar %1$s</string>
     <string name="settings_cache_confirm_title">Netejar la memòria cau?</string>
-    <string name="settings_cache_confirm_message">Això elimina els retalls descarregats, els APKs descarregats, els registres, els fitxers temporals, les icones de les aplicacions i els avatars. Els retalls, les icones i els avatars es tornaran a descarregar quan sigui necessari</string>
+    <string name="settings_cache_confirm_message">Això elimina els pegats descarregats, els APK descarregats, els registres, els fitxers temporals, les icones de l'aplicació, els avatars i les traduccions. Els pegats, les icones, els avatars i les traduccions es tornaran a descarregar quan sigui necessari</string>
     <string name="settings_storage_open_app_data_button">Obre les dades de l'aplicació</string>
     <string name="settings_storage_open_logs_button">Obre els registres</string>
     <string name="settings_section_about">Quant a</string>
@@ -1553,4 +1591,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Descarregat per</string>
     <string name="download_helper_other_version">Sol·licitat %1$s · aquesta versió també és compatible</string>
+    <!-- Content translation -->
+    <string name="automatic">Automàtic</string>
+    <string name="content_translate">Traduir</string>
+    <string name="content_show_original">Original</string>
+    <string name="content_translation_failed">S'ha produït un error en traduir: %1$s</string>
+    <string name="content_translation_no_network">No hi ha connexió a internet</string>
 </resources>

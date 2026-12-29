@@ -462,6 +462,32 @@
     <string name="patching_banner_native_libs_kept">Задржано</string>
     <string name="patching_banner_native_libs_stripped">Уклоњено</string>
     <string name="patching_error_failed_patches">Неуспеле закрпе: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Преображавамо вашу апликацију у нешто невероватно… 🏆</string>
+    <string name="patcher_message_2">Учимо старе апликације новим триковима… 🎩</string>
+    <string name="patcher_message_3">Радимо дигитални сервис ваше апликације… 🔧</string>
+    <string name="patcher_message_4">Кувамо дигиталну магију… ☕</string>
+    <string name="patcher_message_5">Препоручује се пауза за кафу… ☕</string>
+    <string name="patcher_message_6">Погледајте напоље, лепо је тамо… 🌤️</string>
+    <string name="patcher_message_7">Подешавамо 1 и 0… 🤖</string>
+    <string name="patcher_message_8">Рашмотанје дигиталних шпагетија… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Поправљамо грешке у незакрпљеној апликацији… 🪲</string>
+    <string name="patcher_message_10">Вредни патчеви вреде чекања… ⏳</string>
+    <string name="patcher_message_11">Полирање пиксела док не засијају… 💎</string>
+    <string name="patcher_message_12">Молимо останите седети док капетан не искључи знак „Печовање у току”… 💺✈️</string>
+    <string name="patcher_message_13">Кување ваше печоване апликације, вруће и свеже… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Љубазно преговарање са бајткодом… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Сви системи су у нормали… путања печовања је стабилна… 🚀</string>
+    <string name="patcher_message_16">Цедимо додатну снагу, као сок из дигиталног лимона… 🍋</string>
+    <string name="patcher_message_17">Подстичемо апликацију да прихвати своје ново, боље ја… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Промена суперпозиције апликације из непечоване у печовану… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Ваша апликација има повишену температуру, а једини лек су додатни печеви… 🩺🔔</string>
+    <string name="patcher_message_20">Уклањање бесмислица. Молимо почекајте… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Закрпи другу</string>
     <string name="patcher_report_title">Извештај о закрпљивању</string>
@@ -978,6 +1004,7 @@
     <string name="settings_cache_desc_logs">Датотеке дневника апликације и logcat извештаји уређаја</string>
     <string name="settings_cache_desc_app_icons">Иконице из APK-ова, уређаја и Play Store-а</string>
     <string name="settings_cache_desc_avatars">Кеширани аватари доприносилаца и подршавача</string>
+    <string name="settings_cache_desc_translations">Кеширани преводи дневника промена и описа патова</string>
     <string name="settings_cache_desc_downloaded_apks">Оригинални APK-ови преузети помоћним апликацијама</string>
     <string name="settings_preview_title">Преглед уживо</string>
     <string name="settings_preview_subtitle">Измене се примењују тренутно</string>
@@ -1022,6 +1049,8 @@
     <string name="settings_language_dialog_title">Језик апликације</string>
     <string name="settings_language_translate_title">Помозите у преводу Morphe</string>
     <string name="settings_language_search_no_results">Нема пронађених резултата</string>
+    <string name="settings_appearance_translation_language">Преведи садржај на</string>
+    <string name="settings_appearance_translation_language_automatic_description">Језик апликације или системски језик док је апликација на енглеском језику</string>
     <string name="settings_section_theme">Тема</string>
     <string name="settings_appearance_theme_mode">Режим теме</string>
     <string name="settings_theme_light">Светло</string>
@@ -1041,7 +1070,7 @@
     <string name="settings_accent_remove_color_description">Уклони сачувану боју</string>
     <string name="settings_section_app_cards">Картице апликација</string>
     <string name="settings_app_cards_color_all">Боја за сваку картицу</string>
-    <string name="settings_app_cards_color_all_desc">Картице које сте појединачно прилагодили задржавају своју боју</string>
+    <string name="settings_app_cards_reset_overrides">Ресетуј преклон</string>
     <string name="settings_toggle_app_icons_label">Преузми недостајуће иконице апликација</string>
     <string name="settings_toggle_app_icons_desc">Преузима иконице са Play Store-а са publicmetadata.co.uk за апликације које нису пронађене локално или на повезаном уређају, кеширано на 30 дана. Шаље име пакета апликације. Када је искључено, апликације приказују своје почетне иконице</string>
     <string name="settings_appearance_more_apps_card">Картица „Више апликација”</string>
@@ -1133,12 +1162,15 @@
     <string name="settings_cache_confirm_app_icons_title">Обрисати кеш иконица апликација?</string>
     <string name="settings_cache_confirm_app_icons_message">Ово брише све иконе апликација, укључујући и оне преузмете са Play Store-а. Оне ће се појавити поново када се апликације поново прикажу</string>
     <string name="settings_cache_category_downloaded_apks">Преузети APK-ови</string>
+    <string name="settings_cache_category_translations">Преводи</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Обрисати преузете APK-ове?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Ово ће обрисати оригиналне APK-ове преузете помоћним апликацијама. Сачувани оригинали и пачоване апликације неће бити 영향을</string>
+    <string name="settings_cache_confirm_translations_title">Обрисати преводе?</string>
+    <string name="settings_cache_confirm_translations_message">Ово брише кеширане преводе дневника промена и описа исправки. Они ће поново бити преузети када буду потребни</string>
     <string name="settings_cache_category_cleared">%1$s је очишћено</string>
     <string name="settings_cache_category_clear_failed">Неуспешно чишћење: %1$s</string>
     <string name="settings_cache_confirm_title">Очистити кеш?</string>
-    <string name="settings_cache_confirm_message">Ово брише преузете пачове, преузете APK-ове, логове, привремене датотеке, иконице апликација и аватаре. Пачови, иконице и аватари ће се поново преузети када буду потребни</string>
+    <string name="settings_cache_confirm_message">Ово брише преузмете исправке, преузмете APK-ове, дневнике, привремене датотеке, иконе апликација, аватаре и преводе. Исправке, иконе, аватари и преводи ће се поново преузмети када буду потребни</string>
     <string name="settings_storage_open_app_data_button">Отвори податке апликације</string>
     <string name="settings_storage_open_logs_button">Отвори евиденције</string>
     <string name="settings_section_about">O programu</string>
@@ -1551,4 +1583,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Преузео</string>
     <string name="download_helper_other_version">Затражено је %1$s · ова верзија је такође подржана</string>
+    <!-- Content translation -->
+    <string name="automatic">Аутоматски</string>
+    <string name="content_translate">Преведи</string>
+    <string name="content_show_original">Оригинална</string>
+    <string name="content_translation_failed">Превод није успео: %1$s</string>
+    <string name="content_translation_no_network">Нема интернет везе</string>
 </resources>

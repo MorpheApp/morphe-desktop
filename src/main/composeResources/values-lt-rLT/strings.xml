@@ -272,6 +272,9 @@
     <string name="home_greeting_super_late_3">Šiuo metu tiesiog likite pabudę ir taisykite</string>
     <string name="home_greeting_super_late_4">Jūs ir serveriai, abu atsibudę</string>
     <string name="home_greeting_super_late_5">Naktinis ir produktyvus</string>
+    <string name="home_greeting_halloween_3">Baisusis sezonas, šviežios pataisos</string>
+    <string name="home_greeting_winter_2">Tegul sninga, tegul pataiso</string>
+    <string name="home_greeting_winter_3">Nauji metai, naujos pataisos</string>
     <string name="home_action_reinstall_to_device">Peridengti (ADB)</string>
     <string name="home_drag_overlay_title">Išlyginkite APK failą (-us) bet kur, kad pataisytumėte</string>
     <string name="home_drag_overlay_subtitle">Išlyginkite 1 failą, kad paruoštumėte &amp; peržiūrėtumėte · Išlyginkite 2+ failus, kad atidarytumėte „Batch Patcher“</string>
@@ -460,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">Paliktos</string>
     <string name="patching_banner_native_libs_stripped">Pašalintos</string>
     <string name="patching_error_failed_patches">Nepavykusios pataisos: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Jūsų programa transformuojama į kažką neįtikėtino… 🏆</string>
+    <string name="patcher_message_2">Senos programos mokinamos naujų triukų… 🎩</string>
+    <string name="patcher_message_3">Jūsų programai suteikiamas skaitmeninis tiuningas… 🔧</string>
+    <string name="patcher_message_4">Verdama skaitmeninė magija… ☕</string>
+    <string name="patcher_message_5">Rekomenduojama kavos pertraukėlė… ☕</string>
+    <string name="patcher_message_6">Pažiūrėkite į lauką, ten gražu… 🌤️</string>
+    <string name="patcher_message_7">Koreguojami 1'ai ir 0'iai… 🤖</string>
+    <string name="patcher_message_8">Išpainiojami skaitmeniniai spagečiai… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Taisomi vabalai nepataisytoje programoje… 🪲</string>
+    <string name="patcher_message_10">Puikūs pataisymai verti laukimo… ⏳</string>
+    <string name="patcher_message_11">Pikseliai poliruojami iki žibėjimo… 💎</string>
+    <string name="patcher_message_12">Prašome nepalikti sėdynių, kol kapitonas neišjungs "Vyksta taisymas" ženklo… 💺✈️</string>
+    <string name="patcher_message_13">Jūsų pataisyta programėlė kepama, karšta ir šviežia… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Mandagiai tariamasi su baitų kodu… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Visos sistemos veikia… taisymo trajektorija stabili… 🚀</string>
+    <string name="patcher_message_16">Išspaudžiama papildoma galia, kaip sultys iš skaitmeninės citrinos… 🍋</string>
+    <string name="patcher_message_17">Programėlė skatinama priimti naują, geresnę save… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Keičiama programėlės superpozicija iš nepataisytos į pataisytą… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Jūsų programėlė karščiuoja ir vienintelis vaistas yra daugiau pataisymų… 🩺🔔</string>
+    <string name="patcher_message_20">Šalinamos nesąmonės, prašome palaukti… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Pataisyti kitą</string>
     <string name="patcher_report_title">Taisymo ataskaita</string>
@@ -943,6 +972,7 @@
     <string name="settings_cache_desc_logs">Programėlės žurnalų failai ir įrenginio logcat kopijos</string>
     <string name="settings_cache_desc_app_icons">Piktogramos iš APK, įrenginių ir "Play Store"</string>
     <string name="settings_cache_desc_avatars">Įtalpinti prisContribuavusių ir rėmėjų avatarai</string>
+    <string name="settings_cache_desc_translations">Įsimintų pakeitimų žurnalų ir pataisos aprašymų vertimai</string>
     <string name="settings_cache_desc_downloaded_apks">Originalūs APK failai, atsisiųsti naudojant padėjimo programas</string>
     <string name="settings_preview_title">Tiesioginis peržiūra</string>
     <string name="settings_preview_subtitle">Pokyčiai pritaikomi akivaiziai</string>
@@ -987,6 +1017,8 @@
     <string name="settings_language_dialog_title">Programėlės kalba</string>
     <string name="settings_language_translate_title">Padėti versti „Morphe“</string>
     <string name="settings_language_search_no_results">Rezultatų nerasta</string>
+    <string name="settings_appearance_translation_language">Vertinti turinį į</string>
+    <string name="settings_appearance_translation_language_automatic_description">Programėlės kalba arba sistemos kalba, kai programėlė yra angliškų</string>
     <string name="settings_section_theme">Tema</string>
     <string name="settings_appearance_theme_mode">Temos režimas</string>
     <string name="settings_theme_light">Šviesi</string>
@@ -1006,7 +1038,7 @@
     <string name="settings_accent_remove_color_description">Pašalinti išsaugotą spalvą</string>
     <string name="settings_section_app_cards">Programų kortelės</string>
     <string name="settings_app_cards_color_all">Kiekvienos kortelės spalva</string>
-    <string name="settings_app_cards_color_all_desc">Kortelės, kurias individualiai pritaikėte, išlaiko savo spalvą</string>
+    <string name="settings_app_cards_reset_overrides">Atstatyti išvaldytojus</string>
     <string name="settings_toggle_app_icons_label">Atsisiųsti trūkstamas programėlių piktogramas</string>
     <string name="settings_toggle_app_icons_desc">Gaukia „Play Store“ piktogramas iš publicmetadata.co.uk programėlių, kurių nerasta lokaliai arba prijungtame įrenginyje; duomenys slapstomi 30 dienoms. Siunčia programėlės paketo pavadinimą. Išjungus, programėlės rodo savo pradinę</string>
     <string name="settings_appearance_more_apps_card">„Daugiau programų“ kortelė</string>
@@ -1026,6 +1058,8 @@
     <string name="settings_background_particles">Dalelės</string>
     <string name="settings_background_lava">Lavos lemputė</string>
     <string name="settings_background_matrix">Matrica</string>
+    <string name="settings_background_halloween">Helovinas</string>
+    <string name="settings_background_fireworks">Fejerverkai</string>
     <string name="settings_background_random">Atsitiktinis</string>
     <string name="settings_background_random_active">Šiuo metu groja %1$s</string>
     <string name="settings_background_random_interval_title">Pakeisti foną</string>
@@ -1098,12 +1132,15 @@
     <string name="settings_cache_confirm_app_icons_title">Išvalyti programėlių piktogramų gnybtą?</string>
     <string name="settings_cache_confirm_app_icons_message">Tai ištrins visas programėlių piktogramas, įskaitant iš „Play Store“ atsisiųstas. Jos grįš, kai programėlės bus vėl rodomos</string>
     <string name="settings_cache_category_downloaded_apks">Atsisiųsti APK</string>
+    <string name="settings_cache_category_translations">Vertimai</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Ištrinti atsisiųstus APK?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Šia operacija bus ištrinti originalūs APK failai, atsisiųsti naudojant padėjimo programas. Išlaikyti originalai ir pataisytos programos nelies</string>
+    <string name="settings_cache_confirm_translations_title">Ištrinti vertimus?</string>
+    <string name="settings_cache_confirm_translations_message">Šia operacija ištrins įsimintus pakeitimų žurnalo ir patch aprašymų vertimus. Jie bus vėl atsisiųsti, kai reikės</string>
     <string name="settings_cache_category_cleared">%1$s išvalyta</string>
     <string name="settings_cache_category_clear_failed">Nepavyko išvalyti %1$s</string>
     <string name="settings_cache_confirm_title">Išvalyti talpyklą?</string>
-    <string name="settings_cache_confirm_message">Šia operacija ištrinami atsisiųsti pataisymai, APK failai, žurnalai, laikinoji duomenų failai, programų piktogramos ir avatarai. Pataisymai, piktogramos ir avatarai bus atsisiųsti vėl, kai jų reikės</string>
+    <string name="settings_cache_confirm_message">Šia operacija ištrins atsisiųstus patch'ius, atsisiųstus APK, žurnalus, laikinus failus, programėlės piktogramas, avatarus ir vertimus. Patch'iai, piktogramos, avatarai ir vertimai bus vėl atsisiųsti, kai reikės</string>
     <string name="settings_storage_open_app_data_button">Atidaryti programėlės duomenis</string>
     <string name="settings_storage_open_logs_button">Atidaryti žurnalus</string>
     <string name="settings_section_about">Apie</string>
@@ -1516,4 +1553,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Atsisiųsta per</string>
     <string name="download_helper_other_version">Užprašyta %1$s · ši versija taip pat yra palaikoma</string>
+    <!-- Content translation -->
+    <string name="automatic">Automatinis</string>
+    <string name="content_translate">Vertinti</string>
+    <string name="content_show_original">Originalus</string>
+    <string name="content_translation_failed">Nepavyko išvertinti: %1$s</string>
+    <string name="content_translation_no_network">Nėra interneto</string>
 </resources>

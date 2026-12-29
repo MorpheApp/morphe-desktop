@@ -463,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">রাখা হয়েছে</string>
     <string name="patching_banner_native_libs_stripped">স্ট্রিপ করা হয়েছে</string>
     <string name="patching_error_failed_patches">ব্যর্থ প্যাচ: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">আপনার অ্যাপটিকে অসাধারণ কিছুতে রূপান্তর করা হচ্ছে… 🏆</string>
+    <string name="patcher_message_2">পুরানো অ্যাপগুলোকে নতুন কৌশল শেখানো হচ্ছে... 🎩</string>
+    <string name="patcher_message_3">আপনার অ্যাপটিকে ডিজিটাল টিউন-আপ দেওয়া হচ্ছে... 🔧</string>
+    <string name="patcher_message_4">ডিজিটাল জাদু তৈরি হচ্ছে... ☕</string>
+    <string name="patcher_message_5">কফির বিরতি নেওয়ার পরামর্শ দেওয়া হচ্ছে... ☕</string>
+    <string name="patcher_message_6">বাইরে তাকান, আবহাওয়া চমৎকার… 🌤️</string>
+    <string name="patcher_message_7">১ এবং ০-এর সমন্বয় করা হচ্ছে... 🤖</string>
+    <string name="patcher_message_8">ডিজিটাল স্প্যাগেটি জট খোলা হচ্ছে... 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">আনপ্যাচড অ্যাপের বাগগুলো ঠিক করা হচ্ছে... 🪲</string>
+    <string name="patcher_message_10">চমৎকার প্যাচগুলোর জন্য অপেক্ষা করা সার্থক... ⏳</string>
+    <string name="patcher_message_11">পিক্সেলগুলোকে ঝকঝকে করে তোলা হচ্ছে... 💎</string>
+    <string name="patcher_message_12">ক্যাপ্টেন "প্যাচিং চলছে" চিহ্ন বন্ধ না করা পর্যন্ত অনুগ্রহ করে আপনার আসনে বসে থাকুন… 💺✈️</string>
+    <string name="patcher_message_13">আপনার প্যাচড অ্যাপটি গরম এবং তাজাভাবে তৈরি করা হচ্ছে... 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">বাইটকোডের সাথে ভদ্রভাবে আলোচনা করা হচ্ছে… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">সব সিস্টেম স্বাভাবিক… ট্রাজেক্টরি প্যাচিং স্থিতিশীল… 🚀</string>
+    <string name="patcher_message_16">অতিরিক্ত শক্তি নিংড়ে নেওয়া হচ্ছে, যেন ডিজিটাল লেবু থেকে রস… 🍋</string>
+    <string name="patcher_message_17">অ্যাপটিকে তার নতুন এবং উন্নত সংস্করণটি গ্রহণ করতে উৎসাহিত করা হচ্ছে… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">অ্যাপের সুপারপজিশন আনপ্যাচড থেকে প্যাচড-এ পরিবর্তন করা হচ্ছে… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">আপনার অ্যাপের জ্বর এসেছে, আর এর একমাত্র প্রেসক্রিপশন হলো আরও কিছু প্যাচ… 🩺🔔</string>
+    <string name="patcher_message_20">অপ্রাসঙ্গিক বিষয়গুলো সরিয়ে ফেলা হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">আরেকটি প্যাচ</string>
     <string name="patcher_report_title">প্যাচিং রিপোর্ট</string>
@@ -979,6 +1005,7 @@
     <string name="settings_cache_desc_logs">অ্যাপ লগ ফাইল এবং ডিভাইসের লগক্যাট ডাম্প</string>
     <string name="settings_cache_desc_app_icons">APK, ডিভাইস এবং প্লে স্টোর থেকে আইকন</string>
     <string name="settings_cache_desc_avatars">ক্যাশ করা কন্ট্রিবিউটর এবং সমর্থকের অবতার</string>
+    <string name="settings_cache_desc_translations">চ্যাঞ্জলগ এবং প্যাচ বর্ণনার ক্যাশ করা অনুবাদসমূহ</string>
     <string name="settings_cache_desc_downloaded_apks">হেল্পার অ্যাপ দ্বারা ডাউনলোড করা মূল APK-গুলি</string>
     <string name="settings_preview_title">লাইভ প্রিভিউ</string>
     <string name="settings_preview_subtitle">পরিবর্তনগুলো তাৎক্ষণিকভাবে কার্যকর হবে</string>
@@ -1023,6 +1050,8 @@
     <string name="settings_language_dialog_title">অ্যাপ্লিকেশনের ভাষা</string>
     <string name="settings_language_translate_title">Morphe অনুবাদ করতে সাহায্য করুন</string>
     <string name="settings_language_search_no_results">কোনো ফলাফল পাওয়া যায়নি</string>
+    <string name="settings_appearance_translation_language">কন্টেন্ট অনুবাদ করুন</string>
+    <string name="settings_appearance_translation_language_automatic_description">অ্যাপের ভাষা, অথবা অ্যাপটি ইংরেজিতে থাকা অবস্থায় সিস্টেমের ভাষা</string>
     <string name="settings_section_theme">থিম</string>
     <string name="settings_appearance_theme_mode">থিম মোড</string>
     <string name="settings_theme_light">হালকা</string>
@@ -1042,7 +1071,7 @@
     <string name="settings_accent_remove_color_description">সংরক্ষিত রং সরান</string>
     <string name="settings_section_app_cards">অ্যাপ কার্ড</string>
     <string name="settings_app_cards_color_all">প্রতিটি কার্ডের রং</string>
-    <string name="settings_app_cards_color_all_desc">আপনি যে কার্ডগুলো পৃথকভাবে কাস্টমাইজ করেছেন সেগুলো তাদের নিজস্ব রং রাখে</string>
+    <string name="settings_app_cards_reset_overrides">ওভাররাইড রিসেট করুন</string>
     <string name="settings_toggle_app_icons_label">হারিয়ে যাওয়া অ্যাপ আইকনগুলো ডাউনলোড করুন</string>
     <string name="settings_toggle_app_icons_desc">স্থানীয়ভাবে বা সংযুক্ত ডিভাইসে পাওয়া যায়নি এমন অ্যাপের জন্য publicmetadata.co.uk থেকে Play Store আইকনগুলো সংগ্রহ করে, যা ৩০ দিনের জন্য ক্যাশে রাখা হয়। এটি অ্যাপ প্যাকেজ নাম পাঠায়। বন্ধ থাকলে, অ্যাপে তাদের প্রাথমিক আইকন দেখাবে</string>
     <string name="settings_appearance_more_apps_card">আরও অ্যাপ কার্ড</string>
@@ -1134,12 +1163,15 @@
     <string name="settings_cache_confirm_app_icons_title">অ্যাপ আইকন ক্যাশ মুছে ফেলবেন?</string>
     <string name="settings_cache_confirm_app_icons_message">এটি প্লে স্টোর থেকে ডাউনলোড করা আইকনসহ সমস্ত অ্যাপ আইকন মুছে ফেলে। অ্যাপগুলো পুনরায় প্রদর্শিত হলে সেগুলো ফিরে আসবে</string>
     <string name="settings_cache_category_downloaded_apks">ডাউনলোডকৃত APK</string>
+    <string name="settings_cache_category_translations">অনুবাদ</string>
     <string name="settings_cache_confirm_downloaded_apks_title">ডাউনলোডকৃত APK গুলো মুছে ফেলবেন?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">এটি হেল্পার অ্যাপ দ্বারা ডাউনলোড করা মূল APK-গুলি মুছে ফেলবে। সংরক্ষিত মূল ফাইল এবং প্যাচ করা অ্যাপগুলোর কোনো পরিবর্তন হবে না</string>
+    <string name="settings_cache_confirm_translations_title">অনুবাদগুলো মুছে ফেলবেন?</string>
+    <string name="settings_cache_confirm_translations_message">এটি ক্যাশ করা চেঞ্জলগ এবং প্যাচ ডেসক্রিপশনের অনুবাদগুলো মুছে ফেলে। প্রয়োজন হলে সেগুলো আবার সংগ্রহ করা হবে</string>
     <string name="settings_cache_category_cleared">%1$s সাফ করা হয়েছে</string>
     <string name="settings_cache_category_clear_failed">%1$s সাফ করতে ব্যর্থ হয়েছে</string>
     <string name="settings_cache_confirm_title">ক্যাশ সাফ করবেন?</string>
-    <string name="settings_cache_confirm_message">এটি ডাউনলোড করা প্যাচ, ডাউনলোড করা APK, লগ, সাময়িক ফাইল, অ্যাপ আইকন এবং অবতার মুছে ফেলে। প্রয়োজন হলে প্যাচ, আইকন এবং অবতার পুনরায় ডাউনলোড হবে</string>
+    <string name="settings_cache_confirm_message">এটি ডাউনলোড করা প্যাচ, ডাউনলোড করা APK, লগ, সাময়িক ফাইল, অ্যাপ আইকন, অবতার এবং অনুবাদগুলো মুছে ফেলে। প্যাচ, আইকন, অবতার এবং অনুবাদগুলো প্রয়োজন হলে আবার ডাউনলোড হবে</string>
     <string name="settings_storage_open_app_data_button">অ্যাপ ডেটা খুলুন</string>
     <string name="settings_storage_open_logs_button">লগ খুলুন</string>
     <string name="settings_section_about">সম্পর্কে</string>
@@ -1553,4 +1585,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">ডাউনলোড করেছেন</string>
     <string name="download_helper_other_version">অনুরোধ করা হয়েছে %1$s · এই ভার্সনটিও সমর্থিত</string>
+    <!-- Content translation -->
+    <string name="automatic">স্বয়ংক্রিয়</string>
+    <string name="content_translate">অনুবাদ করুন</string>
+    <string name="content_show_original">মূল</string>
+    <string name="content_translation_failed">অনুবাদে ব্যর্থ হয়েছে: %1$s</string>
+    <string name="content_translation_no_network">কোন ইন্টারনেট সংযোগ নেই</string>
 </resources>

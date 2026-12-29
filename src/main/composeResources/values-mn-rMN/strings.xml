@@ -272,6 +272,7 @@
     <string name="home_greeting_super_late_3">Одоо бол унтахгүй байгаад патчлаарай</string>
     <string name="home_greeting_super_late_4">Та болон серверүүд, хоёулаа сэрглэж байна</string>
     <string name="home_greeting_super_late_5">Шөнийн амгалан, бүтээлч</string>
+    <string name="home_greeting_winter_2">Цас орж, патч ч ирлээ</string>
     <string name="home_action_reinstall_to_device">Дахин суулгах (ADB)</string>
     <string name="home_drag_overlay_title">Засварлахын тулд APK(ууд)-ыг хаана ч тавина уу</string>
     <string name="home_drag_overlay_subtitle">Бэлдэж шалгахын тулд 1 файл тавь &amp; Batch Patcher-ийг нээхийн тулд 2+ файл тавь</string>
@@ -463,6 +464,32 @@
     <string name="patching_banner_native_libs_kept">Хэвээр үлдээсэн</string>
     <string name="patching_banner_native_libs_stripped">Хассан</string>
     <string name="patching_error_failed_patches">Амжилтгүй болсон патчууд: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Таны апп-ыг гайхалтай зүйл болгон хувиргаж байна… 🏆</string>
+    <string name="patcher_message_2">Хуучин апп-уудыг шинээр сургаж байна... 🎩</string>
+    <string name="patcher_message_3">Апп-ыгаа дижитал засвар хийж байна... 🔧</string>
+    <string name="patcher_message_4">Дижитал шид шивнэж байна... ☕</string>
+    <string name="patcher_message_5">Кофены завсарлалт хийхийг зөвлөе... ☕</string>
+    <string name="patcher_message_6">Гадаа хар, сайхан цаг агаар байна... 🌤️</string>
+    <string name="patcher_message_7">1 ба 0-уудыг тохируулж байна... 🤖</string>
+    <string name="patcher_message_8">Дижитал "спагетти"-г задлаж байна... 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Засварлаагүй апп-ын алдаануудыг засаж байна... 🪲</string>
+    <string name="patcher_message_10">Шилдэг засварууд хүлээхээр л зохицох юм... ⏳</string>
+    <string name="patcher_message_11">Пикселүүдийг гялалзаж байна... 💎</string>
+    <string name="patcher_message_12">Капитан "Нэвчих процесс явагдаж байна" тэмдэглэгээг унтраатал суудлаасаа босолгүй хүлээгээрэй… 💺✈️</string>
+    <string name="patcher_message_13">Таны нэвчилсэн апп-ыг халуун шинээр бэлдэж байна… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Апп-ын кодтой эелдэгээр хэлэлцэж байна… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Бүх систем хэвийн… нэвчих замнал тогтвортой байна… 🚀</string>
+    <string name="patcher_message_16">Дижитал нимбэгнээс шүүс зайлуулга шиг нэмэлт хүчин чадал шахаж байна… 🍋</string>
+    <string name="patcher_message_17">Апп-ыг өөрийнхөө шинэ, илүү сайжруулсан хувилбарыг хүлээн зөвшөөрөхөд нь уриалан урамшуулж байна… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Апп-ын суперпозицийг нэвчилгээгүй төлөвөөс нэвчилсэн төлөв рүү шилжүүлж байна… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Таны апп халуун болчихжээ, ганцхан эмчилгээ нь илүү их нэвчилгээ юм… 🩺🔔</string>
+    <string name="patcher_message_20">Утгагүй зүйлсийг устгаж байна. Түр хүлээнэ үү… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Өөр нэгийг патчлах</string>
     <string name="patcher_report_title">Патчлах тайлан</string>
@@ -979,6 +1006,7 @@
     <string name="settings_cache_desc_logs">Аппликейшний лог файлууд болон төхөөрөмжийн logcat-ын хуулбарууд</string>
     <string name="settings_cache_desc_app_icons">APK, төхөөрөмжүүд болон Play Store-оос авсан дүрсүүд</string>
     <string name="settings_cache_desc_avatars">Кэшлэгдсэн хувь нэвтрүүлэгч болон дэмжигчдийн аватарууд</string>
+    <string name="settings_cache_desc_translations">Өөрчлөлтийн тэмдэглэл болон нөхцөл зассан тайлбаруудын кэшлэгдсэн орчуулга</string>
     <string name="settings_cache_desc_downloaded_apks">Туслах програмуудаар татаж авсан эх APK файлууд</string>
     <string name="settings_preview_title">Шууд урьдчилан харах</string>
     <string name="settings_preview_subtitle">Өөрчлөлтүүд шууд хэрэгжинэ</string>
@@ -1023,6 +1051,8 @@
     <string name="settings_language_dialog_title">Апп-ны хэл</string>
     <string name="settings_language_translate_title">Morphe-г орчуулахад туслах</string>
     <string name="settings_language_search_no_results">Илэрц олдсонгүй</string>
+    <string name="settings_appearance_translation_language">Агуулгыг орчуулах хэл</string>
+    <string name="settings_appearance_translation_language_automatic_description">Аппликейшны хэл, эсвэл аппликейшн англи хэл дээр байх үед системийн хэл</string>
     <string name="settings_section_theme">Сэдэв</string>
     <string name="settings_appearance_theme_mode">Өнгөний горим</string>
     <string name="settings_theme_light">Гэрэлгээн</string>
@@ -1042,7 +1072,7 @@
     <string name="settings_accent_remove_color_description">Хадгалсан өнгийг устгах</string>
     <string name="settings_section_app_cards">Апп-ын картууд</string>
     <string name="settings_app_cards_color_all">Карт бүрт өнгө оноох</string>
-    <string name="settings_app_cards_color_all_desc">Тусад нь тохируулсан картууд өөрийн өнгөөр хадгалагдана</string>
+    <string name="settings_app_cards_reset_overrides">Дахин тохируулах</string>
     <string name="settings_toggle_app_icons_label">Дутуу байгаа апп-ын дүрсүүдийг татаж авах</string>
     <string name="settings_toggle_app_icons_desc">Локаль эсвэл холбогдсон төхөөрөмж дээр олдсонгүй апп-уудын дүрсүүдийг publicmetadata.co.uk-аас татаж авна, 30 хоногийн турш кэшлэнэ. Апп-ын багцын нэрийг илгээнэ. Унтраасан үед апп-ууд анхны дүрсээ харуулна</string>
     <string name="settings_appearance_more_apps_card">Илүү олон апп-ын карт</string>
@@ -1134,12 +1164,15 @@
     <string name="settings_cache_confirm_app_icons_title">Аппликейшны дүрсийн кэшийг устгах уу?</string>
     <string name="settings_cache_confirm_app_icons_message">Энэ нь Play Store-оос татаж авсан дүрсүүдийг оролцуулан бүх аппликейшний дүрсүүдийг устгана. Аппликейшнүүд дахин харагдах үед эдгээр нь эргэн гарч ирнэ</string>
     <string name="settings_cache_category_downloaded_apks">Татаж авсан APK-нууд</string>
+    <string name="settings_cache_category_translations">Орчуулгууд</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Татаж авсан APK-нуудаа устгах уу?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Энэ нь туслах програмуудаар татаж авсан эх APK файлуудыг устгана. Хадгалагдсан эх файлууд болон патч хийсэн аппликейшнуудад нөлөөлөхгүй</string>
+    <string name="settings_cache_confirm_translations_title">Орчуулгуудыг устгах уу?</string>
+    <string name="settings_cache_confirm_translations_message">Энэ нь кэшлэгдсэн өөрчлөлтийн түүх болон патчийн тайлбарын орчуулгуудыг устгана. Эдгээр нь шаардлагатай үед дахин татагдах болно</string>
     <string name="settings_cache_category_cleared">%1$s цэвэрлэгдлээ</string>
     <string name="settings_cache_category_clear_failed">%1$s-ийг цэвэрлэхэд алдаа гарлаа</string>
     <string name="settings_cache_confirm_title">Кэшийг цэвэрлэх үү?</string>
-    <string name="settings_cache_confirm_message">Энэ нь татаж авсан патчууд, APK файлууд, лог, түр зуурын файлууд, апп-ын дүрс болон аватаруудыг устгана. Патч, дүрс болон аватаруудыг шаардлагатай үед дахин татаж авна</string>
+    <string name="settings_cache_confirm_message">Энэ нь татсан патч, татсан APK, лог, түр зуурын файлууд, аппликейшны дүрс, аватар болон орчуулгуудыг устгана. Патч, дүрс, аватар болон орчуулгууд шаардлагатай үед дахин татагдах болно</string>
     <string name="settings_storage_open_app_data_button">Апп-ын өгөгдлийг нээх</string>
     <string name="settings_storage_open_logs_button">Логуудыг нээх</string>
     <string name="settings_section_about">Тухай</string>
@@ -1553,4 +1586,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Татаж авсан хүн</string>
     <string name="download_helper_other_version">%1$s хүсэлт илгээв · энэ хувилбар мөн дэмжигдэнэ</string>
+    <!-- Content translation -->
+    <string name="automatic">Автомат</string>
+    <string name="content_translate">Орчуулах</string>
+    <string name="content_show_original">Эх хувиар</string>
+    <string name="content_translation_failed">Орчуулахад алдаа гарлаа: %1$s</string>
+    <string name="content_translation_no_network">Интернэт холболтгүй байна</string>
 </resources>

@@ -462,6 +462,32 @@
     <string name="patching_banner_native_libs_kept">வைக்கப்பட்டது</string>
     <string name="patching_banner_native_libs_stripped">நீக்கப்பட்டது</string>
     <string name="patching_error_failed_patches">தோல்வியுற்ற பேட்ச்கள்: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">உங்கள் செயலியை ஒரு அற்புதமான ஒன்றாக மாற்றுகிறோம்… 🏆</string>
+    <string name="patcher_message_2">பழைய செயலிகளுக்குப் புதிய நுணுக்கங்களைக் கற்றுக்கொடுக்கிறோம்... 🎩</string>
+    <string name="patcher_message_3">உங்கள் செயலிக்கு டிஜிட்டல் மேம்பாடு செய்கிறோம்... 🔧</string>
+    <string name="patcher_message_4">டிஜிட்டல் மாயாஜாலத்தைத் தயார் செய்கிறோம்... ☕</string>
+    <string name="patcher_message_5">ஒரு காபி இடைவேளை எடுத்துக் கொள்ளுங்கள்... ☕</string>
+    <string name="patcher_message_6">வெளியே பாருங்கள், வானிலை இதமாக இருக்கிறது... 🌤️</string>
+    <string name="patcher_message_7">1 மற்றும் 0-களைச் சரிசெய்கிறோம்... 🤖</string>
+    <string name="patcher_message_8">சிக்கலான டிஜிட்டல் வலைகளை அவிழ்க்கிறோம்... 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">பேட்ச் செய்யப்படாத செயலியில் உள்ள பிழைகளைச் சரிசெய்கிறோம்... 🪲</string>
+    <string name="patcher_message_10">சிறந்த பேட்சுகளுக்காகக் காத்திருப்பது பலன் தரும்... ⏳</string>
+    <string name="patcher_message_11">பிக்சல்கள் ஜொலிக்கும் வரை மெருகூட்டுகிறோம்... 💎</string>
+    <string name="patcher_message_12">கேப்டன் "Patching in progress" என்ற குறியை அணைக்கும் வரை தயவுசெய்து அமர்ந்திருக்கவும்… 💺✈️</string>
+    <string name="patcher_message_13">உங்கள் பேட்ச் செய்யப்பட்ட செயலியைப் preparing செய்கிறோம், சூடாக மற்றும் புத்தம் புதியதாக… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">bytecode உடன் மரியாதையாகப் பேச்சுவார்த்தை நடத்துகிறோம்… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">அனைத்து அமைப்புகளும் சரியாக உள்ளன… பேட்ச் பாதை நிலையானது… 🚀</string>
+    <string name="patcher_message_16">டிஜிட்டல் எலுமிச்சையிலிருந்து சாறு பிழிவது போல, கூடுதல் சக்தியைப் பிழிகிறோம்… 🍋</string>
+    <string name="patcher_message_17">புதிய மற்றும் சிறந்த வடிவத்தை ஏற்றுக்கொள்ளும்படி செயலியை ஊக்குவிக்கிறோம்… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">செயலியின் நிலையை பேட்ச் செய்யப்படாத நிலையிலிருந்து பேட்ச் செய்யப்பட்ட நிலைக்கு மாற்றுகிறோம்… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">உங்கள் செயலிக்குக் காய்ச்சல் உள்ளது, அதற்கான ஒரே தீர்வு கூடுதல் பேட்ச்கள் மட்டுமே… 🩺🔔</string>
+    <string name="patcher_message_20">தேவையற்றவை நீக்கப்படுகின்றன. தயவுசெய்து காத்திருக்கவும்… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">இன்னொன்றை பேட்ச் செய்யவும்</string>
     <string name="patcher_report_title">பேட்ச் அறிக்கை</string>
@@ -978,6 +1004,7 @@
     <string name="settings_cache_desc_logs">ஆப் லாக் கோப்புகள் மற்றும் சாதன லாக் કેટ டம்ப்கள்</string>
     <string name="settings_cache_desc_app_icons">APK-க்கள், சாதனங்கள் மற்றும் பிளே ஸ்டோரிலிருந்து ஐகான்கள்</string>
     <string name="settings_cache_desc_avatars">கேச் செய்யப்பட்ட பங்களிப்பாளர் மற்றும் ஆதரவாளர் அவதார்கள்</string>
+    <string name="settings_cache_desc_translations">மாற்றப் பதிவுகள் மற்றும் பேட்ச் விளக்கங்களின் தற்காலிக சேமிக்கப்பட்ட மொழிபெயர்ப்புகள்</string>
     <string name="settings_cache_desc_downloaded_apks">Helper செயலிகளால் பதிவிறக்கம் செய்யப்பட்ட அசல் APK-க்கள்</string>
     <string name="settings_preview_title">நேரடி முன்னோட்டம்</string>
     <string name="settings_preview_subtitle">மாற்றங்கள் உடனடியாகப் பயன்படுத்தப்படும்</string>
@@ -1022,6 +1049,8 @@
     <string name="settings_language_dialog_title">பயன்பாட்டு மொழி</string>
     <string name="settings_language_translate_title">Morphe-ஐ மொழிபெயர்க்க உதவுங்கள்</string>
     <string name="settings_language_search_no_results">முடிவுகள் எதுவும் காணப்படவில்லை</string>
+    <string name="settings_appearance_translation_language">உள்ளடக்கத்தை மொழிபெயர்க்க வேண்டிய மொழி</string>
+    <string name="settings_appearance_translation_language_automatic_description">செயலி மொழி, அல்லது செயலி ஆங்கிலத்தில் இருக்கும்போது கணினி மொழி</string>
     <string name="settings_section_theme">தீம்</string>
     <string name="settings_appearance_theme_mode">தீம் பயன்முறை</string>
     <string name="settings_theme_light">லைட்</string>
@@ -1041,7 +1070,7 @@
     <string name="settings_accent_remove_color_description">சேமிக்கப்பட்ட நிறத்தை நீக்குங்கள்</string>
     <string name="settings_section_app_cards">செயலி கார்டுகள்</string>
     <string name="settings_app_cards_color_all">ஒவ்வொரு கார்டிற்கும் நிறம்</string>
-    <string name="settings_app_cards_color_all_desc">நீங்கள் தனித்தனியாக தனிப்பயனாக்கிய கார்டுகள் அவற்றின் சொந்த நிறத்தைத் தக்க வைத்துக் கொள்ளும்</string>
+    <string name="settings_app_cards_reset_overrides">மேலெழுதல்களை மீட்டமை</string>
     <string name="settings_toggle_app_icons_label">விடுபட்ட ஆப் ஐகான்களைப் பதிவிறக்கவும்</string>
     <string name="settings_toggle_app_icons_desc">உள்ளூர் அளவிலோ அல்லது இணைக்கப்பட்ட சாதனத்திலோ காணப்படாத செயலிகளுக்காக publicmetadata.co.uk-லிருந்து Play Store ஐகான்களைப் பெறுகிறது, இவை 30 நாட்களுக்கு தற்காலிகமாக சேமிக்கப்படும். இது செயலியின் தொகுப்புப் பெயரை அனுப்புகிறது. இது செயலிழந்திருக்கும் போது, செயலிகள் அவற்றின் ஆரம்ப ஐகான்களைக் காட்டும்</string>
     <string name="settings_appearance_more_apps_card">கூடுதல் செயலிகள் கார்டு</string>
@@ -1133,12 +1162,15 @@
     <string name="settings_cache_confirm_app_icons_title">ஆப் ஐகான் தற்காலிக சேமிப்பை அழிக்க வேண்டுமா?</string>
     <string name="settings_cache_confirm_app_icons_message">இது பிளே ஸ்டோரிலிருந்து பதிவிறக்கம் செய்யப்பட்டவை உட்பட அனைத்து ஆப் ஐகான்களையும் நீக்கும். ஆப்ஸ்கள் மீண்டும் காட்டப்படும்போது அவை மீண்டும் வந்துவிடும்</string>
     <string name="settings_cache_category_downloaded_apks">பதிவிறக்கம் செய்யப்பட்ட APK-க்கள்</string>
+    <string name="settings_cache_category_translations">மொழிபெயர்ப்புகள்</string>
     <string name="settings_cache_confirm_downloaded_apks_title">பதிவிறக்கம் செய்யப்பட்ட APK-க்களை நீக்க வேண்டுமா?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">இது helper செயலிகளால் பதிவிறக்கம் செய்யப்பட்ட அசல் APK-க்களை நீக்கும். சேமிக்கப்பட்ட அசலுகளும் மற்றும் பேட்ச் செய்யப்பட்ட செயலிகளும் பாதிக்கப்படாது</string>
+    <string name="settings_cache_confirm_translations_title">மொழிபெயர்ப்புகளை அழிக்க வேண்டுமா?</string>
+    <string name="settings_cache_confirm_translations_message">இது சேமிக்கப்பட்ட மாற்றப்பதிவு மற்றும் பேட்ச் விளக்க மொழிபெயர்ப்புகளை நீக்கும். தேவைப்படும்போது அவை மீண்டும் பெறப்படும்</string>
     <string name="settings_cache_category_cleared">%1$s நீக்கப்பட்டது</string>
     <string name="settings_cache_category_clear_failed">%1$s ஐ அழிக்க முடியவில்லை</string>
     <string name="settings_cache_confirm_title">தற்காலிக சேமிப்பை நீக்க வேண்டுமா?</string>
-    <string name="settings_cache_confirm_message">இது பதிவிறக்கம் செய்யப்பட்ட பேட்ச்கள், பதிவிறக்கம் செய்யப்பட்ட APK-க்கள், லாக்ஸ்கள், தற்காலிக கோப்புகள், செயலி ஐகான்கள் மற்றும் அவதார்களை நீக்கும். பேட்ச்கள், ஐகான்கள் மற்றும் அவதார்கள் தேவைப்படும்போது மீண்டும் பதிவிறக்கம் செய்யப்படும்</string>
+    <string name="settings_cache_confirm_message">இது பதிவிறக்கம் செய்யப்பட்ட பேட்ச்கள், பதிவிறக்கம் செய்யப்பட்ட APK-க்கள், பதிவுகள், தற்காலிக கோப்புகள், செயலி ஐகான்கள், அவதார்கள் மற்றும் மொழிபெயர்ப்புகளை நீக்கும். பேட்ச்கள், ஐகான்கள், அவதார்கள் மற்றும் மொழிபெயர்ப்புகள் தேவைப்படும்போது மீண்டும் பதிவிறக்கம் செய்யப்படும்</string>
     <string name="settings_storage_open_app_data_button">ஆப் தரவைத் திற</string>
     <string name="settings_storage_open_logs_button">பதிவுகளைத் திற</string>
     <string name="settings_section_about">பற்றி</string>
@@ -1552,4 +1584,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">பதிவிறக்கம் செய்யப்பட்டது by</string>
     <string name="download_helper_other_version">கோரப்பட்டது %1$s · இந்த பதிப்பும் ஆதரிக்கப்படுகிறது</string>
+    <!-- Content translation -->
+    <string name="automatic">தானியங்கி</string>
+    <string name="content_translate">மொழிபெயர்க்கவும்</string>
+    <string name="content_show_original">அசல்</string>
+    <string name="content_translation_failed">மொழிபெயர்ப்பது தோல்வியுற்றது: %1$s</string>
+    <string name="content_translation_no_network">இணைய இணைப்பு இல்லை</string>
 </resources>

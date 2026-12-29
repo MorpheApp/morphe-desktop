@@ -463,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">Hatîn parastin</string>
     <string name="patching_banner_native_libs_stripped">Hatine jêbarkirin</string>
     <string name="patching_error_failed_patches">Patchên şikestî: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Em app-a veguhidî dikin ku bibe tiştekî şahane… 🏆</string>
+    <string name="patcher_message_2">Sepanên kevn hîleyên nû fêr dike… 🎩</string>
+    <string name="patcher_message_3">Sepana we bi tune-up a dîjîtal tê sererastkirin… 🔧</string>
+    <string name="patcher_message_4">Sihra dîjîtal tê amadekirin… ☕</string>
+    <string name="patcher_message_5">Kafeyekê vexwe, tê pêşniyarkirin… ☕</string>
+    <string name="patcher_message_6">Li derve binêre, xweş e… 🌤️</string>
+    <string name="patcher_message_7">Rêkirina 1an û 0an… 🤖</string>
+    <string name="patcher_message_8">Spagetiyên dîjîtal ji hev vedike… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Xeletiyên appa nepatchkirî tên rastkirin 🪲</string>
+    <string name="patcher_message_10">Patchên baş li benda bimînin… ⏳</string>
+    <string name="patcher_message_11">Pîksel heta ku dibiriqin tên paqijkirin… 💎</string>
+    <string name="patcher_message_12">Ji kerema xwe rûnin heta ku kaptan nîşana "Patching in progress" vemirîne… 💺✈️</string>
+    <string name="patcher_message_13">Sepana patchkirî tê amadekirin, germ û taze… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Bi bytecode re bi nermî danûstandin dike… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Hemû sîstem normal in… rêça patchê aram e… 🚀</string>
+    <string name="patcher_message_16">Hêza zêde ji lîmoneke dîjîtal derdixe… 🍋</string>
+    <string name="patcher_message_17">Sepanê teşwîq dike ku xweya nû û çêtir qebûl bike… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Guherandina superpozîsiyona appê ji ne-patchkirî bo patchkirî… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Sepana we nexweş e, tenê derman patchên bêtir in… 🩺🔔</string>
+    <string name="patcher_message_20">Tiştên bêwate paqij dike. Ji kerema xwe li benda bimînin… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Yekî din patch bike</string>
     <string name="patcher_report_title">Rapora patchkirinê</string>
@@ -948,6 +974,7 @@
     <string name="settings_cache_desc_logs">Dosyên log ên app û dumpên logcat ên ampir</string>
     <string name="settings_cache_desc_app_icons">Îkon ji APK, ampir û Play Store</string>
     <string name="settings_cache_desc_avatars">Avatarên contributor û supporter ên cachekirî</string>
+    <string name="settings_cache_desc_translations">Wergera yên cachekirî yên changelog û şiroveya patchan</string>
     <string name="settings_cache_desc_downloaded_apks">APKyên orîjînal ên ku ji hêla appên arîkar ve hatine daxistin</string>
     <string name="settings_preview_title">Pêşdîtina zindî</string>
     <string name="settings_preview_subtitle">Guherîn anîle têne sepandin</string>
@@ -992,6 +1019,8 @@
     <string name="settings_language_dialog_title">Zimanê aplikasyonê</string>
     <string name="settings_language_translate_title">Alîkarîya wergerandina Morphe bike</string>
     <string name="settings_language_search_no_results">Tu encam nehatin dîtin</string>
+    <string name="settings_appearance_translation_language">Naveroka wergerîneye</string>
+    <string name="settings_appearance_translation_language_automatic_description">Zimanê appê, an zimanê sîstemê gava app bi Îngilîzî be</string>
     <string name="settings_section_theme">Temayê</string>
     <string name="settings_appearance_theme_mode">Moda temayê</string>
     <string name="settings_theme_light">Ronî</string>
@@ -1011,7 +1040,7 @@
     <string name="settings_accent_remove_color_description">Rengê hatî savekirin jê bibe</string>
     <string name="settings_section_app_cards">Kartên aplikasyonê</string>
     <string name="settings_app_cards_color_all">Reng ji bo her kartekî</string>
-    <string name="settings_app_cards_color_all_desc">Kartên ku we bi awayekî taybet kişandine, rengê xwe diparêzin</string>
+    <string name="settings_app_cards_reset_overrides">Guherînên destकरî vegerîne</string>
     <string name="settings_toggle_app_icons_label">Îkonên sepanên winda daxine</string>
     <string name="settings_toggle_app_icons_desc">Îkonên Play Store ji publicmetadata.co.uk hildide ji bo appên ku li vir an li ser amûreke girêdayî nayên dîtin, ji bo 30 rojan têne cache kirin. Navê pakêta appê dişîne. Gava vekirî nabe, app îkonên xwe yên destpêkê nîşan didin</string>
     <string name="settings_appearance_more_apps_card">Karta bêtir sepanan</string>
@@ -1103,12 +1132,15 @@
     <string name="settings_cache_confirm_app_icons_title">Cache-a îkonên appê paqij bike?</string>
     <string name="settings_cache_confirm_app_icons_message">Ev hemû îkonên appan jêdike, tevî yên ku ji Play Store hatine daxistin. Gava app dîsa têne nîşandan, ew jî vedigerin</string>
     <string name="settings_cache_category_downloaded_apks">APKyên daxistî</string>
+    <string name="settings_cache_category_translations">Werger</string>
     <string name="settings_cache_confirm_downloaded_apks_title">APKyên daxistî jêbire?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Ev dê APKyên orîjînal ên ku ji hêla appên arîkar ve hatine daxistin jêbide. Yên orîjînal ên hatine parastin û appên patched bandor naxwin</string>
+    <string name="settings_cache_confirm_translations_title">Werger paqij bikin?</string>
+    <string name="settings_cache_confirm_translations_message">Ev wergerên changelog û şiroveya patchên di cache de jê dibe. Dê dîsa werin girtin gava pêdivî bin</string>
     <string name="settings_cache_category_cleared">%1$s hat paqijkirin</string>
     <string name="settings_cache_category_clear_failed">Paqijkirina %1$s bi ser neket</string>
     <string name="settings_cache_confirm_title">Cache paqij bike?</string>
-    <string name="settings_cache_confirm_message">Ev patchên daxistinî, APKyên daxistinî, log, dosyên demkî, îkonên appan û avataran jêdide. Patch, îkon û avatar gava pêwîst bin dîsa tên daxistin</string>
+    <string name="settings_cache_confirm_message">Ev patchên hatine daxistin, APKyên hatine daxistin, log, faylên demkî, îkonên appê, avataran û wergeran jê dibe. Patch, îkon, avatar û werger dê dîsa werin daxistin gava pêdivî bin</string>
     <string name="settings_storage_open_app_data_button">Datanên appê veke</string>
     <string name="settings_storage_open_logs_button">Logan veke</string>
     <string name="settings_section_about">Derbarê</string>
@@ -1522,4 +1554,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Ji hêla ... ve hat daxistin</string>
     <string name="download_helper_other_version">%1$s hat daxwaz kirin · ev versiyon jî tê piştgirîkirin</string>
+    <!-- Content translation -->
+    <string name="automatic">Otomatîk</string>
+    <string name="content_translate">Wergerîne</string>
+    <string name="content_show_original">Orjînal</string>
+    <string name="content_translation_failed">Wergerandina %1$s bi ser neket</string>
+    <string name="content_translation_no_network">Girêdana înternetê tune</string>
 </resources>

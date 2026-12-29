@@ -463,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">ৰখা হৈছে</string>
     <string name="patching_banner_native_libs_stripped">ষ্ট্ৰিপ কৰা হৈছে</string>
     <string name="patching_error_failed_patches">ব্যৰ্থ পেচসমূহ: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">আপোনাৰ এপটোত এক আচৰিত পৰিৱৰ্তন আনিবলৈ চেষ্টা কৰিছোঁ… 🏆</string>
+    <string name="patcher_message_2">পুৰণি এপবোৰক নতুন কৌশল শিকাইছোঁ… 🎩</string>
+    <string name="patcher_message_3">আপোনাৰ এপটো ডিজিটাল টিউন-আপ কৰিছোঁ… 🔧</string>
+    <string name="patcher_message_4">ডিজিটাল যাদুৰ প্ৰস্তুতি চলিছে… ☕</string>
+    <string name="patcher_message_5">এটা কফি ব্ৰেক লোৱাৰ পৰামৰ্শ দিওঁ… ☕</string>
+    <string name="patcher_message_6">বাহিৰলৈ চাওক, বাহিৰত বতৰটো খুব ধুনীয়া… 🌤️</string>
+    <string name="patcher_message_7">১ আৰু ০ সমূহ মিলাবলৈ চেষ্টা কৰিছোঁ… 🤖</string>
+    <string name="patcher_message_8">ডিজিটাল স্পেগেটিৰ জৰুৰীয়া জট খুলিছোঁ… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">আনপেচড এপৰ বাগবোৰ ঠিক কৰা হৈছে… 🪲</string>
+    <string name="patcher_message_10">ভাল পেচবোৰৰ বাবে অপেক্ষা কৰাটো সাৰ্থক… ⏳</string>
+    <string name="patcher_message_11">পিক্সেলবোৰ জিলিকি উঠালৈকে ঘঁষি পালিশ কৰিছোঁ… 💎</string>
+    <string name="patcher_message_12">কেপ্তেনে "প্যাচিং চলি আছে" চিনটো বন্ধ নকৰালৈকে অনুগ্ৰহ কৰি আপোনাৰ আসনত বহক… 💺✈️</string>
+    <string name="patcher_message_13">আপোনাৰ প্যাচ কৰা এপটো গৰম আৰু সতেজকৈ ৰন্ধি আছোঁ… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Bytecode-ৰ সৈতে নম্ৰতাৰে আলোচনা কৰি আছো… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">সকলোবোৰ তন্ত্ৰ সঠিকভাৱে চলিছে… পেচিং ট্ৰেজেক্টৰী স্থিৰ হৈছে… 🚀</string>
+    <string name="patcher_message_16">এটা ডিজিটেল নেমুৰ পৰা ৰসৰ দৰে অতিৰিক্ত শক্তি উলিয়াই আছো… 🍋</string>
+    <string name="patcher_message_17">এপটিকক ইয়াৰ নতুন আৰু উন্নত ৰূপটো গ্ৰহণ কৰিবলৈ উৎসাহিত কৰি আছো… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">এপৰ চুপাৰপজিশনটো আনপেচডৰ পৰা পেচডলৈ সলনি কৰা হৈছে… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">আপোনাৰ এপটোৰ জ্বৰ হৈছে, আৰু ইয়াৰ একমাত্ৰ সমাধান হ'ল অধিক পেচ… 🩺🔔</string>
+    <string name="patcher_message_20">অৰ্থহীন কথাবোৰ আঁতৰ কৰি আছো। অনুগ্ৰহ কৰি অপেক্ষা কৰক… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">আনটো পেচ কৰক</string>
     <string name="patcher_report_title">পেচিং ৰিপৰ্ট</string>
@@ -979,6 +1005,7 @@
     <string name="settings_cache_desc_logs">এপ লগ ফাইল আৰু ডিভাইচ লগক্যাট ডাম্পসমূহ</string>
     <string name="settings_cache_desc_app_icons">APK, ডিভাইচ আৰু প্লে ষ্টৰৰ আইকনসমূহ</string>
     <string name="settings_cache_desc_avatars">কেচ কৰা কন্ট্ৰিবিউটৰ আৰু সহায়কৰ এভাটাৰসমূহ</string>
+    <string name="settings_cache_desc_translations">চেইঞ্জলগ আৰু পেচ ডেস্គ្រিপচনৰ কেচড অনুবাদসমূহ</string>
     <string name="settings_cache_desc_downloaded_apks">হেল্পাৰ এপৰ দ্বাৰা ডাউনলোড কৰা মূল APK সমূহ</string>
     <string name="settings_preview_title">লাইভ প্ৰিভিউ</string>
     <string name="settings_preview_subtitle">পৰিবৰ্তনসমূহ তাৎক্ষণিকভাৱে প্ৰয়োগ হয়</string>
@@ -1023,6 +1050,8 @@
     <string name="settings_language_dialog_title">এপৰ ভাষা</string>
     <string name="settings_language_translate_title">Morphe অনুবাদ কৰাত সহায় কৰক</string>
     <string name="settings_language_search_no_results">কোনো ফলাফল পোৱা নগ'ল</string>
+    <string name="settings_appearance_translation_language">সামগ্ৰীসমূহক অনুবাদ কৰক</string>
+    <string name="settings_appearance_translation_language_automatic_description">এপৰ ভাষা, অথবা এপটো ইংৰাজীত থাকোতে ব্যৱস্থাৰ ভাষা</string>
     <string name="settings_section_theme">থিম</string>
     <string name="settings_appearance_theme_mode">থিম মোড</string>
     <string name="settings_theme_light">লাইট</string>
@@ -1042,7 +1071,7 @@
     <string name="settings_accent_remove_color_description">সংৰক্ষিত ৰংটো আঁতৰ কৰক</string>
     <string name="settings_section_app_cards">এপ কাৰ্ড</string>
     <string name="settings_app_cards_color_all">প্ৰতিটো কাৰ্ডৰ বাবে ৰং</string>
-    <string name="settings_app_cards_color_all_desc">আপুনি ব্যক্তিগতভাৱে কাস্টমাইজ কৰা কাৰ্ডবোৰে নিজৰ ৰং বজাই ৰাখিব</string>
+    <string name="settings_app_cards_reset_overrides">অভাৰাইডসমূহ ৰিছেট কৰক</string>
     <string name="settings_toggle_app_icons_label">হেৰুৱা এপ আইকনবোৰ ডাউনলোড কৰক</string>
     <string name="settings_toggle_app_icons_desc">স্থানীয়ভাৱে বা সংযোগ কৰা ডিভাইচত নোপোৱা এপবোৰৰ বাবে publicmetadata.co.uk ৰ পৰা প্লে ষ্টোৰ আইকনবোৰ সংগ্ৰহ কৰে, যিবোৰ ৩০ দিনৰ বাবে কেচ কৰা হয়। ই এপৰ প্যাকেজ নাম পঠিয়াই। বন্ধ থাকিলে, এপবোৰে তেওঁলোকৰ প্ৰাৰম্ভিক আইকন দেখুৱাব</string>
     <string name="settings_appearance_more_apps_card">অধিক এপ কাৰ্ড</string>
@@ -1134,12 +1163,15 @@
     <string name="settings_cache_confirm_app_icons_title">এপ আইকন কেছ মুছিব নেকি?</string>
     <string name="settings_cache_confirm_app_icons_message">ইয়াৰ দ্বাৰা Play Store ৰ পৰা ডাউনলোড কৰা আইকনসমূহৰ সৈতে সকলো এপ আইকন মচি পেলাব। এপসমূহ পুনৰ দেখুৱালে সেইবোৰ উভতি আহে</string>
     <string name="settings_cache_category_downloaded_apks">ডাউনলোড কৰা APKসমূহ</string>
+    <string name="settings_cache_category_translations">অনুবাদসমূহ</string>
     <string name="settings_cache_confirm_downloaded_apks_title">ডাউনলোড কৰা APKসমূহ মচি পেলাবনে?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">ইয়াৰ দ্বাৰা হেল্পাৰ এপৰ দ্বাৰা ডাউনলোড কৰা মূল APK সমূহ মচি পেলাব। ৰখা মূল আৰু পেচড এপবোৰত কোনো প্ৰভাৱ পৰিব নকৰে</string>
+    <string name="settings_cache_confirm_translations_title">অনুবাদসমূহ মচি পেলাবনে?</string>
+    <string name="settings_cache_confirm_translations_message">ইয়াৰ দ্বাৰা কেচত জমা হোৱা চেঞ্জলগ আৰু পেচৰ বিৱৰণৰ অনুবাদসমূহ মচি পেলোৱা হ'ব। প্ৰয়োজন হ'লে এইবোৰ পুনৰ সংগ্ৰহ কৰা হ'ব</string>
     <string name="settings_cache_category_cleared">%1$s মুছা হৈছে</string>
     <string name="settings_cache_category_clear_failed">%1$s মুচাত ব্যৰ্থ হৈছে</string>
     <string name="settings_cache_confirm_title">কেছ মুচুন কৰিবনে?</string>
-    <string name="settings_cache_confirm_message">ইয়াৰ দ্বাৰা ডাউনলোড কৰা পেচসমূহ, ডাউনলোড কৰা APK সমূহ, লগ, অস্থায়ী ফাইল, এপ আইকন আৰু এভাটাৰসমূহ মচি পেলাব। প্ৰয়োজন হোৱাত পেচ, আইকন আৰু এভাটাৰসমূহ পুনৰ ডাউনলোড হ'ব</string>
+    <string name="settings_cache_confirm_message">ইয়াৰ দ্বাৰা ডাউনলোড কৰা পেচসমূহ, ডাউনলোড কৰা APK-সমূহ, লগসমূহ, অস্থায়ী ফাইলসমূহ, এপ আইকন, এভাটাৰ আৰু অনুবাদসমূহ মচি পেলোৱা হ'ব। প্ৰয়োজন হ'লে পেচ, আইকন, এভাটাৰ আৰু অনুবাদসমূহ পুনৰ ডাউনলোড হ'ব</string>
     <string name="settings_storage_open_app_data_button">এপৰ ডাটা খোলক</string>
     <string name="settings_storage_open_logs_button">লগসমূহ খোলক</string>
     <string name="settings_section_about">সম্পৰ্কে</string>
@@ -1553,4 +1585,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">ডাউনলোড কৰা হৈছে</string>
     <string name="download_helper_other_version">অনুরোধ কৰা %1$s · এই সংস্কৰণটোও সমৰ্থিত</string>
+    <!-- Content translation -->
+    <string name="automatic">স্বয়ংস্বক্ৰীয়</string>
+    <string name="content_translate">অনুবাদ কৰক</string>
+    <string name="content_show_original">মূল</string>
+    <string name="content_translation_failed">অনুবাদ কৰাত ব্যৰ্থ হৈছে: %1$s</string>
+    <string name="content_translation_no_network">ইণ্টাৰনেট সংযোগ নাই</string>
 </resources>

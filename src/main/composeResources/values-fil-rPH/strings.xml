@@ -463,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">Pinanatili</string>
     <string name="patching_banner_native_libs_stripped">Inalis</string>
     <string name="patching_error_failed_patches">Mga nabigong patch: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Minomorph ang iyong aplikasyon sa isang kahanga-hangang bagay… 🏆</string>
+    <string name="patcher_message_2">Tinuturuan ang mga lumang aplikasyon ng mga bagong salamangka… 🎩</string>
+    <string name="patcher_message_3">Binibigyan ng iyong aplikasyon ang isang digital na tune-up… 🔧</string>
+    <string name="patcher_message_4">Tinitimpla ang digital na mahika… ☕</string>
+    <string name="patcher_message_5">Inirerekomenda ang coffee break… ☕</string>
+    <string name="patcher_message_6">Tumingin sa labas, ang ganda doon… 🌤️</string>
+    <string name="patcher_message_7">Ina-adjust ang mga 1 at 0… 🤖</string>
+    <string name="patcher_message_8">Kinakalas ang digital spaghetti… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Inaayos ang mga pagkakamali sa hindi pa na-patch na aplikasyon… 🪲</string>
+    <string name="patcher_message_10">Mga mahuhusay na mga patch ay sulit ng paghihintay… ⏳</string>
+    <string name="patcher_message_11">Pinapakinis ang mga pixel hanggang sa ito'y lumiwanag… 💎</string>
+    <string name="patcher_message_12">Mangyaring manatiling nakaupo hanggang sa patayin ng kapitan ang karatula na "Kasalukuyang isinasagawa ang pag-patch."… 💺✈️</string>
+    <string name="patcher_message_13">Niluluto ang iyong naka-patch na app, mainit at sariwa… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Magalang na pakikipag-ayos gamit ang bytecode… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Nominal ang lahat ng mga sistema… matatag ang tilapon ng pagpa-patch… 🚀</string>
+    <string name="patcher_message_16">Pinipisil ang dinagdag na lakas, tulad ng juice mula sa digital lemon… 🍋</string>
+    <string name="patcher_message_17">Hinihikayat ang aplikasyon upang tanggapin ang kanyang bagong, mas mabuting sarili… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Pagbabago sa superposition ng app mula sa hindi naka-patch patungo sa naka-patch… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">May lagnat ang aplikasyon mo, at ang tanging reseta ay ang maraming patch… 🩺🔔</string>
+    <string name="patcher_message_20">Inaalis ang mga walang saysay. Mangyaring maghintay… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Mag-patch ng iba</string>
     <string name="patcher_report_title">Ulat ng pag-patch</string>
@@ -979,6 +1005,7 @@
     <string name="settings_cache_desc_logs">Mga app log file at device logcat dump</string>
     <string name="settings_cache_desc_app_icons">Mga icon mula sa mga APK, device at Play Store</string>
     <string name="settings_cache_desc_avatars">Mga naka-cache na avatar ng contributor at supporter</string>
+    <string name="settings_cache_desc_translations">Mga naka-cache na pagsasalin ng mga changelog at paglalarawan ng patch</string>
     <string name="settings_cache_desc_downloaded_apks">Mga orihinal na APK na na-download ng mga helper app</string>
     <string name="settings_preview_title">Live preview</string>
     <string name="settings_preview_subtitle">Agarang nailalapat ang mga pagbabago</string>
@@ -1023,6 +1050,8 @@
     <string name="settings_language_dialog_title">Wika ng aplikasyon</string>
     <string name="settings_language_translate_title">Tulungang isalin ang Morphe</string>
     <string name="settings_language_search_no_results">Walang mahanap na mga resulta</string>
+    <string name="settings_appearance_translation_language">Isalin ang nilalaman sa</string>
+    <string name="settings_appearance_translation_language_automatic_description">Wika ng app, o ang wika ng system habang ang app ay nasa Ingles</string>
     <string name="settings_section_theme">Tema</string>
     <string name="settings_appearance_theme_mode">Mode ng tema</string>
     <string name="settings_theme_light">Maliwanag</string>
@@ -1042,7 +1071,7 @@
     <string name="settings_accent_remove_color_description">Alisin ang naka-save na kulay</string>
     <string name="settings_section_app_cards">Mga app card</string>
     <string name="settings_app_cards_color_all">Kulay para sa bawat card</string>
-    <string name="settings_app_cards_color_all_desc">Ang mga card na isa-isang na-customize mo ay nagpapanatili ng sarili nilang kulay</string>
+    <string name="settings_app_cards_reset_overrides">I-reset ang mga override</string>
     <string name="settings_toggle_app_icons_label">I-download ang mga nawawalang icon ng app</string>
     <string name="settings_toggle_app_icons_desc">Kukuha ng mga icon ng Play Store mula sa publicmetadata.co.uk para sa mga app na hindi nahanap nang lokal o sa isang nakakonektang device, naka-cache para sa 30 araw. Ipinapadala ang package name ng app. Kapag naka-off, ipapakita ng mga app ang kanilang mga initial</string>
     <string name="settings_appearance_more_apps_card">Card ng higit pang mga app</string>
@@ -1134,12 +1163,15 @@
     <string name="settings_cache_confirm_app_icons_title">Linisin ang cache ng icon ng aplikasyon?</string>
     <string name="settings_cache_confirm_app_icons_message">Buburahin nito ang lahat ng icon ng app, kabilang ang mga na-download mula sa Play Store. Babalik ang mga ito kapag ipinakita muli ang mga app</string>
     <string name="settings_cache_category_downloaded_apks">Mga na-download na APK</string>
+    <string name="settings_cache_category_translations">Mga Pagsasalin</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Burahin ang mga na-download na APK?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Buburahin nito ang mga orihinal na APK na na-download ng mga helper app. Hindi maaapektuhan ang mga itinagong orihinal at mga patched app</string>
+    <string name="settings_cache_confirm_translations_title">Burahin ang mga pagsasalin?</string>
+    <string name="settings_cache_confirm_translations_message">Buburahin nito ang mga naka-cache na pagsasalin ng changelog at paglalarawan ng patch. Kukunin silang muli kapag kinakailangan</string>
     <string name="settings_cache_category_cleared">Inalis ang %1$s</string>
     <string name="settings_cache_category_clear_failed">Nabigong alisin ang %1$s</string>
     <string name="settings_cache_confirm_title">Linisin ang cache?</string>
-    <string name="settings_cache_confirm_message">Buburahin nito ang mga na-download na patch, mga na-download na APK, mga log, mga pansamantalang file, mga icon ng app at mga avatar. Muling ida-download ang mga patch, icon at avatar kapag kinakailangan</string>
+    <string name="settings_cache_confirm_message">Buburahin nito ang mga na-download na patch, na-download na APK, mga log, pansamantalang file, mga icon ng app, avatar at mga pagsasalin. Ang mga patch, icon, avatar at mga pagsasalin ay muling ida-download kapag kinakailangan</string>
     <string name="settings_storage_open_app_data_button">Buksan ang data ng app</string>
     <string name="settings_storage_open_logs_button">Buksan ang mga tala</string>
     <string name="settings_section_about">Tungkol</string>
@@ -1553,4 +1585,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">I-download nina</string>
     <string name="download_helper_other_version">Hinihiling ang %1$s · suportado rin ang bersyong ito</string>
+    <!-- Content translation -->
+    <string name="automatic">Awtomatiko</string>
+    <string name="content_translate">Isalin</string>
+    <string name="content_show_original">Orihinal</string>
+    <string name="content_translation_failed">Nabigong isalin: %1$s</string>
+    <string name="content_translation_no_network">Walang koneksyon sa internet</string>
 </resources>

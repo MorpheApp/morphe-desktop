@@ -9,8 +9,8 @@
         <item quantity="other">%1$d aplicativos modificados instalados</item>
     </plurals>
     <plurals name="home_blocked_source_subtitle">
-        <item quantity="one">%1$d fonte de patch bloqueada foi desativada. Revise e remova-a em Fontes</item>
-        <item quantity="other">%1$d fontes de patch bloqueadas foram desativadas. Revise e remova-as em Fontes</item>
+        <item quantity="one">%1$d fonte de modificações bloqueada foi desativada. Revise e remova-a em Fontes</item>
+        <item quantity="other">%1$d fontes de modificações bloqueadas foram desativadas. Revise e remova-as em Fontes</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d linha salva em %2$s</item>
@@ -61,7 +61,7 @@
         <item quantity="other">%1$d alterações</item>
     </plurals>
     <plurals name="home_seconds_ago">
-        <item quantity="one">%1$d</item>
+        <item quantity="one">há %1$d segundo</item>
         <item quantity="other">há %1$d segundos</item>
     </plurals>
     <plurals name="home_minutes_ago">
@@ -139,7 +139,7 @@
     </plurals>
     <plurals name="handoff_lede_ready_update">
         <item quantity="one">Pronto para instalar no seu dispositivo. %1$s em %2$s será atualizado sem perder os dados do aplicativo</item>
-        <item quantity="other">Pronto para instalar nos seus dispositivos.%1$s em %2$s serão atualizados sem perder os dados dos aplicativos</item>
+        <item quantity="other">Pronto para instalar nos seus dispositivos. %1$s em %2$s serão atualizados sem perder os dados dos aplicativos</item>
     </plurals>
     <plurals name="handoff_lede_installing">
         <item quantity="one">Instalando em %1$s. Mantenha o dispositivo conectado</item>
@@ -147,7 +147,7 @@
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
-        <item quantity="one">+%1$s commit</item>
-        <item quantity="other">+%1$s commits</item>
+        <item quantity="one">+%1$s alteração</item>
+        <item quantity="other">+%1$s alterações</item>
     </plurals>
 </resources>

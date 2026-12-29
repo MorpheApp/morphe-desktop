@@ -463,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">Behouden</string>
     <string name="patching_banner_native_libs_stripped">Gestript</string>
     <string name="patching_error_failed_patches">Mislukte patches: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Je app wordt omgetoverd tot iets geweldigs… 🏆</string>
+    <string name="patcher_message_2">Oude apps nieuwe trucjes leren… 🎩</string>
+    <string name="patcher_message_3">Je app een digitale tune-up geven… 🔧</string>
+    <string name="patcher_message_4">Digitale magie brouwen… ☕</string>
+    <string name="patcher_message_5">Koffiepauze aanbevolen… ☕</string>
+    <string name="patcher_message_6">Kijk naar buiten, het is mooi weer… 🌤️</string>
+    <string name="patcher_message_7">1-en 0-en aanpassen… 🤖</string>
+    <string name="patcher_message_8">Digitale spaghetti ontwarren… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Bugs in de ongepatchte app worden opgelost… 🪲</string>
+    <string name="patcher_message_10">Geweldige patches zijn het wachten waard… ⏳</string>
+    <string name="patcher_message_11">Pixels polijsten tot ze glanzen… 💎</string>
+    <string name="patcher_message_12">Blijf zitten totdat de kapitein het "Patchen-in-behandeling" teken uitschakelt... 💺✈️</string>
+    <string name="patcher_message_13">Je gepatchte app klaarmaken, heet en vers… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Beleefd aan het onderhandelen met bytecode… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Alle systemen binnen de normen… patchtraject is stabiel… 🚀</string>
+    <string name="patcher_message_16">Extra kracht uitpersen, als sap uit een digitale citroen… 🍋</string>
+    <string name="patcher_message_17">De app aanmoedigen om haar nieuwe, betere zelf te accepteren… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">De superpositie van de app veranderen van niet-gepatched naar gepatcht… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Uw app heeft koorts, en de enige remedie is meer patches… 🩺🔔</string>
+    <string name="patcher_message_20">Onzin aan het verwijderen. Even geduld… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Een andere patchen</string>
     <string name="patcher_report_title">Patchrapport</string>
@@ -979,6 +1005,7 @@
     <string name="settings_cache_desc_logs">App-logbestanden en device logcat-dumps</string>
     <string name="settings_cache_desc_app_icons">Iconen van APK's, apparaten en de Play Store</string>
     <string name="settings_cache_desc_avatars">Gecachte avatars van bijdragers en supporters</string>
+    <string name="settings_cache_desc_translations">Gecachte vertalingen van changelogs en patchbeschrijvingen</string>
     <string name="settings_cache_desc_downloaded_apks">Originele APK's gedownload door helper-apps</string>
     <string name="settings_preview_title">Live voorbeeld</string>
     <string name="settings_preview_subtitle">Wijzigingen worden direct toegepast</string>
@@ -1023,6 +1050,8 @@
     <string name="settings_language_dialog_title">App-taal</string>
     <string name="settings_language_translate_title">Help Morphe vertalen</string>
     <string name="settings_language_search_no_results">Geen resultaten gevonden</string>
+    <string name="settings_appearance_translation_language">Vertaal inhoud naar</string>
+    <string name="settings_appearance_translation_language_automatic_description">App-taal, of de systeemtaal wanneer de app in het Engels staat</string>
     <string name="settings_section_theme">Thema</string>
     <string name="settings_appearance_theme_mode">Themamodus</string>
     <string name="settings_theme_light">Licht</string>
@@ -1042,7 +1071,7 @@
     <string name="settings_accent_remove_color_description">Opgeslagen kleur verwijderen</string>
     <string name="settings_section_app_cards">App-kaarten</string>
     <string name="settings_app_cards_color_all">Kleur voor elke kaart</string>
-    <string name="settings_app_cards_color_all_desc">Kaarten die je afzonderlijk hebt aangepast, behouden hun eigen kleur</string>
+    <string name="settings_app_cards_reset_overrides">Overrides resetten</string>
     <string name="settings_toggle_app_icons_label">Ontbrekende app-pictogrammen downloaden</string>
     <string name="settings_toggle_app_icons_desc">Haalt Play Store-pictogrammen op van publicmetadata.co.uk voor apps die lokaal of op een verbonden apparaat niet zijn gevonden, gecachet voor 30 dagen. Verstuurt de pakketnaam van de app. Wanneer uitgeschakeld, tonen apps hun initiële</string>
     <string name="settings_appearance_more_apps_card">Kaart 'Meer apps'</string>
@@ -1134,12 +1163,15 @@
     <string name="settings_cache_confirm_app_icons_title">Cache voor app-pictogrammen wissen?</string>
     <string name="settings_cache_confirm_app_icons_message">Hiermee worden alle app-pictogrammen verwijderd, inclusief die die zijn gedownload uit de Play Store. Ze komen terug zodra apps opnieuw worden weergegeven</string>
     <string name="settings_cache_category_downloaded_apks">Gedownloade APK's</string>
+    <string name="settings_cache_category_translations">Vertalingen</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Gedownloade APK's verwijderen?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Hiermee worden de originele APK's die door helper-apps zijn gedownload verwijderd. Bewaarde originelen en gepatchte apps worden niet beïnvloed</string>
+    <string name="settings_cache_confirm_translations_title">Vertalingen wissen?</string>
+    <string name="settings_cache_confirm_translations_message">Hiermee worden gecachte vertalingen van het changelog en de patchbeschrijving verwijderd. Deze worden opnieuw opgehaald wanneer dat nodig is</string>
     <string name="settings_cache_category_cleared">%1$s gewist</string>
     <string name="settings_cache_category_clear_failed">Het wissen van %1$s is mislukt</string>
     <string name="settings_cache_confirm_title">Cache wissen?</string>
-    <string name="settings_cache_confirm_message">Hiermee worden gedownloade patches, gedownloade APK's, logs, tijdelijke bestanden, app-pictogrammen en avatars verwijderd. Patches, pictogrammen en avatars worden opnieuw gedownload wanneer dat nodig is</string>
+    <string name="settings_cache_confirm_message">Hiermee worden gedownloade patches, gedownloade APK's, logs, tijdelijke bestanden, app-pictogrammen, avatars en vertalingen verwijderd. Patches, pictogrammen, avatars en vertalingen worden opnieuw gedownload wanneer dat nodig is</string>
     <string name="settings_storage_open_app_data_button">App-gegevens openen</string>
     <string name="settings_storage_open_logs_button">Logboeken openen</string>
     <string name="settings_section_about">Over</string>
@@ -1552,4 +1584,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Gedownload door</string>
     <string name="download_helper_other_version">%1$s aangevraagd · deze versie wordt ook ondersteund</string>
+    <!-- Content translation -->
+    <string name="automatic">Automatisch</string>
+    <string name="content_translate">Vertalen</string>
+    <string name="content_show_original">Origineel</string>
+    <string name="content_translation_failed">Vertalen mislukt: %1$s</string>
+    <string name="content_translation_no_network">Geen internetverbinding</string>
 </resources>

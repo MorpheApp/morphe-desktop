@@ -272,6 +272,18 @@
     <string name="home_greeting_super_late_3">この時点で、起きてパッチを適用するだけです</string>
     <string name="home_greeting_super_late_4">あなたもサーバーも、夜更かし中</string>
     <string name="home_greeting_super_late_5">夜型、絶好調</string>
+    <string name="home_greeting_halloween_1">トリック・オア・パッチ？</string>
+    <string name="home_greeting_halloween_2">これらの APK にはおばけはいません。確認済みです</string>
+    <string name="home_greeting_halloween_3">不気味な季節に、できたてのパッチを</string>
+    <string name="home_greeting_halloween_4">不気味な何かが、パッチとともにやってくる</string>
+    <string name="home_greeting_winter_1">ハッピーホリデー！新しいパッチをどうぞ</string>
+    <string name="home_greeting_winter_2">雪よ降れ、パッチも降れ！</string>
+    <string name="home_greeting_winter_3">新年に、新しいパッチを</string>
+    <string name="home_greeting_winter_4">雪の中でもパッチ中</string>
+    <string name="home_greeting_new_year_1">ハッピーニューイヤー！</string>
+    <string name="home_greeting_new_year_2">最新パッチの公開までカウントダウン中</string>
+    <string name="home_greeting_new_year_3">新年も、いつも通り広告なしのアプリで</string>
+    <string name="home_greeting_new_year_4">古いバージョンに別れを、新しいバージョンを迎えよう</string>
     <string name="home_action_reinstall_to_device">再インストール (ADB)</string>
     <string name="home_drag_overlay_title">パッチを適用するには、APK(s) を任意の場所にドロップしてください</string>
     <string name="home_drag_overlay_subtitle">1 個のファイルをドロップしてステージ &amp; 確認 · 2 個以上のファイルをドロップしてバッチ パッチャーを開く</string>
@@ -354,6 +366,7 @@
     <string name="patch_selection_cmd_preview">コマンド プレビュー</string>
     <string name="patch_selection_root_mode_description">root 権限マウントモード</string>
     <string name="patch_selection_lock_unavailable">root マウントでは利用できません</string>
+    <string name="patch_selection_lock_required">必須</string>
     <string name="patch_selection_continue_on_error_tooltip">パッチが失敗してもパッチ適用を続行</string>
     <string name="patch_selection_continue_on_error_description">エラー時も続行</string>
     <string name="patch_selection_no_patches_found">パッチが見つかりません</string>
@@ -463,6 +476,32 @@
     <string name="patching_banner_native_libs_kept">保持</string>
     <string name="patching_banner_native_libs_stripped">ストリップ</string>
     <string name="patching_error_failed_patches">失敗したパッチ: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">アプリを最高な姿に変身中… 🏆</string>
+    <string name="patcher_message_2">古いアプリに新技伝授中… 🎩</string>
+    <string name="patcher_message_3">アプリをデジタルチューンアップ中… 🔧</string>
+    <string name="patcher_message_4">デジタル魔法、抽出中… ☕</string>
+    <string name="patcher_message_5">コーヒーで休憩はいかが？ ☕</string>
+    <string name="patcher_message_6">外を見てみて。今日はいい天気… 🌤️</string>
+    <string name="patcher_message_7">1 と 0 をいじっています… 🤖</string>
+    <string name="patcher_message_8">スパゲッティコード解体中… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">元のアプリのバグを直しています… 🪲</string>
+    <string name="patcher_message_10">いいパッチは、待つ価値がある… ⏳</string>
+    <string name="patcher_message_11">ピクセルが輝くまで磨いています… 💎</string>
+    <string name="patcher_message_12">「パッチ中」 のサインが消えるまで、席にお座りのままでお待ちください… 💺✈️</string>
+    <string name="patcher_message_13">あなたのアプリをアツアツに調理中です… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">バイトコードと穏やかに交渉中… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">全システム正常。パッチは順調です… 🚀</string>
+    <string name="patcher_message_16">デジタルのレモンから果汁を絞るように、性能を引き出しています… 🍋</string>
+    <string name="patcher_message_17">アプリの成長を見守り中… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">アプリの状態を未パッチからパッチ済みに変更中… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">アプリが発熱中。唯一の処方箋は、パッチ増量のみ… 🩺🔔</string>
+    <string name="patcher_message_20">不要なものを片付け中。しばらくお待ちください… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">別のアプリをパッチ</string>
     <string name="patcher_report_title">パッチ適用レポート</string>
@@ -980,6 +1019,7 @@
     <string name="settings_cache_desc_logs">アプリのログファイルとデバイスのlogcatダンプ</string>
     <string name="settings_cache_desc_app_icons">APK、デバイス、Play ストアのアイコン</string>
     <string name="settings_cache_desc_avatars">キャッシュされたコントリビューターとサポーターのアバター</string>
+    <string name="settings_cache_desc_translations">変更履歴とパッチ説明のキャッシュ済み翻訳</string>
     <string name="settings_cache_desc_downloaded_apks">ヘルパーアプリによってダウンロードされた元の APK</string>
     <string name="settings_preview_title">ライブ プレビュー</string>
     <string name="settings_preview_subtitle">変更は即座に適用されます</string>
@@ -1024,6 +1064,8 @@
     <string name="settings_language_dialog_title">アプリの言語</string>
     <string name="settings_language_translate_title">Morphe の翻訳に協力する</string>
     <string name="settings_language_search_no_results">検索結果は見つかりませんでした</string>
+    <string name="settings_appearance_translation_language">コンテンツの翻訳先言語</string>
+    <string name="settings_appearance_translation_language_automatic_description">アプリの言語、またはアプリが英語に設定されている場合はシステム言語を使用します</string>
     <string name="settings_section_theme">テーマ</string>
     <string name="settings_appearance_theme_mode">テーマモード</string>
     <string name="settings_theme_light">ライト</string>
@@ -1043,7 +1085,7 @@
     <string name="settings_accent_remove_color_description">保存した色を削除</string>
     <string name="settings_section_app_cards">アプリカード</string>
     <string name="settings_app_cards_color_all">すべてのカードの色</string>
-    <string name="settings_app_cards_color_all_desc">個別にカスタマイズしたカードは独自の色を保持します</string>
+    <string name="settings_app_cards_reset_overrides">上書き設定をリセット</string>
     <string name="settings_toggle_app_icons_label">不足しているアプリアイコンをダウンロードする</string>
     <string name="settings_toggle_app_icons_desc">ローカルまたは接続されたデバイスに見つからないアプリについて、publicmetadata.co.uk から Play ストアのアイコンを取得し、30 日間キャッシュします。アプリのパッケージ名が送信されます。オフの場合、アプリには初期アイコンが表示されます</string>
     <string name="settings_appearance_more_apps_card">その他のアプリカード</string>
@@ -1063,6 +1105,8 @@
     <string name="settings_background_particles">パーティクル</string>
     <string name="settings_background_lava">溶岩ランプ</string>
     <string name="settings_background_matrix">マトリックス</string>
+    <string name="settings_background_halloween">ハロウィーン</string>
+    <string name="settings_background_fireworks">花火</string>
     <string name="settings_background_random">ランダム</string>
     <string name="settings_background_random_active">現在再生中: %1$s</string>
     <string name="settings_background_random_interval_title">バックグラウンドを変更</string>
@@ -1074,6 +1118,9 @@
     <string name="settings_background_random_interval_desc_3days">現地暦で 3 日ごとに変更されます</string>
     <string name="settings_toggle_parallax_label">視差効果</string>
     <string name="settings_toggle_parallax_desc">マウスに合わせて背景が移動します</string>
+    <string name="settings_appearance_seasonal_themes">季節限定のテーマ</string>
+    <string name="settings_appearance_seasonal_themes_description">ホリデーシーズンに特別な背景と挨拶メッセージを表示します</string>
+    <string name="settings_appearance_seasonal_background_notice">季節限定のテーマが有効な間は、%1$s の背景が %2$s まで表示されます</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">エキスパート モード</string>
     <string name="settings_toggle_expert_mode_desc">パッチの選択と設定を完全に制御</string>
@@ -1135,12 +1182,15 @@
     <string name="settings_cache_confirm_app_icons_title">アプリアイコンのキャッシュを消去しますか？</string>
     <string name="settings_cache_confirm_app_icons_message">Play ストアからダウンロードしたアイコンを含む、すべてのアプリ アイコンが削除されます。アプリが再度表示される際に復元されます</string>
     <string name="settings_cache_category_downloaded_apks">ダウンロード済み APK</string>
+    <string name="settings_cache_category_translations">翻訳</string>
     <string name="settings_cache_confirm_downloaded_apks_title">ダウンロード済み APK を削除しますか？</string>
     <string name="settings_cache_confirm_downloaded_apks_message">これにより、ヘルパーアプリによってダウンロードされた元の APK が削除されます。保存済みの元の APK やパッチ適用済みのアプリには影響ありません</string>
+    <string name="settings_cache_confirm_translations_title">翻訳を消去しますか？</string>
+    <string name="settings_cache_confirm_translations_message">キャッシュされた変更履歴とパッチ説明の翻訳が削除されます。必要に応じて再度取得されます</string>
     <string name="settings_cache_category_cleared">%1$sを消去しました</string>
     <string name="settings_cache_category_clear_failed">%1$sの消去に失敗しました</string>
     <string name="settings_cache_confirm_title">キャッシュを消去しますか？</string>
-    <string name="settings_cache_confirm_message">これにより、ダウンロードしたパッチ、APK、ログ、一時ファイル、アプリアイコン、アバターが削除されます。パッチ、アイコン、アバターは、必要に応じて再度ダウンロードされます</string>
+    <string name="settings_cache_confirm_message">これにより、ダウンロードしたパッチ、APK、ログ、一時ファイル、アプリアイコン、アバター、および翻訳が削除されます。パッチ、アイコン、アバター、翻訳は、必要に応じて再度ダウンロードされます</string>
     <string name="settings_storage_open_app_data_button">アプリデータを開く</string>
     <string name="settings_storage_open_logs_button">ログを開く</string>
     <string name="settings_section_about">このアプリについて</string>
@@ -1554,4 +1604,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">ダウンロード元</string>
     <string name="download_helper_other_version">リクエストされたものは %1$s です。このバージョンもサポートされています</string>
+    <!-- Content translation -->
+    <string name="automatic">自動</string>
+    <string name="content_translate">翻訳</string>
+    <string name="content_show_original">原文</string>
+    <string name="content_translation_failed">翻訳に失敗しました: %1$s</string>
+    <string name="content_translation_no_network">インターネットに接続されていません</string>
 </resources>

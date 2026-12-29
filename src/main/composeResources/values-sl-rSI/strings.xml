@@ -272,6 +272,8 @@
     <string name="home_greeting_super_late_3">Na tej točki samo ostanite budni in popravljajte</string>
     <string name="home_greeting_super_late_4">Vi in strežniki, vsi budni</string>
     <string name="home_greeting_super_late_5">Nočni in produktivni</string>
+    <string name="home_greeting_winter_1">Veseli prazniki, sveži popravki</string>
+    <string name="home_greeting_winter_4">Popravljamo skozi sneg</string>
     <string name="home_action_reinstall_to_device">Znova namesti (ADB)</string>
     <string name="home_drag_overlay_title">Povlecite APK(s) kamor koli za zakrpite</string>
     <string name="home_drag_overlay_subtitle">Povlecite 1 datoteko za pripravo &amp; pregled · Povlecite 2+ datotek za odprtje Batch Patcherja</string>
@@ -463,6 +465,32 @@
     <string name="patching_banner_native_libs_kept">Ohranjeno</string>
     <string name="patching_banner_native_libs_stripped">Odstranjeno</string>
     <string name="patching_error_failed_patches">Neuspeli popravki: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Preoblikovanje vaše aplikacije v nekaj čudovitega… 🏆</string>
+    <string name="patcher_message_2">Učim stare aplikacije novih trikom… 🎩</string>
+    <string name="patcher_message_3">Vaši aplikaciji dajem digitalno osvežitev… 🔧</string>
+    <string name="patcher_message_4">Kuham digitalno magijo… ☕</string>
+    <string name="patcher_message_5">Priporočljiva je pavza za  kavo… ☕</string>
+    <string name="patcher_message_6">Poglej ven, zunaj je lep vreme… 🌤️</string>
+    <string name="patcher_message_7">Prilagjanje 1 in 0… 🤖</string>
+    <string name="patcher_message_8">Razrešujem digitalne špagete… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Popravljanje napak v nepopravljeni aplikaciji… 🪲</string>
+    <string name="patcher_message_10">Dobri popravki so vredni čakanja… ⏳</string>
+    <string name="patcher_message_11">Poliranje pikslov, dokler ne zasijajo… 💎</string>
+    <string name="patcher_message_12">Prosim, ostanite na sedežu, dokler pilot ne izklopi znaka "Popravljanje v teku"… 💺✈️</string>
+    <string name="patcher_message_13">Kuhanje vaše popravljene aplikacije, vroče in sveže… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Vljudno pogajanje z bitno kodo… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Vsi sistemi nominalni… predvidena pot popravljanja je stabilna… 🚀</string>
+    <string name="patcher_message_16">Iztiskanje dodatne moči, kot sok iz digitalne limone… 🍋</string>
+    <string name="patcher_message_17">Spodbujanje aplikacije, da sprejme svojo novo, boljšo različico… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Spreminjanje superpozicije aplikacije iz nepopravljene v popravljeno… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Vaša aplikacija ima vročino, edino zdravilo je več popravkov… 🩺🔔</string>
+    <string name="patcher_message_20">Odstranjevanje nesmislov. Prosim, počakajte… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Popravi drugo</string>
     <string name="patcher_report_title">Poročilo o popravjanju</string>
@@ -979,6 +1007,7 @@
     <string name="settings_cache_desc_logs">Datoteke dnevnika aplikacije in izpis logcata naprave</string>
     <string name="settings_cache_desc_app_icons">Ikone iz datotek APK, naprav in trgovine Play Store</string>
     <string name="settings_cache_desc_avatars">Predpomnjeni avatarji prispevalcev in podpornikov</string>
+    <string name="settings_cache_desc_translations">Predpomnilničeni prevodi dnevnikov sprememb in opisov popravkov</string>
     <string name="settings_cache_desc_downloaded_apks">Izvirni APK-ji, prenesene s pomočnimi aplikacijami</string>
     <string name="settings_preview_title">Predogled v živo</string>
     <string name="settings_preview_subtitle">Spremembe se uporabijo takoj</string>
@@ -1023,6 +1052,8 @@
     <string name="settings_language_dialog_title">Jezik aplikacije</string>
     <string name="settings_language_translate_title">Pomagajte pri prevajanju aplikacije Morphe</string>
     <string name="settings_language_search_no_results">Ni najdenih rezultatov</string>
+    <string name="settings_appearance_translation_language">Prevedi vsebino v</string>
+    <string name="settings_appearance_translation_language_automatic_description">Jezik aplikacije ali sistemski jezik, ko je aplikacija v angleščini</string>
     <string name="settings_section_theme">Tema</string>
     <string name="settings_appearance_theme_mode">Način teme</string>
     <string name="settings_theme_light">Svetla</string>
@@ -1042,7 +1073,7 @@
     <string name="settings_accent_remove_color_description">Odstrani shranjeno barvo</string>
     <string name="settings_section_app_cards">Kartice aplikacij</string>
     <string name="settings_app_cards_color_all">Barva za vsako kartico</string>
-    <string name="settings_app_cards_color_all_desc">Kartice, ki ste jih posamezno prilagodili, ohranijo svojo barvo</string>
+    <string name="settings_app_cards_reset_overrides">Ponastavi nadomestitve</string>
     <string name="settings_toggle_app_icons_label">Prenesi pogrejšajoče ikone aplikacij</string>
     <string name="settings_toggle_app_icons_desc">Pridobi ikone iz Play Store preko publicmetadata.co.uk za aplikacije, ki niso najdene lokalno ali na povezani napravi; predpomnjeno za 30 dni. Pošilja ime paketa aplikacije. Ko je izklopljeno, aplikacije prikazujejo svoje začetnice</string>
     <string name="settings_appearance_more_apps_card">Opcija za več aplikacij</string>
@@ -1134,12 +1165,15 @@
     <string name="settings_cache_confirm_app_icons_title">Počistiti predpomnilnik ikon aplikacij?</string>
     <string name="settings_cache_confirm_app_icons_message">To izbriše vse ikone aplikacij, vključno s tistimi, ki so bile prenesene iz trgovine Play Store. Te se vrnejo, ko so aplikacije ponovno prikazane</string>
     <string name="settings_cache_category_downloaded_apks">Preneseni APK-ji</string>
+    <string name="settings_cache_category_translations">Prevoji</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Izbrisati prenesene APK-je?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">S tem boste izbrisali izvirne APK-je, prenesene s pomočnimi aplikacijami. Shranjeni izvirniki in popravljene aplikacije ne bodo vplivane</string>
+    <string name="settings_cache_confirm_translations_title">Izbrisati prevode?</string>
+    <string name="settings_cache_confirm_translations_message">To izbriše predpomnjene prevode dnevnika sprememb in opisov popravkov. Ti bodo ponovno pridobljeni, ko bodo potrebni</string>
     <string name="settings_cache_category_cleared">%1$s počiščeno</string>
     <string name="settings_cache_category_clear_failed">Ni uspelo počistiti %1$s</string>
     <string name="settings_cache_confirm_title">Počisti predpomnilnik?</string>
-    <string name="settings_cache_confirm_message">S tem izbrišete prenesene popravke, prenesene APK-je, dnevnike, začasne datoteke, ikone aplikacij in avatarje. Popravki, ikone in avatarji bodo ponovno preneseni, ko bodo potrebni</string>
+    <string name="settings_cache_confirm_message">To izbriše prenesene popravke, prenesene APK-je, dnevnike, začasne datoteke, ikone aplikacij, avatarje in prevode. Popravki, ikone, avatarji in prevodi bodo ponovno preneseni, ko bodo potrebni</string>
     <string name="settings_storage_open_app_data_button">Odpri podatke aplikacije</string>
     <string name="settings_storage_open_logs_button">Odpri dnevnike</string>
     <string name="settings_section_about">O nas</string>
@@ -1552,4 +1586,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Prenesel</string>
     <string name="download_helper_other_version">Zahtevano je bilo %1$s · ta različica je prav tako podprta</string>
+    <!-- Content translation -->
+    <string name="automatic">Avtomatsko</string>
+    <string name="content_translate">Prevedi</string>
+    <string name="content_show_original">Izvirnik</string>
+    <string name="content_translation_failed">Prevod ni uspeli: %1$s</string>
+    <string name="content_translation_no_network">Ni internetne povezave</string>
 </resources>

@@ -272,6 +272,7 @@
     <string name="home_greeting_super_late_3">到这个点，干脆起来修补应用吧</string>
     <string name="home_greeting_super_late_4">你和服务器，都还醒着</string>
     <string name="home_greeting_super_late_5">夜行且高效</string>
+    <string name="home_greeting_new_year_4">辞旧版，迎新版</string>
     <string name="home_action_reinstall_to_device">重新安装 (ADB)</string>
     <string name="home_drag_overlay_title">将 APK(s) 拖放到任意位置进行补丁处理</string>
     <string name="home_drag_overlay_subtitle">拖放 1 个文件以准备 &amp; 检查 · 拖放 2 个或更多文件以打开批量补丁工具</string>
@@ -463,6 +464,32 @@
     <string name="patching_banner_native_libs_kept">已保留</string>
     <string name="patching_banner_native_libs_stripped">已剥离</string>
     <string name="patching_error_failed_patches">失败的补丁：%1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">正在将您的应用打造得更加出色…… 🏆</string>
+    <string name="patcher_message_2">给旧应用教新把戏…… 🎩</string>
+    <string name="patcher_message_3">为您的应用进行数字化调优…… 🔧</string>
+    <string name="patcher_message_4">数字魔法酿造中… ☕</string>
+    <string name="patcher_message_5">建议休息喝杯咖啡…… ☕</string>
+    <string name="patcher_message_6">看看窗外，天气不错…… 🌤️</string>
+    <string name="patcher_message_7">正在调整 1 和 0…… 🤖</string>
+    <string name="patcher_message_8">正在理顺数字乱麻…… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">正在修复未修补应用中的漏洞… 🪲</string>
+    <string name="patcher_message_10">优秀的补丁值得等待…… ⏳</string>
+    <string name="patcher_message_11">打磨像素直到闪闪发光…… 💎</string>
+    <string name="patcher_message_12">在机长关闭"正在修补"标志前，请保持就座…… 💺✈️</string>
+    <string name="patcher_message_13">正在为您烹饪修补后的应用，新鲜出炉…… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">正在礼貌地与字节码协商…… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">所有系统正常…… 补丁轨迹稳定…… 🚀</string>
+    <string name="patcher_message_16">正在榨出额外性能，就像榨数字柠檬汁一样…… 🍋</string>
+    <string name="patcher_message_17">鼓励应用程序接受它全新且更好的自我…… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">将应用程序的叠加态从“未补丁”更改为“已补丁”…… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">你的应用程序发烧了，唯一的处方就是更多补丁…… 🩺🔔</string>
+    <string name="patcher_message_20">正在清除冗余内容。请稍候…… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">修补另一个</string>
     <string name="patcher_report_title">修补报告</string>
@@ -979,6 +1006,7 @@
     <string name="settings_cache_desc_logs">应用日志文件和设备 logcat 转储</string>
     <string name="settings_cache_desc_app_icons">来自 APK、设备和 Play 商店的图标</string>
     <string name="settings_cache_desc_avatars">缓存的贡献者和支持者头像</string>
+    <string name="settings_cache_desc_translations">更新日志和补丁描述的缓存翻译</string>
     <string name="settings_cache_desc_downloaded_apks">助手应用下载的原始 APK</string>
     <string name="settings_preview_title">实时预览</string>
     <string name="settings_preview_subtitle">更改立即生效</string>
@@ -1023,6 +1051,8 @@
     <string name="settings_language_dialog_title">应用语言</string>
     <string name="settings_language_translate_title">帮助翻译 Morphe</string>
     <string name="settings_language_search_no_results">未找到结果</string>
+    <string name="settings_appearance_translation_language">将内容翻译为</string>
+    <string name="settings_appearance_translation_language_automatic_description">应用语言，或者当应用为英文时使用系统语言</string>
     <string name="settings_section_theme">主题</string>
     <string name="settings_appearance_theme_mode">主题模式</string>
     <string name="settings_theme_light">浅色</string>
@@ -1042,7 +1072,7 @@
     <string name="settings_accent_remove_color_description">移除已保存的颜色</string>
     <string name="settings_section_app_cards">应用卡片</string>
     <string name="settings_app_cards_color_all">所有卡片的颜色</string>
-    <string name="settings_app_cards_color_all_desc">您单独自定义过的卡片会保留自己的颜色</string>
+    <string name="settings_app_cards_reset_overrides">重置覆盖项</string>
     <string name="settings_toggle_app_icons_label">下载缺失的应用图标</string>
     <string name="settings_toggle_app_icons_desc">针对本地或连接设备中未找到的应用，从 publicmetadata.co.uk 获取 Play 商店图标，缓存 30 天。将发送应用包名。关闭时，应用将显示其初始图标</string>
     <string name="settings_appearance_more_apps_card">更多应用卡片</string>
@@ -1134,12 +1164,15 @@
     <string name="settings_cache_confirm_app_icons_title">清除应用图标缓存？</string>
     <string name="settings_cache_confirm_app_icons_message">这将删除所有应用图标，包括从 Play 商店下载的图标。当应用再次显示时，它们会重新出现</string>
     <string name="settings_cache_category_downloaded_apks">已下载的 APK</string>
+    <string name="settings_cache_category_translations">翻译</string>
     <string name="settings_cache_confirm_downloaded_apks_title">删除已下载的 APK？</string>
     <string name="settings_cache_confirm_downloaded_apks_message">这将删除助手应用下载的原始 APK。保留的原始文件和已修补的应用不受影响</string>
+    <string name="settings_cache_confirm_translations_title">清除翻译？</string>
+    <string name="settings_cache_confirm_translations_message">这将删除缓存的变更日志和补丁描述翻译。需要时将重新获取</string>
     <string name="settings_cache_category_cleared">%1$s 已清除</string>
     <string name="settings_cache_category_clear_failed">清除 %1$s 失败</string>
     <string name="settings_cache_confirm_title">清除缓存？</string>
-    <string name="settings_cache_confirm_message">这将删除下载的补丁、下载的 APK、日志、临时文件、应用图标和头像。补丁、图标和头像将在需要时重新下载</string>
+    <string name="settings_cache_confirm_message">这将删除已下载的补丁、已下载的 APK、日志、临时文件、应用图标、头像和翻译。补丁、图标、头像和翻译将在需要时重新下载</string>
     <string name="settings_storage_open_app_data_button">打开应用数据</string>
     <string name="settings_storage_open_logs_button">打开日志</string>
     <string name="settings_section_about">关于</string>
@@ -1553,4 +1586,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">下载者</string>
     <string name="download_helper_other_version">请求的是 %1$s · 此版本同样受支持</string>
+    <!-- Content translation -->
+    <string name="automatic">自动</string>
+    <string name="content_translate">翻译</string>
+    <string name="content_show_original">原始</string>
+    <string name="content_translation_failed">翻译 %1$s 失败</string>
+    <string name="content_translation_no_network">无网络连接</string>
 </resources>

@@ -272,6 +272,7 @@
     <string name="home_greeting_super_late_3">Đến nước này rồi thì thức vá luôn, xem có gì mới hông~</string>
     <string name="home_greeting_super_late_4">Đêm nay không chỉ mình bạn thức đâu ^^</string>
     <string name="home_greeting_super_late_5">Cú đêm năng suất thật đấy</string>
+    <string name="home_greeting_halloween_2">Không có con ma nào trong các APK này, chúng tôi đã kiểm tra</string>
     <string name="home_action_reinstall_to_device">Cài đặt lại (ADB)</string>
     <string name="home_drag_overlay_title">Kéo thả (các) APK vào bất kỳ đâu để vá</string>
     <string name="home_drag_overlay_subtitle">Thả 1 tệp để chuẩn bị &amp; kiểm tra · Thả từ 2 tệp trở lên để mở Batch Patcher</string>
@@ -463,6 +464,32 @@
     <string name="patching_banner_native_libs_kept">Đã giữ</string>
     <string name="patching_banner_native_libs_stripped">Đã tách bỏ</string>
     <string name="patching_error_failed_patches">Các bản vá thất bại: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Biến ứng dụng của bạn trở nên xịn hơn… 🏆</string>
+    <string name="patcher_message_2">Dạy ứng dụng cũ chiêu mới… 🎩</string>
+    <string name="patcher_message_3">Đang tinh chỉnh ứng dụng của bạn… 🔧</string>
+    <string name="patcher_message_4">Đang pha chế phép màu kỹ thuật số… ☕</string>
+    <string name="patcher_message_5">Làm tách cà phê chill chill… ☕</string>
+    <string name="patcher_message_6">Nhìn ra ngoài trời đi, đẹp lắm… 🌤️</string>
+    <string name="patcher_message_7">Đang chỉnh lại mấy con số 1 và 0… 🤖</string>
+    <string name="patcher_message_8">Đoạn mã này rối phết… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Đang sửa lỗi trong ứng dụng chưa vá… 🪲</string>
+    <string name="patcher_message_10">Bản vá xịn chờ chút cũng đáng… ⏳</string>
+    <string name="patcher_message_11">Đánh bóng pixel cho đến khi chúng tỏa sáng… 💎</string>
+    <string name="patcher_message_12">Ngồi yên, đang vá, chưa hạ cánh đâu… 💺✈️</string>
+    <string name="patcher_message_13">Đang nấu ứng dụng đã vá, nóng hổi vừa thổi vừa ăn… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Đang thương lượng với mã nguồn… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Mọi hệ thống hoạt động tốt… quỹ đạo vá ổn định… 🚀</string>
+    <string name="patcher_message_16">Vắt năng lượng, như vắt khô quả chanh kỹ thuật số… 🍋</string>
+    <string name="patcher_message_17">Đang thuyết phục ứng dụng chấp nhận phiên bản mới hơn, tốt hơn… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Đang chuyển trạng thái ứng dụng từ chưa vá sang đã vá… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Ứng dụng bị sốt rồi, phương pháp điều trị bây giờ là vá thêm thôi… 🩺🔔</string>
+    <string name="patcher_message_20">Đang dọn dẹp mớ hỗn độn. Chờ tí… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Vá ứng dụng khác</string>
     <string name="patcher_report_title">Báo cáo vá lỗi</string>
@@ -979,6 +1006,7 @@
     <string name="settings_cache_desc_logs">Các tệp nhật ký ứng dụng và bản sao logcat của thiết bị</string>
     <string name="settings_cache_desc_app_icons">Các biểu tượng từ APK, thiết bị và Play Store</string>
     <string name="settings_cache_desc_avatars">Ảnh đại diện của người đóng góp và người ủng hộ được lưu trong bộ nhớ đệm</string>
+    <string name="settings_cache_desc_translations">Bản dịch lưu trong bộ nhớ đệm của nhật ký thay đổi và mô tả bản vá</string>
     <string name="settings_cache_desc_downloaded_apks">Các APK gốc được tải xuống bởi các ứng dụng helper</string>
     <string name="settings_preview_title">Xem trước trực tiếp</string>
     <string name="settings_preview_subtitle">Các thay đổi được áp dụng ngay lập tức</string>
@@ -1023,6 +1051,8 @@
     <string name="settings_language_dialog_title">Ngôn ngữ</string>
     <string name="settings_language_translate_title">Hãy giúp dịch Morphe</string>
     <string name="settings_language_search_no_results">Không tìm thấy kết quả nào</string>
+    <string name="settings_appearance_translation_language">Dịch nội dung sang</string>
+    <string name="settings_appearance_translation_language_automatic_description">Ngôn ngữ ứng dụng, hoặc ngôn ngữ hệ thống khi ứng dụng đang ở tiếng Anh</string>
     <string name="settings_section_theme">Chủ đề</string>
     <string name="settings_appearance_theme_mode">Chế độ chủ đề</string>
     <string name="settings_theme_light">Sáng</string>
@@ -1042,7 +1072,7 @@
     <string name="settings_accent_remove_color_description">Xóa màu đã lưu</string>
     <string name="settings_section_app_cards">Thẻ ứng dụng</string>
     <string name="settings_app_cards_color_all">Màu cho mọi thẻ</string>
-    <string name="settings_app_cards_color_all_desc">Các thẻ bạn đã tùy chỉnh riêng vẫn giữ màu của chúng</string>
+    <string name="settings_app_cards_reset_overrides">Đặt lại các ghi đè</string>
     <string name="settings_toggle_app_icons_label">Tải xuống các biểu tượng ứng dụng còn thiếu</string>
     <string name="settings_toggle_app_icons_desc">Lấy biểu tượng Play Store từ publicmetadata.co.uk cho các ứng dụng không tìm thấy cục bộ hoặc trên thiết bị đã kết nối, được lưu trong bộ nhớ đệm 30 ngày. Gửi tên gói ứng dụng. Khi tắt, các ứng dụng sẽ hiển thị hình ảnh ban đầu của chúng</string>
     <string name="settings_appearance_more_apps_card">Thẻ Thêm ứng dụng</string>
@@ -1134,12 +1164,15 @@
     <string name="settings_cache_confirm_app_icons_title">Xóa bộ nhớ đệm biểu tượng ứng dụng?</string>
     <string name="settings_cache_confirm_app_icons_message">Thao tác này sẽ xóa tất cả các biểu tượng ứng dụng, bao gồm cả những biểu tượng được tải xuống từ Play Store. Chúng sẽ xuất hiện trở lại khi các ứng dụng được hiển thị lại</string>
     <string name="settings_cache_category_downloaded_apks">Các tệp APK đã tải xuống</string>
+    <string name="settings_cache_category_translations">Dịch thuật</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Xóa các tệp APK đã tải xuống?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Thao tác này sẽ xóa các APK gốc được tải xuống bởi các ứng dụng helper. Các bản gốc được giữ lại và các ứng dụng đã vá không bị ảnh hưởng</string>
+    <string name="settings_cache_confirm_translations_title">Xóa các bản dịch?</string>
+    <string name="settings_cache_confirm_translations_message">Thao tác này sẽ xóa các bản dịch nhật ký thay đổi và mô tả bản vá được lưu trong bộ nhớ đệm. Chúng sẽ được tải lại khi cần thiết</string>
     <string name="settings_cache_category_cleared">Đã xóa %1$s</string>
     <string name="settings_cache_category_clear_failed">Không thể xóa %1$s</string>
     <string name="settings_cache_confirm_title">Xóa bộ nhớ đệm?</string>
-    <string name="settings_cache_confirm_message">Thao tác này xóa các bản vá đã tải xuống, các APK đã tải xuống, nhật ký, tệp tạm thời, biểu tượng ứng dụng và ảnh đại diện. Các bản vá, biểu tượng và ảnh đại diện sẽ được tải lại khi cần thiết</string>
+    <string name="settings_cache_confirm_message">Thao tác này sẽ xóa các bản vá đã tải xuống, APK đã tải xuống, nhật ký, tệp tạm thời, biểu tượng ứng dụng, ảnh đại diện và các bản dịch. Các bản vá, biểu tượng, ảnh đại diện và bản dịch sẽ được tải lại khi cần thiết</string>
     <string name="settings_storage_open_app_data_button">Mở dữ liệu ứng dụng</string>
     <string name="settings_storage_open_logs_button">Mở nhật ký</string>
     <string name="settings_section_about">Giới thiệu</string>
@@ -1553,4 +1586,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Được tải bởi</string>
     <string name="download_helper_other_version">Đã yêu cầu %1$s · phiên bản này cũng được hỗ trợ</string>
+    <!-- Content translation -->
+    <string name="automatic">Tự động</string>
+    <string name="content_translate">Dịch</string>
+    <string name="content_show_original">Gốc</string>
+    <string name="content_translation_failed">Dịch thất bại: %1$s</string>
+    <string name="content_translation_no_network">Không có kết nối mạng</string>
 </resources>

@@ -461,6 +461,32 @@
     <string name="patching_banner_native_libs_kept">Zachované</string>
     <string name="patching_banner_native_libs_stripped">Odstránené</string>
     <string name="patching_error_failed_patches">Neúspešné záplaty: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Morphujem tvoju aplikáciu na niečo úžasné... 🏆</string>
+    <string name="patcher_message_2">Učím staré aplikácie novým trikom... 🎩</string>
+    <string name="patcher_message_3">Dávam tvojej aplikácii digitálny tuning... 🔧</string>
+    <string name="patcher_message_4">Varím digitálnu mágiu... ☕</string>
+    <string name="patcher_message_5">Ideálny čas spraviť si pauzu na kávu... ☕</string>
+    <string name="patcher_message_6">Pozri sa von, je tam naozaj krásne... 🌤️</string>
+    <string name="patcher_message_7">Nastavujem 1 a 0... 🤖</string>
+    <string name="patcher_message_8">Rozmotávam digitálne špagety... 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Opravujem chyby v pôvodnej aplikácii… 🪲</string>
+    <string name="patcher_message_10">Na dobré záplaty sa čaká… ⏳</string>
+    <string name="patcher_message_11">Leštím pixely, až kým sa nebudú lesknúť… 💎</string>
+    <string name="patcher_message_12">Prosím, zostaň sedieť, až kým kapitán nevypne značku 'Prebieha plátanie'… 💺✈️</string>
+    <string name="patcher_message_13">Pri plátaní tvojej aplikácie si dávam záležať aby bola čerstvá a teplá... 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Diplomaticky vyjednávam so zdrojovým kódom... 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Všetky systémy v norme... trajektória plátania stabilná... 🚀</string>
+    <string name="patcher_message_16">Vyšťavím z tvojej aplikácie všetku šťavu ako keby to bol digitálny citrón... 🍋</string>
+    <string name="patcher_message_17">Povzbudzujeme aplikáciu, aby prijala svoje nové, lepšie ja… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Meníme superpozíciu aplikácie z nezaplátanej na zaplátanú... 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Tvoja aplikácia má horúčku a jediným liekom je veľa záplat… 🩺🔔</string>
+    <string name="patcher_message_20">Odstraňovanie nezmyslov. Vydrž ešte chvíľu… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Záplatovať ďalšiu</string>
     <string name="patcher_report_title">Správa o plátovaní</string>
@@ -977,6 +1003,7 @@
     <string name="settings_cache_desc_logs">Logovacie súbory aplikácie a dumpy device logcat</string>
     <string name="settings_cache_desc_app_icons">Ikony z APK, zariadení a z Play Store</string>
     <string name="settings_cache_desc_avatars">Vyrovnané avatary prispievateľov a podporovateľov</string>
+    <string name="settings_cache_desc_translations">Vycachekované preklady zmenených záznamov a popisov záplat</string>
     <string name="settings_cache_desc_downloaded_apks">Pôvodné APK stiahnuté pomocnými aplikáciami</string>
     <string name="settings_preview_title">Živý náhľad</string>
     <string name="settings_preview_subtitle">Zmeny sa aplikujú okamžite</string>
@@ -1021,6 +1048,8 @@
     <string name="settings_language_dialog_title">Jazyk aplikácie</string>
     <string name="settings_language_translate_title">Pomôžte s prekladom aplikácie Morphe</string>
     <string name="settings_language_search_no_results">Nenašli sa žiadne výsledky</string>
+    <string name="settings_appearance_translation_language">Preložiť obsah do</string>
+    <string name="settings_appearance_translation_language_automatic_description">Jazyk aplikácie alebo systémový jazyk, keď je aplikácia v angličtine</string>
     <string name="settings_section_theme">Motív</string>
     <string name="settings_appearance_theme_mode">Režim témy</string>
     <string name="settings_theme_light">Svetlý</string>
@@ -1040,7 +1069,7 @@
     <string name="settings_accent_remove_color_description">Odstrániť uloženú farbu</string>
     <string name="settings_section_app_cards">Karty aplikácií</string>
     <string name="settings_app_cards_color_all">Farba pre každú kartu</string>
-    <string name="settings_app_cards_color_all_desc">Karty, ktoré ste prispôsobili jednotlivo, si zachovajú vlastnú farbu</string>
+    <string name="settings_app_cards_reset_overrides">Resetovať prepisania</string>
     <string name="settings_toggle_app_icons_label">Stiahnuť chýbajúce ikony aplikácií</string>
     <string name="settings_toggle_app_icons_desc">Sťahuje ikony z Play Store z publicmetadata.co.uk pre aplikácie nenájdené lokálne alebo na pripojenom zariadení, s vycachevaním na 30 dní. Odosiela názov balíka aplikácie. Keď je vypnuté, aplikácie zobrazia svoje počiatočné písmená</string>
     <string name="settings_appearance_more_apps_card">Karta Ďalšie aplikácie</string>
@@ -1132,12 +1161,15 @@
     <string name="settings_cache_confirm_app_icons_title">Vymazať vyrovnávaciu pamäť ikon aplikácií?</string>
     <string name="settings_cache_confirm_app_icons_message">Týmto sa odstrania všetky ikony aplikácií, vrátane tých sťahovaných z Play Store. Vracia sa spolu s opätovným zobrazením aplikácií</string>
     <string name="settings_cache_category_downloaded_apks">Stiahnuté APK súbory</string>
+    <string name="settings_cache_category_translations">Preklady</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Odstrániť stiahnuté APK súbory?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Týmto vymažete pôvodné APK stiahnuté pomocnými aplikáciami. Zachované originály a upravené aplikácie nebudú ovplyvnené</string>
+    <string name="settings_cache_confirm_translations_title">Vymazať preklady?</string>
+    <string name="settings_cache_confirm_translations_message">Týmto sa vymažú vycacheované preklady zoznamu zmien a popisov opráv. Budú znova sťahované pri potrebe</string>
     <string name="settings_cache_category_cleared">%1$s vymazané</string>
     <string name="settings_cache_category_clear_failed">Nepodarilo sa vymazať %1$s</string>
     <string name="settings_cache_confirm_title">Vymazať vyrovnávaciu pamäť?</string>
-    <string name="settings_cache_confirm_message">Týmto vymažete stiahnuté záplaty, stiahnuté APK, logy, dočasné súbory, ikony aplikácií a avatary. Záplaty, ikony a avatary sa stiahnu znova, keď budú potrebné</string>
+    <string name="settings_cache_confirm_message">Týmto sa vymažú stiahnuté opravy, stiahnuté súbory APK, logy, dočasné súbory, ikony aplikácií, avatary a preklady. Opravy, ikony, avatary a preklady sa pri potrebe znova stiahnu</string>
     <string name="settings_storage_open_app_data_button">Otvoriť údaje aplikácie</string>
     <string name="settings_storage_open_logs_button">Otvoriť záznamy</string>
     <string name="settings_section_about">O aplikácii</string>
@@ -1550,4 +1582,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Stiahnuté pomocou</string>
     <string name="download_helper_other_version">Požiadaná verzia %1$s · táto verzia je taktiež podporovaná</string>
+    <!-- Content translation -->
+    <string name="automatic">Automaticky</string>
+    <string name="content_translate">Preložiť</string>
+    <string name="content_show_original">Pôvodná</string>
+    <string name="content_translation_failed">Nepodarilo sa preložiť: %1$s</string>
+    <string name="content_translation_no_network">Žiadne internetové pripojenie</string>
 </resources>

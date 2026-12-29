@@ -272,6 +272,15 @@
     <string name="home_greeting_super_late_3">Τέτοια ώρα, δεν έχει νόημα ο ύπνος· κάντε τροποποιήσεις</string>
     <string name="home_greeting_super_late_4">Εσείς και οι διακομιστές, ξάγρυπνοι παρέα</string>
     <string name="home_greeting_super_late_5">Η νύχτα μάς βρίσκει παραγωγικούς</string>
+    <string name="home_greeting_halloween_1">Φάρσα ή τροποποίηση;</string>
+    <string name="home_greeting_halloween_2">Δεν βρήκαμε φαντάσματα σε αυτά τα APK, τα ελέγξαμε</string>
+    <string name="home_greeting_halloween_3">Τρομακτική σεζόν, φρέσκες τροποποιήσεις</string>
+    <string name="home_greeting_halloween_4">Κάτι τρομερό έρχεται με τροποποιήσεις</string>
+    <string name="home_greeting_winter_1">Καλές γιορτές, φρέσκες τροποποιήσεις</string>
+    <string name="home_greeting_winter_2">Ας χιονίσει, ας τροποποιήσει</string>
+    <string name="home_greeting_winter_3">Νέα χρονιά, νέες τροποποιήσεις</string>
+    <string name="home_greeting_winter_4">Άστρο φωτεινό θα βγει... τροποποιημένο</string>
+    <string name="home_greeting_new_year_2">Αντίστροφη μέτρηση για νέες τροποποιήσεις</string>
     <string name="home_action_reinstall_to_device">Επανεγκατάσταση (ADB)</string>
     <string name="home_drag_overlay_title">Αφίστε APK(s) οπουδήποτε για εφαρμογή διορθώσεων</string>
     <string name="home_drag_overlay_subtitle">Αφίστε 1 αρχείο για προετοιμασία &amp; έλεγχο · Αφίστε 2+ αρχεία για άνοιγμα του Batch Patcher</string>
@@ -463,6 +472,32 @@
     <string name="patching_banner_native_libs_kept">Διατηρήθηκαν</string>
     <string name="patching_banner_native_libs_stripped">Αφαιρέθηκαν</string>
     <string name="patching_error_failed_patches">Αποτυχημένα patches: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Η εφαρμογή σας μεταμορφώνεται σε κάτι απίθανο… 🏆</string>
+    <string name="patcher_message_2">Εκμάθηση νέων κόλπων σε παλιές εφαρμογές… 🎩</string>
+    <string name="patcher_message_3">Εκτέλεση ψηφιακού σέρβις στην εφαρμογή σας… 🔧</string>
+    <string name="patcher_message_4">Παρασκευή ψηφιακής μαγείας… ☕</string>
+    <string name="patcher_message_5">Προτείνεται διάλειμμα για καφέ… ☕</string>
+    <string name="patcher_message_6">Κοιτάξτε έξω, έχει καλό καιρό… 🌤️</string>
+    <string name="patcher_message_7">Ρύθμιση των 1 και 0… 🤖</string>
+    <string name="patcher_message_8">Ξεμπέρδεμα ψηφιακών σπαγγέτι… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Διόρθωση σφαλμάτων στη μη τροποποιημένη εφαρμογή… 🪲</string>
+    <string name="patcher_message_10">Τα σπουδαία patches αξίζουν την αναμονή… ⏳</string>
+    <string name="patcher_message_11">Γυάλισμα των pixel μέχρι να λάμπουν… 💎</string>
+    <string name="patcher_message_12">Παραμείνετε στις θέσεις σας μέχρι ο κυβερνήτης να σβήσει την ένδειξη «Τροποποίηση σε εξέλιξη»… 💺✈️</string>
+    <string name="patcher_message_13">Προετοιμασία εφαρμογής, με φρέσκες και λαχταριστές τροποποιήσεις… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Ευγενείς διαπραγματεύσεις με τον κώδικα… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Όλα τα συστήματα είναι λειτουργικά… σταθερή τροχιά τροποποίησης… 🚀</string>
+    <string name="patcher_message_16">Στύψιμο και της τελευταίας σταγόνας ισχύος, σαν χυμό από ψηφιακά λεμόνια… 🍋</string>
+    <string name="patcher_message_17">Ενδυνάμωση της εφαρμογής για να αποδεχτεί τον νέο, καλύτερο εαυτό της… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Αλλαγή της υπέρθεσης της εφαρμογής από μη τροποποιημένη σε τροποποιημένη… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Η εφαρμογή σας έχει πυρετό και το μόνο φάρμακο είναι περισσότερες τροποποιήσεις… 🩺🔔</string>
+    <string name="patcher_message_20">Αφαίρεση περιττών στοιχείων. Περιμένετε… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Patch άλλης εφαρμογής</string>
     <string name="patcher_report_title">Αναφορά τροποποίησης</string>
@@ -945,6 +980,7 @@
     <string name="settings_cache_desc_logs">Αρχεία καταγραφής της εφαρμογής και dumps του logcat της συσκευής</string>
     <string name="settings_cache_desc_app_icons">Εικονίδια από APK, συσκευές και το Play Store</string>
     <string name="settings_cache_desc_avatars">Αποθηκευμένα avatar συνεισφερόρων και υποστηρικτών</string>
+    <string name="settings_cache_desc_translations">Αποθηκευμένες μεταφράσεις καταλόγων αλλαγών και περιγραφών διορθώσεων</string>
     <string name="settings_cache_desc_downloaded_apks">Πρωτότυπα APK που λήφθηκαν από εφαρμογές βοηθούς</string>
     <string name="settings_preview_title">Ζωντανή προεπισκόπηση</string>
     <string name="settings_preview_subtitle">Οι αλλαγές εφαρμόζονται άμεσα</string>
@@ -989,6 +1025,8 @@
     <string name="settings_language_dialog_title">Γλώσσα εφαρμογής</string>
     <string name="settings_language_translate_title">Βοηθήστε στη μετάφραση του Morphe</string>
     <string name="settings_language_search_no_results">Δεν βρέθηκαν αποτελέσματα</string>
+    <string name="settings_appearance_translation_language">Μετάφραση περιεχομένου σε</string>
+    <string name="settings_appearance_translation_language_automatic_description">Γλώσσα εφαρμογής, ή η γλώσσα συστήματος ενώ η εφαρμογή είναι στα Αγγλικά</string>
     <string name="settings_section_theme">Θέμα</string>
     <string name="settings_appearance_theme_mode">Λειτουργία θέματος</string>
     <string name="settings_theme_light">Φωτεινό</string>
@@ -1008,7 +1046,7 @@
     <string name="settings_accent_remove_color_description">Αφαίρεση αποθηκευμένου χρώματος</string>
     <string name="settings_section_app_cards">Κάρτες εφαρμογών</string>
     <string name="settings_app_cards_color_all">Χρώμα για κάθε κάρτα</string>
-    <string name="settings_app_cards_color_all_desc">Οι κάρτες που έχετε προσαρμόσει μεμονωμένα διατηρούν το δικό τους χρώμα</string>
+    <string name="settings_app_cards_reset_overrides">Επαναφορά αντικατάστασης</string>
     <string name="settings_toggle_app_icons_label">Λήψη ελλιπών εικονιδίων εφαρμογών</string>
     <string name="settings_toggle_app_icons_desc">Ανάκτωση εικονιδίων Play Store από το publicmetadata.co.uk για εφαρμογές που δεν βρέθηκαν τοπικά ή σε συνδεδεμένη συσκευή, με αποθήκευση προσωρινής μνήμης για 30 ημέρες. Αποστολή του ονόματος πακέτου της εφαρμογής. Όταν είναι απενεργοποιημένο, οι εφαρμογές εμφανίζουν το αρχικό τους γράμμα</string>
     <string name="settings_appearance_more_apps_card">Κάρτα «Περισσότερες εφαρμογές»</string>
@@ -1039,6 +1077,7 @@
     <string name="settings_background_random_interval_desc_3days">Αλλάζει κάθε τρεις τοπικές ημερολογιακές ημέρες</string>
     <string name="settings_toggle_parallax_label">Εφέ παράλλαξης</string>
     <string name="settings_toggle_parallax_desc">Το φόντο μετατοπίζεται με το ποντίκι</string>
+    <string name="settings_appearance_seasonal_background_notice">Το φόντο «%1$s» είναι ενεργό έως τις %2$s όσο τα εποχιακά θέματα είναι ενεργά</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Εξειδικευμένη λειτουργία</string>
     <string name="settings_toggle_expert_mode_desc">Πλήρης έλεγχος της επιλογής και διαμόρφωσης patches</string>
@@ -1100,12 +1139,15 @@
     <string name="settings_cache_confirm_app_icons_title">Εκκαθάριση προσωρινής μνήμης εικονιδίων εφαρμογών;</string>
     <string name="settings_cache_confirm_app_icons_message">Αυτό διαγράφει όλα τα εικονίδια εφαρμογών, συμπεριλαμβανομένων αυτών που λήφθηκαν από το Play Store. Επαναφέρνται όταν οι εφαρμογές εμφανιστούν ξανά</string>
     <string name="settings_cache_category_downloaded_apks">Ληφθέντα APK</string>
+    <string name="settings_cache_category_translations">Μεταφράσεις</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Διαγραφή ληφθέντων APK;</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Αυτό θα διαγράψει τα πρωτότυπα APK που λήφθηκαν από εφαρμογές βοηθούς. Τα διατηρημένα πρωτότυπα και οι τροποποιημένες εφαρμογές δεν επηρεάζονται</string>
+    <string name="settings_cache_confirm_translations_title">Διαγραφή μεταφράσεων;</string>
+    <string name="settings_cache_confirm_translations_message">Αυτό διαγράφει τις αποθηκευμένες μεταφράσεις του αρχείου αλλαγών και της περιγραφής διορθώσεων. Θα ανακτηθούν ξανά όταν χρειαστεί</string>
     <string name="settings_cache_category_cleared">Το %1$s εκκαθαρίστηκε</string>
     <string name="settings_cache_category_clear_failed">Απέτυχε η εκκαθάριση του %1$s</string>
     <string name="settings_cache_confirm_title">Εκκαθάριση προσωρινής μνήμης;</string>
-    <string name="settings_cache_confirm_message">Αυτό διαγράφει τα ληφθέντα patches, τα ληφθέντα APK, τα αρχεία καταγραφής, τα προσωρινά αρχεία, τα εικονίδια εφαρμογών και τα avatar. Τα patches, τα εικονίδια και τα avatar θα ληφθούν ξανά όταν χρειαστεί</string>
+    <string name="settings_cache_confirm_message">Αυτό διαγράφει τις ληφθείσες διορθώσεις, τα ληφθείσα APK, τα αρχεία καταγραφής, τα προσωρινά αρχεία, τα εικονίδια εφαρμογών, τα avatar και τις μεταφράσεις. Οι διορθώσεις, τα εικονίδια, τα avatar και οι μεταφράσεις θα ληφθούν ξανά όταν χρειαστεί</string>
     <string name="settings_storage_open_app_data_button">Άνοιγμα δεδομένων εφαρμογής</string>
     <string name="settings_storage_open_logs_button">Άνοιγμα αρχείων καταγραφής</string>
     <string name="settings_section_about">Πληροφορίες</string>
@@ -1519,4 +1561,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Λήψη από</string>
     <string name="download_helper_other_version">Ζητήθηκε %1$s · αυτή η έκδοση υποστηρίζεται επίσης</string>
+    <!-- Content translation -->
+    <string name="automatic">Αυτόματο</string>
+    <string name="content_translate">Μετάφραση</string>
+    <string name="content_show_original">Αρχικό</string>
+    <string name="content_translation_failed">Αποτυχία μετάφρασης του: %1$s</string>
+    <string name="content_translation_no_network">Δεν υπάρχει σύνδεση στο διαδίκτυο</string>
 </resources>

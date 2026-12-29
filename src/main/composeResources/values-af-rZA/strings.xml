@@ -463,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">Gehou</string>
     <string name="patching_banner_native_libs_stripped">Gestrip</string>
     <string name="patching_error_failed_patches">Mislukte patches: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Morph jou toepassing in iets awesome… 🏆</string>
+    <string name="patcher_message_2">Leer ou toepassings nuwe truuks… 🎩</string>
+    <string name="patcher_message_3">Gee jou toepassing 'n digitale opknapbeurt… 🔧</string>
+    <string name="patcher_message_4">Brou digitale magie… ☕</string>
+    <string name="patcher_message_5">Koffiepouse word aanbeveel… ☕</string>
+    <string name="patcher_message_6">Kyk buite, dit is lekker daar buite… 🌤️</string>
+    <string name="patcher_message_7">Pas 1's en 0's aan… 🤖</string>
+    <string name="patcher_message_8">Ontwar digitale spaghetti… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Regmaak van foute in die ongepleisterde app… 🪲</string>
+    <string name="patcher_message_10">Goeie pleisters is die wag werd… ⏳</string>
+    <string name="patcher_message_11">Poleer piksels totdat hulle blink… 💎</string>
+    <string name="patcher_message_12">Bly asseblief gesit totdat die kaptein die "Patching in progress"-teken afskakel… 💺✈️</string>
+    <string name="patcher_message_13">Kook jou gepleisterde app, warm en vars… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Onderhandel beleefd met die toepassingskode… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Alle stelsels nominaal… pleisteringstrajek is stabiel… 🚀</string>
+    <string name="patcher_message_16">Pers ekstra krag uit, soos sap uit 'n digitale suurlemoen… 🍋</string>
+    <string name="patcher_message_17">Moedig die toepassing aan om sy nuwe, beter self te aanvaar… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Verander die toepassing superposisie van ongepleister na gepleister… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Jou app het koors, en die enigste voorskrif is meer pleisters… 🩺🔔</string>
+    <string name="patcher_message_20">Verwyder onsin. Wag asseblief… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Patch nog een</string>
     <string name="patcher_report_title">Patching-verslag</string>
@@ -979,6 +1005,7 @@
     <string name="settings_cache_desc_logs">Toepassingslogboeklêers en toestel-logcat-stortings</string>
     <string name="settings_cache_desc_app_icons">Ikone vanaf APK's, toestelle en die Play Store</string>
     <string name="settings_cache_desc_avatars">Gekasste bydraers en ondersteuners se avatars</string>
+    <string name="settings_cache_desc_translations">Gekasjiseerde vertalings van veranderingslogge en kolkbeskrywings</string>
     <string name="settings_cache_desc_downloaded_apks">Oorspronklike APK's afgelaai deur helper-toepassings</string>
     <string name="settings_preview_title">Regstreekse voorskou</string>
     <string name="settings_preview_subtitle">Veranderings word onmiddellik toegepas</string>
@@ -1023,6 +1050,8 @@
     <string name="settings_language_dialog_title">App-taal</string>
     <string name="settings_language_translate_title">Help vertaal Morphe</string>
     <string name="settings_language_search_no_results">Geen resultate gevind nie</string>
+    <string name="settings_appearance_translation_language">Vertaal inhoud in</string>
+    <string name="settings_appearance_translation_language_automatic_description">Toepassing-taal, of die stelseltaal terwyl die toepassing in Engels is</string>
     <string name="settings_section_theme">Tema</string>
     <string name="settings_appearance_theme_mode">Temamodus</string>
     <string name="settings_theme_light">Lig</string>
@@ -1042,7 +1071,7 @@
     <string name="settings_accent_remove_color_description">Verwyder gestoorde kleur</string>
     <string name="settings_section_app_cards">App-kaarte</string>
     <string name="settings_app_cards_color_all">Kleur vir elke kaart</string>
-    <string name="settings_app_cards_color_all_desc">Kaarte wat jy individueel aangepas het, behou hul eie kleur</string>
+    <string name="settings_app_cards_reset_overrides">Stel oorskrywings terug</string>
     <string name="settings_toggle_app_icons_label">Laai ontbrekende app-ikone af</string>
     <string name="settings_toggle_app_icons_desc">Haal Play Store-ikone vanaf publicmetadata.co.uk vir apps wat nie plaaslik of op 'n gekoppelde toestel gevind is nie, gekas vir 30 dae. Stuur die app-pakketnaam. Wanneer af, wys apps hul voorletters</string>
     <string name="settings_appearance_more_apps_card">Meer programme-kaart</string>
@@ -1134,12 +1163,15 @@
     <string name="settings_cache_confirm_app_icons_title">Maak program-ikoon-kas skoon?</string>
     <string name="settings_cache_confirm_app_icons_message">Dit vee alle toepassing-ikone uit, insluitend dié wat vanaf die Play Store afgelaai is. Hulle verskyn weer wanneer toepassings weer vertoon word</string>
     <string name="settings_cache_category_downloaded_apks">Afgelaaide APK's</string>
+    <string name="settings_cache_category_translations">Vertalings</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Vee afgelaaide APK's uit?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Dit sal oorspronklike APK's wat deur helper-toepassings afgelaai is, uitvee. Behoude oorspronklikes en gepatchte toepassings word nie geraak nie</string>
+    <string name="settings_cache_confirm_translations_title">Vee vertalings uit?</string>
+    <string name="settings_cache_confirm_translations_message">Dit skrap gekaste veranderingslogboek- en kolkwyzigingsbeskrywings-vertalings. Hulle sal weer gehaal word wanneer nodig</string>
     <string name="settings_cache_category_cleared">%1$s is skoongemaak</string>
     <string name="settings_cache_category_clear_failed">Kon nie %1$s uitvee nie</string>
     <string name="settings_cache_confirm_title">Maak kas skoon?</string>
-    <string name="settings_cache_confirm_message">Dit vee afgelaaide patches, afgelaaide APK's, logs, tydelike lêers, toepassingsikone en avatars uit. Patches, ikone en avatars word weer afgelaai wanneer nodig</string>
+    <string name="settings_cache_confirm_message">Dit skrap afgelaaide kolkwyzigings, afgelaaide APK's, logs, tydelike lêers, toepassing-ikone, avatars en vertalings. Kolkwyzigings, ikone, avatars en vertalings word weer afgelaai wanneer nodig</string>
     <string name="settings_storage_open_app_data_button">Maak app-data oop</string>
     <string name="settings_storage_open_logs_button">Maak logs oop</string>
     <string name="settings_section_about">Oor</string>
@@ -1553,4 +1585,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Afgelaai deur</string>
     <string name="download_helper_other_version">%1$s versoek · hierdie weergawe word ook ondersteun</string>
+    <!-- Content translation -->
+    <string name="automatic">Outomaties</string>
+    <string name="content_translate">Vertaal</string>
+    <string name="content_show_original">Oorspronklik</string>
+    <string name="content_translation_failed">Kon nie vertaal nie: %1$s</string>
+    <string name="content_translation_no_network">Geen internetverbinding</string>
 </resources>

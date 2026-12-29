@@ -463,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">ເກັບໄວ້</string>
     <string name="patching_banner_native_libs_stripped">ຖືກຕັດອອກ</string>
     <string name="patching_error_failed_patches">Patch ທີ່ລົ້ມເຫຼວ: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">ກຳລັງປ່ຽນແປງແອັບຂອງທ່ານໃຫ້ກາຍເປັນສິ່ງທີ່ຍອດຢ້ຽມ… 🏆</string>
+    <string name="patcher_message_2">ກຳລັງສອນເຕັກນິກໃໝ່ໆໃຫ້ແອັບເກົ່າ... 🎩</string>
+    <string name="patcher_message_3">ກຳລັງປັບປຸງແອັບຂອງທ່ານໃຫ້ດີຂຶ້ນ... 🔧</string>
+    <string name="patcher_message_4">ກຳລັງສ້າງເວທມົນດິດທິໂທນ... ☕</string>
+    <string name="patcher_message_5">ແນະນຳໃຫ້ພັກດື່ມກາເຟ... ☕</string>
+    <string name="patcher_message_6">ລອງເບິ່ງຂ້າງນອກເບິ່ງ, ອາກາດດີຫຼາຍ... 🌤️</string>
+    <string name="patcher_message_7">ກຳລັງປັບປຸງ 1 ແລະ 0... 🤖</string>
+    <string name="patcher_message_8">ກຳລັງແກ້ໄຂຄວາມສັບສົນຂອງລະບົບດິດທິໂທນ... 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">ກຳລັງແກ້ໄຂຂໍ້ຜິດພາດໃນແອັບທີ່ຍັງບໍ່ທັນໄດ້ປັບປຸງ... 🪲</string>
+    <string name="patcher_message_10">ການປັບປຸງທີ່ດີ ຄຸ້ມຄ່າກັບການລໍຖ້າ... ⏳</string>
+    <string name="patcher_message_11">ກຳລັງຂັດເກົາພິກເຊລໃຫ້ເງົາງາມ... 💎</string>
+    <string name="patcher_message_12">ກະລຸນານັ່ງຢູ່ກັບທີ່ ຈົນກວ່າກັບຕັນຈະປິດປ້າຍ "ກຳລັງປັບປຸງ"… 💺✈️</string>
+    <string name="patcher_message_13">ກຳລັງປຸງແຕ່ງແອັບທີ່ປັບປຸງແລ້ວຂອງທ່ານ, ໃຫ້ຮ້ອນ ແລະ ສົດໃໝ່… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">ກຳລັງເຈລະຈາຢ່າງສຸພາບກັບລະຫັດຂອງແອັບ… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">ທຸກລະບົບປົກກະຕິ… ເສັ້ນທາງການປັບປຸງມີຄວາມສະຖຽນ… 🚀</string>
+    <string name="patcher_message_16">ກຳລັງຄັ້ນພະລັງງານເພີ່ມເຕີມ, ຄືກັບການຄັ້ນນ້ຳໝາກນາວດິຈິຕອນ… 🍋</string>
+    <string name="patcher_message_17">ກຳລັງຊຸກຍູ້ໃຫ້ແອັບຍອມຮັບຕົວຕົນໃໝ່ທີ່ດີກວ່າເກົ່າ… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">ກຳລັງປ່ຽນສະພາວະຊ້ອນທັບຂອງແອັບ ຈາກທີ່ບໍ່ທັນປັບປຸງ ເປັນປັບປຸງແລ້ວ… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">ແອັບຂອງທ່ານມີໄຂ້, ແລະ ວິທີປິ່ນປົວພຽງຢ່າງດຽວຄືການປັບປຸງເພີ່ມເຕີມ… 🩺🔔</string>
+    <string name="patcher_message_20">ກຳລັງລຶບຂໍ້ມູນທີ່ບໍ່ມີປະໂຫຍດ. ກະລຸນາລໍຖ້າສັກຄາວ... 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Patch ອັນອື່ນ</string>
     <string name="patcher_report_title">ລາຍງານການ patch</string>
@@ -946,6 +972,7 @@
     <string name="settings_cache_desc_logs">ໄຟລ໌ບັນທຶກຂອງແອັບ ແລະ ການດຳເນີນການ logcat ຂອງອຸປະກອນ</string>
     <string name="settings_cache_desc_app_icons">ໄອຄອນຈາກ APK, ອຸປະກອນ ແລະ Play Store</string>
     <string name="settings_cache_desc_avatars">ຮູບໂປຣໄຟລ໌ຂອງຜູ້ມີສ່ວນຮ່ວມ ແລະ ຜູ້ສະໜັບສະໜູນທີ່ຖືກເກັບໄວ້ໃນແຄຊ</string>
+    <string name="settings_cache_desc_translations">ການແປທີ່ຖືກເກັບໄວ້ໃນແຄຊຂອງບັນທຶກການປ່ຽນແປງ ແລະ ຄຳອະທິບາຍແພັດຊ໌</string>
     <string name="settings_cache_desc_downloaded_apks">APK ຕົ້ນສະບັບທີ່ດາວໂຫຼດໂດຍແອັບ helper</string>
     <string name="settings_preview_title">ຕົວຢ່າງສົດ</string>
     <string name="settings_preview_subtitle">ການປ່ຽນແປງຈະມີຜົນທັນທີ</string>
@@ -990,6 +1017,8 @@
     <string name="settings_language_dialog_title">ພາສາຂອງແອັບ</string>
     <string name="settings_language_translate_title">ຊ່ວຍແປ Morphe</string>
     <string name="settings_language_search_no_results">ບໍ່ພົບຜົນລັດ</string>
+    <string name="settings_appearance_translation_language">ແປເນື້ອຫາເປັນ</string>
+    <string name="settings_appearance_translation_language_automatic_description">ພາສາຂອງແອັບ, ຫຼື ພາສາຂອງລະບົບ ໃນຂະນະທີ່ແອັບເປັນພາສາອັງກິດ</string>
     <string name="settings_section_theme">ຮູບແບບ</string>
     <string name="settings_appearance_theme_mode">ໂໝດຂອງຮູບແບບ</string>
     <string name="settings_theme_light">ສີອ່ອນ</string>
@@ -1009,7 +1038,7 @@
     <string name="settings_accent_remove_color_description">ລົບສີທີ່ບັນທຶກໄວ້</string>
     <string name="settings_section_app_cards">ບັດແອັບ</string>
     <string name="settings_app_cards_color_all">ສີສຳລັບທຸກບັດ</string>
-    <string name="settings_app_cards_color_all_desc">ບັດທີ່ທ່ານປັບແຕ່ງເປັນລາຍບຸກຄົນຈະຍັງຄົງໃຊ້ສີຂອງຕົນເອງ</string>
+    <string name="settings_app_cards_reset_overrides">ຣີເຊັດການກຳນົດຄ່າທັບຊ້ອນ</string>
     <string name="settings_toggle_app_icons_label">ດາວໂຫຼດໄອຄອນແອັບທີ່ຂາດຫາຍ</string>
     <string name="settings_toggle_app_icons_desc">ດຶງເອົາໄອຄອນ Play Store ຈາກ publicmetadata.co.uk ສຳລັບແອັບທີ່ບໍ່ພົບໃນເຄື່ອງ ຫຼື ໃນອຸປະກອນທີ່ເຊື່ອມຕໍ່, ເຊື່ອມໂຍງໄວ້ 30 ວັນ. ສົ່ງຊື່ແພັກເກດຂອງແອັບ. ເມື່ອປິດ, ແອັບຈະສະແດງໄອຄອນເລີ່ມຕົ້ນຂອງພວກມັນ</string>
     <string name="settings_appearance_more_apps_card">ບັດແອັບເພີ່ມເຕີມ</string>
@@ -1101,12 +1130,15 @@
     <string name="settings_cache_confirm_app_icons_title">ລ້າງແຄຊໄອຄອນແອັບບໍ?</string>
     <string name="settings_cache_confirm_app_icons_message">ສິ່ງນີ້ຈະລຶບໄອຄອນແອັບທັງໝົດ, ລວມທັງໄອຄອນທີ່ດາວໂຫຼດຈາກ Play Store. ພວກມັນຈະກັບຄືນມາເມື່ອແອັບຖືກສະແດງອີກຄັ້ງ</string>
     <string name="settings_cache_category_downloaded_apks">APK ທີ່ດາວໂຫລດແລ້ວ</string>
+    <string name="settings_cache_category_translations">ການແປ</string>
     <string name="settings_cache_confirm_downloaded_apks_title">ລຶບ APK ທີ່ດາວໂຫລດແລ້ວບໍ?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">ສິ່ງນີ້ຈະລຶບ APK ຕົ້ນສະບັບທີ່ດາວໂຫຼດໂດຍແອັບ helper. ໄຟລ໌ຕົ້ນສະບັບທີ່ເກັບໄວ້ ແລະ ແອັບທີ່ຖືກ patch ຈະບໍ່ໄດ້ຮັບຜົນກະທົບ</string>
+    <string name="settings_cache_confirm_translations_title">ລຶບການແປອອກບໍ?</string>
+    <string name="settings_cache_confirm_translations_message">ສິ່ງນີ້ຈະລຶບການແປບັນທຶກການປ່ຽນແປງ ແລະ ຄຳອະທິບາຍຂອງ patch ທີ່ຖືກເກັບໄວ້ໃນ cache. ພວກມັນຈະຖືກດຶງມາໃໝ່ອີກຄັ້ງເມື່ອຈຳເປັນ</string>
     <string name="settings_cache_category_cleared">ລຶບ %1$s ແລ້ວ</string>
     <string name="settings_cache_category_clear_failed">ລຶບ %1$s ບໍ່ສຳເລັດ</string>
     <string name="settings_cache_confirm_title">ລຶບແຄຊບໍ?</string>
-    <string name="settings_cache_confirm_message">ສິ່ງນີ້ຈະລຶບ patches ທີ່ດາວໂຫຼດ, APK ທີ່ດາວໂຫຼດ, ບັນທຶກ, ໄຟລ໌ຊົ່ວຄາວ, ໄອຄອນແອັບ ແລະ ຮູບໂປຣໄຟລ໌. Patches, ໄອຄອນ ແລະ ຮູບໂປຣໄຟລ໌ ຈະຖືກດາວໂຫຼດອີກຄັ້ງເມື່ອຈຳເປັນ</string>
+    <string name="settings_cache_confirm_message">ສິ່ງນີ້ຈະລຶບ patch ທີ່ດາວໂຫຼດມາ, APK ທີ່ດາວໂຫຼດມາ, ບັນທຶກ, ໄຟລ໌ຊົ່ວຄາວ, ໄອຄອນແອັບ, ຮູບໂປຣໄຟລ໌ ແລະ ການແປ. Patch, ໄອຄອນ, ຮູບໂປຣໄຟລ໌ ແລະ ການແປ ຈະຖືກດາວໂຫຼດອີກຄັ້ງເມື່ອຈຳເປັນ</string>
     <string name="settings_storage_open_app_data_button">ເປີດຂໍ້ມູນແອັບ</string>
     <string name="settings_storage_open_logs_button">ເປີດບັນທຶກ</string>
     <string name="settings_section_about">ກ່ຽວກັບ</string>
@@ -1520,4 +1552,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">ດາວໂຫຼດໂດຍ</string>
     <string name="download_helper_other_version">ຮ້ອງຂໍ %1$s · ເວີຊັນນີ້ກໍໄດ້ຮັບການຮອງຮັບເຊັ່ນກັນ</string>
+    <!-- Content translation -->
+    <string name="automatic">ອັດຕະໂນມັດ</string>
+    <string name="content_translate">ແປ</string>
+    <string name="content_show_original">ຕົ້ນສະບັບ</string>
+    <string name="content_translation_failed">ການແປລົ້ມເຫຼວ: %1$s</string>
+    <string name="content_translation_no_network">ບໍ່ມີການເຊື່ອມຕໍ່ອິນເຕີເນັດ</string>
 </resources>

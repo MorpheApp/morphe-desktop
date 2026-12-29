@@ -144,7 +144,7 @@
     <string name="version_status_checksum_corrupted">Файл может быть повреждён, скачайте его заново с APKMirror</string>
     <string name="version_status_checksum_failed">Ошибка проверки контрольной суммы</string>
     <string name="version_status_checksum_matches">Контрольная сумма совпадает с APKMirror</string>
-    <string name="version_status_newer_stable_available">Доступна более новая стабильная версия v%1$s</string>
+    <string name="version_status_newer_stable_available">Доступна более новая стабильная вер. %1$s</string>
     <string name="version_status_newer_stable_available_fallback">Доступна более новая стабильная версия</string>
     <string name="version_status_experimental_detail">Поддерживается, но может работать некорректно</string>
     <string name="version_status_unsupported_detail">Официально не поддерживается, патчи, скорее всего, не применятся</string>
@@ -154,11 +154,11 @@
     <string name="version_status_build_unsupported_with_code">Для патчей требуется сборка %1$s</string>
     <!-- Version Warning Dialogs -->
     <string name="version_warning_notice_title">Уведомление о версии</string>
-    <string name="version_warning_build_unsupported_message">Текущая: v%1$s (сборка %2$s)\nТребуемая сборка: %3$s\n\nЭто другая сборка той же версии. Патчи требуют конкретную сборку.</string>
+    <string name="version_warning_build_unsupported_message">Текущая: %1$s (сборка %2$s)\nТребуемая сборка: %3$s\n\nЭто другая сборка той же версии. Патчи требуют конкретную сборку.</string>
     <string name="version_warning_experiment_title">Хотите поэкспериментировать? 🧪</string>
-    <string name="version_warning_latest_experimental_message">Текущая: v%1$s\n\nЭта версия имеет раннюю экспериментальную поддержку\n\n🔧 Ожидайте странное поведение приложения или неопознанные ошибки, пока патчи дорабатываются для этой версии приложения.</string>
-    <string name="version_warning_unsupported_message">Текущая: v%1$s\n\nЭто не официально поддерживаемая версия. Патчи, скорее всего, не применятся.</string>
-    <string name="version_warning_notice_message">Продолжить с v%1$s?</string>
+    <string name="version_warning_latest_experimental_message">Текущая: %1$s\n\nЭта версия имеет раннюю экспериментальную поддержку\n\n🔧 Ожидайте странное поведение приложения или неопознанные ошибки, пока патчи дорабатываются для этой версии приложения.</string>
+    <string name="version_warning_unsupported_message">Текущая: %1$s\n\nЭто не официально поддерживаемая версия. Патчи, скорее всего, не применятся.</string>
+    <string name="version_warning_notice_message">Продолжить с вер. %1$s?</string>
     <!-- Home Screen -->
     <string name="home_select_apk_file">Выберите APK-файл</string>
     <string name="home_could_not_resolve_patch_files">Не удалось найти файлы патчей</string>
@@ -202,9 +202,9 @@
     <string name="home_app_row_any">Любая</string>
     <string name="home_app_row_not_on_device">Не на этом устройстве</string>
     <string name="home_app_row_on_device">На устройстве</string>
-    <string name="home_app_row_on_device_with_version">На устройстве · v%1$s</string>
+    <string name="home_app_row_on_device_with_version">На устройстве · вер. %1$s</string>
     <string name="home_app_row_on_device_not_signed">На устройстве · не подписано Morphe</string>
-    <string name="home_app_row_on_device_with_version_not_signed">На устройстве · v%1$s · не подписано Morphe</string>
+    <string name="home_app_row_on_device_with_version_not_signed">На устройстве · вер. %1$s · не подписано Morphe</string>
     <string name="home_app_row_update_available_badge">Доступно обновление</string>
     <string name="home_app_row_modified_badge">Изменено</string>
     <string name="home_app_row_apk_missing_badge">APK отсутствует</string>
@@ -318,15 +318,15 @@
     <string name="home_detail_section_options">Параметры</string>
     <string name="home_detail_output_size_label">Размер результата</string>
     <string name="home_detail_sha256_label">SHA-256</string>
-    <string name="home_detail_ready_device_version">v%1$s готова · на устройстве v%2$s</string>
-    <string name="home_detail_ready_no_repatch">v%1$s готова, повторный патчинг не требуется</string>
+    <string name="home_detail_ready_device_version">вер. %1$s готова · на устройстве вер. %2$s</string>
+    <string name="home_detail_ready_no_repatch">вер. %1$s готова, повторный патчинг не требуется</string>
     <string name="home_detail_source_disabled">Выключено</string>
     <string name="home_detail_source_removed">Удалён</string>
     <string name="home_detail_source_disabled_sub">Источник отключён в разделе "Источники". Включите его, чтобы пропатчить снова</string>
     <string name="home_detail_source_disabled_alternatives_sub">Исходный источник отключён. Выберите другой или снова включите его в разделе "Источники"</string>
     <string name="home_detail_no_compatible_source">Нет включенных совместимых источников</string>
     <string name="home_detail_choose_source">Выберите источник патчей</string>
-    <string name="home_advice_unsupported_by_patches">v%1$s больше не поддерживается последними патчами</string>
+    <string name="home_advice_unsupported_by_patches">вер. %1$s больше не поддерживается последними патчами</string>
     <string name="home_date_yesterday">вчера</string>
     <string name="home_date_days_ago">%1$d дн. назад</string>
     <string name="home_your_apps_empty_title">Пока нет пропатченных приложений</string>
@@ -460,6 +460,32 @@
     <string name="patching_banner_native_libs_kept">Оставлены</string>
     <string name="patching_banner_native_libs_stripped">Удалены</string>
     <string name="patching_error_failed_patches">Не применившиеся патчи: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Превращаем ваше приложение во что-то потрясающее… 🏆</string>
+    <string name="patcher_message_2">Обучаем старые приложения новым трюкам… 🎩</string>
+    <string name="patcher_message_3">Делаем цифровой тюнинг вашего приложения… 🔧</string>
+    <string name="patcher_message_4">Варим цифровое зелье… ☕</string>
+    <string name="patcher_message_5">Рекомендуется перерыв на кофе… ☕</string>
+    <string name="patcher_message_6">Посмотрите в окно, там солнечно… 🌤️</string>
+    <string name="patcher_message_7">Подправляем 1 и 0… 🤖</string>
+    <string name="patcher_message_8">Распутываем цифровые спагетти… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Исправляем ошибки в непропатченном приложении… 🪲</string>
+    <string name="patcher_message_10">Хорошие патчи стоят ожидания… ⏳</string>
+    <string name="patcher_message_11">Полируем пиксели до блеска… 💎</string>
+    <string name="patcher_message_12">Пожалуйста, оставайтесь на местах, пока капитан не выключит знак 'Выполняется исправление'... 💺✈️</string>
+    <string name="patcher_message_13">Готовим ваш патченный апп, горячий и свежий… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Вежливо договариваемся с байт-кодом… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Все системы в норме… траектория патчинга стабильна… 🚀</string>
+    <string name="patcher_message_16">Выжимаем максимум мощности, как сок из цифрового лимона… 🍋</string>
+    <string name="patcher_message_17">Убеждаем приложение принять свою новую, улучшенную версию… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Меняем суперпозицию приложения с непатченной на патченную… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">У вашего приложения жар, и единственное лекарство — это больше патчей… 🩺🔔</string>
+    <string name="patcher_message_20">Удаляю всякий бред. Пожалуйста, подождите… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Пропатчить другое</string>
     <string name="patcher_report_title">Отчет о патчинге</string>
@@ -480,7 +506,7 @@
     <string name="patcher_field_source">Источник</string>
     <string name="result_adb_root_not_detected">Root-доступ на %1$s не обнаружен. Убедитесь, что установлен Magisk/KernelSU/APatch и предоставлено разрешение su</string>
     <string name="result_adb_stock_app_not_installed">Оригинальное приложение %1$s не установлено на %2$s. Перед монтированием установите официальное приложение</string>
-    <string name="result_adb_mount_version_mismatch">Версия стокового приложения на %3$s — v%1$s, но версия пропатченного APK — v%2$s. Для Root-монтирования требуются совпадающие версии</string>
+    <string name="result_adb_mount_version_mismatch">Версия стокового приложения на %3$s — %1$s, но версия пропатченного APK — %2$s. Для Root-монтирования требуются совпадающие версии</string>
     <string name="result_adb_mount_abi_mismatch">Устройство %3$s имеет архитектуру %1$s, но APK содержит только [%2$s]. Нативные библиотеки не будут загружены</string>
     <string name="result_adb_not_found_hint">ADB не найден. Установите Android SDK Platform Tools для включения прямой установки</string>
     <!-- Batch Patching -->
@@ -656,8 +682,8 @@
     <string name="sources_page_priority_hint">Перетаскивайте источники, чтобы задать приоритет. Если два источника содержат один и тот же патч, приоритет у источника с меньшим номером</string>
     <string name="sources_page_reloading">Перезагрузка источников…</string>
     <string name="source_card_version">Версия</string>
-    <string name="source_card_refresh_tooltip">Проверить еще раз</string>
-    <string name="source_card_refresh_description">Проверить %1$s еще раз</string>
+    <string name="source_card_refresh_tooltip">Проверить снова</string>
+    <string name="source_card_refresh_description">Проверить %1$s снова</string>
     <string name="source_card_pull_request">Pull-запрос</string>
     <string name="source_card_pinned">Закреплено</string>
     <string name="source_card_cached">Кэшировано</string>
@@ -682,7 +708,7 @@
     <string name="source_card_retry">Повторить</string>
     <string name="source_card_review_key">Проверить ключ подписи</string>
     <string name="source_card_open_pull_request">Открыть pull request</string>
-    <string name="source_card_signed">Подписано</string>
+    <string name="source_card_signed">Подпись</string>
     <string name="source_card_signed_tip">Подписано %1$s. Нажмите, чтобы скопировать ключ</string>
     <string name="source_card_all_versions">Все версии</string>
     <string name="source_card_open_repo">Открыть репозиторий</string>
@@ -732,7 +758,7 @@
     <string name="source_remove_title">Удалить %1$s?</string>
     <string name="source_remove_body">Его патчи больше не будут доступны. Вы сможете добавить этот источник позже</string>
     <string name="source_prerelease_title">Включить предрелизные патчи?</string>
-    <string name="source_prerelease_body">Предрелизные сборки все еще находятся в разработке. Патчи могут работать некорректно или вызвать сбои в приложении, а функции могут измениться без предупреждения</string>
+    <string name="source_prerelease_body">Предрелизные сборки всё ещё находятся в разработке. Патчи могут работать некорректно или вызвать сбои в приложении, а функции могут измениться без предупреждения</string>
     <string name="source_prerelease_confirm">Включить</string>
     <string name="patch_source_dialog_kind_local">Локальный</string>
     <string name="patch_source_dialog_builtin_note">Это встроенный источник патчей. Его название и расположение нельзя изменить. Переключаться между стабильной и предрелизной версиями можно на его карточке</string>
@@ -810,18 +836,18 @@
     <string name="error_dialog_exit_code">Процесс патчинга столкнулся с ошибкой. Проверьте журналы для получения подробностей</string>
     <!-- Banners -->
     <string name="offline_banner_text">Офлайн, используются кэшированные патчи</string>
-    <string name="update_banner_available">Доступно обновление · v%1$s</string>
-    <string name="update_banner_from_version_crosses">с v%1$s · dev → стабильная</string>
-    <string name="update_banner_from_version">с v%1$s</string>
+    <string name="update_banner_available">Доступно обновление · вер. %1$s</string>
+    <string name="update_banner_from_version_crosses">с вер. %1$s · dev → стабильная</string>
+    <string name="update_banner_from_version">с вер. %1$s</string>
     <string name="update_banner_later_button">Позже</string>
-    <string name="update_banner_skip_button">Пропустить v%1$s</string>
-    <string name="update_banner_downloading">Загрузка обновления · v%1$s</string>
-    <string name="update_banner_verifying">Проверка обновления · v%1$s</string>
+    <string name="update_banner_skip_button">Пропустить вер. %1$s</string>
+    <string name="update_banner_downloading">Скачивание обновления · вер. %1$s</string>
+    <string name="update_banner_verifying">Проверка обновления · вер. %1$s</string>
     <string name="update_banner_verifying_subtitle">Проверка загруженного пакета…</string>
-    <string name="update_banner_ready">Обновление готово · v%1$s</string>
+    <string name="update_banner_ready">Обновление готово · вер. %1$s</string>
     <string name="update_banner_ready_subtitle">Перезапустите Morphe Desktop, чтобы завершить обновление</string>
     <string name="update_banner_ready_patching_subtitle">Перед перезапуском дождитесь завершения патчинга</string>
-    <string name="update_banner_applying">Установка обновления · v%1$s</string>
+    <string name="update_banner_applying">Установка обновления · вер. %1$s</string>
     <string name="update_banner_applying_subtitle">Перезапуск Morphe Desktop…</string>
     <string name="update_banner_failed">Обновление не удалось</string>
     <string name="update_banner_restart_button">Перезапустить сейчас</string>
@@ -976,6 +1002,7 @@
     <string name="settings_cache_desc_logs">Лог-файлы приложения и дампы logcat устройства</string>
     <string name="settings_cache_desc_app_icons">Иконки из APK, устройств и Play Store</string>
     <string name="settings_cache_desc_avatars">Кэшированные аватары контрибьюторов и спонсоров</string>
+    <string name="settings_cache_desc_translations">Кэшированные переводы списков изменений и описаний патчей</string>
     <string name="settings_cache_desc_downloaded_apks">Оригинальные APK, загруженные приложениями-хелперами</string>
     <string name="settings_preview_title">Предварительный просмотр в реальном времени</string>
     <string name="settings_preview_subtitle">Изменения применяются мгновенно</string>
@@ -1020,6 +1047,8 @@
     <string name="settings_language_dialog_title">Язык приложения</string>
     <string name="settings_language_translate_title">Помогите перевести Morphe</string>
     <string name="settings_language_search_no_results">Результаты не найдены</string>
+    <string name="settings_appearance_translation_language">Переводить контент на</string>
+    <string name="settings_appearance_translation_language_automatic_description">Язык приложения или системный язык, если приложение на английском</string>
     <string name="settings_section_theme">Тема</string>
     <string name="settings_appearance_theme_mode">Режим темы</string>
     <string name="settings_theme_light">Светлая</string>
@@ -1039,7 +1068,7 @@
     <string name="settings_accent_remove_color_description">Удалить сохранённый цвет</string>
     <string name="settings_section_app_cards">Карточки приложений</string>
     <string name="settings_app_cards_color_all">Цвет для каждой карточки</string>
-    <string name="settings_app_cards_color_all_desc">Карточки, настроенные индивидуально, сохраняют свой цвет</string>
+    <string name="settings_app_cards_reset_overrides">Сбросить переопределения</string>
     <string name="settings_toggle_app_icons_label">Загружать недостающие иконки приложений</string>
     <string name="settings_toggle_app_icons_desc">Загружает иконки Play Store с publicmetadata.co.uk для приложений, не найденных локально или на подключенном устройстве; кэшируются на 30 дней. Передает имя пакета приложения. Если функция отключена, отображаются стандартные иконки</string>
     <string name="settings_appearance_more_apps_card">Карточка "Другие приложения"</string>
@@ -1131,12 +1160,15 @@
     <string name="settings_cache_confirm_app_icons_title">Очистить кэш значков приложений?</string>
     <string name="settings_cache_confirm_app_icons_message">Это удалит все иконки приложений, включая скачанные из Play Store. Они появятся снова, когда приложения будут отображены</string>
     <string name="settings_cache_category_downloaded_apks">Скачанные APK</string>
+    <string name="settings_cache_category_translations">Переводы</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Удалить скачанные APK?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Это удалит оригинальные APK, загруженные приложениями-хелперами. Сохраненные оригиналы и пропатченные приложения не будут затронуты</string>
+    <string name="settings_cache_confirm_translations_title">Очистить переводы?</string>
+    <string name="settings_cache_confirm_translations_message">Это удалит кэшированные переводы списка изменений и описаний патчей. Они будут загружены снова при необходимости</string>
     <string name="settings_cache_category_cleared">%1$s очищено</string>
     <string name="settings_cache_category_clear_failed">Не удалось очистить %1$s</string>
     <string name="settings_cache_confirm_title">Очистить кеш?</string>
-    <string name="settings_cache_confirm_message">Это удалит загруженные патчи, загруженные APK, логи, временные файлы, иконки и аватары приложений. Патчи, иконки и аватары будут загружены снова при необходимости</string>
+    <string name="settings_cache_confirm_message">Это удалит загруженные патчи, загруженные APK, логи, временные файлы, иконки приложений, аватары и переводы. Патчи, иконки, аватары и переводы будут загружены снова при необходимости</string>
     <string name="settings_storage_open_app_data_button">Открыть данные приложения</string>
     <string name="settings_storage_open_logs_button">Открыть журналы</string>
     <string name="settings_section_about">О приложении</string>
@@ -1243,13 +1275,13 @@
     <string name="settings_download_helpers_docs_desc">Документация по созданию JAR-файла или исполняемого вспомогательного модуля, совместимого с Morphe</string>
     <!-- App Info Dialog -->
     <string name="about_component">Desktop</string>
-    <string name="about_version_patcher">Патчер v%1$s</string>
+    <string name="about_version_patcher">Патчер вер. %1$s</string>
     <string name="about_update_available">Доступно обновление: %1$s</string>
     <string name="about_up_to_date">В актуальном состоянии</string>
     <string name="about_links">Официальные ссылки</string>
     <string name="about_link_donate">Пожертвовать</string>
     <string name="about_link_translations">Переводы</string>
-    <string name="contributors">Контрибьюторы</string>
+    <string name="contributors">Участники</string>
     <string name="contributors_ranking">Рейтинг по вкладу</string>
     <string name="contributors_all_time">За все время</string>
     <string name="contributors_6_months">Последние 6 месяцев</string>
@@ -1508,7 +1540,7 @@
     <string name="download_helper_trust_subtitle">На этом компьютере был найден новый помощник по загрузке APK</string>
     <string name="download_helper_version">вер. %1$s</string>
     <!-- Version and self-reported author of a download helper -->
-    <string name="download_helper_version_by">v%1$s · от %2$s</string>
+    <string name="download_helper_version_by">вер. %1$s · от %2$s</string>
     <!-- Field label before the file path of the download helper -->
     <string name="download_helper_trust_runs">Файл</string>
     <string name="download_helper_trust_sends">Передано помощнику</string>
@@ -1550,4 +1582,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Скачано с помощью</string>
     <string name="download_helper_other_version">Запрошено %1$s · эта версия также поддерживается</string>
+    <!-- Content translation -->
+    <string name="automatic">Автоматически</string>
+    <string name="content_translate">Перевести</string>
+    <string name="content_show_original">Оригинал</string>
+    <string name="content_translation_failed">Не удалось перевести: %1$s</string>
+    <string name="content_translation_no_network">Нет подключения к Интернету</string>
 </resources>

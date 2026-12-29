@@ -272,6 +272,18 @@
     <string name="home_greeting_super_late_3">حالا که این‌طور شد، بیدار بمان و پچ کن</string>
     <string name="home_greeting_super_late_4">هم تو بیداری، هم سرورها</string>
     <string name="home_greeting_super_late_5">شب‌زنده‌دار و کارآمد</string>
+    <string name="home_greeting_halloween_1">پچ یا شیطنت؟</string>
+    <string name="home_greeting_halloween_2">در این APKها خبری از روح نیست، بررسی کرده‌ایم</string>
+    <string name="home_greeting_halloween_3">فصل ترس و وحشت، پچ‌های تازه</string>
+    <string name="home_greeting_halloween_4">چیزی شوم، با پچ از راه می‌رسد</string>
+    <string name="home_greeting_winter_1">تعطیلات خوش، پچ‌های تازه</string>
+    <string name="home_greeting_winter_2">بگذار برف ببارد، بگذار پچ شود</string>
+    <string name="home_greeting_winter_3">سال نو، پچ‌های نو</string>
+    <string name="home_greeting_winter_4">پچ کردن در میان برف</string>
+    <string name="home_greeting_new_year_1">سال نو مبارک!</string>
+    <string name="home_greeting_new_year_2">شمارش معکوس برای پچ‌های تازه</string>
+    <string name="home_greeting_new_year_3">سال نو، همان برنامه‌های بدون تبلیغ</string>
+    <string name="home_greeting_new_year_4">نسخه‌های قدیمی بروند، نسخه‌های جدید بیایند</string>
     <string name="home_action_reinstall_to_device">نصب دوباره (ADB)</string>
     <string name="home_drag_overlay_title">برای پچ کردن، APK(ها) را در هر جای صفحه رها کنید</string>
     <string name="home_drag_overlay_subtitle">رها کردن ۱ فایل برای آماده‌سازی &amp; بررسی · رها کردن ۲ فایل یا بیشتر برای باز کردن Batch Patcher</string>
@@ -463,6 +475,32 @@
     <string name="patching_banner_native_libs_kept">باقی‌مانده</string>
     <string name="patching_banner_native_libs_stripped">حذف‌شده</string>
     <string name="patching_error_failed_patches">پچ‌های ناموفق: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">در حال تبدیل برنامه‌تان به چیزی فوق‌العاده… 🏆</string>
+    <string name="patcher_message_2">در حال یاد دادن ترفندهای جدید به برنامه‌های قدیمی… 🎩</string>
+    <string name="patcher_message_3">در حال سرویس دیجیتال برنامه‌تان… 🔧</string>
+    <string name="patcher_message_4">در حال دم‌کردن جادوی دیجیتال… ☕</string>
+    <string name="patcher_message_5">استراحت قهوه پیشنهاد می‌شود… ☕</string>
+    <string name="patcher_message_6">بیرون را نگاه کنید؛ آنجا هوا خوب است… 🌤️</string>
+    <string name="patcher_message_7">در حال تنظیم صفر و یک‌ها… 🤖</string>
+    <string name="patcher_message_8">در حال باز کردن گره‌های اسپاگتی دیجیتال… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">در حال رفع اشکال‌های برنامهٔ پچ‌نشده… 🪲</string>
+    <string name="patcher_message_10">پچ‌های عالی ارزش انتظار را دارند… ⏳</string>
+    <string name="patcher_message_11">در حال صیقل دادن پیکسل‌ها تا بدرخشند… 💎</string>
+    <string name="patcher_message_12">لطفاً تا خاموش‌شدن تابلوی «پچ‌کردن در حال انجام است» توسط کاپیتان، سر جای خود بنشینید… 💺✈️</string>
+    <string name="patcher_message_13">در حال پختن برنامهٔ پچ‌شدهٔ شما، داغ و تازه… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">در حال مذاکرهٔ مؤدبانه با بایت‌کد… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">همهٔ سیستم‌ها عادی‌اند… مسیر پچ‌کردن پایدار است… 🚀</string>
+    <string name="patcher_message_16">در حال بیرون کشیدن توان بیشتر، مثل گرفتن آب از یک لیموی دیجیتال… 🍋</string>
+    <string name="patcher_message_17">در حال تشویق برنامه برای پذیرفتن نسخهٔ جدید و بهتر خودش… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">در حال تغییر برهم‌نهی برنامه از پچ‌نشده به پچ‌شده… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">برنامه‌تان تب دارد و تنها نسخهٔ درمانی، پچ بیشتر است… 🩺🔔</string>
+    <string name="patcher_message_20">در حال حذف مزخرفات. لطفاً منتظر بمانید… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">پچ کردن برنامه دیگر</string>
     <string name="patcher_report_title">گزارش پچ‌کردن</string>
@@ -979,6 +1017,7 @@
     <string name="settings_cache_desc_logs">فایل‌های لاگ برنامه و دامپ‌های logcat دستگاه</string>
     <string name="settings_cache_desc_app_icons">آیکون‌های APKها، دستگاه‌ها و پلی‌استور</string>
     <string name="settings_cache_desc_avatars">آواتارهای ذخیره‌شده مشارکت‌کنندگان و حامیان</string>
+    <string name="settings_cache_desc_translations">ترجمه‌های ذخیره‌شده از لیست تغییرات و توضیحات اصلاحیه</string>
     <string name="settings_cache_desc_downloaded_apks">APKهای اصلی دانلود شده توسط برنامه‌های کمک‌کننده</string>
     <string name="settings_preview_title">پیش‌نمایش زنده</string>
     <string name="settings_preview_subtitle">تغییرات فوراً اعمال می‌شوند</string>
@@ -1023,6 +1062,8 @@
     <string name="settings_language_dialog_title">زبان برنامه</string>
     <string name="settings_language_translate_title">در ترجمه Morphe کمک کنید</string>
     <string name="settings_language_search_no_results">نتیجه‌ای پیدا نشد</string>
+    <string name="settings_appearance_translation_language">ترجمه محتوا به</string>
+    <string name="settings_appearance_translation_language_automatic_description">زبان برنامه، یا زبان سیستم در صورتی که برنامه روی انگلیسی باشد</string>
     <string name="settings_section_theme">پوسته</string>
     <string name="settings_appearance_theme_mode">حالت پوسته</string>
     <string name="settings_theme_light">روشن</string>
@@ -1042,7 +1083,7 @@
     <string name="settings_accent_remove_color_description">حذف رنگ ذخیره‌شده</string>
     <string name="settings_section_app_cards">کارت‌های برنامه</string>
     <string name="settings_app_cards_color_all">رنگ هر کارت</string>
-    <string name="settings_app_cards_color_all_desc">کارت‌هایی که جداگانه سفارشی کرده‌اید، رنگ خودشان را حفظ می‌کنند</string>
+    <string name="settings_app_cards_reset_overrides">بازنشانی جایگزینی‌ها</string>
     <string name="settings_toggle_app_icons_label">دانلود آیکون‌های برنامه‌های موجود</string>
     <string name="settings_toggle_app_icons_desc">آیکون‌های Play Store را از publicmetadata.co.uk برای برنامه‌هایی که به صورت محلی یا روی دستگاه متصل یافت نمی‌شوند، دریافت می‌کند و برای ۳۰ روز ذخیره می‌کند. نام بسته برنامه را ارسال می‌کند. در صورت خاموش بودن، برنامه‌ها آیکون اولیه خود را نشان می‌دهند</string>
     <string name="settings_appearance_more_apps_card">کارت برنامه‌های بیشتر</string>
@@ -1134,12 +1175,15 @@
     <string name="settings_cache_confirm_app_icons_title">پاک‌کردن کش آیکون‌های برنامه؟</string>
     <string name="settings_cache_confirm_app_icons_message">این کار تمام آیکون‌های برنامه، از جمله مواردی که از Play Store دانلود شده‌اند را حذف می‌کند. با نمایش مجدد برنامه‌ها، آن‌ها بازمی‌گردند</string>
     <string name="settings_cache_category_downloaded_apks">APKهای دانلود شده</string>
+    <string name="settings_cache_category_translations">ترجمه‌ها</string>
     <string name="settings_cache_confirm_downloaded_apks_title">APKهای دانلود شده حذف شوند؟</string>
     <string name="settings_cache_confirm_downloaded_apks_message">این کار APKهای اصلی دانلود شده توسط برنامه‌های کمک‌کننده را حذف می‌کند. نسخه‌های اصلی نگه داشته شده و برنامه‌های پچ شده تحت تأثیر قرار نمی‌گیرند</string>
+    <string name="settings_cache_confirm_translations_title">ترجمه‌ها پاک شوند؟</string>
+    <string name="settings_cache_confirm_translations_message">این کار ترجمه‌های ذخیره‌شده‌ی تغییرات و توضیحات پچ را حذف می‌کند. در صورت نیاز مجدداً دریافت خواهند شد</string>
     <string name="settings_cache_category_cleared">%1$s پاک شد</string>
     <string name="settings_cache_category_clear_failed">پاک‌سازی %1$s ناموفق بود</string>
     <string name="settings_cache_confirm_title">پاک‌کردن کش؟</string>
-    <string name="settings_cache_confirm_message">این کار پچ‌های دانلود شده، APKهای دانلود شده، لاگ‌ها، فایل‌های موقت، آیکون‌های برنامه و آواتارها را حذف می‌کند. پچ‌ها، آیکون‌ها و آواتارها در صورت نیاز دوباره دانلود می‌شوند</string>
+    <string name="settings_cache_confirm_message">این کار پچ‌های دانلود شده، APKهای دانلود شده، لاگ‌ها، فایل‌های موقت، آیکون‌های برنامه، آواتارها و ترجمه‌ها را حذف می‌کند. پچ‌ها، آیکون‌ها، آواتارها و ترجمه‌ها در صورت نیاز دوباره دانلود می‌شوند</string>
     <string name="settings_storage_open_app_data_button">باز کردن داده‌های برنامه</string>
     <string name="settings_storage_open_logs_button">باز کردن گزارش‌ها</string>
     <string name="settings_section_about">درباره</string>
@@ -1553,4 +1597,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">دانلود شده توسط</string>
     <string name="download_helper_other_version">درخواست شده %1$s · این نسخه نیز پشتیبانی می‌شود</string>
+    <!-- Content translation -->
+    <string name="automatic">خودکار</string>
+    <string name="content_translate">ترجمه</string>
+    <string name="content_show_original">اصلی</string>
+    <string name="content_translation_failed">ترجمه ناموفق بود: %1$s</string>
+    <string name="content_translation_no_network">اتصال اینترنت وجود ندارد</string>
 </resources>

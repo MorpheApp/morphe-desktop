@@ -463,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">Säilytetty</string>
     <string name="patching_banner_native_libs_stripped">Poistettu</string>
     <string name="patching_error_failed_patches">Epäonnistuneet paikkaukset: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Muutetaan sovelluksesi joksikin upeaksi… 🏆</string>
+    <string name="patcher_message_2">Opetetaan vanhoille sovelluksille uusia temppuja… 🎩</string>
+    <string name="patcher_message_3">Viritetään sovellustasi digitaalisesti… 🔧</string>
+    <string name="patcher_message_4">Keitetään digitaalista taikaa… ☕</string>
+    <string name="patcher_message_5">Kahvitauko suositeltu… ☕</string>
+    <string name="patcher_message_6">Katso ulos, siellä on hieno sää… 🌤️</string>
+    <string name="patcher_message_7">Säädetään ykkösiä ja nollia… 🤖</string>
+    <string name="patcher_message_8">Selvitetään digitaalista spagettia… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Korjataan virheitä muokkaamattomasta sovelluksesta… 🪲</string>
+    <string name="patcher_message_10">Hienot lisäosat ovat odotuksen arvoisia… ⏳</string>
+    <string name="patcher_message_11">Kiillotetaan pikseleitä, kunnes ne kiiltävät… 💎</string>
+    <string name="patcher_message_12">Pysy paikallasi, kunnes kapteeni sammuttaa "Muokkaus käynnissä" -valon... 💺✈️</string>
+    <string name="patcher_message_13">Valmistellaan muokattua sovellustasi, kuumana ja tuoreena… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Neuvotellaan kohteliaasti tavukoodin kanssa… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Kaikki järjestelmät toimivat… muokkausrata on vakaa… 🚀</string>
+    <string name="patcher_message_16">Puristetaan lisätehoja irti, kuin mehua digitaalisesta sitruunasta… 🍋</string>
+    <string name="patcher_message_17">Rohkaistaan sovellusta hyväksymään uusi, parempi itsensä… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Muutetaan sovelluksen superpositio muokkaamattomasta muokatuksi… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Sovelluksellasi on kuumetta, ja ainoa lääke on lisää lisäosia… 🩺🔔</string>
+    <string name="patcher_message_20">Poistetaan höpötyksiä. Odota hetki… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Paikkaa toinen</string>
     <string name="patcher_report_title">Muokkausraportti</string>
@@ -979,6 +1005,7 @@
     <string name="settings_cache_desc_logs">Sovelluslokitiedostot ja laitteen logcat-dumppaukset</string>
     <string name="settings_cache_desc_app_icons">Kuvakkeita APK-tiedostoista, laitteista ja Play Kaupasta</string>
     <string name="settings_cache_desc_avatars">Välimuistissa olevat avustajien ja tukijoiden avatarit</string>
+    <string name="settings_cache_desc_translations">Muutoslokien ja päivityskuvausten välimuistissa olevat käännökset</string>
     <string name="settings_cache_desc_downloaded_apks">Avustajasovellusten lataamat alkuperäiset APK-tiedostot</string>
     <string name="settings_preview_title">Live-esikatselu</string>
     <string name="settings_preview_subtitle">Muutokset tulevat voimaan välittömästi</string>
@@ -1023,6 +1050,8 @@
     <string name="settings_language_dialog_title">Sovelluksen kieli</string>
     <string name="settings_language_translate_title">Auta kääntämään Morphe</string>
     <string name="settings_language_search_no_results">Tuloksia ei löytynyt</string>
+    <string name="settings_appearance_translation_language">Käännä sisältö kielelle</string>
+    <string name="settings_appearance_translation_language_automatic_description">Sovelluksen kieli tai järjestelmän kieli, kun sovellus on englanniksi</string>
     <string name="settings_section_theme">Teema</string>
     <string name="settings_appearance_theme_mode">Teeman tila</string>
     <string name="settings_theme_light">Vaalea</string>
@@ -1042,7 +1071,7 @@
     <string name="settings_accent_remove_color_description">Poista tallennettu väri</string>
     <string name="settings_section_app_cards">Sovelluskortit</string>
     <string name="settings_app_cards_color_all">Väri jokaiselle kortille</string>
-    <string name="settings_app_cards_color_all_desc">Kortit, jotka olet muokannut yksilöllisesti, säilyttävät oman värinsä</string>
+    <string name="settings_app_cards_reset_overrides">Nollaa ohitusasetukset</string>
     <string name="settings_toggle_app_icons_label">Lataa puuttuvat sovelluskuvakkeet</string>
     <string name="settings_toggle_app_icons_desc">Hakee Play Store -kuvakkeet sivustolta publicmetadata.co.uk sovelluksille, joita ei löydy paikallisesti tai yhdistetyltä laitteelta; välimuistissa 30 päivää. Lähettää sovelluksen pakettinimen. Kun tämä on pois päältä, sovellukset näyttävät alkuperäiset kuvakkeensa</string>
     <string name="settings_appearance_more_apps_card">Lisää sovelluksia -kortti</string>
@@ -1134,12 +1163,15 @@
     <string name="settings_cache_confirm_app_icons_title">Tyhjennetäänkö sovelluskuvakkeiden välimuisti?</string>
     <string name="settings_cache_confirm_app_icons_message">Tämä poistaa kaikki sovelluskuvakkeet, mukaan lukien Play Kaupasta ladatut. Ne palautuvat, kun sovellukset näytetään uudelleen</string>
     <string name="settings_cache_category_downloaded_apks">Ladatut APK-tiedostot</string>
+    <string name="settings_cache_category_translations">Käännökset</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Poistetaanko ladatut APK-tiedostot?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Tämä poistaa avustajasovellusten lataamat alkuperäiset APK-tiedostot. Säästetyt alkuperäiset tiedostot ja muokatut sovellukset eivät vaikuta</string>
+    <string name="settings_cache_confirm_translations_title">Tyhjennä käännökset?</string>
+    <string name="settings_cache_confirm_translations_message">Tämä poistaa välimuistissa olevat muutoslokien ja päivityskuvausten käännökset. Ne haetaan uudelleen tarvittaessa</string>
     <string name="settings_cache_category_cleared">%1$s tyhjennetty</string>
     <string name="settings_cache_category_clear_failed">%1$s tyhjentäminen epäonnistui</string>
     <string name="settings_cache_confirm_title">Tyhjennä välimuisti?</string>
-    <string name="settings_cache_confirm_message">Tämä poistaa ladatut päivitykset, ladatut APK-tiedostot, lokit, väliaikaistiedostot, sovelluskuvakkeet ja avatarit. Päivitykset, kuvakkeet ja avatarit ladataan uudelleen tarvittaessa</string>
+    <string name="settings_cache_confirm_message">Tämä poistaa ladatut päivitykset, ladatut APK-tiedostot, lokit, väliaikaistiedostot, sovelluskuvakkeet, avatarit ja käännökset. Päivitykset, kuvakkeet, avatarit ja käännökset ladataan uudelleen tarvittaessa</string>
     <string name="settings_storage_open_app_data_button">Avaa sovelluksen tiedot</string>
     <string name="settings_storage_open_logs_button">Avaa lokit</string>
     <string name="settings_section_about">Tietoja</string>
@@ -1553,4 +1585,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Ladannut</string>
     <string name="download_helper_other_version">Pyydetty %1$s · myös tämä versio on tuettu</string>
+    <!-- Content translation -->
+    <string name="automatic">Automaattinen</string>
+    <string name="content_translate">Käännä</string>
+    <string name="content_show_original">Alkuperäinen</string>
+    <string name="content_translation_failed">Käännöksen luominen epäonnistui: %1$s</string>
+    <string name="content_translation_no_network">Ei internetyhteyttä</string>
 </resources>

@@ -272,6 +272,18 @@
     <string name="home_greeting_super_late_3">이 정도면 그냥 안 자고 패치하는 게 낫겠네요</string>
     <string name="home_greeting_super_late_4">당신과 서버, 둘 다 깨어있네요</string>
     <string name="home_greeting_super_late_5">야행성이면서 생산적이네요</string>
+    <string name="home_greeting_halloween_1">트릭일까요, 패치일까요?</string>
+    <string name="home_greeting_halloween_2">이 APK에는 유령이 없어요. 저희가 꼼꼼히 확인했어요</string>
+    <string name="home_greeting_halloween_3">오싹한 할로윈 시즌, 새로운 패치가 찾아왔습니다</string>
+    <string name="home_greeting_halloween_4">무시무시한 무언가가 패치되어 찾아옵니다</string>
+    <string name="home_greeting_winter_1">즐거운 연말연시, 새로운 패치와 함께하세요</string>
+    <string name="home_greeting_winter_2">눈이 내리고, 패치가 찾아옵니다</string>
+    <string name="home_greeting_winter_3">새해에는 새로운 패치와 함께하세요</string>
+    <string name="home_greeting_winter_4">눈길을 헤치며 패치가 찾아옵니다</string>
+    <string name="home_greeting_new_year_1">새해 복 많이 받으세요!</string>
+    <string name="home_greeting_new_year_2">새로운 패치를 손꼽아 기다려 주세요</string>
+    <string name="home_greeting_new_year_3">새해에도 변함없이 광고 없는 앱을 만나보세요</string>
+    <string name="home_greeting_new_year_4">이전 버전은 보내고, 새로운 버전을 맞이하세요</string>
     <string name="home_action_reinstall_to_device">다시 설치 (ADB)</string>
     <string name="home_drag_overlay_title">패치하려면 어디든 APK(들)을 끌어다 놓으세요</string>
     <string name="home_drag_overlay_subtitle">파일 1개를 끌어다 놓아 준비 및 검사 · 파일 2개 이상을 끌어다 놓아 일괄 패처 열기</string>
@@ -464,6 +476,32 @@
     <string name="patching_banner_native_libs_kept">유지됨</string>
     <string name="patching_banner_native_libs_stripped">제거됨</string>
     <string name="patching_error_failed_patches">실패한 패치: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">앱을 멋지게 변환 중… 🏆</string>
+    <string name="patcher_message_2">오래된 앱에 새 기능 가르치는 중… 🎩</string>
+    <string name="patcher_message_3">앱에 디지털 튜닝 중… 🔧</string>
+    <string name="patcher_message_4">디지털 마법을 부리는 중… ☕</string>
+    <string name="patcher_message_5">커피 타임 추천… ☕</string>
+    <string name="patcher_message_6">밖을 보세요, 날씨가 좋아요… 🌤️</string>
+    <string name="patcher_message_7">1과 0을 조정 중… 🤖</string>
+    <string name="patcher_message_8">스파게티 코드를 푸는 중… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">패치되지 않은 앱의 버그 수정 중… 🪲</string>
+    <string name="patcher_message_10">훌륭한 패치는 기다릴 가치가 있습니다… ⏳</string>
+    <string name="patcher_message_11">픽셀이 반짝일 때까지 연마 중… 💎</string>
+    <string name="patcher_message_12">기장님이 "패치를 진행하는 중" 표시등을 끌 때까지 자리에서 대기해 주세요… 💺✈️</string>
+    <string name="patcher_message_13">패치된 앱을 뜨겁고 신선하게 요리 중… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">바이트코드와 정중하게 협상 중… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">모든 시스템 정상… 패치 궤도 안정… 🚀</string>
+    <string name="patcher_message_16">디지털 레몬에서 즙을 짜내듯 추가 전력을 짜내고 있습니다… 🍋</string>
+    <string name="patcher_message_17">앱이 새롭고 더 나은 자신을 받아들이도록 격려하고 있습니다… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">앱의 중첩 상태를 패치되지 않음에서 패치됨으로 변경 중… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">앱에서 열이 좀 나네요, 유일한 처방은 더 많은 패치뿐입니다… 🩺🔔</string>
+    <string name="patcher_message_20">잡소리를 삭제 중, 잠시만 기다려 주세요… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">다른 앱 패치</string>
     <string name="patcher_report_title">패치 보고서</string>
@@ -980,6 +1018,7 @@
     <string name="settings_cache_desc_logs">앱 로그 파일 및 장치 logcat 덤프</string>
     <string name="settings_cache_desc_app_icons">APK, 장치 및 Play 스토어의 아이콘</string>
     <string name="settings_cache_desc_avatars">캐시된 기여자 및 후원자 아바타</string>
+    <string name="settings_cache_desc_translations">변경 로그 및 패치 설명의 캐시된 번역</string>
     <string name="settings_cache_desc_downloaded_apks">헬퍼 앱이 다운로드한 원본 APK들</string>
     <string name="settings_preview_title">실시간 미리보기</string>
     <string name="settings_preview_subtitle">변경 사항이 즉시 적용됩니다</string>
@@ -1024,6 +1063,8 @@
     <string name="settings_language_dialog_title">앱 언어</string>
     <string name="settings_language_translate_title">Morphe 번역 도움주기</string>
     <string name="settings_language_search_no_results">검색 결과가 없습니다</string>
+    <string name="settings_appearance_translation_language">콘텐츠 번역 대상 언어</string>
+    <string name="settings_appearance_translation_language_automatic_description">앱 언어, 또는 앱이 영어로 설정된 경우 시스템 언어</string>
     <string name="settings_section_theme">테마</string>
     <string name="settings_appearance_theme_mode">테마 모드</string>
     <string name="settings_theme_light">라이트</string>
@@ -1043,7 +1084,7 @@
     <string name="settings_accent_remove_color_description">저장된 색상 제거</string>
     <string name="settings_section_app_cards">앱 카드</string>
     <string name="settings_app_cards_color_all">모든 카드의 색상</string>
-    <string name="settings_app_cards_color_all_desc">개별적으로 사용자 지정한 카드는 고유한 색상을 유지합니다</string>
+    <string name="settings_app_cards_reset_overrides">재정의 초기화</string>
     <string name="settings_toggle_app_icons_label">누락된 앱 아이콘 다운로드</string>
     <string name="settings_toggle_app_icons_desc">로컬 또는 연결된 기기에서 찾을 수 없는 앱의 경우 publicmetadata.co.uk에서 Play 스토어 아이콘을 가져오며, 30일 동안 캐시됩니다. 앱 패키지 이름을 전송합니다. 이 설정을 끄면 앱의 기본 아이콘이 표시됩니다</string>
     <string name="settings_appearance_more_apps_card">앱 카드 더보기</string>
@@ -1063,6 +1104,8 @@
     <string name="settings_background_particles">입자</string>
     <string name="settings_background_lava">라바 램프</string>
     <string name="settings_background_matrix">매트릭스</string>
+    <string name="settings_background_halloween">할로윈</string>
+    <string name="settings_background_fireworks">불꽃놀이</string>
     <string name="settings_background_random">무작위</string>
     <string name="settings_background_random_active">현재 재생 중: %1$s</string>
     <string name="settings_background_random_interval_title">배경 변경</string>
@@ -1074,6 +1117,9 @@
     <string name="settings_background_random_interval_desc_3days">현지 달력 기준 3일마다 변경됩니다</string>
     <string name="settings_toggle_parallax_label">패럴랙스 효과</string>
     <string name="settings_toggle_parallax_desc">마우스 움직임에 따라 배경이 이동합니다</string>
+    <string name="settings_appearance_seasonal_themes">시즌 테마</string>
+    <string name="settings_appearance_seasonal_themes_description">기념일 및 연휴 기간에 특별한 배경과 인사말을 표시합니다</string>
+    <string name="settings_appearance_seasonal_background_notice">시즌 테마가 활성화되어 있는 동안 %1$s 배경이 %2$s까지 표시됩니다</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">전문가 모드</string>
     <string name="settings_toggle_expert_mode_desc">패치 선택 및 구성에 대한 전체 제어</string>
@@ -1135,12 +1181,15 @@
     <string name="settings_cache_confirm_app_icons_title">앱 아이콘 캐시를 지우시겠습니까?</string>
     <string name="settings_cache_confirm_app_icons_message">Play 스토어에서 다운로드한 아이콘을 포함하여 모든 앱 아이콘이 삭제됩니다. 앱이 다시 표시될 때 자동으로 복구됩니다</string>
     <string name="settings_cache_category_downloaded_apks">다운로드된 APK</string>
+    <string name="settings_cache_category_translations">번역에 도움주기</string>
     <string name="settings_cache_confirm_downloaded_apks_title">다운로드된 APK를 삭제하시겠습니까?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">헬퍼 앱이 다운로드한 원본 APK들이 삭제됩니다. 보관된 원본 및 패치된 앱은 영향을 받지 않습니다</string>
+    <string name="settings_cache_confirm_translations_title">번역 내용을 삭제하시겠습니까?</string>
+    <string name="settings_cache_confirm_translations_message">캐시된 변경 로그 및 패치 설명 번역이 삭제됩니다. 필요할 때 다시 가져옵니다</string>
     <string name="settings_cache_category_cleared">%1$s 삭제됨</string>
     <string name="settings_cache_category_clear_failed">%1$s를 삭제하지 못하였습니다.</string>
     <string name="settings_cache_confirm_title">캐시를 지우시겠습니까?</string>
-    <string name="settings_cache_confirm_message">다운로드한 패치, 다운로드한 APK, 로그, 임시 파일, 앱 아이콘 및 아바타가 삭제됩니다. 패치, 아이콘 및 아바타는 필요할 때 다시 다운로드됩니다</string>
+    <string name="settings_cache_confirm_message">다운로드한 패치, 다운로드한 APK, 로그, 임시 파일, 앱 아이콘, 아바타 및 번역이 삭제됩니다. 패치, 아이콘, 아바타 및 번역은 필요할 때 다시 다운로드됩니다</string>
     <string name="settings_storage_open_app_data_button">앱 데이터 열기</string>
     <string name="settings_storage_open_logs_button">로그 열기</string>
     <string name="settings_section_about">정보</string>
@@ -1554,4 +1603,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">다운로드한 사용자</string>
     <string name="download_helper_other_version">%1$s 요청됨 · 이 버전도 지원됩니다</string>
+    <!-- Content translation -->
+    <string name="automatic">자동</string>
+    <string name="content_translate">번역</string>
+    <string name="content_show_original">원본</string>
+    <string name="content_translation_failed">번역할 수 없습니다: %1$s</string>
+    <string name="content_translation_no_network">인터넷 연결이 되지 않음</string>
 </resources>

@@ -272,6 +272,18 @@
     <string name="home_greeting_super_late_3">Vid det här laget, håll dig bara vaken och modifiera</string>
     <string name="home_greeting_super_late_4">Du och servrarna – båda är vakna</string>
     <string name="home_greeting_super_late_5">Nattaktiv och produktiv</string>
+    <string name="home_greeting_halloween_1">Bus eller tillägg?</string>
+    <string name="home_greeting_halloween_2">Inga spöken i de här APK-filerna, vi har kollat</string>
+    <string name="home_greeting_halloween_3">Läskig säsong, färska tillägg</string>
+    <string name="home_greeting_halloween_4">Något ont hitåt modifierar</string>
+    <string name="home_greeting_winter_1">Trevlig helg, färska tillägg</string>
+    <string name="home_greeting_winter_2">Låt det snöa, låt det modifiera</string>
+    <string name="home_greeting_winter_3">Nytt år, nya tillägg</string>
+    <string name="home_greeting_winter_4">Modifierar genom snön</string>
+    <string name="home_greeting_new_year_1">Gott nytt år!</string>
+    <string name="home_greeting_new_year_2">Nedräkning till färska tillägg</string>
+    <string name="home_greeting_new_year_3">Nytt år, samma annonsfria appar</string>
+    <string name="home_greeting_new_year_4">Ut med de gamla versionerna, in med de nya</string>
     <string name="home_action_reinstall_to_device">Installera om (ADB)</string>
     <string name="home_drag_overlay_title">Släpp APK(er) var som helst för att patcha</string>
     <string name="home_drag_overlay_subtitle">Släpp 1 fil för att förbereda &amp; granska · Släpp 2+ filer för att öppna Batch Patcher</string>
@@ -463,6 +475,32 @@
     <string name="patching_banner_native_libs_kept">Behållna</string>
     <string name="patching_banner_native_libs_stripped">Strippade</string>
     <string name="patching_error_failed_patches">Misslyckade patchar: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Omvandlar appen till något fantastiskt … 🏆</string>
+    <string name="patcher_message_2">Lär gamla appar att sitta … 🎩</string>
+    <string name="patcher_message_3">Trimmar appen digitalt … 🔧</string>
+    <string name="patcher_message_4">Brygger digital magi … ☕</string>
+    <string name="patcher_message_5">Kaffepaus rekommenderas … ☕</string>
+    <string name="patcher_message_6">Titta ut, det är fint där ute … 🌤️</string>
+    <string name="patcher_message_7">Justerar ettor och nollor … 🤖</string>
+    <string name="patcher_message_8">Reder ut digital spaghetti … 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Åtgärdar fel i den omodifierade appen … 🪲</string>
+    <string name="patcher_message_10">Bra tillägg är värda att vänta på … ⏳</string>
+    <string name="patcher_message_11">Polerar pixlarna tills de glänser … 💎</string>
+    <string name="patcher_message_12">Vänligen sitt kvar tills kaptenen har släckt skylten "Modifiering pågår" … 💺✈️</string>
+    <string name="patcher_message_13">Tillreder den modifierade appen, varm och färsk … 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Förhandlar artigt med bytekoden … 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Alla system är på … modifieringsbanan är stabil … 🚀</string>
+    <string name="patcher_message_16">Pressar ut extra kraft, som saft ur en digital citron … 🍋</string>
+    <string name="patcher_message_17">Uppmuntrar appen att acceptera sitt nya, bättre jag … 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Ändrar appens superposition från omodifierad till modifierad … 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Appen är sjuk, och det enda botemedlet är fler tillägg … 🩺🔔</string>
+    <string name="patcher_message_20">Tar bort nonsens. Vänta … 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Patcha en annan</string>
     <string name="patcher_report_title">Modifieringsrapport</string>
@@ -979,6 +1017,7 @@
     <string name="settings_cache_desc_logs">Apploggar och enhetens logcat-dumpar</string>
     <string name="settings_cache_desc_app_icons">Ikoner från APK:er, enheter och Play Store</string>
     <string name="settings_cache_desc_avatars">Cachade avatarer för bidragsgivare och supportrar</string>
+    <string name="settings_cache_desc_translations">Cachade översättningar av ändringsloggar och beskrivningar av patchar</string>
     <string name="settings_cache_desc_downloaded_apks">Originala APK:er nedladdade av hjälpmedelsappar</string>
     <string name="settings_preview_title">Live-förhandstitt</string>
     <string name="settings_preview_subtitle">Ändringar tillämpas direkt</string>
@@ -1023,6 +1062,8 @@
     <string name="settings_language_dialog_title">Appspråk</string>
     <string name="settings_language_translate_title">Hjälp till att översätta Morphe</string>
     <string name="settings_language_search_no_results">Inga resultat hittades</string>
+    <string name="settings_appearance_translation_language">Översätt innehåll till</string>
+    <string name="settings_appearance_translation_language_automatic_description">Appspråk, eller systemspråket när appen är på engelska</string>
     <string name="settings_section_theme">Tema</string>
     <string name="settings_appearance_theme_mode">Temaläge</string>
     <string name="settings_theme_light">Ljust</string>
@@ -1042,7 +1083,7 @@
     <string name="settings_accent_remove_color_description">Ta bort sparad färg</string>
     <string name="settings_section_app_cards">Appkort</string>
     <string name="settings_app_cards_color_all">Färg för alla kort</string>
-    <string name="settings_app_cards_color_all_desc">Kort som du har anpassat individuellt behåller sin egen färg</string>
+    <string name="settings_app_cards_reset_overrides">Återställ åsidosättningar</string>
     <string name="settings_toggle_app_icons_label">Ladda ner saknade appikoner</string>
     <string name="settings_toggle_app_icons_desc">Hämtar Play Store-ikoner från publicmetadata.co.uk för appar som inte hittas lokalt eller på en ansluten enhet, cachas i 30 dagar. Skickar appens paketnamn. När den är avstängd visas apparnas initialer</string>
     <string name="settings_appearance_more_apps_card">Kort för fler appar</string>
@@ -1073,6 +1114,7 @@
     <string name="settings_background_random_interval_desc_3days">Ändras var tredje lokal kalenderdag</string>
     <string name="settings_toggle_parallax_label">Parallaxeffekt</string>
     <string name="settings_toggle_parallax_desc">Bakgrunden förskjuts med musen</string>
+    <string name="settings_appearance_seasonal_background_notice">Bakgrunden %1$s är aktiverad fram till %2$s medan säsongsteman är aktiverade</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Expertläge</string>
     <string name="settings_toggle_expert_mode_desc">Full kontroll över val av patchar och konfiguration</string>
@@ -1134,12 +1176,15 @@
     <string name="settings_cache_confirm_app_icons_title">Rensa cache för appikoner?</string>
     <string name="settings_cache_confirm_app_icons_message">Detta tar bort alla appikoner, inklusive de som laddats ner från Play Store. De återkommer när apparna visas igen</string>
     <string name="settings_cache_category_downloaded_apks">Nedladdade APK-filer</string>
+    <string name="settings_cache_category_translations">Översättningar</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Radera nedladdade APK-filer?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Detta tar bort original-APK:er nedladdade av hjälpmedelsappar. Sparade original och patchade appar påverkas inte</string>
+    <string name="settings_cache_confirm_translations_title">Rensa översättningar?</string>
+    <string name="settings_cache_confirm_translations_message">Detta tar bort cachade översättningar av ändringsloggar och patchbeskrivningar. De hämtas igen vid behov</string>
     <string name="settings_cache_category_cleared">%1$s rensade</string>
     <string name="settings_cache_category_clear_failed">Det gick inte att rensa %1$s</string>
     <string name="settings_cache_confirm_title">Rensa cache?</string>
-    <string name="settings_cache_confirm_message">Detta tar bort nedladdade patchar, nedladdade APK:er, loggar, tillfälliga filer, appikoner och avatarer. Patchar, ikoner och avatarer laddas ner igen vid behov</string>
+    <string name="settings_cache_confirm_message">Detta tar bort nedladdade patchar, nedladdade APK-filer, loggar, tillfälliga filer, appikoner, avatarer och översättningar. Patchar, ikoner, avatarer och översättningar laddas ner igen vid behov</string>
     <string name="settings_storage_open_app_data_button">Öppna appdata</string>
     <string name="settings_storage_open_logs_button">Öppna loggar</string>
     <string name="settings_section_about">Om</string>
@@ -1553,4 +1598,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Nedladdad av</string>
     <string name="download_helper_other_version">Begärd %1$s · den här versionen stöds också</string>
+    <!-- Content translation -->
+    <string name="automatic">Automatiskt</string>
+    <string name="content_translate">Översätt</string>
+    <string name="content_show_original">Original</string>
+    <string name="content_translation_failed">Misslyckades med att översätta: %1$s</string>
+    <string name="content_translation_no_network">Ingen internetanslutning</string>
 </resources>

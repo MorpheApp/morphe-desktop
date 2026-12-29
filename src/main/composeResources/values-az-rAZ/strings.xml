@@ -272,6 +272,18 @@
     <string name="home_greeting_super_late_3">Artıq bu yerdə, oyaq qal və yamaqla</string>
     <string name="home_greeting_super_late_4">Sən və serverlər, ikiniz də oyaqsınız</string>
     <string name="home_greeting_super_late_5">Gecəcil və səmərəli</string>
+    <string name="home_greeting_halloween_1">Hiylə yaxud yamaq?</string>
+    <string name="home_greeting_halloween_2">Bu APK-larda heç bir cin yoxdur, yoxladıq</string>
+    <string name="home_greeting_halloween_3">Sehrli mövsüm, yeni yamaqlar</string>
+    <string name="home_greeting_halloween_4">Buralara dəhşətli yamaqlar gəlir</string>
+    <string name="home_greeting_winter_1">Bayramınız mübarək, təzə yamaqlar</string>
+    <string name="home_greeting_winter_2">Qar yağsın, yamaqlansın</string>
+    <string name="home_greeting_winter_3">Yeni il, yeni yamaqlar</string>
+    <string name="home_greeting_winter_4">Qarların arasından yamaqlayaraq</string>
+    <string name="home_greeting_new_year_1">Yeni İliniz Mübarək!</string>
+    <string name="home_greeting_new_year_2">Təzə yamaqlar üçün geri sayım</string>
+    <string name="home_greeting_new_year_3">Yeni il, eyni reklamsız tətbiqlər</string>
+    <string name="home_greeting_new_year_4">Köhnə versiyalara əlvida, yenilərə salam</string>
     <string name="home_action_reinstall_to_device">Təkrar quraşdır (ADB)</string>
     <string name="home_drag_overlay_title">Yamamaq üçün APK(lar)ı istənilən yerə buraxın</string>
     <string name="home_drag_overlay_subtitle">Hazırlamaq &amp; yoxlamaq üçün 1 fayl buraxın · Toplu Yamamaq bölməsini açmaq üçün 2+ fayl buraxın</string>
@@ -464,6 +476,32 @@
     <string name="patching_banner_native_libs_kept">Saxlanılanlar</string>
     <string name="patching_banner_native_libs_stripped">Təmizlənənlər</string>
     <string name="patching_error_failed_patches">Xətaya uğrayan yamaqlar: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Tətbiqiniz mükəmməl bir şeyə döndərilir... 🏆</string>
+    <string name="patcher_message_2">Köhnə tətbiqlərə yeni fokuslar öyrədirik… 🎩</string>
+    <string name="patcher_message_3">Tətbiqinizə rəqəmsal qurulma imkanı veririk... 🔧</string>
+    <string name="patcher_message_4">Rəqəmsal sehr düzəldilir… ☕ </string>
+    <string name="patcher_message_5">Qəhvə fasiləsi tövsiyə olunur... ☕ </string>
+    <string name="patcher_message_6">Bayıra bax, orada hava çox gözəldir… 🌤️</string>
+    <string name="patcher_message_7">1 və 0-ların sazlanması… 🤖 </string>
+    <string name="patcher_message_8">Rəqəmsal makaron açılır... 🍝 </string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Yamaqlanmayan tətbiqdəki səhvləri bərpa edir...  🪲</string>
+    <string name="patcher_message_10">Əla yamaqlar, gözləməyə dəyər... ⏳ </string>
+    <string name="patcher_message_11">Piksellər parıldayana qədər cilalanır... 💎 </string>
+    <string name="patcher_message_12">Kapitan "Yamaqlama irəliləyişdədir" işarəsini söndürənə qədər yerinizdə qalın... 💺✈️ </string>
+    <string name="patcher_message_13">Yamaqlanan tətbiqinizi hazırlayırıq, isti və təzə... 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Bayt-kodla nəzakətlə şərtlər müzakirə olunur... 🤝 </string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Bütün sistemlər nominaldır... yamaqlanma işi cizgisi sabitdir... 🚀 </string>
+    <string name="patcher_message_16">Rəqəmsal limondan çıxan şirə kimi əlavə gücü sıxır... 🍋 </string>
+    <string name="patcher_message_17">Tətbiqi yeni, daha yaxşı özünü təqdir etməyə həvəsləndirir... 🌱 </string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Tətbiqin üstün mövqeyin yamaqlanmayandan yamaqlanana dəyişdirir... 📦⚛️ </string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Tətbiqinizin hərarəti var və yeganə resept daha çox yamaqdır... 🩺🔔 </string>
+    <string name="patcher_message_20">Lazımsız olanı silirəm. Zəhmət olmasa, gözləyin... 🗑️ </string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Başqasını yamaqla</string>
     <string name="patcher_report_title">Yamaqlama hesabatı</string>
@@ -621,7 +659,7 @@
     <string name="icon_studio_toggle_underline">Altıxətli</string>
     <string name="icon_studio_toggle_strike">Üstüxətli</string>
     <string name="icon_studio_adjust_spacing">Məsafə</string>
-    <string name="icon_studio_default_font">Defolt şrift</string>
+    <string name="icon_studio_default_font">İlkin şrift</string>
     <string name="icon_studio_add_file_button">Fayl əlavə et</string>
     <string name="icon_studio_background_label">Arxa plan</string>
     <string name="icon_studio_background_solid">Bütöv rəng</string>
@@ -980,6 +1018,7 @@
     <string name="settings_cache_desc_logs">Tətbiq loq faylları və cihazın logcat dump-ları</string>
     <string name="settings_cache_desc_app_icons">APK-lar, cihazlar və Play Store-dan olan ikonlar</string>
     <string name="settings_cache_desc_avatars">Keşlənmiş töhfəçilər və dəstəkləyici avatarları</string>
+    <string name="settings_cache_desc_translations">Dəyişikliklər siyahısının və yamaq təsvirlərinin keşlənmiş tərcümələri</string>
     <string name="settings_cache_desc_downloaded_apks">Köməkçi tətbiqlər tərəfindən yüklənmiş orijinal APK-lar</string>
     <string name="settings_preview_title">Canlı önizləmə</string>
     <string name="settings_preview_subtitle">Dəyişikliklər dərhal tətbiq olunur</string>
@@ -1024,6 +1063,8 @@
     <string name="settings_language_dialog_title">Tətbiq dili</string>
     <string name="settings_language_translate_title">Morphe-ni tərcümə etməyə kömək edin</string>
     <string name="settings_language_search_no_results">Nəticə tapılmadı</string>
+    <string name="settings_appearance_translation_language">Məzmunu bu dilə tərcümə et</string>
+    <string name="settings_appearance_translation_language_automatic_description">Tətbiq dili və ya tətbiq ingilis dilində olduqda sistem dili</string>
     <string name="settings_section_theme">Mövzu</string>
     <string name="settings_appearance_theme_mode">Kolorit rejimi</string>
     <string name="settings_theme_light">İşıqlı</string>
@@ -1043,7 +1084,7 @@
     <string name="settings_accent_remove_color_description">Saxlanılmış rəngi sil</string>
     <string name="settings_section_app_cards">Tətbiq kartları</string>
     <string name="settings_app_cards_color_all">Hər bir kart üçün rəng</string>
-    <string name="settings_app_cards_color_all_desc">Fərdi olaraq özəlləşdirdiyiniz kartlar öz rənglərini saxlayır</string>
+    <string name="settings_app_cards_reset_overrides">Dəyişiklikləri sıfırla</string>
     <string name="settings_toggle_app_icons_label">Çatışmayan tətbiq ikonlarını yüklə</string>
     <string name="settings_toggle_app_icons_desc">Yerli olaraq və ya qoşulmuş cihazda tapılmayan tətbiqlər üçün publicmetadata.co.uk saytından Play Store ikonlarını əldə edir və onları 30 gün ərzində keşləyir. Tətbiqin paket adını göndərir. Söndürüldükdə, tətbiqlər öz ilkin ikonlarını göstərir</string>
     <string name="settings_appearance_more_apps_card">Daha çox tətbiq kartı</string>
@@ -1063,6 +1104,8 @@
     <string name="settings_background_particles">Zərrəciklər</string>
     <string name="settings_background_lava">Lava çırağı</string>
     <string name="settings_background_matrix">Matris</string>
+    <string name="settings_background_halloween">Cadugərlər bayramı</string>
+    <string name="settings_background_fireworks">Fişənglər</string>
     <string name="settings_background_random">Təsadüfi</string>
     <string name="settings_background_random_active">Hazırda oxunur: %1$s</string>
     <string name="settings_background_random_interval_title">Fonu dəyişdir</string>
@@ -1074,6 +1117,9 @@
     <string name="settings_background_random_interval_desc_3days">Hər üç yerli təqvim günündən bir dəyişir</string>
     <string name="settings_toggle_parallax_label">Paralaks effekti</string>
     <string name="settings_toggle_parallax_desc">Arxa fon siçanla birlikdə sürüşür</string>
+    <string name="settings_appearance_seasonal_themes">Mövsümi mövzular</string>
+    <string name="settings_appearance_seasonal_themes_description">Bayramlar zamanı şənlik fonları və təbrikləri</string>
+    <string name="settings_appearance_seasonal_background_notice">Mövsümi mövzular aktiv olduğu halda %1$s fonu %2$s-ə qədər aktivdir</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Ekspert rejimi</string>
     <string name="settings_toggle_expert_mode_desc">Yamaq seçimi və konfiqurasiyası üzərində tam nəzarət</string>
@@ -1135,12 +1181,15 @@
     <string name="settings_cache_confirm_app_icons_title">Tətbiq simvolu keşini təmizləsin?</string>
     <string name="settings_cache_confirm_app_icons_message">Bu, Play Store-dan yüklənilənlər də daxil olmaqla bütün tətbiq ikonlarını silir. Tətbiqlər yenidən göstərildikdə onlar geri qayıdır</string>
     <string name="settings_cache_category_downloaded_apks">Yüklənilmiş APK-lar</string>
+    <string name="settings_cache_category_translations">Tərcümələr</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Yüklənilmiş APK-lar silinsin?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Bu, köməkçi tətbiqlər tərəfindən yüklənmiş orijinal APK-ları siləcək. Saxlanılan orijinallar və yamalanmış tətbiqlərə təsir etmir</string>
+    <string name="settings_cache_confirm_translations_title">Tərcümələr təmizlənsin?</string>
+    <string name="settings_cache_confirm_translations_message">Bu, keşlənmiş dəyişikliklər siyahısı və yamaların təsviri tərcümələrini silir. Ehtiyac olduqda onlar yenidən yüklənəcək</string>
     <string name="settings_cache_category_cleared">%1$s təmizləndi</string>
     <string name="settings_cache_category_clear_failed">%1$s təmizlənə bilmədi</string>
     <string name="settings_cache_confirm_title">Keşi təmizləsin?</string>
-    <string name="settings_cache_confirm_message">Bu, yüklənmiş yamaları, yüklənmiş APK-ları, loqları, müvəqqəti faylları, tətbiq ikonlarını və avatarları silir. Yamalar, ikonlar və avatarlar lazım olduqda yenidən yüklənir</string>
+    <string name="settings_cache_confirm_message">Bu, yüklənmiş yamaları, yüklənmiş APK-ları, loqları, müvəqqəti faylları, tətbiq ikonlarını, avatarları və tərcümələri silir. Yamalar, ikonlar, avatarlar və tərcümələr ehtiyac olduqda yenidən yüklənir</string>
     <string name="settings_storage_open_app_data_button">Tətbiq məlumatlarını aç</string>
     <string name="settings_storage_open_logs_button">Jurnalları aç</string>
     <string name="settings_section_about">Haqqında</string>
@@ -1340,7 +1389,7 @@
     <string name="handoff_fact_patches">Yamaqlar</string>
     <string name="handoff_fact_signed">İmzalandı</string>
     <string name="handoff_fact_file">Fayl</string>
-    <string name="handoff_key_default">Defolt açar</string>
+    <string name="handoff_key_default">İlkin açar</string>
     <string name="handoff_key_custom">Fərdi açar</string>
     <string name="handoff_open_folder">Qovluğu aç</string>
     <string name="handoff_copy_path">Yolu köçür</string>
@@ -1554,4 +1603,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Yükləyən</string>
     <string name="download_helper_other_version">Tələb olunan %1$s · bu versiya da dəstəklənir</string>
+    <!-- Content translation -->
+    <string name="automatic">Avtomatik</string>
+    <string name="content_translate">Tərcümə et</string>
+    <string name="content_show_original">Orijinal</string>
+    <string name="content_translation_failed">Tərcümə etmək olmadı: %1$s</string>
+    <string name="content_translation_no_network">İnternet bağlantısı yoxdur</string>
 </resources>

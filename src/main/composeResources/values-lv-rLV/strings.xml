@@ -272,6 +272,8 @@
     <string name="home_greeting_super_late_3">Šajā punktā vienkārši paliecet augšā un patčojiet</string>
     <string name="home_greeting_super_late_4">Sveiciens jums un serveriem, visi nomodā</string>
     <string name="home_greeting_super_late_5">Nakts aktivitāte un produktivitāte</string>
+    <string name="home_greeting_halloween_2">Šajos APK nav spoku, mēs pārbaudījām</string>
+    <string name="home_greeting_halloween_4">Kaut kas ļauns nāk šurp, patchi</string>
     <string name="home_action_reinstall_to_device">Pārinstalēt (ADB)</string>
     <string name="home_drag_overlay_title">Nometiet APK(s) jebkurā vietā, lai patčotu</string>
     <string name="home_drag_overlay_subtitle">Nometiet 1 failu, lai sagatavotu &amp; pārbaudītu · Nometiet 2+ failus, lai atvērtu Batch Patcher</string>
@@ -463,6 +465,32 @@
     <string name="patching_banner_native_libs_kept">Saglabāti</string>
     <string name="patching_banner_native_libs_stripped">Noņemti</string>
     <string name="patching_error_failed_patches">Neizdevušies lāpījumi: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Pārveidojam jūsu lietotni par kaut ko izcilu… 🏆</string>
+    <string name="patcher_message_2">Mācam vecām lietotnēm jaunus trikus… 🎩</string>
+    <string name="patcher_message_3">Veicam jūsu lietotnei digitālu pielāgošanu… 🔧</string>
+    <string name="patcher_message_4">Vāra digitālo maģiju… ☕</string>
+    <string name="patcher_message_5">Ieteicams kafijas pārtraukums… ☕</string>
+    <string name="patcher_message_6">Paskatieties ārā, tur ir skaisti… 🌤️</string>
+    <string name="patcher_message_7">Koreģējam 1ņus un 0ņus… 🤖</string>
+    <string name="patcher_message_8">Atdalām digitālos spageti… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Labojam kļūdas nelāpītajā lietotnē… 🪲</string>
+    <string name="patcher_message_10">Lielie patchi ir tādi, ka pēc tiem ir vērts pagaidīt… ⏳</string>
+    <string name="patcher_message_11">Pulējam pikseļus, līdz tie spīd… 💎</string>
+    <string name="patcher_message_12">Lūdzam palikt sēdus, līdz kapteinis izslēgs zīmi "Patching in progress"… 💺✈️</string>
+    <string name="patcher_message_13">Gatavojam jūsu lāpīto lietotni, karstu un svaigu… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Pieklājīgi vienojamies ar lietotnes kodu… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Visas sistēmas nominālas… patchēšanas trajektorija ir stabila… 🚀</string>
+    <string name="patcher_message_16">Izspiedzam papildu jaudu, kā sulu no digitāla citrona… 🍋</string>
+    <string name="patcher_message_17">Mudrinām lietotni pieņemt sevi jaunu un labāku… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Mainām lietotnes superpozīciju no nelāpītas uz lāpītu… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Jūsu lietotnei ir drudzīgs stāvoklis, un vienīgā recepte ir vairāk patchu… 🩺🔔</string>
+    <string name="patcher_message_20">Notīram mēslus. Lūdzam, uzgaidiet… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Lāpīt citu</string>
     <string name="patcher_report_title">Labošanas reports</string>
@@ -949,6 +977,7 @@
     <string name="settings_cache_desc_logs">Lietotnes žurnālu faili un ierīces logcat kopijas</string>
     <string name="settings_cache_desc_app_icons">Ikonas no APK, ierīcēm un Play Store</string>
     <string name="settings_cache_desc_avatars">Kešētie kontributoru un atbalstītāju avatari</string>
+    <string name="settings_cache_desc_translations">Mainījumu sarakstu un patchu aprakstu kešētie tulkojumi</string>
     <string name="settings_cache_desc_downloaded_apks">Oriģinālie APK, ko lejupielādēja palīglietotnes</string>
     <string name="settings_preview_title">Tiešraides priekšskatījums</string>
     <string name="settings_preview_subtitle">Izmaiņas stājas spēkā uzreiz</string>
@@ -993,6 +1022,8 @@
     <string name="settings_language_dialog_title">Lietotnes valoda</string>
     <string name="settings_language_translate_title">Palīvējiet tulkot Morphe</string>
     <string name="settings_language_search_no_results">Rezultāti neatrasti</string>
+    <string name="settings_appearance_translation_language">Tulkot saturu uz</string>
+    <string name="settings_appearance_translation_language_automatic_description">Lietotnes valoda vai sistēmas valoda, ja lietotne ir angļu valodā</string>
     <string name="settings_section_theme">Tēma</string>
     <string name="settings_appearance_theme_mode">Tēmas režīms</string>
     <string name="settings_theme_light">Gaišā</string>
@@ -1012,7 +1043,7 @@
     <string name="settings_accent_remove_color_description">Dzēst saglabāto krāsu</string>
     <string name="settings_section_app_cards">Lietotnes kartes</string>
     <string name="settings_app_cards_color_all">Krāsa katrai kartei</string>
-    <string name="settings_app_cards_color_all_desc">Kartēm, kuras esat pielāgojis atsevišķi, saglabājas to pašas krāsas</string>
+    <string name="settings_app_cards_reset_overrides">Atiestatīt pārrakstījumus</string>
     <string name="settings_toggle_app_icons_label">Lejupielādāt trūkstošās lietotnes ikonas</string>
     <string name="settings_toggle_app_icons_desc">Iegūst Play Store ikonas no publicmetadata.co.uk lietotnēm, kas neatrodas lokāli vai pievienotā ierīcē; tiek saglabātas kešatīvā 30 dienas. Nosūta lietotnes paketes nosaukumu. Kad šī funkcija ir izslēgta, lietotnes rāda savas sākotnējās</string>
     <string name="settings_appearance_more_apps_card">Vairāk lietotņu karte</string>
@@ -1032,6 +1063,7 @@
     <string name="settings_background_particles">Partiklas</string>
     <string name="settings_background_lava">Lavas lampa</string>
     <string name="settings_background_matrix">Matrice</string>
+    <string name="settings_background_halloween">Helovīns</string>
     <string name="settings_background_random">Nejauši</string>
     <string name="settings_background_random_active">Šobrīd atskaņo %1$s</string>
     <string name="settings_background_random_interval_title">Mainīt fonu</string>
@@ -1104,12 +1136,15 @@
     <string name="settings_cache_confirm_app_icons_title">Notīsiet lietotņu ikonu keinšu atmiņu?</string>
     <string name="settings_cache_confirm_app_icons_message">Šī darbība dzēs visas aplikāciju ikonas, tostarp Play Store lejupielādētās. Tās atgriezīsies, kad aplikācijas tiks rādītas atkal</string>
     <string name="settings_cache_category_downloaded_apks">Lejupielādētie APK</string>
+    <string name="settings_cache_category_translations">Tulkojumi</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Dzēst lejupielādētos APK?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Tiek izdzēsti oriģinālie APK, ko lejupielādēja palīglietotnes. Saglabātie oriģināli un patched lietotnes netiek ietekmētas</string>
+    <string name="settings_cache_confirm_translations_title">Dzēst tulkojumus?</string>
+    <string name="settings_cache_confirm_translations_message">Tas izdzēš kešētos changelog un patch aprakstu tulkojumus. Tie tiks sagūti vēlreiz, kad tie būs nepieciešami</string>
     <string name="settings_cache_category_cleared">%1$s notīrīts</string>
     <string name="settings_cache_category_clear_failed">Neizdevās notīrīt %1$s</string>
     <string name="settings_cache_confirm_title">Notīrīt kešatmiņu?</string>
-    <string name="settings_cache_confirm_message">Tiek izdzēsti lejupielādētie patchi, lejupielādētie APK, žurnāli, 임temporālie faili, lietotnes ikonas un avatari. Patchi, ikonas un avatari tiks lejupielādēti vēlreiz, ja tie būs nepieciešami</string>
+    <string name="settings_cache_confirm_message">Tas izdzēš lejupielādētos patchus, lejupielādētus APK, žurnālus, īslaicīgos failus, lietotnes ikonas, avatarus un tulkojumus. Patchi, ikonas, avatari un tulkojumi tiks lejupielādēti vēlreiz, kad tie būs nepieciešami</string>
     <string name="settings_storage_open_app_data_button">Atvērt lietotnes datus</string>
     <string name="settings_storage_open_logs_button">Atvērt žurnālus</string>
     <string name="settings_section_about">Par</string>
@@ -1523,4 +1558,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Lejupielādēja</string>
     <string name="download_helper_other_version">Pieprasīta %1$s · šī versija arī ir atbalstīta</string>
+    <!-- Content translation -->
+    <string name="automatic">Automātiski</string>
+    <string name="content_translate">Tulkot</string>
+    <string name="content_show_original">Oriģināls</string>
+    <string name="content_translation_failed">Neizdevās tulkot: %1$s</string>
+    <string name="content_translation_no_network">Nav interneta savienojuma</string>
 </resources>

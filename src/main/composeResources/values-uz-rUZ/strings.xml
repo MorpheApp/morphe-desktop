@@ -463,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">Saqlandi</string>
     <string name="patching_banner_native_libs_stripped">Olib tashlandi</string>
     <string name="patching_error_failed_patches">Xato bilan patch qilinganlar: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Ilovangizni ajoyib narsaga aylantirmoqdamiz… 🏆</string>
+    <string name="patcher_message_2">Eski ilovalarga yangi usullarni o'rgatmoqdamiz... 🎩</string>
+    <string name="patcher_message_3">Ilovangizga raqamli sozlamalar kiritmoqdamiz... 🔧</string>
+    <string name="patcher_message_4">Raqamli sehr yaratilmoqda... ☕</string>
+    <string name="patcher_message_5">Kofe tanaffusini tavsiya qilamiz... ☕</string>
+    <string name="patcher_message_6">Tashqariga qarang, ob-havo juda yaxshi... 🌤️</string>
+    <string name="patcher_message_7">1 va 0 larni sozlamoqdamiz... 🤖</string>
+    <string name="patcher_message_8">Raqamli chigalliklarni yechmoqdamiz... 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Patchlanmagan ilovadagi xatoliklarni tuzatmoqda 🐛</string>
+    <string name="patcher_message_10">Yaxshi patchlar kutishga arziydi... ⏳</string>
+    <string name="patcher_message_11">Piksellarni yaltiraguncha sayqalamoqdamiz... 💎</string>
+    <string name="patcher_message_12">"Patchlash jarayonida" belgisini o‘chirib qo‘yguncha o‘tirib qoling… 💺✈️</string>
+    <string name="patcher_message_13">Patch qilingan ilovangizni issiq va yangidek tayyorlamoqdamiz... 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Bayt kod bilan muloyimlik bilan muzokara olib boryapmiz… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Barcha tizimlar normal... trayektoriya tuzatish barqaror... 🚀</string>
+    <string name="patcher_message_16">Qo'shimcha quvvat siqilmoqda, xuddi raqamli limon sharmi kabi... 🍋</string>
+    <string name="patcher_message_17">Ilovani o'zining yangi, yaxshiroq holatini qabul qilishga undamoqdamiz... 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Ilova superpozitsiyasi tuzatilmagan holatdan tuzatilgan holatga o'zgartirilmoqda... 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Ilovangiz isitma bilan kasallandi va yagona davo — ko'proq patchlar... 🩺🔔</string>
+    <string name="patcher_message_20">Keraksiz narsalar olib tashlanmoqda. Iltimos, kuting... 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Boshqasini patch qilish</string>
     <string name="patcher_report_title">Patching hisoboti</string>
@@ -979,6 +1005,7 @@
     <string name="settings_cache_desc_logs">Ilova log fayllari va qurilma logcat dump fayllari</string>
     <string name="settings_cache_desc_app_icons">APKlar, qurilmalar va Play Store'dan olingan piktogrammalar</string>
     <string name="settings_cache_desc_avatars">Keshdagi hissa qo'shuvchilar va homiylar avatarlari</string>
+    <string name="settings_cache_desc_translations">O'zgarishlar ro'yxati va patch tavsiflarining keshlangan tarjimalari</string>
     <string name="settings_cache_desc_downloaded_apks">Yordamchi ilovalar tomonidan yuklab olingan asl APKlar</string>
     <string name="settings_preview_title">Jonli ko'rinish</string>
     <string name="settings_preview_subtitle">O'zgarishlar darhol kuchga kiradi</string>
@@ -1023,6 +1050,8 @@
     <string name="settings_language_dialog_title">Ilova tili</string>
     <string name="settings_language_translate_title">Morphe tarjimasiga yordam bering</string>
     <string name="settings_language_search_no_results">Natijalar topilmadi</string>
+    <string name="settings_appearance_translation_language">Kontentni quyidagi tilga tarjima qilish</string>
+    <string name="settings_appearance_translation_language_automatic_description">Ilova tili yoki ilova ingliz tilida bo'lganda tizim tili</string>
     <string name="settings_section_theme">Mavzu</string>
     <string name="settings_appearance_theme_mode">Mavzu rejimi</string>
     <string name="settings_theme_light">Yorug'</string>
@@ -1042,7 +1071,7 @@
     <string name="settings_accent_remove_color_description">Saqlangan rangni olib tashlash</string>
     <string name="settings_section_app_cards">Ilova kartochkalari</string>
     <string name="settings_app_cards_color_all">Har bir kartochka uchun rang</string>
-    <string name="settings_app_cards_color_all_desc">Alohida sozlagan kartochkalaringiz o'z rangini saqlab qoladi</string>
+    <string name="settings_app_cards_reset_overrides">O"zgartirishlarni bekor qilish</string>
     <string name="settings_toggle_app_icons_label">Yetishmayotgan ilova belgilarini yuklab olish</string>
     <string name="settings_toggle_app_icons_desc">Mahalliy tarzda yoki ulangan qurilmada topilmagan ilovalar uchun publicmetadata.co.uk saytidan Play Store belgilarini yuklaydi, 30 kun davomida keshlanadi. Ilova paket nomini yuboradi. O"chirilgan bo"lsa, ilovalar o"zlarining dastlabki belgilarini ko"rsatadi</string>
     <string name="settings_appearance_more_apps_card">Boshqa ilovalar kartasi</string>
@@ -1134,12 +1163,15 @@
     <string name="settings_cache_confirm_app_icons_title">Ilova belgilarining keshini tozalashni tasdiqlaysizmi?</string>
     <string name="settings_cache_confirm_app_icons_message">Bu Play Store'dan yuklab olinganlar bilan birga barcha ilovalar belgilarini o'chiradi. Ilovalar qayta ko'rsatilganda ular qaytib keladi</string>
     <string name="settings_cache_category_downloaded_apks">Yuklab olingan APKlar</string>
+    <string name="settings_cache_category_translations">Tarjimalar</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Yuklab olingan APKlar o‘chirilsinmi?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Bu yordamchi ilovalar tomonidan yuklab olingan asl APKlarni o'chirib tashlaydi. Saqlangan asl nusxalar va patch qilingan ilovalar bunga ta'sir qilmaydi</string>
+    <string name="settings_cache_confirm_translations_title">Tarjimalarni tozalash?</string>
+    <string name="settings_cache_confirm_translations_message">Bu keshdagi o'zgarishlar ro'yxati va patch tavsifi tarjimalarini o'chiradi. Ular kerak bo'lganda qayta yuklanadi</string>
     <string name="settings_cache_category_cleared">%1$s tozalandi</string>
     <string name="settings_cache_category_clear_failed">%1$s ni tozalashda xatolik yuz berdi</string>
     <string name="settings_cache_confirm_title">Keshni tozalaysizmi?</string>
-    <string name="settings_cache_confirm_message">Bu yuklab olingan patchlar, yuklab olingan APKlar, jurnallar, vaqtinchalik fayllar, ilova piktogrammalari va avatarlarni o'chiradi. Patchlar, piktogrammalar va avatarlar kerak bo'lganda qayta yuklab olinadi</string>
+    <string name="settings_cache_confirm_message">Bu yuklab olingan patchlar, yuklab olingan APKlar, loglar, vaqtinchalik fayllar, ilova belgilari, avatarlar va tarjimalarni o'chiradi. Patchlar, belgilar, avatarlar va tarjimalar kerak bo'lganda qayta yuklanadi</string>
     <string name="settings_storage_open_app_data_button">Ilova ma'lumotlarini ochish</string>
     <string name="settings_storage_open_logs_button">Loglarni ochish</string>
     <string name="settings_section_about">Biz haqimizda</string>
@@ -1553,4 +1585,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Yuklab olindi</string>
     <string name="download_helper_other_version">So'ralgan %1$s · ushbu versiya ham qo'llab-quvvatlanadi</string>
+    <!-- Content translation -->
+    <string name="automatic">Avtomatik</string>
+    <string name="content_translate">Tarjima qilish</string>
+    <string name="content_show_original">Asl holatda</string>
+    <string name="content_translation_failed">Tarjima qilishda xatolik yuz berdi: %1$s</string>
+    <string name="content_translation_no_network">Internet ulanishi yo'q</string>
 </resources>

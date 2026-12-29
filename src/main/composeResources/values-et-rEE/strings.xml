@@ -247,7 +247,7 @@
     <string name="home_inspector_idle_hint">Valige suvaline rakendus, et vaadata versioone, allikaid &amp; allalaadimislinke</string>
     <!-- Home Screen - Time-of-day greetings -->
     <string name="home_greeting_1">Millist rakendust soovite värskendada?</string>
-    <string name="home_greeting_2">Kas oled valmis muuta rakendused taas legendaarseks?</string>
+    <string name="home_greeting_2">Kas oled valmis muutma rakendused taas legendaarseks?</string>
     <string name="home_greeting_3">Kinnita turvavöö, hakkame parandama</string>
     <string name="home_greeting_4">Käes on uus päev ja uus reklaamivaba meistriteos</string>
     <string name="home_greeting_5">Soovite reklaame vaadata? Mina ei</string>
@@ -272,6 +272,15 @@
     <string name="home_greeting_super_late_3">Nüüd jää lihtsalt ärvakas ja paiganda</string>
     <string name="home_greeting_super_late_4">Sina ja serverid, mõlemad ärkvel</string>
     <string name="home_greeting_super_late_5">Öine ja produktiivne</string>
+    <string name="home_greeting_halloween_1">Komm või parenda?</string>
+    <string name="home_greeting_halloween_3">Hirmuline hooaeg, värsked uuendused</string>
+    <string name="home_greeting_halloween_4">Midagi kurja siinpool parandused</string>
+    <string name="home_greeting_winter_1">Häid pühi, värsked parandused</string>
+    <string name="home_greeting_winter_2">Las sajab lund, las sajab paranda</string>
+    <string name="home_greeting_winter_3">Uus aasta, uued parandused</string>
+    <string name="home_greeting_winter_4">Lumehanges parandates</string>
+    <string name="home_greeting_new_year_1">Head uut aastat!</string>
+    <string name="home_greeting_new_year_2">Ootame uusi uuendusi</string>
     <string name="home_action_reinstall_to_device">Installi uuesti (ADB)</string>
     <string name="home_drag_overlay_title">Lohise APK-fail(id) suvalisse kohta, et neid muuta</string>
     <string name="home_drag_overlay_subtitle">Lohise 1 fail ettevalmistamiseks &amp; kontrollimiseks · Lohise 2+ faili, et avada massparandataja</string>
@@ -463,6 +472,32 @@
     <string name="patching_banner_native_libs_kept">Säilitatud</string>
     <string name="patching_banner_native_libs_stripped">Eemaldatud</string>
     <string name="patching_error_failed_patches">Ebaõnnestunud plaastrid: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Muudame selle rakenduse millekski vapustavaks… 🏆</string>
+    <string name="patcher_message_2">Õpetame vanale rakendusele uusi trikke... 🎩</string>
+    <string name="patcher_message_3">Tehakse rakenduse digitaalset hooldust… 🔧</string>
+    <string name="patcher_message_4">Pruulime digitaalset maagiat… ☕</string>
+    <string name="patcher_message_5">Soovitame kohvipausi… ☕</string>
+    <string name="patcher_message_6">Vaata välja, seal on ilus ilm… 🌤️</string>
+    <string name="patcher_message_7">Reguleeritakse 1-i ja 0-i… 🤖</string>
+    <string name="patcher_message_8">Harutame lahti digitaalset spagetti… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Parandame vigu paikamata rakenduses… 🪲</string>
+    <string name="patcher_message_10">Head paigad on ootamist väärt… ⏳</string>
+    <string name="patcher_message_11">Poleerime piksleid, kuni need säravad… 💎</string>
+    <string name="patcher_message_12">Palun jääge oma kohtadele, kuni kapten lülitab välja märguande „Toimub paikamine”… 💺✈️</string>
+    <string name="patcher_message_13">Valmistame sulle paigatud rakendust, ikka kuuma ja värskena… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Peame baitkoodiga viisakaid läbirääkimisi… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Kõik süsteemid on normis… paikamistrajektoor on stabiilne… 🚀</string>
+    <string name="patcher_message_16">Pressime välja lisavõimsust, nagu mahla digitaalsest sidrunist… 🍋</string>
+    <string name="patcher_message_17">Julgustame rakendust oma uut ja paremat mina omaks võtma… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Muudame rakenduse superpositsiooni paikamata olekust paigatuks… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Sinu rakendusel on palavik ja ainus ravim on rohkem paikamist… 🩺🔔</string>
+    <string name="patcher_message_20">Eemaldame jama. Palun oota… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Paika veel üks</string>
     <string name="patcher_report_title">Paikamise raport</string>
@@ -979,6 +1014,7 @@
     <string name="settings_cache_desc_logs">Rakenduse logifailid ja seadme logcat-tõlgendused</string>
     <string name="settings_cache_desc_app_icons">Ikoonid APK-de, seadmete ja Play Store'i rakendustelt</string>
     <string name="settings_cache_desc_avatars">Vahemälule salvestatud panustajate ja toetajate avatarid</string>
+    <string name="settings_cache_desc_translations">Muutuste loendi ja paranduste kirjelduste vahemälu tõlked</string>
     <string name="settings_cache_desc_downloaded_apks">Abirakenduste poolt allalaaditud algsed APK-d</string>
     <string name="settings_preview_title">Reaalajas eelvaade</string>
     <string name="settings_preview_subtitle">Muudatused rakenduvad koheselt</string>
@@ -1023,6 +1059,8 @@
     <string name="settings_language_dialog_title">Rakenduse keel</string>
     <string name="settings_language_translate_title">Aita Morphe'i tõlkida</string>
     <string name="settings_language_search_no_results">Tulemusi ei leitud</string>
+    <string name="settings_appearance_translation_language">Tõlgi sisu keelele</string>
+    <string name="settings_appearance_translation_language_automatic_description">Rakenduse keel või süsteemi keel, kui rakendus on inglise keeles</string>
     <string name="settings_section_theme">Teema</string>
     <string name="settings_appearance_theme_mode">Teema režiim</string>
     <string name="settings_theme_light">Hele</string>
@@ -1042,7 +1080,7 @@
     <string name="settings_accent_remove_color_description">Eemalda salvestatud värv</string>
     <string name="settings_section_app_cards">Rakenduste kaardid</string>
     <string name="settings_app_cards_color_all">Värv igale kaardile</string>
-    <string name="settings_app_cards_color_all_desc">Kaardid, mille oled individuaalselt kohandanud, säilivad oma värvi</string>
+    <string name="settings_app_cards_reset_overrides">Lähtesta asendused</string>
     <string name="settings_toggle_app_icons_label">Laadi alla puuduvad rakenduse ikoonid</string>
     <string name="settings_toggle_app_icons_desc">Tuvastab Play Store'i ikoonid lehelt publicmetadata.co.uk rakendustele, mida ei leita kohalikult või ühendatud seadmest; vahemälu säilib 30 päeva. Saadab rakenduse paketi nime. Kui funktsioon on väljas, kuvatakse rakenduste algikoonid</string>
     <string name="settings_appearance_more_apps_card">Lisarakendite kaart</string>
@@ -1062,6 +1100,7 @@
     <string name="settings_background_particles">Partiklid</string>
     <string name="settings_background_lava">Lavalamp</string>
     <string name="settings_background_matrix">Maatriks</string>
+    <string name="settings_background_fireworks">Ilutulestik</string>
     <string name="settings_background_random">Juhuslik</string>
     <string name="settings_background_random_active">Hetkele mängib %1$s</string>
     <string name="settings_background_random_interval_title">Muuda tausta</string>
@@ -1073,6 +1112,7 @@
     <string name="settings_background_random_interval_desc_3days">Muutub iga kolme kohaliku kalendripäeva järel</string>
     <string name="settings_toggle_parallax_label">Parallakseffekt</string>
     <string name="settings_toggle_parallax_desc">Taust liigub koos hiirega</string>
+    <string name="settings_appearance_seasonal_themes_description">Pidulikud taustad ja pühadetervitused</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Eksperdirežiim</string>
     <string name="settings_toggle_expert_mode_desc">Täielik kontroll plaastrite valiku ja konfiguratsiooni üle</string>
@@ -1134,12 +1174,15 @@
     <string name="settings_cache_confirm_app_icons_title">Tõhisanda rakenduste ikoonide vahemälu?</string>
     <string name="settings_cache_confirm_app_icons_message">See kustutab kõik rakenduse ikoonid, sealtpoolt ka need, mis on allalaaditud Play Store'ist. Need ilmuvad uuesti, kui rakendused taas nähtavaks muutuvad</string>
     <string name="settings_cache_category_downloaded_apks">Allalaaditud APK-d</string>
+    <string name="settings_cache_category_translations">Tõlked</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Kas kustutada allalaaditud APK-d?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">See kustutab abirakenduste poolt allalaaditud algsed APK-d. Hoiutud algsed failid ja paigatud rakendused ei ole mõjutatud</string>
+    <string name="settings_cache_confirm_translations_title">Tühjendada tõlked?</string>
+    <string name="settings_cache_confirm_translations_message">See kustutab vahemälule salvestatud muudatusloogi ja plaastri kirjelduse tõlked. Needstatakse vajadusel uuesti</string>
     <string name="settings_cache_category_cleared">%1$s tühjendatud</string>
     <string name="settings_cache_category_clear_failed">%1$s tühjendamine ebaõnnestus</string>
     <string name="settings_cache_confirm_title">Tühjendada vahemälu?</string>
-    <string name="settings_cache_confirm_message">See kustutab allalaaditud paigutused, allalaaditud APK-d, logid, ajutised failid, rakenduste ikoonid ja avatarid. Paigutused, ikoonid ja avatarid laadatakse vajadusel uuesti alla</string>
+    <string name="settings_cache_confirm_message">See kustutab allalaaditud plaastrid, allalaaditud APK-d, logid, ajutised failid, rakenduse ikoonid, avatarid ja tõlked. Plaastrid, ikoonid, avatarid ja tõlked laadatakse vajadusel uuesti alla</string>
     <string name="settings_storage_open_app_data_button">Ava rakenduse andmed</string>
     <string name="settings_storage_open_logs_button">Ava logid</string>
     <string name="settings_section_about">Kohta</string>
@@ -1229,7 +1272,7 @@
     <string name="settings_download_helpers_add_no_answer">Valitud fail ei vastanud allalaadimise abiliseks</string>
     <string name="settings_download_helpers_add_invalid">Valitud fail tagastis kehtmatu abilise metandandmed</string>
     <string name="settings_download_helpers_add_not_saved">Abilise ei õnnestunud salvestada abiliste kaustas</string>
-    <string name="settings_download_helpers_empty_title">Abiutilite rakendusi pole veel</string>
+    <string name="settings_download_helpers_empty_title">Abirakendusi pole veel</string>
     <string name="settings_download_helpers_empty_desc">Käivitage abilise rakendus üks kord, et registreerida see siia, või lisage see käsitsi. Morphe küsib enne kasutamist, kas seda tohib usaldada</string>
     <string name="settings_download_helpers_untrust">Ära usalda</string>
     <string name="settings_download_helpers_tag_trusted">Usaldatud</string>
@@ -1240,7 +1283,7 @@
     <string name="settings_download_helpers_missing_desc">Abilise faili ei leitud. Käivitage see uuesti uuel asukohal või kustutage see</string>
     <string name="settings_download_helpers_open_right_away">Ava abirakendus kohe</string>
     <string name="settings_download_helpers_open_right_away_desc">Möödab üle allalaadimise menüü ja avab usaldatud abilise otse, kui on usaldatud ainult üks</string>
-    <string name="settings_download_helpers_batch">Laadi APK-d automaatselt massina alla</string>
+    <string name="settings_download_helpers_batch">Laadi APK-d automaatselt masiselt alla</string>
     <string name="settings_download_helpers_batch_desc">Laadib puuduolevad APK-d järjekorda ootavatele rakendustele, kasutades esimest usaldatud abilest</string>
     <string name="settings_download_helpers_docs">Loote abiutili?</string>
     <string name="settings_download_helpers_docs_desc">Dokumentatsioon Morphe ühilduvate JAR-i või täitavate abirakenduste loomiseks</string>
@@ -1507,7 +1550,7 @@
     <string name="download_helper_open_in_browser_desc">Ava allalaadimuleht oma brauseris</string>
     <string name="download_helper_untrusted_note">%1$s leiti, kuid see pole veel usaldatud, seega seda siin ei pakuta</string>
     <string name="download_helper_review">Ülevaatus %1$s</string>
-    <string name="download_helper_trust_title">Kas usaldada seda abirakendust?</string>
+    <string name="download_helper_trust_title">Kas usaldad seda abirakendust?</string>
     <string name="download_helper_trust_subtitle">Sellest arvutist leiti uus APK-failide allalaadimise abivahend</string>
     <string name="download_helper_version">v%1$s</string>
     <!-- Version and self-reported author of a download helper -->
@@ -1528,7 +1571,7 @@
     <string name="download_helper_not_now">Mitte praegu</string>
     <string name="download_helper_getting_with">Laaditakse alla %1$s abil</string>
     <string name="download_helper_failed_title">%1$s allalaadimine ebaõnnestus</string>
-    <string name="download_helper_cancelled_title">Loetud tühistuseks %1$s</string>
+    <string name="download_helper_cancelled_title">Tühistatud %1$s</string>
     <string name="download_helper_wrong_file_title">APK ei vasta %1$s %2$s</string>
     <!-- Field label above target ABI and device form factor, e.g. arm64-v8a · Phone -->
     <string name="download_helper_for_label">Siht</string>
@@ -1553,4 +1596,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Allalaaditud</string>
     <string name="download_helper_other_version">Paluti %1$s · see versioon on samuti toetatud</string>
+    <!-- Content translation -->
+    <string name="automatic">Automaatne</string>
+    <string name="content_translate">Tõlgi</string>
+    <string name="content_show_original">Algne</string>
+    <string name="content_translation_failed">Tõlkamine ebaõnnestus: %1$s</string>
+    <string name="content_translation_no_network">Internetiühendus puudub</string>
 </resources>

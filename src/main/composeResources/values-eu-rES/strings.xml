@@ -272,6 +272,10 @@
     <string name="home_greeting_super_late_3">Une honetan, esnatuta geratu eta patchatu</string>
     <string name="home_greeting_super_late_4">Zu eta zerbitzariak, biak esnatuta</string>
     <string name="home_greeting_super_late_5">Gaueko eta produktiboa</string>
+    <string name="home_greeting_halloween_4">Zerbait gaiztoa dator, patch berriekin</string>
+    <string name="home_greeting_winter_1">Zorion eguberriak, patch berriak</string>
+    <string name="home_greeting_winter_2">Elurra egin dezala, patch-atu dezagun</string>
+    <string name="home_greeting_winter_4">Elurretan patchatuz</string>
     <string name="home_action_reinstall_to_device">Berrinstalatu (ADB)</string>
     <string name="home_drag_overlay_title">Utzi APK(ak) edozein lekutan patchatzeko</string>
     <string name="home_drag_overlay_subtitle">Jasi 1 fitxategi prestatzeko &amp; aztertzeko · Jasi 2+ fitxategi Batch Patcher irekitzeko</string>
@@ -463,6 +467,32 @@
     <string name="patching_banner_native_libs_kept">Gordeak</string>
     <string name="patching_banner_native_libs_stripped">Kentatuak</string>
     <string name="patching_error_failed_patches">Patch-ak fallatu dira: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Zure aplikazioa zerbait harrigarri bihurtzen… 🏆</string>
+    <string name="patcher_message_2">Aplikazio zaharrei trikimailu berriak irakasten… 🎩</string>
+    <string name="patcher_message_3">Zure aplikazioari doiketa digital bat egiten… 🔧</string>
+    <string name="patcher_message_4">Magia digitala prestatzen… ☕</string>
+    <string name="patcher_message_5">Kafe-etena gomendatua… ☕</string>
+    <string name="patcher_message_6">Begiratu kanpora, eguraldi ederra dago… 🌤️</string>
+    <string name="patcher_message_7">1ak eta 0ak egokitzen ariyiz… 🤖</string>
+    <string name="patcher_message_8">Espagueti digitalak askatzen… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Patchatzezin aplikazioaren akatsak konpondoen ariyiz… 🪲</string>
+    <string name="patcher_message_10">Patch onek itxarona merezi dute… ⏳</string>
+    <string name="patcher_message_11">Pixelak distiratu arte leuntzen… 💎</string>
+    <string name="patcher_message_12">Mesedez, eseri zaitez kapitainak "Patching in progress" seinalea itzali arte… 💺✈️</string>
+    <string name="patcher_message_13">Zure patched aplikazioa prestatzen, bero-bero… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Bytecodearekin modu jatorrean negoziatzen… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Sistema guztiak normal… patching-aren ibilbidea egonkorra da… 🚀</string>
+    <string name="patcher_message_16">Potentzia gehigarria ateratzen, digital limoi batetik zukua bezala… 🍋</string>
+    <string name="patcher_message_17">Aplikazioari bere bertsio berri eta hobea onartzen laguntzen… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Aplikazioaren gainjartzea patchik gabetik patchatura aldatzen… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Zure aplikazioak sukarra du, eta errezeta bakarra patch gehiago dira… 🩺🔔</string>
+    <string name="patcher_message_20">Zentzugabekeriak kentzen. Mesedez, itxaron… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Beste bat patchatu</string>
     <string name="patcher_report_title">Patching txostena</string>
@@ -979,6 +1009,7 @@
     <string name="settings_cache_desc_logs">Aplikazioen log-fitxategiak eta gailuzko logcat dump-ak</string>
     <string name="settings_cache_desc_app_icons">APK-etako, gailuen eta Play Store-ren ikonoak</string>
     <string name="settings_cache_desc_avatars">Kideen eta laguntzaileen avatarrak cache-n gordetuta</string>
+    <string name="settings_cache_desc_translations">Aldaketa-egunerizuen eta patching-deskribapenen itzulpenen cachea</string>
     <string name="settings_cache_desc_downloaded_apks">Laguntzaile aplikazioek deskargatutako APK jatorrizkoak</string>
     <string name="settings_preview_title">Zuzeneko aurrebista</string>
     <string name="settings_preview_subtitle">Aldaketak berehala aplikatzen dira</string>
@@ -1023,6 +1054,8 @@
     <string name="settings_language_dialog_title">Aplikazioaren hizkuntza</string>
     <string name="settings_language_translate_title">Lagundu Morphe itzultzen</string>
     <string name="settings_language_search_no_results">Ez da emaitzarik aurkitu</string>
+    <string name="settings_appearance_translation_language">Itzuli edukia honetara</string>
+    <string name="settings_appearance_translation_language_automatic_description">App hizkuntza, edo sistemaren hizkuntza aplikazioa ingeles own dagoenean</string>
     <string name="settings_section_theme">Tema</string>
     <string name="settings_appearance_theme_mode">Gaiaren modua</string>
     <string name="settings_theme_light">Argia</string>
@@ -1042,7 +1075,7 @@
     <string name="settings_accent_remove_color_description">Kendu gorde den kolorea</string>
     <string name="settings_section_app_cards">App txartak</string>
     <string name="settings_app_cards_color_all">Txartel bakoitzaren kolorea</string>
-    <string name="settings_app_cards_color_all_desc">Banaka pertsonalizatu dituzun txartelek beren kolorea mantenduko dute</string>
+    <string name="settings_app_cards_reset_overrides">Gainditzeak berrezarri</string>
     <string name="settings_toggle_app_icons_label">Deskargatu falta diren aplikazio-ikonak</string>
     <string name="settings_toggle_app_icons_desc">Play Store-ko ikonoak publicmetadata.co.uk-tik lortzen ditu tokiko edo konektatutako gailuetan ez dauden aplikazioen behinboz, 30 egunzez cache-tan gordetuta. Aplikazio paketearen izena bidaltzen du. Desaktibatuta dagoenean, aplikazioek haien hasierakoak erakutsiko dituzte</string>
     <string name="settings_appearance_more_apps_card">Aplikazio gehiagoko txartela</string>
@@ -1062,6 +1095,7 @@
     <string name="settings_background_particles">Partikulak</string>
     <string name="settings_background_lava">Lava-lanpara</string>
     <string name="settings_background_matrix">Matrizea</string>
+    <string name="settings_background_fireworks">Suziriak</string>
     <string name="settings_background_random">Ausoniak</string>
     <string name="settings_background_random_active">Unek %1$s erreproduzitzen ari da</string>
     <string name="settings_background_random_interval_title">Atzeko planoa alda</string>
@@ -1073,6 +1107,7 @@
     <string name="settings_background_random_interval_desc_3days">Tokiko egutegiko hiru egunean behin aldatzen da</string>
     <string name="settings_toggle_parallax_label">Parallax efektua</string>
     <string name="settings_toggle_parallax_desc">Atzeondoa partida egiten du txizeliarekin</string>
+    <string name="settings_appearance_seasonal_themes_description">Jaiegunetako atzeondo festiboak eta agurrak</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Aditu modua</string>
     <string name="settings_toggle_expert_mode_desc">Kontrol osoa patch-ak hautatzeko eta konfiguratzeko</string>
@@ -1134,12 +1169,15 @@
     <string name="settings_cache_confirm_app_icons_title">Aplikazio-ikonoen cachea garbitu?</string>
     <string name="settings_cache_confirm_app_icons_message">Honek aplikazio-ikono guztiak ezabatzen ditu, Play Store-tik deskargatuek ere barne. Aplikazioak berriz ere erakutsita daudenean itzuliko dira</string>
     <string name="settings_cache_category_downloaded_apks">Deskargatutako APKak</string>
+    <string name="settings_cache_category_translations">Itzulpenak</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Ezabatu deskargatutako APKak?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Honek laguntzaile aplikazioek deskargatutako APK jatorrizkoak ezabatuko ditu. Jatorrizkoak gordetuta eta aplikazio patched-ak ez dira eragin</string>
+    <string name="settings_cache_confirm_translations_title">Itzulpenak garbitu?</string>
+    <string name="settings_cache_confirm_translations_message">Honek changelog-en eta patch-en deskribapenen itzulpen cacheatuak ezabatzen ditu. Behar izarrenean berriro lortuko dira</string>
     <string name="settings_cache_category_cleared">%1$s garbituta</string>
     <string name="settings_cache_category_clear_failed">%1$s garbitu ezin da</string>
     <string name="settings_cache_confirm_title">Cachea garbitu?</string>
-    <string name="settings_cache_confirm_message">Honek deskargatutako patching-ak, APK deskargatuek, logak, fitxategi temporaleak, aplikazio ikonoak eta avatarrak ezabatuko ditu. Patching-ak, ikonoak eta avatarrak berriz deskargatuko dira beharrezkoa denean</string>
+    <string name="settings_cache_confirm_message">Honek deskargatutako patch-ak, APKak, logak, fitxategi temporaleak, aplikazio-ikonoak, avatarrak eta itzulpenak ezabatzen ditu. Patch-ak, ikonoak, avatarrak eta itzulpenak berriro deskargatuko dira behar izarrenean</string>
     <string name="settings_storage_open_app_data_button">Ireki aplikazioaren datuak</string>
     <string name="settings_storage_open_logs_button">Ireki logak</string>
     <string name="settings_section_about">Honi buruz</string>
@@ -1553,4 +1591,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Deskargatu zuen</string>
     <string name="download_helper_other_version">%1$s eskatu da · bertsio hau ere onartzen da</string>
+    <!-- Content translation -->
+    <string name="automatic">Automatikoa</string>
+    <string name="content_translate">Itzuli</string>
+    <string name="content_show_original">Jatorrizkoa</string>
+    <string name="content_translation_failed">Itzulpenak huts egin du: %1$s</string>
+    <string name="content_translation_no_network">Ez dago interneteko konexiorik</string>
 </resources>

@@ -272,6 +272,7 @@
     <string name="home_greeting_super_late_3">Wakati huu, baki macho na upachie</string>
     <string name="home_greeting_super_late_4">Wewe na seva, nyote mko macho</string>
     <string name="home_greeting_super_late_5">Wa usiku na mwenye tija</string>
+    <string name="home_greeting_winter_2">Acha theluji inyeshe, acha patch zisonge mbele</string>
     <string name="home_action_reinstall_to_device">Sakinisha tena (ADB)</string>
     <string name="home_drag_overlay_title">Weka APK(s) popote ili kupachia</string>
     <string name="home_drag_overlay_subtitle">Weka faili 1 ili kuandaa &amp; kukagua · Weka faili 2+ ili kufungua Batch Patcher</string>
@@ -463,6 +464,32 @@
     <string name="patching_banner_native_libs_kept">Zimehifadhiwa</string>
     <string name="patching_banner_native_libs_stripped">Zimeondolewa</string>
     <string name="patching_error_failed_patches">Patch zilizoshindwa: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Tunabadilisha app yako kuwa kitu cha kustaajabisha… 🏆</string>
+    <string name="patcher_message_2">Kufundisha programu za zamani mbinu mpya… 🎩</string>
+    <string name="patcher_message_3">Kuipa programu yako marekebisho ya kidijitali… 🔧</string>
+    <string name="patcher_message_4">Kuandaa uchawi wa kidijitali… ☕</string>
+    <string name="patcher_message_5">Mapumziko ya kahawa yanapendekezwa… ☕</string>
+    <string name="patcher_message_6">Angalia nje, kuna hali nzuri huko… 🌤️</string>
+    <string name="patcher_message_7">Kurekebisha 1 na 0… 🤖</string>
+    <string name="patcher_message_8">Kusuluhisha mchanganyiko wa kidijitali… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Kurekebisha hitilafu katika programu ambayo haijapatchwa… 🪲</string>
+    <string name="patcher_message_10">Marekebisho mazuri yanastahili kusubiri… ⏳</string>
+    <string name="patcher_message_11">Kusafisha pikseli hadi zinavyong'aa… 💎</string>
+    <string name="patcher_message_12">Tafadhali baki kwenye kiti chako hadi nahodha azime alama ya "Marekebisho yanaendelea"… 💺✈️</string>
+    <string name="patcher_message_13">Tunapika programu yako iliyorekebishwa, moto na mbichi… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Tunajadili kwa adabu na kodi ya programu… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Mifumo yote iko sawa… mkondo wa marekebisho uko thabiti… 🚀</string>
+    <string name="patcher_message_16">Tunakamua nguvu za ziada, kama juisi kutoka kwa limao la kidijitali… 🍋</string>
+    <string name="patcher_message_17">Tunaishawishi programu kukubali nafasi yake mpya na bora zaidi… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Tunabadilisha hali ya programu kutoka isiyorekebishwa kwenda iliyorekebishwa… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Programu yako ina homa, na tiba pekee ni marekebisho zaidi… 🩺🔔</string>
+    <string name="patcher_message_20">Tunaondoa mambo yasiyo na maana. Tafadhali subiri… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Patch nyingine</string>
     <string name="patcher_report_title">Ripoti ya patch</string>
@@ -979,6 +1006,7 @@
     <string name="settings_cache_desc_logs">Faili za log za programu na nakala za logcat za kifaa</string>
     <string name="settings_cache_desc_app_icons">Aikoni kutoka APK, vifaa na Play Store</string>
     <string name="settings_cache_desc_avatars">Avata za wachangiaji na wafadhili zilizohifadhiwa</string>
+    <string name="settings_cache_desc_translations">Tafsiri zilizohifadhiwa za rekodi za mabadiliko na maelezo ya viraka</string>
     <string name="settings_cache_desc_downloaded_apks">APK asilia zilizopakuliwa na programu msaidizi</string>
     <string name="settings_preview_title">Onyesho la moja kwa moja</string>
     <string name="settings_preview_subtitle">Mabadiliko yanatumika papo hapo</string>
@@ -1023,6 +1051,8 @@
     <string name="settings_language_dialog_title">Lugha ya programu</string>
     <string name="settings_language_translate_title">Saidia kutafsiri Morphe</string>
     <string name="settings_language_search_no_results">Hakuna matokeo yaliyopatikana</string>
+    <string name="settings_appearance_translation_language">Tafsiri maudhui kwenda</string>
+    <string name="settings_appearance_translation_language_automatic_description">Lugha ya programu, au lugha ya mfumo wakati programu ikiwa katika Kiingereza</string>
     <string name="settings_section_theme">Mandhari</string>
     <string name="settings_appearance_theme_mode">Hali ya mandhari</string>
     <string name="settings_theme_light">Nuru</string>
@@ -1042,7 +1072,7 @@
     <string name="settings_accent_remove_color_description">Ondoa rangi iliyohifadhiwa</string>
     <string name="settings_section_app_cards">Kadi za programu</string>
     <string name="settings_app_cards_color_all">Rangi kwa kila kadi</string>
-    <string name="settings_app_cards_color_all_desc">Kadi ulizobadilisha mionekano yake mmoja mmoja zinabaki na rangi zao</string>
+    <string name="settings_app_cards_reset_overrides">Rudisha mipangilio ya awali</string>
     <string name="settings_toggle_app_icons_label">Pakua aikoni za programu zinazokosekana</string>
     <string name="settings_toggle_app_icons_desc">Huchukua aikoni za Play Store kutoka publicmetadata.co.uk kwa programu ambazo hazijapatikana ndani ya kifaa au kwenye kifaa kilichounganishwa, huhifadhiwa kwa siku 30. Hutuma jina la kifurushi cha programu. Inapozimwa, programu huonyesha zile za awali</string>
     <string name="settings_appearance_more_apps_card">Kadi ya programu zaidi</string>
@@ -1062,6 +1092,7 @@
     <string name="settings_background_particles">Chembechembe</string>
     <string name="settings_background_lava">Taa ya Lava</string>
     <string name="settings_background_matrix">Matrix</string>
+    <string name="settings_background_fireworks">Fataki</string>
     <string name="settings_background_random">Nasibu</string>
     <string name="settings_background_random_active">Inacheza sasa %1$s</string>
     <string name="settings_background_random_interval_title">Badilisha mandhari</string>
@@ -1134,12 +1165,15 @@
     <string name="settings_cache_confirm_app_icons_title">Futa kasha la aikoni za programu?</string>
     <string name="settings_cache_confirm_app_icons_message">Hii hufuta aikoni zote za programu, ikiwemo zile zilizopakuliwa kutoka Play Store. Zitarudi wakati programu zinapoonyeshwa tena</string>
     <string name="settings_cache_category_downloaded_apks">APK zilizopakuliwa</string>
+    <string name="settings_cache_category_translations">Tafsiri</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Futa APK zilizopakuliwa?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Hii itafuta APK asilia zilizopakuliwa na programu msaidizi. Asilia zilizohifadhiwa na programu zilizorekebishwa hazitaathirika</string>
+    <string name="settings_cache_confirm_translations_title">Futa tafsiri?</string>
+    <string name="settings_cache_confirm_translations_message">Hii hufuta tafsiri za changelog na maelezo ya patch zilizohifadhiwa. Zitapakuliwa tena zinapohitajika</string>
     <string name="settings_cache_category_cleared">%1$s imefutwa</string>
     <string name="settings_cache_category_clear_failed">Imeshindwa kufuta %1$s</string>
     <string name="settings_cache_confirm_title">Futa kasha?</string>
-    <string name="settings_cache_confirm_message">Hii hufuta marekebisho yaliyopakuliwa, APK zilizopakuliwa, rekodi, faili za muda, aikoni za programu na picha za wasifu. Marekebisho, aikoni na picha za wasifu zitapakuliwa tena zinapohitajika</string>
+    <string name="settings_cache_confirm_message">Hii hufuta patch zilizopakuliwa, APK zilizopakuliwa, logi, faili za muda, aikoni za programu, avata na tafsiri. Patch, aikoni, avata na tafsiri hupakuliwa tena zinapohitajika</string>
     <string name="settings_storage_open_app_data_button">Fungua data ya programu</string>
     <string name="settings_storage_open_logs_button">Fungua logi</string>
     <string name="settings_section_about">Kuhusu</string>
@@ -1553,4 +1587,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Imepakuliwa na</string>
     <string name="download_helper_other_version">Iliombwa %1$s · toleo hili pia linaungwa mkono</string>
+    <!-- Content translation -->
+    <string name="automatic">Kiotomatiki</string>
+    <string name="content_translate">Tafsiri</string>
+    <string name="content_show_original">Asilia</string>
+    <string name="content_translation_failed">Imeshindwa kutafsiri: %1$s</string>
+    <string name="content_translation_no_network">Hakuna muunganisho wa internet</string>
 </resources>

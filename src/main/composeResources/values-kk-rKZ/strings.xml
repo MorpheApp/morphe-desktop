@@ -463,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">Сақталды</string>
     <string name="patching_banner_native_libs_stripped">Жойылды</string>
     <string name="patching_error_failed_patches">Сәтсіз патчтар: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Қосымшаны керемет нәрсеге айналдырудамыз… 🏆</string>
+    <string name="patcher_message_2">Ескі қолданбаларды жаңа айлаларға үйретудеміз… 🎩</string>
+    <string name="patcher_message_3">Қолданбаңызға цифрлық баптаулар жасалуда… 🔧</string>
+    <string name="patcher_message_4">Цифрлық сиқыр дайындалуда… ☕</string>
+    <string name="patcher_message_5">Кофе үзілісін ұсынамыз… ☕</string>
+    <string name="patcher_message_6">Сыртыңызға қараңыз, ауа райы керемет… 🌤️</string>
+    <string name="patcher_message_7">1-лер мен 0-дерді реттеудеміз… 🤖</string>
+    <string name="patcher_message_8">Цифрлық «спагеттилерді» шешудеміз… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Патчталмаған қолданбадағы қателерді түзету… 🪲</string>
+    <string name="patcher_message_10">Керемет патчтар күтуге тұрады… ⏳</string>
+    <string name="patcher_message_11">Пиксельдерді жылтырағанша сайқалаудамыз… 💎</string>
+    <string name="patcher_message_12">Капитан "Патч жасалуда" белгісін өшіргенше, орныңызда қалыңыз… 💺✈️</string>
+    <string name="patcher_message_13">Патчтелген қолданбаңызды дайындап жатырмыз, ыстық әрі жаңа... 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Байткодпен сыпайы келіссөз жүргізіп жатырмыз... 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Барлық жүйелер нормада... патчтеу траекториясы тұрақты... 🚀</string>
+    <string name="patcher_message_16">Цифрлық лимондан шырын сыққандай, қосымша қуатты шығарып жатырмыз... 🍋</string>
+    <string name="patcher_message_17">Қолданбаны жаңа, жақсартылған бейнесін қабылдауға ынталандырудамыз... 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Қолданба суперпозициясын патчтелмеген күйден патчтелген күйге ауыстырудамыз... 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Қолданбаңыздың «қызуы» көтерілген, ал жалғыз емі — көбірек патчтер... 🩺🔔</string>
+    <string name="patcher_message_20">Мағынасыз нәрселерді жоюдамыз. Күте тұрыңыз... 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Тағы біреуін патчтеу</string>
     <string name="patcher_report_title">Патчтеу есебі</string>
@@ -946,6 +972,7 @@
     <string name="settings_cache_desc_logs">Қолданба журнал файлдары және құрылғының logcat дампітері</string>
     <string name="settings_cache_desc_app_icons">APK-лардан, құрылғылардан және Play Store-дан алынған белгішелер</string>
     <string name="settings_cache_desc_avatars">Кэштелген контрибьюторлар мен қолдаушылар аватарлары</string>
+    <string name="settings_cache_desc_translations">Өзгерістер журналы мен патч сипаттамаларының кэштелген аудармалары</string>
     <string name="settings_cache_desc_downloaded_apks">Көмекші қолданбалар жүктеген түпнұсқа APK-лар</string>
     <string name="settings_preview_title">Тікелей қарау</string>
     <string name="settings_preview_subtitle">Өзгерістер бірден қолданылады</string>
@@ -990,6 +1017,8 @@
     <string name="settings_language_dialog_title">Қосымша тілі</string>
     <string name="settings_language_translate_title">Morphe аудармасына көмектесіңіз</string>
     <string name="settings_language_search_no_results">Нәтижелер табылмады</string>
+    <string name="settings_appearance_translation_language">Мазмұнды келесі тілге аудару</string>
+    <string name="settings_appearance_translation_language_automatic_description">Қолданба тілі немесе қолданба ағылшын тілінде болғанда жүйе тілі</string>
     <string name="settings_section_theme">Тақырып</string>
     <string name="settings_appearance_theme_mode">Тақырып режимі</string>
     <string name="settings_theme_light">Жарық</string>
@@ -1009,7 +1038,7 @@
     <string name="settings_accent_remove_color_description">Сақталған түсті жою</string>
     <string name="settings_section_app_cards">Қосымша карточкалары</string>
     <string name="settings_app_cards_color_all">Әрбір карточка үшін түс</string>
-    <string name="settings_app_cards_color_all_desc">Жеке реттелген карточкалар өз түсін сақтайды</string>
+    <string name="settings_app_cards_reset_overrides">Баптауларды қалпына келтіру</string>
     <string name="settings_toggle_app_icons_label">Жетіспейтін қолданба белгішелерін жүктеу</string>
     <string name="settings_toggle_app_icons_desc">Жергілікті түрде немесе қосылған құрылғыда табылмаған қолданбалар үшін publicmetadata.co.uk сайтынан Play Store белгішелерін алады, 30 күнге кэштеледі. Қолданба пакетінің атауын жібереді. Өшірілгенде, қолданбалар бастапқы белгішелерін көрсетеді</string>
     <string name="settings_appearance_more_apps_card">Қосымша қосымшалар карточкасы</string>
@@ -1101,12 +1130,15 @@
     <string name="settings_cache_confirm_app_icons_title">Қолданба белгішелерінің кэшін тазалау керек пе?</string>
     <string name="settings_cache_confirm_app_icons_message">Бұл Play Store-дан жүктелгендерді қоса алғанда, барлық қолданба белгішелерін жояды. Қолданбалар қайта көрсетілгенде олар қайта пайда болады</string>
     <string name="settings_cache_category_downloaded_apks">Жүктелген APK-лар</string>
+    <string name="settings_cache_category_translations">Аудармалар</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Жүктелген APK-ларды жою керек пе?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Бұл көмекші қолданбалар жүктеген түпнұсқа APK-ларды жояды. Сақталған түпнұсқалар мен патчталған қолданбаларға әсер етпейді</string>
+    <string name="settings_cache_confirm_translations_title">Аудармаларды тазалау керек пе?</string>
+    <string name="settings_cache_confirm_translations_message">Бұл кэштелген өзгерістер журналы мен патч сипаттамаларының аудармаларын жояды. Олар қажет болғанда қайта жүктеледі</string>
     <string name="settings_cache_category_cleared">%1$s тазаланды</string>
     <string name="settings_cache_category_clear_failed">%1$s тазалау сәтсіз аяқталды</string>
     <string name="settings_cache_confirm_title">Кэшті тазалау керек пе?</string>
-    <string name="settings_cache_confirm_message">Бұл жүктелген патчтарды, жүктелген APK-ларды, логтарды, уақытша файлдарды, қолданба белгішелері мен аватарларды жояды. Патчтар, белгішелер және аватарлар қажет болғанда қайта жүктеледі</string>
+    <string name="settings_cache_confirm_message">Бұл жүктелген патчтарды, жүктелген APK-ларды, логтарды, уақытша файлдарды, қолданба белгішелерін, аватарларды және аудармаларды жояды. Патчтар, белгішелер, аватарлар және аудармалар қажет болғанда қайта жүктеледі</string>
     <string name="settings_storage_open_app_data_button">Қолданба деректерін ашу</string>
     <string name="settings_storage_open_logs_button">Логтарды ашу</string>
     <string name="settings_section_about">Туралы</string>
@@ -1520,4 +1552,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Жүктеген</string>
     <string name="download_helper_other_version">Сұралған %1$s · бұл нұсқа да қолдайды</string>
+    <!-- Content translation -->
+    <string name="automatic">Автоматты</string>
+    <string name="content_translate">Аудару</string>
+    <string name="content_show_original">Түпнұсқа</string>
+    <string name="content_translation_failed">Аудару сәтсіз аяқталды: %1$s</string>
+    <string name="content_translation_no_network">Интернет байланысы жоқ</string>
 </resources>

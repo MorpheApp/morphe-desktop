@@ -272,6 +272,7 @@
     <string name="home_greeting_super_late_3">Раз ужо на тое пайшло, проста не спі і патч</string>
     <string name="home_greeting_super_late_4">Ты і серверы: абое не спіце</string>
     <string name="home_greeting_super_late_5">Начны і прадуктыўны</string>
+    <string name="home_greeting_halloween_1">Жарт ці патч?</string>
     <string name="home_action_reinstall_to_device">Пераусталяваць (ADB)</string>
     <string name="home_drag_overlay_title">Перацягніце APK(і) у любым месцы для патча</string>
     <string name="home_drag_overlay_subtitle">Перацягніце 1 файл для падрыхтоўкі &amp; праверкі · Перацягніце 2+ файлаў для адкрыцця пакетнага патчера</string>
@@ -463,6 +464,32 @@
     <string name="patching_banner_native_libs_kept">Захаваны</string>
     <string name="patching_banner_native_libs_stripped">Выдалены</string>
     <string name="patching_error_failed_patches">Няўдалыя патчы: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Ператвараем вашу праграму ў нешта цудоўнае… 🏆</string>
+    <string name="patcher_message_2">Вучым старыя праграмы новым штучкам… 🎩</string>
+    <string name="patcher_message_3">Праводзім лічбавую наладку вашай праграмы… 🔧</string>
+    <string name="patcher_message_4">Варым лігавіцёную магію… ☕</string>
+    <string name="patcher_message_5">Рэкамендуем перапышацца на каву… ☕</string>
+    <string name="patcher_message_6">Паглядзіце ў акно, там прыгожа… 🌤️</string>
+    <string name="patcher_message_7">Наладаю 1 і 0… 🤖</string>
+    <string name="patcher_message_8">Расплетаю лічбавыя макароны… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Выпраўленне памылак у непрапатчанай праграме… 🪲</string>
+    <string name="patcher_message_10">Выдатныя патчы вартыя чакання… ⏳</string>
+    <string name="patcher_message_11">Палірую пікселі да блёску… 💎</string>
+    <string name="patcher_message_12">Калі ласка, заставайцеся на сваіх месцах, пакуль капітан не выключыць знак "Ідзе патчаванне"… 💺✈️</string>
+    <string name="patcher_message_13">Гатуем вашую патчаную праграму, гарачую і свежую… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Вяду ветлівыя перамовы з байт-кодам… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Усе сістэмы ў норме… траекторыя патчавання стабільная… 🚀</string>
+    <string name="patcher_message_16">Выціскаем дадатковую моц, як сок з лічбавага лімона… 🍋</string>
+    <string name="patcher_message_17">Заахвочваем праграму прыняць сваё новае, лепшае «я»… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Змяняем суперпазіцыю праграмы з непатчанай на патчаную… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">У вашай праграмы ліхаманка, і адзіны рэцэпт - больш патчаў… 🩺🔔</string>
+    <string name="patcher_message_20">Прыбіраем глупства. Калі ласка, пачакайце… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Патчыць іншае</string>
     <string name="patcher_report_title">Справаздач па патчаванні</string>
@@ -979,6 +1006,7 @@
     <string name="settings_cache_desc_logs">Лог-файлы праграмы і дампы logcat прылады</string>
     <string name="settings_cache_desc_app_icons">Іконкі з APK, прылад і Play Store</string>
     <string name="settings_cache_desc_avatars">Кэшаваныя аватары ўнёскаў і спонсараў</string>
+    <string name="settings_cache_desc_translations">Кэшаваныя пераклады спісаў змен і апісанняў патчаў</string>
     <string name="settings_cache_desc_downloaded_apks">Арыгінальныя APK, спампоўныя дапаможнімі праграмамі</string>
     <string name="settings_preview_title">Жывой папярэдні прагляд</string>
     <string name="settings_preview_subtitle">Змены прымяняюцца імгненна</string>
@@ -1023,6 +1051,8 @@
     <string name="settings_language_dialog_title">Мова праграмы</string>
     <string name="settings_language_translate_title">Дапамажці ў перакладзе Morphe</string>
     <string name="settings_language_search_no_results">Вынікаў не знойдзена</string>
+    <string name="settings_appearance_translation_language">Перакладаць кантэнт на</string>
+    <string name="settings_appearance_translation_language_automatic_description">Мова праграмы або мова сістэмы, калі праграма на англійскай мове</string>
     <string name="settings_section_theme">Тэма</string>
     <string name="settings_appearance_theme_mode">Рэжым тэмы</string>
     <string name="settings_theme_light">Светлы</string>
@@ -1042,7 +1072,7 @@
     <string name="settings_accent_remove_color_description">Выдаліць захаваны колер</string>
     <string name="settings_section_app_cards">Карткі праграмы</string>
     <string name="settings_app_cards_color_all">Колер для кожнай карткі</string>
-    <string name="settings_app_cards_color_all_desc">Карткі, якія вы наладзілі індывідуальна, захаваюць свой колер</string>
+    <string name="settings_app_cards_reset_overrides">Скінуць перакрыцці</string>
     <string name="settings_toggle_app_icons_label">Спампаваць адсутныя іконкі праграм</string>
     <string name="settings_toggle_app_icons_desc">Загружае іконкі Play Store з publicmetadata.co.uk для праграм, якіх няма лакальна або на падключанай прыладнасці, кэшуе іх на 30 дзён. Адпраўляе назву пакета праграмы. Калі выключана, праграмы паказваюць свае першапачатковыя</string>
     <string name="settings_appearance_more_apps_card">Больш картак праграм</string>
@@ -1062,6 +1092,8 @@
     <string name="settings_background_particles">Часціцы</string>
     <string name="settings_background_lava">Лававая лямпа</string>
     <string name="settings_background_matrix">Матрыца</string>
+    <string name="settings_background_halloween">Хэлоўін</string>
+    <string name="settings_background_fireworks">Феерверкі</string>
     <string name="settings_background_random">Выпадковая</string>
     <string name="settings_background_random_active">Зараз працуе %1$s</string>
     <string name="settings_background_random_interval_title">Змяніць фон</string>
@@ -1073,6 +1105,8 @@
     <string name="settings_background_random_interval_desc_3days">Змяняецца кожныя тры мясцовыя каляндаровыя дні</string>
     <string name="settings_toggle_parallax_label">Эфект паралакса</string>
     <string name="settings_toggle_parallax_desc">Фон зсуўваецца разам з мышкай</string>
+    <string name="settings_appearance_seasonal_themes">Сезонныя тэмы</string>
+    <string name="settings_appearance_seasonal_themes_description">Святочныя фоны і віншаванні падчас святаў</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Рэжым эксперта</string>
     <string name="settings_toggle_expert_mode_desc">Поўны кантроль над выбарам і канфігурацыяй патчаў</string>
@@ -1134,12 +1168,15 @@
     <string name="settings_cache_confirm_app_icons_title">Ачысціць кэш іконак праграм?</string>
     <string name="settings_cache_confirm_app_icons_message">Гэта выдаляе ўсе іконкі праграм, уключаючы тыя, што былі спампуканы з Play Store. Яны вернуцца, калі праграмы зноў будуць паказаны</string>
     <string name="settings_cache_category_downloaded_apks">Спампаваныя APK</string>
+    <string name="settings_cache_category_translations">Пераклады</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Выдаліць спампаваныя APK?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Гэта выдаліць арыгінальныя APK, спампоўныя дапаможнімі праграмамі. Захаваныя арыгіналы і патчаныя праграмы не пацярпяць</string>
+    <string name="settings_cache_confirm_translations_title">Ачысціць пераклады?</string>
+    <string name="settings_cache_confirm_translations_message">Гэта выдаляе кешаваныя пераклады спіса змен і апісанняў патчаў. Яны будуць загружаны зноў пры патрэбе</string>
     <string name="settings_cache_category_cleared">%1$s ачышчана</string>
     <string name="settings_cache_category_clear_failed">Не ўдалося ачысціць %1$s</string>
     <string name="settings_cache_confirm_title">Ачысціць кэш?</string>
-    <string name="settings_cache_confirm_message">Гэта выдаляе спампоўныя патчы, спампоўныя APK, логі, часовыя файлы, іконкі праграм і аватары. Патчы, іконкі і аватары будуць спампоўныя зноў пры патрэбе</string>
+    <string name="settings_cache_confirm_message">Гэта выдаляе загружаныя патчы, загружаныя APK, логі, часовыя файлы, іконкі праграмы, аватары і пераклады. Патчы, іконкі, аватары і пераклады будуць загружаны зноў пры патрэбе</string>
     <string name="settings_storage_open_app_data_button">Адкрыць даныя праграмы</string>
     <string name="settings_storage_open_logs_button">Адкрыць логі</string>
     <string name="settings_section_about">Пра праграму</string>
@@ -1553,4 +1590,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Спампушчана праз</string>
     <string name="download_helper_other_version">Запыт на %1$s · гэтая версія таксама падтрымліваецца</string>
+    <!-- Content translation -->
+    <string name="automatic">Аўтаматычна</string>
+    <string name="content_translate">Перакласці</string>
+    <string name="content_show_original">Арыгінал</string>
+    <string name="content_translation_failed">Не ўдалося перакласці: %1$s</string>
+    <string name="content_translation_no_network">Немае падключэння да інтэрнэту</string>
 </resources>

@@ -272,6 +272,8 @@
     <string name="home_greeting_super_late_3">ამ ეტაპზე, უბრალოდ გაღვიძებულ დარჩით და გააკეთეთ პატჩინგი</string>
     <string name="home_greeting_super_late_4">თქვენ და სერვერები, ორივე ფხიზლად ხართ</string>
     <string name="home_greeting_super_late_5">ღამისფხიზელი და პროდუქტიული</string>
+    <string name="home_greeting_halloween_1">ტრიუკი თუ პატჩი?</string>
+    <string name="home_greeting_new_year_3">ახალი წელი, ისევ ურეკლამო აპლიკაციები</string>
     <string name="home_action_reinstall_to_device">გადაინსტალირება (ADB)</string>
     <string name="home_drag_overlay_title">გადმოიტანეთ APK-ფაილ(ები) ნებისმიერ ადგილას პატჩინგისთვის</string>
     <string name="home_drag_overlay_subtitle">ჩააგდეთ 1 ფაილი მოსამზადებლად &amp; შესამოწმებლად · ჩააგდეთ 2+ ფაილი Batch Patcher-ის გასახსნელად</string>
@@ -463,6 +465,32 @@
     <string name="patching_banner_native_libs_kept">შენარჩუნებული</string>
     <string name="patching_banner_native_libs_stripped">ამოჭრილი</string>
     <string name="patching_error_failed_patches">ჩავარდნილი პატჩები: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">გንახევებთ თქვენს აპლიკაციას რაღაც საოცროდ... 🏆</string>
+    <string name="patcher_message_2">ძველ აპლიკაციებს ახალ ხრიკებს ვასწავლივართ... 🎩</string>
+    <string name="patcher_message_3">თქვენი აპლიკაციის ციფრული რეგულირება... 🔧</string>
+    <string name="patcher_message_4">ციფრული მაგიის მომზადება... ☕</string>
+    <string name="patcher_message_5">ყავის შესვენება რეკომენდებულია… ☕</string>
+    <string name="patcher_message_6">გაიხედეთ გარეთ, სასიამოვნო ამინდია… 🌤️</string>
+    <string name="patcher_message_7">1-იანებისა და 0-იანების გასწორება... 🤖</string>
+    <string name="patcher_message_8">ციფრული „სპაგეტის“ გახსნა... 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">შეუსწორებელი აპლიკაციის ხარვეზების გამოსწორება... 🪲</string>
+    <string name="patcher_message_10">საუკეთესო პატჩები ლოდინის ღირსია... ⏳</string>
+    <string name="patcher_message_11">პიქსელების გაპრიალება ბრწყინვალებამდე... 💎</string>
+    <string name="patcher_message_12">გთხოვთ, დარჩეთ ადგილზე, სანამ კაპიტანი გამორთავს ნიშანს "პატჩირება მიმდინარეობს"... 💺✈️</string>
+    <string name="patcher_message_13">თქვენი პატჩირებული აპლიკაციის მომზადება, ცხელი და ახალი... 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">თავაზიანად ვმفاوობ ბაიტკოდს… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">ყველა სისტემა ნორმაზეა… პატჩინგის ტრაექტორია სტაბილურია… 🚀</string>
+    <string name="patcher_message_16">დამატებითი სიმძლავრის გამოწურვა, როგორც წვენის ციფრული ლიმონიდან… 🍋</string>
+    <string name="patcher_message_17">ვაწურებ აპლიკაციას, რომ მიიღოს თავისი ახალი, უკეთესი ვერსია… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">აპლიკაციის მდგომარეობის შეცვლა დაუპატჩავიდან პატჩირებულზე… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">თქვენს აპლიკაციას სიცხე აქვს და ერთადერთი წამალი მეტი პატჩია… 🩺🔔</string>
+    <string name="patcher_message_20">აფსკვნა სისულელის. გთხოვთ, დაელოდოთ… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">სხვაზე პატჩის გაკეთება</string>
     <string name="patcher_report_title">პატჩინგის ანგარიში</string>
@@ -979,6 +1007,7 @@
     <string name="settings_cache_desc_logs">აპლიკაციის ლოგ-ფაილები და მოწყობილობის logcat-ის ამონაწერები</string>
     <string name="settings_cache_desc_app_icons">აიქონები APK-ებიდან, მოწყობილობებიდან და Play Store-დან</string>
     <string name="settings_cache_desc_avatars">კონტრიბუტორებისა და მხარდამჭერების ავატარების ქეშირება</string>
+    <string name="settings_cache_desc_translations">ცვლილებების სიების და პატჩების აღწერილობების ქეშირებული თარგმანები</string>
     <string name="settings_cache_desc_downloaded_apks">დამხმარე აპლიკაციების მიერ ჩამოტვირთული ორიგინალი APK-ები</string>
     <string name="settings_preview_title">ცოცხალი წინასწარი ნახვა</string>
     <string name="settings_preview_subtitle">ცვლილებები მყისიერად გამოიყენება</string>
@@ -1023,6 +1052,8 @@
     <string name="settings_language_dialog_title">აპლიკაციის ენა</string>
     <string name="settings_language_translate_title">დავეხმაროთ Morphe-ის თარგმნას</string>
     <string name="settings_language_search_no_results">შედეგები ვერ მოიძებნა</string>
+    <string name="settings_appearance_translation_language">თარგმნეთ კონტენტი ენაზე</string>
+    <string name="settings_appearance_translation_language_automatic_description">აპლიკაციის ენა, ან სისტემის ენა, როდესაც აპლიკაცია ინგლისურზეა</string>
     <string name="settings_section_theme">თემა</string>
     <string name="settings_appearance_theme_mode">თემის რეჟიმი</string>
     <string name="settings_theme_light">ღია</string>
@@ -1042,7 +1073,7 @@
     <string name="settings_accent_remove_color_description">შენახული ფერის წაშლა</string>
     <string name="settings_section_app_cards">აპლიკაციის ბარათები</string>
     <string name="settings_app_cards_color_all">ფერი ყველა ბარათისთვის</string>
-    <string name="settings_app_cards_color_all_desc">ბარათები, რომლებიც ინდივიდუალურად მოარგეთ, შეინარჩუნებენ საკუთარ ფერს</string>
+    <string name="settings_app_cards_reset_overrides">გადაფარვების გადაყენება</string>
     <string name="settings_toggle_app_icons_label">აპლიკაციების აკლებული აიქონების ჩამოტვირთვა</string>
     <string name="settings_toggle_app_icons_desc">ამოიღებს Play Store-ის აიქონებს publicmetadata.co.uk-დან იმ აპლიკაციებისთვის, რომლებიც ვერ მოიძებნა локаლურად ან დაკავშირებულ მოწყობილობაზე, ქეშირდება 30 დღით. აგზავნის აპლიკაციის პაკეტის სახელს. გამორთვრის შემთხვევაში, აპლიკაციები აჩვენებენ თავიანთ საწყისს</string>
     <string name="settings_appearance_more_apps_card">მეტი აპლიკაციის ბარათი</string>
@@ -1134,12 +1165,15 @@
     <string name="settings_cache_confirm_app_icons_title">წაშალოთ აპლიკაციების ხატულების ქეში?</string>
     <string name="settings_cache_confirm_app_icons_message">ეს წაშლის ყველა აპლიკაციისა आइकनს, მათ შორის Play Store-დან ჩამოტვირთულებს. ისინი კვლავ გამოჩნდება, როდესაც აპლიკაციები ხელახლა გამოჩნდება</string>
     <string name="settings_cache_category_downloaded_apks">ჩამოტვირთული APK-ები</string>
+    <string name="settings_cache_category_translations">თარგმანები</string>
     <string name="settings_cache_confirm_downloaded_apks_title">წაიშალოს ჩამოტვირთული APK-ები?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">ეს წაშლის დამხმარე აპლიკაციების მიერ ჩამოტვირთულ ორიგინალ APK-ებს. შენახული ორიგინალები და პატჩირებული აპლიკაციები არ დაზარალდება</string>
+    <string name="settings_cache_confirm_translations_title">წაშალოთ თარგმანები?</string>
+    <string name="settings_cache_confirm_translations_message">ეს წაშლის ქეშირებულ ცვლილებების ჩანაწერებისა და პატჩის აღწერილობის თარგმანებს. ისინი კვლავ ჩაიტვირთება საჭიროების შემთხვევაში</string>
     <string name="settings_cache_category_cleared">%1$s წაშლილია</string>
     <string name="settings_cache_category_clear_failed">%1$s-ის გასუფთავება ვერ მოხერხდა</string>
     <string name="settings_cache_confirm_title">გასუფთავდეს ქეში?</string>
-    <string name="settings_cache_confirm_message">ეს შლის ჩამოტვირთულ პატჩებს, ჩამოტვირთულ APK-ებს, ლოგებს, დროებით ფაილებს, აპლიკაციისა და ავატარებისა ხატულებს. პატჩები, ხატულები და ავატარები თავიდან ჩამოიტვირთება საჭიროების შემთხვევაში</string>
+    <string name="settings_cache_confirm_message">ეს წაშლის გადმოწერილ პატჩებს, გადმოწერილ APK-ებს, ლოგებს, დროებით ფაილებს, აპლიკაციისა ხატულებს, ავატარებსა და თარგმანებს. პატჩები, ხატულები, ავატარები და თარგმანები კვლავ ჩაიტვირთება საჭიროების შემთხვევაში</string>
     <string name="settings_storage_open_app_data_button">აპლიკაციის მონაცემების გახსნა</string>
     <string name="settings_storage_open_logs_button">ლოგების გახსნა</string>
     <string name="settings_section_about">შესახებ</string>
@@ -1553,4 +1587,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">ჩამოტვირთულია</string>
     <string name="download_helper_other_version">მოთხოვნილია %1$s · ეს ვერსიაც მხარდაჭერილია</string>
+    <!-- Content translation -->
+    <string name="automatic">ავტომატური</string>
+    <string name="content_translate">თარგმნა</string>
+    <string name="content_show_original">ორიგინალი</string>
+    <string name="content_translation_failed">თარგმნა ვერ მოხერხდა: %1$s</string>
+    <string name="content_translation_no_network">ინტერნეტკავშირი არ არის</string>
 </resources>

@@ -463,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">Haldið</string>
     <string name="patching_banner_native_libs_stripped">Fjarlægt</string>
     <string name="patching_error_failed_patches">Plástrar sem mistókust: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Breyttum appinu þínu í eitthvað geggjað… 🏆</string>
+    <string name="patcher_message_2">Kenna gömlum forritum nýjum trixum… 🎩</string>
+    <string name="patcher_message_3">Gera stafræna viðmotsgerð á forritinu þínu… 🔧</string>
+    <string name="patcher_message_4">Brugga stafrænum töframögnum… ☕</string>
+    <string name="patcher_message_5">Kaffitími mælt með… ☕</string>
+    <string name="patcher_message_6">Litið út, það er fallegt úti… 🌤️</string>
+    <string name="patcher_message_7">Stilli 1 og 0… 🤖</string>
+    <string name="patcher_message_8">Greiðum úr digital spaghettí… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Laga villur í óbættum forriti… 🪲</string>
+    <string name="patcher_message_10">Góðar uppfærslur eru það sem biðin gildir fyrir… ⏳</string>
+    <string name="patcher_message_11">Púlla píkla þar til þau glitra… 💎</string>
+    <string name="patcher_message_12">Vinsamlegast sittu kyrr þar til skipstjórinn slekkur á merkinu "Breytistilling í gangi"… 💺✈️</string>
+    <string name="patcher_message_13">Eldum upp breytta appið þitt, heitt og ferskt… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Samskipti kurteislega við kóðann… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Öll kerfi eðlileg… leið uppfærslunnar er stöðug… 🚀</string>
+    <string name="patcher_message_16">Prýstum út aukapústa, eins og sáftu af stafrænni sítrónu… 🍋</string>
+    <string name="patcher_message_17">Hvetjum appið til að viðurkenna nýja, betra sjálft sig… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Breyttum ofursetum appsins frá óbætt til bætt… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Appið þitt er með hitafjölbraut og eina leiðin til að lækna það er með fleiri váðum… 🩺🔔</string>
+    <string name="patcher_message_20">Fjarlægi della… vinsamlegast bíddu… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Plástra annað</string>
     <string name="patcher_report_title">Skýrsla um plástrun</string>
@@ -946,6 +972,7 @@
     <string name="settings_cache_desc_logs">Skráningar skrár apps og logcat-útspill úr tækinu</string>
     <string name="settings_cache_desc_app_icons">Tákn úr APK-um, tækjum og Play Store</string>
     <string name="settings_cache_desc_avatars">Geymd myndir af bidragsönnum og stuðningsmenn</string>
+    <string name="settings_cache_desc_translations">Vistaðar þýðingar á breytingalistum og lýsingum á váðum</string>
     <string name="settings_cache_desc_downloaded_apks">Upprunalegar APK skrár sóttar af hjálparforritum</string>
     <string name="settings_preview_title">Bein forskóðun</string>
     <string name="settings_preview_subtitle">Breytingar eiga strax gildi</string>
@@ -990,6 +1017,8 @@
     <string name="settings_language_dialog_title">Tungumál forrits</string>
     <string name="settings_language_translate_title">Hjálpaðu við þýðingu Morphe</string>
     <string name="settings_language_search_no_results">Engar niðurstöður fundust</string>
+    <string name="settings_appearance_translation_language">Þýða efni yfir í</string>
+    <string name="settings_appearance_translation_language_automatic_description">Tungumál forritsins, eða kerfistungumálið þegar forritið er á ensku</string>
     <string name="settings_section_theme">Þema</string>
     <string name="settings_appearance_theme_mode">Útlitsstilling</string>
     <string name="settings_theme_light">Ljóst</string>
@@ -1009,7 +1038,7 @@
     <string name="settings_accent_remove_color_description">Fjarlægja vistaðan lit</string>
     <string name="settings_section_app_cards">Forritsspjöld</string>
     <string name="settings_app_cards_color_all">Litur fyrir hvert spjald</string>
-    <string name="settings_app_cards_color_all_desc">Spjöld sem þú hefur sérsniðið hvert fyrir sig halda sínum lit</string>
+    <string name="settings_app_cards_reset_overrides">Endurstilla yfirstýringar</string>
     <string name="settings_toggle_app_icons_label">Sækja vofandi tákn fyrir forrit</string>
     <string name="settings_toggle_app_icons_desc">Sækir tákn úr Play Store frá publicmetadata.co.uk fyrir forrit sem finnast ekki staðlaðlega eða á tengdu tæki, geymt í 30 daga. Sendir pakkanafn forritsins. Þegar slökkt er sýna forrit upphafstákn sín</string>
     <string name="settings_appearance_more_apps_card">Kort yfir fleiri forrit</string>
@@ -1101,12 +1130,15 @@
     <string name="settings_cache_confirm_app_icons_title">Hreinsa cache fyrir tákn appa?</string>
     <string name="settings_cache_confirm_app_icons_message">Þetta eyðir öllum táknum forrita, þar á meðal þeim sem voru sýnileg úr Play Store. Þau koma aftur þegar forritin birtast aftur</string>
     <string name="settings_cache_category_downloaded_apks">Sóttar APK-skrár</string>
+    <string name="settings_cache_category_translations">Þýðingar</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Eyða sóttum APK-skrám?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Þetta eyðir upprunalegum APK skrám sem sóttar voru af hjálparforritum. Geymdar upprunalegar skrár og breytt forrit eru ekki fyrir þetta</string>
+    <string name="settings_cache_confirm_translations_title">Hreinsa þýðingar?</string>
+    <string name="settings_cache_confirm_translations_message">Þetta eyðir vistuðum þýðingum á breytingajafnlýsingum og lýsingum á uppfærslum. Þær verða sóttar aftur þegar þær þarf</string>
     <string name="settings_cache_category_cleared">%1$s hreinsað</string>
     <string name="settings_cache_category_clear_failed">Mistókst að hreinsa %1$s</string>
     <string name="settings_cache_confirm_title">Hreinsa skyndiminni?</string>
-    <string name="settings_cache_confirm_message">Þetta eyðir sóttum púðum, sóttum APK skrám, skrám, tímabundnum skrám, táknum forrita og myndum. Púðar, tákn og myndir eru sóttar aftur þegar þess er þörf</string>
+    <string name="settings_cache_confirm_message">Þetta eyðir hlaðnum uppfærslum, hlaðnum APK-skrám, skrám, tímabundnum skrám, táknum forritsins, myndum og þýðingum. Uppfærslur, tákn, myndir og þýðingar verða hlaðnar aftur þegar þær þarf</string>
     <string name="settings_storage_open_app_data_button">Opna gögn appsins</string>
     <string name="settings_storage_open_logs_button">Opna logga</string>
     <string name="settings_section_about">Um</string>
@@ -1520,4 +1552,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Sótt af</string>
     <string name="download_helper_other_version">Beðist um %1$s · þessi útgáfa er einnig studd</string>
+    <!-- Content translation -->
+    <string name="automatic">Sjálfvirkt</string>
+    <string name="content_translate">Þýða</string>
+    <string name="content_show_original">Upprunalegt</string>
+    <string name="content_translation_failed">Ekki tókst að þýða: %1$s</string>
+    <string name="content_translation_no_network">Engin internettenging</string>
 </resources>

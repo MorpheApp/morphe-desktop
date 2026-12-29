@@ -463,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">Сакталды</string>
     <string name="patching_banner_native_libs_stripped">Тазаланган</string>
     <string name="patching_error_failed_patches">Ката патчтар: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Тиркемеңизди укмуштуу нерсеге айлантып жатабыз… 🏆</string>
+    <string name="patcher_message_2">Эски колдонмолорго жаңы трюктарды үйрөтүп жатабыз… 🎩</string>
+    <string name="patcher_message_3">Тиркемеңизге санариптик жөндөө жасап жатабыз… 🔧</string>
+    <string name="patcher_message_4">Санариптик сыйкырды даярдап жатабыз… ☕</string>
+    <string name="patcher_message_5">Кофе ичип алганды сунуштайбыз… ☕</string>
+    <string name="patcher_message_6">Сыртка караңыз, аба ырайы сонун… 🌤️</string>
+    <string name="patcher_message_7">1дерди жана 0дерди жөнгө салуудабыз… 🤖</string>
+    <string name="patcher_message_8">Санариптик «спагеттилерди» чечип жатабыз… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Патч жасалбаган колдонмодогу каталарды оңдоодабыз… 🪲</string>
+    <string name="patcher_message_10">Жакшы патчтарды күтүүгө туура келет… ⏳</string>
+    <string name="patcher_message_11">Пикселдер жаркырайганча жылдырып жатабыз… 💎</string>
+    <string name="patcher_message_12">Капитан "Patching in progress" белгисин өчүрмөюнча, ордуңуздан турбаңыз… 💺✈️</string>
+    <string name="patcher_message_13">Патчтелген колдонмоңузду ысык жана жаңы кылып даярдап жатабыз… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Код менен сылык сүйлөшүүлөрдү жүргүзүп жатабыз… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Бардык системалар ченемдүү… патчтеш travertine траекториясы туруктуу… 🚀</string>
+    <string name="patcher_message_16">Санариптик лимондон шире сыктуу кошумча кубатты сыгып жатабыз… 🍋</string>
+    <string name="patcher_message_17">Колдонмону өзүнүн жаңы, жакшыраак версиясын кабыл алууга үндөп жатабыз… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Колдонмонун суперпозициясын патчтелбегенден патчтелгенге алмаштырып жатабыз… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Сиздин колдонмоңуз ооруп жатат, ал эми жалгыз дарысы — көбүрөөк патчтар… 🩺🔔</string>
+    <string name="patcher_message_20">Керексиз нерселерди алып салып жатабыз. Сураныч, күтө туруңуз... 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Башкасын патчтоо</string>
     <string name="patcher_report_title">Патчтоолунун отчету</string>
@@ -946,6 +972,7 @@
     <string name="settings_cache_desc_logs">Тиркеменин лог файлдары жана түзүлүштүн logcat дамблары</string>
     <string name="settings_cache_desc_app_icons">APK-лардан, түзүлүштөрдөн жана Play Store-дон алынган белгилер</string>
     <string name="settings_cache_desc_avatars">Кэштелген салымчылардын жана колдоочулардын аватарлары</string>
+    <string name="settings_cache_desc_translations">Өзгөртүүлөр журналынын жана патч сүрөттөмөлөрүнүн кэштелген котормолору</string>
     <string name="settings_cache_desc_downloaded_apks">Жардамчы тиркемелер тарабынан жүктөлгөн түп нуска APK файлдары</string>
     <string name="settings_preview_title">Түз эфирдеги алдын ала көрүү</string>
     <string name="settings_preview_subtitle">Өзгөртүүлөр дароо колдонулат</string>
@@ -990,6 +1017,8 @@
     <string name="settings_language_dialog_title">Тиркеменин тили</string>
     <string name="settings_language_translate_title">Morphe колдонмосун которууга жардам бериңиз</string>
     <string name="settings_language_search_no_results">Эч кандай жыйынтык табылган жок</string>
+    <string name="settings_appearance_translation_language">Мазмунду которуу тили</string>
+    <string name="settings_appearance_translation_language_automatic_description">Тиркеменин тили же, эгер тиркеме англис тилинде болсо, системанын тили</string>
     <string name="settings_section_theme">Тема</string>
     <string name="settings_appearance_theme_mode">Теманын режими</string>
     <string name="settings_theme_light">Жарык</string>
@@ -1009,7 +1038,7 @@
     <string name="settings_accent_remove_color_description">Сакталган түстү алып салуу</string>
     <string name="settings_section_app_cards">Тиркеме карточкалары</string>
     <string name="settings_app_cards_color_all">Ар бир карточка үчүн түс</string>
-    <string name="settings_app_cards_color_all_desc">Жекече ыңгайлаштырылган карточкалар өз түсүн сактайт</string>
+    <string name="settings_app_cards_reset_overrides">Өзгөртүүлөрдү баштапкы абалга келтирүү</string>
     <string name="settings_toggle_app_icons_label">Жеткилбеген тиркеме иконкаларын жүктөп алуу</string>
     <string name="settings_toggle_app_icons_desc">Жергиликтүү түрдө же туташтырылган түзүлүштөн табылмаган колдонмолор үчүн publicmetadata.co.uk сайтынан Play Store иконкаларын алышат, 30 күнгө кэштелген. Колдонмонун пакеттик атын жөнөтөт. Өчүрулғанда, колдонмолор өзүнүн баштапкы иконкаларын көрсөтөт</string>
     <string name="settings_appearance_more_apps_card">Көбүрөөк колдонмолор картасы</string>
@@ -1101,12 +1130,15 @@
     <string name="settings_cache_confirm_app_icons_title">Тиркеме белгилеринин кэшин тазалоо керекпи?</string>
     <string name="settings_cache_confirm_app_icons_message">Бул Play Store'дон жүктөлгөн including белгилерди коштоп, бардык колдонмонун белгилерин өчүрөт. Колдонмолор кайра көрсөтүлгөндө, алар кайтып келишет</string>
     <string name="settings_cache_category_downloaded_apks">Жүктөлгөн APKлар</string>
+    <string name="settings_cache_category_translations">Котормолор</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Жүктөлгөн APKларды өчүрүү керекпи?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Бул жардамчы тиркемелер тарабынан жүктөлгөн түп нуска APK файлдарын өчүрөт. Сакталган түп нускалар жана патчтелген тиркемелерге таасир этпейт</string>
+    <string name="settings_cache_confirm_translations_title">Котормолорду тазалоо керекпи?</string>
+    <string name="settings_cache_confirm_translations_message">Бул кэштелген өзгөртүүлөр журналынын жана патч сүрөттөмөсүнүн котормолорун өчүрөт. Алар керек болгондо кайра алынат</string>
     <string name="settings_cache_category_cleared">%1$s тазаланды</string>
     <string name="settings_cache_category_clear_failed">%1$s тазалоо мүмкүн болбоду</string>
     <string name="settings_cache_confirm_title">Кэшти тазалоо керекпи?</string>
-    <string name="settings_cache_confirm_message">Бул жүктөлгөн патчтарды, жүктөлгөн APK файлдарын, логдорду, убактылуу файлдарды, тиркеме белгилерин жана аватарларды өчүрөт. Патчтар, белгилер жана аватарлар керек болгондо кайра жүктөлөт</string>
+    <string name="settings_cache_confirm_message">Бул жүктөлгөн патчтарды, жүктөлгөн APK-ларды, логдорду, убактылуу файлдарды, тиркеменин белгилерин, аватарларды жана котормолорду өчүрөт. Патчтар, белгилер, аватарлар жана котормолор керек болгондо кайра жүктөлөт</string>
     <string name="settings_storage_open_app_data_button">Тиркеменин маалыматтарын ачуу</string>
     <string name="settings_storage_open_logs_button">Логдорду ачуу</string>
     <string name="settings_section_about">Маалымат</string>
@@ -1520,4 +1552,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Жүктөгөн ব্যক্তি</string>
     <string name="download_helper_other_version">%1$s суралды · бул версия да колдоого алынат</string>
+    <!-- Content translation -->
+    <string name="automatic">Өзүнөн өзү</string>
+    <string name="content_translate">Которуу</string>
+    <string name="content_show_original">Түп нускасы</string>
+    <string name="content_translation_failed">Которуу мүмкүн болгон жок: %1$s</string>
+    <string name="content_translation_no_network">Интернет байланышы жок</string>
 </resources>

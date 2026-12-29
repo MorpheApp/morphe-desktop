@@ -463,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">נשמר</string>
     <string name="patching_banner_native_libs_stripped">הוסרו</string>
     <string name="patching_error_failed_patches">טלאים שנכשלו: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">הופכים את האפליקציה שלך למשהו מדהים... 🏆</string>
+    <string name="patcher_message_2">מלמדים אפליקציות ישנות טריקים חדשים... 🎩</string>
+    <string name="patcher_message_3">מעניקים לאפליקציה שלך כיוון דיגיטלי... 🔧</string>
+    <string name="patcher_message_4">מבשלים קסם דיגיטלי... ☕</string>
+    <string name="patcher_message_5">מומלץ לקחת הפסקת קפה... ☕</string>
+    <string name="patcher_message_6">תסתכלו החוצה, נעים שם בחוץ... 🌤️</string>
+    <string name="patcher_message_7">מכווננים 1-ים ו-0-ים... 🤖</string>
+    <string name="patcher_message_8">מפשירים ספגטי דיגיטלי... 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">מתקנים באגים באפליקציה שלא עברה פאטץ'... 🪲</string>
+    <string name="patcher_message_10">פאטצ'ים מעולים שווים את ההמתנה... ⏳</string>
+    <string name="patcher_message_11">מלטשים פיקסלים עד שהם מבריקים... 💎</string>
+    <string name="patcher_message_12">אנא הישארו במקומותיכם עד שהקפטן יכבה את השלט "עדכון בתהליך"… 💺✈️</string>
+    <string name="patcher_message_13">מבשלים את האפליקציה המעודכנת שלכם, חם וטרי… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">מנהלים משא ומתן בנימוס עם קוד האפליקציה… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">כל המערכות תקינות… מסלול העדכון יציב… 🚀</string>
+    <string name="patcher_message_16">סוחטים עוד קצת כוח, כמו מיץ מלימון דיגיטלי… 🍋</string>
+    <string name="patcher_message_17">מעודדים את האפליקציה לקבל את הגרסה החדשה והטובה יותר של עצמה… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">משנה את מצב הסופרפוזיציה של האפליקציה ממצב לא מתוקן למתוקן… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">לאפליקציה שלכם יש חום, והמרשם היחיד הוא עוד עדכונים… 🩺🔔</string>
+    <string name="patcher_message_20">מסירים שטויות. אנא המתינו… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">תקן אפליקציה אחרת</string>
     <string name="patcher_report_title">דו"ח תיקון</string>
@@ -864,6 +890,7 @@
     <string name="settings_foreign_key_ask">שאל בכל פעם</string>
     <string name="settings_storage_caches">מטמון</string>
     <string name="settings_storage_clear_all_button">נקה הכל</string>
+    <string name="settings_cache_desc_translations">תרגומים שמורים של יומני שינויים ותיאורי תיקונים</string>
     <string name="settings_cache_desc_downloaded_apks">קבצי APK מקוריים שהורדו על ידי אפליקציות עזר</string>
     <string name="settings_next_patch_step_strip">ניקוי ספריות</string>
     <string name="settings_next_patch_skipped">דולג</string>
@@ -875,6 +902,8 @@
     <string name="settings_language_dialog_title">שפת היישום</string>
     <string name="settings_language_translate_title">עזרו לתרגם את Morphe</string>
     <string name="settings_language_search_no_results">לא נמצאו תוצאות</string>
+    <string name="settings_appearance_translation_language">תרגם תוכן אל</string>
+    <string name="settings_appearance_translation_language_automatic_description">שפת האפליקציה, או שפת המערכת כאשר האפליקציה היא באנגלית</string>
     <string name="settings_section_theme">ערכת נושא</string>
     <string name="settings_appearance_theme_mode">מצב ערכת נושא</string>
     <string name="settings_theme_light">בהיר</string>
@@ -892,7 +921,7 @@
     <string name="settings_accent_remove_color_description">הסר צבע שמור</string>
     <string name="settings_section_app_cards">כרטיסי אפליקציה</string>
     <string name="settings_app_cards_color_all">צבע לכל כרטיס</string>
-    <string name="settings_app_cards_color_all_desc">כרטיסים שהתאמת אישית בנפרד שומרים על צבע משלהם</string>
+    <string name="settings_app_cards_reset_overrides">איפוס דריסות</string>
     <string name="settings_appearance_more_apps_card">כרטיס אפליקציות נוספות</string>
     <string name="settings_appearance_greeting_phrases">ביטויי ברכה</string>
     <string name="settings_appearance_greeting_phrases_subtitle">מציג הודעת ברכה</string>
@@ -969,12 +998,15 @@
     <string name="settings_cache_confirm_avatars_message">פעולה זו תמחק את כל תמונות האווטארים המרוחקות השמורות במטמון</string>
     <string name="settings_cache_confirm_app_icons_title">לנקות את מטמון האייקונים של האפליקציות?</string>
     <string name="settings_cache_category_downloaded_apks">קבצי APK שהורדו</string>
+    <string name="settings_cache_category_translations">תרגומים</string>
     <string name="settings_cache_confirm_downloaded_apks_title">למחוק את קבצי ה-APK שהורדו?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">פעולה זו תמחק קבצי APK מקוריים שהורדו על ידי אפליקציות עזר. קבצים מקוריים שנשמרו ואפליקציות שעברו פאטץ' לא יושפעו</string>
+    <string name="settings_cache_confirm_translations_title">לנקות תרגומים?</string>
+    <string name="settings_cache_confirm_translations_message">פעולה זו מוחקת תרגומי יומני שינויים ותיאורי תיקונים השמורים במטמון. הם ייטענו שוב בעת הצורך</string>
     <string name="settings_cache_category_cleared">%1$s נוקו</string>
     <string name="settings_cache_category_clear_failed">ניקוי של %1$s נכשל</string>
     <string name="settings_cache_confirm_title">לנקות מטמון?</string>
-    <string name="settings_cache_confirm_message">פעולה זו מוחקת פאטצ'ים שהורדו, קבצי APK שהורדו, לוגים, קבצים זמניים, אייקונים של אפליקציות ואוואטרים. פאטצ'ים, אייקונים ואוואטרים יורדו שוב בעת הצורך</string>
+    <string name="settings_cache_confirm_message">פעולה זו מוחקת תיקונים שהורדו, קבצי APK שהורדו, יומנים, קבצים זמניים, סמלי אפליקציה, אווטארים ותרגומים. תיקונים, סמלים, אווטארים ותרגומים יורדו שוב בעת הצורך</string>
     <string name="settings_storage_open_app_data_button">פתח נתוני אפליקציה</string>
     <string name="settings_storage_open_logs_button">פתח יומנים</string>
     <string name="settings_section_about">אודות</string>
@@ -1228,4 +1260,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">הורד על ידי</string>
     <string name="download_helper_other_version">התבקשה גרסה %1$s · גרסה זו נתמכת גם היא</string>
+    <!-- Content translation -->
+    <string name="automatic">אוטומטי</string>
+    <string name="content_translate">תרגם</string>
+    <string name="content_show_original">מקורי</string>
+    <string name="content_translation_failed">התרגום נכשל: %1$s</string>
+    <string name="content_translation_no_network">אין חיבור לאינטרנט</string>
 </resources>

@@ -463,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">Mantidas</string>
     <string name="patching_banner_native_libs_stripped">Removidas</string>
     <string name="patching_error_failed_patches">Patches com falha: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">A transformar a tua aplicação em algo incrível… 🏆</string>
+    <string name="patcher_message_2">A ensinar novos truques às aplicações velhas… 🎩</string>
+    <string name="patcher_message_3">A fazer tuning digital à tua aplicação… 🔧</string>
+    <string name="patcher_message_4">A preparar magia digital… ☕</string>
+    <string name="patcher_message_5">Intervalo para café recomendado… ☕</string>
+    <string name="patcher_message_6">Hoje é um novo dia. Olhe para o céu, está tão bonito… 🌤️</string>
+    <string name="patcher_message_7">A ajustar 1s e 0s… 🤖</string>
+    <string name="patcher_message_8">A desemaranhar espaguete digital… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">A corrigir bugs na aplicação original… 🪲</string>
+    <string name="patcher_message_10">Vale a pena esperar pelas grandes modificações… ⏳</string>
+    <string name="patcher_message_11">A polir pixeis até brilharem… 💎</string>
+    <string name="patcher_message_12">Por favor, permaneça sentado até o piloto desligar o sinal de "Modificação em progresso"... 💺✈️</string>
+    <string name="patcher_message_13">A assar a tua aplicação com modificações quentes e boas… 🌰</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">A negociar educadamente com o bytecode… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Todos os sistemas normais… trajetória de modificação estável… 🚀</string>
+    <string name="patcher_message_16">A extrair energia extra, como sumo de um limão digital… 🍋</string>
+    <string name="patcher_message_17">A incentivar a aplicação a aceitar o seu novo eu melhor… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">A mudar a superposição da aplicação de não modificada para modificada… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">A tua aplicação está com febre, e a única receita são mais modificações… 🩺🔔</string>
+    <string name="patcher_message_20">A remover porcarias. Por favor, aguarda… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Aplicar patch em outro</string>
     <string name="patcher_report_title">Relatório de Patching</string>
@@ -979,6 +1005,7 @@
     <string name="settings_cache_desc_logs">Arquivos de log do app e dumps do logcat do dispositivo</string>
     <string name="settings_cache_desc_app_icons">Ícones de APKs, dispositivos e da Play Store</string>
     <string name="settings_cache_desc_avatars">Avatares de contribuidores e apoiadores em cache</string>
+    <string name="settings_cache_desc_translations">Traduções em cache de registros de alterações e descrições de patches</string>
     <string name="settings_cache_desc_downloaded_apks">APKs originais baixados por apps auxiliares</string>
     <string name="settings_preview_title">Visualização ao vivo</string>
     <string name="settings_preview_subtitle">As alterações são aplicadas instantaneamente</string>
@@ -1023,6 +1050,8 @@
     <string name="settings_language_dialog_title">Idioma da aplicação</string>
     <string name="settings_language_translate_title">Ajude a traduzir o Morphe</string>
     <string name="settings_language_search_no_results">Nenhum resultado encontrado</string>
+    <string name="settings_appearance_translation_language">Traduzir conteúdo para</string>
+    <string name="settings_appearance_translation_language_automatic_description">Idioma do app, ou o idioma do sistema enquanto o app estiver em inglês</string>
     <string name="settings_section_theme">Tema</string>
     <string name="settings_appearance_theme_mode">Modo do tema</string>
     <string name="settings_theme_light">Claro</string>
@@ -1042,7 +1071,7 @@
     <string name="settings_accent_remove_color_description">Remover cor guardada</string>
     <string name="settings_section_app_cards">Cartões de aplicações</string>
     <string name="settings_app_cards_color_all">Cor para todos os cartões</string>
-    <string name="settings_app_cards_color_all_desc">Os cartões personalizados individualmente mantêm a sua própria cor</string>
+    <string name="settings_app_cards_reset_overrides">Redefinir substituições</string>
     <string name="settings_toggle_app_icons_label">Descarregar ícones de aplicações em falta</string>
     <string name="settings_toggle_app_icons_desc">Obtém ícones da Play Store do publicmetadata.co.uk para aplicações não encontradas localmente ou num dispositivo ligado, com cache por 30 dias. Envia o nome do pacote da aplicação. Quando desligado, as aplicações mostram as suas iniciais</string>
     <string name="settings_appearance_more_apps_card">Cartão de mais apps</string>
@@ -1134,12 +1163,15 @@
     <string name="settings_cache_confirm_app_icons_title">Limpar cache de ícones da aplicação?</string>
     <string name="settings_cache_confirm_app_icons_message">Isto apaga todos os ícones de apps, incluindo os descarregados da Play Store. Eles regressam quando as apps são mostradas novamente</string>
     <string name="settings_cache_category_downloaded_apks">APKs transferidos</string>
+    <string name="settings_cache_category_translations">Traduções</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Eliminar APKs transferidos?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Isso excluirá os APKs originais baixados por apps auxiliares. Os originais mantidos e os apps patcheados não serão afetados</string>
+    <string name="settings_cache_confirm_translations_title">Limpar traduções?</string>
+    <string name="settings_cache_confirm_translations_message">Isso exclui as traduções em cache do registro de alterações e da descrição do patch. Elas serão buscadas novamente quando necessário</string>
     <string name="settings_cache_category_cleared">%1$s limpos</string>
     <string name="settings_cache_category_clear_failed">Erro ao limpar %1$s</string>
     <string name="settings_cache_confirm_title">Limpar cache?</string>
-    <string name="settings_cache_confirm_message">Isso exclui patches baixados, APKs baixados, logs, arquivos temporários, ícones de apps e avatares. Patches, ícones e avatares serão baixados novamente quando necessário</string>
+    <string name="settings_cache_confirm_message">Isso exclui patches baixados, APKs baixados, logs, arquivos temporários, ícones do app, avatares e traduções. Patches, ícones, avatares e traduções serão baixados novamente quando necessário</string>
     <string name="settings_storage_open_app_data_button">Abrir dados da aplicação</string>
     <string name="settings_storage_open_logs_button">Abrir registos</string>
     <string name="settings_section_about">Acerca de</string>
@@ -1552,4 +1584,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Transferido por</string>
     <string name="download_helper_other_version">Solicitado %1$s · esta versão também é suportada</string>
+    <!-- Content translation -->
+    <string name="automatic">Automático</string>
+    <string name="content_translate">Traduzir</string>
+    <string name="content_show_original">Original</string>
+    <string name="content_translation_failed">Falha ao traduzir: %1$s</string>
+    <string name="content_translation_no_network">Sem conexão com a internet</string>
 </resources>

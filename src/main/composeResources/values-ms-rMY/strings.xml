@@ -463,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">Kekal</string>
     <string name="patching_banner_native_libs_stripped">Dibuang</string>
     <string name="patching_error_failed_patches">Tampalan gagal: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Mengubah aplikasi kamu kepada sesuatu yang menakjubkan… 🏆</string>
+    <string name="patcher_message_2">Mengajar aplikasi lama helah baharu… 🎩</string>
+    <string name="patcher_message_3">Memberikan aplikasi kamu penalaan digital… 🔧</string>
+    <string name="patcher_message_4">Membancuh magik digital… ☕</string>
+    <string name="patcher_message_5">Rehat berserta kopi disyorkan… ☕</string>
+    <string name="patcher_message_6">Pandang ke luar, ia bagus di luar sana… 🌤️</string>
+    <string name="patcher_message_7">Melaraskan 1 dan 0… 🤖</string>
+    <string name="patcher_message_8">Menguraikan spageti digital… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Membetulkan pepijat dalam aplikasi yang belum ditampal… 🪲</string>
+    <string name="patcher_message_10">Tampalan yang hebat berbaloi untuk ditunggu… ⏳</string>
+    <string name="patcher_message_11">Menggilap piksel sehingga ia bersinar… 💎</string>
+    <string name="patcher_message_12">Sila kekal duduk sehingga kapten mematikan tanda "Tampalan sedang dijalankan"… 💺✈️</string>
+    <string name="patcher_message_13">Memasak aplikasi kamu yang telah ditampal, panas dan segar… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Berunding dengan sopan dengan kod bait… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Semua sistem nominal… Trajektori tampalan stabil… 🚀</string>
+    <string name="patcher_message_16">Memerah kuasa tambahan, seperti jus daripada lemon digital… 🍋</string>
+    <string name="patcher_message_17">Menggalakkan aplikasi untuk menerima diri baharu yang lebih baik… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Menukar superposisi aplikasi daripada tidak ditampal kepada ditampal… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Aplikasi anda mengalami demam, dan salah satu rawatan ialah dengan lebih banyak tampalan…  🩺🔔</string>
+    <string name="patcher_message_20">Membuang hal tidak penting. Tolong bersedia… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Tampal yang lain</string>
     <string name="patcher_report_title">Laporan penampalan</string>
@@ -979,6 +1005,7 @@
     <string name="settings_cache_desc_logs">Fail log aplikasi dan dump logcat peranti</string>
     <string name="settings_cache_desc_app_icons">Ikon daripada APK, peranti dan Play Store</string>
     <string name="settings_cache_desc_avatars">Avatar penyumbang dan penyokong yang disimpan dalam cache</string>
+    <string name="settings_cache_desc_translations">Terjemahan tersimpan bagi log perubahan dan huraian tampalan</string>
     <string name="settings_cache_desc_downloaded_apks">APK asal yang dimuat turun oleh aplikasi pembantu</string>
     <string name="settings_preview_title">Pratonton langsung</string>
     <string name="settings_preview_subtitle">Perubahan digunakan serta-merta</string>
@@ -1023,6 +1050,8 @@
     <string name="settings_language_dialog_title">Bahasa aplikasi</string>
     <string name="settings_language_translate_title">Bantu terjemahkan Morphe</string>
     <string name="settings_language_search_no_results">Tiada hasil dijumpai</string>
+    <string name="settings_appearance_translation_language">Terjemah kandungan ke dalam</string>
+    <string name="settings_appearance_translation_language_automatic_description">Bahasa aplikasi, atau bahasa sistem semasa aplikasi dalam bahasa Inggeris</string>
     <string name="settings_section_theme">Tema</string>
     <string name="settings_appearance_theme_mode">Mod tema</string>
     <string name="settings_theme_light">Terang</string>
@@ -1042,7 +1071,7 @@
     <string name="settings_accent_remove_color_description">Buang warna yang disimpan</string>
     <string name="settings_section_app_cards">Kad aplikasi</string>
     <string name="settings_app_cards_color_all">Warna untuk setiap kad</string>
-    <string name="settings_app_cards_color_all_desc">Kad yang anda sesuaikan secara individu akan mengekalkan warnanya sendiri</string>
+    <string name="settings_app_cards_reset_overrides">Tetap semula penggantian</string>
     <string name="settings_toggle_app_icons_label">Muat turun ikon aplikasi yang hilang</string>
     <string name="settings_toggle_app_icons_desc">Mengambil ikon Play Store daripada publicmetadata.co.uk untuk aplikasi yang tidak dijumpai secara tempatan atau pada peranti yang disambungkan, disimpan dalam cache selama 30 hari. Menghantar nama pakej aplikasi. Apabila dimatikan, aplikasi akan menunjukkan ikon asal</string>
     <string name="settings_appearance_more_apps_card">Kad lebih banyak aplikasi</string>
@@ -1134,12 +1163,15 @@
     <string name="settings_cache_confirm_app_icons_title">Kosongkan cache ikon aplikasi?</string>
     <string name="settings_cache_confirm_app_icons_message">Ini akan memadam semua ikon aplikasi, termasuk yang dimuat turun daripada Play Store. Ia akan muncul semula apabila aplikasi dipaparkan semula</string>
     <string name="settings_cache_category_downloaded_apks">APK yang dimuat turun</string>
+    <string name="settings_cache_category_translations">Terjemahan</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Padam APK yang dimuat turun?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Ini akan memadam APK asal yang dimuat turun oleh aplikasi pembantu. APK asal yang disimpan dan aplikasi yang telah ditampal tidak terjejas</string>
+    <string name="settings_cache_confirm_translations_title">Padam terjemahan?</string>
+    <string name="settings_cache_confirm_translations_message">Ini akan memadam terjemahan log perubahan dan penerangan tampalan yang disimpan dalam cache. Ia akan diambil semula apabila diperlukan</string>
     <string name="settings_cache_category_cleared">%1$s telah dikosongkan</string>
     <string name="settings_cache_category_clear_failed">Gagal untuk mengosongkan %1$s</string>
     <string name="settings_cache_confirm_title">Kosongkan cache?</string>
-    <string name="settings_cache_confirm_message">Ini memadam tampalan yang dimuat turun, APK yang dimuat turun, log, fail sementara, ikon aplikasi dan avatar. Tampalan, ikon dan avatar akan dimuat turun semula apabila diperlukan</string>
+    <string name="settings_cache_confirm_message">Ini akan memadam tampalan yang dimuat turun, APK yang dimuat turun, log, fail sementara, ikon aplikasi, avatar dan terjemahan. Tampalan, ikon, avatar dan terjemahan akan dimuat turun semula apabila diperlukan</string>
     <string name="settings_storage_open_app_data_button">Buka data aplikasi</string>
     <string name="settings_storage_open_logs_button">Buka log</string>
     <string name="settings_section_about">Mengenai</string>
@@ -1553,4 +1585,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Dimuat turun oleh</string>
     <string name="download_helper_other_version">Diminta %1$s · versi ini juga disokong</string>
+    <!-- Content translation -->
+    <string name="automatic">Automatik</string>
+    <string name="content_translate">Terjemah</string>
+    <string name="content_show_original">Asal</string>
+    <string name="content_translation_failed">Gagal menterjemah: %1$s</string>
+    <string name="content_translation_no_network">Tiada sambungan internet</string>
 </resources>

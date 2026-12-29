@@ -272,6 +272,18 @@
     <string name="home_greeting_super_late_3">都這個時間了，乾脆修補到天亮吧</string>
     <string name="home_greeting_super_late_4">此刻醒著的，只有您和伺服器</string>
     <string name="home_greeting_super_late_5">夜深人靜，正好專心修補</string>
+    <string name="home_greeting_halloween_1">不修補就搗蛋！</string>
+    <string name="home_greeting_halloween_2">這些 APK 已檢查完畢，保證沒有阿飄</string>
+    <string name="home_greeting_halloween_3">萬聖驚魂夜，修補不打烊</string>
+    <string name="home_greeting_halloween_4">月黑風高夜，正是修補時</string>
+    <string name="home_greeting_winter_1">佳節快樂！新的修補程式已送到</string>
+    <string name="home_greeting_winter_2">天氣再冷，也擋不住修補的熱情</string>
+    <string name="home_greeting_winter_3">新年新氣象，修補新開始</string>
+    <string name="home_greeting_winter_4">窩在被窩裡修補，最幸福</string>
+    <string name="home_greeting_new_year_1">新年快樂！</string>
+    <string name="home_greeting_new_year_2">跨年倒數，修補不缺席</string>
+    <string name="home_greeting_new_year_3">新的一年，廣告照樣掰掰</string>
+    <string name="home_greeting_new_year_4">除舊布新：舊版退場，新版登場</string>
     <string name="home_action_reinstall_to_device">重新安裝 (ADB)</string>
     <string name="home_drag_overlay_title">將 APK(s) 拖放到任何位置以進行修補</string>
     <string name="home_drag_overlay_subtitle">拖放 1 個檔案以準備 &amp; 檢查 · 拖放 2 個或更多檔案以開啟批量修補工具</string>
@@ -354,6 +366,7 @@
     <string name="patch_selection_cmd_preview">命令預覽</string>
     <string name="patch_selection_root_mode_description">root 掛載模式</string>
     <string name="patch_selection_lock_unavailable">root 掛載時無法使用</string>
+    <string name="patch_selection_lock_required">必須</string>
     <string name="patch_selection_continue_on_error_tooltip">即使有修補程式失敗，仍繼續修補</string>
     <string name="patch_selection_continue_on_error_description">發生錯誤時繼續</string>
     <string name="patch_selection_no_patches_found">找不到修補程式</string>
@@ -463,6 +476,32 @@
     <string name="patching_banner_native_libs_kept">已保留</string>
     <string name="patching_banner_native_libs_stripped">已移除</string>
     <string name="patching_error_failed_patches">失敗的修補程式：%1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">正在打造更好用的應用程式… 🏆</string>
+    <string name="patcher_message_2">舊瓶裝新酒，應用程式正在學新招… 🎩</string>
+    <string name="patcher_message_3">正在幫應用程式保養… 🔧</string>
+    <string name="patcher_message_4">修補就像沖咖啡，急不得… ☕</string>
+    <string name="patcher_message_5">趁著修補，先去喝杯咖啡吧… ☕</string>
+    <string name="patcher_message_6">修補還要一下子，不妨看看窗外放鬆一下… 🌤️</string>
+    <string name="patcher_message_7">正在一點一滴調整應用程式… 🤖</string>
+    <string name="patcher_message_8">正在抽絲剝繭，理清程式碼… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">正在抓出應用程式裡的臭蟲… 🪲</string>
+    <string name="patcher_message_10">好的成品需要時間，請耐心等候… ⏳</string>
+    <string name="patcher_message_11">正在調整程式細節… 💎</string>
+    <string name="patcher_message_12">修補進行中，請稍候片刻… 💺✈️</string>
+    <string name="patcher_message_13">修補好的應用程式即將出爐… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">正在整合修補程式… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">一切順利，修補穩定進行中… 🚀</string>
+    <string name="patcher_message_16">正在榨出應用程式的每一分效能… 🍋</string>
+    <string name="patcher_message_17">正在讓應用程式煥然一新… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">正在修補應用程式… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">正在對症下藥，套用修補程式… 🩺🔔</string>
+    <string name="patcher_message_20">正在移除不需要的內容… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">修補其他應用程式</string>
     <string name="patcher_report_title">修補報告</string>
@@ -979,6 +1018,7 @@
     <string name="settings_cache_desc_logs">應用程式記錄檔和裝置 logcat 轉儲</string>
     <string name="settings_cache_desc_app_icons">來自 APK、裝置和 Play 商店的圖標</string>
     <string name="settings_cache_desc_avatars">快取的貢獻者和支持者頭像</string>
+    <string name="settings_cache_desc_translations">變更日誌和補丁描述的快取翻譯</string>
     <string name="settings_cache_desc_downloaded_apks">由輔助程式下載的原始 APK</string>
     <string name="settings_preview_title">即時預覽</string>
     <string name="settings_preview_subtitle">變更將立即生效</string>
@@ -1023,6 +1063,8 @@
     <string name="settings_language_dialog_title">應用程式語言</string>
     <string name="settings_language_translate_title">協助翻譯 Morphe</string>
     <string name="settings_language_search_no_results">找不到結果</string>
+    <string name="settings_appearance_translation_language">將內容翻譯為</string>
+    <string name="settings_appearance_translation_language_automatic_description">應用程式語言，或當應用程式為英文時使用系統語言</string>
     <string name="settings_section_theme">主題</string>
     <string name="settings_appearance_theme_mode">主題模式</string>
     <string name="settings_theme_light">淺色</string>
@@ -1042,7 +1084,7 @@
     <string name="settings_accent_remove_color_description">移除已儲存的色彩</string>
     <string name="settings_section_app_cards">應用程式卡片</string>
     <string name="settings_app_cards_color_all">每張卡片的色彩</string>
-    <string name="settings_app_cards_color_all_desc">您個別自訂的卡片會保留自己的色彩</string>
+    <string name="settings_app_cards_reset_overrides">重設覆寫</string>
     <string name="settings_toggle_app_icons_label">下載缺失的應用程式圖示</string>
     <string name="settings_toggle_app_icons_desc">從 publicmetadata.co.uk 獲取本地或已連接設備中找不到的應用程式之 Play 商店圖示，快取 30 天。會發送應用程式套件名稱。關閉時，應用程式將顯示其初始圖示</string>
     <string name="settings_appearance_more_apps_card">更多應用程式卡片</string>
@@ -1062,6 +1104,8 @@
     <string name="settings_background_particles">粒子</string>
     <string name="settings_background_lava">熔岩燈</string>
     <string name="settings_background_matrix">矩陣</string>
+    <string name="settings_background_halloween">萬聖節</string>
+    <string name="settings_background_fireworks">煙花</string>
     <string name="settings_background_random">隨機</string>
     <string name="settings_background_random_active">目前正在播放 %1$s</string>
     <string name="settings_background_random_interval_title">變更背景</string>
@@ -1073,6 +1117,9 @@
     <string name="settings_background_random_interval_desc_3days">每三個本地日曆日變更一次</string>
     <string name="settings_toggle_parallax_label">視差效果</string>
     <string name="settings_toggle_parallax_desc">背景隨滑鼠移動</string>
+    <string name="settings_appearance_seasonal_themes">季節性主題</string>
+    <string name="settings_appearance_seasonal_themes_description">節慶圖案與假日問候</string>
+    <string name="settings_appearance_seasonal_background_notice">%1$s 背景圖會持續顯示，直到 %2$s，當季節性主題開啟時</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">專家模式</string>
     <string name="settings_toggle_expert_mode_desc">完全掌控修補程式的選取與設定</string>
@@ -1134,12 +1181,15 @@
     <string name="settings_cache_confirm_app_icons_title">確定要清除應用程式圖示快取？</string>
     <string name="settings_cache_confirm_app_icons_message">這將刪除所有應用程式圖標，包括從 Play 商店下載的圖標。當應用程式再次顯示時，圖標將會恢復</string>
     <string name="settings_cache_category_downloaded_apks">已下載的 APK</string>
+    <string name="settings_cache_category_translations">翻譯</string>
     <string name="settings_cache_confirm_downloaded_apks_title">刪除已下載的 APK？</string>
     <string name="settings_cache_confirm_downloaded_apks_message">這將刪除由輔助程式下載的原始 APK。保留的原始檔和已修補的應用程式不會受到影響</string>
+    <string name="settings_cache_confirm_translations_title">清除翻譯？</string>
+    <string name="settings_cache_confirm_translations_message">這將刪除快取的更新日誌和補丁說明翻譯。需要時將再次獲取</string>
     <string name="settings_cache_category_cleared">已清除 %1$s</string>
     <string name="settings_cache_category_clear_failed">無法清除 %1$s</string>
     <string name="settings_cache_confirm_title">確定要清除快取？</string>
-    <string name="settings_cache_confirm_message">這將刪除下載的修補程式、下載的 APK、紀錄、暫存檔、應用程式圖標和頭像。修補程式、圖標和頭像將在需要時重新下載</string>
+    <string name="settings_cache_confirm_message">這將刪除已下載的補丁、已下載的 APK、日誌、暫存檔、應用程式圖示、頭像和翻譯。補丁、圖示、頭像和翻譯將在需要時重新下載</string>
     <string name="settings_storage_open_app_data_button">開啟應用程式資料</string>
     <string name="settings_storage_open_logs_button">開啟記錄</string>
     <string name="settings_section_about">關於</string>
@@ -1553,4 +1603,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">由以下程式下載</string>
     <string name="download_helper_other_version">請求 %1$s · 此版本同樣受支援</string>
+    <!-- Content translation -->
+    <string name="automatic">自動</string>
+    <string name="content_translate">翻譯</string>
+    <string name="content_show_original">原文</string>
+    <string name="content_translation_failed">無法翻譯：%1$s</string>
+    <string name="content_translation_no_network">沒有網路連線</string>
 </resources>

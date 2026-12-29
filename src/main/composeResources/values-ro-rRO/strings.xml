@@ -462,6 +462,32 @@
     <string name="patching_banner_native_libs_kept">Păstrat</string>
     <string name="patching_banner_native_libs_stripped">Stripat</string>
     <string name="patching_error_failed_patches">Patch-uri eșuate: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Transformăm aplicația ta în ceva extraordinar… 🏆</string>
+    <string name="patcher_message_2">Învățăm aplicații vechi trucuri noi… 🎩</string>
+    <string name="patcher_message_3">Oferim aplicației tale o revizie digitală… 🔧</string>
+    <string name="patcher_message_4">Preparăm magie digitală… ☕</string>
+    <string name="patcher_message_5">Se recomandă o pauză de cafea… ☕</string>
+    <string name="patcher_message_6">Uită-te afară, e frumos afară… 🌤️</string>
+    <string name="patcher_message_7">Ajustăm 1 și 0… 🤖</string>
+    <string name="patcher_message_8">Descurcăm spaghete digitale… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Se încearcă repararea bug-urilor din aplicația nepatch-uită… 🪲</string>
+    <string name="patcher_message_10">Patch-urile excelente merită așteptarea… ⏳</string>
+    <string name="patcher_message_11">Lustruim pixelii până strălucesc… 💎</string>
+    <string name="patcher_message_12">Vă rugăm să rămâneți așezați până când căpitanul stinge semnul "Patching in progress"… 💺✈️</string>
+    <string name="patcher_message_13">Pregătim aplicația ta patch-uită, caldă și proaspătă… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Negociem politicos cu bytecode-ul… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Toate sistemele nominale… traiectoria patch-uirii este stabilă… 🚀</string>
+    <string name="patcher_message_16">Stoarcem putere suplimentară, ca sucul dintr-o lămâie digitală… 🍋</string>
+    <string name="patcher_message_17">Încurajăm aplicația să își accepte noua variantă, mai bună… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Schimbăm starea aplicației de la nepatch-uită la patch-uită… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Aplicația ta are febră, iar singura rețetă este mai multe patch-uri… 🩺🔔</string>
+    <string name="patcher_message_20">Eliminăm absurditățile. Vă rugăm să așteptați… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Patch-are altă aplicație</string>
     <string name="patcher_report_title">Raport de patch-uire</string>
@@ -978,6 +1004,7 @@
     <string name="settings_cache_desc_logs">Fișiere de log ale aplicației și dump-uri logcat ale dispozitivului</string>
     <string name="settings_cache_desc_app_icons">Pictograme din APK-uri, dispozitive și Play Store</string>
     <string name="settings_cache_desc_avatars">Avatare de contributori și susținători stocate în cache</string>
+    <string name="settings_cache_desc_translations">Traduceri cache ale jurnalerelor de modificări și descrierilor patch-urilor</string>
     <string name="settings_cache_desc_downloaded_apks">APK-uri originale descărcate de aplicațiile helper</string>
     <string name="settings_preview_title">Previzualizare în timp real</string>
     <string name="settings_preview_subtitle">Modificările se aplică instantaneu</string>
@@ -1022,6 +1049,8 @@
     <string name="settings_language_dialog_title">Limbă aplicație</string>
     <string name="settings_language_translate_title">Ajută la traducerea Morphe</string>
     <string name="settings_language_search_no_results">Nu s-au găsit rezultate</string>
+    <string name="settings_appearance_translation_language">Traduceți conținutul în</string>
+    <string name="settings_appearance_translation_language_automatic_description">Limba aplicației, sau limba sistemului în timp ce aplicația este în limba engleză</string>
     <string name="settings_section_theme">Temă</string>
     <string name="settings_appearance_theme_mode">Mod temă</string>
     <string name="settings_theme_light">Luminoasă</string>
@@ -1041,7 +1070,7 @@
     <string name="settings_accent_remove_color_description">Elimină culoarea salvată</string>
     <string name="settings_section_app_cards">Carduri de aplicații</string>
     <string name="settings_app_cards_color_all">Culoare pentru fiecare card</string>
-    <string name="settings_app_cards_color_all_desc">Cardurile pe care le-ați personalizat individual își păstrează propria culoare</string>
+    <string name="settings_app_cards_reset_overrides">Resetare suprascrieri</string>
     <string name="settings_toggle_app_icons_label">Descarcă pictogramele lipsă ale aplicațiilor</string>
     <string name="settings_toggle_app_icons_desc">Preia pictogramele Play Store de la publicmetadata.co.uk pentru aplicațiile care nu sunt găsite local sau pe un dispozitiv conectat, cache-uit timp de 30 de zile. Trimite numele pachetului aplicației. Când este dezactivat, aplicațiile își afișează pictogramele inițiale</string>
     <string name="settings_appearance_more_apps_card">Card Mai multe aplicații</string>
@@ -1133,12 +1162,15 @@
     <string name="settings_cache_confirm_app_icons_title">Șterge cache-ul pictogramelor aplicațiilor?</string>
     <string name="settings_cache_confirm_app_icons_message">Această acțiune șterge toate pictogramele aplicațiilor, inclusiv cele descărcate din Play Store. Acestea revin atunci când aplicațiile sunt afișate din nou</string>
     <string name="settings_cache_category_downloaded_apks">APK-uri descărcate</string>
+    <string name="settings_cache_category_translations">Traduceri</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Ștergi APK-urile descărcate?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Această acțiune va șterge APK-urile originale descărcate de aplicațiile helper. Originalele păstrate și aplicațiile patch-uite nu sunt afectate</string>
+    <string name="settings_cache_confirm_translations_title">Șterge traducerile?</string>
+    <string name="settings_cache_confirm_translations_message">Această acțiune șterge traducerile cache pentru jurnalul de modificări și descrierea patch-urilor. Acestea vor fi descărcate din nou când va fi necesar</string>
     <string name="settings_cache_category_cleared">%1$s șters</string>
     <string name="settings_cache_category_clear_failed">Nu s-a putut șterge %1$s</string>
     <string name="settings_cache_confirm_title">Șterge cache-ul?</string>
-    <string name="settings_cache_confirm_message">Aceasta șterge patch-urile descărcate, APK-urile descărcate, jurnalele, fișierele temporare, pictogramele aplicațiilor și avatarele. Patch-urile, pictogramele și avatarele vor fi descărcate din nou atunci când este necesar</string>
+    <string name="settings_cache_confirm_message">Această acțiune șterge patch-urile descărcate, fișierele APK descărcate, jurnalele, fișierele temporare, pictogramele aplicației, avatarele și traducerile. Patch-urile, pictogramele, avatarele și traducerile se vor descărca din nou când va fi necesar</string>
     <string name="settings_storage_open_app_data_button">Deschide datele aplicației</string>
     <string name="settings_storage_open_logs_button">Deschide jurnalele</string>
     <string name="settings_section_about">Despre</string>
@@ -1552,4 +1584,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Descărcat de</string>
     <string name="download_helper_other_version">Solicitat %1$s · această versiune este de asemenea suportată</string>
+    <!-- Content translation -->
+    <string name="automatic">Automat</string>
+    <string name="content_translate">Traduce</string>
+    <string name="content_show_original">Original</string>
+    <string name="content_translation_failed">Traducerea a eșuat: %1$s</string>
+    <string name="content_translation_no_network">Nu există conexiune la internet</string>
 </resources>

@@ -468,6 +468,32 @@
     <string name="patching_banner_native_libs_kept">Запазени</string>
     <string name="patching_banner_native_libs_stripped">Премахнати</string>
     <string name="patching_error_failed_patches">Неуспешни кръпки: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Превръщаме приложението ти в нещо страхотно… 🏆</string>
+    <string name="patcher_message_2">Обучаваме старите приложения на нови трикове… 🎩</string>
+    <string name="patcher_message_3">Правим цифрово обслужване на приложението ви… 🔧</string>
+    <string name="patcher_message_4">Готвим цифрова магия… ☕</string>
+    <string name="patcher_message_5">Препоръчваме почивка за кафе… ☕</string>
+    <string name="patcher_message_6">Погледнете навън, там е хубаво… ☀️</string>
+    <string name="patcher_message_7">Настройваме 1-ците и 0-те… 🤖</string>
+    <string name="patcher_message_8">Разплитаме цифровите спагети… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Отстраняване на грешки в непачнатото приложение… 🪲</string>
+    <string name="patcher_message_10">Добрите пачове си струват чакането… ⏳</string>
+    <string name="patcher_message_11">Полираме пикселите, докато заблестят… 💎</string>
+    <string name="patcher_message_12">Моля, останете на местата си, докато капитанът изключи знака "Пачване в ход"… 💺✈️</string>
+    <string name="patcher_message_13">Приготвяме пачваното ви приложение, горещо и прясно… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Преговарям учтиво с байткода… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Всички системи са номинални… траекторията на пачването е стабилна… 🚀</string>
+    <string name="patcher_message_16">Изстискано се допълнителна мощност, като сок от дигитален лимон… 🍋</string>
+    <string name="patcher_message_17">Насърчаваме приложението да приеме новото си, по-добро аз… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Промяна на суперпозицията на приложението от непачвано на пачвано… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Вашето приложение има температура, а единствената рецепта е още пачове… 🩺🔔</string>
+    <string name="patcher_message_20">Премахване на излишностите. Моля, изчакайте… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Пачване на друго</string>
     <string name="patcher_report_title">Отчет за пачване</string>
@@ -984,6 +1010,7 @@
     <string name="settings_cache_desc_logs">Лог файлове на приложението и logcat дампове на устройството</string>
     <string name="settings_cache_desc_app_icons">Икони от APK, устройства и Play Store</string>
     <string name="settings_cache_desc_avatars">Кеширани аватари на приносители и подкрепители</string>
+    <string name="settings_cache_desc_translations">Кеширани преводи на промените и описанията на пачовете</string>
     <string name="settings_cache_desc_downloaded_apks">Оригинални APK файлове, изтеглени от помощни приложения</string>
     <string name="settings_preview_title">Преглед на живо</string>
     <string name="settings_preview_subtitle">Промените се прилагат незабавно</string>
@@ -1028,6 +1055,8 @@
     <string name="settings_language_dialog_title">Език на приложението</string>
     <string name="settings_language_translate_title">Помогнете за превода на Morphe</string>
     <string name="settings_language_search_no_results">Няма намерени резултати</string>
+    <string name="settings_appearance_translation_language">Преведи съдържанието на</string>
+    <string name="settings_appearance_translation_language_automatic_description">Език на приложението или системният език, докато приложението е на английски</string>
     <string name="settings_section_theme">Тема</string>
     <string name="settings_appearance_theme_mode">Режим на темата</string>
     <string name="settings_theme_light">Светла</string>
@@ -1047,7 +1076,7 @@
     <string name="settings_accent_remove_color_description">Премахване на запазения цвят</string>
     <string name="settings_section_app_cards">Карти на приложения</string>
     <string name="settings_app_cards_color_all">Цвят за всяка карта</string>
-    <string name="settings_app_cards_color_all_desc">Карти, които сте персонализирали индивидуално, запазват своя цвят</string>
+    <string name="settings_app_cards_reset_overrides">Нулиране на ръчните настройки</string>
     <string name="settings_toggle_app_icons_label">Изтегляне на липсващи икони на приложения</string>
     <string name="settings_toggle_app_icons_desc">Извлича икони от Play Store от publicmetadata.co.uk за приложения, които не са намерени локално или на свързано устройство, кеширани за 30 дни. Изпраща името на пакета на приложението. Когато е изключено, приложенията показват своите първоначални</string>
     <string name="settings_appearance_more_apps_card">Картичка "Още приложения"</string>
@@ -1139,12 +1168,15 @@
     <string name="settings_cache_confirm_app_icons_title">Изчистване на кеша на иконите на приложенията?</string>
     <string name="settings_cache_confirm_app_icons_message">Това изтрива всички икони на приложенията, включително тези, изтеглени от Play Store. Те се появяват отново, когато приложенията бъдат показани пак</string>
     <string name="settings_cache_category_downloaded_apks">Изтеглени APK файлове</string>
+    <string name="settings_cache_category_translations">Преводи</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Изтриване на изтеглените APK файлове?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Това ще изтрие оригиналните APK файлове, изтеглени от помощни приложения. Запазените оригинали и пачнатите приложения не са засегнати</string>
+    <string name="settings_cache_confirm_translations_title">Изтриване на преводите?</string>
+    <string name="settings_cache_confirm_translations_message">Това изтрива кешираните преводи на списъка с промени и описанието на пачовете. Те ще бъдат изтеглени отново при необходимост</string>
     <string name="settings_cache_category_cleared">%1$s е изчистен</string>
     <string name="settings_cache_category_clear_failed">Неуспешно изчистване на %1$s</string>
     <string name="settings_cache_confirm_title">Изчистване на кеша?</string>
-    <string name="settings_cache_confirm_message">Това изтрива изтеглени пачове, изтеглени APK файлове, логове, временни файлове, икони на приложения и аватари. Пачовете, иконите и аватарите се изтеглят отново при нужда</string>
+    <string name="settings_cache_confirm_message">Това изтрива изтеглените пачове, изтеглените APK файлове, логове, временни файлове, икони на приложението, аватари и преводи. Пачовете, иконите, аватарите и преводите се изтеглят отново при необходимост</string>
     <string name="settings_storage_open_app_data_button">Отвори данните на приложението</string>
     <string name="settings_storage_open_logs_button">Отвори журналите</string>
     <string name="settings_section_about">Относно</string>
@@ -1558,4 +1590,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Свалено чрез</string>
     <string name="download_helper_other_version">Заявена %1$s · тази версия също се поддържа</string>
+    <!-- Content translation -->
+    <string name="automatic">Автоматично</string>
+    <string name="content_translate">Преведи</string>
+    <string name="content_show_original">Оригинал</string>
+    <string name="content_translation_failed">Неуспешен превод на: %1$s</string>
+    <string name="content_translation_no_network">Няма интернет връзка</string>
 </resources>

@@ -272,6 +272,18 @@
     <string name="home_greeting_super_late_3">Már megéri fent maradni egy módosításért</string>
     <string name="home_greeting_super_late_4">Csak te és a szerverek vagytok ébren</string>
     <string name="home_greeting_super_late_5">Éjszakai műszak, maximális pörgés</string>
+    <string name="home_greeting_halloween_1">Cukorkát vagy módosítást?</string>
+    <string name="home_greeting_halloween_2">Ezekben az APK-kban nincsenek szellemek, ellenőriztük</string>
+    <string name="home_greeting_halloween_3">Hátborzongató időszak, friss módosítások</string>
+    <string name="home_greeting_halloween_4">Valami gonosz módosít erre</string>
+    <string name="home_greeting_winter_1">Kellemes ünnepeket, friss módosításokat</string>
+    <string name="home_greeting_winter_2">Hadd hulljon a hó, hadd jöjjön a patch</string>
+    <string name="home_greeting_winter_3">Új év, új módosítások</string>
+    <string name="home_greeting_winter_4">Módosítás a hóban</string>
+    <string name="home_greeting_new_year_1">Boldog Új Évet Kívánunk!</string>
+    <string name="home_greeting_new_year_2">Visszaszámlálás a friss módosításokig</string>
+    <string name="home_greeting_new_year_3">Új év, ugyanazok a reklámmentes alkalmazások</string>
+    <string name="home_greeting_new_year_4">Ki a régi verziókkal, be az újjal</string>
     <string name="home_action_reinstall_to_device">Újratelepítés (ADB)</string>
     <string name="home_drag_overlay_title">Húzza ide az APK(kat) a javításhoz</string>
     <string name="home_drag_overlay_subtitle">Húzzon ide 1 fájlt a felkészítéshez &amp; ellenőrzéshez · Húzzon ide 2+ fájlt a Batch Patcher megnyitásához</string>
@@ -463,6 +475,32 @@
     <string name="patching_banner_native_libs_kept">Megtartva</string>
     <string name="patching_banner_native_libs_stripped">Eltávolítva</string>
     <string name="patching_error_failed_patches">Sikertelen javítások: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Az alkalmazásod átalakítása valami nagyszerűvé… 🏆</string>
+    <string name="patcher_message_2">Régi alkalmazások tanítása új trükkökre… 🎩</string>
+    <string name="patcher_message_3">Digitális felturbózást végzünk az alkalmazáson… 🔧</string>
+    <string name="patcher_message_4">Digitális varázslat főzése… ☕</string>
+    <string name="patcher_message_5">Kávészünet ajánlott… ☕</string>
+    <string name="patcher_message_6">Nézz ki, szép idő van odakint… 🌤️</string>
+    <string name="patcher_message_7">1-esek és 0-k beállítása… 🤖</string>
+    <string name="patcher_message_8">Digitális spagetti kibogozása… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Hibák javítása a nem módosított alkalmazásban… 🪲</string>
+    <string name="patcher_message_10">A nagyszerű módosítások megérik a várakozást… ⏳</string>
+    <string name="patcher_message_11">Képpontok polírozása, amíg nem ragyognak… 💎</string>
+    <string name="patcher_message_12">Kérjük maradj ülve, amíg a kapitány kikapcsolja a "Módosítás folyamatban" feliratot... 💺✈️</string>
+    <string name="patcher_message_13">A módosított alkalmazásod elkészítése, forró és friss… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Udvarias tárgyalás a bájtkóddal… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Minden rendszer nominális… a módosítási pálya stabil… 🚀</string>
+    <string name="patcher_message_16">Extra teljesítmény kipréselése, mint a digitális citromból a lé… 🍋</string>
+    <string name="patcher_message_17">Az alkalmazás ösztönzése, hogy elfogadja az új, jobb énjét… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Az alkalmazás szuperpozíciójának megváltoztatása módosítás nélküliről módosítottra… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Az alkalmazásod lázas, és az egyetlen gyógyír rá a mégtöbb módosítás… 🩺🔔</string>
+    <string name="patcher_message_20">Felesleges adatok törlése. Kis türelmet… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Másik javítása</string>
     <string name="patcher_report_title">Módosítási jelentés</string>
@@ -866,6 +904,7 @@
     <string name="settings_foreign_key_ask">Minden alkalommal kérdezze</string>
     <string name="settings_storage_caches">Gyorsítótárak</string>
     <string name="settings_storage_clear_all_button">Összes törlése</string>
+    <string name="settings_cache_desc_translations">A változásnaplók és a javítási leírások gyorsít anzi tárolt fordításai</string>
     <string name="settings_cache_desc_downloaded_apks">A segédalkalmazások által letöltött eredeti APK-k</string>
     <string name="settings_next_patch_step_strip">Libek eltávolítása</string>
     <string name="settings_next_patch_skipped">kit kihagyva</string>
@@ -877,6 +916,8 @@
     <string name="settings_language_dialog_title">Alkalmazás nyelve</string>
     <string name="settings_language_translate_title">Segíts lefordítani a Morphe alkalmazást</string>
     <string name="settings_language_search_no_results">Nincs találat</string>
+    <string name="settings_appearance_translation_language">Tartalom fordítása a következő nyelvre</string>
+    <string name="settings_appearance_translation_language_automatic_description">Az alkalmazás nyelve, vagy a rendszer nyelve, ha az alkalmazás angol nyelven van</string>
     <string name="settings_section_theme">Téma</string>
     <string name="settings_appearance_theme_mode">Téma mód</string>
     <string name="settings_theme_light">Világos</string>
@@ -894,7 +935,7 @@
     <string name="settings_accent_remove_color_description">Mentett szín eltávolítása</string>
     <string name="settings_section_app_cards">Alkalmazáskártyák</string>
     <string name="settings_app_cards_color_all">Szín minden kártyához</string>
-    <string name="settings_app_cards_color_all_desc">Az egyenként testreszabott kártyák megtartják a saját színüket</string>
+    <string name="settings_app_cards_reset_overrides">Felülírások alapértelmezése</string>
     <string name="settings_appearance_more_apps_card">További alkalmazások kártya</string>
     <string name="settings_appearance_greeting_phrases">Üdvözlő szövegek</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Köszöntő üzenetet jelenít meg</string>
@@ -971,12 +1012,15 @@
     <string name="settings_cache_confirm_avatars_message">Ez törli az összes gyorsítótárba mentett távoli avatar képet</string>
     <string name="settings_cache_confirm_app_icons_title">Töröljük az alkalmazás ikon gyorsítótárát?</string>
     <string name="settings_cache_category_downloaded_apks">Letöltött APK-k</string>
+    <string name="settings_cache_category_translations">Fordítások</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Töröljük a letöltött APK-kat?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Ez törli a segédalkalmazások által letöltött eredeti APK-kat. A megőrzött eredetikeket és a módosított alkalmazásokat ez nem érinti</string>
+    <string name="settings_cache_confirm_translations_title">Töröljük a fordításokat?</string>
+    <string name="settings_cache_confirm_translations_message">Ez törli a gyorsít anzi tárazott változtatási napló és javítási leírás fordításait. Ezeket szükség esetén újra lekéri</string>
     <string name="settings_cache_category_cleared">%1$s törölve</string>
     <string name="settings_cache_category_clear_failed">Nem sikerült törölni: %1$s</string>
     <string name="settings_cache_confirm_title">Törölje a gyorsítotárat?</string>
-    <string name="settings_cache_confirm_message">Ez törli a letöltött patchereket, letöltött APK-kat, naplókat, ideiglenes fájlokat, alkalmazási ikonokat és avatarokat. A patcherek, ikonok és avatarok szükség esetén újra letöltésre kerülnek</string>
+    <string name="settings_cache_confirm_message">Ez törli a letöltött javításokat, letöltött APK-kat, naplókat, ideiglenes fájlokat, alkalmazási ikonokat, avatarokat és fordításokat. A javítások, ikonok, avatarok és fordítások szükség esetén újra letöltődnek</string>
     <string name="settings_storage_open_app_data_button">Alkalmazásadatok megnyitása</string>
     <string name="settings_storage_open_logs_button">Naplók megnyitása</string>
     <string name="settings_section_about">Névjegy</string>
@@ -1230,4 +1274,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Letöltötte</string>
     <string name="download_helper_other_version">Kérvényezett %1$s · ez a verzió is támogatott</string>
+    <!-- Content translation -->
+    <string name="automatic">Automatikus</string>
+    <string name="content_translate">Fordíts</string>
+    <string name="content_show_original">Eredeti</string>
+    <string name="content_translation_failed">Nem sikerült lefordítani: %1$s</string>
+    <string name="content_translation_no_network">Nincs internetkapcsolat</string>
 </resources>

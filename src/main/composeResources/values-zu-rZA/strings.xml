@@ -463,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">Kugcinwe</string>
     <string name="patching_banner_native_libs_stripped">Kususiwe</string>
     <string name="patching_error_failed_patches">Ama-patch wehlulekile: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Sishintsha i-app yakho ibe into emangalisayo… 🏆</string>
+    <string name="patcher_message_2">Kufundisa izinhlelo zakudala amasu amasha… 🎩</string>
+    <string name="patcher_message_3">Kunikeza uhlelo lwakho ukulungiswa kwe-digital… 🔧</string>
+    <string name="patcher_message_4">Kuphekwa umlingo we-digital… ☕</string>
+    <string name="patcher_message_5">Kuncomeka ukuba uthathe ikhefu lekofi… ☕</string>
+    <string name="patcher_message_6">Bheka ngaphandle, kumnandi lapho… 🌤️</string>
+    <string name="patcher_message_7">Kulungiswa ama-1 nama-0… 🤖</string>
+    <string name="patcher_message_8">Kuxazululwa i-spaghetti ye-digital… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Kulungiswa amaphutha ohlelweni olungakaphathwa… 🪲</string>
+    <string name="patcher_message_10">Ama-patches amahle afanele ukulindelwa… ⏳</string>
+    <string name="patcher_message_11">Kuhlanzwa ama-pixels kuze kube khanya… 💎</string>
+    <string name="patcher_message_12">Sicela uhlale uhleli uze kube yilapho ukapteni ecisha uphawu lwe- "Patching in progress"… 💺✈️</string>
+    <string name="patcher_message_13">Sipheka i-app yakho ephatshwe, isashisa futhi isashisa… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Sixoxisana ngokunene nekhodi ye-app… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Onke amasistimu ahamba kahle… indlela yokupatshela ihleleke… 🚀</string>
+    <string name="patcher_message_16">Sikhipha amandla engeziwe, njengoju olivela elemone lasedijithali… 🍋</string>
+    <string name="patcher_message_17">Sikhuthaza i-app ukuba yamukele isimo sayo esisha nesingcono… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Sishintsha isimo se-app kusukela ekungaphatshweni ukuya ekuphatshweni… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">I-app yakho inomusha, futhi ukwelashwa kwayo kuphela ukwengeza amapatshi… 🩺🔔</string>
+    <string name="patcher_message_20">Kususwa izinto ezingenasizakala. Sicela ulindele… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Patch elinye</string>
     <string name="patcher_report_title">Umbiko wokulungisa</string>
@@ -979,6 +1005,7 @@
     <string name="settings_cache_desc_logs">Amafayela ama-log ohlelo kanye nama-logcat dumps edivayisi</string>
     <string name="settings_cache_desc_app_icons">Ama-icons okuvela kuma-APK, amadivayisi nase-Play Store</string>
     <string name="settings_cache_desc_avatars">Ama-avatar abagayeli nabasekela agcinwe</string>
+    <string name="settings_cache_desc_translations">Izihumushi ezigcinwe zezinguqulo kanye nezincazelo zezinhlelo</string>
     <string name="settings_cache_desc_downloaded_apks">Ama-APK aqala download-wa izinhlelo zezisizalo</string>
     <string name="settings_preview_title">Ukubuka okuqondile</string>
     <string name="settings_preview_subtitle">Izinguquko zisebenza khona manje</string>
@@ -1023,6 +1050,8 @@
     <string name="settings_language_dialog_title">Ulimi lohlelo</string>
     <string name="settings_language_translate_title">Siza ukuhumusha i-Morphe</string>
     <string name="settings_language_search_no_results">Akukho imiphumela etholakele</string>
+    <string name="settings_appearance_translation_language">Humusha okuqukethwe kube</string>
+    <string name="settings_appearance_translation_language_automatic_description">Ulimi we-App, noma ulimi lwesistimu ngenkathi i-app isesiNgisini</string>
     <string name="settings_section_theme">Indikimba</string>
     <string name="settings_appearance_theme_mode">Imodeli yetheme</string>
     <string name="settings_theme_light">Okukhanyayo</string>
@@ -1042,7 +1071,7 @@
     <string name="settings_accent_remove_color_description">Susa umbala ogcinwe</string>
     <string name="settings_section_app_cards">Amakhadi ohlelo</string>
     <string name="settings_app_cards_color_all">Umbala walonke ikhadi</string>
-    <string name="settings_app_cards_color_all_desc">Amakhadi owashintsha wena aqhubeka nokuba nombala wawo</string>
+    <string name="settings_app_cards_reset_overrides">Setha kabusha ukudlula</string>
     <string name="settings_toggle_app_icons_label">Landa ama-icon e-app ashodekile</string>
     <string name="settings_toggle_app_icons_desc">Kuthola ama-icon e-Play Store ku-publicmetadata.co.uk kwizinhlelo ezingatholakali ngokwendawu noma kudivayisi exhunywe, kugcinwe izinsuku ezingu-30. Ithumela igama lepakeji lenhlelo. Uma icishwe, izinhlelo zikhombisa ezokuqala kwazo</string>
     <string name="settings_appearance_more_apps_card">Ikhadi lezincwadi eziningi</string>
@@ -1134,12 +1163,15 @@
     <string name="settings_cache_confirm_app_icons_title">Sula i-cache yezithombe zezinhlelo?</string>
     <string name="settings_cache_confirm_app_icons_message">Lokhu kususa zonke izithombe ze-app, kuhlanganise nezilandawe ku-Play Store. Buyela lapho izinhlelo zedijithali zibonakala futhi</string>
     <string name="settings_cache_category_downloaded_apks">Ama-APK alandiwe</string>
+    <string name="settings_cache_category_translations">Ukuhumusha</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Sus’ ama-APK alandiwe?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Lokhu kuzosusa ama-APK aqala download-wa izinhlelo zezisizalo. Ama-original agcinwe nezinhlelo ezenziwe (patched) azikhathala</string>
+    <string name="settings_cache_confirm_translations_title">Sususwe ukuhumusha?</string>
+    <string name="settings_cache_confirm_translations_message">Lokhu kususa ukuhumusha kwe-changelog kanye nezincazelo zezinhlelo ezigcinwe. Kuzotholakala futhi lapho kudingeka</string>
     <string name="settings_cache_category_cleared">%1$s isusaswe</string>
     <string name="settings_cache_category_clear_failed">Kuhleleke ukusula u-%1$s</string>
     <string name="settings_cache_confirm_title">Sula i-cache?</string>
-    <string name="settings_cache_confirm_message">Lokhu kususa ama-patches adownload-we, ama-APK adownload-we, ama-logs, amafayela wesikhashana, izithombe zezinhlelo nama-avatars. Ama-patches, izithombe nama-avatars adownload-wa futhi lapho edingeka</string>
+    <string name="settings_cache_confirm_message">Lokhu kususa izinhlelo ezilandwe, ama-APK alandwe, ama-log, amafayela wesikhashana, ama-icon e-app, ama-avatar nokuhumusha. Izinhlelo, ama-icon, ama-avatar nokuhumusha kuyalandwa futhi lapho kudingeka</string>
     <string name="settings_storage_open_app_data_button">Vula idatha yo-app</string>
     <string name="settings_storage_open_logs_button">Vula ama-logs</string>
     <string name="settings_section_about">Mayelana</string>
@@ -1553,4 +1585,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Kulandwe ngu</string>
     <string name="download_helper_other_version">Kuceliwe u %1$s · le nguqulo nayo iyasekelwa</string>
+    <!-- Content translation -->
+    <string name="automatic">Okuzenzakalelayo</string>
+    <string name="content_translate">Humusha</string>
+    <string name="content_show_original">Okuyisisekelo</string>
+    <string name="content_translation_failed">Kuhlulekile ukuhumusha: %1$s</string>
+    <string name="content_translation_no_network">Akukho uxhumano lukanethiwekhi</string>
 </resources>

@@ -276,6 +276,11 @@
     <string name="home_greeting_super_late_3">لە ئێستادا، تەنها بەدەرەو و پاتچ بکە</string>
     <string name="home_greeting_super_late_4">تۆ و سێرڤەرەکان، هەردووکەت بەدەرەوین</string>
     <string name="home_greeting_super_late_5">شەوان و بەرهەمدار</string>
+    <string name="home_greeting_halloween_1">فێڵ یان پاتچ؟</string>
+    <string name="home_greeting_halloween_2">هیچ شەیتانێک لە نێو ئەم APKانەدا نییە، پشکنینمان کردووە</string>
+    <string name="home_greeting_halloween_3">وەرزی ترسناک، پاتچە نوێیەکان</string>
+    <string name="home_greeting_halloween_4">شتێکی ترسناک بەرەو ئەم پاتچانە دێت</string>
+    <string name="home_greeting_winter_1">بۆنەکانتان پیرۆز بێت، پاتچە نوێیەکان</string>
     <string name="home_action_reinstall_to_device">دووبارە دابەزاندن (ADB)</string>
     <string name="home_drag_overlay_title">APK(کان) لێرە دابنێ بۆ پاتچکردن</string>
     <string name="home_drag_overlay_subtitle">١ فایل لێرە دابنێ بۆ ئامادەکردن &amp; پشکنین · ٢ فایل یان زیاتر لێرە دابنێ بۆ کردنەوەی Batch Patcher</string>
@@ -467,6 +472,32 @@
     <string name="patching_banner_native_libs_kept">پارێزراوە</string>
     <string name="patching_banner_native_libs_stripped">لابراوە</string>
     <string name="patching_error_failed_patches">پاتچەکانی سەرکەوتوو نەبوون: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">گۆڕینی کاربەرنامەکەت بۆ شتێکی نایاب… 🏆</string>
+    <string name="patcher_message_2">فێرکردنی فێڵێکی نوێ بۆ ئەپە کۆنەکان… 🎩</string>
+    <string name="patcher_message_3">پێدانی دەستکاری دیجیتاڵی بە ئەپەکەت… 🔧</string>
+    <string name="patcher_message_4">دروستکردنی جادووی دیجیتاڵی… ☕</string>
+    <string name="patcher_message_5">پشووی قاوە پێشنیار کراوە… ☕</string>
+    <string name="patcher_message_6">سەیری دەرەوە بکە، دەرەوە خۆشە… 🌤️</string>
+    <string name="patcher_message_7">ڕێکخستنی 1 و 0… 🤖</string>
+    <string name="patcher_message_8">هەڵوەشاندنەوەی سپاگێتی دیجیتاڵی… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">چارەسەرکردنی کێشەکان لە ئەپە پینەنەکراوەکە… 🪲</string>
+    <string name="patcher_message_10">پینەی مەزن شایەنی چاوەڕوانکردنن… ⏳</string>
+    <string name="patcher_message_11">بریقەدار کردنی پیکسڵەکان تا دەدرەوشێنەوە… 💎</string>
+    <string name="patcher_message_12">تکایە بە دانیشتن بمێنەرەوە تاوەکو کاپتنەکە هێمای "پینەکردن لە بەردەوامیدا" دەکوژێنێتەوە… 💺✈️</string>
+    <string name="patcher_message_13">ئامادەکردنی ئەپی پینەکراوت، گەرم و تازە… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">گفتوگۆکردن بە بەڕێزانە لەگەڵ بایت کۆد… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">هەموو سیستەمەکان ئاسایین… ڕێڕەوەکە جێگیرە… 🚀</string>
+    <string name="patcher_message_16">گوشینی وزەی زیادە، وەک شەربەتی لیمۆی دیجیتاڵی… 🍋</string>
+    <string name="patcher_message_17">هاندانی ئەپەکە بۆ باوەشکردنی خودی نوێ و پێشکەوتووتربوە… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">گۆڕینی سەرهەڵدانی ئەپەکە لە پینەنەکراوەوە بۆ پینەکراو… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">ئەپەکەت تای هەیە، و تاکە ڕەچەتەیە پینەی زیاتری بدەینێ… 🩺🔔</string>
+    <string name="patcher_message_20">لابردنی قسەی بێمانا. تکایە ئامادە بە… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">پاتچێکی تری بکە</string>
     <string name="patcher_report_title">ڕاپۆرتی پاتشکردن</string>
@@ -983,6 +1014,7 @@
     <string name="settings_cache_desc_logs">فایلەکانی لۆگی ئەپ و دۆمپەکانی logcatی ئامێر</string>
     <string name="settings_cache_desc_app_icons">ئایکۆنەکانی APK، ئامێرەکان و Play Store</string>
     <string name="settings_cache_desc_avatars">ئەڤاتارەکانی کاشکراوی بەشدارکەران و پشتگیران</string>
+    <string name="settings_cache_desc_translations">وەرگێڕانەکانی پاشکەوتکراوی گۆڕانکارییەکان و وەسفی پاتچەکان</string>
     <string name="settings_cache_desc_downloaded_apks">APKیە ڕەسەنەکانی داگرتراو لەلایەن ئەپەکانی یارمەتیدەرەوە</string>
     <string name="settings_preview_title">پێشبینی ڕاستەوخۆ</string>
     <string name="settings_preview_subtitle">گۆڕانکارییەکان دەستبەجێ جێبەجێ دەبن</string>
@@ -1027,6 +1059,8 @@
     <string name="settings_language_dialog_title">زمانی ئەپ</string>
     <string name="settings_language_translate_title">یارمەتی وەرگێڕانی Morphe بدە</string>
     <string name="settings_language_search_no_results">هیچ ئەنجامێک نەدۆزرایەوە</string>
+    <string name="settings_appearance_translation_language">وەرگێڕانی ناوەڕۆک بۆ</string>
+    <string name="settings_appearance_translation_language_automatic_description">زمانی ئەپەکە، یان زمانی سیستمەکە کاتێک ئەپەکە بە زمانی ئینگلیزییە</string>
     <string name="settings_section_theme">تێما</string>
     <string name="settings_appearance_theme_mode">شێوازی تێما</string>
     <string name="settings_theme_light">ڕووناک</string>
@@ -1046,7 +1080,7 @@
     <string name="settings_accent_remove_color_description">ڕەنگی پاشەکەوتکراو لابدە</string>
     <string name="settings_section_app_cards">کارتەکانی ئەپ</string>
     <string name="settings_app_cards_color_all">ڕەنگ بۆ هەموو کارتەکان</string>
-    <string name="settings_app_cards_color_all_desc">ئەو کارتانەی کە بە شێوەیەکی تاکەکەس گۆڕیانت تێدا کردووە ڕەنگی خۆیان دەپارێزن</string>
+    <string name="settings_app_cards_reset_overrides">سەرەتای گۆڕانکارییەکان بگەڕێنەرەوە</string>
     <string name="settings_toggle_app_icons_label">داگرتنی ئایکۆنە نەمانەوەکانی ئەپەکان</string>
     <string name="settings_toggle_app_icons_desc">ئایکۆنەکانی Play Store لە publicmetadata.co.uk وەردەگرێت بۆ ئەو ئەپانەی کە لە ناو کۆمپیوتەرەکە یان ئامێرێکی بەستراوەدا نەدۆزرێنەوە، بۆ ماوەی ٣٠ ڕۆژ پاشەکەوت دەکرێن. ناوی پاکێجی ئەپەکە دەنێرێت. کاتێک کوژاوەیە، ئەپەکان شێوە سەرەتایییەکانیان نیشان دەدەن</string>
     <string name="settings_appearance_more_apps_card">کارتی بەرنامەی زیاتر</string>
@@ -1066,6 +1100,7 @@
     <string name="settings_background_particles">تەنۆلکەکان</string>
     <string name="settings_background_lava">لامپای لاڤا</string>
     <string name="settings_background_matrix">ماتریکس</string>
+    <string name="settings_background_fireworks">ئاگربازی</string>
     <string name="settings_background_random">هەڕەمەکی</string>
     <string name="settings_background_random_active">ئێستا %1$s لێدەدرێت</string>
     <string name="settings_background_random_interval_title">گۆڕینی پاشخان</string>
@@ -1138,12 +1173,15 @@
     <string name="settings_cache_confirm_app_icons_title">کەشەی وێنۆچکەکانی ئەپ پاک بکرێتەوە؟</string>
     <string name="settings_cache_confirm_app_icons_message">ئەمە هەموو ئایکۆنەکانی ئەپڵیکەیشنەکان دەسڕێتەوە، لەوانە ئەوانەی لە Play Store دابەزێنراون. دووبارە دەگەڕێنەوە کاتێک ئەپەکان دووبارە پیشان دەدرێن</string>
     <string name="settings_cache_category_downloaded_apks">APKی دابەزێندراوەکان</string>
+    <string name="settings_cache_category_translations">وەرگێڕانەکان</string>
     <string name="settings_cache_confirm_downloaded_apks_title">APKی دابەزێندراوەکان بسڕیتەوە?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">ئەمە APKیە ڕەسەنەکانی داگرتراو لەلایەن ئەپەکانی یارمەتیدەرەوە دەسڕێتەوە. ڕەسەنەکانی مانەوە و ئەپە چاککراوەکان کاریگەرییان لێ نایەت</string>
+    <string name="settings_cache_confirm_translations_title">وەرگێڕانەکان بسڕینەوە?</string>
+    <string name="settings_cache_confirm_translations_message">ئەمە وەرگێڕانەکانی کاشی گۆڕانکارییەکان و وەسفی پاتچەکان دەسڕێتەوە. دووبارە وەردەگیرێنەوە کاتێک پێویست بن</string>
     <string name="settings_cache_category_cleared">%1$s پاککرا وه‌</string>
     <string name="settings_cache_category_clear_failed">شکستی هێنا لە پاککردنەوەی %1$s</string>
     <string name="settings_cache_confirm_title">کاش پاکبکرێتەوە؟</string>
-    <string name="settings_cache_confirm_message">ئەمە پاتچەکانی داگرتراو، APKی داگرتراو، تۆمارەکان، فایلە کاتییەکان، ئایکۆنی ئەپ و ئەڤاتارەکان دەسڕێتەوە. پاتچ و ئایکۆن و ئەڤاتارەکان دووبارە دەداگریێنەوە کاتێک پێویست بن</string>
+    <string name="settings_cache_confirm_message">ئەمە پاتچەکانی داگرتراو، APK-ی داگرتراو، تۆمارەکان، فایلە کاتییەکان، ئایکۆنەکانی ئەپ، ئەڤاتارەکان و وەرگێڕانەکان دەسڕێتەوە. پاتچەکان، ئایکۆنەکان، ئەڤاتارەکان و وەرگێڕانەکان دووبارە دادەگرێن کاتێک پێویست بن</string>
     <string name="settings_storage_open_app_data_button">کردنەوەی داتای ئەپ</string>
     <string name="settings_storage_open_logs_button">کردنەوەی تۆمارەکان</string>
     <string name="settings_section_about">دەربارە</string>
@@ -1557,4 +1595,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">دابەزێنراوە لەلایەن</string>
     <string name="download_helper_other_version">داواکرا %1$s · ئەم وەشانەش پشتگیری دەکرێت</string>
+    <!-- Content translation -->
+    <string name="automatic">خۆکار</string>
+    <string name="content_translate">وەرگێڕان</string>
+    <string name="content_show_original">ڕەسەن</string>
+    <string name="content_translation_failed">وەرگێڕانی سەرکەوتوو نەبوو: %1$s</string>
+    <string name="content_translation_no_network">هێڵی ئینتەرنێت نییە</string>
 </resources>

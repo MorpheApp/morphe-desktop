@@ -463,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">Зачувано</string>
     <string name="patching_banner_native_libs_stripped">Отстрането</string>
     <string name="patching_error_failed_patches">Неуспешни закрпи: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Трансформираме ја вашата апликација во нешто прекрасно… 🏆</string>
+    <string name="patcher_message_2">Ги учиме старите апликации на нови трикови… 🎩</string>
+    <string name="patcher_message_3">Вашата апликација добива дигитално освежување… 🔧</string>
+    <string name="patcher_message_4">Се вари дигитална магија… ☕</string>
+    <string name="patcher_message_5">Се препорачува пауза за кафе… ☕</string>
+    <string name="patcher_message_6">Погледнете надвор, убаво е надвор… 🌤️</string>
+    <string name="patcher_message_7">Се прилагодуваат 1-ките и 0-ките… 🤖</string>
+    <string name="patcher_message_8">Се расплетува дигитална шпагети… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Се поправаат грешки во непачираната апликација… 🪲</string>
+    <string name="patcher_message_10">Одличните пачови вредат за чекање… ⏳</string>
+    <string name="patcher_message_11">Се полираат пикселите додека не заблескаат… 💎</string>
+    <string name="patcher_message_12">Ве молиме останете на седиштата додека капитанот не го исклучи знакот "Крпење во тек“… 💺✈️</string>
+    <string name="patcher_message_13">Се подготвува вашата крпена апликација, топла и свежа… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Се преговара учтиво со кодот на апликацијата… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Сите системи се номинални… траекторијата на крпење е стабилна… 🚀</string>
+    <string name="patcher_message_16">Се цеди дополнителна моќ, како сок од дигитален лимон… 🍋</string>
+    <string name="patcher_message_17">Се поттикнува апликацијата да ја прифати својата нова, подобра верзија… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Се менува суперпозицијата на апликацијата од некрпена во крпена… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Вашата апликација има треска, а единствениот лек се повеќе крпења… 🩺🔔</string>
+    <string name="patcher_message_20">Се отстрануваат непотребните податоци. Ве молиме почекајте… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Закрпи друг</string>
     <string name="patcher_report_title">Извештај за закрпување</string>
@@ -979,6 +1005,7 @@
     <string name="settings_cache_desc_logs">Датотеки за дневник на апликацијата и logcat извлеци од уредот</string>
     <string name="settings_cache_desc_app_icons">Икони од APK, уреди и Play Store</string>
     <string name="settings_cache_desc_avatars">Кеширани аватари на придонесувачи и поддржувачи</string>
+    <string name="settings_cache_desc_translations">Кеширани преводи на дневниците за промени и описите на закрпите</string>
     <string name="settings_cache_desc_downloaded_apks">Оригинални APK-а преземени од помошни апликации</string>
     <string name="settings_preview_title">Преглед во живо</string>
     <string name="settings_preview_subtitle">Промените се применуваат веднаш</string>
@@ -1023,6 +1050,8 @@
     <string name="settings_language_dialog_title">Јазик на апликацијата</string>
     <string name="settings_language_translate_title">Помогнете во преводот на Morphe</string>
     <string name="settings_language_search_no_results">Не се пронајдени резултати</string>
+    <string name="settings_appearance_translation_language">Преведи ја содржината на</string>
+    <string name="settings_appearance_translation_language_automatic_description">Јазик на апликацијата, или системскиот јазик додека апликацијата е на англиски</string>
     <string name="settings_section_theme">Тема</string>
     <string name="settings_appearance_theme_mode">Режим на тема</string>
     <string name="settings_theme_light">Светла</string>
@@ -1042,7 +1071,7 @@
     <string name="settings_accent_remove_color_description">Отстрани ја зачуваната боја</string>
     <string name="settings_section_app_cards">Картички на апликацијата</string>
     <string name="settings_app_cards_color_all">Боја за секоја картичка</string>
-    <string name="settings_app_cards_color_all_desc">Картичките што сте ги прилагодиле поединечно ја задржуваат својата боја</string>
+    <string name="settings_app_cards_reset_overrides">Ресетирај ги надвоините поставки</string>
     <string name="settings_toggle_app_icons_label">Преземи ги недостигачките икони на апликациите</string>
     <string name="settings_toggle_app_icons_desc">Презема икони од Play Store од publicmetadata.co.uk за апликации што не се пронајдени локално или на поврзан уред, кеширани за 30 дена. Го испраќа името на пакетот на апликацијата. Кога е исклучено, апликациите ги прикажуваат своите почетни букви</string>
     <string name="settings_appearance_more_apps_card">Картичка за повеќе апликации</string>
@@ -1062,6 +1091,7 @@
     <string name="settings_background_particles">Честички</string>
     <string name="settings_background_lava">Лава лампа</string>
     <string name="settings_background_matrix">Матрица</string>
+    <string name="settings_background_fireworks">Ватромет</string>
     <string name="settings_background_random">Насумко</string>
     <string name="settings_background_random_active">Моментално се plays %1$s</string>
     <string name="settings_background_random_interval_title">Промена на позадината</string>
@@ -1134,12 +1164,15 @@
     <string name="settings_cache_confirm_app_icons_title">Дали да се исчисти кешот на икони на апликации?</string>
     <string name="settings_cache_confirm_app_icons_message">Ова ги брише сите икони на апликации, вклучувајќи ги и оние преземени од Play Store. Тие се враќаат кога апликациите повторно ќе се прикажат</string>
     <string name="settings_cache_category_downloaded_apks">Преземени APK-а</string>
+    <string name="settings_cache_category_translations">Преводи</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Избриши ги преземените APK-а?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Ова ќе ги избрише оригиналните APK-а преземени од помошни апликации. Зачуваните оригинали и закрпените апликации не се засегнати</string>
+    <string name="settings_cache_confirm_translations_title">Да се избришат преводите?</string>
+    <string name="settings_cache_confirm_translations_message">Ова ги брише кешираните преводи на дневникот за промени и описот на закрпите. Тие ќе бидат преземени повторно кога ќе се потребнот</string>
     <string name="settings_cache_category_cleared">%1$s е исчистено</string>
     <string name="settings_cache_category_clear_failed">Неуспешно чистење на %1$s</string>
     <string name="settings_cache_confirm_title">Исчисти кеш?</string>
-    <string name="settings_cache_confirm_message">Ова ги брише преземените закрпи, преземените APK-а, логовите, привремените датотеки, иконите на апликациите и аватарите. Закрпите, иконите и аватарите се преземаат повторно кога е потребно</string>
+    <string name="settings_cache_confirm_message">Ова ги брише преземените закрпи, преземените APK-та, дневниците, привремените датотеки, иконите на апликацијата, аватарите и преводите. Закрпите, иконите, аватарите и преводите се преземаат повторно кога ќе се потребнот</string>
     <string name="settings_storage_open_app_data_button">Отвори податоци од апликацијата</string>
     <string name="settings_storage_open_logs_button">Отвори дневници</string>
     <string name="settings_section_about">За</string>
@@ -1553,4 +1586,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Преземано од</string>
     <string name="download_helper_other_version">Побарано %1$s · оваа верзија исто така е поддржана</string>
+    <!-- Content translation -->
+    <string name="automatic">Автоматски</string>
+    <string name="content_translate">Преведи</string>
+    <string name="content_show_original">Оригинал</string>
+    <string name="content_translation_failed">Неуспешен превод: %1$s</string>
+    <string name="content_translation_no_network">Нема интернет-врска</string>
 </resources>

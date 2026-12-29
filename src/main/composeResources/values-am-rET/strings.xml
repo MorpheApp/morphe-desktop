@@ -463,6 +463,32 @@
     <string name="patching_banner_native_libs_kept">ተቀምጧል</string>
     <string name="patching_banner_native_libs_stripped">ተወግዷል</string>
     <string name="patching_error_failed_patches">የከሸፉ ፓቾች፡ %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">መተግበሪያዎን ወደ አስደናቂ ነገር እየቀየርነው ነው… 🏆</string>
+    <string name="patcher_message_2">ለአሮጌ መተግበሪያዎች አዳዲስ ዘዴዎችን ማስተማር… 🎩</string>
+    <string name="patcher_message_3">ለመተግበሪያዎ ዲጂታል ጥገና ማድረግ… 🔧</string>
+    <string name="patcher_message_4">ዲጂታል አስማት ማዘጋጀት… ☕</string>
+    <string name="patcher_message_5">የቡና እረፍት ይመከራል… ☕</string>
+    <string name="patcher_message_6">ወደ ውጭ ይመልከቱ፣ አየሩ ደስ ይላል… 🌤️</string>
+    <string name="patcher_message_7">የ1 እና 0 ቁጥሮችን ማስተካከል… 🤖</string>
+    <string name="patcher_message_8">የተተበተቡ ዲጂታል ኮዶችን ማላላት… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">ያልተስተካከለውን መተግበሪያ ስህተቶች ማስተካከል… 🪲</string>
+    <string name="patcher_message_10">ጥሩ ማስተካከያዎች መጠበቅ ይገባቸዋል… ⏳</string>
+    <string name="patcher_message_11">ፒክሰሎችን እስኪብሩ ድረስ ማበልበል… 💎</string>
+    <string name="patcher_message_12">ካፒቴኑ "Patching in progress" የሚለውን ምልክት እስኪያጠፋ ድረስ እባክዎን በቦታዎ ይቆዩ… 💺✈️</string>
+    <string name="patcher_message_13">የተስተካከለውን መተግበሪያዎን ትኩስ ሆኖ እያዘጋጀን ነው… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">ከመተግበሪያው ኮድ ጋር በትህትና እየተደራደረን ነው… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">ሁሉም ስርዓቶች ዝግጁ ናቸው… የጥገናው ሂደት የተረጋጋ ነው… 🚀</string>
+    <string name="patcher_message_16">እንደ ዲጂታል ሎሚ ጭማቂ ተጨማሪ አቅምን እየመጠጥን ነው… 🍋</string>
+    <string name="patcher_message_17">መተግበሪያው አዲሱን እና የተሻለውን ማንነቱን እንዲቀበል እያበረታታነው ነው… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">የመተግበሪያውን ሁኔታ ካልተስተካከለ ወደ ተስተካከለ እየቀየርነው ነው… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">መተግበሪያዎ ትኩሳት አለው፣ ብቸኛው መድኃኒት ደግሞ ተጨማሪ ጥገናዎች ናቸው… 🩺🔔</string>
+    <string name="patcher_message_20">ትርጉም የሌላቸውን ነገሮች በመቀነስ ላይ ነን። እባክዎ ይጠብቁ… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">ሌላውን ፓች አድርግ</string>
     <string name="patcher_report_title">የፓቺንግ ሪፖርት</string>
@@ -979,6 +1005,7 @@
     <string name="settings_cache_desc_logs">የመተግበሪያ የሎግ ፋይሎች እና የፋይነር ሎግካት ዳምፖች</string>
     <string name="settings_cache_desc_app_icons">ከAPKዎች፣ ከመሣሪያዎች እና ከPlay Store የተገኙ አይኮኖች</string>
     <string name="settings_cache_desc_avatars">የተቀመጡ የባለድርሻ አካላት እና የደጋፊዎች አቫታሮች</string>
+    <string name="settings_cache_desc_translations">የለውጥ ማስታወሻዎች እና የፓች መግለጫዎች የተቀመጡ ትርጉሞች</string>
     <string name="settings_cache_desc_downloaded_apks">በረዳት መተግበሪያዎች የተጫኑ ዋና የ APK ፋይሎች</string>
     <string name="settings_preview_title">ቀጥታ ቅድመ እይታ</string>
     <string name="settings_preview_subtitle">ለውጦች ወዲያውኑ ተፈጻሚ ይሆናሉ</string>
@@ -1023,6 +1050,8 @@
     <string name="settings_language_dialog_title">የመተግበሪያ ቋንቋ</string>
     <string name="settings_language_translate_title">Morpheን ለመተርጎም ይርዱ</string>
     <string name="settings_language_search_no_results">ምንም ውጤት አልተገኘም</string>
+    <string name="settings_appearance_translation_language">ይዘቶችን ወደ ምን ቋንቋ ይተርጉሙ</string>
+    <string name="settings_appearance_translation_language_automatic_description">የመተግበሪያው ቋንቋ፣ ወይም መተግበሪያው በእንግሊዝኛ በሆነበት ጊዜ የሲስተሙ ቋንቋ</string>
     <string name="settings_section_theme">ቲም</string>
     <string name="settings_appearance_theme_mode">የቲም ሞድ</string>
     <string name="settings_theme_light">ብሩህ</string>
@@ -1042,7 +1071,7 @@
     <string name="settings_accent_remove_color_description">የተቀመጠውን ቀለም አስወግድ</string>
     <string name="settings_section_app_cards">የመተግበሪያ ካርዶች</string>
     <string name="settings_app_cards_color_all">ለእያንዳንዱ ካርድ የሚሆን ቀለም</string>
-    <string name="settings_app_cards_color_all_desc">በግል ያሻሻሏቸው ካርዶች የራሳቸውን ቀለም ይይዛሉ</string>
+    <string name="settings_app_cards_reset_overrides">ተክላካዮችን ዳግም ያስጀምሩ</string>
     <string name="settings_toggle_app_icons_label">የጎደሉ የঅ্যাপ ምልክቶችን አውርድ</string>
     <string name="settings_toggle_app_icons_desc">በአካባቢያዊ ወይም በተገናኘ መሣጌ ላይ ላልተገኙ መተግበሪያዎች የPlay Store ምልክቶችን ከpublicmetadata.co.uk ያመጣል፣ ለ30 ቀናት ይቀመጣል። የመተግበሪያ ጥቅል ስምን ይልካል። ሲጠፋ፣ መተግበሪያዎች የመጀመሪያ ምልክቶቻቸውን ያሳያሉ</string>
     <string name="settings_appearance_more_apps_card">ተጨማሪ መተግበሪያዎች ካርድ</string>
@@ -1062,6 +1091,7 @@
     <string name="settings_background_particles">ንዑስ ቅንጣቶች</string>
     <string name="settings_background_lava">ላቫ ላምፕ</string>
     <string name="settings_background_matrix">ማትሪክስ</string>
+    <string name="settings_background_fireworks">ርችቶች</string>
     <string name="settings_background_random">ዘፈቀደ</string>
     <string name="settings_background_random_active">በአሁኑ ጊዜ %1$s እየተጫወተ ነው</string>
     <string name="settings_background_random_interval_title">የጀርባ ምስል ይቀይሩ</string>
@@ -1134,12 +1164,15 @@
     <string name="settings_cache_confirm_app_icons_title">የመተግበሪያ ስልት ማከማቻን ማጽዳት ይፈልጋሉ?</string>
     <string name="settings_cache_confirm_app_icons_message">ይህ ከ Play Store የተጫኑትን ጨምሮ ሁሉንም የመተግበሪያ చిహ్ቶች ያጠፋል። መተግበሪያዎች እንደገና ሲታዩ ተመልሰው ይመጣሉ</string>
     <string name="settings_cache_category_downloaded_apks">የተጫኑ APKዎች</string>
+    <string name="settings_cache_category_translations">ትርጉሞች</string>
     <string name="settings_cache_confirm_downloaded_apks_title">የተጫኑትን APKዎች ይሰርዙ?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">ይህ በረዳት መተግበሪያዎች የተጫኑ ዋና የ APK ፋይሎችን ይሰርዛል። የተቀመጡ ዋና ፋይሎች እና የተስተካከሉ መተግበሪያዎች ላይ ተፅዕኖ አይኖረውም</string>
+    <string name="settings_cache_confirm_translations_title">ትርጉሞቹን እናስወግድ?</string>
+    <string name="settings_cache_confirm_translations_message">ይህ በካሽ የተቀመጡ የለውጥ ዝርዝሮችን እና የፓች መግለጫ ትርጉሞችን ያጠፋል። በሚፈለጉበት ጊዜ እንደገና ይጫናሉ</string>
     <string name="settings_cache_category_cleared">%1$s ተጽፏል</string>
     <string name="settings_cache_category_clear_failed">%1$s ለማፅዳት አልተቻለም</string>
     <string name="settings_cache_confirm_title">ካሼውን ላጽዳው?</string>
-    <string name="settings_cache_confirm_message">ይህ የተጫኑ ፓቾችን፣ የተጫኑ APKዎችን፣ ላጎችን፣ ጊዜያዊ ፋይሎችን፣ የመተግበሪያ ስዕላዊ መግለጫዎችን እና አቫታሮችን ይሰርዛል። ፓቾች፣ ስዕላዊ መግለጫዎች እና አቫታሮች በሚፈለጉበት ጊዜ እንደገና ይጫናሉ</string>
+    <string name="settings_cache_confirm_message">ይህ የተጫኑ ፓቾችን፣ የተጫኑ APKዎችን፣ መዝገቦችን፣ ጊዜያዊ ፋይሎችን፣ የመተግበሪያ አዶዎችን፣ አቫታሮችን እና ትርጉሞችን ያጠፋል። ፓቾች፣ አዶዎች፣ አቫታሮች እና ትርጉሞች በሚፈለጉበት ጊዜ እንደገና ይጫናሉ</string>
     <string name="settings_storage_open_app_data_button">የመተግበሪያ ዳታን ክፈት</string>
     <string name="settings_storage_open_logs_button">ሎጎችን ክፈት</string>
     <string name="settings_section_about">ስለ መተግበሪያው</string>
@@ -1553,4 +1586,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">የተጫነው በ</string>
     <string name="download_helper_other_version">የተጠየቀው %1$s · ይህ ስሪትም поддерживается</string>
+    <!-- Content translation -->
+    <string name="automatic">ራስ-ሰር</string>
+    <string name="content_translate">ተርጉም</string>
+    <string name="content_show_original">ኦሪጅናል</string>
+    <string name="content_translation_failed">ለመተርጎም አልተቻለም: %1$s</string>
+    <string name="content_translation_no_network">የኢንተርኔት ግንኙነት የለም</string>
 </resources>

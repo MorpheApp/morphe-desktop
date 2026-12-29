@@ -272,6 +272,10 @@
     <string name="home_greeting_super_late_3">Bu saatten sonra, uyanık kal ve yamala</string>
     <string name="home_greeting_super_late_4">Siz ve sunucular, ikiniz de uyanıksınız</string>
     <string name="home_greeting_super_late_5">Gece kuşu ve üretken</string>
+    <string name="home_greeting_halloween_2">Bu APK'lerde hayalet yok, kontrol ettik</string>
+    <string name="home_greeting_halloween_4">Bu tarafa uğursuz bir yama geliyor</string>
+    <string name="home_greeting_winter_2">Bırak kar yağsın, bırak yamalansın</string>
+    <string name="home_greeting_winter_4">Karların arasında yama yaparken</string>
     <string name="home_action_reinstall_to_device">Yeniden yükle (ADB)</string>
     <string name="home_drag_overlay_title">Yamalamak için APK(ler)'i herhangi bir yere bırakın</string>
     <string name="home_drag_overlay_subtitle">Hazırlamak ve incelemek için 1 dosya bırakın · Toplu Yamalayıcıyı açmak için 2+ dosya bırakın</string>
@@ -463,6 +467,32 @@
     <string name="patching_banner_native_libs_kept">Korundu</string>
     <string name="patching_banner_native_libs_stripped">Kırpıldı</string>
     <string name="patching_error_failed_patches">Başarısız yamalar: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Uygulamanız harika bir şeye dönüştürülüyor… 🏆</string>
+    <string name="patcher_message_2">Eski uygulamalara yeni numaralar öğretiyoruz… 🎩</string>
+    <string name="patcher_message_3">Uygulamanıza dijital bir bakım yapıyoruz… 🔧</string>
+    <string name="patcher_message_4">Dijital sihir hazırlanıyor… ☕</string>
+    <string name="patcher_message_5">Kahve molası tavsiye edilir… ☕</string>
+    <string name="patcher_message_6">Dışarıya bir bakın, hava çok güzel… 🌤️</string>
+    <string name="patcher_message_7">1'leri ve 0'ları düzenliyoruz… 🤖</string>
+    <string name="patcher_message_8">Dijital spagettileri çözüyoruz… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Uygulamadaki hataları düzeltiyoruz… 🪲</string>
+    <string name="patcher_message_10">Harika yamalar beklemeye değer… ⏳</string>
+    <string name="patcher_message_11">Pikselleri parlayana kadar cilalıyoruz… 💎</string>
+    <string name="patcher_message_12">Pilot "Yamalama devam ediyor" ışığını söndürene kadar lütfen yerinizde kalın… 💺✈️</string>
+    <string name="patcher_message_13">Yamalanmış uygulamanız pişiyor, sıcak ve taze… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Bytecode ile nazikçe pazarlık yapıyoruz… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Tüm sistemler nominal… yama yörüngesi stabil… 🚀</string>
+    <string name="patcher_message_16">Ekstra güç çıkarılıyor, dijital bir limonun suyunu çıkarmak gibi… 🍋</string>
+    <string name="patcher_message_17">Uygulamayı yeni, daha iyi benliğini kabul etmeye teşvik ediyoruz… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Uygulama süperpozisyonu yamalanmamıştan yamalanmışa değiştiriliyor… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Uygulamanız ateşlenmiş, tek reçete ise daha fazla yama... 🩺🔔</string>
+    <string name="patcher_message_20">Saçmalıklar temizleniyor. Lütfen bekleyin... 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Başka bir uygulamayı yamala</string>
     <string name="patcher_report_title">Yamalama raporu</string>
@@ -979,6 +1009,7 @@
     <string name="settings_cache_desc_logs">Uygulama günlük dosyaları ve cihaz logcat dökümleri</string>
     <string name="settings_cache_desc_app_icons">APK'lardan, cihazlardan ve Play Store'dan gelen simgeler</string>
     <string name="settings_cache_desc_avatars">Önbelleğe alınmış katkıda bulunan ve destekçi avatarları</string>
+    <string name="settings_cache_desc_translations">Değişim günlüklerinin ve yama açıklamalarının önbelleğe alınmış çevirileri</string>
     <string name="settings_cache_desc_downloaded_apks">Yardımcı uygulamalar tarafından indirilen orijinal APK'lar</string>
     <string name="settings_preview_title">Canlı ön izleme</string>
     <string name="settings_preview_subtitle">Değişiklikler anında uygulanır</string>
@@ -1023,6 +1054,8 @@
     <string name="settings_language_dialog_title">Uygulama dili</string>
     <string name="settings_language_translate_title">Morphe'yi çevirmeye yardım et</string>
     <string name="settings_language_search_no_results">Sonuç bulunamadı</string>
+    <string name="settings_appearance_translation_language">İçeriği şuna çevir</string>
+    <string name="settings_appearance_translation_language_automatic_description">Uygulama dili veya uygulama İngilizce iken sistem dili</string>
     <string name="settings_section_theme">Tema</string>
     <string name="settings_appearance_theme_mode">Tema modu</string>
     <string name="settings_theme_light">Açık</string>
@@ -1042,7 +1075,7 @@
     <string name="settings_accent_remove_color_description">Kayıtlı rengi kaldır</string>
     <string name="settings_section_app_cards">Uygulama kartları</string>
     <string name="settings_app_cards_color_all">Tüm kartlar için renk</string>
-    <string name="settings_app_cards_color_all_desc">Tek tek özelleştirdiğiniz kartlar kendi rengini korur</string>
+    <string name="settings_app_cards_reset_overrides">Geçersiz kılmaları sıfırla</string>
     <string name="settings_toggle_app_icons_label">Eksik uygulama simgelerini indir</string>
     <string name="settings_toggle_app_icons_desc">Yerel olarak veya bağlı bir cihazda bulunmayan uygulamalar için publicmetadata.co.uk adresinden Play Store simgelerini getirir ve 30 gün boyunca önbelleğe alır. Uygulama paket adını gönderir. Kapalıyken uygulamalar başlangıç simgelerini gösterir</string>
     <string name="settings_appearance_more_apps_card">Daha fazla uygulama kartı</string>
@@ -1134,12 +1167,15 @@
     <string name="settings_cache_confirm_app_icons_title">Uygulama simgesi önbelleği temizlensin mi?</string>
     <string name="settings_cache_confirm_app_icons_message">Bu işlem, Play Store'dan indirilenler dahil tüm uygulama simgelerini siler. Uygulamalar tekrar gösterildiğinde geri gelirler</string>
     <string name="settings_cache_category_downloaded_apks">İndirilen APK'ler</string>
+    <string name="settings_cache_category_translations">Çeviriler</string>
     <string name="settings_cache_confirm_downloaded_apks_title">İndirilen APK'ler silinsin mi?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Bu işlem, yardımcı uygulamalar tarafından indirilen orijinal APK'ları silecektir. Saklanan orijinaller ve yamalanmış uygulamalar etkilenmez</string>
+    <string name="settings_cache_confirm_translations_title">Çeviriler temizlensin mi?</string>
+    <string name="settings_cache_confirm_translations_message">Bu işlem, önbelleğe alınmış değişiklik günlüğü ve yama açıklaması çevirilerini siler. Gerektiğinde tekrar getirileceklerdir</string>
     <string name="settings_cache_category_cleared">%1$s temizlendi</string>
     <string name="settings_cache_category_clear_failed">%1$s temizlenemedi</string>
     <string name="settings_cache_confirm_title">Önbellek temizlensin mi?</string>
-    <string name="settings_cache_confirm_message">Bu işlem indirilen yamaları, indirilen APK'ları, günlükleri, geçici dosyaları, uygulama simgelerini ve avatarları siler. Yamalar, simgeler ve avatarlar gerektiğinde tekrar indirilir</string>
+    <string name="settings_cache_confirm_message">Bu işlem indirilen yamaları, indirilen APK'ları, günlükleri, geçici dosyaları, uygulama simgelerini, avatarları ve çevirileri siler. Yamalar, simgeler, avatarlar ve çeviriler gerektiğinde tekrar indirilir</string>
     <string name="settings_storage_open_app_data_button">Uygulama verilerini aç</string>
     <string name="settings_storage_open_logs_button">Günlükleri aç</string>
     <string name="settings_section_about">Hakkında</string>
@@ -1553,4 +1589,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">İndiren</string>
     <string name="download_helper_other_version">İstenen %1$s · bu sürüm de destekleniyor</string>
+    <!-- Content translation -->
+    <string name="automatic">Otomatik</string>
+    <string name="content_translate">Çevir</string>
+    <string name="content_show_original">Orijinal</string>
+    <string name="content_translation_failed">Çeviri başarısız oldu: %1$s</string>
+    <string name="content_translation_no_network">İnternet bağlantısı yok</string>
 </resources>
