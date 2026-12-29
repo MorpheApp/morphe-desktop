@@ -1,3 +1,20 @@
+# [2.10.0-dev.3](https://github.com/MorpheApp/morphe-desktop/compare/v2.10.0-dev.2...v2.10.0-dev.3) (2026-12-29)
+
+
+### Bug Fixes
+
+* Keep idle home inspector centered with updates or ADB device ([c22286b](https://github.com/MorpheApp/morphe-desktop/commit/c22286b97e322365c3dcb3e89ceb15bb540dee33))
+* Smooth out language picker closing transition ([232734a](https://github.com/MorpheApp/morphe-desktop/commit/232734a511db4a57df8a573ea61e50584b51e94a))
+* Stop long translations from breaking or squeezing UI text ([eccbaa5](https://github.com/MorpheApp/morphe-desktop/commit/eccbaa54c64cd064c9b48d4115294f2106e64a2c))
+
+
+### Features
+
+* Add inline card color preview and adaptive text contrast ([855524a](https://github.com/MorpheApp/morphe-desktop/commit/855524acf2037052a28a4a205baeea63dd1c5fdb))
+* Add on-demand translation for changelogs and patch descriptions ([20fc142](https://github.com/MorpheApp/morphe-desktop/commit/20fc14268d3564d09198fb58eabc194045115579))
+* Add rotating messages to Simple patching screen ([05c6e47](https://github.com/MorpheApp/morphe-desktop/commit/05c6e476f325b7946e6df73c2d101b1b4c7234f6))
+* Add selection badge and active language subtitle to language picker ([b91f70f](https://github.com/MorpheApp/morphe-desktop/commit/b91f70f513310e48c3b5dfee4b77334228e9aed1))
+
 # [2.10.0-dev.2](https://github.com/MorpheApp/morphe-desktop/compare/v2.10.0-dev.1...v2.10.0-dev.2) (2026-12-28)
 
 
