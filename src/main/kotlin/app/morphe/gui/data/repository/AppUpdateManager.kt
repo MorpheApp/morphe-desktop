@@ -95,6 +95,11 @@ class AppUpdateManager(
     @Volatile
     private var lastStagedFile: File? = null
 
+    init {
+        // Only a WritableJar gets the in-app Update button, so record why it may be missing.
+        Logger.info("Self-update installation: $installation")
+    }
+
     /**
      * Downloads, verifies, and applies [info], or pauses at [AppUpdateState.ReadyToRestart] while patching.
      * Ignored if an update is already in progress or the installation isn't writable.
