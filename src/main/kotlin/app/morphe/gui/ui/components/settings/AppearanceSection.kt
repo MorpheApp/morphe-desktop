@@ -52,6 +52,7 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import app.morphe.gui.data.model.MotionPreference
 import app.morphe.gui.data.repository.LanguageRepository
+import app.morphe.gui.data.translation.AUTOMATIC_TRANSLATION
 import app.morphe.gui.ui.components.GlobalCardFillSelector
 import app.morphe.gui.ui.components.LocalCardFills
 import app.morphe.gui.ui.components.MorpheColorPickerCard
@@ -88,6 +89,7 @@ private val PickerOffset = 46.dp
 internal fun AppearanceSettings(
     settings: SettingsStateHolder,
     onOpenLanguage: () -> Unit,
+    onOpenTranslationLanguage: () -> Unit,
     languageRepository: LanguageRepository = koinInject(),
 ) {
     (val current, val style) = settings.themeState
@@ -99,6 +101,16 @@ internal fun AppearanceSettings(
     } else {
         displayName
     }
+    val automaticLabel = stringResource(Res.string.automatic)
+    val automaticDescription = stringResource(Res.string.settings_appearance_translation_language_automatic_description)
+    (val translationCode = code, val translationDisplayName = displayName, val translationFlag = flag) =
+        remember(settings.translationLanguage, settings.language, automaticLabel) {
+            languageRepository.getTranslationLanguageByCode(
+                code = settings.translationLanguage,
+                appLanguageCode = settings.language,
+                automaticLabel = automaticLabel,
+            )
+        }
 
     SettingsSection(id = SettingsSectionId.LANGUAGE) {
         SettingsGroup {
@@ -112,6 +124,38 @@ internal fun AppearanceSettings(
                 trailing = {
                     Text(
                         text = languageName,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Icon(
+                        imageVector = MorpheIcons.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp).autoMirrored(),
+                    )
+                },
+            )
+            actionItem(
+                key = "translation_language",
+                title = stringResource(Res.string.settings_appearance_translation_language),
+                description = automaticDescription,
+                keywords = listOf("translate", "translation", "changelog", "patches", translationDisplayName),
+                onClick = onOpenTranslationLanguage,
+                leading = {
+                    if (translationCode == AUTOMATIC_TRANSLATION) {
+                        Icon(
+                            imageVector = MorpheIcons.Language,
+                            contentDescription = null,
+                            tint = MorpheTheme.colors.primary,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    } else {
+                        Text(text = translationFlag, fontSize = 18.sp)
+                    }
+                },
+                trailing = {
+                    Text(
+                        text = translationDisplayName,
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
                         color = MaterialTheme.colorScheme.onSurface,
                     )

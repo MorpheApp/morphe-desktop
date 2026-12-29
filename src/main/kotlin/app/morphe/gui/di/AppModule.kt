@@ -25,8 +25,11 @@ import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.data.repository.PeopleRepository
 import app.morphe.gui.data.repository.SeenPatchesRepository
 import app.morphe.gui.data.repository.UpdateCheckRepository
+import app.morphe.gui.data.translation.ContentTranslator
 import app.morphe.gui.helpers.ApkDownloadCoordinator
 import app.morphe.gui.helpers.DownloadHelperRepository
+import app.morphe.gui.ui.components.ContentTranslation
+import app.morphe.gui.ui.components.MorpheToastState
 import app.morphe.gui.ui.screens.home.HomeViewModel
 import app.morphe.gui.ui.screens.patches.PatchSelectionViewModel
 import app.morphe.gui.ui.screens.patches.PatchesViewModel
@@ -51,6 +54,9 @@ val appModule = module(createdAtStart = true) {
     single { KeystoreService.shared }
     single { ConfigRepository() }
     single { LanguageRepository() }
+    single { MorpheToastState() }
+    single { ContentTranslator(get(), get()) }
+    single { ContentTranslation(get(), get(), get()) }
     single { PatchPreferencesRepository() }
     single { SeenPatchesRepository() }
     single { BlocklistRepository(get(), get()) }

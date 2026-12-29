@@ -54,6 +54,8 @@ class SettingsStateHolder(
     private val scope: CoroutineScope,
     private val languageProvider: () -> String,
     private val onLanguageChange: (String) -> Unit,
+    private val translationLanguageProvider: () -> String,
+    private val onTranslationLanguageChange: (String) -> Unit,
     private val themeStateProvider: () -> ThemeState,
     private val simpleModeProvider: () -> Boolean,
     private val onSimpleModeChange: (Boolean) -> Unit,
@@ -88,6 +90,7 @@ class SettingsStateHolder(
     private var accentSaveJob: Job? = null
 
     val language: String get() = languageProvider()
+    val translationLanguage: String get() = translationLanguageProvider()
     val themeState: ThemeState get() = themeStateProvider()
     val useExpertMode: Boolean get() = !simpleModeProvider()
     val autoStartAdb: Boolean get() = adbEnabledProvider()
@@ -108,6 +111,10 @@ class SettingsStateHolder(
     fun setLanguage(code: String) {
         onLanguageChange(code)
         scope.launch { configRepository.setLanguage(code) }
+    }
+
+    fun setTranslationLanguage(code: String) {
+        onTranslationLanguageChange(code)
     }
 
     fun setThemePreference(preference: ThemePreference) {
@@ -310,6 +317,8 @@ fun rememberSettingsStateHolder(
     updateCheckRepository: UpdateCheckRepository,
     languageProvider: () -> String,
     onLanguageChange: (String) -> Unit,
+    translationLanguageProvider: () -> String,
+    onTranslationLanguageChange: (String) -> Unit,
     themeStateProvider: () -> ThemeState,
     simpleModeProvider: () -> Boolean,
     onSimpleModeChange: (Boolean) -> Unit,
@@ -333,6 +342,8 @@ fun rememberSettingsStateHolder(
     val scope = rememberCoroutineScope()
     val currentLanguageState = rememberUpdatedState(languageProvider())
     val currentOnLanguageChange by rememberUpdatedState(onLanguageChange)
+    val currentTranslationLanguageState = rememberUpdatedState(translationLanguageProvider())
+    val currentOnTranslationLanguageChange by rememberUpdatedState(onTranslationLanguageChange)
     val currentThemeState = rememberUpdatedState(themeStateProvider())
     val currentSimpleModeState = rememberUpdatedState(simpleModeProvider())
     val currentOnSimpleModeChange by rememberUpdatedState(onSimpleModeChange)
@@ -352,6 +363,8 @@ fun rememberSettingsStateHolder(
             scope = scope,
             languageProvider = { currentLanguageState.value },
             onLanguageChange = { currentOnLanguageChange(it) },
+            translationLanguageProvider = { currentTranslationLanguageState.value },
+            onTranslationLanguageChange = { currentOnTranslationLanguageChange(it) },
             themeStateProvider = { currentThemeState.value },
             simpleModeProvider = { currentSimpleModeState.value },
             onSimpleModeChange = { currentOnSimpleModeChange(it) },

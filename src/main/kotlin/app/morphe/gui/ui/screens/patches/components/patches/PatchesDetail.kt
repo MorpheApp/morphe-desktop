@@ -51,6 +51,7 @@ import app.morphe.gui.ui.components.MorpheButtonVariant
 import app.morphe.gui.ui.components.MorpheMenuItem
 import app.morphe.gui.ui.components.MorpheOverflowMenu
 import app.morphe.gui.ui.components.MorphePanel
+import app.morphe.gui.ui.components.TranslateToggleButton
 import app.morphe.gui.ui.components.handCursor
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.components.humanSize
@@ -160,6 +161,7 @@ internal fun PatchesDetail(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(ActionGap),
                         ) {
+                            TranslateToggleButton()
                             if (!isInUse && !state.isLocalSource) {
                                 MorpheButton(
                                     label = stringResource(Res.string.delete),

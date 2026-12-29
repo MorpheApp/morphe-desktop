@@ -1047,6 +1047,7 @@
     <string name="settings_cache_desc_logs">App log files and device logcat dumps</string>
     <string name="settings_cache_desc_app_icons">Icons from APKs, devices and the Play Store</string>
     <string name="settings_cache_desc_avatars">Cached contributor and supporter avatars</string>
+    <string name="settings_cache_desc_translations">Cached translations of changelogs and patch descriptions</string>
     <string name="settings_cache_desc_downloaded_apks">Original APKs downloaded by helper apps</string>
     <string name="settings_preview_title">Live preview</string>
     <string name="settings_preview_subtitle">Changes apply instantly</string>
@@ -1092,6 +1093,8 @@
     <string name="settings_language_dialog_title">App language</string>
     <string name="settings_language_translate_title">Help translate Morphe</string>
     <string name="settings_language_search_no_results">No results found</string>
+    <string name="settings_appearance_translation_language">Translate content into</string>
+    <string name="settings_appearance_translation_language_automatic_description">App language, or the system language while the app is in English</string>
     <string name="settings_section_theme">Theme</string>
     <string name="settings_appearance_theme_mode">Theme mode</string>
     <string name="settings_theme_light">Light</string>
@@ -1210,12 +1213,15 @@
     <string name="settings_cache_confirm_app_icons_title">Clear app icon cache?</string>
     <string name="settings_cache_confirm_app_icons_message">This deletes all app icons, including the ones downloaded from the Play Store. They come back as apps are shown again</string>
     <string name="settings_cache_category_downloaded_apks">Downloaded APKs</string>
+    <string name="settings_cache_category_translations">Translations</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Delete downloaded APKs?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">This will delete original APKs downloaded by helper apps. Kept originals and patched apps are not affected</string>
+    <string name="settings_cache_confirm_translations_title">Clear translations?</string>
+    <string name="settings_cache_confirm_translations_message">This deletes cached changelog and patch description translations. They will be fetched again when needed</string>
     <string name="settings_cache_category_cleared">%1$s cleared</string>
     <string name="settings_cache_category_clear_failed">Failed to clear %1$s</string>
     <string name="settings_cache_confirm_title">Clear cache?</string>
-    <string name="settings_cache_confirm_message">This deletes downloaded patches, downloaded APKs, logs, temporary files, app icons and avatars. Patches, icons and avatars download again when needed</string>
+    <string name="settings_cache_confirm_message">This deletes downloaded patches, downloaded APKs, logs, temporary files, app icons, avatars and translations. Patches, icons, avatars and translations download again when needed</string>
     <string name="settings_storage_open_app_data_button">Open app data</string>
     <string name="settings_storage_open_logs_button">Open logs</string>
     <string name="settings_section_about">About</string>
@@ -1644,4 +1650,11 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Downloaded by</string>
     <string name="download_helper_other_version">Requested %1$s · this version is also supported</string>
+
+    <!-- Content translation -->
+    <string name="automatic">Automatic</string>
+    <string name="content_translate">Translate</string>
+    <string name="content_show_original">Original</string>
+    <string name="content_translation_failed">Failed to translate: %1$s</string>
+    <string name="content_translation_no_network">No internet connection</string>
 </resources>

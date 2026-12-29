@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.*
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -36,9 +37,12 @@ import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.data.repository.UpdateCheckRepository
 import app.morphe.gui.data.repository.isRtlLanguage
 import app.morphe.gui.ui.components.CardFillHost
+import app.morphe.gui.ui.components.ContentTranslation
 import app.morphe.gui.ui.components.DownloadHelperTrustPrompt
 import app.morphe.gui.ui.components.LocalFrameWindowScope
 import app.morphe.gui.ui.components.LocalSettingsState
+import app.morphe.gui.ui.components.MorpheToastHost
+import app.morphe.gui.ui.components.MorpheToastState
 import app.morphe.gui.ui.components.SettingsPage
 import app.morphe.gui.ui.components.rememberSettingsStateHolder
 import app.morphe.gui.ui.components.settings.SettingsSectionId
@@ -131,7 +135,7 @@ fun <T : Any, R : Any> NavController.navigateComplex(route: R, data: T) {
 
 fun <T : Any> NavBackStackEntry.getComplexArg(): T? = savedStateHandle["args"]
 
-private val systemDefaultLocale = Locale.getDefault()
+internal val systemDefaultLocale = Locale.getDefault()
 
 internal fun applyLocale(language: String) {
     Locale.setDefault(
@@ -225,6 +229,9 @@ fun app(
     val updateCheckRepository: UpdateCheckRepository = koinInject()
     val patchingSessionTracker: PatchingSessionTracker = koinInject()
     val batchPatchCoordinator: BatchPatchCoordinator = koinInject()
+    val contentTranslation: ContentTranslation = koinInject()
+    val appToastState: MorpheToastState = koinInject()
+    remember(contentTranslation, initialConfig) { contentTranslation.initialize(initialConfig) }
     val patchingSession by patchingSessionTracker.state.collectAsState()
     val batchState by batchPatchCoordinator.state.collectAsState()
     val scope = rememberCoroutineScope()
@@ -238,6 +245,7 @@ fun app(
     var themeStyle by remember { mutableStateOf(initialConfig.getThemeStyle()) }
     var isSimpleMode by remember { mutableStateOf(initialSimplifiedMode) }
     var appLanguage by remember { mutableStateOf(initialConfig.language) }
+    var translationLanguage by remember { mutableStateOf(initialConfig.translationLanguage) }
     var autoStartAdb by remember { mutableStateOf(initialAutoStartAdb) }
     val backgroundTypeState = remember { mutableStateOf(initialConfig.getBackgroundType()) }
     val seasonalThemesState = remember { mutableStateOf(initialConfig.seasonalThemes) }
@@ -311,6 +319,12 @@ fun app(
     val onLanguageChange: (String) -> Unit = { newLang ->
         appLanguage = newLang
         applyLocale(newLang)
+        contentTranslation.onAppLanguageChanged(newLang)
+    }
+
+    val onTranslationLanguageChange: (String) -> Unit = { newLang ->
+        translationLanguage = newLang
+        contentTranslation.setTranslationLanguage(newLang)
     }
 
     val themeState = ThemeState(
@@ -374,6 +388,8 @@ fun app(
         updateCheckRepository = updateCheckRepository,
         languageProvider = { appLanguage },
         onLanguageChange = onLanguageChange,
+        translationLanguageProvider = { translationLanguage },
+        onTranslationLanguageChange = onTranslationLanguageChange,
         themeStateProvider = { themeState },
         simpleModeProvider = { isSimpleMode },
         onSimpleModeChange = onModeChange,
@@ -573,6 +589,10 @@ fun app(
                                         }
                                     }
                                     DownloadHelperTrustPrompt()
+                                    MorpheToastHost(
+                                        state = appToastState,
+                                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 18.dp),
+                                    )
                                 }
                             }
                         }

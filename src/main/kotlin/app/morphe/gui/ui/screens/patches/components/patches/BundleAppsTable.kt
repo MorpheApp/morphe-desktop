@@ -85,6 +85,8 @@ import app.morphe.gui.ui.components.MorpheTooltip
 import app.morphe.gui.ui.components.SlimSearchField
 import app.morphe.gui.ui.components.appAccentColor
 import app.morphe.gui.ui.components.handCursor
+import app.morphe.gui.ui.components.rememberTranslated
+import app.morphe.gui.ui.components.rememberTranslatedMatcher
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.components.DisclosureEnter
 import app.morphe.gui.ui.screens.home.components.DisclosureExit
@@ -218,19 +220,27 @@ internal fun BundleAppsTable(
     val activeAppKey = rawSelectedKey?.takeIf { key -> rows.any { it.key == key } }
     val needle = query.trim()
 
-    val shownRows = remember(rows, activeAppKey, needle) {
+    val allPatches = remember(rows) { rows.flatMap { (val patches, val removed) -> patches + removed }.distinctBy { it.uniqueId } }
+    val matchesPatch = rememberTranslatedMatcher(
+        query = needle,
+        items = allPatches,
+        translatable = { it.description.takeIf(String::isNotBlank) },
+        matchesOriginal = { patch, q -> patch.matches(q) },
+    )
+
+    val shownRows = remember(rows, activeAppKey, needle, matchesPatch) {
         if (activeAppKey != null) {
             rows.filter { it.key == activeAppKey }
         } else {
-            rows.filter { matchOf(it, needle) != RowMatch.NONE }
+            rows.filter { matchOf(it, needle, matchesPatch) != RowMatch.NONE }
         }
     }
-    val matches = remember(rows, needle, activeAppKey) {
+    val matches = remember(rows, needle, activeAppKey, matchesPatch) {
         rows.associate { row ->
             row.key to if (activeAppKey != null) {
                 if (needle.isNotEmpty()) RowMatch.PATCH else RowMatch.ALL
             } else {
-                matchOf(row, needle)
+                matchOf(row, needle, matchesPatch)
             }
         }
     }
@@ -289,6 +299,7 @@ internal fun BundleAppsTable(
                                 isOpen = isOpen,
                                 baseTag = baseTag,
                                 patchQuery = if (activeAppKey != null || byPatch) needle else "",
+                                matchesPatch = matchesPatch,
                                 onToggle = { expanded = if (row.key in expanded) expanded - row.key else expanded + row.key },
                                 index = index,
                                 animationKey = animationKey,
@@ -321,6 +332,7 @@ internal fun BundleAppsTable(
                                 isOpen = isOpen,
                                 baseTag = baseTag,
                                 patchQuery = if (activeAppKey != null || byPatch) needle else "",
+                                matchesPatch = matchesPatch,
                                 onToggle = { expanded = if (row.key in expanded) expanded - row.key else expanded + row.key },
                                 index = index,
                                 animationKey = animationKey,
@@ -351,6 +363,7 @@ private fun ConnectedAppCard(
     isOpen: Boolean,
     baseTag: String?,
     patchQuery: String,
+    matchesPatch: (PatchMetadata) -> Boolean,
     onToggle: () -> Unit,
     index: Int = 0,
     animationKey: Any? = null,
@@ -387,6 +400,7 @@ private fun ConnectedAppCard(
                 row = row,
                 baseTag = baseTag,
                 query = patchQuery,
+                matchesPatch = matchesPatch,
             )
         }
     }
@@ -658,14 +672,18 @@ private fun AppFilterOptionRow(
 
 private enum class RowMatch { ALL, APP, PATCH, NONE }
 
-private fun matchOf(row: AppRowModel, needle: String): RowMatch {
+private fun matchOf(
+    row: AppRowModel,
+    needle: String,
+    matchesPatch: (PatchMetadata) -> Boolean,
+): RowMatch {
     if (needle.isEmpty()) return RowMatch.ALL
     val app = row.app
     val appMatches = app != null &&
         (app.displayName.contains(needle, ignoreCase = true) || app.packageName.contains(needle, ignoreCase = true))
     return when {
         appMatches -> RowMatch.APP
-        row.patches.any { it.matches(needle) } -> RowMatch.PATCH
+        row.patches.any(matchesPatch) -> RowMatch.PATCH
         else -> RowMatch.NONE
     }
 }
@@ -852,11 +870,16 @@ private fun AppRow(
 }
 
 @Composable
-private fun PatchPanel(row: AppRowModel, baseTag: String?, query: String) {
-    val shown = remember(row, query) {
+private fun PatchPanel(
+    row: AppRowModel,
+    baseTag: String?,
+    query: String,
+    matchesPatch: (PatchMetadata) -> Boolean,
+) {
+    val shown = remember(row, query, matchesPatch) {
         val needle = query.trim()
         (row.patches + row.removed)
-            .filter { needle.isEmpty() || it.matches(needle) }
+            .filter { needle.isEmpty() || matchesPatch(it) }
             .sortedWith(compareBy<PatchMetadata> { patchRank(it, row) }.thenBy { it.name.lowercase() })
     }
     val gridState = rememberLazyStaggeredGridState()
@@ -1029,7 +1052,7 @@ private fun PatchCell(
         }
         if (patch.description.isNotBlank()) {
             Text(
-                text = patch.description,
+                text = rememberTranslated(patch.description),
                 style = bodySmall,
                 color = scheme.onSurfaceVariant,
                 textDecoration = if (isRemoved) TextDecoration.LineThrough else null,
@@ -1048,7 +1071,7 @@ private fun PatchCell(
                         ) {
                             Text(title, style = labelSmall.copy(fontWeight = FontWeight.SemiBold), color = scheme.onSurface)
                             if (description.isNotBlank()) {
-                                Text(description, style = labelSmall, color = scheme.onSurfaceVariant)
+                                Text(rememberTranslated(description), style = labelSmall, color = scheme.onSurfaceVariant)
                             }
                         }
                     }

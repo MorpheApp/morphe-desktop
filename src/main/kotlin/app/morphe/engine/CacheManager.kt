@@ -9,7 +9,7 @@ import app.morphe.engine.util.deleteRecursivelyInParallel
 import app.morphe.engine.workspace.WorkspaceManager
 import java.io.File
 
-/** Manages cache sizing and deletion across patches, logs, avatars, app icons, downloaded APKs, and workspace scratch. */
+/** Manages cache sizing and deletion across patches, logs, avatars, app icons, translations, downloaded APKs, and workspace scratch. */
 object CacheManager {
 
     /** Summary of files and byte size for a single directory. */
@@ -33,6 +33,7 @@ object CacheManager {
         TEMP("Temp"),
         AVATARS("Avatars"),
         APP_ICONS("App icons"),
+        TRANSLATIONS("Translations"),
         DOWNLOADED_APKS("Downloaded APKs");
 
         val dir: File
@@ -42,6 +43,7 @@ object CacheManager {
                 TEMP -> WorkspaceManager.scratchDir
                 AVATARS -> MorpheData.avatarsDir
                 APP_ICONS -> MorpheData.appIconsDir
+                TRANSLATIONS -> MorpheData.translationsDir
                 DOWNLOADED_APKS -> MorpheData.downloadedApksDir
             }
 
@@ -73,7 +75,7 @@ object CacheManager {
         DirStats(0L, 0)
     }
 
-    /** Deletes every [Category]: cached patches, logs, temporary scratch files, avatars, app icons, and downloaded APKs. */
+    /** Deletes every [Category]: cached patches, logs, temporary scratch files, avatars, app icons, translations, and downloaded APKs. */
     fun clearCaches(): ClearResult = ClearResult(Category.entries.map { it.clear() })
 
     /** Deletes all files inside [dir], returning deletion metrics. */

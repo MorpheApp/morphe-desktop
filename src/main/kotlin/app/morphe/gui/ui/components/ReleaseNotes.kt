@@ -5,7 +5,13 @@
 
 package app.morphe.gui.ui.components
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -31,6 +37,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.theme.LocalReducedMotion
+import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.util.ChangelogItem
 import app.morphe.gui.util.ChangelogParser
@@ -64,18 +72,30 @@ fun FormattedReleaseNotes(markdown: String, modifier: Modifier = Modifier) {
         return
     }
 
-    Column(
+    val shownSections = rememberTranslated(sections)
+    val reducedMotion = LocalReducedMotion.current
+    AnimatedContent(
+        targetState = shownSections,
+        transitionSpec = {
+            if (reducedMotion) EnterTransition.None togetherWith ExitTransition.None
+            else fadeIn(MorpheMotion.fastTween()) togetherWith fadeOut(MorpheMotion.fastTween())
+        },
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        sections.forEachIndexed { index, section ->
-            if (index > 0) {
-                HorizontalDivider(
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.08f),
-                    thickness = 1.dp,
-                )
+        label = "releaseSections",
+    ) { rendered ->
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            rendered.forEachIndexed { index, section ->
+                if (index > 0) {
+                    HorizontalDivider(
+                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.08f),
+                        thickness = 1.dp,
+                    )
+                }
+                ChangelogSectionView(section = section)
             }
-            ChangelogSectionView(section = section)
         }
     }
 }

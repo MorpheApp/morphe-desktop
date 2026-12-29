@@ -39,6 +39,7 @@ import app.morphe.gui.batch.BatchPatchCoordinator
 import app.morphe.gui.navigateComplex
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.components.ScreenErrorDialog
+import app.morphe.gui.ui.components.rememberTranslatedMatcher
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.patches.components.selection.*
 import app.morphe.gui.ui.theme.MorpheTheme
@@ -165,6 +166,37 @@ fun PatchSelectionScreenContent(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
         )
 
+        val allPatches = remember(uiState.bundles) { uiState.bundles.flatMap { it.patches } }
+        val matchesPatch = rememberTranslatedMatcher(
+            query = uiState.searchQuery.trim(),
+            items = allPatches,
+            translatable = { it.description.takeIf(String::isNotBlank) },
+            matchesOriginal = { (val name, val description), q ->
+                name.contains(q, ignoreCase = true) || description.contains(q, ignoreCase = true)
+            },
+        )
+        val effectiveFilteredBundles = remember(
+            uiState.bundles,
+            uiState.filteredBundles,
+            uiState.selectedByBundle,
+            uiState.searchQuery,
+            uiState.showOnlySelected,
+            matchesPatch,
+        ) {
+            if (uiState.searchQuery.isBlank()) {
+                uiState.filteredBundles
+            } else {
+                uiState.bundles.map { bundle ->
+                    val selectedInBundle = uiState.selectedByBundle[bundle.bundleId].orEmpty()
+                    bundle.copy(
+                        patches = bundle.patches.filter { patch ->
+                            matchesPatch(patch) && (!uiState.showOnlySelected || patch.uniqueId in selectedInBundle)
+                        },
+                    )
+                }
+            }
+        }
+
         when {
             uiState.isLoading -> {
                 Box(
@@ -209,7 +241,7 @@ fun PatchSelectionScreenContent(
                 val nonEmptySourceIds = uiState.bundles
                     .filter { it.patches.isNotEmpty() }
                     .map { it.bundleId }.toSet()
-                uiState.filteredBundles
+                effectiveFilteredBundles
                     .filter { it.bundleId in nonEmptySourceIds }
                     .all { it.patches.isEmpty() }
             } -> {
@@ -229,8 +261,8 @@ fun PatchSelectionScreenContent(
                 val eligibleBundles = remember(uiState.bundles) {
                     uiState.bundles.filter { it.patches.isNotEmpty() }
                 }
-                val filteredBundlesById = remember(uiState.filteredBundles) {
-                    uiState.filteredBundles.associateBy { it.bundleId }
+                val filteredBundlesById = remember(effectiveFilteredBundles) {
+                    effectiveFilteredBundles.associateBy { it.bundleId }
                 }
                 val hasMultipleBundles = eligibleBundles.size > 1
                 val sectionState = rememberPatchSectionState()

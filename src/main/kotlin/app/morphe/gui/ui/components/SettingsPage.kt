@@ -7,7 +7,10 @@ package app.morphe.gui.ui.components
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.updateTransition
+import androidx.compose.animation.fadeIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
@@ -82,6 +85,7 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.components.SimpleTopBar
 import app.morphe.gui.ui.screens.patching.PatchingSessionTracker
 import app.morphe.gui.ui.theme.Animations
+import app.morphe.gui.ui.theme.Defaults
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.morphe_desktop.generated.resources.*
 import kotlinx.coroutines.flow.drop
@@ -89,7 +93,7 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
-private enum class SettingsSubView { NONE, LANGUAGE, ABOUT, CHANGELOG, LICENSES, STORAGE }
+private enum class SettingsSubView { NONE, LANGUAGE, TRANSLATION_LANGUAGE, ABOUT, CHANGELOG, LICENSES, STORAGE }
 
 private enum class SettingsLayout(val contentPadding: Dp) {
     WIDE(24.dp),
@@ -228,11 +232,11 @@ fun SettingsPage(
                         modifier = Modifier.weight(1f).fillMaxHeight(),
                         transitionSpec = {
                             val exit = if (initialState == SettingsSubView.NONE) {
-                                Animations.screenExit + ExitTransition.KeepUntilTransitionsFinished
+                                Animations.fadeOut + ExitTransition.KeepUntilTransitionsFinished
                             } else {
-                                Animations.screenExit
+                                Animations.fadeOut
                             }
-                            Animations.screenEnter togetherWith exit
+                            fadeIn(tween(Defaults.SCREEN_ENTER_DURATION, easing = LinearOutSlowInEasing)) togetherWith exit
                         },
                     ) { target ->
                         if (target == SettingsSubView.NONE) {
@@ -246,6 +250,7 @@ fun SettingsPage(
                                 update = status.update,
                                 lockExpertMode = showBackHeader,
                                 onOpen = { subView = it },
+                                entered = transition.currentState == target,
                             )
                         }
                     }
@@ -269,6 +274,7 @@ private fun SettingsSubViewContent(
     update: AppUpdateCheck?,
     lockExpertMode: Boolean,
     onOpen: (SettingsSubView) -> Unit,
+    entered: Boolean = true,
 ) {
     val settings = LocalSettingsState.current
     val padding = PaddingValues(horizontal = layout.contentPadding)
@@ -284,6 +290,22 @@ private fun SettingsSubViewContent(
                 onBack = close,
                 modifier = Modifier.fillMaxSize(),
                 horizontalPadding = padding,
+                entered = entered,
+            )
+        }
+        SettingsSubView.TRANSLATION_LANGUAGE -> SubViewBox {
+            LanguagePane(
+                currentLanguageCode = settings.translationLanguage,
+                onLanguageSelected = { code ->
+                    settings.setTranslationLanguage(code)
+                    close()
+                },
+                onBack = close,
+                mode = LanguagePickerMode.TRANSLATION_LANGUAGE,
+                displayLanguageCode = LocalLanguageState.current.current,
+                modifier = Modifier.fillMaxSize(),
+                horizontalPadding = padding,
+                entered = entered,
             )
         }
         SettingsSubView.ABOUT -> SubViewBox {
@@ -365,6 +387,7 @@ private fun SettingsBody(
             SettingsCategory.APPEARANCE -> AppearanceSettings(
                 settings = settings,
                 onOpenLanguage = { onOpen(SettingsSubView.LANGUAGE) },
+                onOpenTranslationLanguage = { onOpen(SettingsSubView.TRANSLATION_LANGUAGE) },
             )
             SettingsCategory.ADVANCED -> AdvancedSettings(
                 settings = settings,

@@ -112,6 +112,14 @@ open class ConfigRepository(
         updateConfig { it.copy(language = language) }
     }
 
+    suspend fun setTranslateContent(enabled: Boolean) {
+        updateConfig { it.copy(translateContent = enabled) }
+    }
+
+    suspend fun setTranslationLanguage(language: String) {
+        updateConfig { it.copy(translationLanguage = language) }
+    }
+
     suspend fun setThemePreference(theme: ThemePreference) {
         updateConfig { it.copy(themePreference = theme.name) }
     }

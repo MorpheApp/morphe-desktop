@@ -7,6 +7,7 @@ package app.morphe.gui.data.model
 
 import app.morphe.gui.batch.BatchInstallPolicy
 import app.morphe.gui.batch.SavedBatchQueue
+import app.morphe.gui.data.translation.AUTOMATIC_TRANSLATION
 import app.morphe.gui.helpers.DownloadHelperPrefs
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeStyle
@@ -53,6 +54,8 @@ data class SourceVersionPref(
 @Serializable
 data class AppConfig(
     val language: String = "system",
+    val translateContent: Boolean = false,
+    val translationLanguage: String = AUTOMATIC_TRANSLATION,
     val themePreference: String = ThemePreference.SYSTEM.name,
     val themeStyle: String = ThemeStyle.MORPHE.name,
     val backgroundType: String = "CIRCLES",

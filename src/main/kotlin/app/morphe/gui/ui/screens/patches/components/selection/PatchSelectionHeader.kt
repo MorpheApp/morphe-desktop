@@ -14,12 +14,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.dp
+import app.morphe.gui.ui.components.ContentTranslation
 import app.morphe.gui.ui.components.DeviceIndicator
 import app.morphe.gui.ui.components.MorpheIconButton
 import app.morphe.gui.ui.components.MorpheIconButtonSize
 import app.morphe.gui.ui.components.MorpheIconButtonVariant
 import app.morphe.gui.ui.components.MorpheTooltip
 import app.morphe.gui.ui.components.SettingsButton
+import app.morphe.gui.ui.components.TranslateToggleIconButton
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.icons.autoMirrored
 import app.morphe.gui.ui.screens.patches.PatchSelectionUiState
@@ -27,6 +29,7 @@ import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.koinInject
 
 @Composable
 internal fun PatchSelectionHeader(
@@ -85,6 +88,12 @@ internal fun PatchSelectionHeader(
         }
 
         if (!uiState.isLoading && uiState.bundles.isNotEmpty()) {
+            val contentTranslation: ContentTranslation = koinInject()
+            if (contentTranslation.isAvailable) {
+                TranslateToggleIconButton()
+                Spacer(modifier = Modifier.width(6.dp))
+            }
+
             val rootModeLabel = stringResource(Res.string.patch_selection_root_mode_description)
             MorpheTooltip(rootModeLabel) {
                 MorpheIconButton(

@@ -5,6 +5,7 @@
 
 package app.morphe.gui.data.repository
 
+import app.morphe.gui.data.translation.AUTOMATIC_TRANSLATION
 import java.util.Locale
 
 /** Resolves, formats, and filters supported display languages. */
@@ -73,12 +74,55 @@ class LanguageRepository {
         }
     }
 
+    /** Returns languages content can be translated into: automatic, then English and every supported translation. */
+    fun getTranslationLanguages(
+        appLanguageCode: String,
+        automaticLabel: String,
+    ): List<LanguageOption> =
+        listOf(automaticOption(automaticLabel)) +
+            getOptionsForLocale(appLanguageCode).filterNot { it.code == SYSTEM_CODE }
+
+    /** Returns the [LanguageOption] for translation target [code], falling back to Automatic. */
+    fun getTranslationLanguageByCode(
+        code: String,
+        appLanguageCode: String,
+        automaticLabel: String,
+    ): LanguageOption =
+        if (code.isBlank() || code.equals(AUTOMATIC_TRANSLATION, ignoreCase = true)) {
+            automaticOption(automaticLabel)
+        } else {
+            getLanguageByCode(code, appLanguageCode)
+        }
+
+    /** Filters supported translation languages by code, display name, or native name. */
+    fun filterTranslationLanguages(
+        query: String,
+        appLanguageCode: String,
+        automaticLabel: String,
+    ): List<LanguageOption> {
+        val options = getTranslationLanguages(appLanguageCode, automaticLabel)
+        val trimmed = query.trim()
+        if (trimmed.isEmpty()) return options
+        return options.filter { (val code, val displayName, val nativeName) ->
+            code.contains(trimmed, ignoreCase = true) ||
+                displayName.contains(trimmed, ignoreCase = true) ||
+                nativeName.contains(trimmed, ignoreCase = true)
+        }
+    }
+
+    private fun automaticOption(label: String) = LanguageOption(
+        code = AUTOMATIC_TRANSLATION,
+        displayName = label,
+        nativeName = label,
+        flag = "🌐",
+    )
+
     companion object {
         const val SYSTEM_CODE = "system"
 
         private val DISAMBIGUATED_LANGUAGES = setOf("pt", "zh", "sr")
 
-        private val SUPPORTED_LANGUAGE_TAGS = listOf(
+        internal val SUPPORTED_LANGUAGE_TAGS = listOf(
             "en", "af-ZA", "am-ET", "ar-SA", "as-IN", "az-AZ", "be-BY", "bg-BG",
             "bn-BD", "bs-BA", "ca-ES", "ckb-IR", "cs-CZ", "da-DK", "de-DE", "el-GR",
             "es-ES", "et-EE", "eu-ES", "fa-IR", "fi-FI", "fil-PH", "fr-FR", "ga-IE",

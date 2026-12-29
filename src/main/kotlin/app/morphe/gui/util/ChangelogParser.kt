@@ -51,6 +51,9 @@ val ChangelogSection.changeCount: Int get() = items.count { it.isBullet }
 fun List<ChangelogSection>.countOf(kind: ChangelogSection.Kind): Int =
     sumOf { section -> if (section.kind == kind) section.changeCount else 0 }
 
+inline fun List<ChangelogSection>.mapItemTexts(transform: (String) -> String): List<ChangelogSection> =
+    map { section -> section.copy(items = section.items.map { item -> item.copy(text = transform(item.text)) }) }
+
 object ChangelogParser {
 
     private val VERSION_HEADING = Regex(

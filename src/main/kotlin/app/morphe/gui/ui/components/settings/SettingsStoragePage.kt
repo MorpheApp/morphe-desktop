@@ -47,6 +47,7 @@ import app.morphe.engine.MorpheData
 import app.morphe.engine.util.Logger
 import app.morphe.engine.util.formatFileSize
 import app.morphe.gui.data.repository.PatchSourceManager
+import app.morphe.gui.data.translation.ContentTranslator
 import app.morphe.gui.ui.components.MorpheButton
 import app.morphe.gui.ui.components.MorpheButtonSize
 import app.morphe.gui.ui.components.MorpheButtonVariant
@@ -106,6 +107,11 @@ private enum class CacheKind(
         CacheManager.Category.AVATARS, Color(0xFF26C6DA), MorpheIcons.Circle,
         Res.string.settings_cache_category_avatars, Res.string.settings_cache_desc_avatars,
         Res.string.settings_cache_confirm_avatars_title, Res.string.settings_cache_confirm_avatars_message,
+    ),
+    TRANSLATIONS(
+        CacheManager.Category.TRANSLATIONS, Color(0xFFEC407A), MorpheIcons.Translate,
+        Res.string.settings_cache_category_translations, Res.string.settings_cache_desc_translations,
+        Res.string.settings_cache_confirm_translations_title, Res.string.settings_cache_confirm_translations_message,
     ),
     DOWNLOADED_APKS(
         CacheManager.Category.DOWNLOADED_APKS, Color(0xFF5C6BC0), MorpheIcons.Download,
@@ -199,6 +205,7 @@ fun SettingsStoragePage(
     modifier: Modifier = Modifier,
 ) {
     val patchSourceManager: PatchSourceManager = koinInject()
+    val contentTranslator: ContentTranslator = koinInject()
     val scope = rememberCoroutineScope()
     var highlighted by remember { mutableStateOf<CacheKind?>(null) }
     var confirm by remember { mutableStateOf<CacheKind?>(null) }
@@ -211,6 +218,7 @@ fun SettingsStoragePage(
             CacheManager.Category.PATCHES -> patchSourceManager.notifyCacheCleared()
             CacheManager.Category.AVATARS -> AvatarLoader.clearMemoryCache()
             CacheManager.Category.APP_ICONS -> AppIconLoader.clearMemoryCache()
+            CacheManager.Category.TRANSLATIONS -> contentTranslator.clearMemoryCache()
             CacheManager.Category.LOGS, CacheManager.Category.TEMP, CacheManager.Category.DOWNLOADED_APKS -> Unit
         }
     }

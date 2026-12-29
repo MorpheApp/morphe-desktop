@@ -56,6 +56,7 @@ import app.morphe.gui.ui.components.MorpheIconButton
 import app.morphe.gui.ui.components.MorpheIconButtonSize
 import app.morphe.gui.ui.components.MorpheIconButtonVariant
 import app.morphe.gui.ui.components.handCursor
+import app.morphe.gui.ui.components.rememberTranslated
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
@@ -210,7 +211,7 @@ internal fun PatchListItem(
                 if (patch.description.isNotBlank()) {
                     Spacer(modifier = Modifier.height(3.dp))
                     Text(
-                        text = patch.description,
+                        text = rememberTranslated(patch.description),
                         style = MorpheTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 2,
