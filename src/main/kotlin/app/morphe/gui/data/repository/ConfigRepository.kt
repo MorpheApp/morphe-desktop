@@ -271,7 +271,7 @@ open class ConfigRepository(
         }
     }
 
-    /** Returns active update channel preference, deriving from current build if unset. */
+    /** Returns active update channel preference, deriving from current build unless chosen or already on dev. */
     suspend fun getOrInitUpdateChannelPreference(currentVersion: String): UpdateChannelPreference {
         val derived = if (currentVersion.contains("dev")) {
             UpdateChannelPreference.DEV
@@ -279,7 +279,8 @@ open class ConfigRepository(
             UpdateChannelPreference.STABLE
         }
         val updated = updateConfig {
-            if (it.userDidChooseUpdateChannel && it.getUpdateChannelPreference() != null) {
+            val stored = it.getUpdateChannelPreference()
+            if (stored == UpdateChannelPreference.DEV || (it.userDidChooseUpdateChannel && stored != null)) {
                 it
             } else {
                 it.copy(updateChannelPreference = derived.name)
