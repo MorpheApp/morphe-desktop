@@ -20,6 +20,10 @@
         <item quantity="one">%1$d source</item>
         <item quantity="other">%1$d sources</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d source added</item>
+        <item quantity="other">%1$d sources added</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d library</item>
         <item quantity="other">%1$d libraries</item>

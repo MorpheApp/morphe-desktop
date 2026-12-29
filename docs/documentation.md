@@ -14,6 +14,7 @@ Now that you've done your first run, let's dig deeper into how the magic happens
   - [Simple mode](#gui-simple)
   - [Expert mode](#gui-expert)
   - [Managing patch sources](#gui-expert-sources)
+    - [Moving sources between Desktop and Manager](#gui-expert-sources-manager)
   - [Browsing patches & versions](#gui-expert-source)
   - [Signing key verification & trust](#gui-signing-trust)
   - [Custom app icons (Icon Studio)](#gui-icon-studio)
@@ -203,7 +204,7 @@ Each card displays the app icon, name, form factor badge, a compact status line 
 
 The **Sources page** (accessed via the **Sources** tab in the top navigation pill) lets you manage the patch sources Morphe fetches from: add community sources (GitHub, GitLab, or Codeberg repos, GitHub pull requests, `.json` bundle manifest URLs, or `morphe.software/add-source` links), switch release channels, reorder priority, refresh, or remove them on demand. Adding more than one source is the GUI counterpart to passing several `-p` URLs on the CLI: their patches show up together, grouped by bundle, on the patch selection screen.
 
-The page header displays a live summary (`N of M enabled, X patches across Y apps`), a **Reload patches** refresh button, and an **Add source** button. Below it, enabled and disabled sources appear in a responsive grid of **source cards**, each displaying:
+The page header displays a live summary (`N of M enabled, X patches across Y apps`), a **Reload patches** refresh button, an **Add source** button, and a **`⋯` More actions** menu to [move sources to or from Morphe Manager](#gui-expert-sources-manager). Below it, enabled and disabled sources appear in a responsive grid of **source cards**, each displaying:
 - **Header**: source avatar with its priority number (`1`, `2`, …), source name, status tags (**Built-in**, **Disabled**, **Failed**, **Blocked**), inline bundle **size & release date** (hover for the exact timestamp), a per-card **Refresh** button, an enable/disable toggle (locked when only one source remains enabled), and a **`⋯` More actions** menu (**Report an issue**, **Edit**, and **Remove** for custom sources).
 - **Facts strip**:
   - **Patches**: patch count (clickable in Expert mode for both remote and local sources to open the **Patches** view).
@@ -216,6 +217,27 @@ The page header displays a live summary (`N of M enabled, X patches across Y app
 **Reordering.** Drag any source card directly to change its position in the grid. The priority number on each avatar represents **load priority** – lower numbers are loaded first. If two sources ship a patch or class with identical names, the higher-priority (lower-numbered) source wins.
 
 **Adding & editing sources.** Click **Add source** and choose **Remote** (accepts GitHub, GitLab - including nested groups such as `gitlab.com/group/subgroup/repo` - or Codeberg repo URLs, GitHub pull request URLs, `.json` bundle manifests, or `morphe.software/add-source` links with live URL validation; private GitHub/GitLab repositories and private `.json` manifests work when an access token is configured under **Settings → Advanced → Access tokens**) or **Local** (pick a `.mpp` file, or a build folder when [Developer options](#gui-settings-developer) is enabled — you can also drag a `.mpp` file or folder directly onto the preview card inside the dialog). The **Add source** dialog also includes a **More apps** card linking to community patches.
+
+<a id="gui-expert-sources-manager"></a>**Moving sources between Desktop and Manager.** Sources you added in the Morphe Manager Android app don't have to be added again by hand, and the other way around. You move them in a file, so the two apps are not kept in sync.
+
+*From Manager to Desktop:*
+1. In Morphe Manager, open **Settings → Backup → Morphe settings** and tap **Export**.
+2. Keep **Sources** selected and save the file. You can clear the other sections, since Desktop only reads the sources.
+3. Move the file to your computer.
+4. In Morphe Desktop, open the **Sources** tab, click **`⋯`** → **Import from Manager** → **Choose file**, and select it.
+
+*From Desktop to Manager:*
+1. On the **Sources** tab, click **`⋯`** → **Export for Manager** and save the file.
+2. Move the file to your phone.
+3. In Morphe Manager, open **Settings → Backup → Morphe settings**, tap **Import**, keep **Sources** selected, and choose the file.
+4. Choose **Merge with existing**.
+
+> [!WARNING]
+> **Replace existing** in Manager removes every remote source on the phone that is not in the file. Choose **Merge with existing** to keep them.
+
+- **What moves**: GitHub, GitLab, and Codeberg repositories, GitHub pull requests, and `.json` links, each with its name, whether it is enabled, and its **Stable** / **Pre-release** channel.
+- **What doesn't**: local `.mpp` files and folders are never imported or exported, because they only exist on one device. Add them again on the other one. Access tokens don't move either, so pull requests and private repositories need a token set up on each device.
+- **What is skipped on import**: sources you already have, which stay as they are, and sources on the blocklist. New sources are added to the end of the list.
 
 **Local sources & Folder watching.** A local source can point at a `.mpp` file on disk. When [Developer options](#gui-settings-developer) is enabled, local sources can also point at a build **folder** and an **Ignored .mpp patterns** editor appears at the bottom of the Sources page. Morphe automatically loads the newest `.mpp` built into that directory, and clicking **Reload patches** re-scans on demand without restarting the app.
 

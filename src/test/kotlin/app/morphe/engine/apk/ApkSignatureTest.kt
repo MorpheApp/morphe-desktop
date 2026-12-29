@@ -51,7 +51,14 @@ class ApkSignatureTest {
 
         assertContentEquals(v2Signature(original), v2Signature(patched))
         val entries = readEntries(patched)
-        assertEquals(contents.keys + v1Files.keys + AndroidManifestBlock.FILE_NAME, entries.keys)
+        assertEquals(
+            buildSet {
+                addAll(contents.keys)
+                addAll(v1Files.keys)
+                add(AndroidManifestBlock.FILE_NAME)
+            },
+            entries.keys,
+        )
         (contents + v1Files).forEach { [name, bytes] -> assertContentEquals(bytes, entries[name], name) }
         assertEquals(setOf(original, patched, keystore), tempDir.listFiles().orEmpty().toSet(), "leftover files")
     }

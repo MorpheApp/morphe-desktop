@@ -316,6 +316,11 @@ open class ConfigRepository(
         }
     }
 
+    /** Adds [sources] to the end of the list. */
+    suspend fun addPatchSources(sources: List<PatchSource>) {
+        updateConfig { it.copy(patchSource = it.patchSource + sources) }
+    }
+
     /** Updates an existing patch source. */
     suspend fun updatePatchSource(updated: PatchSource) {
         updateConfig { current ->

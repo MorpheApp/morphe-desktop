@@ -22,6 +22,7 @@ import app.morphe.engine.model.VersionStatus
 import app.morphe.engine.patches.SupportedAppCatalog
 import app.morphe.engine.patches.resolveVersionStatus
 import app.morphe.engine.util.AdbException
+import app.morphe.engine.util.Logger
 import app.morphe.gui.BatchPatcherScreenRoute
 import app.morphe.gui.LocalExitApplication
 import app.morphe.gui.LocalIsPatching
@@ -38,6 +39,7 @@ import app.morphe.gui.data.model.PatchSourceType
 import app.morphe.gui.data.repository.AppUpdateManager
 import app.morphe.gui.data.repository.AppUpdateState
 import app.morphe.gui.data.repository.PatchSourceManager
+import app.morphe.gui.data.repository.writeManagerSources
 import app.morphe.gui.navigateComplex
 import app.morphe.gui.ui.components.LocalSettingsState
 import app.morphe.gui.ui.components.MorpheErrorBar
@@ -64,6 +66,7 @@ import app.morphe.gui.ui.screens.home.components.proceedToPatching
 import app.morphe.gui.ui.theme.Defaults
 import app.morphe.gui.ui.theme.backgrounds.startBackgroundMotion
 import app.morphe.gui.util.LocalPatchSourceHeader
+import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.gui.util.PatchException
 import app.morphe.gui.util.getUserMessage
 import app.morphe.gui.util.humanizePatchLoadError
@@ -77,11 +80,13 @@ import app.morphe.gui.util.sourceVersionMap
 import app.morphe.morphe_desktop.generated.resources.*
 import java.awt.Desktop
 import java.io.File
+import java.io.IOException
 import java.util.UUID
 import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 import org.koin.compose.koinInject
@@ -400,6 +405,37 @@ fun HomeScreenContent(
         )
     }
 
+    val importSources: (List<PatchSource>) -> Unit = { imported ->
+        coroutineScope.launch {
+            val added = patchSourceManager.importSources(imported)
+            val skipped = imported.size - added
+            toastState.show(
+                if (skipped == 0) {
+                    getPluralString(Res.plurals.sources_import_added, added, added)
+                } else {
+                    getString(Res.string.sources_import_added_and_skipped, added, skipped)
+                }
+            )
+        }
+    }
+    val exportSources: () -> Unit = {
+        coroutineScope.launch {
+            val file = MorpheFilePicker.saveFile(
+                title = getString(Res.string.sources_export),
+                baseName = "morphe_sources",
+                extension = "json",
+            ) ?: return@launch
+            val message = try {
+                withContext(Dispatchers.IO) { file.writeText(writeManagerSources(allSources)) }
+                Res.string.sources_export_success
+            } catch (e: IOException) {
+                Logger.error("Failed to export sources", e)
+                Res.string.sources_export_failed
+            }
+            toastState.show(getString(message))
+        }
+    }
+
     var openChangelogToken by remember { mutableIntStateOf(0) }
     var isChangelogOpen by remember { mutableStateOf(false) }
 
@@ -709,6 +745,8 @@ fun HomeScreenContent(
                                         onAdd = { source, position ->
                                             coroutineScope.launch { patchSourceManager.addSource(source, position - 1) }
                                         },
+                                        onImport = importSources,
+                                        onExport = exportSources,
                                         onEdit = { updated, orderedIds ->
                                             coroutineScope.launch {
                                                 patchSourceManager.updateSource(updated)

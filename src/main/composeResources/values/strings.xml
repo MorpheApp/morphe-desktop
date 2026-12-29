@@ -732,6 +732,20 @@
     <string name="sources_page_summary">%1$d of %2$d enabled, %3$d patches across %4$d apps</string>
     <string name="sources_page_priority_hint">Drag sources to set priority. Lower numbers take priority when two sources include the same patch</string>
     <string name="sources_page_reloading">Reloading sources…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Import from Manager</string>
+    <string name="sources_import_step_export">In Morphe Manager, open Settings → Backup → Morphe settings and tap Export</string>
+    <string name="sources_import_step_save">Keep Sources selected and save the file</string>
+    <string name="sources_import_step_choose">Move the file to this computer and choose it below</string>
+    <string name="sources_import_local_note">Local .mpp files aren't imported. Add them again with Add source</string>
+    <string name="sources_import_choose_file">Choose file</string>
+    <string name="sources_import_error_invalid">This isn't a settings file exported from Morphe Manager</string>
+    <string name="sources_import_error_empty">This file has no sources to import. Select Sources when you export it from Manager</string>
+    <string name="sources_import_added_and_skipped">%1$d added, %2$d skipped</string>
+    <string name="sources_export">Export for Manager</string>
+    <string name="sources_export_local_note">Local .mpp files aren't included</string>
+    <string name="sources_export_success">Sources exported. In Manager, import the file with Merge with existing</string>
+    <string name="sources_export_failed">Couldn't export the sources</string>
     <string name="source_card_version">Version</string>
     <string name="source_card_refresh_tooltip">Check again</string>
     <string name="source_card_refresh_description">Check %1$s again</string>

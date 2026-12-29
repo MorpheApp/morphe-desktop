@@ -63,6 +63,8 @@ import app.morphe.engine.patches.BlocklistRepository
 import app.morphe.engine.patches.PatchBundleSignerChangedException
 import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.model.PatchSourceType
+import app.morphe.gui.data.repository.isTransferable
+import app.morphe.gui.ui.components.sources.ImportSourcesDialog
 import app.morphe.gui.ui.components.sources.SourceCard
 import app.morphe.gui.ui.components.sources.SourceCardActions
 import app.morphe.gui.ui.components.sources.SourceCardModel
@@ -84,6 +86,8 @@ fun SourcesPage(
     sources: List<PatchSource>,
     onToggleEnabled: (id: String, enabled: Boolean) -> Unit,
     onAdd: (source: PatchSource, position: Int) -> Unit,
+    onImport: (sources: List<PatchSource>) -> Unit,
+    onExport: () -> Unit,
     onEdit: (source: PatchSource, orderedIds: List<String>?) -> Unit,
     onRemove: (id: String) -> Unit,
     onChannelChange: (source: PatchSource, preRelease: Boolean) -> Unit,
@@ -109,6 +113,7 @@ fun SourcesPage(
     modifier: Modifier = Modifier,
 ) {
     var showAddDialog by remember { mutableStateOf(false) }
+    var showImportDialog by remember { mutableStateOf(false) }
     var editingSource by remember { mutableStateOf<PatchSource?>(null) }
     var removingSource by remember { mutableStateOf<PatchSource?>(null) }
     var confirmingPrerelease by remember { mutableStateOf<PatchSource?>(null) }
@@ -154,6 +159,8 @@ fun SourcesPage(
                     enabled = enabled,
                     onRefresh = onRefresh,
                     onAdd = { showAddDialog = true },
+                    onImport = { showImportDialog = true },
+                    onExport = onExport,
                 )
                 Spacer(Modifier.height(22.dp))
 
@@ -299,6 +306,16 @@ fun SourcesPage(
         }
     }
 
+    if (showImportDialog) {
+        ImportSourcesDialog(
+            onDismiss = { showImportDialog = false },
+            onImport = { imported ->
+                showImportDialog = false
+                onImport(imported)
+            },
+        )
+    }
+
     if (showAddDialog || editingSource != null) {
         val editing = editingSource
         val close = { showAddDialog = false; editingSource = null }
@@ -412,6 +429,8 @@ private fun PageHeader(
     enabled: Boolean,
     onRefresh: () -> Unit,
     onAdd: () -> Unit,
+    onImport: () -> Unit,
+    onExport: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth()) {
@@ -440,6 +459,18 @@ private fun PageHeader(
                 enabled = enabled,
                 onClick = onAdd,
             )
+            MorpheOverflowMenu(
+                contentDescription = stringResource(Res.string.source_card_more_description),
+                enabled = enabled,
+            ) { close ->
+                MorpheMenuItem(MorpheIcons.Download, stringResource(Res.string.sources_import)) { close(); onImport() }
+                MorpheMenuItem(
+                    icon = MorpheIcons.Share,
+                    label = stringResource(Res.string.sources_export),
+                    description = stringResource(Res.string.sources_export_local_note),
+                    enabled = sources.any { it.isTransferable },
+                ) { close(); onExport() }
+            }
         }
         val summary = when {
             !enabled -> stringResource(Res.string.disabled_while_patching)

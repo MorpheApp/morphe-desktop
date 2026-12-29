@@ -1009,7 +1009,7 @@ private fun FieldHintBar(icon: ImageVector, tint: Color, text: String) {
 }
 
 @Composable
-private fun Note(icon: ImageVector, tint: Color, text: String, textColor: Color? = null) {
+internal fun Note(icon: ImageVector, tint: Color, text: String, textColor: Color? = null) {
     Row(
         modifier = Modifier.padding(horizontal = 2.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
