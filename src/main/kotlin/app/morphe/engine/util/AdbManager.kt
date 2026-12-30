@@ -38,6 +38,26 @@ class AdbManager {
             SPOOF_STORE_CANDIDATES.firstOrNull { it !in installedPackages } ?: SPOOF_STORE_CANDIDATES.first()
     }
 
+    private inline fun <T> withTrackedProcess(
+        process: Process,
+        label: String,
+        deviceId: String?,
+        command: String,
+        block: (id: Long) -> T,
+    ): T {
+        val id = AdbProcessTracker.register(
+            label = label,
+            deviceId = deviceId,
+            command = command,
+            process = process,
+        )
+        return try {
+            block(id)
+        } finally {
+            AdbProcessTracker.unregister(id)
+        }
+    }
+
     /** True if Morphe spawned the active ADB daemon rather than attaching to an existing one. */
     @Volatile
     var weStartedDaemon: Boolean = false
@@ -390,18 +410,28 @@ class AdbManager {
                     .redirectErrorStream(true)
                     .start()
 
-                // Read output in real-time
                 val output = StringBuilder()
-                process.inputStream.bufferedReader().forEachLine { line ->
-                    output.appendLine(line)
-                    onProgress(line)
-                    Logger.debug("ADB: $line")
+                val (exitCode, stoppedByUser) = withTrackedProcess(
+                    process = process,
+                    label = "Installing ${apkFile.name}",
+                    deviceId = targetDevice.displayName,
+                    command = command.joinToString(" "),
+                ) { trackedId ->
+                    // Read output in real-time
+                    process.inputStream.bufferedReader().forEachLine { line ->
+                        output.appendLine(line)
+                        onProgress(line)
+                        Logger.debug("ADB: $line")
+                    }
+                    process.waitFor() to AdbProcessTracker.wasStoppedByUser(trackedId)
                 }
-
-                val exitCode = process.waitFor()
                 val outputStr = output.toString()
 
-                if (exitCode == 0 && outputStr.contains("Success")) {
+                if (stoppedByUser) {
+                    val detail = "APK install cancelled by user"
+                    Logger.info(detail)
+                    Result.failure(AdbException(detail, AdbErrorCode.INSTALL_USER_RESTRICTED, listOf(detail)))
+                } else if (exitCode == 0 && outputStr.contains("Success")) {
                     Logger.info("APK installed successfully")
                     Result.success(Unit)
                 } else {
@@ -571,15 +601,24 @@ class AdbManager {
             val pushProcess = ProcessBuilder(adb, "-s", targetDevice.id, "push", apkFile.absolutePath, remoteTmp)
                 .redirectErrorStream(true)
                 .start()
-            val pushOutput = pushProcess.inputStream.bufferedReader().readText().trim()
-            val pushExit = pushProcess.waitFor()
-            if (pushExit != 0) {
-                Logger.error("Failed to push APK to device: $pushOutput")
+            val (pushOutput, pushExit, pushStopped) = withTrackedProcess(
+                process = pushProcess,
+                label = "Pushing ${apkFile.name}",
+                deviceId = targetDevice.displayName,
+                command = "adb -s ${targetDevice.id} push ${apkFile.name} $remoteTmp",
+            ) { trackedId ->
+                val text = pushProcess.inputStream.bufferedReader().readText().trim()
+                val exit = pushProcess.waitFor()
+                Triple(text, exit, AdbProcessTracker.wasStoppedByUser(trackedId))
+            }
+            if (pushStopped || pushExit != 0) {
+                val detail = if (pushStopped) "cancelled by user" else pushOutput
+                Logger.error("Failed to push APK to device: $detail")
                 return@withContext Result.failure(
                     AdbException(
-                        "Failed to push APK to device: $pushOutput",
+                        "Failed to push APK to device: $detail",
                         AdbErrorCode.ROOT_MOUNT_FAILED,
-                        listOf(pushOutput),
+                        listOf(detail),
                     )
                 )
             }
@@ -605,7 +644,13 @@ class AdbManager {
                 am start -S "$$packageName"
             """.trimIndent().replace("\n", " ")
 
-            val installResult = executeSuCommand(adb, targetDevice.id, installCommands)
+            val installResult = executeSuCommand(
+                adb,
+                targetDevice.id,
+                installCommands,
+                trackLabel = "Mounting $packageName",
+                trackDeviceId = targetDevice.displayName,
+            )
             if (installResult.isFailure) {
                 val err = installResult.exceptionOrNull()?.message ?: "Mount execution failed"
                 Logger.error("Root mount failed on ${targetDevice.id}: $err")
@@ -679,7 +724,13 @@ class AdbManager {
                 $${recompileShell(packageName)}
             """.trimIndent().replace("\n", " ")
 
-            val result = executeSuCommand(adb, targetDevice.id, unmountCmds)
+            val result = executeSuCommand(
+                adb,
+                targetDevice.id,
+                unmountCmds,
+                trackLabel = "Unmounting $packageName",
+                trackDeviceId = targetDevice.displayName,
+            )
             if (result.isFailure) {
                 val err = result.exceptionOrNull()?.message ?: "Unmount failed"
                 Logger.error("Failed to unmount $packageName: $err")
@@ -830,14 +881,22 @@ class AdbManager {
         try {
             tempFile.writeText(content)
             val remoteTmp = "/data/local/tmp/morphe_boot_${System.currentTimeMillis()}.sh"
-            val pushExit = ProcessBuilder(adb, "-s", deviceId, "push", tempFile.absolutePath, remoteTmp)
-                .start()
-                .waitFor()
-            if (pushExit == 0) {
+            val pushProcess = ProcessBuilder(adb, "-s", deviceId, "push", tempFile.absolutePath, remoteTmp).start()
+            val (pushExit, pushStopped) = withTrackedProcess(
+                process = pushProcess,
+                label = "Pushing boot script",
+                deviceId = deviceId,
+                command = "adb -s $deviceId push ${tempFile.name} $remoteTmp",
+            ) { trackedId ->
+                pushProcess.waitFor() to AdbProcessTracker.wasStoppedByUser(trackedId)
+            }
+            if (!pushStopped && pushExit == 0) {
                 executeSuCommand(
                     adb,
                     deviceId,
                     "mkdir -p /data/adb/service.d && mv \"$remoteTmp\" \"$remoteScriptPath\" && chmod 755 \"$remoteScriptPath\"",
+                    trackLabel = "Installing boot script",
+                    trackDeviceId = deviceId,
                 )
             }
         } catch (e: CancellationException) {
@@ -857,14 +916,32 @@ class AdbManager {
         adb: String,
         deviceId: String,
         command: String,
+        trackLabel: String? = null,
+        trackDeviceId: String? = null,
     ): Result<String> = withContext(Dispatchers.IO) {
         for (suBinary in listOf("su -mm -c", "su -c")) {
             try {
                 val process = ProcessBuilder(adb, "-s", deviceId, "shell", "$suBinary '$command'")
                     .redirectErrorStream(true)
                     .start()
-                val output = process.inputStream.bufferedReader().readText().trim()
-                val exitCode = process.waitFor()
+                val (output, exitCode, stoppedByUser) = if (trackLabel != null) {
+                    withTrackedProcess(
+                        process = process,
+                        label = trackLabel,
+                        deviceId = trackDeviceId,
+                        command = "$suBinary '$command'",
+                    ) { trackedId ->
+                        val text = process.inputStream.bufferedReader().readText().trim()
+                        val exit = process.waitFor()
+                        Triple(text, exit, AdbProcessTracker.wasStoppedByUser(trackedId))
+                    }
+                } else {
+                    val text = process.inputStream.bufferedReader().readText().trim()
+                    Triple(text, process.waitFor(), false)
+                }
+                if (stoppedByUser) {
+                    return@withContext Result.failure(Exception("cancelled by user"))
+                }
                 if (exitCode == 0) {
                     return@withContext Result.success(output)
                 }
@@ -897,11 +974,29 @@ class AdbManager {
             val process = ProcessBuilder(adb, "-s", targetDeviceId, "uninstall", packageName)
                 .redirectErrorStream(true)
                 .start()
-            val output = process.inputStream.bufferedReader().readText().trim()
-            val exitCode = process.waitFor()
+            val (output, exitCode, stoppedByUser) = withTrackedProcess(
+                process = process,
+                label = "Uninstalling $packageName",
+                deviceId = targetDeviceId,
+                command = "adb -s $targetDeviceId uninstall $packageName",
+            ) { trackedId ->
+                val text = process.inputStream.bufferedReader().readText().trim()
+                Triple(text, process.waitFor(), AdbProcessTracker.wasStoppedByUser(trackedId))
+            }
             Logger.debug("uninstall $packageName on $targetDeviceId -> exit $exitCode: $output")
 
             when {
+                stoppedByUser -> {
+                    val detail = "cancelled by user"
+                    Logger.info("Uninstall cancelled: $packageName")
+                    Result.failure(
+                        AdbException(
+                            "Uninstall cancelled by user",
+                            AdbErrorCode.UNINSTALL_FAILED,
+                            listOf(detail),
+                        )
+                    )
+                }
                 exitCode == 0 && output.contains("Success") -> {
                     Logger.info("Uninstalled $packageName from $targetDeviceId")
                     Result.success(Unit)
@@ -947,13 +1042,22 @@ class AdbManager {
             val main = ProcessBuilder(adb, "-s", deviceId, "logcat", "-c")
                 .redirectErrorStream(true)
                 .start()
-            val mainOutput = main.inputStream.bufferedReader().readText()
-            if (main.waitFor() != 0) {
+            val (mainOutput, mainExit, mainStopped) = withTrackedProcess(
+                process = main,
+                label = "Clearing logcat",
+                deviceId = deviceId,
+                command = "adb -s $deviceId logcat -c",
+            ) { trackedId ->
+                val text = main.inputStream.bufferedReader().readText()
+                Triple(text, main.waitFor(), AdbProcessTracker.wasStoppedByUser(trackedId))
+            }
+            if (mainStopped || mainExit != 0) {
+                val reason = if (mainStopped) "cancelled by user" else mainOutput
                 return@withContext Result.failure(
                     AdbException(
-                        "Failed to clear logcat: $mainOutput",
+                        "Failed to clear logcat: $reason",
                         AdbErrorCode.CLEAR_LOGS_FAILED,
-                        listOf(mainOutput),
+                        listOf(reason),
                     )
                 )
             }
@@ -993,20 +1097,28 @@ class AdbManager {
                 .start()
 
             val kept = mutableListOf<String>()
-            process.inputStream.bufferedReader().useLines { lines ->
-                lines.forEach { line ->
-                    if (line.contains("morphe:", ignoreCase = true) || line.contains("AndroidRuntime")) {
-                        kept += line
+            val (exitCode, stoppedByUser) = withTrackedProcess(
+                process = process,
+                label = "Capturing logcat",
+                deviceId = deviceId,
+                command = "adb -s $deviceId logcat -d -b main,crash",
+            ) { trackedId ->
+                process.inputStream.bufferedReader().useLines { lines ->
+                    lines.forEach { line ->
+                        if (line.contains("morphe:", ignoreCase = true) || line.contains("AndroidRuntime")) {
+                            kept += line
+                        }
                     }
                 }
+                process.waitFor() to AdbProcessTracker.wasStoppedByUser(trackedId)
             }
-            val exitCode = process.waitFor()
-            if (exitCode != 0) {
+            if (stoppedByUser || exitCode != 0) {
+                val reason = if (stoppedByUser) "cancelled by user" else "exit code $exitCode"
                 return@withContext Result.failure(
                     AdbException(
-                        "Failed to capture logcat (exit code $exitCode)",
+                        "Failed to capture logcat ($reason)",
                         AdbErrorCode.CAPTURE_LOGS_FAILED,
-                        listOf("exit code $exitCode"),
+                        listOf(reason),
                     )
                 )
             }
@@ -1103,14 +1215,23 @@ class AdbManager {
                 val process = ProcessBuilder(listOf(adb, "-s", deviceId, "shell") + argv)
                     .redirectErrorStream(true)
                     .start()
-                val output = process.inputStream.bufferedReader().readText().trim()
-                val exitCode = process.waitFor()
+                val (output, exitCode, stoppedByUser) = withTrackedProcess(
+                    process = process,
+                    label = "Setting app links",
+                    deviceId = deviceId,
+                    command = "adb -s $deviceId shell $cmd",
+                ) { trackedId ->
+                    val text = process.inputStream.bufferedReader().readText().trim()
+                    Triple(text, process.waitFor(), AdbProcessTracker.wasStoppedByUser(trackedId))
+                }
                 Logger.debug("adb shell $cmd -> exit $exitCode${if (output.isNotBlank()) ": $output" else ""}")
-                if (exitCode != 0 ||
+                if (stoppedByUser ||
+                    exitCode != 0 ||
                     output.contains("Error", ignoreCase = true) ||
                     output.contains("Failure", ignoreCase = true)
                 ) {
-                    val detail = "pm ${argv.getOrNull(1) ?: ""} - ${output.ifBlank { "exit $exitCode" }}"
+                    val reason = if (stoppedByUser) "cancelled by user" else output.ifBlank { "exit $exitCode" }
+                    val detail = "pm ${argv.getOrNull(1) ?: ""} - $reason"
                     return@withContext Result.failure(
                         AdbException(
                             "ADB shell command failed: $detail",
@@ -1217,7 +1338,15 @@ class AdbManager {
                 .redirectOutput(ProcessBuilder.Redirect.DISCARD)
                 .redirectError(ProcessBuilder.Redirect.DISCARD)
                 .start()
-            process.waitFor() == 0 && localFile.isFile
+            val (exitCode, stoppedByUser) = withTrackedProcess(
+                process = process,
+                label = "Pulling ${remotePath.substringAfterLast('/')}",
+                deviceId = deviceId,
+                command = "adb -s $deviceId pull $remotePath",
+            ) { trackedId ->
+                process.waitFor() to AdbProcessTracker.wasStoppedByUser(trackedId)
+            }
+            !stoppedByUser && exitCode == 0 && localFile.isFile
         } catch (_: Exception) {
             false
         }

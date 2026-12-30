@@ -50,6 +50,7 @@ fun TopBarRow(
         horizontalArrangement = Arrangement.spacedBy(if (isSoft) 12.dp else 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        AdbProcessIndicator()
         DeviceIndicator()
         if (showSettingsButton) {
             SettingsButton()
