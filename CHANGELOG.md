@@ -1,3 +1,22 @@
+# [2.10.0-dev.4](https://github.com/MorpheApp/morphe-desktop/compare/v2.10.0-dev.3...v2.10.0-dev.4) (2026-12-30)
+
+
+### Bug Fixes
+
+* Explain how to use the signing key from Manager ([f046f59](https://github.com/MorpheApp/morphe-desktop/commit/f046f59974ac9774908ed9b4a92aaa613a6a5211))
+* Keep Dev update channel after updating to a stable release ([3086e81](https://github.com/MorpheApp/morphe-desktop/commit/3086e811c59bf9053104bac49723fb2c729dea57))
+* Refresh only the chosen source and keep errors on failed ones ([160581f](https://github.com/MorpheApp/morphe-desktop/commit/160581f7aaa3d1a26b78edc9982013fa50dfbfe0))
+* Show apps right away instead of waiting for slow sources ([1133fa0](https://github.com/MorpheApp/morphe-desktop/commit/1133fa07d4e79342f5128eef0d6547c54a993cd6))
+
+
+### Features
+
+* Allow hiding apps from the home catalog ([06b2fe1](https://github.com/MorpheApp/morphe-desktop/commit/06b2fe1621213afdb91cee35a3a78e71bded9b5b))
+* Animate banner counters and smooth out banner transitions ([67cb9a2](https://github.com/MorpheApp/morphe-desktop/commit/67cb9a219e3552ddc3d5b8d73b5a4509b1bef167))
+* Import and export patch sources to and from Manager ([33d3237](https://github.com/MorpheApp/morphe-desktop/commit/33d3237484cc97196842512d04168f4556dd26ba))
+* Resume interrupted downloads instead of starting over ([5d12143](https://github.com/MorpheApp/morphe-desktop/commit/5d12143fbdd01bea530148a9020c4853b9be1263))
+* Show up to 100 releases for GitHub and GitLab sources ([7929bd8](https://github.com/MorpheApp/morphe-desktop/commit/7929bd8bcb8b4a203e1caf72be7f0b323c4a3802))
+
 # [2.10.0-dev.3](https://github.com/MorpheApp/morphe-desktop/compare/v2.10.0-dev.2...v2.10.0-dev.3) (2026-12-29)
 
 
