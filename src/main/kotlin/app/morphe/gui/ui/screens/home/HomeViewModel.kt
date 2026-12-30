@@ -596,11 +596,19 @@ class HomeViewModel(
                     )
                 }
                 val snapshotKeys = resolveKeys.mapValues { it.value.toString() }
-                // Nothing is shown yet, so show what the sources loaded last time while they refresh.
-                if (!forceRefresh && cachedSourcesResult == null) {
-                    withContext(Dispatchers.IO) { SourceSnapshots.read(enabled, snapshotKeys) }
-                        ?.let { showSnapshot(it) }
-                }
+                withContext(Dispatchers.IO) { SourceSnapshots.read(enabled, snapshotKeys) }
+                    .takeIf { it.unionPatches.isNotEmpty() }
+                    ?.let {
+                        val refreshed = if (forceRefresh) resolveKeys.keys else forceSourceIds
+                        showSnapshot(
+                            it,
+                            reloadingIds = buildSet {
+                                addAll(resolveKeys.keys)
+                                removeAll(it.patchesBySource.keys)
+                                addAll(refreshed)
+                            },
+                        )
+                    }
                 val result = EnabledSourcesLoader.loadAll(
                     enabled = enabled,
                     prefsBySource = prefs,
@@ -751,6 +759,7 @@ class HomeViewModel(
                     }
                 }
                 refreshDeviceInfo() // Refresh device layer after records load
+                refreshUpdateBadges()
                 reanalyzeSelectedApk()
                 eagerlyResolveLatestApps() // Update info against latest patch versions
             } catch (e: CancellationException) {
@@ -770,20 +779,20 @@ class HomeViewModel(
         }
     }
 
-    /** Shows a [SourceSnapshots] load, keeping the update banner up while the sources refresh. */
-    private suspend fun showSnapshot(snapshot: EnabledSourcesLoader.Result) {
+    /** Displays a cached [SourceSnapshots] result immediately while [reloadingIds] refresh in the background. */
+    private suspend fun showSnapshot(snapshot: EnabledSourcesLoader.Result, reloadingIds: Set<String>) {
         val first = snapshot.resolved.firstOrNull()
         cachedPatches = snapshot.unionPatches
         cachedPatchesFile = first?.patchFile
         cachedAllPatchFiles = snapshot.resolved.mapNotNull { it.patchFile }
         cachedSourcesResult = snapshot
-        patchSourceManager.updateLatestSnapshot(snapshot)
         (val supportedApps, val patchedStates, val patchedRecords, val updateInfoByPackage) = buildCatalog(snapshot.unionPatches)
         val sourceName = sourceLabel(snapshot)
         Logger.info("Showing ${supportedApps.size} supported apps from the last load while sources refresh")
         _uiState.update {
             it.copy(
                 isLoadingPatches = false,
+                reloadingSourceIds = reloadingIds,
                 supportedApps = supportedApps,
                 patchedStates = patchedStates,
                 patchedRecords = patchedRecords,
@@ -794,12 +803,13 @@ class HomeViewModel(
             )
         }
         refreshDeviceInfo()
+        refreshUpdateBadges()
     }
 
-    /** Supported apps of [patches] with each one's patched state and update info. */
+    /** Builds the app catalog and initial patched/update state without fetching changelogs. */
     private suspend fun buildCatalog(patches: List<PatchMetadata>): AppCatalogData = withContext(Dispatchers.IO) {
         val apps = SupportedAppCatalog.extractSupportedAppsFromMetadata(patches)
-        val states = computePatchedStates(apps)
+        val states = computePatchedStates(apps, readChangelogs = false)
         val records = sortedPatchedRecords()
         val updates = buildUpdateInfoMap(apps)
         AppCatalogData(apps, states, records, updates)
@@ -843,13 +853,11 @@ class HomeViewModel(
             try {
                 val enabled = patchSourceManager.getEnabledRepositories()
                 val result = EnabledSourcesLoader.loadAll(enabled, emptyMap(), engineConfigRepository.loadConfig().excludedMppPatterns)
-                val [apps, updateInfo] = withContext(Dispatchers.IO) {
-                    val a = SupportedAppCatalog.extractSupportedAppsFromMetadata(result.unionPatches)
-                    val u = buildUpdateInfoMap(a)
-                    a to u
+                val apps = withContext(Dispatchers.IO) {
+                    SupportedAppCatalog.extractSupportedAppsFromMetadata(result.unionPatches)
                 }
                 latestResolvedApps = apps
-                _uiState.value = _uiState.value.copy(updateInfoByPackage = updateInfo)
+                _uiState.value = _uiState.value.copy(updateInfoByPackage = buildUpdateInfoMap(apps))
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -942,19 +950,27 @@ class HomeViewModel(
     /** Refreshes patched state and device status from cache without reloading patches. */
     private fun refreshPatchedState() {
         viewModelScope.launch {
-            val [states, records, updates] = withContext(Dispatchers.IO) {
-                val st = computePatchedStates(_uiState.value.supportedApps)
-                val rec = sortedPatchedRecords()
-                val up = buildUpdateInfoMap(latestResolvedApps ?: _uiState.value.supportedApps)
-                Triple(st, rec, up)
-            }
-            _uiState.value = _uiState.value.copy(
-                patchedStates = states,
-                patchedRecords = records,
-                updateInfoByPackage = updates,
-            )
+            showPatchedState(readChangelogs = false)
             refreshDeviceInfo()
+            refreshUpdateBadges()
         }
+    }
+
+    private var updateBadgesJob: Job? = null
+
+    /** Recomputes update badges (fetching changelogs if needed) asynchronously so app display isn't blocked. */
+    private fun refreshUpdateBadges() {
+        updateBadgesJob?.cancel()
+        updateBadgesJob = viewModelScope.launch { showPatchedState(readChangelogs = true) }
+    }
+
+    private suspend fun showPatchedState(readChangelogs: Boolean) {
+        val states = withContext(Dispatchers.IO) { computePatchedStates(_uiState.value.supportedApps, readChangelogs) }
+        _uiState.value = _uiState.value.copy(
+            patchedStates = states,
+            patchedRecords = sortedPatchedRecords(),
+            updateInfoByPackage = buildUpdateInfoMap(latestResolvedApps ?: _uiState.value.supportedApps),
+        )
     }
 
     /** Returns patched records sorted with the most recent first. */
@@ -977,8 +993,10 @@ class HomeViewModel(
             }
             ?: emptyMap()
 
+    /** Computes patched states for [apps]; when [readChangelogs] is false, reuses previously cached source updates. */
     private suspend fun computePatchedStates(
         apps: List<SupportedApp>,
+        readChangelogs: Boolean,
     ): Map<String, PatchedAppState> = try {
         val records = patchedAppStore.getAll().associateBy { it.packageName }
         patchedRecordsByPackage = records
@@ -988,8 +1006,11 @@ class HomeViewModel(
         val states = apps.associate { app ->
             val record = records[app.packageName]
             val output = record?.let { File(it.outputApkPath) }
-            val changedSources =
-                if (record == null) emptySet() else relevantUpdatedSources(record, app, apps, latestBySource)
+            val changedSources = when {
+                record == null -> emptySet()
+                readChangelogs -> relevantUpdatedSources(record, app, apps, latestBySource)
+                else -> relevantSourceUpdates[app.packageName].orEmpty()
+            }
             if (changedSources.isNotEmpty()) relevant[app.packageName] = changedSources
             val sourceUpdate = changedSources.isNotEmpty()
             app.packageName to when {
@@ -1002,7 +1023,7 @@ class HomeViewModel(
                 else -> PatchedAppState.PATCHED
             }
         }
-        relevantSourceUpdates = relevant
+        if (readChangelogs) relevantSourceUpdates = relevant
         states
     } catch (e: CancellationException) {
         throw e
@@ -1948,7 +1969,7 @@ data class HomeUiState(
     /** Preferred patch source name per app package name for Simple mode. */
     val preferredPatchSourceByPackage: Map<String, String> = emptyMap(),
 ) {
-    private val isUpdatingSources: Boolean
+    val isUpdatingSources: Boolean
         get() = isLoadingPatches ||
                 (sourceUpdateBanner.visible && sourceUpdateBanner.status == SourceUpdateStatus.Updating)
 

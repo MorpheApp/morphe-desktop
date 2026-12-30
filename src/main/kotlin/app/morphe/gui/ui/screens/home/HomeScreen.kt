@@ -442,7 +442,7 @@ fun HomeScreenContent(
     detailRecord?.let { record ->
         val recordSources = remember(record, allSources) { viewModel.activePatchSourcesFor(record) }
         val compSources = remember(record, allSources) { viewModel.compatiblePatchSourcesFor(record.packageName) }
-        val updateInfo = remember(record) { viewModel.recallUpdateInfo(record) }
+        val updateInfo = remember(record, uiState.updateInfoByPackage) { viewModel.recallUpdateInfo(record) }
         PatchedAppDetailDialog(
             record = record,
             state = uiState.patchedStates[record.packageName] ?: PatchedAppState.PATCHED,
@@ -735,7 +735,7 @@ fun HomeScreenContent(
                                                 viewModel.retryLoadPatches()
                                             }
                                         },
-                                        isLoading = uiState.isLoadingPatches,
+                                        isLoading = uiState.isUpdatingSources,
                                         reloadingSourceIds = uiState.reloadingSourceIds,
                                         onToggleEnabled = { id, enabled ->
                                             coroutineScope.launch {

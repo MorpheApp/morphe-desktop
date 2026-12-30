@@ -31,6 +31,7 @@ object SourceSnapshots {
         val fileStamp: String,
         val name: String,
         val resolvedVersion: String? = null,
+        val latestAvailableVersion: String? = null,
         val releasedAtMillis: Long? = null,
         val pageUrl: String? = null,
         val channel: PatchResolver.Channel = PatchResolver.Channel.UNKNOWN,
@@ -51,25 +52,27 @@ object SourceSnapshots {
     private fun stampOf(file: File) = "${file.length()}:${file.lastModified()}"
 
     /**
-     * The last load of [enabled], or null unless every source has a snapshot saved under its
-     * current [keys] whose bundle is still on disk unchanged. It has no parsed patches.
+     * Reads cached snapshots for [enabled] sources whose key matches [keys] and whose bundle file on
+     * disk is unchanged. Populates metadata only (`loaded.allPatches` is empty).
      */
     fun read(
         enabled: List<Pair<PatchSource, PatchRepository?>>,
         keys: Map<String, String>,
-    ): EnabledSourcesLoader.Result? {
-        val sources = enabled.map { [source, repo] ->
+    ): EnabledSourcesLoader.Result {
+        val sources = enabled.mapNotNull { [source, repo] ->
             val snapshot = runCatching { json.decodeFromString(Snapshot.serializer(), fileFor(source.id).readText()) }
                 .getOrNull()
                 ?.takeIf { it.key == keys[source.id] }
-                ?: return null
+                ?: return@mapNotNull null
             val file = File(snapshot.filePath)
-            if (!file.isFile || stampOf(file) != snapshot.fileStamp) return null
+            if (!file.isFile || stampOf(file) != snapshot.fileStamp) return@mapNotNull null
             written[source.id] = snapshot.copy(patches = emptyList())
             EnabledSourcesLoader.ResolvedSource(
-                source = source.copy(name = snapshot.name),
+                // Prefer the current source name in case the user renamed it since the snapshot was saved.
+                source = if (PatchSourceNaming.isRawOrCorruptedName(source.name)) source.copy(name = snapshot.name) else source,
                 patchFile = file,
                 resolvedVersion = snapshot.resolvedVersion,
+                latestAvailableVersion = snapshot.latestAvailableVersion,
                 releasedAtMillis = snapshot.releasedAtMillis,
                 pageUrl = snapshot.pageUrl,
                 channel = snapshot.channel,
@@ -94,7 +97,7 @@ object SourceSnapshots {
     /** Saves what each source in [result] loaded under its [keys], and drops the snapshots of those that failed. */
     fun write(result: EnabledSourcesLoader.Result, keys: Map<String, String>) {
         val failed = result.loaded.perSource.filterNot { it.isSuccess }.map { it.sourceId }.toSet()
-        for ((val source, val file = patchFile, val resolvedVersion, val releasedAtMillis, val pageUrl, val channel, val isPinned) in result.resolved) {
+        for ((val source, val file = patchFile, val resolvedVersion, val latestAvailableVersion, val releasedAtMillis, val pageUrl, val channel, val isPinned) in result.resolved) {
             val id = source.id
             val patches = result.patchesBySource[id]
             val key = keys[id]
@@ -109,6 +112,7 @@ object SourceSnapshots {
                 fileStamp = stampOf(file),
                 name = source.name,
                 resolvedVersion = resolvedVersion,
+                latestAvailableVersion = latestAvailableVersion,
                 releasedAtMillis = releasedAtMillis,
                 pageUrl = pageUrl,
                 channel = channel,
