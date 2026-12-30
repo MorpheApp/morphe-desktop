@@ -47,7 +47,7 @@ class GitLabPatchSource(
     // GitLab's projects API expects the path URL-encoded as `owner%2Frepo`.
     private val releasesEndpoint: String = run {
         val encoded = URLEncoder.encode(repoPath, "UTF-8")
-        "$apiBase/projects/$encoded/releases"
+        "$apiBase/projects/$encoded/releases?per_page=100"
     }
 
     override suspend fun listReleases(): Result<List<Release>> = withContext(Dispatchers.IO) {
@@ -112,8 +112,9 @@ class GitLabPatchSource(
             RawRelease(tagName, name, publishedAt, description, assetPairs)
         }
 
-        // Resolve .mpp asset sizes in parallel via HEAD requests.
+        // Resolve .mpp asset sizes in parallel via HEAD requests, newest releases only.
         val mppUrls: Set<String> = rawReleases
+            .take(SIZED_RELEASES)
             .flatMap { it.assets }
             .filter { it.first.endsWith(".mpp", ignoreCase = true) }
             .map { it.second }
@@ -180,5 +181,8 @@ class GitLabPatchSource(
     companion object {
         private const val API_BASE = "https://gitlab.com/api/v4"
         private const val RAW_BASE = "https://gitlab.com"
+
+        // Cap parallel HEAD size lookups to avoid slow loads and HTTP 429s.
+        private const val SIZED_RELEASES = 20
     }
 }
