@@ -1025,7 +1025,7 @@
     <string name="settings_after_install_subtitle">Needs a connected device</string>
     <string name="settings_signing_subtitle">Keystore used to sign patched APKs</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android only updates an app signed with the same key. If the installed app uses a different key, select that keystore here</string>
+    <string name="settings_signing_same_key_note">Android only updates an app signed with the same key. If the installed app uses a different key, select that keystore here. Morphe Manager exports its key in Settings → Backup → Signing key</string>
     <string name="settings_strip_libs_subtitle">Only selected architectures are kept in the patched APK</string>
     <string name="settings_developer_subtitle">For patch developers</string>
     <string name="settings_about_up_to_date">Up to date</string>
@@ -1523,7 +1523,7 @@
     <string name="handoff_unmount">Unmount</string>
     <string name="handoff_another_phone">Another device</string>
     <string name="handoff_fail_other_key_title">%1$s on %2$s uses a different key</string>
-    <string name="handoff_fail_other_key_desc">The installed app is signed with a different key. Replace it, or sign with the same keystore</string>
+    <string name="handoff_fail_other_key_desc">The installed app is signed with a different key. Replace it, or sign with the same keystore. If Morphe Manager patched it, export the key there in Settings → Backup → Signing key, select it in the signing settings here and patch again</string>
     <string name="handoff_fail_version_title">Stock %1$s version mismatch</string>
     <string name="handoff_fail_version_desc">Root mount requires the same version as this APK. Update the stock app from Google Play first</string>
     <string name="handoff_fail_no_stock_title">Stock %1$s is not installed</string>
@@ -1537,7 +1537,7 @@
     <string name="handoff_copy_error">Copy error</string>
     <string name="handoff_signing_settings">Signing settings</string>
     <string name="handoff_other_key_title">%2$s on %1$s uses a different key</string>
-    <string name="handoff_other_key_desc">Android cannot update an app signed with a different key. Replace the existing app, or sign with the same keystore</string>
+    <string name="handoff_other_key_desc">Android cannot update an app signed with a different key. Replace the existing app, or sign with the same keystore. If Morphe Manager patched it, export the key there in Settings → Backup → Signing key, select it in the signing settings here and patch again</string>
     <string name="handoff_replace_and_install">Replace and install</string>
     <string name="handoff_wipe_title">Uninstall %1$s from %2$s first</string>
     <string name="handoff_wipe_desc">Uninstalling permanently erases all app data. The patched app will start fresh</string>

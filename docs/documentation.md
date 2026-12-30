@@ -714,6 +714,15 @@ Located under **Settings → Advanced → Signing**, this is the GUI face of the
   <img src="images/documentation/gui/keystore-setting.png" width="60%" alt="Keystore signing setting" style="vertical-align: middle"/>
 </p>
 
+<a id="gui-settings-signing-manager"></a>**Using the same key as Morphe Manager.** Desktop and Manager each generate their own key, so Android refuses to install an APK from one over an app patched by the other. Sign with one key in both to update such apps without uninstalling them:
+
+1. In Morphe Manager, open **Settings → Backup → Signing key** and tap **Export**.
+2. Move the file to your computer and keep it there. Desktop signs with the file where it is.
+3. In Morphe Desktop, open **Settings → Advanced → Signing**, click **Browse**, and select it.
+4. Click **Verify credentials**. A key Manager generated uses `Morphe` as both alias and key password, with the keystore password left empty. If you imported your own key into Manager, enter its alias and password.
+
+To use the Desktop key in Manager instead, click **Export** here, move the file to your phone, and pick it with **Import** in the same Manager dialog. Apps already installed with the key you stop using have to be uninstalled once, which erases their data.
+
 > [!WARNING]
 > If Morphe can't find the configured keystore it warns *"Keystore not found – patching will fail until you restore it, pick another, or reset."* Use **Reset** to fall back to the default, or **Browse** to a valid one.
 
