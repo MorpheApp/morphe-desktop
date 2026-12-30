@@ -15,6 +15,9 @@
     <string name="close">Cerrar</string>
     <string name="trust">Confiar</string>
     <string name="delete">Eliminar</string>
+    <string name="hide">Ocultar</string>
+    <string name="hidden">Oculto</string>
+    <string name="unhide">Mostrar</string>
     <string name="disabled_while_patching">Desactivado durante el parcheo</string>
     <string name="drop_apk_here">Suelta el APK(s) aquí</string>
     <string name="release_to_drop">Suelta para cargar</string>
@@ -200,6 +203,9 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="home_dialog_uninstall_title">¿Desinstalar %1$s?</string>
     <string name="home_dialog_uninstall_message">Esto elimina %1$s del dispositivo conectado. El APK parcheado en disco y tu historial se conservan, a menos que elijas lo contrario abajo</string>
     <string name="home_dialog_uninstall_also_forget">Eliminar también de Tus aplicaciones</string>
+    <string name="home_dialog_hide_title">¿Ocultar %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s se ocultará de la lista de aplicaciones. Puedes restaurarla en cualquier momento desde la pestaña Ocultos o encontrarla mediante la búsqueda</string>
+    <string name="home_dialog_unhide_all_title">¿Mostrar todas las aplicaciones?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Gestionar fuentes</string>
     <string name="home_header_multi_source_hint">Los parches de todas las fuentes activadas se combinan. Gestiónalos desde el botón de fuentes de arriba</string>
@@ -233,6 +239,10 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="home_filter_all">Todo</string>
     <string name="home_filter_updates">Actualizaciones</string>
     <string name="home_filter_on_device">En el dispositivo</string>
+    <string name="home_filter_hidden">Oculto</string>
+    <string name="home_all_apps_hidden_title">Todas las aplicaciones están ocultas</string>
+    <string name="home_all_apps_hidden_subtitle">Has ocultado todas las aplicaciones del catálogo</string>
+    <string name="home_no_hidden_apps">No hay aplicaciones ocultas</string>
     <string name="home_group_by_source">Por fuente</string>
     <string name="home_group_other">Otro</string>
     <string name="home_card_recommended_version">Recomendado · %1$s</string>
@@ -304,6 +314,9 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="home_action_update">Actualizar</string>
     <string name="home_action_repatch">Volver a parchear</string>
     <string name="home_action_uninstalling">Desinstalando…</string>
+    <string name="home_action_hide_app">Ocultar aplicación</string>
+    <string name="home_action_unhide_app">Mostrar aplicación</string>
+    <string name="home_action_unhide_all">Mostrar todo</string>
     <string name="home_detail_source_apk_label">APK de origen</string>
     <string name="home_detail_patch_bundle_label">Paquete de parches</string>
     <string name="home_detail_no_sources_enabled">No hay fuentes activadas</string>
@@ -703,6 +716,20 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="sources_page_summary">%1$d de %2$d habilitados, %3$d parches en %4$d aplicaciones</string>
     <string name="sources_page_priority_hint">Arrastra las fuentes para establecer la prioridad. Los números más bajos tienen prioridad cuando dos fuentes incluyen el mismo parche</string>
     <string name="sources_page_reloading">Recargando fuentes…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Importar desde Manager</string>
+    <string name="sources_import_step_export">En Morphe Manager, abre Ajustes → Copia de seguridad → Ajustes de Morphe y toca Exportar</string>
+    <string name="sources_import_step_save">Mantén seleccionadas las Fuentes y guarda el archivo</string>
+    <string name="sources_import_step_choose">Mueve el archivo a este ordenador y selecciónalo a continuación</string>
+    <string name="sources_import_local_note">Los archivos .mpp locales no se importan. Añádelos de nuevo con Añadir fuente</string>
+    <string name="sources_import_choose_file">Seleccionar archivo</string>
+    <string name="sources_import_error_invalid">Este no es un archivo de ajustes exportado desde Morphe Manager</string>
+    <string name="sources_import_error_empty">Este archivo no tiene fuentes para importar. Selecciona Fuentes al exportarlo desde Manager</string>
+    <string name="sources_import_added_and_skipped">%1$d añadidos, %2$d omitidos</string>
+    <string name="sources_export">Exportar para Manager</string>
+    <string name="sources_export_local_note">Los archivos .mpp locales no están incluidos</string>
+    <string name="sources_export_success">Fuentes exportadas. En Manager, importe el archivo con "Fusionar con los existentes"</string>
+    <string name="sources_export_failed">No se han podido exportar las fuentes</string>
     <string name="source_card_version">Versión</string>
     <string name="source_card_refresh_tooltip">Volver a comprobar</string>
     <string name="source_card_refresh_description">Volver a comprobar %1$s</string>
@@ -975,7 +1002,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_after_install_subtitle">Requiere un dispositivo conectado</string>
     <string name="settings_signing_subtitle">Almacén de claves usado para firmar los APK parcheados</string>
     <string name="settings_signing_keystore_title">Almacén de claves</string>
-    <string name="settings_signing_same_key_note">Android solo actualiza una aplicación firmada con la misma clave. Si la aplicación instalada utiliza una clave diferente, seleccione ese almacén de claves aquí</string>
+    <string name="settings_signing_same_key_note">Android solo actualiza una aplicación firmada con la misma clave. Si la aplicación instalada utiliza una clave diferente, seleccione ese almacén de claves aquí. Morphe Manager exporta su clave en Ajustes $\rightarrow$ Copia de seguridad $\rightarrow$ Clave de firma</string>
     <string name="settings_strip_libs_subtitle">Solo se mantienen las arquitecturas seleccionadas en el APK parcheado</string>
     <string name="settings_developer_subtitle">Para desarrolladores de parches</string>
     <string name="settings_about_up_to_date">Actualizado</string>
@@ -1456,7 +1483,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="handoff_unmount">Desmontar</string>
     <string name="handoff_another_phone">Otro dispositivo</string>
     <string name="handoff_fail_other_key_title">%1$s en %2$s usa una clave diferente</string>
-    <string name="handoff_fail_other_key_desc">La aplicación instalada está firmada con una clave diferente. Reemplácela o fírmela con el mismo almacén de claves</string>
+    <string name="handoff_fail_other_key_desc">La aplicación instalada está firmada con una clave diferente. Reemplácela o fírmela con el mismo almacén de claves. Si Morphe Manager la parcheó, exporte la clave allí en Ajustes → Copia de seguridad → Clave de firma, selecciónela en los ajustes de firma aquí y parchee de nuevo</string>
     <string name="handoff_fail_version_title">Discrepancia de versión de %1$s de fábrica</string>
     <string name="handoff_fail_version_desc">El montaje de root requiere la misma versión que este APK. Actualice primero la aplicación de fábrica desde Google Play</string>
     <string name="handoff_fail_no_stock_title">%1$s de fábrica no está instalado</string>
@@ -1470,7 +1497,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="handoff_copy_error">Copiar error</string>
     <string name="handoff_signing_settings">Ajustes de firma</string>
     <string name="handoff_other_key_title">%2$s en %1$s utiliza una clave diferente</string>
-    <string name="handoff_other_key_desc">Android no puede actualizar una aplicación firmada con una clave diferente. Reemplace la aplicación existente o firme con el mismo almacén de claves</string>
+    <string name="handoff_other_key_desc">Android no puede actualizar una aplicación firmada con una clave diferente. Reemplace la aplicación existente o fírmela con el mismo almacén de claves. Si Morphe Manager la parcheó, exporte la clave allí en Ajustes → Copia de seguridad → Clave de firma, selecciónela en los ajustes de firma aquí y parchee de nuevo</string>
     <string name="handoff_replace_and_install">Reemplazar e instalar</string>
     <string name="handoff_wipe_title">Desinstale primero %1$s de %2$s</string>
     <string name="handoff_wipe_desc">La desinstalación borra permanentemente todos los datos de la aplicación. La aplicación parcheada comenzará desde cero</string>

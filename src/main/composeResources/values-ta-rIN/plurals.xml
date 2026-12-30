@@ -20,6 +20,10 @@
         <item quantity="one">%1$d மூலம்</item>
         <item quantity="other">%1$d மூலங்கள்</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d மூலம் சேர்க்கப்பட்டது</item>
+        <item quantity="other">%1$d மூலங்கள் சேர்க்கப்பட்டன</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d லைப்ரரி</item>
         <item quantity="other">%1$d நூலகங்கள்</item>
@@ -141,5 +145,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s কমিட்</item>
         <item quantity="other">+%1$s কমিட்கள்</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d மறைக்கப்பட்ட செயலியைக்காட்டு</item>
+        <item quantity="other">%1$d மறைக்கப்பட்ட செயலிகளைக் காட்டு</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d செயலி மறைக்கப்பட்டது</item>
+        <item quantity="other">%1$d செயலிகள் மறைக்கப்பட்டன</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d செயலி மறைக்கப்படுவது நீக்கப்பட்டது</item>
+        <item quantity="other">%1$d செயலிகள் மறைக்கப்படுவது நீக்கப்பட்டன</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d மறைக்கப்பட்ட செயலி உங்கள் செயலிகள் பட்டியலுக்குத் திரும்பும்</item>
+        <item quantity="other">அனைத்து %1$d மறைக்கப்பட்ட செயலிகளும் உங்கள் செயலிகள் பட்டியலுக்குத் திரும்பும்</item>
     </plurals>
 </resources>

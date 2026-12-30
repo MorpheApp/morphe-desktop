@@ -25,6 +25,11 @@
         <item quantity="two">%1$d מקורות</item>
         <item quantity="other">%1$d מקורות</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d מקור נוסף</item>
+        <item quantity="two">%1$d מקורות נוספו</item>
+        <item quantity="other">%1$d מקורות נוספו</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d ספרייה</item>
         <item quantity="two">%1$d ספריות</item>
@@ -186,5 +191,20 @@
         <item quantity="one">+%1$s קומיט</item>
         <item quantity="two">+%1$s קומיטים</item>
         <item quantity="other">+%1$s קומיטים</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">הצג %1$d אפליקציה מוסתרת</item>
+        <item quantity="two">הצג %1$d אפליקציות מוסתרות</item>
+        <item quantity="other">הצג %1$d אפליקציות מוסתרות</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d אפליקציה הוסתרה</item>
+        <item quantity="two">%1$d אפליקציות הוסתרו</item>
+        <item quantity="other">%1$d אפליקציות הוסתרו</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d אפליקציה הוסרה מההסתרה</item>
+        <item quantity="two">%1$d אפליקציות הופנו חזרה</item>
+        <item quantity="other">%1$d אפליקציות הופנו חזרה</item>
     </plurals>
 </resources>

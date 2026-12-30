@@ -15,6 +15,9 @@
     <string name="close">დახურვა</string>
     <string name="trust">ნდობა</string>
     <string name="delete">წაშლა</string>
+    <string name="hide">დამალვა</string>
+    <string name="hidden">დამალულია</string>
+    <string name="unhide">გამოჩენა</string>
     <string name="disabled_while_patching">გათიშულია პატჩინგის დროს</string>
     <string name="drop_apk_here">ჩააგდეთ APK-ფაილი(ები) აქ</string>
     <string name="release_to_drop">გათავისუფლეთ ჩასაგდებად</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">წავშალოთ %1$s?</string>
     <string name="home_dialog_uninstall_message">ეს ამოშლის %1$s დაკავშირებული მოწყობილობიდან. დისკზე არსებული დაპატჩული APK და თქვენი ისტორია შენარჩუნდება, თუ ქვემოთ სხვაგვარად არ აირჩევთ</string>
     <string name="home_dialog_uninstall_also_forget">ასევე წაიშალოს თქვენი აპლიკაციებიდან</string>
+    <string name="home_dialog_hide_title">დავმალოთ %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s გაქრება აპლიკაციების სიიდან. მისი აღდგენა ნებისმიერ დროს შეგიძლიათ "დამალულების" ჩანართიდან ან ძიებით</string>
+    <string name="home_dialog_unhide_all_title">ყველა აპლიკაციის გამოჩენა?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">წყაროების მართვა</string>
     <string name="home_header_multi_source_hint">ყველა ჩართული წყაროდან აღებული პატჩები გაერთიანებულია. მართეთ ზემოთ მოცემული წყაროების ღილაკიდან</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">ყველა</string>
     <string name="home_filter_updates">განახლებები</string>
     <string name="home_filter_on_device">მოწყობილობაზე</string>
+    <string name="home_filter_hidden">დამალულები</string>
+    <string name="home_all_apps_hidden_title">ყველა აპლიკაცია დამალულია</string>
+    <string name="home_all_apps_hidden_subtitle">თქვენ დამალეთ კატალოგის ყველა აპლიკაცია</string>
+    <string name="home_no_hidden_apps">დამალული აპლიკაციები არ არის</string>
     <string name="home_group_by_source">წყაროს მიხედვით</string>
     <string name="home_group_other">სხვა</string>
     <string name="home_card_recommended_version">რეკომენდებული · %1$s</string>
@@ -288,6 +298,9 @@
     <string name="home_action_update">განახლება</string>
     <string name="home_action_repatch">ხელახალი პატჩირება</string>
     <string name="home_action_uninstalling">წაშლა...</string>
+    <string name="home_action_hide_app">აპლიკაციის დამალვა</string>
+    <string name="home_action_unhide_app">აპლიკაციის გამოჩენა</string>
+    <string name="home_action_unhide_all">ყველას ჩვენება</string>
     <string name="home_detail_source_apk_label">წყარო APK</string>
     <string name="home_detail_patch_bundle_label">პატჩის პაკეტი</string>
     <string name="home_detail_no_sources_enabled">წყაროები არ არის გააქტიურებული</string>
@@ -686,6 +699,20 @@
     <string name="sources_page_summary">%1$d %2$d-დან ჩართულია, %3$d პატჩი %4$d აპლიკაციაში</string>
     <string name="sources_page_priority_hint">გადაიტანეთ წყაროები პრიორიტეტის განსასაზღვრად. როდესაც ორი წყარო შეიცავს ერთსა და იმავე პატჩს, პრიორიტეტი ენიჭება მცირე ნომერს</string>
     <string name="sources_page_reloading">წყაროების განახლება…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">იმპორტი მენეჯერიდან一项</string>
+    <string name="sources_import_step_export">Morphe Manager-ში გახსენით პარამეტრები → სარეზერვო ასლი → Morphe პარამეტრები და დააჭირეთ ექსპორტს</string>
+    <string name="sources_import_step_save">დატოვეთ მონიშნული წყაროები და შეინახეთ ფაილი</string>
+    <string name="sources_import_step_choose">გადაიტანეთ ფაილი ამ კომპიუტერზე და აირჩიეთ ის ქვემოთ</string>
+    <string name="sources_import_local_note">ლოკალური .mpp ფაილები არ იმპორტირდება. დაამატეთ ისინი თავიდან წყაროს დამატებით</string>
+    <string name="sources_import_choose_file">ფაილის არჩევა</string>
+    <string name="sources_import_error_invalid">ეს არ არის Morphe Manager-იდან ექსპორტირებული პარამეტრების ფაილი</string>
+    <string name="sources_import_error_empty">ამ ფაილს არ აქვს იმპორტს የሚ ആവശ werdება წყაროები. მენეჯერიდან ექსპორტისას მონიშნეთ წყაროები</string>
+    <string name="sources_import_added_and_skipped">%1$d დაემატა, %2$d გამოტოვდა</string>
+    <string name="sources_export">ექსპორტი მენეჯერისთვის</string>
+    <string name="sources_export_local_note">ლოკალური .mpp ფაილები არ არის ჩართული</string>
+    <string name="sources_export_success">წყაროები ექსპორტირებულია. მენეჯერში შემოიტანეთ ფაილი ოფციით "არსებულთან გაერთიანება"</string>
+    <string name="sources_export_failed">წყაროების ექსპორტი ვერ მოხერხდა</string>
     <string name="source_card_version">ვერსია</string>
     <string name="source_card_refresh_tooltip">შეამოწმეთ ხელახლა</string>
     <string name="source_card_refresh_description">შეამოწმეთ %1$s ხელახლა</string>
@@ -958,7 +985,7 @@
     <string name="settings_after_install_subtitle">საჭიროა დაკავშირებული მოწყობილობა</string>
     <string name="settings_signing_subtitle">Keystore მოდიფიცირებული APK-ების დასადასტურებლად</string>
     <string name="settings_signing_keystore_title">საკვანძო საცავი</string>
-    <string name="settings_signing_same_key_note">Android ანახლებს მხოლოდ იმ აპლიკაციას, რომელიც ხელმოწერილია იმავე გასაღებით. თუ დაინსტალირებული აპლიკაცია სხვა გასაღებს იყენებს, აქ აირჩიეთ შესაბამისი keystore</string>
+    <string name="settings_signing_same_key_note">Android ანახლებს მხოლოდ იმ აპლიკაციას, რომელიც ხელმოწერილია ერთი და იმავე გასაღებით. თუ დაინსტალირებული აპლიკაცია იყენებს სხვა გასაღებს, აქ აირჩიეთ შესაბამისი keystore. Morphe Manager ახდენს გასაღების ექსპორტს: პარამეტრები $\rightarrow$ სარეზერვო ასლი $\rightarrow$ ხელმოწერის გასაღები</string>
     <string name="settings_strip_libs_subtitle">პატჩირებულ APK-ში მხოლოდ არჩეული არქიტექტურები რჩება</string>
     <string name="settings_developer_subtitle">პატჩის დეველოპერებისთვის</string>
     <string name="settings_about_up_to_date">განახლებულია</string>
@@ -1434,7 +1461,7 @@
     <string name="handoff_unmount">გამოიყვანეთ მონტაჟიდან</string>
     <string name="handoff_another_phone">სხვა მოწყობილობა</string>
     <string name="handoff_fail_other_key_title">%1$s %2$s-ზე იყენებს განსხვავებულ გასაღებს</string>
-    <string name="handoff_fail_other_key_desc">ინსტალირებული აპლიკაცია సంతომოვანია განსხვავებული გასაღებით. შეცვალეთ იგი, ან მოახდინეთ సంతომი იმავე keystore-ით</string>
+    <string name="handoff_fail_other_key_desc">დაინსტალირებული აპლიკაცია ხელმოწერილია სხვა გასაღებით. შეცვალეთ იგი ან მოაწერეთ ხელი ერთი და იმავე keystore-ით. თუ Morphe Manager-მა მოახდინა მისი პატჩინგი, მოახდინეთ გასაღების ექსპორტი იქ: პარამეტრები $\rightarrow$ სარეზერვო ასლი $\rightarrow$ ხელმოწერის გასაღები, აირჩიეთ იგი აქ ხელმოწერის პარამეტრებში და თავიდან მოახდინეთ პატჩინგი</string>
     <string name="handoff_fail_version_title">საწყისი %1$s ვერსიის შეუსაბამობა</string>
     <string name="handoff_fail_version_desc">Root mount-ისთვის საჭიროა იგივე ვერსია, რაც ამ APK-ს აქვს. ჯერ განაახლეთ საწყისი აპლიკაცია Google Play-დან</string>
     <string name="handoff_fail_no_stock_title">საწყისი %1$s არ არის დაინსტალირებული</string>
@@ -1448,7 +1475,7 @@
     <string name="handoff_copy_error">კოპირების შეცდომა</string>
     <string name="handoff_signing_settings">ხელმოწერის პარამეტრები</string>
     <string name="handoff_other_key_title">%2$s-ს %1$s-ზე განსხვავებული გასაღები აქვს</string>
-    <string name="handoff_other_key_desc">Android-ს არ შეუძლია განაახლოს სხვა გასაღებით సంతაბიანი აპლიკაცია. შეცვალეთ არსებული აპლიკაცია ან გამოიყენეთ იგივე keystore</string>
+    <string name="handoff_other_key_desc">Android-ს არ შეუძლია განაახლოს სხვა გასაღებით ხელმოწერილი აპლიკაცია. შეცვალეთ არსებული აპლიკაცია ან მოაწერეთ ხელი ერთი და იმავე keystore-ით. თუ Morphe Manager-მა მოახდინა მისი პატჩინგი, მოახდინეთ გასაღების ექსპორტი იქ: პარამეტრები $\rightarrow$ სარეზერვო ასლი $\rightarrow$ ხელმოწერის გასაღები, აირჩიეთ იგი აქ ხელმოწერის პარამეტრებში და თავიდან მოახდინეთ პატჩინგი</string>
     <string name="handoff_replace_and_install">შეცვლა და ინსტალაცია</string>
     <string name="handoff_wipe_title">ჯერ წაშალეთ %1$s %2$s-დან</string>
     <string name="handoff_wipe_desc">წაშლა სამუდამოდ სვლის ყველა აპლიკაციის მონაცემს. პატჩირებული აპლიკაცია თავიდან დაიწყებს მუშაობას</string>

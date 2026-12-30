@@ -20,6 +20,10 @@
         <item quantity="one">%1$d ta manba</item>
         <item quantity="other">%1$d ta manba</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d ta manba qo'shildi</item>
+        <item quantity="other">%1$d ta manba qo'shildi</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d kutubxona</item>
         <item quantity="other">%1$d kutubxona</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s commitlar</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d ta yashirin ilovani koʻrsatish</item>
+        <item quantity="other">%1$d ta yashirin ilovani koʻrsatish</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d ta ilova yashirildi</item>
+        <item quantity="other">%1$d ta ilova yashirildi</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d ta ilova yashirinlikdan chiqarildi</item>
+        <item quantity="other">%1$d ta ilova yashirinlikdan chiqarildi</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d ta yashirin ilova ilovalar roʻyxatiga qaytariladi</item>
+        <item quantity="other">Barcha %1$d ta yashirin ilova ilovalar roʻyxatiga qaytariladi</item>
     </plurals>
 </resources>

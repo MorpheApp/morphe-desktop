@@ -15,6 +15,9 @@
     <string name="close">Itxi</string>
     <string name="trust">Konfiantza</string>
     <string name="delete">Ezabatu</string>
+    <string name="hide">Ezkutatu</string>
+    <string name="hidden">Ezkutatuta</string>
+    <string name="unhide">Erakutsi</string>
     <string name="disabled_while_patching">Patching egiten ari den bitartean desaktibatuta</string>
     <string name="drop_apk_here">Utzi APK(ak) hemen thanked</string>
     <string name="release_to_drop">Askatu jartzeko</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s desinstalatu?</string>
     <string name="home_dialog_uninstall_message">Honek %1$s kentzen du konektatutako gailutik. Diskoko patched APKa eta historia gordeko dira, beheko aukeraren bat hautatzen ez baduzu</string>
     <string name="home_dialog_uninstall_also_forget">Ezabatu ere zure aplikazioetatik</string>
+    <string name="home_dialog_hide_title">%1$s ezkutatu?</string>
+    <string name="home_dialog_hide_message">%1$s aplikazioen zerrendatik ezkututuko da. Edozein momentutan berreskuratu dezakezu Ezkututako fitxategutik edo bilaketan aurkituz</string>
+    <string name="home_dialog_unhide_all_title">Aplikazio guztiak erakutsi?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Kudeatu iturriak</string>
     <string name="home_header_multi_source_hint">Gaitutako iturri guztietako patchak batzen dira. Kudeatu goiko iturrien botoitik</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Denak</string>
     <string name="home_filter_updates">Eguneratzeak</string>
     <string name="home_filter_on_device">Gailuan</string>
+    <string name="home_filter_hidden">Ezkutatuta</string>
+    <string name="home_all_apps_hidden_title">Aplikazio guztiak ezkutatuta daude</string>
+    <string name="home_all_apps_hidden_subtitle">Katalogoan dauden aplikazio guztiak ezkutatu dituzu</string>
+    <string name="home_no_hidden_apps">Ez dago ezkutatutako aplikaziorik</string>
     <string name="home_group_by_source">Iturriaren arabera</string>
     <string name="home_group_other">Besteak</string>
     <string name="home_card_recommended_version">Gomendatua · %1$s</string>
@@ -290,6 +300,9 @@
     <string name="home_action_update">Eguneratu</string>
     <string name="home_action_repatch">Berriz patchatu</string>
     <string name="home_action_uninstalling">Desinstalatzen…</string>
+    <string name="home_action_hide_app">Aplikazioa ezkutatu</string>
+    <string name="home_action_unhide_app">Aplikazioa erakutsi</string>
+    <string name="home_action_unhide_all">Denak erakutsi</string>
     <string name="home_detail_source_apk_label">Iturri APK</string>
     <string name="home_detail_patch_bundle_label">Patch-bundlea</string>
     <string name="home_detail_no_sources_enabled">Ez dago iturriik aktibatuta</string>
@@ -688,6 +701,20 @@
     <string name="sources_page_summary">%2$d-etatik %1$d aktibatuta, %3$d patch %4$d aplikaziotan</string>
     <string name="sources_page_priority_hint">Arrastatu iturriak lehentasuna ezartzeko. Bi iturriek patch bera sailatzen badute, zenbaki txikiagoek dute lehentasuna</string>
     <string name="sources_page_reloading">Iturriak berkargatzen...</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Importatu Manager-tik</string>
+    <string name="sources_import_step_export">Morphe Manager-en, ireki Zerrenda → Backup → Morphe konfigurazioa eta sakatu Export</string>
+    <string name="sources_import_step_save">Utzi Iturriak hautatuta eta gorde fitxategia</string>
+    <string name="sources_import_step_choose">Mugitu fitxategia ordenagailu honetara eta hautatu beheko aldetik</string>
+    <string name="sources_import_local_note">.mpp fitxategi lokalak ez dira importatzen. Gehitu berriro Iturri gehitu bidez</string>
+    <string name="sources_import_choose_file">Hautatu fitxategia</string>
+    <string name="sources_import_error_invalid">Hau ez da Morphe Manager-tik esportatutako konfigurazio-fitxategia</string>
+    <string name="sources_import_error_empty">Fitxategi honek ez du importatzeko itzurik. Hautatu Iturriak Manager-tik esportatzean</string>
+    <string name="sources_import_added_and_skipped">%1$d gehitu dira, %2$d salto egin dira</string>
+    <string name="sources_export">Esportatu Kudeatzailearentzat</string>
+    <string name="sources_export_local_note">.mpp fitxategi lokalak ez dira barne</string>
+    <string name="sources_export_success">Iturriak esportatu dira. Kudeatzailean, inportatu fitxategia "Existing-ekin batutu" aukerarekin</string>
+    <string name="sources_export_failed">Ezin izan da iturriak esportatu</string>
     <string name="source_card_version">Bertsioa</string>
     <string name="source_card_refresh_tooltip">Egiaztatu berriro</string>
     <string name="source_card_refresh_description">Egiaztatu berriro %1$s</string>
@@ -960,7 +987,7 @@
     <string name="settings_after_install_subtitle">Gailu konektatua behar du</string>
     <string name="settings_signing_subtitle">Patchatutako APK-ak sinatzeko</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android-ek gako berdin batekin sinatutako aplikazioak soilik egunzatzen ditu. Instalatutako aplikazioak gako desberdin bat erabiltzen badu, hautatu keystore hori hemen</string>
+    <string name="settings_signing_same_key_note">Android-ek gako berdin batekin sinatutako aplikazioak soilik egunzatzen ditu. Instalatutako aplikazioak gako ezberdin bat erabiltzen badu, hautatu hemen gako-biltegi hori. Morphe Manager-ek bere gakoa esportatzen du Konfigurazioa → Backup → Sinagatze-gakoa atalean</string>
     <string name="settings_strip_libs_subtitle">Hautatutako arkitektura soilik gordetzen dira patched APK-an</string>
     <string name="settings_developer_subtitle">Patch garatzaileentzat</string>
     <string name="settings_about_up_to_date">Eguneratuta</string>
@@ -1438,7 +1465,7 @@
     <string name="handoff_unmount">Ezmantutu</string>
     <string name="handoff_another_phone">Beste gailu bat</string>
     <string name="handoff_fail_other_key_title">%1$s-k %2$s-en gako bat ezberdinagoa erabiltzen du</string>
-    <string name="handoff_fail_other_key_desc">Instalatuen aplikazioa gako bat ezberdinagorekin sinatuta dago. Ordezkatu, edo sinatu keystore berdinarekin</string>
+    <string name="handoff_fail_other_key_desc">Instalatutako aplikazioa gako ezberdin batekin sinatuta dago. Ordezka itzali, edo sinatu gako-biltegi berdin batekin. Morphe Manager-ek patchatu badu, esportatu gakoa han, Konfigurazioa → Backup → Sinagatze-gakoa atalean, hautatu hura hemen sinagatze-konfigurazioan eta patchatu berriro</string>
     <string name="handoff_fail_version_title">%1$s bertsio jatorrizkoaren diskordantia</string>
     <string name="handoff_fail_version_desc">Root mount-etak APK honen bertsio berdin bat behar du. Eguniz lehenik aplikazio jatorrizkoa Google Play-etik</string>
     <string name="handoff_fail_no_stock_title">%1$s jatorrizkoa ez dago instalatuta</string>
@@ -1452,7 +1479,7 @@
     <string name="handoff_copy_error">Kopiatze errorea</string>
     <string name="handoff_signing_settings">Sinagatzeko ezarpenak</string>
     <string name="handoff_other_key_title">%1$s-ko %2$s-ek giltza desberdina erabiltzen du</string>
-    <string name="handoff_other_key_desc">Androidez ezin da giltza desberdin batekin sinatutako aplikazio bat eguneratzea. Ordezka tu aplikazio existentea, edo giltza-biltegi berdinarekin sinatu</string>
+    <string name="handoff_other_key_desc">Android-ek ezin du gako ezberdin batekin sinatutako aplikazio bat egunztu. Ordezka itzali aplikazio existentea, edo sinatu gako-biltegi berdin batekin. Morphe Manager-ek patchatu badu, esportatu gakoa han, Konfigurazioa → Backup → Sinagatze-gakoa atalean, hautatu hura hemen sinagatze-konfigurazioan eta patchatu berriro</string>
     <string name="handoff_replace_and_install">Ordezka tu eta instalatu</string>
     <string name="handoff_wipe_title">Desinstalatu lehen %1$s %2$s-tik</string>
     <string name="handoff_wipe_desc">Desinstalatzeak aplikazioaren datu guztiak betiko ezabatzen ditu. Patchatutako aplikazioa berriro hasiko da</string>

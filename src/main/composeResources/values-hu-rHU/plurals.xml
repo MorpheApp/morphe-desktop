@@ -20,6 +20,10 @@
         <item quantity="one">%1$d forrás</item>
         <item quantity="other">%1$d forrás</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d forrás hozzáadva</item>
+        <item quantity="other">%1$d forrás hozzáadva</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d könyvtár</item>
         <item quantity="other">%1$d könyvtár</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s commit</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d rejtett alkalmazás megjelenítése</item>
+        <item quantity="other">%1$d rejtett alkalmazás megjelenítése</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d alkalmazás elrejtve</item>
+        <item quantity="other">%1$d alkalmazás elrejtve</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d alkalmazás visszajavítva</item>
+        <item quantity="other">%1$d alkalmazás visszajavítva</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d rejtett alkalmazás visszatér az alkalmazáslistájába</item>
+        <item quantity="other">Összesen %1$d rejtett alkalmazás visszakerül az alkalmazáslistájába</item>
     </plurals>
 </resources>

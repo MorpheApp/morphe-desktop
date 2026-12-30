@@ -20,6 +20,10 @@
         <item quantity="one">%1$d सोर्स</item>
         <item quantity="other">%1$d सोर्स</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d सोर्स जोड़ा गया है</item>
+        <item quantity="other">%1$d सोर्स जोड़े गए हैं</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d लाइब्रेरी</item>
         <item quantity="other">%1$d लाइब्रेरियाँ</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s कमिट</item>
         <item quantity="other">+%1$s कमिट्स</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d छिपा हुआ ऐप दिखाएं</item>
+        <item quantity="other">%1$d छिपे हुए ऐप दिखाएं</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d ऐप छिपा हुआ</item>
+        <item quantity="other">%1$d ऐप्स छिपे हुए</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d ऐप अनहाइड किया गया</item>
+        <item quantity="other">%1$d ऐप्स अनहाइड किए गए</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d छिपा हुआ ऐप आपकी ऐप सूची में वापस आ जाएगा</item>
+        <item quantity="other">सभी %1$d छिपे हुए ऐप्स आपकी ऐप्स सूची में वापस आ जाएंगे</item>
     </plurals>
 </resources>

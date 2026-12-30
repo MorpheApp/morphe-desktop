@@ -20,6 +20,10 @@
         <item quantity="one">%1$d աղբյուր</item>
         <item quantity="other">%1$d աղբյուր</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d աղբյուր ավելացված է</item>
+        <item quantity="other">%1$d աղբյուր ավելացված է</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d գրադարան</item>
         <item quantity="other">%1$d գրադարաններ</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s կոմիտ</item>
         <item quantity="other">+%1$s կոմիտներ</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Ցուցադրել %1$d թաքցված հավելված</item>
+        <item quantity="other">Ցուցադրել %1$d թաքցված հավելվածներ</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d հավելված թաքցված է</item>
+        <item quantity="other">%1$d հավելվածներ թաքցված են</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d հավելված ապաթաքցված է</item>
+        <item quantity="other">%1$d հավելվածներ ապաթաքցված են</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d թաքցված հավելվածը կվերադառնա ձեր հավելվածների ցուցակ</item>
+        <item quantity="other">Բոլոր %1$d թաքցված հավելվածները կվերադառնան ձեր հավելվածների ցուցակ</item>
     </plurals>
 </resources>

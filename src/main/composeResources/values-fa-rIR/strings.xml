@@ -15,6 +15,9 @@
     <string name="close">بستن</string>
     <string name="trust">اعتماد</string>
     <string name="delete">حذف</string>
+    <string name="hide">پنهان‌کردن</string>
+    <string name="hidden">پنهان‌شده</string>
+    <string name="unhide">نمایش‌دادن</string>
     <string name="disabled_while_patching">هنگام پچ کردن غیرفعال است</string>
     <string name="drop_apk_here">APK(ها) را اینجا رها کنید</string>
     <string name="release_to_drop">رها کنید تا فایل انداخته شود</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">«%1$s» حذف نصب شود؟</string>
     <string name="home_dialog_uninstall_message">این کار %1$s را از دستگاه متصل حذف می‌کند. APK پچ‌شده روی دیسک و تاریخچهٔ شما حفظ می‌شوند، مگر اینکه در ادامه طور دیگری انتخاب کنید</string>
     <string name="home_dialog_uninstall_also_forget">همچنین از «برنامههای شما» حذف شود</string>
+    <string name="home_dialog_hide_title">%1$s پنهان شود؟</string>
+    <string name="home_dialog_hide_message">%1$s از لیست برنامه‌ها پنهان خواهد شد. شما می‌توانید در هر زمان آن را از برگه «پنهان‌شده‌ها» بازیابی کنید یا از طریق جستجو آن را بیابید</string>
+    <string name="home_dialog_unhide_all_title">نمایان کردن همه برنامه‌ها؟</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">مدیریت منابع</string>
     <string name="home_header_multi_source_hint">پچ‌های همه منابع فعال با هم ترکیب می‌شوند. از دکمه منابع بالا مدیریت کنید</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">همه</string>
     <string name="home_filter_updates">به‌روزرسانی‌ها</string>
     <string name="home_filter_on_device">روی دستگاه</string>
+    <string name="home_filter_hidden">پنهان‌شده</string>
+    <string name="home_all_apps_hidden_title">همهٔ برنامه‌ها مخفی هستند</string>
+    <string name="home_all_apps_hidden_subtitle">شما تمام برنامه‌های موجود در کاتالوگ را پنهان کرده‌اید</string>
+    <string name="home_no_hidden_apps">هیچ برنامهٔ پنهانی وجود ندارد</string>
     <string name="home_group_by_source">بر اساس منبع</string>
     <string name="home_group_other">دیگر</string>
     <string name="home_card_recommended_version">پیشنهادی · %1$s</string>
@@ -298,6 +308,9 @@
     <string name="home_action_update">به‌روزرسانی</string>
     <string name="home_action_repatch">پچ مجدد</string>
     <string name="home_action_uninstalling">در حال حذف نصب…</string>
+    <string name="home_action_hide_app">پنهان کردن برنامه</string>
+    <string name="home_action_unhide_app">نمایان کردن برنامه</string>
+    <string name="home_action_unhide_all">نمایان کردن همه</string>
     <string name="home_detail_source_apk_label">APK منبع</string>
     <string name="home_detail_patch_bundle_label">بسته پچ</string>
     <string name="home_detail_no_sources_enabled">هیچ منبعی فعال نیست</string>
@@ -696,6 +709,19 @@
     <string name="sources_page_summary">%1$d از %2$d فعال، %3$d پچ در %4$d برنامه</string>
     <string name="sources_page_priority_hint">منابع را برای تعیین اولویت بکشید. وقتی دو منبع شامل یک پچ باشند، اعداد کوچک‌تر اولویت دارند</string>
     <string name="sources_page_reloading">در حال بارگذاری مجدد منابع…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">وارد کردن از مدیر</string>
+    <string name="sources_import_step_export">در Morphe Manager، به مسیر Settings ← Backup ← Morphe settings بروید و روی Export ضربه بزنید</string>
+    <string name="sources_import_step_save">گزینه Sources را انتخاب کرده و فایل را ذخیره کنید</string>
+    <string name="sources_import_step_choose">فایل را به این کامپیوتر منتقل کرده و در پایین انتخاب کنید</string>
+    <string name="sources_import_local_note">فایل‌های محلی .mpp وارد نمی‌شوند. آن‌ها را دوباره با Add source اضافه کنید</string>
+    <string name="sources_import_choose_file">انتخاب فایل</string>
+    <string name="sources_import_error_invalid">این یک فایل تنظیمات صادر شده از Morphe Manager نیست</string>
+    <string name="sources_import_error_empty">این فایل هیچ منبعی برای وارد کردن ندارد. هنگام خروجی گرفتن از Manager، گزینه Sources را انتخاب کنید</string>
+    <string name="sources_export">خروجی برای Manager</string>
+    <string name="sources_export_local_note">فایل‌های محلی .mpp گنجانده نشده‌اند</string>
+    <string name="sources_export_success">منابع صادر شدند. در Manager، فایل را با گزینه Merge with existing وارد کنید</string>
+    <string name="sources_export_failed">خروجی گرفتن از منابع امکان‌پذیر نبود</string>
     <string name="source_card_version">نسخه</string>
     <string name="source_card_refresh_tooltip">بررسی مجدد</string>
     <string name="source_card_refresh_description">بررسی مجدد %1$s</string>
@@ -968,7 +994,7 @@
     <string name="settings_after_install_subtitle">به یک دستگاه متصل نیاز است</string>
     <string name="settings_signing_subtitle">کی‌استوری مورد استفاده برای امضای APKهای پچ شده</string>
     <string name="settings_signing_keystore_title">مخزن کلید</string>
-    <string name="settings_signing_same_key_note">اندروید فقط برنامه‌ای را به‌روزرسانی می‌کند که با همان کلید امضا شده باشد. اگر برنامه نصب شده از کلید متفاوتی استفاده می‌کند، آن کی‌استور را در اینجا انتخاب کنید</string>
+    <string name="settings_signing_same_key_note">اندروید فقط برنامه‌ای را به‌روزرسانی می‌کند که با همان کلید امضا شده باشد. اگر برنامه نصب‌شده از کلید متفاوتی استفاده می‌کند، آن keystore را در اینجا انتخاب کنید. Morphe Manager کلید خود را در مسیر تنظیمات ← پشتیبان‌گیری ← کلید امضا صادر می‌کند</string>
     <string name="settings_strip_libs_subtitle">فقط معماری‌های انتخاب شده در APK پچ شده باقی می‌مانند</string>
     <string name="settings_developer_subtitle">برای توسعه‌دهندگان پچ</string>
     <string name="settings_about_up_to_date">به‌روز است</string>
@@ -1444,7 +1470,7 @@
     <string name="handoff_unmount">لغو مانت</string>
     <string name="handoff_another_phone">دستگاه دیگر</string>
     <string name="handoff_fail_other_key_title">%1$s روی %2$s از کلید متفاوتی استفاده می‌کند</string>
-    <string name="handoff_fail_other_key_desc">برنامه نصب شده با کلید متفاوتی امضا شده است. آن را جایگزین کنید یا با همان keystore امضا کنید</string>
+    <string name="handoff_fail_other_key_desc">برنامه نصب‌شده با کلید متفاوتی امضا شده است. آن را جایگزین کنید یا با همان keystore امضا کنید. اگر Morphe Manager آن را پچ کرده است، کلید را از مسیر تنظیمات ← پشتیبان‌گیری ← کلید امضا صادر کنید، آن را در تنظیمات امضای اینجا انتخاب کرده و دوباره پچ کنید</string>
     <string name="handoff_fail_version_title">عدم تطابق نسخه %1$s پیش‌فرض</string>
     <string name="handoff_fail_version_desc">Root mount به نسخه‌ای مشابه این APK نیاز دارد. ابتدا برنامه پیش‌فرض را از Google Play به‌روزرسانی کنید</string>
     <string name="handoff_fail_no_stock_title">%1$s پیش‌فرض نصب نیست</string>
@@ -1458,7 +1484,7 @@
     <string name="handoff_copy_error">خطای کپی</string>
     <string name="handoff_signing_settings">تنظیمات امضا</string>
     <string name="handoff_other_key_title">%2$s روی %1$s از کلید متفاوتی استفاده می‌کند</string>
-    <string name="handoff_other_key_desc">اندروید نمی‌تواند برنامه‌ای را که با کلید متفاوتی امضا شده است به‌روزرسانی کند. برنامه موجود را جایگزین کنید یا با همان keystore امضا کنید</string>
+    <string name="handoff_other_key_desc">اندروید نمی‌تواند برنامه‌ای را که با کلید متفاوتی امضا شده است به‌روزرسانی کند. برنامه موجود را جایگزین کنید یا با همان keystore امضا کنید. اگر Morphe Manager آن را پچ کرده است، کلید را از مسیر تنظیمات ← پشتیبان‌گیری ← کلید امضا صادر کنید، آن را در تنظیمات امضای اینجا انتخاب کرده و دوباره پچ کنید</string>
     <string name="handoff_replace_and_install">جایگزینی و نصب</string>
     <string name="handoff_wipe_title">ابتدا %1$s را از %2$s حذف نصب کنید</string>
     <string name="handoff_wipe_desc">حذف نصب، تمام داده‌های برنامه را به‌طور دائمی پاک می‌کند. برنامه پچ‌شده از ابتدا شروع خواهد شد</string>

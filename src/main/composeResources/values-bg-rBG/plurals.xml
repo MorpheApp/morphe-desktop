@@ -20,6 +20,10 @@
         <item quantity="one">%1$d източник</item>
         <item quantity="other">%1$d източници</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d източник е добавен</item>
+        <item quantity="other">%1$d източника са добавени</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d библиотека</item>
         <item quantity="other">%1$d библиотеки</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s коммит</item>
         <item quantity="other">+%1$s комита</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Покажи %1$d скрито приложение</item>
+        <item quantity="other">Покажи %1$d скрити приложения</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d приложение е скрито</item>
+        <item quantity="other">%1$d приложения са скрити</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d приложение е разкрито</item>
+        <item quantity="other">%1$d приложения са разкрити</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d скрито приложение ще бъде върнато в списъка с приложения</item>
+        <item quantity="other">Всички %1$d скрити приложения ще бъдат върнати в списъка с приложения</item>
     </plurals>
 </resources>

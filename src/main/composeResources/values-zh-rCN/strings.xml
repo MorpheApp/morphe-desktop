@@ -15,6 +15,9 @@
     <string name="close">关闭</string>
     <string name="trust">受信任</string>
     <string name="delete">删除</string>
+    <string name="hide">隐藏</string>
+    <string name="hidden">已隐藏</string>
+    <string name="unhide">取消隐藏</string>
     <string name="disabled_while_patching">修补期间已禁用</string>
     <string name="drop_apk_here">将 APK(s) 拖到此处</string>
     <string name="release_to_drop">松开以放置</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">卸载 %1$s？</string>
     <string name="home_dialog_uninstall_message">这会将 %1$s 从已连接的设备中移除。除非您在下方另行选择，否则磁盘上的已修补 APK 和您的历史记录将保留</string>
     <string name="home_dialog_uninstall_also_forget">同时从“你的应用”中移除</string>
+    <string name="home_dialog_hide_title">隐藏 %1$s？</string>
+    <string name="home_dialog_hide_message">%1$s 将从应用列表中隐藏。您可以随时从“已隐藏”选项卡中恢复，或通过搜索找到它</string>
+    <string name="home_dialog_unhide_all_title">取消隐藏所有应用？</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">管理来源</string>
     <string name="home_header_multi_source_hint">所有已启用来源的补丁会合并。请通过上方的来源按钮进行管理</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">全部</string>
     <string name="home_filter_updates">更新</string>
     <string name="home_filter_on_device">设备上</string>
+    <string name="home_filter_hidden">已隐藏</string>
+    <string name="home_all_apps_hidden_title">所有应用已隐藏</string>
+    <string name="home_all_apps_hidden_subtitle">您已隐藏目录中的所有应用</string>
+    <string name="home_no_hidden_apps">没有隐藏的应用</string>
     <string name="home_group_by_source">按来源</string>
     <string name="home_group_other">其他</string>
     <string name="home_card_recommended_version">推荐 · %1$s</string>
@@ -287,6 +297,9 @@
     <string name="home_action_update">更新</string>
     <string name="home_action_repatch">重新修补</string>
     <string name="home_action_uninstalling">正在卸载……</string>
+    <string name="home_action_hide_app">隐藏应用</string>
+    <string name="home_action_unhide_app">取消隐藏应用</string>
+    <string name="home_action_unhide_all">全部取消隐藏</string>
     <string name="home_detail_source_apk_label">源 APK</string>
     <string name="home_detail_patch_bundle_label">补丁包</string>
     <string name="home_detail_no_sources_enabled">未启用任何来源</string>
@@ -685,6 +698,20 @@
     <string name="sources_page_summary">已启用 %1$d/%2$d，%4$d 个应用共 %3$d 个补丁</string>
     <string name="sources_page_priority_hint">拖动源以设置优先级。当两个源包含同一补丁时，数字越小优先级越高</string>
     <string name="sources_page_reloading">正在重新加载源……</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">从 Manager 导入</string>
+    <string name="sources_import_step_export">在 Morphe Manager 中，打开 设置 → 备份 → Morphe 设置并点击 导出</string>
+    <string name="sources_import_step_save">保持选中“来源”并保存文件</string>
+    <string name="sources_import_step_choose">将文件移动到此计算机并在下方选择</string>
+    <string name="sources_import_local_note">本地 .mpp 文件不会被导入。请使用“添加来源”重新添加</string>
+    <string name="sources_import_choose_file">选择文件</string>
+    <string name="sources_import_error_invalid">这不是从 Morphe Manager 导出的设置文件</string>
+    <string name="sources_import_error_empty">此文件没有可导入的来源。从 Manager 导出时请选择“来源”</string>
+    <string name="sources_import_added_and_skipped">已添加 %1$d 个，已跳过 %2$d 个</string>
+    <string name="sources_export">导出至 Manager</string>
+    <string name="sources_export_local_note">不包括本地 .mpp 文件</string>
+    <string name="sources_export_success">源已导出。在 Manager 中，使用“与现有项合并”导入该文件</string>
+    <string name="sources_export_failed">无法导出源</string>
     <string name="source_card_version">版本</string>
     <string name="source_card_refresh_tooltip">再次检查</string>
     <string name="source_card_refresh_description">再次检查 %1$s</string>
@@ -957,7 +984,7 @@
     <string name="settings_after_install_subtitle">需要连接设备</string>
     <string name="settings_signing_subtitle">用于签名已修补 APK 的密钥库</string>
     <string name="settings_signing_keystore_title">密钥库</string>
-    <string name="settings_signing_same_key_note">Android 仅更新使用相同密钥签名的应用。如果安装的应用使用了不同的密钥，请在此选择该密钥库</string>
+    <string name="settings_signing_same_key_note">Android 仅更新使用相同密钥签名的应用。如果已安装的应用使用了不同的密钥，请在此处选择该密钥库。Morphe Manager 可在“设置 → 备份 → 签名密钥”中导出其密钥</string>
     <string name="settings_strip_libs_subtitle">已修补的 APK 中仅保留所选架构</string>
     <string name="settings_developer_subtitle">面向补丁开发者</string>
     <string name="settings_about_up_to_date">已是最新</string>
@@ -1433,7 +1460,7 @@
     <string name="handoff_unmount">取消挂载</string>
     <string name="handoff_another_phone">另一台设备</string>
     <string name="handoff_fail_other_key_title">%2$s 上的 %1$s 使用了不同的密钥</string>
-    <string name="handoff_fail_other_key_desc">已安装的应用程序使用了不同的密钥签名。请替换它，或使用相同的密钥库签名</string>
+    <string name="handoff_fail_other_key_desc">已安装的应用使用了不同的密钥签名。请替换该应用，或使用相同的密钥库进行签名。如果是由 Morphe Manager 修补的，请在“设置 → 备份 → 签名密钥”中导出密钥，在此签名设置中选择该密钥，然后重新修补</string>
     <string name="handoff_fail_version_title">原生 %1$s 版本不匹配</string>
     <string name="handoff_fail_version_desc">Root 挂载需要与此 APK 相同的版本。请先从 Google Play 更新原生应用</string>
     <string name="handoff_fail_no_stock_title">未安装原生 %1$s</string>
@@ -1447,7 +1474,7 @@
     <string name="handoff_copy_error">复制错误</string>
     <string name="handoff_signing_settings">签名设置</string>
     <string name="handoff_other_key_title">%1$s 上的 %2$s 使用了不同的密钥</string>
-    <string name="handoff_other_key_desc">Android 无法更新使用不同密钥签名的应用。请替换现有应用，或使用相同的密钥库进行签名</string>
+    <string name="handoff_other_key_desc">Android 无法更新使用不同密钥签名的应用。请替换现有应用，或使用相同的密钥库进行签名。如果是由 Morphe Manager 修补的，请在“设置 → 备份 → 签名密钥”中导出密钥，在此签名设置中选择该密钥，然后重新修补</string>
     <string name="handoff_replace_and_install">替换并安装</string>
     <string name="handoff_wipe_title">请先从 %2$s 卸载 %1$s</string>
     <string name="handoff_wipe_desc">卸载将永久删除所有应用数据。修补后的应用将重新开始</string>

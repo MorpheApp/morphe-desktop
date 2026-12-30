@@ -15,6 +15,9 @@
     <string name="close">Luk</string>
     <string name="trust">Tillid</string>
     <string name="delete">Slet</string>
+    <string name="hide">Skjul</string>
+    <string name="hidden">Skjult</string>
+    <string name="unhide">Vis</string>
     <string name="disabled_while_patching">Deaktiveret under patchning</string>
     <string name="drop_apk_here">Sæt APK(er) her</string>
     <string name="release_to_drop">Slip for at droppe</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Afinstallér %1$s?</string>
     <string name="home_dialog_uninstall_message">Dette fjerner %1$s fra den tilsluttede enhed. Den patchede APK på disken og din historik beholdes, medmindre du vælger andet nedenfor</string>
     <string name="home_dialog_uninstall_also_forget">Fjern også fra Dine apps</string>
+    <string name="home_dialog_hide_title">Skjul %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s vil blive skjult fra app-listen. Du kan gendanne den når som helst fra fanen Skjulte eller finde den via søgning</string>
+    <string name="home_dialog_unhide_all_title">Vis alle apps?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Administrer kilder</string>
     <string name="home_header_multi_source_hint">Patches fra alle aktiverede kilder er forenet. Administrer via kilder-knappen ovenfor</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Alle</string>
     <string name="home_filter_updates">Opdateringer</string>
     <string name="home_filter_on_device">På enhed</string>
+    <string name="home_filter_hidden">Skjulte</string>
+    <string name="home_all_apps_hidden_title">Alle apps er skjult</string>
+    <string name="home_all_apps_hidden_subtitle">Du har skjult alle apps i kataloget</string>
+    <string name="home_no_hidden_apps">Ingen skjulte apps</string>
     <string name="home_group_by_source">Efter kilde</string>
     <string name="home_group_other">Andet</string>
     <string name="home_card_recommended_version">Anbefalet · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">Opdater</string>
     <string name="home_action_repatch">Patch igen</string>
     <string name="home_action_uninstalling">Afinstallerer…</string>
+    <string name="home_action_hide_app">Skjul app</string>
+    <string name="home_action_unhide_app">Vis app</string>
+    <string name="home_action_unhide_all">Vis alle</string>
     <string name="home_detail_source_apk_label">Kilde-APK</string>
     <string name="home_detail_patch_bundle_label">Patch-bundt</string>
     <string name="home_detail_no_sources_enabled">Ingen kilder aktiveret</string>
@@ -684,6 +697,20 @@
     <string name="sources_page_summary">%1$d ud af %2$d aktiveret, %3$d patches på tværs af %4$d apps</string>
     <string name="sources_page_priority_hint">Træk i kilder for at angive prioritet. Lavere numre har prioritet, når to kilder indeholder den samme patch</string>
     <string name="sources_page_reloading">Genindlæser kilder…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Importer fra Manager</string>
+    <string name="sources_import_step_export">Åbn Indstillinger $\rightarrow$ Backup $\rightarrow$ Morphe-indstillinger i Morphe Manager og tryk på Eksport</string>
+    <string name="sources_import_step_save">Hold Kilder valgt og gem filen</string>
+    <string name="sources_import_step_choose">Flyt filen til denne computer og vælg den nedenfor</string>
+    <string name="sources_import_local_note">Lokale .mpp-filer importeres ikke. Tilføj dem igen med Tilføj kilde</string>
+    <string name="sources_import_choose_file">Vælg fil</string>
+    <string name="sources_import_error_invalid">Dette er ikke en indstillingsfil eksporteret fra Morphe Manager</string>
+    <string name="sources_import_error_empty">Denne fil har ingen kilder, der kan importeres. Vælg Kilder, når du eksporterer den fra Manager</string>
+    <string name="sources_import_added_and_skipped">%1$d tilføjet, %2$d springet over</string>
+    <string name="sources_export">Eksporter til Manager</string>
+    <string name="sources_export_local_note">Lokale .mpp-filer er ikke inkluderet</string>
+    <string name="sources_export_success">Kilder eksporteret. Importer filen i Manager med "Flet med eksisterende"</string>
+    <string name="sources_export_failed">Kunne ikke eksportere kilderne</string>
     <string name="source_card_version">Version</string>
     <string name="source_card_refresh_tooltip">Tjek igen</string>
     <string name="source_card_refresh_description">Tjek %1$s igen</string>
@@ -956,7 +983,7 @@
     <string name="settings_after_install_subtitle">Kræver en tilsluttet enhed</string>
     <string name="settings_signing_subtitle">Keystore brugt til at signere patchede APK'er</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android opdaterer kun en app signeret med den samme nøgle. Hvis den installerede app bruger en anden nøgle, skal du vælge den keystore her</string>
+    <string name="settings_signing_same_key_note">Android opdaterer kun en app, der er signeret med den samme nøgle. Hvis den installerede app bruger en anden nøgle, skal du vælge den keystore her. Morphe Manager eksporterer sin nøgle under Indstillinger $\to$ Backup $\to$ Signeringsnøgle</string>
     <string name="settings_strip_libs_subtitle">Kun valgte arkitekturer bevares i den patchede APK</string>
     <string name="settings_developer_subtitle">For patch-udviklere</string>
     <string name="settings_about_up_to_date">Opdateret</string>
@@ -1432,7 +1459,7 @@
     <string name="handoff_unmount">Afmonter</string>
     <string name="handoff_another_phone">En anden enhed</string>
     <string name="handoff_fail_other_key_title">%1$s på %2$s bruger en anden nøgle</string>
-    <string name="handoff_fail_other_key_desc">Den installerede app er signeret med en anden nøgle. Erstat den, eller signer med samme keystore</string>
+    <string name="handoff_fail_other_key_desc">Den installerede app er signeret med en anden nøgle. Erstat den, eller signer med den samme keystore. Hvis Morphe Manager patchede den, skal du eksportere nøglen der under Indstillinger $\to$ Backup $\to$ Signeringsnøgle, vælge den i signeringsindstillingerne her og patche igen</string>
     <string name="handoff_fail_version_title">Versionskonflikt for standard %1$s</string>
     <string name="handoff_fail_version_desc">Root mount kræver samme version som denne APK. Opdater standardappen fra Google Play først</string>
     <string name="handoff_fail_no_stock_title">Standard %1$s er ikke installeret</string>
@@ -1446,7 +1473,7 @@
     <string name="handoff_copy_error">Kopieringsfejl</string>
     <string name="handoff_signing_settings">Signeringsindstillinger</string>
     <string name="handoff_other_key_title">%2$s på %1$s bruger en anden nøgle</string>
-    <string name="handoff_other_key_desc">Android kan ikke opdatere en app signeret med en anden nøgle. Erstat den eksisterende app, eller signer med samme keystore</string>
+    <string name="handoff_other_key_desc">Android kan ikke opdatere en app, der er signeret med en anden nøgle. Erstat den eksisterende app, eller signer med den samme keystore. Hvis Morphe Manager patchede den, skal du eksportere nøglen der under Indstillinger $\to$ Backup $\to$ Signeringsnøgle, vælge den i signeringsindstillingerne her og patche igen</string>
     <string name="handoff_replace_and_install">Erstat og installer</string>
     <string name="handoff_wipe_title">Afinstaller %1$s fra %2$s først</string>
     <string name="handoff_wipe_desc">Afinstallation sletter permanent alle app-data. Den patchede app vil starte forfra</string>

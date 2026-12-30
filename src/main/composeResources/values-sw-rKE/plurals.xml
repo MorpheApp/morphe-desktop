@@ -20,6 +20,10 @@
         <item quantity="one">chanzo %1$d</item>
         <item quantity="other">vyanzo %1$d</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">chanzo %1$d kimeongezwa</item>
+        <item quantity="other">vyanzo %1$d vimeongezwa</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">maktaba %1$d</item>
         <item quantity="other">maktaba %1$d</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s commits</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Onyesha programu %1$d iliyofichwa</item>
+        <item quantity="other">Onyesha programu %1$d zilizofichwa</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">Programu %1$d imefichwa</item>
+        <item quantity="other">Programu %1$d zimefichwa</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">Programu %1$d imefunuliwa</item>
+        <item quantity="other">Programu %1$d zimefunuliwa</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">Programu %1$d iliyofichwa itarudi kwenye orodha yako ya programu</item>
+        <item quantity="other">Programu zote %1$d zilizofichwa zitarudi kwenye orodha yako ya programu</item>
     </plurals>
 </resources>

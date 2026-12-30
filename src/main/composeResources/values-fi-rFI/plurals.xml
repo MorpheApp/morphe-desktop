@@ -20,6 +20,10 @@
         <item quantity="one">%1$d lähde</item>
         <item quantity="other">%1$d lähdettä</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d lähde lisätty</item>
+        <item quantity="other">%1$d lähdettä lisätty</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d kirjasto</item>
         <item quantity="other">%1$d kirjastoa</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s committia</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Näytä %1$d piilotettu sovellus</item>
+        <item quantity="other">Näytä %1$d piilotettua sovellusta</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d sovellus piilotettu</item>
+        <item quantity="other">%1$d sovellusta piilotettu</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d sovellus palautettu</item>
+        <item quantity="other">%1$d sovellusta palautettu</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d piilotettu sovellus palautetaan sovellusluetteloon</item>
+        <item quantity="other">Kaikki %1$d piilotettua sovellusta palautetaan sovellusluetteloon</item>
     </plurals>
 </resources>

@@ -30,6 +30,12 @@
         <item quantity="many">%1$d zdroje</item>
         <item quantity="other">%1$d zdroje</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d zdroj pridaný</item>
+        <item quantity="few">%1$d zdroje pridané</item>
+        <item quantity="many">%1$d zdrojov pridaných</item>
+        <item quantity="other">%1$d zdrojov pridaných</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d knižnica</item>
         <item quantity="few">%1$d knižnice</item>
@@ -223,5 +229,23 @@
         <item quantity="few">+%1$s commitov</item>
         <item quantity="many">+%1$s commitov</item>
         <item quantity="other">+%1$s commitov</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Zobraziť %1$d skrytú aplikáciu</item>
+        <item quantity="few">Zobraziť %1$d skryté aplikácie</item>
+        <item quantity="many">Zobraziť %1$d skrytých aplikácií</item>
+        <item quantity="other">Zobraziť %1$d skrytých aplikácií</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d aplikácia bola skrytá</item>
+        <item quantity="few">%1$d aplikácie boli skryté</item>
+        <item quantity="many">%1$d aplikácií bolo skrytých</item>
+        <item quantity="other">%1$d aplikácií bolo skrytých</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d aplikácia bola zobrazená</item>
+        <item quantity="few">%1$d aplikácie boli zobrazené</item>
+        <item quantity="many">%1$d aplikácií bolo zobrazených</item>
+        <item quantity="other">%1$d aplikácií bolo zobrazených</item>
     </plurals>
 </resources>

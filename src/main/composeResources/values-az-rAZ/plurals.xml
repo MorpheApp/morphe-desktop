@@ -20,6 +20,10 @@
         <item quantity="one">%1$d mənbə</item>
         <item quantity="other">%1$d mənbə</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d mənbə əlavə edildi</item>
+        <item quantity="other">%1$d mənbə əlavə edildi</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d kitabxana</item>
         <item quantity="other">%1$d kitabxana</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s kommit</item>
         <item quantity="other">+%1$s kommit</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d gizli tətbiqi göstər</item>
+        <item quantity="other">%1$d gizli tətbiqi göstər</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d tətbiq gizlədilib</item>
+        <item quantity="other">%1$d tətbiq gizlədilib</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d tətbiq gizli siyahıdan çıxarıldı</item>
+        <item quantity="other">%1$d tətbiq gizli siyahıdan çıxarıldı</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d gizli tətbiq tətbiqlər siyahınıza qaytarılacaq</item>
+        <item quantity="other">Bütün %1$d gizli tətbiq tətbiqlər siyahınıza qaytarılacaq</item>
     </plurals>
 </resources>

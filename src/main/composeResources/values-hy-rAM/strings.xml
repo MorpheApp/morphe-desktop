@@ -15,6 +15,9 @@
     <string name="close">Փակել</string>
     <string name="trust">Վստահություն</string>
     <string name="delete">Ջնջել</string>
+    <string name="hide">Թաքցնել</string>
+    <string name="hidden">Թաքցված</string>
+    <string name="unhide">Ցուցադրել</string>
     <string name="disabled_while_patching">Անջատված է փոփոխման ժամանակ</string>
     <string name="drop_apk_here">Տեղադրեք APK-ն(երը) այստեղ</string>
     <string name="release_to_drop">Բաց թողեք տեղադրելու համար</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Հեռացնե՞լ %1$s-ը։</string>
     <string name="home_dialog_uninstall_message">Սա %1$s-ը հեռացնում է միացված սարքից: Սկավառակի վրայի փոփոխված APK-ն և ձեր պատմությունը պահպանվում են, եթե ստորև այլապես չնշեք</string>
     <string name="home_dialog_uninstall_also_forget">Հեռացնել նաև «Ձեր հավելվածներից»</string>
+    <string name="home_dialog_hide_title">Թաքցնե՞լ %1$s-ը։</string>
+    <string name="home_dialog_hide_message">%1$s-ը կթաքցվի հավելվածների ցուցակից: Դուք կարող եք վերականգնել այն ցանկացած պահի «Թաքցված» ներդիրից կամ գտնել որոնման միջոցով</string>
+    <string name="home_dialog_unhide_all_title">Ցուցադրե՞լ բոլոր հավելվածները։</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Կառավարել աղբյուրները</string>
     <string name="home_header_multi_source_hint">Յուրաքանչյուր միացված աղբյուրի պատչերը միավորվում են: Կառավարեք վերևի «աղբյուրները» կոճակի միջոցով</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Բոլորը</string>
     <string name="home_filter_updates">Թարմացումներ</string>
     <string name="home_filter_on_device">Սարքի վրա</string>
+    <string name="home_filter_hidden">Թաքցված</string>
+    <string name="home_all_apps_hidden_title">Բոլոր հավելվածները թաքցված են</string>
+    <string name="home_all_apps_hidden_subtitle">Դուք թաքցրել եք կատալոգի բոլոր հավելվածները</string>
+    <string name="home_no_hidden_apps">Չկան թաքցված հավելվածներ</string>
     <string name="home_group_by_source">Ըստ աղբյուրի</string>
     <string name="home_group_other">Այլ</string>
     <string name="home_card_recommended_version">Խորհուրդ տրվող · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">Թարմացնել</string>
     <string name="home_action_repatch">Նորից պատչել</string>
     <string name="home_action_uninstalling">Հեռացվում է…</string>
+    <string name="home_action_hide_app">Թաքցնել հավելվածը</string>
+    <string name="home_action_unhide_app">Ցուցադրել հավելվածը</string>
+    <string name="home_action_unhide_all">Ցուցադրել բոլորը</string>
     <string name="home_detail_source_apk_label">Աղբյուր APK</string>
     <string name="home_detail_patch_bundle_label">Պատչի փաթեթ</string>
     <string name="home_detail_no_sources_enabled">Աղբյուրներ միացված չեն</string>
@@ -684,6 +697,20 @@
     <string name="sources_page_summary">%1$d-ը %2$d-ից ակտիվ է, %3$d պատչ %4$d հավելվածներում</string>
     <string name="sources_page_priority_hint">Քաշեք աղբյուրները՝ առաջնահերթությունը սահմանելու համար: Ավելի փոքր թվերը ունեն առաջնահերթություն, երբ երկու աղբյուրներ ներառում են նույն պատչը</string>
     <string name="sources_page_reloading">Աղբյուրների վերբեռնում...</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Ներմուծել Manager-ից</string>
+    <string name="sources_import_step_export">Morphe Manager-ում բացեք Կարգավորումներ → Պահպանում → Morphe կարգավորումներ և սեղմեք Արտահանել</string>
+    <string name="sources_import_step_save">Թողեք «Աղբյուրներ»-ը ընտրված և պահպանեք ֆայլը</string>
+    <string name="sources_import_step_choose">Տեղափոխեք ֆայլը այս համակարգիչ և ընտրեք այն ստորև</string>
+    <string name="sources_import_local_note">Տեղային .mpp ֆայլերը չեն ներմուծվում: Ավելացրեք դրանք կրկին «Ավելացնել աղբյուր» տարբերակով</string>
+    <string name="sources_import_choose_file">Ընտրել ֆայլը</string>
+    <string name="sources_import_error_invalid">Սա Morphe Manager-ից արտահանված կարգավորումների ֆայլ չէ</string>
+    <string name="sources_import_error_empty">Այս ֆայլը չունի ներմուծելու աղբյուրներ: Արտահանելիս Manager-ից ընտրեք «Աղբյուրներ» տարբերակը</string>
+    <string name="sources_import_added_and_skipped">%1$d ավելացված է, %2$d բաց թողնված է</string>
+    <string name="sources_export">Արտահանել Manager-ի համար</string>
+    <string name="sources_export_local_note">Տեղական .mpp ֆայլերը ներառված չեն</string>
+    <string name="sources_export_success">Աղբյուրները արտահանված են: Manager-ում ներմուծեք ֆայլը՝ օգտագործելով "Merge with existing" տարբերակը</string>
+    <string name="sources_export_failed">Չհաջողվեց արտահանել աղբյուրները</string>
     <string name="source_card_version">Տարբերակ</string>
     <string name="source_card_refresh_tooltip">Ստուգել նորից</string>
     <string name="source_card_refresh_description">Ստուգել %1$s-ը նորից</string>
@@ -956,7 +983,7 @@
     <string name="settings_after_install_subtitle">Անհրաժեշտ է միացված սարք</string>
     <string name="settings_signing_subtitle">Բանալիների պահոց, որն օգտագործվում է փոփոխված APK-ները ստորագրելու համար</string>
     <string name="settings_signing_keystore_title">Բանալիների պահոց</string>
-    <string name="settings_signing_same_key_note">Android-ը թարմացնում է միայն նույն բանալիով ստորագրված հավելվածը: Եթե տեղադրված հավելվածն օգտագործում է այլ բանալի, ընտրեք համապատասխան keystore-ը այստեղ</string>
+    <string name="settings_signing_same_key_note">Android-ը թարմացնում է միայն նույն բանալիով ստորագրված հավելվածը: Եթե տեղադրված հավելվածն օգտագործում է այլ բանալի, ապա ընտրեք համապատասխան keystore-ը այստեղ: Morphe Manager-ն արտահանում է իր բանալին՝ Կարգավորումներ $&#13;ightarrow$ Պահուստային պատճեն $&#13;ightarrow$ Ստորագրման բանալի</string>
     <string name="settings_strip_libs_subtitle">Պատչավորված APK-ում պահպանվում են միայն ընտրված ճարտարապետությունները</string>
     <string name="settings_developer_subtitle">Պատչերի մշակողների համար</string>
     <string name="settings_about_up_to_date">Թարմացված է</string>
@@ -1432,7 +1459,7 @@
     <string name="handoff_unmount">Անջատել</string>
     <string name="handoff_another_phone">Այլ սարք</string>
     <string name="handoff_fail_other_key_title">%1$s-ը %2$s-ի վրա օգտագործում է այլ բանալի</string>
-    <string name="handoff_fail_other_key_desc">Տեղադրված հավելվածը ստորագրված է այլ բանալիով: Փոխարինեք այն կամ ստորագրեք նույն keystore-ով</string>
+    <string name="handoff_fail_other_key_desc">Տեղադրված հավելվածը ստորագրված է այլ բանալիով: Փոխարինեք այն կամ ստորագրեք նույն keystore-ով: Եթե Morphe Manager-ը փոփոխել է այն, արտահանեք բանալին այնտեղ՝ Կարգավորումներ $&#13;ightarrow$ Պահուստային պատճեն $&#13;ightarrow$ Ստորագրման բանալի, ընտրեք այն ստորագրման կարգավորումներում այստեղ և կրկին փոփոխեք</string>
     <string name="handoff_fail_version_title">Ստանդարտ %1$s տարբերակների անհամապատասխանություն</string>
     <string name="handoff_fail_version_desc">Root mount-ի համար պահանջվում է նույն տարբերակը, ինչ այս APK-ն: Նախ թարմացրեք ստանդարտ հավելվածը Google Play-ից</string>
     <string name="handoff_fail_no_stock_title">Ստանդարտ %1$s-ը տեղադրված չէ</string>
@@ -1446,7 +1473,7 @@
     <string name="handoff_copy_error">Պատճենման սխալ</string>
     <string name="handoff_signing_settings">Ստորագրման կարգավորումներ</string>
     <string name="handoff_other_key_title">%1$s-ի վրա %2$s-ն օգտագործում է այլ բանալի</string>
-    <string name="handoff_other_key_desc">Android-ը չի կարող թարմացնել այլ բանալիով ստորագրված հավելվածը: Փոխարինեք գոյություն ունեցող հավելվածը կամ ստորագրեք նույն keystore-ով</string>
+    <string name="handoff_other_key_desc">Android-ը չի կարող թարմացնել այլ բանալիով ստորագրված հավելվածը: Փոխարինեք առկա հավելվածը կամ ստորագրեք նույն keystore-ով: Եթե Morphe Manager-ը փոփոխել է այն, արտահանեք բանալին այնտեղ՝ Կարգավորումներ $&#13;ightarrow$ Պահուստային պատճեն $&#13;ightarrow$ Ստորագրման բանալի, ընտրեք այն ստորագրման կարգավորումներում այստեղ և կրկին փոփոխեք</string>
     <string name="handoff_replace_and_install">Փոխարինել և տեղադրել</string>
     <string name="handoff_wipe_title">Նախ հեռացրեք %1$s-ը %2$s-ից</string>
     <string name="handoff_wipe_desc">Հեռացումը մնայուն կերպով ջնջում է հավելվածի բոլոր տվյալները: Փոփոխված հավելվածը կսկսի զրոյից</string>

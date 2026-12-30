@@ -15,6 +15,9 @@
     <string name="close">বন্ধ করুন</string>
     <string name="trust">বিশ্বাস</string>
     <string name="delete">মুছুন</string>
+    <string name="hide">লুকান</string>
+    <string name="hidden">লুকানো</string>
+    <string name="unhide">আবার দেখান</string>
     <string name="disabled_while_patching">প্যাচিং চলাকালীন নিষ্ক্রিয়</string>
     <string name="drop_apk_here">APK(গুলি) এখানে ড্রপ করুন</string>
     <string name="release_to_drop">ড্রপ করতে ছেড়ে দিন</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s আনইনস্টল করবেন?</string>
     <string name="home_dialog_uninstall_message">এটি সংযুক্ত ডিভাইস থেকে %1$s সরিয়ে দেয়। নিচে অন্য কিছু বেছে না নিলে ডিস্কে থাকা প্যাচ করা APK এবং আপনার ইতিহাস রাখা হয়</string>
     <string name="home_dialog_uninstall_also_forget">আপনার অ্যাপ থেকেও সরান</string>
+    <string name="home_dialog_hide_title">%1$s লুকাবেন?</string>
+    <string name="home_dialog_hide_message">%1$s অ্যাপের তালিকা থেকে লুকানো হবে। আপনি যেকোনো সময় 'Hidden' ট্যাব থেকে এটি পুনরুদ্ধার করতে পারেন অথবা সার্চের মাধ্যমে খুঁজে পেতে পারেন</string>
+    <string name="home_dialog_unhide_all_title">সব অ্যাপ আনহাইড করবেন?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">সোর্স পরিচালনা করুন</string>
     <string name="home_header_multi_source_hint">প্রতিটি সক্রিয় সোর্সের প্যাচগুলো একত্রিত হয়। উপরের সোর্স বাটন থেকে পরিচালনা করুন</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">সব</string>
     <string name="home_filter_updates">আপডেটসমূহ</string>
     <string name="home_filter_on_device">ডিভাইসে</string>
+    <string name="home_filter_hidden">লুকানো</string>
+    <string name="home_all_apps_hidden_title">সব অ্যাপ লুকানো আছে</string>
+    <string name="home_all_apps_hidden_subtitle">আপনি ক্যাটালগের প্রতিটি অ্যাপ লুকিয়ে ফেলেছেন</string>
+    <string name="home_no_hidden_apps">কোনো লুকানো অ্যাপ নেই</string>
     <string name="home_group_by_source">সোর্স অনুযায়ী</string>
     <string name="home_group_other">অন্যান্য</string>
     <string name="home_card_recommended_version">সুপারিশকৃত · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">আপডেট</string>
     <string name="home_action_repatch">পুনরায় প্যাচ</string>
     <string name="home_action_uninstalling">আনইনস্টল করা হচ্ছে…</string>
+    <string name="home_action_hide_app">অ্যাপ লুকান</string>
+    <string name="home_action_unhide_app">অ্যাপটি আবার দেখান</string>
+    <string name="home_action_unhide_all">সব আবার দেখান</string>
     <string name="home_detail_source_apk_label">সোর্স APK</string>
     <string name="home_detail_patch_bundle_label">প্যাচ বান্ডেল</string>
     <string name="home_detail_no_sources_enabled">কোনো সোর্স সক্রিয় নেই</string>
@@ -684,6 +697,20 @@
     <string name="sources_page_summary">%2$dটির মধ্যে %1$dটি সক্রিয়, %4$dটি অ্যাপে %3$dটি প্যাচ</string>
     <string name="sources_page_priority_hint">অগ্রাধিকার সেট করতে সোর্সগুলো ড্র্যাগ করুন। দুটি সোর্সে একই প্যাচ থাকলে কম সংখ্যার সোর্সটি অগ্রাধিকার পায়</string>
     <string name="sources_page_reloading">সোর্স রিলোড হচ্ছে…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">ম্যানেজার থেকে ইম্পোর্ট করুন</string>
+    <string name="sources_import_step_export">Morphe ম্যানেজার-এ, Settings → Backup → Morphe settings-এ যান এবং Export ট্যাপ করুন</string>
+    <string name="sources_import_step_save">Sources নির্বাচিত রেখে ফাইলটি সেভ করুন</string>
+    <string name="sources_import_step_choose">ফাইলটি এই কম্পিউটারে মুভ করুন এবং নিচে থেকে সেটি নির্বাচন করুন</string>
+    <string name="sources_import_local_note">লোকাল .mpp ফাইলগুলো ইম্পোর্ট করা হয় না। Add source দিয়ে সেগুলো পুনরায় যোগ করুন</string>
+    <string name="sources_import_choose_file">ফাইল নির্বাচন করুন</string>
+    <string name="sources_import_error_invalid">এটি Morphe ম্যানেজার থেকে এক্সপোর্ট করা কোনো সেটিংস ফাইল নয়</string>
+    <string name="sources_import_error_empty">এই ফাইলে ইম্পোর্ট করার মতো কোনো সোর্স নেই। ম্যানেজার থেকে এক্সপোর্ট করার সময় Sources নির্বাচন করুন</string>
+    <string name="sources_import_added_and_skipped">%1$d টি যোগ করা হয়েছে, %2$d টি বাদ দেওয়া হয়েছে</string>
+    <string name="sources_export">ম্যানেজারের জন্য এক্সপোর্ট করুন</string>
+    <string name="sources_export_local_note">লোকাল .mpp ফাইলগুলো অন্তর্ভুক্ত করা হয়নি</string>
+    <string name="sources_export_success">সোর্সগুলো এক্সপোর্ট করা হয়েছে। ম্যানেজারে, "বিদ্যমানটির সাথে মার্জ করুন" অপশনটি ব্যবহার করে ফাইলটি ইমপোর্ট করুন</string>
+    <string name="sources_export_failed">সোর্সগুলো এক্সপোর্ট করা সম্ভব হয়নি</string>
     <string name="source_card_version">সংস্করণ</string>
     <string name="source_card_refresh_tooltip">আবার চেক করুন</string>
     <string name="source_card_refresh_description">%1$s আবার চেক করুন</string>
@@ -956,7 +983,7 @@
     <string name="settings_after_install_subtitle">একটি সংযুক্ত ডিভাইস প্রয়োজন</string>
     <string name="settings_signing_subtitle">প্যাচ করা APK-গুলো সাইন করতে ব্যবহৃত কিস্টোর</string>
     <string name="settings_signing_keystore_title">কিস্টোর</string>
-    <string name="settings_signing_same_key_note">অ্যান্ড্রয়েড শুধুমাত্র একই কি দিয়ে সাইন করা অ্যাপ আপডেট করে। ইনস্টল করা অ্যাপটি যদি অন্য কি ব্যবহার করে, তবে এখানে সেই কিস্টোরটি নির্বাচন করুন</string>
+    <string name="settings_signing_same_key_note">Android শুধুমাত্র একই key দ্বারা সাইন করা অ্যাপ আপডেট করে। ইনস্টল করা অ্যাপটি যদি ভিন্ন key ব্যবহার করে, তবে এখানে সেই keystore নির্বাচন করুন। Morphe Manager এর key Settings → Backup → Signing key-তে এক্সপোর্ট করা থাকে</string>
     <string name="settings_strip_libs_subtitle">প্যাচ করা APK-তে শুধুমাত্র নির্বাচিত আর্কিটেকচারগুলো রাখা হয়</string>
     <string name="settings_developer_subtitle">প্যাচ ডেভেলপারদের জন্য</string>
     <string name="settings_about_up_to_date">আপ-টু-ডেট</string>
@@ -1432,7 +1459,7 @@
     <string name="handoff_unmount">আনমাউন্ট করুন</string>
     <string name="handoff_another_phone">অন্য একটি ডিভাইস</string>
     <string name="handoff_fail_other_key_title">%2$s-এ %1$s একটি ভিন্ন কী ব্যবহার করে</string>
-    <string name="handoff_fail_other_key_desc">ইনস্টল করা অ্যাপটি একটি ভিন্ন কী দিয়ে সাইন করা হয়েছে। এটি প্রতিস্থাপন করুন, অথবা একই কি-স্টোর দিয়ে সাইন করুন</string>
+    <string name="handoff_fail_other_key_desc">ইনস্টল করা অ্যাপটি ভিন্ন key দ্বারা সাইন করা হয়েছে। এটি প্রতিস্থাপন করুন, অথবা একই keystore দিয়ে সাইন করুন। যদি Morphe Manager এটি প্যাচ করে থাকে, তবে Settings → Backup → Signing key-তে গিয়ে key-টি এক্সপোর্ট করুন, এখানে সাইনিং সেটিংসে সেটি নির্বাচন করুন এবং পুনরায় প্যাচ করুন</string>
     <string name="handoff_fail_version_title">স্টক %1$s ভার্সন অমিল</string>
     <string name="handoff_fail_version_desc">Root mount-এর জন্য এই APK-র মতো একই ভার্সন প্রয়োজন। প্রথমে Google Play থেকে স্টক অ্যাপটি আপডেট করুন</string>
     <string name="handoff_fail_no_stock_title">স্টক %1$s ইনস্টল করা নেই</string>
@@ -1446,7 +1473,7 @@
     <string name="handoff_copy_error">কপি করার ত্রুটি</string>
     <string name="handoff_signing_settings">সাইনিং সেটিংস</string>
     <string name="handoff_other_key_title">%1$s-এ %2$s একটি ভিন্ন কী ব্যবহার করে</string>
-    <string name="handoff_other_key_desc">Android ভিন্ন কী দ্বারা স্বাক্ষরিত একটি অ্যাপ আপডেট করতে পারে না। বিদ্যমান অ্যাপটি প্রতিস্থাপন করুন, অথবা একই কিস্টোর দিয়ে সাইন করুন</string>
+    <string name="handoff_other_key_desc">Android ভিন্ন কী দ্বারা সাইন করা অ্যাপ আপডেট করতে পারে না। বিদ্যমান অ্যাপটি প্রতিস্থাপন করুন, অথবা একই কীস্টোর দিয়ে সাইন করুন। যদি Morphe Manager এটি প্যাচ করে থাকে, তবে Settings $&#13;ightarrow$ Backup $&#13;ightarrow$ Signing key-তে গিয়ে কী-টি এক্সপোর্ট করুন, এখানে সাইনিং সেটিংসে সেটি নির্বাচন করুন এবং পুনরায় প্যাচ করুন</string>
     <string name="handoff_replace_and_install">প্রতিস্থাপন এবং ইনস্টল করুন</string>
     <string name="handoff_wipe_title">প্রথমে %2$s থেকে %1$s আনইনস্টল করুন</string>
     <string name="handoff_wipe_desc">আনইনস্টল করলে সমস্ত অ্যাপ ডেটা স্থায়ীভাবে মুছে যায়। প্যাচ করা অ্যাপটি নতুন করে শুরু হবে</string>

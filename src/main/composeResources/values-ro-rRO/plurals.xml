@@ -25,6 +25,11 @@
         <item quantity="few">%1$d de surse</item>
         <item quantity="other">%1$d de surse</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d sursă adăugată</item>
+        <item quantity="few">%1$d surse adăugate</item>
+        <item quantity="other">%1$d surse adăugate</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d bibliotecă</item>
         <item quantity="few">%1$d biblioteci</item>
@@ -186,5 +191,25 @@
         <item quantity="one">+%1$s commit</item>
         <item quantity="few">+%1$s commit-uri</item>
         <item quantity="other">+%1$s commit-uri</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Arată %1$d aplicație ascunsă</item>
+        <item quantity="few">Arată %1$d aplicații ascunse</item>
+        <item quantity="other">Arată %1$d aplicații ascunse</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d aplicație ascunsă</item>
+        <item quantity="few">%1$d aplicații ascunse</item>
+        <item quantity="other">%1$d aplicații ascunse</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d aplicație afișată</item>
+        <item quantity="few">%1$d aplicații au fost dezascunse</item>
+        <item quantity="other">%1$d aplicații au fost dezascunse</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d aplicație ascunsă va reveni în lista de aplicații</item>
+        <item quantity="few">Toate cele %1$d aplicații ascunse vor reveni în lista de aplicații</item>
+        <item quantity="other">Toate cele %1$d aplicații ascunse vor reveni în lista de aplicații</item>
     </plurals>
 </resources>

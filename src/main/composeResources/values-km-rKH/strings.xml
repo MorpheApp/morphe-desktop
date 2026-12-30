@@ -29,6 +29,7 @@
     <!-- Batch Patching -->
     <!-- Icon Studio -->
     <!-- Source Management Sheet -->
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="source_card_disabled_tag">បានផ្ដាច់</string>
     <!-- Signing Key Trust Dialog -->
     <!-- Patch Source Dialogs -->

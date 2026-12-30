@@ -15,6 +15,9 @@
     <string name="close">Užverti</string>
     <string name="trust">Pasitikėjimas</string>
     <string name="delete">Ištrinti</string>
+    <string name="hide">Paslėpti</string>
+    <string name="hidden">Paslėpta</string>
+    <string name="unhide">Rodyti</string>
     <string name="disabled_while_patching">Išjungta, kol pataisoma</string>
     <string name="drop_apk_here">Išmeskite APK failą (-us) čia</string>
     <string name="release_to_drop">Paleiskite, kad numestumėte</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Pašalinti %1$s?</string>
     <string name="home_dialog_uninstall_message">Tai pašalina %1$s iš prijungto įrenginio. Pataisytas APK failas diske ir jūsų istorija išlieka, nebent toliau pasirinksite kitaip</string>
     <string name="home_dialog_uninstall_also_forget">Taip pat pašalinti iš „Jūsų programėlių“</string>
+    <string name="home_dialog_hide_title">Paslėpti %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s bus paslėpta programėlių sąraše. Galite ją bet kada grąžinti iš skiltyje „Paslėptos“ arba rasti ieškodami</string>
+    <string name="home_dialog_unhide_all_title">Rodyti visas programėles?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Tvarkyti šaltinius</string>
     <string name="home_header_multi_source_hint">Pataisymai iš visų įjungtų šaltinių sujungiami į vieną rinkinį. Tvarkykite juos naudodami aukščiau esantį šaltinių mygtuką</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Visi</string>
     <string name="home_filter_updates">Atnaujinimai</string>
     <string name="home_filter_on_device">Įrenginyje</string>
+    <string name="home_filter_hidden">Paslėptos</string>
+    <string name="home_all_apps_hidden_title">Visos programos paslėptos</string>
+    <string name="home_all_apps_hidden_subtitle">Paslėpėte visas kataloge esančias programėles</string>
+    <string name="home_no_hidden_apps">Nėra slaptų programų</string>
     <string name="home_group_by_source">Pagal šaltinį</string>
     <string name="home_group_other">Kita</string>
     <string name="home_card_recommended_version">Rekomenduojama · %1$s</string>
@@ -289,6 +299,9 @@
     <string name="home_action_update">Atnaujinti</string>
     <string name="home_action_repatch">Perpataisyti</string>
     <string name="home_action_uninstalling">Šalinama…</string>
+    <string name="home_action_hide_app">Paslėpti programėlę</string>
+    <string name="home_action_unhide_app">Rodyti programėlę</string>
+    <string name="home_action_unhide_all">Rodyti visus</string>
     <string name="home_detail_source_apk_label">Šaltinio APK</string>
     <string name="home_detail_patch_bundle_label">Pataisų rinkinys</string>
     <string name="home_detail_no_sources_enabled">Nėra įgalintų šaltinių</string>
@@ -683,6 +696,19 @@
     <string name="sources_page_summary">Įjungta %1$d iš %2$d, %3$d pataisų %4$d programėse</string>
     <string name="sources_page_priority_hint">Vilkyti šaltinius, kad nustatytumėte prioritetą. Mažesni skaičiai turi prioritetą, kai du šaltiniai turi tą pačią pataisą</string>
     <string name="sources_page_reloading">Šaltiniai perkraunami…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Importuoti iš Manager</string>
+    <string name="sources_import_step_export">Morphe Manager atidarykite Nustatymai → Atsarginė kopija → Morphe nustatymai ir bakstelėkite Eksportuoti</string>
+    <string name="sources_import_step_save">Palikite pažymėtus Šaltinius ir išsaugokite failą</string>
+    <string name="sources_import_step_choose">Perkelkite failą į šį kompiuterį ir pasirinkite jį žemiau</string>
+    <string name="sources_import_local_note">Vietiniai .mpp failai nėra importuojami. Pridėkite juos dar kartą naudodami Pridėti šaltinį</string>
+    <string name="sources_import_choose_file">Pasirinkti failą</string>
+    <string name="sources_import_error_invalid">Tai nėra iš Morphe Manager eksportuotas nustatymų failas</string>
+    <string name="sources_import_error_empty">Šiame faile nėra šaltinių importavimui. Eksportuodami iš Manager pasirinkite Šaltinius</string>
+    <string name="sources_export">Eksportuoti į Valdytoją</string>
+    <string name="sources_export_local_note">Vietiniai .mpp failai nėra įtraukti</string>
+    <string name="sources_export_success">Šaltiniai eksportuoti. Valdytoje importuokite failą naudojant parinktį „Apjungti su esamais“</string>
+    <string name="sources_export_failed">Nepavyko eksportuoti šaltinių</string>
     <string name="source_card_version">Versija</string>
     <string name="source_card_refresh_tooltip">Patikrinti dar kartą</string>
     <string name="source_card_refresh_description">Patikrinti %1$s dar kartą</string>
@@ -923,7 +949,7 @@
     <string name="settings_after_install_subtitle">Reikia prijungto įrenginio</string>
     <string name="settings_signing_subtitle">Keystore, naudojamas pasirašyti modifikuotus APK</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">"Android" atnaujina tik tokią programėlę, kuri pasigneduota tuo pačiu raktu. Jei įdiegta programėlė naudoja kitą raktą, pasirinkite tą raktų sandėlimą čia</string>
+    <string name="settings_signing_same_key_note">"Android" atnaujina tik tą programėlę, kuri yra pasignuota tuo pačiu raktu. Jei įdiegta programėlė naudoja kitą raktą, pasirinkite tą raktų saugyklą čia. "Morphe Manager" eksportuoja savo raktą skiltyje Nustatymai $\to$ Atsarginė kopija $\to$ Pasignuavimo raktas</string>
     <string name="settings_strip_libs_subtitle">Patčyruotame APK išlaikomos tik pasirinktos architektūros</string>
     <string name="settings_developer_subtitle">Patchų kūrėjams</string>
     <string name="settings_about_up_to_date">Atnaujinta</string>
@@ -1401,7 +1427,7 @@
     <string name="handoff_unmount">Atmontuoti</string>
     <string name="handoff_another_phone">Kitas įrenginys</string>
     <string name="handoff_fail_other_key_title">%1$s įrenginyje %2$s naudojamas kitas raktas</string>
-    <string name="handoff_fail_other_key_desc">Įdiegta programėlė pasirašyta kitu raktu. Pakeiskite ją arba pasirašykite naudojant tą patį raktų sandėlius</string>
+    <string name="handoff_fail_other_key_desc">Įdiegta programėlė yra pasignuota kitu raktu. Pakeiskite ją arba pasignuokite naudojant tą pačią raktų saugyklą. Jei "Morphe Manager" ją pataisė, eksportuokite raktą ten, skiltyje Nustatymai $\to$ Atsarginė kopija $\to$ Pasignuavimo raktas, pasirinkite jį pasignuovimo nustatymuose čia ir pataisykite dar kartą</string>
     <string name="handoff_fail_version_title">Netinkama standartinė %1$s versija</string>
     <string name="handoff_fail_version_desc">„Root“ montavimui reikia tos pačios versijos kaip šiam APK. Pirmiausia atnaujinkite standartinę programėlę per „Google Play“</string>
     <string name="handoff_fail_no_stock_title">Standartinė %1$s nėra įdiegta</string>
@@ -1415,7 +1441,7 @@
     <string name="handoff_copy_error">Kopijavimo klaida</string>
     <string name="handoff_signing_settings">Parašymo nustatymai</string>
     <string name="handoff_other_key_title">%2$s įrenginyje %1$s naudojamas kitas raktas</string>
-    <string name="handoff_other_key_desc">"Android" negali atnaujinti programėlės, pasirašytos kitu raktu. Pakeiskite esamą programėlę arba pasirašykite naudojant tą patį raktų saugyklą</string>
+    <string name="handoff_other_key_desc">"Android" negali atnaujinti programėlės, kuri yra pasignuota kitu raktu. Pakeiskite esamą programėlę arba pasignuokite naudojant tą pačią raktų saugyklą. Jei "Morphe Manager" ją pataisė, eksportuokite raktą ten, skiltyje Nustatymai $\to$ Atsarginė kopija $\to$ Pasignuavimo raktas, pasirinkite jį pasignuovimo nustatymuose čia ir pataisykite dar kartą</string>
     <string name="handoff_replace_and_install">Pakeisti ir įdiegti</string>
     <string name="handoff_wipe_title">Pirmiausia pašalinkite %1$s iš %2$s</string>
     <string name="handoff_wipe_desc">Pašalinus programėlę, visi jos duomenys bus ištrinti visam laikui. Pataisyta programėlė bus paleista iš naujo</string>

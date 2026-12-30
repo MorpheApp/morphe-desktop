@@ -15,6 +15,9 @@
     <string name="close">Tanca</string>
     <string name="trust">Confiança</string>
     <string name="delete">Eliminar</string>
+    <string name="hide">Ocultar</string>
+    <string name="hidden">Ocult</string>
+    <string name="unhide">Mostrar</string>
     <string name="disabled_while_patching">Desactivat mentre es parxa</string>
     <string name="drop_apk_here">Solta l'APK (o els APKs) aquí</string>
     <string name="release_to_drop">Deixa anar per soltar</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Desinstal·lar %1$s?</string>
     <string name="home_dialog_uninstall_message">Això elimina %1$s del dispositiu connectat. L'APK modificat al disc i el teu historial es mantenen, a menys que triïs el contrari a continuació</string>
     <string name="home_dialog_uninstall_also_forget">També elimina de Les teves apps</string>
+    <string name="home_dialog_hide_title">Ocultar %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s s'ocultarà de la llista d'aplicacions. Podeu restaurar-lo en qualsevol moment des de la pestanya d'Ocultes o trobar-lo mitjançant la cerca</string>
+    <string name="home_dialog_unhide_all_title">Mostrar totes les aplicacions?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Gestiona les fonts</string>
     <string name="home_header_multi_source_hint">Els pegats de totes les fonts habilitades s'uneixen. Gestiona-ho des del botó de fonts de dalt</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Tots</string>
     <string name="home_filter_updates">Actualitzacions</string>
     <string name="home_filter_on_device">Al dispositiu</string>
+    <string name="home_filter_hidden">Ocultes</string>
+    <string name="home_all_apps_hidden_title">Totes les aplicacions estan ocultes</string>
+    <string name="home_all_apps_hidden_subtitle">Heu ocultat totes les aplicacions del catàleg</string>
+    <string name="home_no_hidden_apps">No hi ha aplicacions ocultes</string>
     <string name="home_group_by_source">Per font</string>
     <string name="home_group_other">Altres</string>
     <string name="home_card_recommended_version">Recomanat · %1$s</string>
@@ -292,6 +302,9 @@
     <string name="home_action_update">Actualitza</string>
     <string name="home_action_repatch">Tornar a aplicar pegats</string>
     <string name="home_action_uninstalling">Desinstal·lant…</string>
+    <string name="home_action_hide_app">Ocultar aplicació</string>
+    <string name="home_action_unhide_app">Mostrar aplicació</string>
+    <string name="home_action_unhide_all">Mostrar-ho tot</string>
     <string name="home_detail_source_apk_label">APK d'origen</string>
     <string name="home_detail_patch_bundle_label">Conjunt de pedaços</string>
     <string name="home_detail_no_sources_enabled">No hi ha fonts habilitades</string>
@@ -690,6 +703,19 @@
     <string name="sources_page_summary">%1$d de %2$d activades, %3$d pedaços en %4$d apps</string>
     <string name="sources_page_priority_hint">Arrossega les fonts per establir la prioritat. Els números més baixos tenen prioritat quan dues fonts inclouen el mateix pedaç</string>
     <string name="sources_page_reloading">Recarregant fonts…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Importa des del Manager</string>
+    <string name="sources_import_step_export">A Morphe Manager, obriu Ajustos → Còpia de seguretat → Ajustos de Morphe i toqueu Exportar</string>
+    <string name="sources_import_step_save">Mantineu seleccionades les Fonts i deseu el fitxer</string>
+    <string name="sources_import_step_choose">Moveu el fitxer a aquest ordinador i trieu-lo a continuació</string>
+    <string name="sources_import_local_note">Els fitxers .mpp locals no s'importen. Torneu-los a afegir amb Afegir font</string>
+    <string name="sources_import_choose_file">Trieu fitxer</string>
+    <string name="sources_import_error_invalid">Aquest no és un fitxer d'ajustos exportat des de Morphe Manager</string>
+    <string name="sources_import_error_empty">Aquest fitxer no té fonts per importar. Seleccioneu Fonts quan l'exporteu des del Manager</string>
+    <string name="sources_export">Exportar per al Manager</string>
+    <string name="sources_export_local_note">Els fitxers .mpp locals no s'inclouen</string>
+    <string name="sources_export_success">Fonts exportades. Al Manager, importeu el fitxer amb "Merge with existing"</string>
+    <string name="sources_export_failed">No s'han pogut exportar les fonts</string>
     <string name="source_card_version">Versió</string>
     <string name="source_card_refresh_tooltip">Torna a comprovar</string>
     <string name="source_card_refresh_description">Torna a comprovar %1$s</string>
@@ -962,7 +988,7 @@
     <string name="settings_after_install_subtitle">Necessita un dispositiu connectat</string>
     <string name="settings_signing_subtitle">Keystore utilitzada per signar els APK patxats</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android només actualitza una app signada amb la mateixa clau. Si l'app instal·lada utilitza una clau diferent, seleccioneu aquest keystore aquí</string>
+    <string name="settings_signing_same_key_note">Android només actualitza una aplicació signada amb la mateixa clau. Si l'aplicació instal·lada utilitza una clau diferent, seleccioneu aquest magatzem de claus aquí. Morphe Manager exporta la seva clau a Ajustos $\rightarrow$ Còpia de seguretat $\rightarrow$ Clau de signatura</string>
     <string name="settings_strip_libs_subtitle">Nomesment es conserven les arquitectures seleccionades a l'APK patxat</string>
     <string name="settings_developer_subtitle">Per a desenvolupadors de patxes</string>
     <string name="settings_about_up_to_date">Actualitzat</string>
@@ -1438,7 +1464,7 @@
     <string name="handoff_unmount">Desmuntar</string>
     <string name="handoff_another_phone">Un altre dispositiu</string>
     <string name="handoff_fail_other_key_title">%1$s a %2$s utilitza una clau diferent</string>
-    <string name="handoff_fail_other_key_desc">L'aplicació instal·lada està signada amb una clau diferent. Substitueix-la o signa amb el mateix magatzem de claus</string>
+    <string name="handoff_fail_other_key_desc">L'aplicació instal·lada està signada amb una clau diferent. Substitueix-la o signa amb el mateix magatzem de claus. Si Morphe Manager l'ha patxat, exporta la clau allà a Ajustos $\rightarrow$ Còpia de seguretat $\rightarrow$ Clau de signatura, selecciona-la en els ajustos de signatura aquí i torna a patxar</string>
     <string name="handoff_fail_version_title">Incoincidència de versió de %1$s d'origen</string>
     <string name="handoff_fail_version_desc">El muntatge de root requereix la mateixa versió que aquest APK. Actualitzeu primer l'aplicació d'origen des de Google Play</string>
     <string name="handoff_fail_no_stock_title">L'aplicació original %1$s no està instal·lada</string>
@@ -1452,7 +1478,7 @@
     <string name="handoff_copy_error">Error de còpia</string>
     <string name="handoff_signing_settings">Configuració de la signatura</string>
     <string name="handoff_other_key_title">%2$s a %1$s utilitza una clau diferent</string>
-    <string name="handoff_other_key_desc">Android no pot actualitzar una aplicació signada amb una clau diferent. Substitueix l'aplicació existent o signa amb el mateix magatzem de claus</string>
+    <string name="handoff_other_key_desc">Android no pot actualitzar una aplicació signada amb una clau diferent. Substitueix l'aplicació existent o signa amb el mateix magatzem de claus. Si Morphe Manager l'ha patxat, exporta la clau allà a Ajustos $\rightarrow$ Còpia de seguretat $\rightarrow$ Clau de signatura, selecciona-la en els ajustos de signatura aquí i torna a patxar</string>
     <string name="handoff_replace_and_install">Substitueix i instal·la</string>
     <string name="handoff_wipe_title">Desinstal·la %1$s de %2$s primer</string>
     <string name="handoff_wipe_desc">La desinstal·lació esborra permanentment totes les dades de l'aplicació. L'aplicació amb el pache començarà de zero</string>

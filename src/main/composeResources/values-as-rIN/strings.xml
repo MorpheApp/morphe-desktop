@@ -15,6 +15,9 @@
     <string name="close">বন্ধ কৰক</string>
     <string name="trust">বিশ্বাস</string>
     <string name="delete">মচি পেলাওক</string>
+    <string name="hide">লুকাই থাওক</string>
+    <string name="hidden">লুকাই থকা</string>
+    <string name="unhide">লুকাই থকাৰ পৰা উলিয়াওক</string>
     <string name="disabled_while_patching">পেচিং কৰাৰ সময়ত নিষ্ক্ৰিয়</string>
     <string name="drop_apk_here">APK(স) ইয়াত পেলাওক</string>
     <string name="release_to_drop">পেলাবলৈ এৰি দিয়ক</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s আনইনষ্টল কৰিব নেকি?</string>
     <string name="home_dialog_uninstall_message">ইয়াৰ দ্বাৰা সংযুক্ত ডিভাইচৰ পৰা %1$s আঁতৰ হ'ব। ডিস্কত থকা পেচ কৰা APK আৰু আপোনাৰ ইতিহাস সংৰক্ষিত থাকিব, যদিহে আপুনি তলত অন্য বিকল্প বাচনি নকৰে</string>
     <string name="home_dialog_uninstall_also_forget">আপোনাৰ এপসমূহৰ পৰাও আঁতৰ কৰক</string>
+    <string name="home_dialog_hide_title">%1$s লুকাই থাওক নেকি?</string>
+    <string name="home_dialog_hide_message">%1$s এপৰ তালিকাৰ পৰা লুকাই থাকিব। আপুনি ইয়াক যিকোনো সময়তে Hidden টেবৰৰ পৰা পুনৰুদ্ধাৰ কৰিব পাৰিব বা চাৰ্চৰ জৰিয়তে বিচাৰি উলিয়াব পাৰিব</string>
+    <string name="home_dialog_unhide_all_title">সকলো এপ লুকাই থকাৰ পৰা উলিয়াব নেকি?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">উৎসসমূহ পৰিচালনা কৰক</string>
     <string name="home_header_multi_source_hint">সক্ৰিয় কৰা প্ৰতিটো উৎসৰ পৰা পেচসমূহ একত্ৰিত কৰা হয়। ওপৰৰ উৎস বুটামৰ পৰা পৰিচালনা কৰক</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">সকলো</string>
     <string name="home_filter_updates">আপডেটসমূহ</string>
     <string name="home_filter_on_device">ডিভাইচত</string>
+    <string name="home_filter_hidden">লুকাই থকা</string>
+    <string name="home_all_apps_hidden_title">সকলো এপ লুকাই আছে</string>
+    <string name="home_all_apps_hidden_subtitle">আপুনি ক্যাটালগৰ প্ৰতিটো এপেই লুকাই থৈছে</string>
+    <string name="home_no_hidden_apps">কোনো লুকাই থকা এপ নাই</string>
     <string name="home_group_by_source">উত্স অনুসৰি</string>
     <string name="home_group_other">অন্যান্য</string>
     <string name="home_card_recommended_version">সুপাৰিশ কৰা · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">আপডেট</string>
     <string name="home_action_repatch">পুনৰ পেচ কৰক</string>
     <string name="home_action_uninstalling">আন-ইনষ্টল কৰা হৈছে…</string>
+    <string name="home_action_hide_app">এপ লুকাই থাওক</string>
+    <string name="home_action_unhide_app">এপ লুকাই থকাৰ পৰা উলিয়াওক</string>
+    <string name="home_action_unhide_all">সকলো উলিয়াওক</string>
     <string name="home_detail_source_apk_label">উৎস APK</string>
     <string name="home_detail_patch_bundle_label">পেচ বান্ডেল</string>
     <string name="home_detail_no_sources_enabled">কোনো উৎস সক্ৰিয় কৰা হোৱা নাই</string>
@@ -684,6 +697,20 @@
     <string name="sources_page_summary">%2$d ৰ ভিতৰত %1$d সক্ৰিয়, %4$d টা এপৰ ভিতৰত %3$d টা প্যাচ</string>
     <string name="sources_page_priority_hint">প্ৰাধান্য নিৰ্ধাৰণ কৰিবলৈ উৎসসমূহ টানি লওক। যেতিয়া দুটা উৎসৰ একেটা প্যাচ থাকে, তেতিয়া কম নম্বৰৰ উৎসৰ প্ৰাধান্য থাকে</string>
     <string name="sources_page_reloading">উৎসসমূহ পুনৰ লোড কৰি থকা হৈছে…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">মেনেজাৰৰ পৰা আমদানি কৰক</string>
+    <string name="sources_import_step_export">Morphe মেনেজাৰত, Settings → Backup → Morphe settings খোলক আৰু Export ট্যাপ কৰক</string>
+    <string name="sources_import_step_save">Sources বাছনি কৰি ৰাখক আৰু ফাইলটো সংৰক্ষণ কৰক</string>
+    <string name="sources_import_step_choose">ফাইলটো এই কম্পিউটাৰলৈ লৈ যাওক আৰু তলত ইয়াক বাছনি কৰক</string>
+    <string name="sources_import_local_note">স্থানীয় .mpp ফাইলবোৰ আমদানি কৰা নহয়। Add source ৰ সহায়ত সেইবোৰ পুনৰ যোগ কৰক</string>
+    <string name="sources_import_choose_file">ফাইল বাছনি কৰক</string>
+    <string name="sources_import_error_invalid">এইটো Morphe মেনেজাৰৰ পৰা এক্সপৰ্ট কৰা ছেটিংস ফাইল নহয়</string>
+    <string name="sources_import_error_empty">এই ফাইলটোত ইমপোর্ট কৰিবলৈ কোনো উৎস নাই। যেতিয়া আপুনি ইয়াক মেনেজাৰৰ পৰা এক্সপোর্ট কৰিব, তেতিয়া Sources বাছন কৰক</string>
+    <string name="sources_import_added_and_skipped">%1$d যোগ কৰা হৈছে, %2$d বাদ দিয়া হৈছে</string>
+    <string name="sources_export">মেনেজাৰৰ বাবে এক্সপোর্ট কৰক</string>
+    <string name="sources_export_local_note">স্থানীয় .mpp ফাইলসমূহ অন্তৰ্ভুক্ত কৰা হোৱা নাই</string>
+    <string name="sources_export_success">উৎসসমূহ এক্সপোর্ট কৰা হৈছে। মেনেজাৰত, Merge with existing ৰ সৈতে ফাইলটো ইমপোর্ট কৰক</string>
+    <string name="sources_export_failed">উৎসসমূহ এক্সপোর্ট কৰিব পৰা নগ'ল</string>
     <string name="source_card_version">সংস্কৰণ</string>
     <string name="source_card_refresh_tooltip">পুনৰ পৰীক্ষা কৰক</string>
     <string name="source_card_refresh_description">%1$s পুনৰ পৰীক্ষা কৰক</string>
@@ -956,7 +983,7 @@
     <string name="settings_after_install_subtitle">এটা সংযোগিত ডিভাইচৰ প্ৰয়োজন</string>
     <string name="settings_signing_subtitle">পেচ কৰা APKসমূহ স্বাক্ষৰ কৰিবলৈ ব্যৱহৃত কিষ্টষ্টৰ</string>
     <string name="settings_signing_keystore_title">কিষ্টষ্টৰ</string>
-    <string name="settings_signing_same_key_note">Android-এ কেৱল একেটা চাবিৰে স্বাক্ষৰ কৰা এপটো আপডেট কৰে। যদি সংস্থাপন কৰা এপটোৱে বেলেগ চাবি ব্যৱহাৰ কৰে, তেন্তে ইয়াত সেই কিষ্টষ্টৰটো বাছনি কৰক</string>
+    <string name="settings_signing_same_key_note">Android-এ একেটা একেৰেই কী-ৰ দ্বাৰা স্বাক্ষৰিত এপ্লিকেচনহে আপডেট কৰে। যদি সংস্থাপিত এপ্লিকেচনটোৱে অন্য কী ব্যৱহাৰ কৰে, তেন্তে ইয়াত সেই কিষ্টষ্টোৰটো বাছনি কৰক। Morphe Manager-এ ইয়াৰ কী Settings $&#13;ightarrow$ Backup $&#13;ightarrow$ Signing key-ত এক্সপোর্ট কৰে</string>
     <string name="settings_strip_libs_subtitle">পেচ কৰা APK-ত কেৱল বাছনি কৰা আৰ্কিটেকচাৰসমূহ ৰখা হয়</string>
     <string name="settings_developer_subtitle">পেচ ডেভেলপাৰসকলৰ বাবে</string>
     <string name="settings_about_up_to_date">আপ-টু-ডেট</string>
@@ -1432,7 +1459,7 @@
     <string name="handoff_unmount">আনমাউণ্ট কৰক</string>
     <string name="handoff_another_phone">আন এটা ডিভাইচ</string>
     <string name="handoff_fail_other_key_title">%2$s ত থকা %1$s এ এক পৃথক কী ব্যৱহাৰ কৰে</string>
-    <string name="handoff_fail_other_key_desc">ইনষ্টল কৰা এপটো এটা পৃথক কীৰে ছাইন কৰা হৈছে। ইয়াক সলনি কৰক, অথবা একেই কিষ্টষ্টোৰেৰে ছাইন কৰক</string>
+    <string name="handoff_fail_other_key_desc">সংস্থাপিত এপ্লিকেচনটো এটা ভিন্ন কী ৰ দ্বাৰা স্বাক্ষৰিত হৈছে। ইয়াক প্রতিস্থাপন কৰক, অথবা একেই কিষ্টষ্টোৰৰ সৈতে স্বাক্ষৰ কৰক। যদি Morphe Manager-এ ইয়াক পেচ কৰিছে, তেন্তে Settings $\rightarrow$ Backup $\rightarrow$ Signing key-ত কী টো এক্সপোর্ট কৰক, ইয়াত স্বাক্ষৰৰ ছেটিংছত ইয়াক বাছনি কৰক আৰু পুনৰ পেচ কৰক</string>
     <string name="handoff_fail_version_title">ষ্টক %1$s সংস্কৰণৰ অমিল</string>
     <string name="handoff_fail_version_desc">ৰুট মাউণ্টৰ বাবে এই APK ৰ দৰেই সংস্কৰণৰ প্ৰয়োজন। প্ৰথমে গুগল প্লেৰ পৰা ষ্টক এপটো আপডেট কৰক</string>
     <string name="handoff_fail_no_stock_title">ষ্টক %1$s স্থাপন কৰা হোৱা নাই</string>
@@ -1446,7 +1473,7 @@
     <string name="handoff_copy_error">কপি কৰাত ত্ৰুটি হৈছে</string>
     <string name="handoff_signing_settings">চাইনৰ ছেটিংছ</string>
     <string name="handoff_other_key_title">%1$s ত %2$s এ এক ভিন্ন কী ব্যৱহাৰ কৰিছে</string>
-    <string name="handoff_other_key_desc">Android-এ অন্য key-ৰ দ্বাৰা signed কৰা এটা app update কৰিব নোৱাৰি। বিদ্যমান appটো প্ৰতিস্থাপন কৰক, অথবা একে keystore-ৰ দ্বাৰা sign কৰক</string>
+    <string name="handoff_other_key_desc">Android-এ এটা ভিন্ন কী ৰ দ্বাৰা স্বাক্ষৰিত এপ আপডেট কৰিব নোৱাৰে। বিদ্যমান এপটো প্রতিস্থাপন কৰক, অথবা একেই কিষ্টষ্টোৰৰ সৈতে স্বাক্ষৰ কৰক। যদি Morphe Manager-এ ইয়াক পেচ কৰিছে, তেন্তে Settings $&#13;ightarrow$ Backup $&#13;ightarrow$ Signing key-ত কী টো এক্সপোর্ট কৰক, ইয়াত স্বাক্ষৰৰ ছেটিংছত ইয়াক বাছনি কৰক আৰু পুনৰ পেচ কৰক</string>
     <string name="handoff_replace_and_install">প্ৰতিস্থাপন আৰু সংস্থাপন কৰক</string>
     <string name="handoff_wipe_title">প্ৰথমে %2$s পৰা %1$s আন-ইনষ্টল কৰক</string>
     <string name="handoff_wipe_desc">আন-ইনষ্টল কৰিলে সকলো app ডাটা স্থায়ীভাৱে মচি পেলাব। patched appটো নতুনকৈ আৰম্ভ হ'ব</string>

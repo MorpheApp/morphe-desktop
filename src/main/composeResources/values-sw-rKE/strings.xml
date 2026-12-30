@@ -15,6 +15,9 @@
     <string name="close">Funga</string>
     <string name="trust">Imani</string>
     <string name="delete">Futa</string>
+    <string name="hide">Ficha</string>
+    <string name="hidden">Imefichwa</string>
+    <string name="unhide">Onyesha</string>
     <string name="disabled_while_patching">Imezimwa wakati wa kurekebisha</string>
     <string name="drop_apk_here">Weka APK(s) hapa</string>
     <string name="release_to_drop">Achia ili kuweka</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Ondoa %1$s?</string>
     <string name="home_dialog_uninstall_message">Hii huondoa %1$s kutoka kwenye kifaa kilichounganishwa. APK iliyorekebishwa kwenye diski na historia yako huwekwa isipokuwa ukichagua vingine hapa chini</string>
     <string name="home_dialog_uninstall_also_forget">Pia iondoe kwenye Programu zako</string>
+    <string name="home_dialog_hide_title">Ficha %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s itafichwa kwenye orodha ya programu. Unaweza kuirudisha wakati wowote kutoka kwenye sehemu ya Imefichwa au kuipata kupitia utafutaji</string>
+    <string name="home_dialog_unhide_all_title">Onyesha programu zote?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Simamia vyanzo</string>
     <string name="home_header_multi_source_hint">Patch kutoka kwa kila chanzo kilichowezeshwa vimeunganishwa. Simamia kupitia kitufe cha vyanzo hapo juu</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Zote</string>
     <string name="home_filter_updates">Masasisho</string>
     <string name="home_filter_on_device">Kwenye kifaa</string>
+    <string name="home_filter_hidden">Imefichwa</string>
+    <string name="home_all_apps_hidden_title">Programu zote zimefichwa</string>
+    <string name="home_all_apps_hidden_subtitle">Umeficha kila programu kwenye katalogi</string>
+    <string name="home_no_hidden_apps">Hakuna programu zilizofichwa</string>
     <string name="home_group_by_source">Kwa chanzo</string>
     <string name="home_group_other">Nyingine</string>
     <string name="home_card_recommended_version">Inapendekezwa · %1$s</string>
@@ -287,6 +297,9 @@
     <string name="home_action_update">Sasisha</string>
     <string name="home_action_repatch">Rerekebisha</string>
     <string name="home_action_uninstalling">Inafuta…</string>
+    <string name="home_action_hide_app">Ficha programu</string>
+    <string name="home_action_unhide_app">Onyesha programu</string>
+    <string name="home_action_unhide_all">Onyesha zote</string>
     <string name="home_detail_source_apk_label">APK ya Chanzo</string>
     <string name="home_detail_patch_bundle_label">Kifurushi cha patch</string>
     <string name="home_detail_no_sources_enabled">Hakuna vyanzo vilivyo wezeshwa</string>
@@ -685,6 +698,20 @@
     <string name="sources_page_summary">%1$d kati ya %2$d vimeunganishwa, %3$d viraka katika programu %4$d</string>
     <string name="sources_page_priority_hint">Buruta vyanzo ili kuweka kipaumbele. Namba ndogo hupata kipaumbele wakati vyanzo viwili vinapojumuisha kiraka kilekile</string>
     <string name="sources_page_reloading">Inapakia upya vyanzo…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Import kutoka kwa Meneja</string>
+    <string name="sources_import_step_export">Kwenye Morphe Manager, fungua Mipangilio → Backup → Mipangilio ya Morphe na uguse Export</string>
+    <string name="sources_import_step_save">Wacha Sources iwe imechaguliwa na uhifadhi faili</string>
+    <string name="sources_import_step_choose">Hamisha faili kwenye kompyuta hii na uichague hapa chini</string>
+    <string name="sources_import_local_note">Faili za .mpp za ndani hazinaimporti. Ziongeze tena kwa kutumia Ongeza chanzo</string>
+    <string name="sources_import_choose_file">Chagua faili</string>
+    <string name="sources_import_error_invalid">Hii si faili ya mipangilio iliyoexportiwa kutoka kwa Morphe Manager</string>
+    <string name="sources_import_error_empty">Faili hii haina vyanzo vya kuimporti. Chagua Sources unapoi-export kutoka kwa Meneja</string>
+    <string name="sources_import_added_and_skipped">%1$d vimeongezwa, %2$d vimerukwa</string>
+    <string name="sources_export">Exporti kwa ajili ya Meneja</string>
+    <string name="sources_export_local_note">Faili za ndani za .mpp hazijajumuishwa</string>
+    <string name="sources_export_success">Vyanzo vimeexportiwa. Katika Meneja, import faili kwa kutumia Unganisha na vilivyopo</string>
+    <string name="sources_export_failed">Hakuwezekana kuexporti vyanzo</string>
     <string name="source_card_version">Toleo</string>
     <string name="source_card_refresh_tooltip">Angalia tena</string>
     <string name="source_card_refresh_description">Angalia %1$s tena</string>
@@ -957,7 +984,7 @@
     <string name="settings_after_install_subtitle">Inahitaji kifaa kilichounganishwa</string>
     <string name="settings_signing_subtitle">Keystore inayotumika kusaini APK zilizorekebishwa</string>
     <string name="settings_signing_keystore_title">Hifadhi ya funguo</string>
-    <string name="settings_signing_same_key_note">Android husasisha programu iliyosainiwa na ufunguo sawa pekee. Ikiwa programu iliyosakinishwa inatumia ufunguo tofauti, chagua keystore hiyo hapa</string>
+    <string name="settings_signing_same_key_note">Android husasisha tu programu iliyotiwa saini kwa ufunguo uleule. Ikiwa programu iliyosakinishwa inatumia ufunguo tofauti, chagua keystore hiyo hapa. Morphe Manager husafirisha ufunguo wake katika Mipangilio → Nakala ya akiba → Ufunguo wa saini</string>
     <string name="settings_strip_libs_subtitle">Ni usanifu ulioteuliwa pekee ndio unabaki katika APK iliyorekebishwa</string>
     <string name="settings_developer_subtitle">Kwa watengeneza marekebisho</string>
     <string name="settings_about_up_to_date">Imesasishwa</string>
@@ -1434,7 +1461,7 @@
     <string name="handoff_unmount">Ondoa mount</string>
     <string name="handoff_another_phone">Kifaa kingine</string>
     <string name="handoff_fail_other_key_title">%1$s kwenye %2$s inatumia ufunguo tofauti</string>
-    <string name="handoff_fail_other_key_desc">Programu iliyosakinishwa imesainiwa kwa ufunguo tofauti. Badilisha, au saini kwa keystore sawa</string>
+    <string name="handoff_fail_other_key_desc">Programu iliyosakinishwa imetiwa saini kwa ufunguo tofauti. Badilisha, au tiwa saini kwa keystore ileile. Ikiwa Morphe Manager iliirekebisha, safirisha ufunguo huko katika Mipangilio → Nakala ya akiba → Ufunguo wa saini, uchague katika mipangilio ya saini hapa na urekebishe tena</string>
     <string name="handoff_fail_version_title">Tofauti ya toleo la awali la %1$s</string>
     <string name="handoff_fail_version_desc">Root mount inahitaji toleo sawa na APK hii. Sasisha programu ya awali kutoka Google Play kwanza</string>
     <string name="handoff_fail_no_stock_title">Stock %1$s haijasakinishwa</string>
@@ -1448,7 +1475,7 @@
     <string name="handoff_copy_error">Hitilafu ya nakala</string>
     <string name="handoff_signing_settings">Mipangilio ya kusaini</string>
     <string name="handoff_other_key_title">%2$s kwenye %1$s inatumia ufunguo tofauti</string>
-    <string name="handoff_other_key_desc">Android haiwezi kusasisha programu iliyotiwa saini kwa ufunguo tofauti. Badilisha programu iliyopo, au tiwa saini kwa keystore sawa</string>
+    <string name="handoff_other_key_desc">Android haiwezi kusasisha programu iliyotiwa saini kwa ufunguo tofauti. Badilisha programu iliyopo, au tiwa saini kwa keystore ileile. Ikiwa Morphe Manager iliirekebisha, safirisha ufunguo huko katika Mipangilio → Nakala ya akiba → Ufunguo wa saini, uchague katika mipangilio ya saini hapa na urekebishe tena</string>
     <string name="handoff_replace_and_install">Badilisha na sasisha</string>
     <string name="handoff_wipe_title">Ondoa %1$s kutoka kwa %2$s kwanza</string>
     <string name="handoff_wipe_desc">Kuondoa hufuta kabisa data zote za programu. Programu iliyorekebishwa itaanza upya</string>

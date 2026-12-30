@@ -15,6 +15,9 @@
     <string name="close">Kapat</string>
     <string name="trust">Güven</string>
     <string name="delete">Sil</string>
+    <string name="hide">Gizle</string>
+    <string name="hidden">Gizlendi</string>
+    <string name="unhide">Gizliliği kaldır</string>
     <string name="disabled_while_patching">Yama uygulanırken devre dışı</string>
     <string name="drop_apk_here">APK(lar)ı buraya bırakın</string>
     <string name="release_to_drop">Dosyayı bırakın</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s kaldırılsın mı?</string>
     <string name="home_dialog_uninstall_message">Bu işlem %1$s ögesini bağlı cihazdan kaldırır. Aşağıda aksini seçmediğiniz sürece diskteki yamalanmış APK ve geçmişiniz saklanır.</string>
     <string name="home_dialog_uninstall_also_forget">Ayrıca Uygulamalarım'dan kaldır</string>
+    <string name="home_dialog_hide_title">%1$s gizlensin mi?</string>
+    <string name="home_dialog_hide_message">%1$s uygulama listesinden gizlenecek. İstediğiniz zaman Gizli sekmesinden geri getirebilir veya arama yoluyla bulabilirsiniz</string>
+    <string name="home_dialog_unhide_all_title">Tüm uygulamaların gizliliği kaldırılsın mı?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Kaynakları yönet</string>
     <string name="home_header_multi_source_hint">Etkin her kaynaktan gelen yamalar birleştirilir. Yukarıdaki kaynaklar düğmesinden yönetin</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Tümü</string>
     <string name="home_filter_updates">Güncellemeler</string>
     <string name="home_filter_on_device">Cihazda</string>
+    <string name="home_filter_hidden">Gizlendi</string>
+    <string name="home_all_apps_hidden_title">Tüm uygulamalar gizli</string>
+    <string name="home_all_apps_hidden_subtitle">Katalogdaki tüm uygulamaları gizlediniz</string>
+    <string name="home_no_hidden_apps">Gizli uygulama yok</string>
     <string name="home_group_by_source">Kaynağa göre</string>
     <string name="home_group_other">Diğer</string>
     <string name="home_card_recommended_version">Önerilen · %1$s</string>
@@ -290,6 +300,9 @@
     <string name="home_action_update">Güncelle</string>
     <string name="home_action_repatch">Yeniden yamala</string>
     <string name="home_action_uninstalling">Kaldırılıyor…</string>
+    <string name="home_action_hide_app">Uygulamayı gizle</string>
+    <string name="home_action_unhide_app">Uygulamanın gizliliğini kaldır</string>
+    <string name="home_action_unhide_all">Tümünün gizliliğini kaldır</string>
     <string name="home_detail_source_apk_label">Kaynak APK</string>
     <string name="home_detail_patch_bundle_label">Yama paketi</string>
     <string name="home_detail_no_sources_enabled">Etkin kaynak yok</string>
@@ -688,6 +701,20 @@
     <string name="sources_page_summary">%2$d kaynaktan %1$d tanesi etkin, %4$d uygulama genelinde %3$d yama</string>
     <string name="sources_page_priority_hint">Öncelik belirlemek için kaynakları sürükleyin. İki kaynak aynı yamayı içerdiğinde düşük numaralar öncelik kazanır</string>
     <string name="sources_page_reloading">Kaynaklar yeniden yükleniyor…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Manager'dan içe aktar</string>
+    <string name="sources_import_step_export">Morphe Manager'da Ayarlar → Yedekleme → Morphe ayarları kısmını açın ve Dışa Aktar'a dokunun</string>
+    <string name="sources_import_step_save">Kaynaklar'ın seçili olduğundan emin olun ve dosyayı kaydedin</string>
+    <string name="sources_import_step_choose">Dosyayı bu bilgisayara taşıyın ve aşağıdan seçin</string>
+    <string name="sources_import_local_note">Yerel .mpp dosyaları içe aktarılmaz. Bunları Kaynak ekle ile tekrar ekleyin</string>
+    <string name="sources_import_choose_file">Dosya seç</string>
+    <string name="sources_import_error_invalid">Bu, Morphe Manager'dan dışa aktarılmış bir ayarlar dosyası değil</string>
+    <string name="sources_import_error_empty">Bu dosyada içe aktarılacak kaynak yok. Manager'dan dışa aktarırken Kaynaklar'ı seçin</string>
+    <string name="sources_import_added_and_skipped">%1$d eklendi, %2$d atlandı</string>
+    <string name="sources_export">Manager için dışa aktar</string>
+    <string name="sources_export_local_note">Yerel .mpp dosyaları dahil edilmedi</string>
+    <string name="sources_export_success">Kaynaklar dışa aktarıldı. Manager'da dosyayı Mevcut olanla birleştir seçeneğiyle içe aktarın</string>
+    <string name="sources_export_failed">Kaynaklar dışa aktarılamadı</string>
     <string name="source_card_version">Sürüm</string>
     <string name="source_card_refresh_tooltip">Tekrar kontrol et</string>
     <string name="source_card_refresh_description">%1$s'yi tekrar kontrol et</string>
@@ -960,7 +987,7 @@
     <string name="settings_after_install_subtitle">Bağlı bir cihaz gerekir</string>
     <string name="settings_signing_subtitle">Yamalanmış APK'ları imzalamak için kullanılan anahtar deposu</string>
     <string name="settings_signing_keystore_title">Anahtar deposu</string>
-    <string name="settings_signing_same_key_note">Android yalnızca aynı anahtarla imzalanmış bir uygulamayı günceller. Yüklü uygulama farklı bir anahtar kullanıyorsa, ilgili anahtar deposunu buradan seçin</string>
+    <string name="settings_signing_same_key_note">Android, bir uygulamayı yalnızca aynı anahtarla imzalanmışsa günceller. Yüklü uygulama farklı bir anahtar kullanıyorsa, buradaki anahtar deposunu seçin. Morphe Manager, anahtarını Ayarlar → Yedekleme → İmzalama anahtarı kısmından dışa aktarır</string>
     <string name="settings_strip_libs_subtitle">Yamalanmış APK'da yalnızca seçilen mimariler tutulur</string>
     <string name="settings_developer_subtitle">Yama geliştiricileri için</string>
     <string name="settings_about_up_to_date">Güncel</string>
@@ -1436,7 +1463,7 @@
     <string name="handoff_unmount">Bağlamayı kaldır</string>
     <string name="handoff_another_phone">Başka bir cihaz</string>
     <string name="handoff_fail_other_key_title">%2$s üzerindeki %1$s farklı bir anahtar kullanıyor</string>
-    <string name="handoff_fail_other_key_desc">Yüklü uygulama farklı bir anahtar ile imzalanmış. Uygulamayı değiştirin veya aynı anahtar deposuyla imzalayın</string>
+    <string name="handoff_fail_other_key_desc">Yüklü uygulama farklı bir anahtarla imzalanmış. Uygulamayı değiştirin veya aynı anahtar deposuyla imzalayın. Eğer Morphe Manager bunu yamaladıysa, anahtarı Ayarlar → Yedekleme → İmzalama anahtarı kısmından dışa aktarın, buradaki imzalama ayarlarından seçin ve tekrar yamalayın</string>
     <string name="handoff_fail_version_title">Stok %1$s sürüm uyuşmazlığı</string>
     <string name="handoff_fail_version_desc">Root mount, bu APK ile aynı sürümü gerektirir. Önce stok uygulamayı Google Play'den güncelleyin</string>
     <string name="handoff_fail_no_stock_title">Stok %1$s yüklü değil</string>
@@ -1450,7 +1477,7 @@
     <string name="handoff_copy_error">Kopyalama hatası</string>
     <string name="handoff_signing_settings">İmzalama ayarları</string>
     <string name="handoff_other_key_title">%1$s üzerindeki %2$s farklı bir anahtar kullanıyor</string>
-    <string name="handoff_other_key_desc">Android, farklı bir anahtarla imzalanmış bir uygulamayı güncelleyemez. Mevcut uygulamayı değiştirin veya aynı anahtar deposuyla imzalayın</string>
+    <string name="handoff_other_key_desc">Android, farklı bir anahtarla imzalanmış bir uygulamayı güncelleyemez. Mevcut uygulamayı değiştirin veya aynı anahtar deposuyla imzalayın. Eğer Morphe Manager bunu yamaladıysa, anahtarı Ayarlar → Yedekleme → İmzalama anahtarı kısmından dışa aktarın, buradaki imzalama ayarlarından seçin ve tekrar yamalayın</string>
     <string name="handoff_replace_and_install">Değiştir ve yükle</string>
     <string name="handoff_wipe_title">Önce %1$s uygulamasını %2$s üzerinden kaldırın</string>
     <string name="handoff_wipe_desc">Kaldırma işlemi tüm uygulama verilerini kalıcı olarak siler. Yamalanmış uygulama sıfırdan başlayacaktır</string>

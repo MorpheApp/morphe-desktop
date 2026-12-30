@@ -15,6 +15,9 @@
     <string name="close">Bezárás</string>
     <string name="trust">Bízás</string>
     <string name="delete">Törlés</string>
+    <string name="hide">Elrejtés</string>
+    <string name="hidden">Elrejtve</string>
+    <string name="unhide">Mutass</string>
     <string name="disabled_while_patching">Letiltva javítás közben</string>
     <string name="drop_apk_here">Húzd ide az APK-kat</string>
     <string name="release_to_drop">Engedd el az elhelyezéshez</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Eltávolítod a %1$s alkalmazást?</string>
     <string name="home_dialog_uninstall_message">Ez eltávolítja a %1$s alkalmazást a csatlakoztatott eszközről. A lemezen lévő javított APK és az előzmények megmaradnak, hacsak másképp nem döntesz lentebb</string>
     <string name="home_dialog_uninstall_also_forget">Eltávolítás a Saját alkalmazások közül is</string>
+    <string name="home_dialog_hide_title">%1$s elrejtése?</string>
+    <string name="home_dialog_hide_message">A %1$s el lesz rejtve az alkalmazáslistában. Bármikor visszaállíthatod a Rejtett fülről, vagy megtalálhatod a keresés segítségével</string>
+    <string name="home_dialog_unhide_all_title">Összes alkalmazás megjelenítése?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Források kezelése</string>
     <string name="home_header_multi_source_hint">Az összes engedélyezett forrás javításai egyesítve jelennek meg. Kezelheted őket a fenti források gombbal</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Összes</string>
     <string name="home_filter_updates">Frissítések</string>
     <string name="home_filter_on_device">Eszközön</string>
+    <string name="home_filter_hidden">Elrejtve</string>
+    <string name="home_all_apps_hidden_title">Minden alkalmazás elrejtve</string>
+    <string name="home_all_apps_hidden_subtitle">Elrejtetted a katalógus összes alkalmazását</string>
+    <string name="home_no_hidden_apps">Nincs rejtett alkalmazás</string>
     <string name="home_group_by_source">Forrás szerint</string>
     <string name="home_group_other">Egyéb</string>
     <string name="home_card_recommended_version">Ajánlott · %1$s</string>
@@ -298,6 +308,9 @@
     <string name="home_action_update">Frissítés</string>
     <string name="home_action_repatch">Újrajavítás</string>
     <string name="home_action_uninstalling">Eltávolítás…</string>
+    <string name="home_action_hide_app">Alkalmazás elrejtése</string>
+    <string name="home_action_unhide_app">Alkalmazás megjelenítése</string>
+    <string name="home_action_unhide_all">Összes megjelenítése</string>
     <string name="home_detail_source_apk_label">Forrás APK</string>
     <string name="home_detail_patch_bundle_label">Javítócsomag</string>
     <string name="home_detail_no_sources_enabled">Nincs engedélyezett forrás</string>
@@ -694,6 +707,20 @@
     <string name="sources_page_summary">%1$d a %2$d-ból engedélyezve, %3$d módosítás %4$d alkalmazásban</string>
     <string name="sources_page_priority_hint">Húzza a forrásokat a prioritás beállításához. A kisebb számok prioritást élveznek, ha két forrás ugyanazt a módosítást tartalmazza</string>
     <string name="sources_page_reloading">Források újratöltése…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Importálás a Managerből</string>
+    <string name="sources_import_step_export">A Morphe Managerben nyissa meg a Beállítások → Biztosmentesítés → Morphe beállítások menüt, majd koppintson az Exportáláson</string>
+    <string name="sources_import_step_save">Hagyja bejelölve a Források opciót, majd mentse a fájlt</string>
+    <string name="sources_import_step_choose">Másolja a fájlt erre a számítógépre, majd válassza ki alul</string>
+    <string name="sources_import_local_note">A helyi .mpp fájlok nem importálódnak. Adja hozzá őket újra a Forrás hozzáadása opcióval</string>
+    <string name="sources_import_choose_file">Fájl választása</string>
+    <string name="sources_import_error_invalid">Ez nem egy a Morphe Managerből exportált beállítási fájl</string>
+    <string name="sources_import_error_empty">Ez a fájl nem tartalmaz importálható forrásokat. A Managerből való exportáláskor jelölje be a Források opciót</string>
+    <string name="sources_import_added_and_skipped">%1$d hozzáadva, %2$d kihagyva</string>
+    <string name="sources_export">Exportálás Managerhez</string>
+    <string name="sources_export_local_note">A helyi .mpp fájlok nem szerepelnek</string>
+    <string name="sources_export_success">Források exportálva. A Managerben importálja a fájlt a "Összevonás meglévőkkel" opcióval</string>
+    <string name="sources_export_failed">Nem sikerült exportálni a forrásokat</string>
     <string name="source_card_version">Verzió</string>
     <string name="source_card_refresh_tooltip">Ellenőrizze újra</string>
     <string name="source_card_refresh_description">Ellenőrizze újra %1$s elemet</string>
@@ -895,6 +922,7 @@
     <string name="settings_file_name_token_time">Patch ideje</string>
     <string name="settings_signing_subtitle">A módosított APK-k aláírásához használt keystore</string>
     <string name="settings_signing_keystore_title">Kulcskeystore</string>
+    <string name="settings_signing_same_key_note">Az Android csak olyan alkalmazást frissít, amely ugyanazzal a kulccsal van alájegyezve. Ha a telepített alkalmazás egy másik kulcsot használ, válassza ki itt azt a kulcstára. A Morphe Manager Beállítások → Biztonsági mentés → Alájegyzési kulcs menüpontban exportálja a kulcsát</string>
     <string name="settings_about_up_to_date">Naprakész</string>
     <string name="settings_about_update_available">Frissítés elérhető</string>
     <string name="settings_channel_dev">Fejlesztői</string>
@@ -1193,8 +1221,10 @@
     <string name="handoff_done">kész</string>
     <string name="handoff_installed_on">Telepítés dátuma: %1$s</string>
     <string name="handoff_unmount">Leválasztás</string>
+    <string name="handoff_fail_other_key_desc">A telepített alkalmazás egy másik kulccsal van alájegyezve. Cserélje ki, vagy jegyezze alá ugyanazzal a kulcstárral. Ha a Morphe Manager módosította azt, exportálja a kulcsot ott a Beállítások → Biztonsági mentés → Alájegyzési kulcs menüpontban, válassza ki itt az alájegyzési beállításokban, majd módosítsa újra</string>
     <string name="handoff_try_again">Próbálja újra</string>
     <string name="handoff_copy_error">Hiba másolása</string>
+    <string name="handoff_other_key_desc">Az Android nem tud olyan alkalmazást frissíteni, amely egy másik kulccsal van alájegyezve. Cserélje ki a meglévő alkalmazást, vagy jegyezze alá ugyanazzal a kulcstárral. Ha a Morphe Manager módosította azt, exportálja a kulcsot ott a Beállítások → Biztonsági mentés → Alájegyzési kulcs menüpontban, válassza ki itt az alájegyzési beállításokban, majd módosítsa újra</string>
     <string name="handoff_install_anyway">Mindeníg telepítés</string>
     <string name="handoff_temp_cleaned">Idegen fájlok törölve</string>
     <string name="handoff_temp_cleaned_hint">Szabadítva %1$s</string>

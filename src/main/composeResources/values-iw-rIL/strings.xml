@@ -15,6 +15,9 @@
     <string name="close">סגור</string>
     <string name="trust">אמון</string>
     <string name="delete">מחק</string>
+    <string name="hide">הסתר</string>
+    <string name="hidden">מוסתר</string>
+    <string name="unhide">בטל הסתרה</string>
     <string name="disabled_while_patching">מושבת בזמן תיקון</string>
     <string name="drop_apk_here">גרור APK(ים) לכאן</string>
     <string name="release_to_drop">שחרר כדי לזרוק</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">להסיר את ההתקנה של %1$s?</string>
     <string name="home_dialog_uninstall_message">פעולה זו מסירה את %1$s מהמכשיר המחובר. ה-APK המטולא בדיסק וההיסטוריה שלך נשמרים אלא אם תבחר אחרת להלן</string>
     <string name="home_dialog_uninstall_also_forget">הסר גם מהאפליקציות שלך</string>
+    <string name="home_dialog_hide_title">להסתר את %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s יוסתר מרשימת האפליקציות. ניתן לשחזר אותו בכל עת מלשונית "מוסתר" או למצוא אותו באמצעות חיפוש</string>
+    <string name="home_dialog_unhide_all_title">להסיר הסתרה מכל האפליקציות?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">ניהול מקורות</string>
     <string name="home_header_multi_source_hint">הטלאים מכל מקור מופעל מאוחדים. נהל באמצעות כפתור המקורות למעלה</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">הכל</string>
     <string name="home_filter_updates">עדכונים</string>
     <string name="home_filter_on_device">במכשיר</string>
+    <string name="home_filter_hidden">מוסתר</string>
+    <string name="home_all_apps_hidden_title">כל האפליקציות מוסתרות</string>
+    <string name="home_all_apps_hidden_subtitle">הסתרת את כל האפליקציות בקטלוג</string>
+    <string name="home_no_hidden_apps">אין אפליקציות מוסתרות</string>
     <string name="home_group_by_source">לפי מקור</string>
     <string name="home_group_other">אחר</string>
     <string name="home_card_recommended_version">מומלץ · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">עדכן</string>
     <string name="home_action_repatch">צור טלאי מחדש</string>
     <string name="home_action_uninstalling">מסיר התקנה…</string>
+    <string name="home_action_hide_app">הסתר אפליקציה</string>
+    <string name="home_action_unhide_app">בטל הסתרת אפליקציה</string>
+    <string name="home_action_unhide_all">בטל הסתרת הכל</string>
     <string name="home_detail_source_apk_label">APK מקור</string>
     <string name="home_detail_patch_bundle_label">חבילת טלאים</string>
     <string name="home_detail_no_sources_enabled">לא הופעלו מקורות</string>
@@ -680,6 +693,19 @@
     <string name="sources_page_summary">%1$d מתוך %2$d פעילים, %3$d תיקונים ב-%4$d אפליקציות</string>
     <string name="sources_page_priority_hint">גררו מקורות כדי לקבוע עדיפות. מספרים נמוכים יותר מקבלים עדיפות כאשר שני מקורות כוללים את אותו תיקון</string>
     <string name="sources_page_reloading">טוען מחדש מקורות…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">ייבוא מ-Manager</string>
+    <string name="sources_import_step_export">ב-Morphe Manager, פתח הגדרות ← גיבוי ← הגדרות Morphe והקש על ייצוא</string>
+    <string name="sources_import_step_save">השאר את 'מקורות' מסומן ושמור את הקובץ</string>
+    <string name="sources_import_step_choose">העבר את הקובץ למחשב זה ובחר אותו למטה</string>
+    <string name="sources_import_local_note">קבצי .mpp מקומיים אינם מיובאים. הוסף אותם שוב באמצעות 'הוסף מקור'</string>
+    <string name="sources_import_choose_file">בחר קובץ</string>
+    <string name="sources_import_error_invalid">זהו אינו קובץ הגדרות שיוצא מ-Morphe Manager</string>
+    <string name="sources_import_error_empty">בקובץ זה אין מקורות לייבוא. בחר 'מקורות' בעת הייצוא מ-Manager</string>
+    <string name="sources_export">ייצוא עבור Manager</string>
+    <string name="sources_export_local_note">קבצי .mpp מקומיים אינם כלולים</string>
+    <string name="sources_export_success">המקורות יצאו. ב-Manager, ייבא את הקובץ עם "מיזוג עם קיים"</string>
+    <string name="sources_export_failed">לא ניתן היה לייצא את המקורות</string>
     <string name="source_card_version">גרסה</string>
     <string name="source_card_refresh_tooltip">בדוק שוב</string>
     <string name="source_card_refresh_description">בדוק את %1$s שוב</string>
@@ -881,6 +907,7 @@
     <string name="settings_file_name_token_time">זמן תיקון</string>
     <string name="settings_signing_subtitle">Keystore המשמש לחתימה של קובצי APK מעובדים</string>
     <string name="settings_signing_keystore_title">מחסן מפתחות</string>
+    <string name="settings_signing_same_key_note">Android מעדכן רק אפליקציה שחתומה עם אותו מפתח. אם האפליקציה המותקנת משתמשת במפתח שונה, בחר את מאגר המפתחות ההוא כאן. Morphe Manager מייצא את המפתח שלו ב: הגדרות ← גיבוי ← מפתח חתימה</string>
     <string name="settings_about_up_to_date">מעודכן</string>
     <string name="settings_about_update_available">עדכון זמין</string>
     <string name="settings_channel_dev">פיתוח</string>
@@ -1179,8 +1206,10 @@
     <string name="handoff_done">בוצע</string>
     <string name="handoff_installed_on">הותקן ב-%1$s</string>
     <string name="handoff_unmount">ניתוק</string>
+    <string name="handoff_fail_other_key_desc">האפליקציה המותקנת חתומה עם מפתח שונה. החלף אותה, או חתום עם אותו מאגר מפתחות. אם Morphe Manager ביצע לה פאץ', ייצא את המפתח משם ב: הגדרות ← גיבוי ← מפתח חתימה, בחר אותו בהגדרות החתימה כאן ובצע פאץ' שוב</string>
     <string name="handoff_try_again">נסה שוב</string>
     <string name="handoff_copy_error">שגיאת העתקה</string>
+    <string name="handoff_other_key_desc">Android אינו יכול לעדכן אפליקציה שחתומה עם מפתח שונה. החלף את האפליקציה הקיימת, או חתום עם אותו מאגר מפתחות. אם Morphe Manager ביצע לה פאץ', ייצא את המפתח משם ב: הגדרות ← גיבוי ← מפתח חתימה, בחר אותו בהגדרות החתימה כאן ובצע פאץ' שוב</string>
     <string name="handoff_install_anyway">התקן בכל זאת</string>
     <string name="handoff_temp_cleaned">קבצים זמניים נוקו</string>
     <string name="handoff_temp_cleaned_hint">פונה %1$s</string>

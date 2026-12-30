@@ -20,6 +20,10 @@
         <item quantity="one">%1$d эх сурвалж</item>
         <item quantity="other">%1$d эх сурвалж</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d эх сурвалж нэмэгдлээ</item>
+        <item quantity="other">%1$d эх сурвалж нэмэгдлээ</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d сан</item>
         <item quantity="other">%1$d сан</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s коммит</item>
         <item quantity="other">+%1$s коммит</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d нууцлах апп-ыг харуулах</item>
+        <item quantity="other">%1$d нууцлах апп-уудыг харуулах</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d апп нууцлагдсан</item>
+        <item quantity="other">%1$d апп нууцлагдсан</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d апп-ыг ил гаргасан</item>
+        <item quantity="other">%1$d апп-ыг ил гаргасан</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d нууцлах апп апп-ын жагсаалтад буцна</item>
+        <item quantity="other">Бүх %1$d нууцлах апп апп-ын жагсаалтад буцна</item>
     </plurals>
 </resources>

@@ -30,6 +30,12 @@
         <item quantity="many">%1$d источников</item>
         <item quantity="other">%1$d источника</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">Добавлен %1$d источник</item>
+        <item quantity="few">Добавлено %1$d источника</item>
+        <item quantity="many">Добавлено %1$d источников</item>
+        <item quantity="other">Добавлено %1$d источника</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d библиотека</item>
         <item quantity="few">%1$d библиотеки</item>
@@ -223,5 +229,29 @@
         <item quantity="few">+%1$s коммита</item>
         <item quantity="many">+%1$s коммитов</item>
         <item quantity="other">+%1$s коммита</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Показать %1$d скрытое приложение</item>
+        <item quantity="few">Показать %1$d скрытых приложения</item>
+        <item quantity="many">Показать %1$d скрытых приложений</item>
+        <item quantity="other">Показать %1$d скрытых приложений</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d приложение скрыто</item>
+        <item quantity="few">%1$d приложения скрыты</item>
+        <item quantity="many">%1$d приложений скрыто</item>
+        <item quantity="other">%1$d приложений скрыто</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d приложение отображено</item>
+        <item quantity="few">%1$d приложения отображены</item>
+        <item quantity="many">%1$d приложений отображено</item>
+        <item quantity="other">%1$d приложений отображено</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d скрытое приложение вернется в список приложений</item>
+        <item quantity="few">Все %1$d скрытых приложения вернутся в список приложений</item>
+        <item quantity="many">Все %1$d скрытых приложения вернутся в список приложений</item>
+        <item quantity="other">Все %1$d скрытых приложения вернутся в список приложений</item>
     </plurals>
 </resources>

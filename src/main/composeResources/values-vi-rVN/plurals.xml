@@ -15,6 +15,9 @@
     <plurals name="count_sources">
         <item quantity="other">%1$d nguồn</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="other">Đã thêm %1$d nguồn</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="other">%1$d thư viện</item>
     </plurals>
@@ -112,5 +115,17 @@
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
         <item quantity="other">+%1$s commit</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="other">Hiện %1$d ứng dụng đã ẩn</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="other">%1$d ứng dụng đã ẩn</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="other">%1$d ứng dụng đã bỏ ẩn</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="other">Tất cả %1$d ứng dụng đã ẩn sẽ quay trở lại danh sách ứng dụng của bạn</item>
     </plurals>
 </resources>

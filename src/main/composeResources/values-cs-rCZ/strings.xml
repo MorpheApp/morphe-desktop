@@ -15,6 +15,9 @@
     <string name="close">Zavřít</string>
     <string name="trust">Důvěra</string>
     <string name="delete">Smazat</string>
+    <string name="hide">Skrýt</string>
+    <string name="hidden">Skryté</string>
+    <string name="unhide">Zobrazit</string>
     <string name="disabled_while_patching">Zakázáno během záplatování</string>
     <string name="drop_apk_here">Sem přetáhněte APK(s)</string>
     <string name="release_to_drop">Pusťte pro vložení</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Odinstalovat %1$s?</string>
     <string name="home_dialog_uninstall_message">Tím se %1$s odstraní z připojeného zařízení. Záplatovaný APK na disku a vaše historie zůstanou zachovány, pokud níže nezvolíte jinak.</string>
     <string name="home_dialog_uninstall_also_forget">Také odstranit z „Vaše aplikace“</string>
+    <string name="home_dialog_hide_title">Skrýt %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s bude skryto ze seznamu aplikací. Kdykoli jej můžete obnovit v záložce Skryté nebo jej najít pomocí vyhledávání</string>
+    <string name="home_dialog_unhide_all_title">Zobrazit všechny aplikace?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Spravovat zdroje</string>
     <string name="home_header_multi_source_hint">Záplaty ze všech povolených zdrojů jsou sjednoceny. Spravujte je pomocí tlačítka zdrojů výše</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Vše</string>
     <string name="home_filter_updates">Aktualizace</string>
     <string name="home_filter_on_device">Na zařízení</string>
+    <string name="home_filter_hidden">Skryté</string>
+    <string name="home_all_apps_hidden_title">Všechny aplikace jsou skryté</string>
+    <string name="home_all_apps_hidden_subtitle">Skryli jste každou aplikaci v katalogu</string>
+    <string name="home_no_hidden_apps">Žádné skryté aplikace</string>
     <string name="home_group_by_source">Podle zdroje</string>
     <string name="home_group_other">Jiné</string>
     <string name="home_card_recommended_version">Doporučeno · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">Aktualizovat</string>
     <string name="home_action_repatch">Znovu záplatovat</string>
     <string name="home_action_uninstalling">Odinstalovuji…</string>
+    <string name="home_action_hide_app">Skrýt aplikaci</string>
+    <string name="home_action_unhide_app">Zobrazit aplikaci</string>
+    <string name="home_action_unhide_all">Zobrazit vše</string>
     <string name="home_detail_source_apk_label">Zdrojová APK</string>
     <string name="home_detail_patch_bundle_label">Balíček záplat</string>
     <string name="home_detail_no_sources_enabled">Žádné zdroje nejsou aktivovány</string>
@@ -681,6 +694,19 @@
     <string name="sources_page_summary">%1$d z %2$d povoleno, %3$d záplat v %4$d aplikacích</string>
     <string name="sources_page_priority_hint">Přetáhněte zdroje pro nastavení priority. Nižší čísla mají přednost, pokud dva zdroje obsahují stejnou záplatu</string>
     <string name="sources_page_reloading">Zdroje se znovu načítají…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Importovat z aplikace Manager</string>
+    <string name="sources_import_step_export">V aplikaci Morphe Manager otevřete Nastavení → Záloha → Nastavení Morphe a klepněte na Exportovat</string>
+    <string name="sources_import_step_save">Nechte vybrané Zdroje a soubor uložte</string>
+    <string name="sources_import_step_choose">Přesuňte soubor do tohoto počítače a níže jej vyberte</string>
+    <string name="sources_import_local_note">Lokální soubory .mpp nejsou importovány. Přidejte je znovu pomocí funkce Přidat zdroj</string>
+    <string name="sources_import_choose_file">Vybrat soubor</string>
+    <string name="sources_import_error_invalid">Toto není soubor s nastavením exportovaný z aplikace Morphe Manager</string>
+    <string name="sources_import_error_empty">Tento soubor neobsahuje žádné zdroje k importu. Při exportu z aplikace Manager vyberte Zdroje</string>
+    <string name="sources_export">Exportovat pro Manažera</string>
+    <string name="sources_export_local_note">Lokální soubory .mpp nejsou zahrnuty</string>
+    <string name="sources_export_success">Zdroje byly exportovány. V Manažeru importujte soubor s volbou Sloučit s existujícími</string>
+    <string name="sources_export_failed">Zdroje se nepodařilo exportovat</string>
     <string name="source_card_version">Verze</string>
     <string name="source_card_refresh_tooltip">Zkontrolovat znovu</string>
     <string name="source_card_refresh_description">Zkontrolovat %1$s znovu</string>
@@ -953,7 +979,7 @@
     <string name="settings_after_install_subtitle">Vyžaduje připojené zařízení</string>
     <string name="settings_signing_subtitle">Keystore použitý k podpisu upravených APK</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android aktualizuje aplikaci pouze v případě, že je podepsána stejným klíčem. Pokud nainstalovaná aplikace používá jiný klíč, vyberte zde odpovídající úložiště klíčů</string>
+    <string name="settings_signing_same_key_note">Android aktualizuje pouze aplikaci podepsanou stejným klíčem. Pokud nainstalovaná aplikace používá jiný klíč, vyberte zde odpovídající úložiště klíčů. Morphe Manager exportuje svůj klíč v Nastavení $\rightarrow$ Záloha $\rightarrow$ Podpisový klíč</string>
     <string name="settings_strip_libs_subtitle">V upraveném APK jsou zachovány pouze vybrané architektury</string>
     <string name="settings_developer_subtitle">Pro vývojáře patchů</string>
     <string name="settings_about_up_to_date">Aktuální verze</string>
@@ -1429,7 +1455,7 @@
     <string name="handoff_unmount">Odpojit</string>
     <string name="handoff_another_phone">Jiné zařízení</string>
     <string name="handoff_fail_other_key_title">%1$s na %2$s používá jiný klíč</string>
-    <string name="handoff_fail_other_key_desc">Instalovaná aplikace je podepsána jiným klíčem. Nahraďte ji nebo ji podepište stejným úložištěm klíčů</string>
+    <string name="handoff_fail_other_key_desc">Nainstalovaná aplikace je podepsána jiným klíčem. Nahraďte ji nebo ji podepište stejným úložištěm klíčů. Pokud byla aplikace upravena pomocí Morphe Manager, exportujte tam klíč v Nastavení $\rightarrow$ Záloha $\rightarrow$ Podpisový klíč, vyberte jej zde v nastavení podpisu a aplikaci znovu upravte</string>
     <string name="handoff_fail_version_title">Nesoulad verze původního %1$s</string>
     <string name="handoff_fail_version_desc">Root mount vyžaduje stejnou verzi jako tato APK. Nejprve aktualizujte původní aplikaci z Google Play</string>
     <string name="handoff_fail_no_stock_title">Původní %1$s není instalována</string>
@@ -1443,7 +1469,7 @@
     <string name="handoff_copy_error">Chyba kopírování</string>
     <string name="handoff_signing_settings">Nastavení podepisování</string>
     <string name="handoff_other_key_title">%2$s na %1$s používá jiný klíč</string>
-    <string name="handoff_other_key_desc">Android nemůže aktualizovat aplikaci podepsanou jiným klíčem. Nahraďte stávající aplikaci nebo ji podepište stejným úložištěm klíčů</string>
+    <string name="handoff_other_key_desc">Android nemůže aktualizovat aplikaci podepsanou jiným klíčem. Nahraďte stávající aplikaci nebo ji podepište stejným úložištěm klíčů. Pokud byla aplikace upravena pomocí Morphe Manager, exportujte tam klíč v Nastavení $\rightarrow$ Záloha $\rightarrow$ Podpisový klíč, vyberte jej zde v nastavení podpisu a aplikaci znovu upravte</string>
     <string name="handoff_replace_and_install">Nahradit a nainstalovat</string>
     <string name="handoff_wipe_title">Nejprve odinstalujte %1$s z %2$s</string>
     <string name="handoff_wipe_desc">Odinstalací budou trvale smazána všechna data aplikace. Zaplatovaná aplikace začne s čistým štítem</string>

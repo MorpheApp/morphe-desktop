@@ -21,6 +21,10 @@
         <item quantity="other">
 %1$d fontes</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d fonte engadida</item>
+        <item quantity="other">%1$d fontes engadidas</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d biblioteca</item>
         <item quantity="other">%1$d bibliotecas</item>
@@ -150,5 +154,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s commits</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Mostrar %1$d aplicación oculta</item>
+        <item quantity="other">Mostrar %1$d aplicacións ocultas</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d aplicación oculta</item>
+        <item quantity="other">%1$d aplicacións ocultas</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d aplicación mostrada</item>
+        <item quantity="other">%1$d aplicacións mostradas</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d aplicación oculta volverá á túa lista de aplicacións</item>
+        <item quantity="other">Todas as %1$d aplicacións ocultas volverán á túa lista de aplicacións</item>
     </plurals>
 </resources>

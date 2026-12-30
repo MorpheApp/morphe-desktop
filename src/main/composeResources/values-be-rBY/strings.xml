@@ -15,6 +15,9 @@
     <string name="close">Закрыць</string>
     <string name="trust">Давер</string>
     <string name="delete">Выдаліць</string>
+    <string name="hide">Схаваць</string>
+    <string name="hidden">Схаваныя</string>
+    <string name="unhide">Паказаць</string>
     <string name="disabled_while_patching">Адключана падчас патчавання</string>
     <string name="drop_apk_here">Перацягніце APK(і) сюды</string>
     <string name="release_to_drop">Адпусціце, каб дадаць</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Выдаліць %1$s?</string>
     <string name="home_dialog_uninstall_message">Гэта выдаляе %1$s з падключанай прылады. Патчаны APK на дыску і ваша гісторыя застануцца, калі вы не выбераце іншае ніжэй</string>
     <string name="home_dialog_uninstall_also_forget">Таксама выдаліць з Вашых праграм</string>
+    <string name="home_dialog_hide_title">Схаваць %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s будзе схавана зі спісу праграм. Вы можаце аднавіць яе ў любы час з укладкі "Схаваныя" або знайсці праз пошук</string>
+    <string name="home_dialog_unhide_all_title">Паказаць усе праграмы?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Кіраваць крыніцамі</string>
     <string name="home_header_multi_source_hint">Патчы з усіх уключаных крыніц аб'ядноўваюцца. Кіруйце імі праз кнопку крыніц вышэй</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Усе</string>
     <string name="home_filter_updates">Абнаўленні</string>
     <string name="home_filter_on_device">На прыладзе</string>
+    <string name="home_filter_hidden">Схаваныя</string>
+    <string name="home_all_apps_hidden_title">Усе праграмы схаваны</string>
+    <string name="home_all_apps_hidden_subtitle">Вы схавалі ўсе праграмы ў каталогу</string>
+    <string name="home_no_hidden_apps">Няма схаваных праграм</string>
     <string name="home_group_by_source">Па крыніцы</string>
     <string name="home_group_other">Іншае</string>
     <string name="home_card_recommended_version">Рэкамендавана · %1$s</string>
@@ -287,6 +297,9 @@
     <string name="home_action_update">Абнавіць</string>
     <string name="home_action_repatch">Перапатчыць</string>
     <string name="home_action_uninstalling">Выдаленне…</string>
+    <string name="home_action_hide_app">Схаваць праграму</string>
+    <string name="home_action_unhide_app">Паказаць праграму</string>
+    <string name="home_action_unhide_all">Паказаць усё</string>
     <string name="home_detail_source_apk_label">APK крыніцы</string>
     <string name="home_detail_patch_bundle_label">Пакет патчаў</string>
     <string name="home_detail_no_sources_enabled">Крыніцы не ўключаны</string>
@@ -685,6 +698,20 @@
     <string name="sources_page_summary">%1$d з %2$d уключана, %3$d патчаў у %4$d праграмах</string>
     <string name="sources_page_priority_hint">Перацягвайце крыніцы, каб усталяваць прыярытэт. Меншыя лікі маюць прыярытэт, калі дзве крыніцы ўключаюць адзін і той жа патч</string>
     <string name="sources_page_reloading">Перазагрузка крыніц…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Імпартаваць з Менеджэра</string>
+    <string name="sources_import_step_export">У Morphe Manager адкрыйце Налады $\to$ Рэзервовае капіяванне $\to$ Налады Morphe і націсніце Экспартаваць</string>
+    <string name="sources_import_step_save">Застаўце пункт «Крыніцы» выбраным і захавайце файл</string>
+    <string name="sources_import_step_choose">Перамясціце файл на гэты камп'ютар і выберыце яго ніжэй</string>
+    <string name="sources_import_local_note">Локальныя файлы .mpp не імпартуюцца. Дадайце іх зноў праз «Дадаць крыніцу»</string>
+    <string name="sources_import_choose_file">Выбраць файл</string>
+    <string name="sources_import_error_invalid">Гэта не файл наладаў, экспартаваны з Morphe Manager</string>
+    <string name="sources_import_error_empty">У гэтым файле няма крыніц для імпарту. Выберыце «Крыніцы», калі экспартуеце яго з Менеджэра</string>
+    <string name="sources_import_added_and_skipped">%1$d дададзена, %2$d прапушчана</string>
+    <string name="sources_export">Экспарт для Manager</string>
+    <string name="sources_export_local_note">Локальныя файлы .mpp не ўключаюцца</string>
+    <string name="sources_export_success">Крыніцы экспартаваны. У Manager імпартуйце файл з опцыяй "Зліць з існуючымі"</string>
+    <string name="sources_export_failed">Не ўдалося экспартаваць крыніцы</string>
     <string name="source_card_version">Версія</string>
     <string name="source_card_refresh_tooltip">Праверыць</string>
     <string name="source_card_refresh_description">Праверыць %1$s яшчэ раз</string>
@@ -957,7 +984,7 @@
     <string name="settings_after_install_subtitle">Патрабуецца падключаная прылада</string>
     <string name="settings_signing_subtitle">Сховішча ключоў, якое выкарыстоўваецца для падпісання патчаных APK</string>
     <string name="settings_signing_keystore_title">Сховішча ключоў</string>
-    <string name="settings_signing_same_key_note">Android абнаўляе праграму толькі ў выпадку, калі яна падкампілявана адным і тым жа ключом. Калі ўсталяваная праграма выкарыстоўвае іншы ключ, выберыце адпаведнае сховішча ключоў тут</string>
+    <string name="settings_signing_same_key_note">Android абнаўляе прыкладанне толькі ў выпадку, калі яно падпісана тым жа ключом. Калі ўсталяванае прыкладанне выкарыстоўвае іншы ключ, выберыце адпаведнае сховішча ключоў тут. Morphe Manager экспартуе свой ключ у Налады → Рэзервовае капіяванне → Ключ падпіса</string>
     <string name="settings_strip_libs_subtitle">У патчаным APK застаюцца толькі выбраныя архітэктуры</string>
     <string name="settings_developer_subtitle">Для распрацоўшчыкаў патчаў</string>
     <string name="settings_about_up_to_date">Актуальна</string>
@@ -1437,7 +1464,7 @@
     <string name="handoff_unmount">Размантаваць</string>
     <string name="handoff_another_phone">Іншая прылада</string>
     <string name="handoff_fail_other_key_title">%1$s на %2$s выкарыстоўвае іншы ключ</string>
-    <string name="handoff_fail_other_key_desc">Усталяваная праграма падпісана іншым ключом. Заменіце яе або падпішыце тым жа сховішчам ключаў</string>
+    <string name="handoff_fail_other_key_desc">Усталяванае прыкладанне падпісана іншым ключом. Заменіце яго або падпішыце тым жа сховішчам ключоў. Калі Morphe Manager патчыў яго, экспартуйце ключ там у Наладзі → Рэзервовае капіяванне → Ключ падпіса, выберыце яго ў наладках падпіса тут і патчыце паўторна</string>
     <string name="handoff_fail_version_title">Несупадпаданне версіі стандартнага %1$s</string>
     <string name="handoff_fail_version_desc">Для Root-мантавання патрабуецца тая ж версія, што і ў гэтага APK. Спачатку абнавіце стандартную праграму з Google Play</string>
     <string name="handoff_fail_no_stock_title">Стандартны %1$s не ўсталяваны</string>
@@ -1451,7 +1478,7 @@
     <string name="handoff_copy_error">Памылка капіявання</string>
     <string name="handoff_signing_settings">Налады падпісаў</string>
     <string name="handoff_other_key_title">%2$s на %1$s выкарыстоўвае іншы ключ</string>
-    <string name="handoff_other_key_desc">Android не можа абнавіць праграму, падпісаную іншым ключом. Замяніце існуючую праграму або падпішыце яе тым жа сховішчам ключаў</string>
+    <string name="handoff_other_key_desc">Android не можа абнавіць прыкладанне, падпісанае іншым ключом. Заменіце існуючае прыкладанне або падпішыце тым жа сховішчам ключоў. Калі Morphe Manager патчыў яго, экспартуйце ключ там у Наладзі → Рэзервовае капіяванне → Ключ падпіса, выберыце яго ў наладках падпіса тут і патчыце паўторна</string>
     <string name="handoff_replace_and_install">Замяніць і ўсталяваць</string>
     <string name="handoff_wipe_title">Спачатку выдаліце %1$s з %2$s</string>
     <string name="handoff_wipe_desc">Выдаленне назаўсёды сцірае ўсе даныя праграмы. Патчаная праграма будзе запушчана з нуля</string>

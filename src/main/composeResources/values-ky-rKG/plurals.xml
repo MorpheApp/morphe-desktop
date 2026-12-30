@@ -20,6 +20,10 @@
         <item quantity="one">%1$d булак</item>
         <item quantity="other">%1$d булак</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d булак кошулду</item>
+        <item quantity="other">%1$d булак кошулду</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d китепкана</item>
         <item quantity="other">%1$d китепкана</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s коммит</item>
         <item quantity="other">+%1$s коммиттерлери</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d жашыруулган колдонмону көрсөтүү</item>
+        <item quantity="other">%1$d жашыруулган колдонмолорду көрсөтүү</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d колдонмо жашырылды</item>
+        <item quantity="other">%1$d колдонмо жашырылды</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d колдонмо жашырылбаган абалга келтирилди</item>
+        <item quantity="other">%1$d колдонмо жашырылбаган абалга келтирилди</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d жашыруулган колдонмо колдонмолор тизмесине кайтарылат</item>
+        <item quantity="other">Бардык %1$d жашыруулган колдонмолор колдонмолор тизмесине кайтарылат</item>
     </plurals>
 </resources>

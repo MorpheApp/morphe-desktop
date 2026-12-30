@@ -15,6 +15,9 @@
     <string name="close">Yopish</string>
     <string name="trust">Ishonch</string>
     <string name="delete">O'chirish</string>
+    <string name="hide">Yashirish</string>
+    <string name="hidden">Yashirilgan</string>
+    <string name="unhide">Yashirishni bekor qilish</string>
     <string name="disabled_while_patching">Patch qilinayotganda ishlamaydi</string>
     <string name="drop_apk_here">APK(lar)ni shu yerga tashlang</string>
     <string name="release_to_drop">Tashlash uchun qo'yib yuboring</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s ni o'chirish?</string>
     <string name="home_dialog_uninstall_message">Bu %1$s ni ulangan qurilmadan o'chiradi. Diskdagi patch qilingan APK va tarixingiz, agar quyida boshqachasini tanlamasangiz, saqlanib qoladi</string>
     <string name="home_dialog_uninstall_also_forget">Shuningdek, "Sizning ilovalaringiz" bo'limidan ham olib tashlash</string>
+    <string name="home_dialog_hide_title">%1$s yashirilsinmi?</string>
+    <string name="home_dialog_hide_message">%1$s ilovalar ro'yxatidan yashiriladi. Uni istalgan vaqtda "Yashirin" sahifasidan tiklashingiz yoki qidiruv orqali topishingiz mumkin</string>
+    <string name="home_dialog_unhide_all_title">Barcha ilovalar yashirishni bekor qilish?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Manbalarni boshqarish</string>
     <string name="home_header_multi_source_hint">Har bir yoqilgan manbadan olingan patchlar birlashtirilgan. Yuqoridagi manbalar tugmasi orqali boshqaring</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Hammasi</string>
     <string name="home_filter_updates">Yangilanishlar</string>
     <string name="home_filter_on_device">Qurilmada</string>
+    <string name="home_filter_hidden">Yashirin</string>
+    <string name="home_all_apps_hidden_title">Barcha ilovalar yashirilgan</string>
+    <string name="home_all_apps_hidden_subtitle">Siz katalogdagi barcha ilovalarni yashirgansiz</string>
+    <string name="home_no_hidden_apps">Yashirin ilovalar yoʻq</string>
     <string name="home_group_by_source">Manba bo'yicha</string>
     <string name="home_group_other">Boshqalar</string>
     <string name="home_card_recommended_version">Tavsiya etilgan · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">Yangilash</string>
     <string name="home_action_repatch">Qayta patch qilish</string>
     <string name="home_action_uninstalling">O'chirilmoqda…</string>
+    <string name="home_action_hide_app">Ilovani yashirish</string>
+    <string name="home_action_unhide_app">Ilovani yashirishni bekor qilish</string>
+    <string name="home_action_unhide_all">Hammasini ko'rsatish</string>
     <string name="home_detail_source_apk_label">Manba APK</string>
     <string name="home_detail_patch_bundle_label">Patch paketi</string>
     <string name="home_detail_no_sources_enabled">Hech qanday manbalar yoqilmagan</string>
@@ -684,6 +697,20 @@
     <string name="sources_page_summary">%2$d tadan %1$d tasi yoqilgan, %4$d ta ilovada %3$d ta patch</string>
     <string name="sources_page_priority_hint">Prioritetni belgilash uchun manbalarni suring. Agar ikkita manba bir xil patchga ega bo'lsa, kichik raqamli manba ustunlikka ega bo'ladi</string>
     <string name="sources_page_reloading">Manbalar qayta yuklanmoqda…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Manager­dan import qilish</string>
+    <string name="sources_import_step_export">Morphe Manager­da Sozlamalar → Zaxira nusxa → Morphe sozlamalari bo¶limini oching va Eksport tugmasini bosing</string>
+    <string name="sources_import_step_save">Manbalar bandini belgilangan holda qoldiring va faylni saqlang</string>
+    <string name="sources_import_step_choose">Faylni ushbu kompyuterga ko¶chiring va quyida uni tanlang</string>
+    <string name="sources_import_local_note">Mahalliy .mpp fayllari import qilinmaydi. Ularni Manbani qo¶shish orqali qayta qo¶shing</string>
+    <string name="sources_import_choose_file">Faylni tanlang</string>
+    <string name="sources_import_error_invalid">Bu Morphe Manager­dan eksport qilingan sozlamalar fayli emas</string>
+    <string name="sources_import_error_empty">Ushbu faylda import qilinadigan manbalar yo'q. Uni Managerdan eksport qilayotganda Manbalar bandini tanlang</string>
+    <string name="sources_import_added_and_skipped">%1$d ta qo¶shildi, %2$d ta tashlab ketildi</string>
+    <string name="sources_export">Manager uchun eksport</string>
+    <string name="sources_export_local_note">Mahalliy .mpp fayllari kiritilmagan</string>
+    <string name="sources_export_success">Manbalar eksport qilindi. Managerda faylni "Mavjudlar bilan birlashtirish" yordamida import qiling</string>
+    <string name="sources_export_failed">Manbalarni eksport qilib bo'lmadi</string>
     <string name="source_card_version">Versiya</string>
     <string name="source_card_refresh_tooltip">Qayta tekshirish</string>
     <string name="source_card_refresh_description">%1$s ni qayta tekshirish</string>
@@ -956,7 +983,7 @@
     <string name="settings_after_install_subtitle">Ulangan qurilma kerak</string>
     <string name="settings_signing_subtitle">Patch qilingan APK-larni imzolash uchun foydalaniladigan Keystore</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android faqat bir xil kalit bilan imzolangan ilovani yangilaydi. Agar o'rnatilgan ilova boshqa kalitdan foydalansa, shu yerda o'sha keystoreni tanlang</string>
+    <string name="settings_signing_same_key_note">Android faqat bir xil kalit bilan imzolangan ilovani yangilaydi. Agar o'rnatilgan ilova boshqa kalitdan foydalansa, shu yerdan o'sha kalit omborini tanlang. Morphe Manager o'z kalitini Sozlamalar $\rightarrow$ Zaxira nusxalash $\rightarrow$ Imzo kaliti bo'limida eksport qiladi</string>
     <string name="settings_strip_libs_subtitle">Patch qilingan APKda faqat tanlangan architekturalar saqlanadi</string>
     <string name="settings_developer_subtitle">Patch ishlab chiquvchilari uchun</string>
     <string name="settings_about_up_to_date">Oxirgi versiyasi</string>
@@ -1432,7 +1459,7 @@
     <string name="handoff_unmount">Ulanishni uzish</string>
     <string name="handoff_another_phone">Boshqa qurilma</string>
     <string name="handoff_fail_other_key_title">%2$s dagi %1$s boshqa kalitdan foydalanadi</string>
-    <string name="handoff_fail_other_key_desc">O'rnatilgan ilova boshqa kalit bilan imzolangan. Uni almashtiring yoki bir xil kalitlar ombori bilan imzolang</string>
+    <string name="handoff_fail_other_key_desc">O'rnatilgan ilova boshqa kalit bilan imzolangan. Uni almashtiring yoki bir xil kalit ombori bilan imzolang. Agar Morphe Manager uni patch qilgan bo'lsa, kalitni Sozlamalar $\rightarrow$ Zaxira nusxalash $\rightarrow$ Imzo kaliti bo'limida eksport qiling, bu yerdagi imzo sozlamalaridan uni tanlang va qaytadan patch qiling</string>
     <string name="handoff_fail_version_title">Tizim %1$s versiyasi mos kelmadi</string>
     <string name="handoff_fail_version_desc">Root mount ushbu APK bilan bir xil versiyani talab qiladi. Avval Google Play'dan tizim ilovasini yangilang</string>
     <string name="handoff_fail_no_stock_title">Tizim %1$s o'rnatilmagan</string>
@@ -1446,7 +1473,7 @@
     <string name="handoff_copy_error">Nusxalashda xatolik</string>
     <string name="handoff_signing_settings">Imzolash sozlamalari</string>
     <string name="handoff_other_key_title">%1$s dagi %2$s boshqa kalitdan foydalanadi</string>
-    <string name="handoff_other_key_desc">Android boshqa kalit bilan imzolangan ilovani yangilay olmaydi. Mavjud ilovani almashtiring yoki bir xil keystore bilan imzolang</string>
+    <string name="handoff_other_key_desc">Android boshqa kalit bilan imzolangan ilovani yangilay olmaydi. Mavjud ilovani almashtiring yoki bir xil kalit ombori bilan imzolang. Agar Morphe Manager uni patch qilgan bo'lsa, kalitni Sozlamalar $\rightarrow$ Zaxira nusxalash $\rightarrow$ Imzo kaliti bo'limida eksport qiling, bu yerdagi imzo sozlamalaridan uni tanlang va qaytadan patch qiling</string>
     <string name="handoff_replace_and_install">Almashtirish va o"rnatish</string>
     <string name="handoff_wipe_title">Avval %2$sdan %1$snı o‘chirib tashlang</string>
     <string name="handoff_wipe_desc">O‘chirib tashlash barcha ilova ma’lumotlarini butunlay o‘chiradi. Patch qilingan ilova yangidan ishga tushadi</string>

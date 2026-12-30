@@ -15,6 +15,9 @@
     <string name="close">Sluit</string>
     <string name="trust">Vertroue</string>
     <string name="delete">Vee uit</string>
+    <string name="hide">Steek weg</string>
+    <string name="hidden">Versteek</string>
+    <string name="unhide">Wys weer</string>
     <string name="disabled_while_patching">Uitgeskakel terwyl gepatch word</string>
     <string name="drop_apk_here">Laat APK(s) hier val</string>
     <string name="release_to_drop">Laat los om te laat val</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Deïnstalleer %1$s?</string>
     <string name="home_dialog_uninstall_message">Dit verwyder %1$s van die gekoppelde toestel. Die gepatchte APK op skyf en jou geskiedenis word behou tensy jy hieronder anders kies</string>
     <string name="home_dialog_uninstall_also_forget">Verwyder ook uit jou programme</string>
+    <string name="home_dialog_hide_title">Steek %1$s weg?</string>
+    <string name="home_dialog_hide_message">%1$s sal uit die programlys versteek word. Jy kan dit enige tyd vanaf die Versteek-tab herstel of dit via soektog vind</string>
+    <string name="home_dialog_unhide_all_title">Ontsteek alle programme?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Bestuur bronne</string>
     <string name="home_header_multi_source_hint">Veranderings van elke geaktiveerde bron word saamgevoeg. Bestuur vanaf die bronne-knoppie hierbo</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Alles</string>
     <string name="home_filter_updates">Opdaterings</string>
     <string name="home_filter_on_device">Op toestel</string>
+    <string name="home_filter_hidden">Versteek</string>
+    <string name="home_all_apps_hidden_title">Alle programme is versteek</string>
+    <string name="home_all_apps_hidden_subtitle">Jy het elke program in die katalog versteek</string>
+    <string name="home_no_hidden_apps">Geen versteekte program nie</string>
     <string name="home_group_by_source">By oorsprong</string>
     <string name="home_group_other">Ander</string>
     <string name="home_card_recommended_version">Aanbevole · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">Opdateer</string>
     <string name="home_action_repatch">Herpatch</string>
     <string name="home_action_uninstalling">Deïnstalleer…</string>
+    <string name="home_action_hide_app">Steek program weg</string>
+    <string name="home_action_unhide_app">Ontsteek program</string>
+    <string name="home_action_unhide_all">Wys alles weer</string>
     <string name="home_detail_source_apk_label">Bron-APK</string>
     <string name="home_detail_patch_bundle_label">Patch-bundel</string>
     <string name="home_detail_no_sources_enabled">Geen bronne geaktiveer nie</string>
@@ -684,6 +697,20 @@
     <string name="sources_page_summary">%1$d van %2$d geaktiveer, %3$d regstellings oor %4$d toepassings</string>
     <string name="sources_page_priority_hint">Sleep oorspronge om prioriteit te stel. Laer nommers kry prioriteit wanneer twee oorspronge dieselfde regstelling insluit</string>
     <string name="sources_page_reloading">Herlaai oorspronge…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Invoer vanaf Bestuurder</string>
+    <string name="sources_import_step_export">Maak in Morphe Bestuurder Instellings → Rugsteun → Morphe-instellings oop en tik op Uitvoer</string>
+    <string name="sources_import_step_save">Hou Bronne geselekteer en stoor die lêer</string>
+    <string name="sources_import_step_choose">Skuif die lêer na hierdie rekenaar en kies dit hieronder</string>
+    <string name="sources_import_local_note">Plaaslike .mpp-lãers word nie ingevoer nie. Voeg hulle weer by met Voeg bron by</string>
+    <string name="sources_import_choose_file">Kies lêer</string>
+    <string name="sources_import_error_invalid">Hierdie is nie 'n instellingslãer wat vanaf Morphe Bestuurder uitgevoer is nie</string>
+    <string name="sources_import_error_empty">Hierdie lãer het geen bronne om in te voer nie. Selekteer Bronne wanneer jy dit vanaf Bestuurder uitvoer</string>
+    <string name="sources_import_added_and_skipped">%1$d bygevoeg, %2$d oorgeslaan</string>
+    <string name="sources_export">Voer uit vir Bestuurder</string>
+    <string name="sources_export_local_note">Plaaslike .mpp-lêers word nie ingesluit nie</string>
+    <string name="sources_export_success">Bronne is uitgevoer. Voer die lêer in Bestuurder in met "Voeg saam met bestaande"</string>
+    <string name="sources_export_failed">Kon nie die bronne uitvoer nie</string>
     <string name="source_card_version">Weergawe</string>
     <string name="source_card_refresh_tooltip">Gaan weer na</string>
     <string name="source_card_refresh_description">Gaan %1$s weer na</string>
@@ -956,7 +983,7 @@
     <string name="settings_after_install_subtitle">Benodig 'n gekoppelde toestel</string>
     <string name="settings_signing_subtitle">Keystore wat gebruik word om gepatchte APK's te onderteken</string>
     <string name="settings_signing_keystore_title">Sleutelbewaar</string>
-    <string name="settings_signing_same_key_note">Android dateer slegs 'n toepassing op wat met dieselfde sleutel onderteken is. As die geïnstalleerde toepassing 'n ander sleutel gebruik, kies daardie sleutelbewaar hier</string>
+    <string name="settings_signing_same_key_note">Android dateer slegs 'n toepassing op wat met dieselfde sleutel onderteken is. As die geïnstalleerde toepassing 'n ander sleutel gebruik, kies daardie sleutelstoor hier. Morphe Manager voer sy sleutel uit in Instellings $\rightarrow$ Rugsteun $\rightarrow$ Ondertekeningsleutel</string>
     <string name="settings_strip_libs_subtitle">Slegs geselekteerde argitekture word in die gepatchte APK behou</string>
     <string name="settings_developer_subtitle">Vir patch-ontwikkelaars</string>
     <string name="settings_about_up_to_date">Op datum</string>
@@ -1432,7 +1459,7 @@
     <string name="handoff_unmount">Ontmonteer</string>
     <string name="handoff_another_phone">Nog 'n toestel</string>
     <string name="handoff_fail_other_key_title">%1$s op %2$s gebruik 'n ander sleutel</string>
-    <string name="handoff_fail_other_key_desc">Die geïnstalleerde toepassing is met 'n ander sleutel onderteken. Vervang dit, of teken met dieselfde sleutelbewaar</string>
+    <string name="handoff_fail_other_key_desc">Die geïnstalleerde toepassing is met 'n ander sleutel onderteken. Vervang dit, of teken met dieselfde sleutelstoor. As Morphe Manager dit gepatch het, voer die sleutel daar uit in Instellings $\rightarrow$ Rugsteun $\rightarrow$ Ondertekeningsleutel, kies dit in die ondertekeningsinstellings hier en patch weer</string>
     <string name="handoff_fail_version_title">Standaard %1$s weergawe-mismatch</string>
     <string name="handoff_fail_version_desc">Root-montering vereis dieselfde weergawe as hierdie APK. Dateer eers die standaardtoepassing op vanaf Google Play</string>
     <string name="handoff_fail_no_stock_title">Standaard %1$s is nie geïnstalleer nie</string>
@@ -1446,7 +1473,7 @@
     <string name="handoff_copy_error">Kopieerfout</string>
     <string name="handoff_signing_settings">Tekeninstellings</string>
     <string name="handoff_other_key_title">%2$s op %1$s gebruik 'n ander sleutel</string>
-    <string name="handoff_other_key_desc">Android kan nie 'n toepassing opdateer wat met 'n ander sleutel geteken is nie. Vervang die bestaande toepassing, of teken met dieselfde sleutelstore</string>
+    <string name="handoff_other_key_desc">Android kan nie 'n toepassing opdateer wat met 'n ander sleutel onderteken is nie. Vervang die bestaande toepassing, of teken met dieselfde sleutelstoor. As Morphe Manager dit gepatch het, voer die sleutel daar uit in Instellings $\rightarrow$ Rugsteun $\rightarrow$ Ondertekeningsleutel, kies dit in die ondertekeningsinstellings hier en patch weer</string>
     <string name="handoff_replace_and_install">Vervang en installeer</string>
     <string name="handoff_wipe_title">Deïnstalleer eers %1$s vanaf %2$s</string>
     <string name="handoff_wipe_desc">De-installering vee alle app-data permanent uit. Die gepatchte app sal van voor af begin</string>

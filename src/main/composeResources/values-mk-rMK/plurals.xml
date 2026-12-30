@@ -20,6 +20,10 @@
         <item quantity="one">%1$d извор</item>
         <item quantity="other">%1$d извори</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d извор е додаден</item>
+        <item quantity="other">%1$d извори се додадени</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d библиотека</item>
         <item quantity="other">%1$d библиотеки</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s комит</item>
         <item quantity="other">+%1$s комити</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Прикажи %1$d скриена апликација</item>
+        <item quantity="other">Прикажи %1$d скриени апликации</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d апликација е скриена</item>
+        <item quantity="other">%1$d апликации се скриени</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d апликација е прикажана</item>
+        <item quantity="other">%1$d апликации се прикажани</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d скриена апликација ќе се врати во листата на апликации</item>
+        <item quantity="other">Сите %1$d скриени апликации ќе се вратат во листата на апликации</item>
     </plurals>
 </resources>

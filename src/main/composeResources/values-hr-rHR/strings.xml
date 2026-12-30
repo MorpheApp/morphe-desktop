@@ -15,6 +15,9 @@
     <string name="close">Zatvori</string>
     <string name="trust">Povjerenje</string>
     <string name="delete">Izbriši</string>
+    <string name="hide">Sakrij</string>
+    <string name="hidden">Skriveno</string>
+    <string name="unhide">Otkrij</string>
     <string name="disabled_while_patching">Onemogući tijekomnpatchanja</string>
     <string name="drop_apk_here">Ovdje spustite APK(ove)</string>
     <string name="release_to_drop">Otpusti za ispuštanje</string>
@@ -200,6 +203,9 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="home_dialog_uninstall_title">Deinstalirati %1$s?</string>
     <string name="home_dialog_uninstall_message">Ovo uklanja %1$s s povezanog uređaja. Zakrpani APK na disku i tvoja povijest ostaju sačuvani osim ako u nastavku ne odlučiš drugačije</string>
     <string name="home_dialog_uninstall_also_forget">Također uklonite iz Vaših aplikacija</string>
+    <string name="home_dialog_hide_title">Sakrij %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s će biti skrivena s popisa aplikacija. Možete je u bilo kojem trenutku vratiti iz kartice Skriveno ili je pronaći putem pretraživanja</string>
+    <string name="home_dialog_unhide_all_title">Otkrij sve aplikacije?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Upravljajte izvorima</string>
     <string name="home_header_multi_source_hint">Zakrpe iz svih omogućenih izvora su objedinjene. Upravljajte gumbom za izvore iznad</string>
@@ -233,6 +239,10 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="home_filter_all">Svi</string>
     <string name="home_filter_updates">Ažuriranja</string>
     <string name="home_filter_on_device">Na uređaju</string>
+    <string name="home_filter_hidden">Skriveno</string>
+    <string name="home_all_apps_hidden_title">Sve su aplikacije sakrivene</string>
+    <string name="home_all_apps_hidden_subtitle">Sakrili ste svaku aplikaciju u katalogu</string>
+    <string name="home_no_hidden_apps">Nema skrivenih aplikacija</string>
     <string name="home_group_by_source">Po izvoru</string>
     <string name="home_group_other">Ostalo</string>
     <string name="home_card_recommended_version">Preporučeno · %1$s</string>
@@ -299,6 +309,9 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="home_action_update">Ažuriraj</string>
     <string name="home_action_repatch">Ponovno patchaj</string>
     <string name="home_action_uninstalling">Deinstalacija…</string>
+    <string name="home_action_hide_app">Sakrij aplikaciju</string>
+    <string name="home_action_unhide_app">Otkrij aplikaciju</string>
+    <string name="home_action_unhide_all">Otkrij sve</string>
     <string name="home_detail_source_apk_label">Izvorni APK</string>
     <string name="home_detail_patch_bundle_label">Paket zakrpa</string>
     <string name="home_detail_no_sources_enabled">Nema omogućenih izvora</string>
@@ -698,6 +711,20 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="sources_page_summary">%1$d od %2$d omogućeno, %3$d patcheva u %4$d aplikacijama</string>
     <string name="sources_page_priority_hint">Povucite izvore za postavljanje prioriteta. Manji brojevi imaju prednost kada dva izvora sadrže isti patch</string>
     <string name="sources_page_reloading">Ponovno učitavanje izvora…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Uvezi iz Upravitelja</string>
+    <string name="sources_import_step_export">U Morphe Upravitelju otvorite Postavke $\rightarrow$ Sigurnosna kopija $\rightarrow$ Postavke Morphe i dodirnite Izvezi</string>
+    <string name="sources_import_step_save">Ostavite označene Izvore i spremite datoteku</string>
+    <string name="sources_import_step_choose">Premjestite datoteku na ovo računalo i odaberite je u nastavku</string>
+    <string name="sources_import_local_note">Lokalne .mpp datoteke se ne uvoze. Ponovno ih dodajte pomoću opcije Dodaj izvor</string>
+    <string name="sources_import_choose_file">Odaberi datoteku</string>
+    <string name="sources_import_error_invalid">Ovo nije datoteka s postavkama izvezeno iz Morphe Upravitelja</string>
+    <string name="sources_import_error_empty">Ova datoteka nema izvore za uvoz. Odaberite Izvore prilikom izvoza iz Upravitelja</string>
+    <string name="sources_import_added_and_skipped">%1$d dodano, %2$d preskočeno</string>
+    <string name="sources_export">Izvezi za Manager</string>
+    <string name="sources_export_local_note">Lokalne .mpp datoteke nisu uključene</string>
+    <string name="sources_export_success">Izvori su izvezeni. U Manageru uvezi datoteku opcijom Spoji s postojećim</string>
+    <string name="sources_export_failed">Izvoz izvora nije uspio</string>
     <string name="source_card_version">Verzija</string>
     <string name="source_card_refresh_tooltip">Provjeri ponovno</string>
     <string name="source_card_refresh_description">Ponovno provjeri %1$s</string>
@@ -970,7 +997,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="settings_after_install_subtitle">Potreban je povezan uređaj</string>
     <string name="settings_signing_subtitle">Keystore koji se koristi za potpisivanje patchanih APK-ova</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android ažurira samo aplikaciju potpisanu istim ključem. Ako instalirana aplikacija koristi drugi ključ, ovdje odaberite taj spremište ključeva</string>
+    <string name="settings_signing_same_key_note">Android ažurira samo aplikaciju potpisanu istim ključem. Ako instalirana aplikacija koristi drugi ključ, ovdje odaberite taj spremište ključeva. Morphe Manager izvozi svoj ključ u Postavke $\rightarrow$ Sigurnosna kopija $\rightarrow$ Potpisni ključ</string>
     <string name="settings_strip_libs_subtitle">U zakrpljenom APK-u zadržavaju se samo odabrane arhitekture</string>
     <string name="settings_developer_subtitle">Za developere zakrpa</string>
     <string name="settings_about_up_to_date">Ažurno</string>
@@ -1446,7 +1473,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="handoff_unmount">Isključi</string>
     <string name="handoff_another_phone">Drugi uređaj</string>
     <string name="handoff_fail_other_key_title">%1$s na %2$s koristi drugačiji ključ</string>
-    <string name="handoff_fail_other_key_desc">Instalirana aplikacija je potpisana drugačijim ključem. Zamijenite je ili potpišite istim spremištem ključeva</string>
+    <string name="handoff_fail_other_key_desc">Instalirana aplikacija je potpisana drugim ključem. Zamijenite je ili potpišite istim spremištem ključeva. Ako ju je Morphe Manager zakrpio, izvezite ključ tamo u Postavke $\rightarrow$ Sigurnosna kopija $\rightarrow$ Potpisni ključ, odaberite ga ovdje u postavkama potpisivanja i ponovno zakrpite</string>
     <string name="handoff_fail_version_title">Neslaganje verzije originalnog %1$s</string>
     <string name="handoff_fail_version_desc">Root mount zahtijeva istu verziju kao i ovaj APK. Prvo ažurirajte originalnu aplikaciju putem Google Play trgovine</string>
     <string name="handoff_fail_no_stock_title">Originalni %1$s nije instaliran</string>
@@ -1460,7 +1487,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="handoff_copy_error">Kopirajte grešku</string>
     <string name="handoff_signing_settings">Postavke potpisivanja</string>
     <string name="handoff_other_key_title">%2$s na %1$s koristi različit ključ</string>
-    <string name="handoff_other_key_desc">Android ne može ažurirati aplikaciju potpisanu različitim ključem. Zamijenite postojeću aplikaciju ili potpišite istim spremištem ključeva</string>
+    <string name="handoff_other_key_desc">Android ne može ažurirati aplikaciju potpisanu drugim ključem. Zamijenite postojeću aplikaciju ili potpišite istim spremištem ključeva. Ako ju je Morphe Manager zakrpio, izvezite ključ tamo u Postavke $\rightarrow$ Sigurnosna kopija $\rightarrow$ Potpisni ključ, odaberite ga ovdje u postavkama potpisivanja i ponovno zakrpite</string>
     <string name="handoff_replace_and_install">Zamijeni i instaliraj</string>
     <string name="handoff_wipe_title">Prvo deinstalirajte %1$s s %2$s</string>
     <string name="handoff_wipe_desc">Deinstalacijom se trajno brišu svi podaci aplikacije. Zakrpljena aplikacija će započeti ispočetka</string>

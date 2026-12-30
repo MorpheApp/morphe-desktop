@@ -15,6 +15,9 @@
     <plurals name="count_sources">
         <item quantity="other">%1$d sumber</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="other">%1$d sumber ditambahkan</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="other">%1$d pustaka</item>
     </plurals>
@@ -112,5 +115,17 @@
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
         <item quantity="other">+%1$s commit</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="other">Tampilkan %1$d aplikasi tersembunyi</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="other">%1$d aplikasi disembunyikan</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="other">%1$d aplikasi ditampilkan kembali</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="other">Semua %1$d aplikasi tersembunyi akan kembali ke daftar aplikasi Anda</item>
     </plurals>
 </resources>

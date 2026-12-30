@@ -20,6 +20,10 @@
         <item quantity="one">%1$d منبع</item>
         <item quantity="other">%1$d منبع</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d منبع اضافه شد</item>
+        <item quantity="other">%1$d منبع اضافه شد</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d کتابخانه</item>
         <item quantity="other">%1$d کتابخانه</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s کامیت</item>
         <item quantity="other">+%1$s کامیت</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">نمایش %1$d برنامهٔ پنهان</item>
+        <item quantity="other">نمایش %1$d برنامهٔ پنهان</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d برنامه پنهان شد</item>
+        <item quantity="other">%1$d برنامه پنهان شد</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d برنامه از حالت پنهان خارج شد</item>
+        <item quantity="other">%1$d برنامه از حالت پنهان خارج شد</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d برنامهٔ پنهان به لیست برنامه‌های شما باز می‌گردد</item>
+        <item quantity="other">تمام %1$d برنامه پنهان شده به لیست برنامه‌های شما باز می‌گردند</item>
     </plurals>
 </resources>

@@ -15,6 +15,9 @@
     <string name="close">Bağla</string>
     <string name="trust">Etibar et</string>
     <string name="delete">Sil</string>
+    <string name="hide">Gizlət</string>
+    <string name="hidden">Gizlədildi</string>
+    <string name="unhide">Göstər</string>
     <string name="disabled_while_patching">Yamaqlama zamanı söndürülür</string>
     <string name="drop_apk_here">APK(s)-nı bura burax</string>
     <string name="release_to_drop">Atmaq üçün buraxın</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s tətbiqi silinsin?</string>
     <string name="home_dialog_uninstall_message">Bu, %1$s tətbiqini qoşulmuş cihazdan silir. Aşağıda başqa cür seçmədiyiniz halda, diskdəki yamaqlanmış APK və tarixçəniz saxlanılır</string>
     <string name="home_dialog_uninstall_also_forget">Həmçinin "Tətbiqləriniz" bölməsindən silinsin</string>
+    <string name="home_dialog_hide_title">%1$s gizlədilsin?</string>
+    <string name="home_dialog_hide_message">%1$s tətbiqlər siyahısından gizlədiləcək. Onu istənilən vaxt "Gizli" bölməsindən bərpa edə və ya axtarış vasitəsilə tapa bilərsiniz</string>
+    <string name="home_dialog_unhide_all_title">Bütün tətbiqlər göstərilsin?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Mənbələri idarə et</string>
     <string name="home_header_multi_source_hint">Aktivləşdirilmiş hər bir mənbədən olan yamaqlar birləşdirilir. Yuxarıdakı mənbələr düyməsindən idarə edin</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Hamısı</string>
     <string name="home_filter_updates">Yenilənmələr</string>
     <string name="home_filter_on_device">Cihazdadır</string>
+    <string name="home_filter_hidden">Gizlədildi</string>
+    <string name="home_all_apps_hidden_title">Bütün tətbiqlər gizlidir</string>
+    <string name="home_all_apps_hidden_subtitle">Kataloqdakı bütün tətbiqləri gizlətmisiniz</string>
+    <string name="home_no_hidden_apps">Gizlədilən tətbiqlər yoxdur</string>
     <string name="home_group_by_source">Mənbəyə görə</string>
     <string name="home_group_other">Digər</string>
     <string name="home_card_recommended_version">Tövsiyə olunur · %1$s</string>
@@ -298,6 +308,9 @@
     <string name="home_action_update">Yenilə</string>
     <string name="home_action_repatch">Yenidən yamaqla</string>
     <string name="home_action_uninstalling">Silinir…</string>
+    <string name="home_action_hide_app">Tətbiqi gizlət</string>
+    <string name="home_action_unhide_app">Tətbiqi göstər</string>
+    <string name="home_action_unhide_all">Hamısını göstər</string>
     <string name="home_detail_source_apk_label">Mənbə APK</string>
     <string name="home_detail_patch_bundle_label">Yamaq paketi</string>
     <string name="home_detail_no_sources_enabled">Heç bir mənbə aktivləşdirilməyib</string>
@@ -697,6 +710,20 @@
     <string name="sources_page_summary">%2$d 'dən %1$d aktiv, %4$d tətbiq üzrə %3$d yamaq</string>
     <string name="sources_page_priority_hint">Mənbələrin üstünlüyünü təyin etmək üçün sürüklə. İki mənbə eyni yamağı ehtiva etdikdə daha kiçik rəqəmlər üstünlük təşkil edir</string>
     <string name="sources_page_reloading">Mənbələri yenidən yükləyir…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Menecerdən idxal et</string>
+    <string name="sources_import_step_export">Morphe Manager-də Ayarlar → Ehtiyat nüsxə → Morphe ayarları bölməsini açın və Eksport düyməsini basın</string>
+    <string name="sources_import_step_save">Mənbələr seçimini saxlayın və faylı yadda saxlayın</string>
+    <string name="sources_import_step_choose">Faylı bu kompüterə köçürün və aşağıdan seçin</string>
+    <string name="sources_import_local_note">Yerli .mpp faylları idxal edilmir. Onları "Mənbə əlavə et" vasitəsilə yenidən əlavə edin</string>
+    <string name="sources_import_choose_file">Faylı seçin</string>
+    <string name="sources_import_error_invalid">Bu, Morphe Manager-dən eksport edilmiş ayarlar faylı deyil</string>
+    <string name="sources_import_error_empty">Bu faylda idxal ediləcək mənbələr yoxdur. Onu Menecerdən eksport edərkən Mənbələr seçimini edin</string>
+    <string name="sources_import_added_and_skipped">%1$d əlavə edildi, %2$d ötürüldü</string>
+    <string name="sources_export">Menecer üçün ixrac et</string>
+    <string name="sources_export_local_note">Yerli .mpp faylları daxil edilməyib</string>
+    <string name="sources_export_success">Mənbələr ixrac edildi. Menecerdə faylı "Mövcud olanla birləşdir" seçimi ilə idxrac edin</string>
+    <string name="sources_export_failed">Mənbələri ixrac etmək olmadı</string>
     <string name="source_card_version">Versiya</string>
     <string name="source_card_refresh_tooltip">Yenidən yoxla</string>
     <string name="source_card_refresh_description">%1$s-i yenidən yoxla</string>
@@ -969,7 +996,7 @@
     <string name="settings_after_install_subtitle">Qoşulmuş cihaz tələb olunur</string>
     <string name="settings_signing_subtitle">Yamaqlanmış APK-ları imzalamaq üçün istifadə olunan Keystore</string>
     <string name="settings_signing_keystore_title">Açar ehtiyatı</string>
-    <string name="settings_signing_same_key_note">Android tətbiqi yalnız eyni açarla imzalanmış olduqda yeniləyir. Quraşdırılmış tətbiq fərqli açardan istifadə edirsə, burada həmin açarlar anbarını seçin</string>
+    <string name="settings_signing_same_key_note">Android tətbiqi yalnız eyni açarla imzalanmış halda yeniləyir. Quraşdırılmış tətbiq fərqli açardan istifadə edirsə, həmin açar anbarını burada seçin. Morphe Manager öz açarını Parametrlər → Yedəkləmə → İmzalama açarı bölməsində ixrac edir</string>
     <string name="settings_strip_libs_subtitle">Yamaqlanmış APK-da yalnız seçilmiş arxitekturalar saxlanılır</string>
     <string name="settings_developer_subtitle">Yamaq tərtibatçıları üçün</string>
     <string name="settings_about_up_to_date">Yenilənib</string>
@@ -1450,7 +1477,7 @@
     <string name="handoff_unmount">Montajı sil</string>
     <string name="handoff_another_phone">Başqa cihaz</string>
     <string name="handoff_fail_other_key_title">%2$s cihazındakı %1$s fərqli açardan istifadə edir</string>
-    <string name="handoff_fail_other_key_desc">Quraşdırılmış tətbiq fərqli açarla imzalanıb. Onu əvəz edin və ya eyni keystore ilə imzalayın</string>
+    <string name="handoff_fail_other_key_desc">Quraşdırılmış tətbiq fərqli açarla imzalanıb. Onu əvəz edin və ya eyni açar anbarı ilə imzalayın. Əgər Morphe Manager onu yamalamışsa, açarı Parametrlər → Yedəkləmə → İmzalama açarı bölməsində ixrac edin, onu buradakı imzalama parametrlərində seçin və yenidən yamalayın</string>
     <string name="handoff_fail_version_title">Stok %1$s versiyası uyğunlaşmır</string>
     <string name="handoff_fail_version_desc">Root mount bu APK ilə eyni versiyanı tələb edir. Əvvəlcə stok tətbiqini Google Play-dən yeniləyin</string>
     <string name="handoff_fail_no_stock_title">Stok %1$s quraşdırılmayıb</string>
@@ -1464,7 +1491,7 @@
     <string name="handoff_copy_error">Xətanı köçür</string>
     <string name="handoff_signing_settings">İmzalama tənzimləmələri</string>
     <string name="handoff_other_key_title">%1$s cihazındakı %2$s fərqli açardan istifadə edir</string>
-    <string name="handoff_other_key_desc">Android fərqli açarla imzalanmış tətbiqi yeniləyə bilməz. Mövcud tətbiqi əvəz edin və ya eyni açar anbarı ilə imzalayın</string>
+    <string name="handoff_other_key_desc">Android fərqli açarla imzalanmış tətbiqi yeniləyə bilmir. Mövcud tətbiqi əvəz edin və ya eyni açar anbarı ilə imzalayın. Əgər Morphe Manager onu yamalamışsa, açarı Parametrlər → Yedəkləmə → İmzalama açarı bölməsində ixrac edin, onu buradakı imzalama parametrlərində seçin və yenidən yamalayın</string>
     <string name="handoff_replace_and_install">Əvəz et və quraşdır</string>
     <string name="handoff_wipe_title">Əvvəlcə %1$s tətbiqini %2$s cihazından silin</string>
     <string name="handoff_wipe_desc">Silmə prosesi bütün tətbiq məlumatlarını daimi olaraq pozur. Yamaqlanmış tətbiq sıfırdan başlayacaq</string>

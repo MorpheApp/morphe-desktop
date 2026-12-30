@@ -20,6 +20,10 @@
         <item quantity="one">%1$d iturri</item>
         <item quantity="other">%1$d iturri</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d iturri gehituta</item>
+        <item quantity="other">%1$d iturri gehituta</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d liburutegia</item>
         <item quantity="other">%1$d liburutegi</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s commit-ak</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Erakutsi %1$d aplikazio ezkutatua</item>
+        <item quantity="other">Erakutsi %1$d aplikazio ezkutatuak</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d aplikazio ezkutatuta</item>
+        <item quantity="other">%1$d aplikazio ezkutatuta</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d aplikazio erakututa</item>
+        <item quantity="other">%1$d aplikazio erakututa</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d aplikazio ezkutatua zure aplikazioen zerrendara itzuliko da</item>
+        <item quantity="other">%1$d aplikazio ezkutuko guztiak zure aplikazioen zerrendara itzuliko dira</item>
     </plurals>
 </resources>

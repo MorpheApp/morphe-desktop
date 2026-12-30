@@ -20,6 +20,10 @@
         <item quantity="one">%1$d uppspretta</item>
         <item quantity="other">%1$d uppsprettur</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d uppspretta bætt við</item>
+        <item quantity="other">%1$d uppsprettur bættar við</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d forritasafn</item>
         <item quantity="other">%1$d forritasöfn</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s commitar</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Sýna %1$d falið app</item>
+        <item quantity="other">Sýna %1$d fölin öpp</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d app falið</item>
+        <item quantity="other">%1$d öpp falin</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d app sýnt aftur</item>
+        <item quantity="other">%1$d öpp sýnd aftur</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d falið app mun skila sér í applistann þinn</item>
+        <item quantity="other">Öll %1$d faldar forrit munu snúa aftur í forritalistann þinn</item>
     </plurals>
 </resources>

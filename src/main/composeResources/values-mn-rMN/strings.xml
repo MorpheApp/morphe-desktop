@@ -15,6 +15,9 @@
     <string name="close">Хаах</string>
     <string name="trust">Итгэл</string>
     <string name="delete">Устгах</string>
+    <string name="hide">Нуудах</string>
+    <string name="hidden">Нуугдсан</string>
+    <string name="unhide">Нууцлалтаас гаргах</string>
     <string name="disabled_while_patching">Нэвчүүлж байх үед идэвхгүй</string>
     <string name="drop_apk_here">APK(үүд)-ийг энд оруулна уу</string>
     <string name="release_to_drop">Тавихын тулд суллана уу</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s-ийг устгах уу?</string>
     <string name="home_dialog_uninstall_message">Энэ нь %1$s-ийг холбогдсон төхөөрөмжөөс устгана. Та доор өөр сонголт хийгээгүй тохиолдолд диск дээрх патчлагдсан APK болон таны түүх хадгалагдана</string>
     <string name="home_dialog_uninstall_also_forget">Мөн "Миний апп" хэсгээс хасах</string>
+    <string name="home_dialog_hide_title">%1$s-ийг нуудах уу?</string>
+    <string name="home_dialog_hide_message">%1$s аппликейшн апп-уудын жагсаалтаас нуугдах болно. Та үүнийг "Нуугдсан" табээс эсвэл хайлтаар хэзээ ч сэргээж болно</string>
+    <string name="home_dialog_unhide_all_title">Бүх апп-уудыг нууцлалтаас гаргах уу?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Эх сурвалжуудыг удирдах</string>
     <string name="home_header_multi_source_hint">Идэвхжүүлсэн эх сурвалж бүрийн патчуудыг нэгтгэсэн байна. Дээрх эх сурвалж товчлуураар удирдаарай</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Бүгд</string>
     <string name="home_filter_updates">Шинэчлэлтүүд</string>
     <string name="home_filter_on_device">Төхөөрөмж дээр</string>
+    <string name="home_filter_hidden">Нуугдсан</string>
+    <string name="home_all_apps_hidden_title">Бүх апп-ууд нуугдсан байна</string>
+    <string name="home_all_apps_hidden_subtitle">Та каталогийн бүх апп-уудыг нуусан байна</string>
+    <string name="home_no_hidden_apps">Нуугдсан апп байхгүй</string>
     <string name="home_group_by_source">Эх сурвалжаар</string>
     <string name="home_group_other">Бусад</string>
     <string name="home_card_recommended_version">Зөвлөмжтэй · %1$s</string>
@@ -287,6 +297,9 @@
     <string name="home_action_update">Шинэчлэх</string>
     <string name="home_action_repatch">Дахин патчлах</string>
     <string name="home_action_uninstalling">Устгаж байна…</string>
+    <string name="home_action_hide_app">Апп нуудах</string>
+    <string name="home_action_unhide_app">Апп нууцлалтаас гаргах</string>
+    <string name="home_action_unhide_all">Бүгдийг нууцлалтаас гаргах</string>
     <string name="home_detail_source_apk_label">Эх APK</string>
     <string name="home_detail_patch_bundle_label">Патчийн багц</string>
     <string name="home_detail_no_sources_enabled">Идэвхжүүлсэн эх сурвалж байхгүй</string>
@@ -685,6 +698,20 @@
     <string name="sources_page_summary">%2$d-аас %1$d идэвхтэй, %4$d апп-д %3$d патч байна</string>
     <string name="sources_page_priority_hint">Дарааллыг тохируулахын тулд эх сурвалжийг чирж зөөгөөрэй. Хоёр эх сурвалж ижил патч агуулсан тохиолдолд бага дугаартай нь давуу эрхтэй байна</string>
     <string name="sources_page_reloading">Эх сурвалжуудыг дахин ачаалж байна…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Менежерээс импортлох</string>
+    <string name="sources_import_step_export">Morphe Менежерт Settings → Backup → Morphe settings гэж орж Export товчийг дарна уу</string>
+    <string name="sources_import_step_save">Sources-ийг сонгоод файлыг хадгална уу</string>
+    <string name="sources_import_step_choose">Файлаа энэ компьютер руу шилжүүлж, доороос сонгоно уу</string>
+    <string name="sources_import_local_note">Локал .mpp файлуудыг импортлохгүй. Эдгээрийг Add source ашиглан дахин нэмнэ үү</string>
+    <string name="sources_import_choose_file">Файл сонгох</string>
+    <string name="sources_import_error_invalid">Энэ нь Morphe Менежерээс экспорт хийсэн тохиргооны файл биш байна</string>
+    <string name="sources_import_error_empty">Энэ файлд импортлох эх сурвалж байхгүй байна. Менежерээс экспорт хийхдээ Sources-ийг сонгоно уу</string>
+    <string name="sources_import_added_and_skipped">%1$d нэмэгдсэн, %2$d алгассан</string>
+    <string name="sources_export">Менежерт зориулж экспортлох</string>
+    <string name="sources_export_local_note">Локаль .mpp файлуудыг оруулаагүй болно</string>
+    <string name="sources_export_success">Эх сурвалжуудыг экспортлолоо. Менежер дээр "Одоо байгаатай нэгтгэх" сонголтыг ашиглан файлыг импортлоно уу</string>
+    <string name="sources_export_failed">Эх сурвалжуудыг экспортлож чадсангүй</string>
     <string name="source_card_version">Хувилбар</string>
     <string name="source_card_refresh_tooltip">Дахин шалгах</string>
     <string name="source_card_refresh_description">%1$s-ыг дахин шалгах</string>
@@ -957,7 +984,7 @@
     <string name="settings_after_install_subtitle">Холбогдсон төхөөрөмж шаардлагатай</string>
     <string name="settings_signing_subtitle">Засварласан APK-г гарын үсэг зурах Keystore</string>
     <string name="settings_signing_keystore_title">Кэystore</string>
-    <string name="settings_signing_same_key_note">Android нь зөвхөн ижил түлхүүрээр гарын үсэг зурсан апп-ыг шинэчилдэг. Хэрэв суурилуулсан апп нь өөр түлхүүр ашигладаг бол энд тухайн keystore-ыг сонгоно уу</string>
+    <string name="settings_signing_same_key_note">Android нь зөвхөн ижил түлхүүрээр гарын үсэг зурсан аппликейшныг шинэчилдэг. Хэрэв суурилуулсан аппликейшн өөр түлхүүр ашиглаж байгаа бол энд тухайн keystore-ыг сонгоно уу. Morphe Manager нь түлхүүрээ Settings → Backup → Signing key хэсэгт экспортлодог</string>
     <string name="settings_strip_libs_subtitle">Зөвхөн сонгосон архитектуруудыг патчлагдсан APK-д үлдээх болно</string>
     <string name="settings_developer_subtitle">Патч хөгжүүлэгчдэд зориулсан</string>
     <string name="settings_about_up_to_date">Шинэчлэгдсэн</string>
@@ -1433,7 +1460,7 @@
     <string name="handoff_unmount">Салгах</string>
     <string name="handoff_another_phone">Өөр төхөөрөмж</string>
     <string name="handoff_fail_other_key_title">%2$s дээрх %1$s нь өөр түлхүүр ашиглаж байна</string>
-    <string name="handoff_fail_other_key_desc">Суурилуулсан апп нь өөр түлхүүрээр гарын үсэг зурсан байна. Үүнийг сольж эсвэл ижил keystore-оор гарын үсэг зурна уу</string>
+    <string name="handoff_fail_other_key_desc">Суурилуулсан аппликейшн нь өөр түлхүүрээр гарын үсэг зурагдсан байна. Үүнийг сольж эсвэл ижил keystore-оор гарын үсэг зурна уу. Хэрэв Morphe Manager үүнийг патчласан бол түлхүүрээ Settings → Backup → Signing key хэсгээс экспортлож, энд байгаа гарын үсэг зурах тохиргоонд сонгоод дахин патчлана уу</string>
     <string name="handoff_fail_version_title">Үндсэн %1$s хувилбарын зөрүү</string>
     <string name="handoff_fail_version_desc">Root mount-д энэхүү APK-тай ижил хувилбар шаардлагатай. Эхлээд Google Play-ээс үндсэн апп-аа шинэчлэнэ үү</string>
     <string name="handoff_fail_no_stock_title">Үндсэн %1$s суурилуулагдаагүй байна</string>
@@ -1447,7 +1474,7 @@
     <string name="handoff_copy_error">Хууллагын алдаа</string>
     <string name="handoff_signing_settings">Гарын үсгийн тохиргоо</string>
     <string name="handoff_other_key_title">%1$s дээрх %2$s нь өөр түлхүүр ашиглаж байна</string>
-    <string name="handoff_other_key_desc">Android систем өөр түлхүүрээр гарын үсэг зурсан апп-ыг шинэчилж чаддаггүй. Одоо байгаа апп-ыг сольж суулгах эсвэл ижил keystore-оор гарын үсэг зурна уу</string>
+    <string name="handoff_other_key_desc">Android нь өөр түлхүүрээр гарын үсэг зурсан аппликейшныг шинэчлэх боломжгүй. Одоо байгаа аппликейшнийг сольж эсвэл ижил keystore-оор гарын үсэг зурна уу. Хэрэв Morphe Manager үүнийг патчласан бол түлхүүрээ Settings → Backup → Signing key хэсгээс экспортлож, энд байгаа гарын үсэг зурах тохиргоонд сонгоод дахин патчлана уу</string>
     <string name="handoff_replace_and_install">Сольж суулгах</string>
     <string name="handoff_wipe_title">Эхлээд %2$s-ээс %1$s-ийг устга</string>
     <string name="handoff_wipe_desc">Устгаснаар апп-ын бүх өгөгдөл бүрмөсөн устана. Патчлагдсан апп шинээр эхэлнэ</string>

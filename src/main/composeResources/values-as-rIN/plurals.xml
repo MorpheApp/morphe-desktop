@@ -20,6 +20,10 @@
         <item quantity="one">%1$d উত্‍স</item>
         <item quantity="other">%1$d টা উত্‍স</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d টা সোর্স যোগ কৰা হৈছে</item>
+        <item quantity="other">%1$d টা সোর্স যোগ কৰা হৈছে</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d লাইব্ৰেৰী</item>
         <item quantity="other">%1$d লাইব্ৰেৰী</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s কমিট</item>
         <item quantity="other">+%1$s কমিট</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d টা লুকাই থকা এপ দেখুৱাওক</item>
+        <item quantity="other">%1$d টা লুকাই থকা এপ দেখুৱাওক</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d টা এপ লুকাইছে</item>
+        <item quantity="other">%1$d টা এপ লুকাইছে</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d টা এপ আন-লুকাই কৰা হৈছে</item>
+        <item quantity="other">%1$d টা এপ আন-লুকাই কৰা হৈছে</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d টা লুকাই থকা এপ আপোনাৰ এপৰ তালিকালে উভতি আহিব</item>
+        <item quantity="other">সকলোবোৰ %1$d টা লুকাই থকা এপ আপোনাৰ এপৰ তালিকালে উভতি আহিব</item>
     </plurals>
 </resources>

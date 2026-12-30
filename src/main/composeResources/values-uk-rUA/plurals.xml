@@ -30,6 +30,12 @@
         <item quantity="many">%1$d джерел</item>
         <item quantity="other">%1$d джерела</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d джерело додано</item>
+        <item quantity="few">%1$d джерела додано</item>
+        <item quantity="many">%1$d джерел додано</item>
+        <item quantity="other">%1$d джерела додано</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d бібліотека</item>
         <item quantity="few">%1$d бібліотеки</item>
@@ -223,5 +229,29 @@
         <item quantity="few">+%1$s коміти</item>
         <item quantity="many">+%1$s комітів</item>
         <item quantity="other">+%1$s коміта</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Показати %1$d прихований застосунок</item>
+        <item quantity="few">Показати %1$d приховані застосунки</item>
+        <item quantity="many">Показати %1$d прихованих застосунків</item>
+        <item quantity="other">Показати %1$d прихованого застосунку</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d застосунок приховано</item>
+        <item quantity="few">%1$d застосунки приховано</item>
+        <item quantity="many">%1$d застосунків приховано</item>
+        <item quantity="other">%1$d застосунку приховано</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d застосунок знову показано</item>
+        <item quantity="few">%1$d застосунки знову показано</item>
+        <item quantity="many">%1$d застосунків знову показано</item>
+        <item quantity="other">%1$d застосунку знову показано</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d прихований застосунок повернеться до списку застосунків</item>
+        <item quantity="few">Усі %1$d приховані застосунки повернуться до списку застосунків</item>
+        <item quantity="many">Усі %1$d прихованих застосунків повернуться до списку застосунків</item>
+        <item quantity="other">%1$d прихованого застосунку повернеться до списку застосунків</item>
     </plurals>
 </resources>

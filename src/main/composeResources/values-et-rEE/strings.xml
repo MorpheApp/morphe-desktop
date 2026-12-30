@@ -15,6 +15,9 @@
     <string name="close">Sulge</string>
     <string name="trust">Usalda</string>
     <string name="delete">Kustuta</string>
+    <string name="hide">Peida</string>
+    <string name="hidden">Peidetud</string>
+    <string name="unhide">Too nähtavale</string>
     <string name="disabled_while_patching">Paikamise ajal keelatud</string>
     <string name="drop_apk_here">Lohista APK(d) siia</string>
     <string name="release_to_drop">Lase lahti, et asetada</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Eemalda %1$s?</string>
     <string name="home_dialog_uninstall_message">See eemaldab %1$s ühendatud seadmest. Paigutatud APK kettal ja teie ajalugu säilivad, kui te allpool teisiti ei vali</string>
     <string name="home_dialog_uninstall_also_forget">Eemalda ka rakenduste loendist</string>
+    <string name="home_dialog_hide_title">Kas peidata %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s peidatakse rakenduste loendist. Saad selle igal ajal taastada vahekaadist "Peidetud" või leida otsingust</string>
+    <string name="home_dialog_unhide_all_title">Kas tooa kõik rakendused nähtavale?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Halda allikaid</string>
     <string name="home_header_multi_source_hint">Kõikidest aktiveeritud allikatest pärit paigandused on ühendatud. Halda neid ülaltoodud allikate nupust</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Kõik</string>
     <string name="home_filter_updates">Uuendused</string>
     <string name="home_filter_on_device">Seadmes</string>
+    <string name="home_filter_hidden">Peidetud</string>
+    <string name="home_all_apps_hidden_title">Kõik rakendused on peidetud</string>
+    <string name="home_all_apps_hidden_subtitle">Oled peitanud kõik kataloogi rakendused</string>
+    <string name="home_no_hidden_apps">Peidetud rakendusi pole</string>
     <string name="home_group_by_source">Allika järgi</string>
     <string name="home_group_other">Muu</string>
     <string name="home_card_recommended_version">Soovitatud · %1$s</string>
@@ -295,6 +305,9 @@
     <string name="home_action_update">Uuenda</string>
     <string name="home_action_repatch">Paigutage uuesti</string>
     <string name="home_action_uninstalling">Eemaldatakse…</string>
+    <string name="home_action_hide_app">Peida rakendus</string>
+    <string name="home_action_unhide_app">Too rakendus nähtavale</string>
+    <string name="home_action_unhide_all">Too kõik nähtavale</string>
     <string name="home_detail_source_apk_label">Allika APK</string>
     <string name="home_detail_patch_bundle_label">Paiganduspakett</string>
     <string name="home_detail_no_sources_enabled">Ükski allikas pole aktiveeritud</string>
@@ -483,10 +496,10 @@
     <string name="patcher_message_8">Harutame lahti digitaalset spagetti… 🍝</string>
     <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
     <string name="patcher_message_9">Parandame vigu paikamata rakenduses… 🪲</string>
-    <string name="patcher_message_10">Head paigad on ootamist väärt… ⏳</string>
+    <string name="patcher_message_10">Head parandused on ootamist väärt… ⏳</string>
     <string name="patcher_message_11">Poleerime piksleid, kuni need säravad… 💎</string>
     <string name="patcher_message_12">Palun jääge oma kohtadele, kuni kapten lülitab välja märguande „Toimub paikamine”… 💺✈️</string>
-    <string name="patcher_message_13">Valmistame sulle paigatud rakendust, ikka kuuma ja värskena… 🍳</string>
+    <string name="patcher_message_13">Valmistame sulle parandatud rakendust, ikka kuuma ja värskena… 🍳</string>
     <!-- "bytecode" can be translated from "the app code" -->
     <string name="patcher_message_14">Peame baitkoodiga viisakaid läbirääkimisi… 🤝</string>
     <!-- Space flight communications callout. -->
@@ -496,7 +509,7 @@
     <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
     <string name="patcher_message_18">Muudame rakenduse superpositsiooni paikamata olekust paigatuks… 📦⚛️</string>
     <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
-    <string name="patcher_message_19">Sinu rakendusel on palavik ja ainus ravim on rohkem paikamist… 🩺🔔</string>
+    <string name="patcher_message_19">Sinu rakendusel on palavik ja ainus ravim on rohkem paigid… 🩺🔔</string>
     <string name="patcher_message_20">Eemaldame jama. Palun oota… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Paika veel üks</string>
@@ -693,6 +706,19 @@
     <string name="sources_page_summary">%1$d / %2$d aktiveeritud, %3$d plaastrit %4$d rakenduses</string>
     <string name="sources_page_priority_hint">Prioriteedi määramiseks lohige allikaid. Kui kahes allikas on sama plaaster, on eelis väiksematel numbritel</string>
     <string name="sources_page_reloading">Laaditakse allikaid uuesti…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Impordi Managerist</string>
+    <string name="sources_import_step_export">Avage Morphe Manageris Seaded → Varundamine → Morphe seaded ja puudutage Eksport</string>
+    <string name="sources_import_step_save">Jäta allikad valitudeks ja salvesta fail</string>
+    <string name="sources_import_step_choose">Liigutage fail sellele arvutile ja valige see allpoolt</string>
+    <string name="sources_import_local_note">Kohalikke .mpp-faile ei impordita. Lisage need uuesti valikuga „Lisa allikas”</string>
+    <string name="sources_import_choose_file">Valige fail</string>
+    <string name="sources_import_error_invalid">See ei ole Morphe Hallakaudast eksporteeritud seadedfaili</string>
+    <string name="sources_import_error_empty">Selles failis ei ole importimiseks allikaid. Valige Eksportimise ajal Hallakaudast Allikad</string>
+    <string name="sources_export">Ekspordi Managerisse</string>
+    <string name="sources_export_local_note">Kohalikke .mpp faile ei lisatud</string>
+    <string name="sources_export_success">Allikad eksporditud. Importige fail Manageris, kasutades valikut "Merge with existing"</string>
+    <string name="sources_export_failed">Allikate eksportimine ebaõnnestus</string>
     <string name="source_card_version">Versioon</string>
     <string name="source_card_refresh_tooltip">Kontrolli uuesti</string>
     <string name="source_card_refresh_description">Kontrolli %1$s uuesti</string>
@@ -965,7 +991,7 @@
     <string name="settings_after_install_subtitle">Vajab ühendatud seadet</string>
     <string name="settings_signing_subtitle">Keystore, millega allkirjastatakse muudetud APK-d</string>
     <string name="settings_signing_keystore_title">Võtmeholdaja</string>
-    <string name="settings_signing_same_key_note">Android uuendab rakendust ainult siis, kui see on allkirjastatud sama võtmega. Kui installitud rakendus kasutab teist võtmet, valige siit vastav keystore</string>
+    <string name="settings_signing_same_key_note">Android uuendab rakendust ainult siis, kui see on allkirjastatud sama võtme või sertifikaadiga. Kui installitud rakendus kasutab teist võtmet, valige siit vastav võtmehoidja. Morphe Manager eksporteerib võtme jaotises Seaded $\to$ Varundamine $\to$ Allkirja võtme</string>
     <string name="settings_strip_libs_subtitle">Muudetud APK-s säilitatakse ainult valitud arhitektuurid</string>
     <string name="settings_developer_subtitle">Patchide arendajatele</string>
     <string name="settings_about_up_to_date">Kõik vaadatud</string>
@@ -1178,11 +1204,11 @@
     <string name="settings_cache_confirm_downloaded_apks_title">Kas kustutada allalaaditud APK-d?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">See kustutab abirakenduste poolt allalaaditud algsed APK-d. Hoiutud algsed failid ja paigatud rakendused ei ole mõjutatud</string>
     <string name="settings_cache_confirm_translations_title">Tühjendada tõlked?</string>
-    <string name="settings_cache_confirm_translations_message">See kustutab vahemälule salvestatud muudatusloogi ja plaastri kirjelduse tõlked. Needstatakse vajadusel uuesti</string>
+    <string name="settings_cache_confirm_translations_message">See kustutab vahemälule salvestatud muudatusloogi ja paranduse kirjelduse tõlked. Need statakse vajadusel uuesti</string>
     <string name="settings_cache_category_cleared">%1$s tühjendatud</string>
     <string name="settings_cache_category_clear_failed">%1$s tühjendamine ebaõnnestus</string>
     <string name="settings_cache_confirm_title">Tühjendada vahemälu?</string>
-    <string name="settings_cache_confirm_message">See kustutab allalaaditud plaastrid, allalaaditud APK-d, logid, ajutised failid, rakenduse ikoonid, avatarid ja tõlked. Plaastrid, ikoonid, avatarid ja tõlked laadatakse vajadusel uuesti alla</string>
+    <string name="settings_cache_confirm_message">See kustutab allalaaditud parandused, allalaaditud APK-d, logid, ajutised failid, rakenduse ikoonid, avatarid ja tõlked. Parandused, ikoonid, avatarid ja tõlked laadatakse vajadusel uuesti alla</string>
     <string name="settings_storage_open_app_data_button">Ava rakenduse andmed</string>
     <string name="settings_storage_open_logs_button">Ava logid</string>
     <string name="settings_section_about">Kohta</string>
@@ -1443,7 +1469,7 @@
     <string name="handoff_unmount">Haagi lahti</string>
     <string name="handoff_another_phone">Teine seade</string>
     <string name="handoff_fail_other_key_title">%1$s kasutab seadmes %2$s teist võtmet</string>
-    <string name="handoff_fail_other_key_desc">Paigaldatud rakendus on allkirjastatud teise võtmega. Asenda see või allkirjasta samaga võtmeholdusega</string>
+    <string name="handoff_fail_other_key_desc">Installitud rakendus on allkirjastatud teise võtme või sertifikaadiga. Asendage see või allkirjastage seda sama võtmehoidjaga. Kui Morphe Manager seda paikas, eksporteerige võtme seadetest Seaded $\to$ Varundamine $\to$ Allkirja võtme, valige see siin allkirja seadetes ja paikas uuesti</string>
     <string name="handoff_fail_version_title">Stock %1$s versiooni sobimatus</string>
     <string name="handoff_fail_version_desc">Root-montaaž nõuab sama versiooni kui see APK. Värskenda esmalt stock-rakendust Google Playst</string>
     <string name="handoff_fail_no_stock_title">Stock %1$s ei ole installitud</string>
@@ -1457,7 +1483,7 @@
     <string name="handoff_copy_error">Kopeerimise viga</string>
     <string name="handoff_signing_settings">Allkirja seaded</string>
     <string name="handoff_other_key_title">%2$s on %1$s kasutab erinevat võtmet</string>
-    <string name="handoff_other_key_desc">Android ei saa uuendada rakendust, mis on allkirjastatud erineva võtmega. Asenda olemasolev rakendus või allkirjasta samaga võtmehoidukaga</string>
+    <string name="handoff_other_key_desc">Android ei saa uuendada rakendust, mis on allkirjastatud teise võtme või sertifikaadiga. Asendage olemasolev rakendus või allkirjastage seda sama võtmehoidjaga. Kui Morphe Manager seda paikas, eksporteerige võtme seadetest Seaded $\to$ Varundamine $\to$ Allkirja võtme, valige see siin allkirja seadetes ja paikas uuesti</string>
     <string name="handoff_replace_and_install">Asenda ja paigalda</string>
     <string name="handoff_wipe_title">Eemalda %1$s esmalt seadmest %2$s</string>
     <string name="handoff_wipe_desc">Rakenduse eemaldamine kustutab jäädavalt kõik rakenduse andmed. Paigutatud rakendus alustab algusest</string>

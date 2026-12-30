@@ -30,6 +30,12 @@
         <item quantity="few">%1$d viri</item>
         <item quantity="other">%1$d virov</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d vir dodan</item>
+        <item quantity="two">%1$d vira dodana</item>
+        <item quantity="few">%1$d viri dodani</item>
+        <item quantity="other">%1$d virov dodanih</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d knjižnica</item>
         <item quantity="two">%1$d knjižnici</item>
@@ -223,5 +229,29 @@
         <item quantity="two">+%1$s commitov</item>
         <item quantity="few">+%1$s commitov</item>
         <item quantity="other">+%1$s commitov</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Pokaži %1$d skrito aplikacijo</item>
+        <item quantity="two">Pokaži %1$d skritih aplikacij</item>
+        <item quantity="few">Pokaži %1$d skritih aplikacij</item>
+        <item quantity="other">Pokaži %1$d skritih aplikacij</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d aplikacija je skrita</item>
+        <item quantity="two">%1$d aplikacij je skritih</item>
+        <item quantity="few">%1$d aplikacij je skritih</item>
+        <item quantity="other">%1$d aplikacij skritih</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d aplikacija razkrita</item>
+        <item quantity="two">%1$d aplikacij razkritih</item>
+        <item quantity="few">%1$d aplikacij razkritih</item>
+        <item quantity="other">%1$d aplikacij razkritih</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d skrita aplikacija se bo vrnila na seznam aplikacij</item>
+        <item quantity="two">Vseх %1$d skritih aplikacij se bo vrnilo na seznam aplikacij</item>
+        <item quantity="few">Vseh %1$d skritih aplikacij se bo vrnilo na seznam aplikacij</item>
+        <item quantity="other">Vse %1$d skritih aplikacij se bodo vrnile na seznam aplikacij</item>
     </plurals>
 </resources>

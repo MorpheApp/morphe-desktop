@@ -20,6 +20,10 @@
         <item quantity="one">%1$d font</item>
         <item quantity="other">%1$d fonts</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d font s'ha afegit</item>
+        <item quantity="other">%1$d fonts s'han afegit</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d llibreria</item>
         <item quantity="other">%1$d llibreries</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s commits</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Mostra %1$d aplicació oculta</item>
+        <item quantity="other">Mostra %1$d aplicacions ocultes</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d aplicació oculta</item>
+        <item quantity="other">%1$d aplicacions ocultes</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d aplicació mostrada</item>
+        <item quantity="other">%1$d aplicacions mostrades</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d aplicació oculta tornarà a la teva llista d'aplicacions</item>
+        <item quantity="other">Totes les %1$d aplicacions ocultes tornaran a la teva llista d'aplicacions</item>
     </plurals>
 </resources>

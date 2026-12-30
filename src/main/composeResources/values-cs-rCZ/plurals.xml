@@ -30,6 +30,12 @@
         <item quantity="many">%1$d zdrojů</item>
         <item quantity="other">%1$d zdrojů</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">Přidán %1$d zdroj</item>
+        <item quantity="few">Přidáno %1$d zdrojů</item>
+        <item quantity="many">Přidáno %1$d zdrojů</item>
+        <item quantity="other">Přidáno %1$d zdrojů</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d knihovna</item>
         <item quantity="few">%1$d knihovny</item>
@@ -223,5 +229,29 @@
         <item quantity="few">+%1$s commitů</item>
         <item quantity="many">+%1$s commitů</item>
         <item quantity="other">+%1$s commitů</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Zobrazit %1$d skrytý aplikaci</item>
+        <item quantity="few">Zobrazit %1$d skrytých aplikací</item>
+        <item quantity="many">Zobrazit %1$d skrytých aplikací</item>
+        <item quantity="other">Zobrazit %1$d skrytých aplikací</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d aplikace byla skryta</item>
+        <item quantity="few">%1$d aplikací bylo skryto</item>
+        <item quantity="many">%1$d aplikací bylo skryto</item>
+        <item quantity="other">%1$d aplikací skryto</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d aplikace zobrazeno</item>
+        <item quantity="few">%1$d aplikací zobrazeno</item>
+        <item quantity="many">%1$d aplikací zobrazeno</item>
+        <item quantity="other">%1$d aplikací zobrazeno</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d skrytá aplikace se vrátí do seznamu aplikací</item>
+        <item quantity="few">Všech %1$d skrytých aplikací se vrátí do seznamu aplikací</item>
+        <item quantity="many">Všech %1$d skrytých aplikací se vrátí do seznamu aplikací</item>
+        <item quantity="other">Všech %1$d skrytých aplikací se vrátí do seznamu aplikací</item>
     </plurals>
 </resources>

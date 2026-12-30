@@ -15,6 +15,9 @@
     <plurals name="count_sources">
         <item quantity="other">%1$d 件のソース</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="other">%1$d 件のソースを追加しました</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="other">%1$d 件のライブラリ</item>
     </plurals>
@@ -112,5 +115,17 @@
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
         <item quantity="other">+%1$s コミット</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="other">%1$d 個の非表示アプリを表示</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="other">%1$d 個のアプリを非表示中</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="other">%1$d 個のアプリの非表示を解除しました</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="other">%1$d 個の非表示アプリすべてがアプリリストに戻ります</item>
     </plurals>
 </resources>

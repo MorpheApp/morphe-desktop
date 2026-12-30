@@ -15,6 +15,9 @@
     <string name="close">ปิด</string>
     <string name="trust">เชื่อถือได้</string>
     <string name="delete">ลบ</string>
+    <string name="hide">ซ่อน</string>
+    <string name="hidden">ซ่อนแล้ว</string>
+    <string name="unhide">แสดง</string>
     <string name="disabled_while_patching">ปิดใช้งานระหว่างแพตช์</string>
     <string name="drop_apk_here">วาง APK(s) ที่นี่</string>
     <string name="release_to_drop">ปล่อยเพื่อวาง</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">ถอนการติดตั้ง %1$s ไหม?</string>
     <string name="home_dialog_uninstall_message">การนี้จะนำ %1$s ออกจากอุปกรณ์ที่เชื่อมต่อ APK ที่แพตช์แล้วบนดิสก์และประวัติของคุณจะยังคงอยู่เว้นแต่คุณเลือกเป็นอย่างอื่นด้านล่าง</string>
     <string name="home_dialog_uninstall_also_forget">เอาออกจากแอปของคุณด้วย</string>
+    <string name="home_dialog_hide_title">ซ่อน %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s จะถูกซ่อนจากรายการแอป คุณสามารถเรียกคืนได้ตลอดเวลาจากแท็บที่ซ่อนอยู่ หรือค้นหาผ่านการค้นหา</string>
+    <string name="home_dialog_unhide_all_title">แสดงแอปทั้งหมด?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">จัดการแหล่งที่มา</string>
     <string name="home_header_multi_source_hint">แพตช์จากทุกแหล่งที่เปิดใช้จะถูกรวมเข้าด้วยกัน จัดการได้จากปุ่มแหล่งที่มาด้านบน</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">ทั้งหมด</string>
     <string name="home_filter_updates">อัปเดต</string>
     <string name="home_filter_on_device">บนอุปกรณ์</string>
+    <string name="home_filter_hidden">ซ่อนแล้ว</string>
+    <string name="home_all_apps_hidden_title">แอปทั้งหมดถูกซ่อน</string>
+    <string name="home_all_apps_hidden_subtitle">คุณได้ซ่อนทุกแอปในแคตตาล็อกแล้ว</string>
+    <string name="home_no_hidden_apps">ไม่มีแอปที่ซ่อนอยู่</string>
     <string name="home_group_by_source">ตามแหล่งที่มา</string>
     <string name="home_group_other">อื่น ๆ</string>
     <string name="home_card_recommended_version">แนะนำ · %1$s</string>
@@ -287,6 +297,9 @@
     <string name="home_action_update">อัปเดต</string>
     <string name="home_action_repatch">แพตช์ใหม่</string>
     <string name="home_action_uninstalling">กำลังถอนการติดตั้ง…</string>
+    <string name="home_action_hide_app">ซ่อนแอป</string>
+    <string name="home_action_unhide_app">แสดงแอป</string>
+    <string name="home_action_unhide_all">เลิกซ่อนทั้งหมด</string>
     <string name="home_detail_source_apk_label">APK ต้นทาง</string>
     <string name="home_detail_patch_bundle_label">ชุดแพตช์</string>
     <string name="home_detail_no_sources_enabled">ยังไม่ได้เปิดใช้แหล่งที่มา</string>
@@ -685,6 +698,20 @@
     <string name="sources_page_summary">เปิดใช้งานแล้ว %1$d จาก %2$d, %3$d แพตช์ ใน %4$d แอป</string>
     <string name="sources_page_priority_hint">ลากแหล่งที่มาเพื่อตั้งลำดับความสำคัญ ตัวเลขที่น้อยกว่าจะมีความสำคัญสูงกว่าเมื่อมีสองแหล่งที่มาที่มีแพตช์เดียวกัน</string>
     <string name="sources_page_reloading">กำลังโหลดแหล่งที่มาใหม่…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">นำเข้าจาก Manager</string>
+    <string name="sources_import_step_export">ใน Morphe Manager ให้ไปที่ การตั้งค่า $\rightarrow$ สำรองข้อมูล $\rightarrow$ การตั้งค่า Morphe แล้วแตะ ส่งออก</string>
+    <string name="sources_import_step_save">เลือก แหล่งข้อมูล ไว้แล้วบันทึกไฟล์</string>
+    <string name="sources_import_step_choose">ย้ายไฟล์ไปยังคอมพิวเตอร์เครื่องนี้แล้วเลือกไฟล์ด้านล่าง</string>
+    <string name="sources_import_local_note">ไฟล์ .mpp ในเครื่องจะไม่ถูกนำเข้า โปรดเพิ่มอีกครั้งด้วย เพิ่มแหล่งข้อมูล</string>
+    <string name="sources_import_choose_file">เลือกไฟล์</string>
+    <string name="sources_import_error_invalid">นี่ไม่ใช่ไฟล์การตั้งค่าที่ส่งออกจาก Morphe Manager</string>
+    <string name="sources_import_error_empty">ไฟล์นี้ไม่มีแหล่งข้อมูลที่จะนำเข้า โปรดเลือก แหล่งข้อมูล เมื่อคุณส่งออกจาก Manager</string>
+    <string name="sources_import_added_and_skipped">เพิ่มแล้ว %1$d รายการ, ข้าม %2$d รายการ</string>
+    <string name="sources_export">ส่งออกสำหรับ Manager</string>
+    <string name="sources_export_local_note">ไฟล์ .mpp ในเครื่องจะไม่ถูกรวมอยู่ด้วย</string>
+    <string name="sources_export_success">ส่งออกแหล่งที่มาแล้ว ใน Manager ให้นำเข้าไฟล์ด้วยตัวเลือก Merge with existing</string>
+    <string name="sources_export_failed">ไม่สามารถส่งออกแหล่งที่มาได้</string>
     <string name="source_card_version">เวอร์ชัน</string>
     <string name="source_card_refresh_tooltip">ตรวจสอบอีกครั้ง</string>
     <string name="source_card_refresh_description">ตรวจสอบ %1$s อีกครั้ง</string>
@@ -957,7 +984,7 @@
     <string name="settings_after_install_subtitle">ต้องเชื่อมต่ออุปกรณ์</string>
     <string name="settings_signing_subtitle">Keystore ที่ใช้สำหรับลงชื่อ APK ที่ถูกแพตช์</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android จะอัปเดตแอปที่ลงชื่อด้วยคีย์เดียวกันเท่านั้น หากแอปที่ติดตั้งใช้คีย์อื่น ให้เลือก keystore นั้นที่นี่</string>
+    <string name="settings_signing_same_key_note">Android จะอัปเดตแอปที่ลงชื่อด้วยคีย์เดียวกันเท่านั้น หากแอปที่ติดตั้งใช้คีย์ที่แตกต่างกัน ให้เลือก keystore นั้นที่นี่ Morphe Manager ส่งออกคีย์ใน การตั้งค่า → สำรองข้อมูล → คีย์ลงชื่อ</string>
     <string name="settings_strip_libs_subtitle">จะเก็บไว้เฉพาะสถาปัตยกรรมที่เลือกไว้ใน APK ที่ถูกแพตช์เท่านั้น</string>
     <string name="settings_developer_subtitle">สำหรับนักพัฒนาแพตช์</string>
     <string name="settings_about_up_to_date">เป็นเวอร์ชันล่าสุดแล้ว</string>
@@ -1433,7 +1460,7 @@
     <string name="handoff_unmount">เลิกเมานต์</string>
     <string name="handoff_another_phone">อุปกรณ์อื่น</string>
     <string name="handoff_fail_other_key_title">%1$s บน %2$s ใช้คีย์ที่แตกต่างกัน</string>
-    <string name="handoff_fail_other_key_desc">แอปที่ติดตั้งถูกลงนามด้วยคีย์ที่แตกต่างกัน โปรดเปลี่ยนแอป หรือลงนามด้วย keystore เดียวกัน</string>
+    <string name="handoff_fail_other_key_desc">แอปที่ติดตั้งถูกลงชื่อด้วยคีย์ที่แตกต่างกัน ให้แทนที่แอปดังกล่าว หรือลงชื่อด้วย keystore เดียวกัน หาก Morphe Manager เป็นผู้แพตช์ ให้ส่งออกคีย์จากที่นั่นใน การตั้งค่า → สำรองข้อมูล → คีย์ลงชื่อ เลือกคีย์นั้นในการตั้งค่าการลงชื่อที่นี่ แล้วแพตช์อีกครั้ง</string>
     <string name="handoff_fail_version_title">เวอร์ชันของ %1$s เดิมไม่ตรงกัน</string>
     <string name="handoff_fail_version_desc">การติดตั้ง Root mount ต้องใช้เวอร์ชันเดียวกับ APK นี้ โปรดอัปเดตแอปเดิมจาก Google Play ก่อน</string>
     <string name="handoff_fail_no_stock_title">ไม่ได้ติดตั้ง %1$s เดิม</string>
@@ -1447,7 +1474,7 @@
     <string name="handoff_copy_error">ข้อผิดพลาดการคัดลอก</string>
     <string name="handoff_signing_settings">การตั้งค่าการลงนาม</string>
     <string name="handoff_other_key_title">%2$s บน %1$s ใช้คีย์ที่แตกต่างกัน</string>
-    <string name="handoff_other_key_desc">Android ไม่สามารถอัปเดตแอปที่ลงลายเซ็นด้วยคีย์ที่แตกต่างกันได้ ให้แทนที่แอปเดิม หรือลงลายเซ็นด้วย keystore เดียวกัน</string>
+    <string name="handoff_other_key_desc">Android ไม่สามารถอัปเดตแอปที่ลงชื่อด้วยคีย์ที่แตกต่างกันได้ ให้แทนที่แอปที่มีอยู่ หรือลงชื่อด้วย keystore เดียวกัน หาก Morphe Manager เป็นผู้แพตช์ ให้ส่งออกคีย์จากที่นั่นใน การตั้งค่า → สำรองข้อมูล → คีย์ลงชื่อ เลือกคีย์นั้นในการตั้งค่าการลงชื่อที่นี่ แล้วแพตช์อีกครั้ง</string>
     <string name="handoff_replace_and_install">แทนที่และติดตั้ง</string>
     <string name="handoff_wipe_title">ถอนการติดตั้ง %1$s จาก %2$s ก่อน</string>
     <string name="handoff_wipe_desc">การถอนการติดตั้งจะลบข้อมูลแอปทั้งหมดอย่างถาวร แอปที่ถูกแพตช์จะเริ่มต้นใหม่ทั้งหมด</string>

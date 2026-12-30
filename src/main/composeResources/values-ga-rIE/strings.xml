@@ -15,6 +15,9 @@
     <string name="close">Dún</string>
     <string name="trust">Muinín</string>
     <string name="delete">Scrios</string>
+    <string name="hide">Folaigh</string>
+    <string name="hidden">I bhfolach</string>
+    <string name="unhide">Nochtadh</string>
     <string name="disabled_while_patching">Díchumasaithe le linn paisteála</string>
     <string name="drop_apk_here">Scaoil APK(anna) anseo</string>
     <string name="release_to_drop">Scaoil chun ligean dó titim</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Díshuiteáil %1$s?</string>
     <string name="home_dialog_uninstall_message">Baineann sé seo %1$s den ghléas ceangailte. Coinnítear an APK paistithe ar diosca agus do stair mura roghnaíonn tú a mhalairt thíos</string>
     <string name="home_dialog_uninstall_also_forget">Bain ó do chuid aipeanna freisin</string>
+    <string name="home_dialog_hide_title">Folaigh %1$s?</string>
+    <string name="home_dialog_hide_message">Déanfaidh %1$s a bheith folaithe ó liosta na n-aip. Is féidir leat é a athghcur ag aon ama ón gclár Folaithe nó é a aimsiú trí shucumaine</string>
+    <string name="home_dialog_unhide_all_title">Nocht gach aip?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Bainistigh foinsí</string>
     <string name="home_header_multi_source_hint">Déantar paistí ó gach foinse atá cumasaithe a chónascadh. Is féidir iad a bhainistiú tríd an gcnaipe foinsí thuas.</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Uile</string>
     <string name="home_filter_updates">Nuashonruithe</string>
     <string name="home_filter_on_device">Ar an ngléas</string>
+    <string name="home_filter_hidden">I bhfolach</string>
+    <string name="home_all_apps_hidden_title">Tá gach aipeanna i bhfolach</string>
+    <string name="home_all_apps_hidden_subtitle">Tá tú tar éis gach aip sa chatalóg a fholadh</string>
+    <string name="home_no_hidden_apps">Gan aon aipeanna i bhfolach</string>
     <string name="home_group_by_source">De réir foinse</string>
     <string name="home_group_other">Eile</string>
     <string name="home_card_recommended_version">Molta · %1$s</string>
@@ -298,6 +308,9 @@
     <string name="home_action_update">Nuashonrú</string>
     <string name="home_action_repatch">Athpháitseáil</string>
     <string name="home_action_uninstalling">Á dhíshuiteáil…</string>
+    <string name="home_action_hide_app">Folaigh aip</string>
+    <string name="home_action_unhide_app">Nocht aip</string>
+    <string name="home_action_unhide_all">Nocht gach rud</string>
     <string name="home_detail_source_apk_label">APK Foinseach</string>
     <string name="home_detail_patch_bundle_label">Beart paiste</string>
     <string name="home_detail_no_sources_enabled">Níl aon fhoinse cumasaithe</string>
@@ -697,6 +710,19 @@
     <string name="sources_page_summary">%1$d as %2$d cumasaithe, %3$d paiste thar %4$d aip</string>
     <string name="sources_page_priority_hint">Tarraing foinsí chun tosaíocht a shocrú. Bíonn tosaíocht ag uimhreacha níos ísle nuair a bhíonn an paiste céanna i gceist i dhá fhoinse</string>
     <string name="sources_page_reloading">Foinsí á n-athlódáil…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Iompórtáil ó Bainisteoir一项</string>
+    <string name="sources_import_step_export">I Morphe Manager, oscail Socruithe → Taisceáil → Socruithe Morphe agus tapáil Export</string>
+    <string name="sources_import_step_save">Coinnigh Foinsí roghnaithe agus sábháil an comhad</string>
+    <string name="sources_import_step_choose">Bog an comhad go dtí an ríomhaire seo agus roghnaigh é thíos</string>
+    <string name="sources_import_local_note">Ní iompórtáiltear comhaid .mpp áitiúla. Cuir leo arís le Cuir fonsa le</string>
+    <string name="sources_import_choose_file">Roghnaigh comhad</string>
+    <string name="sources_import_error_invalid">Ní comhad socruithe é seo anaonraíodh ó Morphe Manager</string>
+    <string name="sources_import_error_empty">Níl aon fhoinsí le hiompórtáil sa comhad seo. Roghnaigh Foinsí nuair aonraíonn tú é ó Bainisteoir</string>
+    <string name="sources_export">Easpórtáil don Bhainisteoir</string>
+    <string name="sources_export_local_note">Ní háireofar comhaid .mpp áitiúla</string>
+    <string name="sources_export_success">Easpórtáilte na foinsí. Sa Bhainisteoir, iompórtáil an comhad le "Ceangail le ceann existing"</string>
+    <string name="sources_export_failed">Níorbh fhéidir na foinsí a easpórtáil</string>
     <string name="source_card_version">Leagan</string>
     <string name="source_card_refresh_tooltip">Seiceáil arís</string>
     <string name="source_card_refresh_description">Seiceáil %1$s arís</string>
@@ -969,7 +995,7 @@
     <string name="settings_after_install_subtitle">Teastaíonn gléas nasctha</string>
     <string name="settings_signing_subtitle">Stór eochracha a úsáidtear chun comhaid APK paiteáilte a shíniú</string>
     <string name="settings_signing_keystore_title">Stór eochracha</string>
-    <string name="settings_signing_same_key_note">Ní dhéanann Android feidhmchlár a nuashonrú ach amháin má tá sé sínithe leis an eochair chéanna. Má úsáideann an feidhmchlár atá suiteáilte eochair dhifriúil, roghnaigh an stór eochracha sin anseo</string>
+    <string name="settings_signing_same_key_note">Ní dhéanann Android feidhmchlár a nuashonrú ach amháin má tá sé sínithe leis an eochair chéanna. Má úsáideann an feidhmchlár atá suiteáilte eochair dhifriúil, roghnaigh an stór eochracha sin anseo. Eascraíonn Morphe Manager a eochair i Socruithe → Tátáil → Eochair sínithe</string>
     <string name="settings_strip_libs_subtitle">Ní choinnítear ach ailtireachtaí roghnaithe san APK paisteáilte</string>
     <string name="settings_developer_subtitle">Do fhorbróirí paiste</string>
     <string name="settings_about_up_to_date">Cothrom le dáta</string>
@@ -1450,7 +1476,7 @@
     <string name="handoff_unmount">Díghléasadh</string>
     <string name="handoff_another_phone">Gléas eile</string>
     <string name="handoff_fail_other_key_title">Úsáideann %1$s ar %2$s eochair dhifriúil</string>
-    <string name="handoff_fail_other_key_desc">Tá an aip atá suiteáilte sínithe le heochair dhifriúil. Cuir ceann eile ina háit, nó sínigh í leis an stór eochracha céanna</string>
+    <string name="handoff_fail_other_key_desc">Tá an feidhmchlár atá suiteáilte sínithe le heochair dhifriúil. Athshéil é, nó sínigh leis an stór eochracha céanna. Má rinne Morphe Manager pátcháil air, eascraigh an eochair ansin i Socruithe → Tátáil → Eochair sínithe, roghnaigh í sna socruithe sínithe anseo agus déan pátcháil arís</string>
     <string name="handoff_fail_version_title">Mí-mheaitseáil leaganacha de %1$s</string>
     <string name="handoff_fail_version_desc">Teastaíonn an leagan céanna leis an APK seo le haghaidh gléasadh fréimhe. Déan an aip bhunaidh a nuashonrú ó Google Play ar dtús</string>
     <string name="handoff_fail_no_stock_title">Níl an stoc %1$s suiteáilte</string>
@@ -1464,7 +1490,7 @@
     <string name="handoff_copy_error">Earráid chóipeála</string>
     <string name="handoff_signing_settings">Socruithe sínithe</string>
     <string name="handoff_other_key_title">Úsáideann %2$s ar %1$s eochair dhifriúil</string>
-    <string name="handoff_other_key_desc">Ní féidir le Android aip a nuashonrú má tá sí sínithe le heochair dhifriúil. Cuir an aip atá ann cheana ina háit, nó sínigh í leis an stór eochracha céanna</string>
+    <string name="handoff_other_key_desc">Ní féidir le Android feidhmchlár a nuashonrú má tá sé sínithe le heochair dhifriúil. Athshéil an feidhmchlár atá ann, nó sínigh leis an stór eochracha céanna. Má rinne Morphe Manager pátcháil air, eascraigh an eochair ansin i Socruithe → Tátáil → Eochair sínithe, roghnaigh í sna socruithe sínithe anseo agus déan pátcháil arís</string>
     <string name="handoff_replace_and_install">Athchuir agus suiteáil</string>
     <string name="handoff_wipe_title">Díshuiteáil %1$s ó %2$s ar dtús</string>
     <string name="handoff_wipe_desc">Má dhéantar díshuiteáil, scriostar gach sonra a bhaineann leis an aip go buan. Tosóidh an aip phaisteáilte ón tús</string>

@@ -15,6 +15,9 @@
     <string name="close">Vala</string>
     <string name="trust">Thembela</string>
     <string name="delete">Susa</string>
+    <string name="hide">Fihla</string>
+    <string name="hidden">Ifihliwe</string>
+    <string name="unhide">Vula</string>
     <string name="disabled_while_patching">Kukhishwa ngenkathi kulungiswa</string>
     <string name="drop_apk_here">Faka i-APK(s) lapha</string>
     <string name="release_to_drop">Yiyeke ukuze uyifake</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Ukukhipha u-%1$s?</string>
     <string name="home_dialog_uninstall_message">Lokhu kususa u-%1$s kudivayisi exhunywe. I-APK ephathwe ediskini nomlando wakho kugcinwa ngaphandle kokuba ukhethe okunye ngezansi</string>
     <string name="home_dialog_uninstall_also_forget">Susa futhi ezinhlelweni zakho</string>
+    <string name="home_dialog_hide_title">Fihla u%1$s?</string>
+    <string name="home_dialog_hide_message">U%1$s uzofihliwa ohlelweni lwe-apps. Ungalubuyisela noma nini kusaba i-Hidden tab noma uluthole ngokusebenzisa ukusesha</string>
+    <string name="home_dialog_unhide_all_title">Vula zonke izinhlelo?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Phatha imithombo</string>
     <string name="home_header_multi_source_hint">Izinhlelo ezivela kuzo zonke izithombo ezivuliwe zihlanganiswe. Phatha ngenkinobho yemitombo engenhla</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Zonke</string>
     <string name="home_filter_updates">Izibuyekezo</string>
     <string name="home_filter_on_device">Kudivayisi</string>
+    <string name="home_filter_hidden">Ifihliwe</string>
+    <string name="home_all_apps_hidden_title">Zonke izinhlelo zifihliwe</string>
+    <string name="home_all_apps_hidden_subtitle">Ufihle zonke izinhlelo ekatalogini</string>
+    <string name="home_no_hidden_apps">Azikho izinhlelo ezifihliwe</string>
     <string name="home_group_by_source">Ngomthombo</string>
     <string name="home_group_other">Ezinye</string>
     <string name="home_card_recommended_version">Kunconyelwe · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">Vuselela</string>
     <string name="home_action_repatch">Lungisa futhi</string>
     <string name="home_action_uninstalling">Kususwa…</string>
+    <string name="home_action_hide_app">Fihla uhlelo</string>
+    <string name="home_action_unhide_app">Khombisa i-app</string>
+    <string name="home_action_unhide_all">Khombisa zonke</string>
     <string name="home_detail_source_apk_label">APK yomthombo</string>
     <string name="home_detail_patch_bundle_label">I-bundle ye-patch</string>
     <string name="home_detail_no_sources_enabled">Azikho izimthombo ezivunyelwe</string>
@@ -684,6 +697,20 @@
     <string name="sources_page_summary">%1$d kwe-%2$d kuvunyelwe, amaphetshi %3$d kuzinhlelo %4$d</string>
     <string name="sources_page_priority_hint">Hambisa imithombo ukuze ubeke ukubaluleka. Izinombolo ezincane zinikezwa ukubaluleka kakhulu lapho imithombo emibili ihlanganisa iphetshi elifanayo</string>
     <string name="sources_page_reloading">Kulayishwa kabusha imithombo…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Ngenisa kusuka ku-Manager</string>
+    <string name="sources_import_step_export">Ku-Morphe Manager, vula i-Settings → Backup → Morphe settings bese uchofoza u-Export</string>
+    <string name="sources_import_step_save">Shiya i-Sources ikhethiwe bese ugcina ifayela</string>
+    <string name="sources_import_step_choose">Yisa ifayela kule khompyutha bese ulikhetha ngezansi</string>
+    <string name="sources_import_local_note">Amafayela e- .mpp endawo ayingeniswa. Awengeze futhi ngokusebenzisa u-Add source</string>
+    <string name="sources_import_choose_file">Khetha ifayela</string>
+    <string name="sources_import_error_invalid">Leli akulona ifayela lezilungiselelo elikhiphwe ku-Morphe Manager</string>
+    <string name="sources_import_error_empty">Leli fayela alinazo izimithombo yokungeniswa. Khetha i-Sources lapho ulikhipha ku-Manager</string>
+    <string name="sources_import_added_and_skipped">%1$d kwengeziwe, %2$d kushiyelele</string>
+    <string name="sources_export">Thumela ku-Manager</string>
+    <string name="sources_export_local_note">Amafaili e- .mpp asemandleni awukhiphiwe</string>
+    <string name="sources_export_success">Imithombo ikhishiwe. Ku-Manager, faka ifayili usebenzisa i-Merge with existing</string>
+    <string name="sources_export_failed">Kukwazekile ukukhipha imithombo</string>
     <string name="source_card_version">Inguqulo</string>
     <string name="source_card_refresh_tooltip">Hlola futhi</string>
     <string name="source_card_refresh_description">Hlola %1$s futhi</string>
@@ -956,7 +983,7 @@
     <string name="settings_after_install_subtitle">Kudingeka idivayisi exhunywe</string>
     <string name="settings_signing_subtitle">I-Keystore esetshenziswe ukusayina ama-APK epatchiwe</string>
     <string name="settings_signing_keystore_title">I-Keystore</string>
-    <string name="settings_signing_same_key_note">I-Android ithuthukisa uhlelo olusayiniwe ngesikhiye esifanayo kuphela. Uma uhlelo olufakwe lusetshenzisa isikhiye esihlukile, khetha leyo keystore lapha</string>
+    <string name="settings_signing_same_key_note">I-Android ithupha i-app esayinawe ngekhiye efanayo kuphela. Uma i-app efakwe isebenzisa ikhiye elihlukile, khetha i-keystore lapha. I-Morphe Manager ikhipha ikhiye layo ku-Settings $\rightarrow$ Backup $\rightarrow$ Signing key</string>
     <string name="settings_strip_libs_subtitle">Izakhiwo ezikhethiwe kuphela ezigcinwe ku-APK epatchiwe</string>
     <string name="settings_developer_subtitle">Kuba abathuthukisi be-patch</string>
     <string name="settings_about_up_to_date">Sekuvuselelwe</string>
@@ -1432,7 +1459,7 @@
     <string name="handoff_unmount">Khulula</string>
     <string name="handoff_another_phone">Elinye idivayisi</string>
     <string name="handoff_fail_other_key_title">u%1$s ku %2$s usebenzisa ukhiye ohlukile</string>
-    <string name="handoff_fail_other_key_desc">I-app efakwe isayiniwe ngokhiye ohlukile. Yishintshe, noma usayine ngokusayina okufanayo</string>
+    <string name="handoff_fail_other_key_desc">I-app efakwe isayinawe ngekhiye elihlukile. Yiguqule, noma usayine nge-keystore efanayo. Uma i-Morphe Manager iyilungise, khipha ikhiye lapho ku-Settings $\rightarrow$ Backup $\rightarrow$ Signing key, uyikhethe ezilungelweni zokusayina lapha bese uyilungisa futhi</string>
     <string name="handoff_fail_version_title">Ukungafani kwe-version ye-Stock %1$s</string>
     <string name="handoff_fail_version_desc">I-Root mount idinga i-version efanayo nale APK. Vuselela i-app ye-stock ku-Google Play kuqala</string>
     <string name="handoff_fail_no_stock_title">I-Stock %1$s ayifakwe</string>
@@ -1446,7 +1473,7 @@
     <string name="handoff_copy_error">Iphutha lokukopisha</string>
     <string name="handoff_signing_settings">Izilungiselelo zesayina</string>
     <string name="handoff_other_key_title">%2$s ku-%1$s isebenzisa ukhiye ohlukile</string>
-    <string name="handoff_other_key_desc">Android ayikwazi ukuvuselela i-app esayiniwe ngokhiye ohlukile. Thatha indawo ye-app esekhona, nomausayine ngokhiye we-keystore ofanayo</string>
+    <string name="handoff_other_key_desc">I-Android ayikwazi ukuthupha i-app esayinawe ngekhiye elihlukile. Guqula i-app esekhona, noma usayine nge-keystore efanayo. Uma i-Morphe Manager iyilungise, khipha ikhiye lapho ku-Settings $\rightarrow$ Backup $\rightarrow$ Signing key, uyikhethe ezilungelweni zokusayina lapha bese uyilungisa futhi</string>
     <string name="handoff_replace_and_install">Thatha indawo ufake</string>
     <string name="handoff_wipe_title">Susa u-%1$s ku-%2$s kuqala</string>
     <string name="handoff_wipe_desc">Ukukhipha isusa yonke idatha ye-app ngokuhamba phakathi. I-app e-patched izoqala kabusha</string>

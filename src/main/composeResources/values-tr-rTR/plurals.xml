@@ -20,6 +20,10 @@
         <item quantity="one">%1$d kaynak</item>
         <item quantity="other">%1$d kaynak</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d kaynak eklendi</item>
+        <item quantity="other">%1$d kaynak eklendi</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d kitaplık</item>
         <item quantity="other">%1$d kitaplık</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s değişiklik</item>
         <item quantity="other">+%1$s commit</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d gizli uygulamayı göster</item>
+        <item quantity="other">%1$d gizli uygulamayı göster</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d uygulama gizli</item>
+        <item quantity="other">%1$d uygulama gizli</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d uygulama görünür hale getirildi</item>
+        <item quantity="other">%1$d uygulama görünür hale getirildi</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d gizli uygulama, uygulama listenize geri dönecek</item>
+        <item quantity="other">%1$d gizli uygulamanın tamamı, uygulama listenize geri dönecek</item>
     </plurals>
 </resources>

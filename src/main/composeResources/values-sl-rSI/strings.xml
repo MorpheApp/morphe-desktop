@@ -15,6 +15,9 @@
     <string name="close">Zapri</string>
     <string name="trust">Zaupanje</string>
     <string name="delete">Izbriši</string>
+    <string name="hide">Skrij</string>
+    <string name="hidden">Skrito</string>
+    <string name="unhide">Razkrij</string>
     <string name="disabled_while_patching">Onemogočeno med popravljanjem</string>
     <string name="drop_apk_here">Spustite APK(je) tukaj</string>
     <string name="release_to_drop">Spustite za odložitev</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Odstrani %1$s?</string>
     <string name="home_dialog_uninstall_message">To odstrani %1$s s povezane naprave. Popravljena datoteka APK na disku in vaša zgodovina ostaneta, razen če spodaj izberete drugače</string>
     <string name="home_dialog_uninstall_also_forget">Odstrani tudi iz »Vaših aplikacij«</string>
+    <string name="home_dialog_hide_title">Skriti %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s bo skrita s seznama aplikacij. Povrnite jo lahko kadar koli na zavihku Skriti ali jo poiščite z iskanjem</string>
+    <string name="home_dialog_unhide_all_title">Razkriti vse aplikacije?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Upravljaj vire</string>
     <string name="home_header_multi_source_hint">Popravki vseh omogočenih virov so združeni. Upravljajte jih z zgornjim gumbom za vire</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Vse</string>
     <string name="home_filter_updates">Posodobitve</string>
     <string name="home_filter_on_device">Na napravi</string>
+    <string name="home_filter_hidden">Skrito</string>
+    <string name="home_all_apps_hidden_title">Vse aplikacije so skrite</string>
+    <string name="home_all_apps_hidden_subtitle">Skrili ste vse aplikacije v katalogu</string>
+    <string name="home_no_hidden_apps">Ni skritih aplikacij</string>
     <string name="home_group_by_source">Po viru</string>
     <string name="home_group_other">Drugo</string>
     <string name="home_card_recommended_version">Priporočeno · %1$s</string>
@@ -288,6 +298,9 @@
     <string name="home_action_update">Posodobi</string>
     <string name="home_action_repatch">Znova popravi</string>
     <string name="home_action_uninstalling">Odstranjevanje…</string>
+    <string name="home_action_hide_app">Skrij aplikacijo</string>
+    <string name="home_action_unhide_app">Razkrij aplikacijo</string>
+    <string name="home_action_unhide_all">Razkrij vse</string>
     <string name="home_detail_source_apk_label">Izvorni APK</string>
     <string name="home_detail_patch_bundle_label">Sveženj popravkov</string>
     <string name="home_detail_no_sources_enabled">Ni omogočenih virov</string>
@@ -686,6 +699,19 @@
     <string name="sources_page_summary">%1$d od %2$d omogočeno, %3$d popravkov v %4$d aplikacijah</string>
     <string name="sources_page_priority_hint">Vire z vlečenjem postavite v prednostni vrstni red. Nižje številke imajo prednost, če dva vira vključujeta isti popravek</string>
     <string name="sources_page_reloading">Ponovno nalaganje virov...</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Uvozi iz Upravitelja</string>
+    <string name="sources_import_step_export">V Upravitelju Morphe odprite Nastavitve → Rezerva → Nastavitve Morphe in zaprte Eksport</string>
+    <string name="sources_import_step_save">Pustite izbrana Viri in shranite datoteko</string>
+    <string name="sources_import_step_choose">Prenesite datoteko na ta računalnik in jo izberite spodaj</string>
+    <string name="sources_import_local_note">Lokalne .mpp datoteke se ne uvozijo. Ponovno jih dodajte z možnostjo Dodaj vir</string>
+    <string name="sources_import_choose_file">Izberi datoteko</string>
+    <string name="sources_import_error_invalid">To ni datoteke z nastavitvami, izpraznjene iz Upravitelja Morphe</string>
+    <string name="sources_import_error_empty">Ta datoteka nima virov za uvoz. Ob eksportu iz Upravitelja izberite Viri</string>
+    <string name="sources_export">Izvozi za Manager</string>
+    <string name="sources_export_local_note">Lokalne datoteke .mpp niso vključene</string>
+    <string name="sources_export_success">Viri so izvoženi. V Managerju uvozite datoteko z možnostjo Zlepi z obstoječim</string>
+    <string name="sources_export_failed">Virov ni bilo mogoče izvoziti</string>
     <string name="source_card_version">Različica</string>
     <string name="source_card_refresh_tooltip">Preveri ponovno</string>
     <string name="source_card_refresh_description">Ponovno preveri %1$s</string>
@@ -958,7 +984,7 @@
     <string name="settings_after_install_subtitle">Potrebuje povezano napravo</string>
     <string name="settings_signing_subtitle">Shramba ključev za podpisovanje popravljenih datotek APK</string>
     <string name="settings_signing_keystore_title">Shramba ključev</string>
-    <string name="settings_signing_same_key_note">Android posodobi aplikacijo le, če je podpisana z istim ključem. Če nameščena aplikacija uporablja drug ključ, tukaj izberite tisti sklad ključev</string>
+    <string name="settings_signing_same_key_note">Android posodobi aplikacijo le, če je podpisana s istim ključem. Če nameščena aplikacija uporablja drug ključ, tukaj izberite tisto skladišče ključev. Morphe Manager izvozi svoj ključ v Nastavitve → Rezervne kopije → Podpisni ključ</string>
     <string name="settings_strip_libs_subtitle">V popravljenem APK se ohranijo samo izbrane arhitekture</string>
     <string name="settings_developer_subtitle">Za razvijalce popravkov</string>
     <string name="settings_about_up_to_date">Posodobljeno</string>
@@ -1434,7 +1460,7 @@
     <string name="handoff_unmount">Demontiraj</string>
     <string name="handoff_another_phone">Druga naprava</string>
     <string name="handoff_fail_other_key_title">%1$s na %2$s uporablja drug ključ</string>
-    <string name="handoff_fail_other_key_desc">Nameščena aplikacija je podpisana z drugim ključem. Zamenjajte jo ali podpisajte z istim skladiščem ključev</string>
+    <string name="handoff_fail_other_key_desc">Nameščena aplikacija je podpisana z drugim ključem. Zamenjajte jo ali podpisajte z istim skladiščem ključev. Če jo je popravil Morphe Manager, izvozite ključ tam v Nastavitve → Rezervne kopije → Podpisni ključ, izberite ga tukaj v nastavitvah podpisa in ponovite popravek</string>
     <string name="handoff_fail_version_title">Neusklajenost različice osnovne aplikacije %1$s</string>
     <string name="handoff_fail_version_desc">Korenska montaža zahteva isto različico kot ta APK. Najprej posodobite osnovno aplikacijo iz trgovine Google Play</string>
     <string name="handoff_fail_no_stock_title">Osnovna aplikacija %1$s ni nameščena</string>
@@ -1448,7 +1474,7 @@
     <string name="handoff_copy_error">Napaka pri kopiranju</string>
     <string name="handoff_signing_settings">Nastavitve podpisa</string>
     <string name="handoff_other_key_title">%2$s na %1$s uporablja drug ključ</string>
-    <string name="handoff_other_key_desc">Android ne more posodobiti aplikacije, podpisane z drugim ključem. Zamenjajte obstoječo aplikacijo ali podpisajte z istim skladiščem ključev</string>
+    <string name="handoff_other_key_desc">Android ne more posodobiti aplikacije, ki je podpisana z drugim ključem. Zamenjajte obstoječo aplikacijo ali podpisajte z istim skladiščem ključev. Če jo je popravil Morphe Manager, izvozite ključ tam v Nastavitve → Rezervne kopije → Podpisni ključ, izberite ga tukaj v nastavitvah podpisa in ponovite popravek</string>
     <string name="handoff_replace_and_install">Zamenjaj in namesti</string>
     <string name="handoff_wipe_title">Najprej odstranite %1$s z %2$s</string>
     <string name="handoff_wipe_desc">Odstranitev trajno izbriše vse podatke aplikacije. Popravljena aplikacija se bo začela ponovno</string>

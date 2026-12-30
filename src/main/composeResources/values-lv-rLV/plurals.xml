@@ -25,6 +25,11 @@
         <item quantity="one">%1$d avots</item>
         <item quantity="other">%1$d avoti</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="zero">Pievienots %1$d avoti</item>
+        <item quantity="one">Pievienots %1$d avots</item>
+        <item quantity="other">Pievienoti %1$d avoti</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="zero">%1$d bibliotēkas</item>
         <item quantity="one">%1$d bibliotēka</item>
@@ -186,5 +191,25 @@
         <item quantity="zero">+%1$s commitu</item>
         <item quantity="one">+%1$s commits</item>
         <item quantity="other">+%1$s commitu</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="zero">Rādīt %1$d paslēptās lietotnes</item>
+        <item quantity="one">Rādīt %1$d paslēptu lietotni</item>
+        <item quantity="other">Rādīt %1$d paslēptas lietotnes</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="zero">Paslēptas %1$d lietotnes</item>
+        <item quantity="one">%1$d lietotne paslēpta</item>
+        <item quantity="other">%1$d lietotnes paslēptas</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="zero">Atklātas %1$d lietotnes</item>
+        <item quantity="one">%1$d lietotne atklāta</item>
+        <item quantity="other">%1$d lietotnes atmaskotas</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="zero">Visas %1$d slēptās lietotnes tiks atgriezti jūsu lietotņu sarakstā</item>
+        <item quantity="one">%1$d slēpta lietotne tiks atgriezta jūsu lietotņu sarakstā</item>
+        <item quantity="other">Visas %1$d slēptās lietotnes tiks atgriezti jūsu lietotņu sarakstā</item>
     </plurals>
 </resources>

@@ -15,6 +15,9 @@
     <string name="close">Закрити</string>
     <string name="trust">Довіряти</string>
     <string name="delete">Видалити</string>
+    <string name="hide">Приховати</string>
+    <string name="hidden">Приховано</string>
+    <string name="unhide">Показати</string>
     <string name="disabled_while_patching">Вимкнено під час патчингу</string>
     <string name="drop_apk_here">Перетягніть файли APK сюди</string>
     <string name="release_to_drop">Відпустіть, щоб додати</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Видалити %1$s?</string>
     <string name="home_dialog_uninstall_message">Це видалить %1$s з підключеного пристрою. Пропатчений APK на диску та ваша історія зберігаються, якщо ви не оберете інакше нижче</string>
     <string name="home_dialog_uninstall_also_forget">Також видалити з "Ваших застосунків"</string>
+    <string name="home_dialog_hide_title">Приховати %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s буде приховано зі списку застосунків. Ви можете відновити його в будь-який час із вкладки "Приховані" або знайти за допомогою пошуку</string>
+    <string name="home_dialog_unhide_all_title">Показати всі застосунки?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Керування джерелами</string>
     <string name="home_header_multi_source_hint">Патчі з усіх увімкнених джерел об'єднуються. Керуйте ними за допомогою кнопки джерел вище</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Усі</string>
     <string name="home_filter_updates">Оновлення</string>
     <string name="home_filter_on_device">На пристрої</string>
+    <string name="home_filter_hidden">Приховано</string>
+    <string name="home_all_apps_hidden_title">Усі застосунки приховані</string>
+    <string name="home_all_apps_hidden_subtitle">Ви приховали всі застосунки в каталозі</string>
+    <string name="home_no_hidden_apps">Немає прихованих застосунків</string>
     <string name="home_group_by_source">За джерелом</string>
     <string name="home_group_other">Інше</string>
     <string name="home_card_recommended_version">Рекомендовано · %1$s</string>
@@ -298,6 +308,9 @@
     <string name="home_action_update">Оновити</string>
     <string name="home_action_repatch">Перепатчити</string>
     <string name="home_action_uninstalling">Видалення…</string>
+    <string name="home_action_hide_app">Приховати застосунок</string>
+    <string name="home_action_unhide_app">Показати застосунок</string>
+    <string name="home_action_unhide_all">Показати всі</string>
     <string name="home_detail_source_apk_label">Вихідний APK</string>
     <string name="home_detail_patch_bundle_label">Пакет патчів</string>
     <string name="home_detail_no_sources_enabled">Не ввімкнено жодного джерела</string>
@@ -478,7 +491,7 @@
     <string name="patching_error_failed_patches">Невдалі патчі: %1$s</string>
     <!-- Patching Screen - Rotating Messages -->
     <string name="patcher_message_1">Перетворення вашого застосунку на щось круте… 🏆</string>
-    <string name="patcher_message_2">Навчаємо старі застосунки новим трюкам… 🎩</string>
+    <string name="patcher_message_2">Навчаємо старі застосунки нових трюків… 🎩</string>
     <string name="patcher_message_3">Надаємо вашому застосунку цифрову прокачку… 🔧</string>
     <string name="patcher_message_4">Заварюємо цифрову магію… ☕</string>
     <string name="patcher_message_5">Рекомендується зробити перерву на каву… ☕</string>
@@ -486,8 +499,8 @@
     <string name="patcher_message_7">Налаштування 1 та 0… 🤖</string>
     <string name="patcher_message_8">Розплутування цифрового спагеті… 🍝</string>
     <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
-    <string name="patcher_message_9">Виправляємо баги в непропатченому застосунку… 🪲</string>
-    <string name="patcher_message_10">Великі патчі варті очікування… ⏳</string>
+    <string name="patcher_message_9">Виправляємо помилки в непропатченому застосунку… 🪲</string>
+    <string name="patcher_message_10">Чудові патчі варті очікування… ⏳</string>
     <string name="patcher_message_11">Полірування пікселів до блиску… 💎</string>
     <string name="patcher_message_12">Будь ласка, залишайтеся на місці, поки капітан не вимкне знак "Триває патчинг"… 💺✈️</string>
     <string name="patcher_message_13">Готуємо ваш пропатчений застосунок, гарячий і свіжий… 🍳</string>
@@ -697,6 +710,20 @@
     <string name="sources_page_summary">Увімкнено %1$d з %2$d, %3$d патчів у %4$d застосунках</string>
     <string name="sources_page_priority_hint">Перетягуйте джерела, щоб задати пріоритет. Менші числа мають вищий пріоритет, коли два джерела містять той самий патч</string>
     <string name="sources_page_reloading">Перезавантаження джерел…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Імпорт із Manager</string>
+    <string name="sources_import_step_export">У Morphe Manager відкрийте Налаштування → Резервне копіювання → Налаштування Morphe та натисніть Експорт</string>
+    <string name="sources_import_step_save">Залиште пункт "Джерела" вибраним і збережіть файл</string>
+    <string name="sources_import_step_choose">Перемістіть файл на цей комп'ютер і виберіть його нижче</string>
+    <string name="sources_import_local_note">Локальні файли .mpp не імпортуються. Додайте їх знову за допомогою пункту "Додати джерело"</string>
+    <string name="sources_import_choose_file">Вибрати файл</string>
+    <string name="sources_import_error_invalid">Це не файл налаштувань, експортований із Morphe Manager</string>
+    <string name="sources_import_error_empty">У цьому файлі немає джерел для імпорту. Виберіть "Джерела" під час експорту з Manager</string>
+    <string name="sources_import_added_and_skipped">Додано: %1$d, пропущено: %2$d</string>
+    <string name="sources_export">Експорт для Manager</string>
+    <string name="sources_export_local_note">Локальні файли .mpp не включено</string>
+    <string name="sources_export_success">Джерела експортовано. У Manager імпортуйте файл за допомогою опції "Об'єднати з наявними"</string>
+    <string name="sources_export_failed">Не вдалося експортувати джерела</string>
     <string name="source_card_version">Версія</string>
     <string name="source_card_refresh_tooltip">Перевірити ще раз</string>
     <string name="source_card_refresh_description">Перевірити %1$s ще раз</string>
@@ -969,7 +996,7 @@
     <string name="settings_after_install_subtitle">Потрібен підключений пристрій</string>
     <string name="settings_signing_subtitle">Сховище ключів для підпису пропатчених APK</string>
     <string name="settings_signing_keystore_title">Сховище ключів</string>
-    <string name="settings_signing_same_key_note">Android оновлює лише той застосунок, який підписаний тим самим ключем. Якщо встановлений застосунок використовує інший ключ, виберіть відповідне сховище ключів тут</string>
+    <string name="settings_signing_same_key_note">Android оновлює лише той застосунок, який підписаний тим самим ключем. Якщо встановлений застосунок використовує інший ключ, виберіть відповідне сховище ключів тут. Morphe Manager експортує свій ключ у Налаштування $\rightarrow$ Резервне копіювання $\rightarrow$ Ключ підпису</string>
     <string name="settings_strip_libs_subtitle">У пропатченому APK зберігаються лише вибрані архітектури</string>
     <string name="settings_developer_subtitle">Для розробників патчів</string>
     <string name="settings_about_up_to_date">Актуальна версія</string>
@@ -1450,7 +1477,7 @@
     <string name="handoff_unmount">Розмонтувати</string>
     <string name="handoff_another_phone">Інший пристрій</string>
     <string name="handoff_fail_other_key_title">%1$s на %2$s використовує інший ключ</string>
-    <string name="handoff_fail_other_key_desc">Встановлений застосунок підписаний іншим ключем. Замініть його або підпишіть тим самим сховищем ключів</string>
+    <string name="handoff_fail_other_key_desc">Встановлений застосунок підписаний іншим ключем. Замініть його або підпишіть тим самим сховищем ключів. Якщо Morphe Manager застосував патч, експортуйте ключ там у Налаштування $\rightarrow$ Резервне копіювання $\rightarrow$ Ключ підпису, виберіть його в налаштуваннях підпису тут і застосуйте патч знову</string>
     <string name="handoff_fail_version_title">Невідповідність версії оригінального %1$s</string>
     <string name="handoff_fail_version_desc">Для root-монтування потрібна та сама версія, що й у цього APK. Спочатку оновіть оригінальний застосунок із Google Play</string>
     <string name="handoff_fail_no_stock_title">Оригінальний %1$s не встановлено</string>
@@ -1464,7 +1491,7 @@
     <string name="handoff_copy_error">Скопіювати помилку</string>
     <string name="handoff_signing_settings">Налаштування підпису</string>
     <string name="handoff_other_key_title">%2$s на %1$s використовує інший ключ</string>
-    <string name="handoff_other_key_desc">Android не може оновити застосунок, підписаний іншим ключем. Замініть наявний застосунок або підпишіть тим самим сховищем ключів</string>
+    <string name="handoff_other_key_desc">Android не може оновити застосунок, підписаний іншим ключем. Замініть існуючий застосунок або підпишіть тим самим сховищем ключів. Якщо Morphe Manager застосував патч, експортуйте ключ там у Налаштування $\rightarrow$ Резервне копіювання $\rightarrow$ Ключ підпису, виберіть його в налаштуваннях підпису тут і застосуйте патч знову</string>
     <string name="handoff_replace_and_install">Замінити та встановити</string>
     <string name="handoff_wipe_title">Спочатку видаліть %1$s з %2$s</string>
     <string name="handoff_wipe_desc">Видалення назавжди стирає всі дані застосунку. Пропатчений застосунок запуститься з нуля</string>

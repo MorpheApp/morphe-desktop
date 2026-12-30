@@ -15,6 +15,9 @@
     <string name="close">إغلاق</string>
     <string name="trust">موثوق</string>
     <string name="delete">حذف</string>
+    <string name="hide">إخفاء</string>
+    <string name="hidden">مخفي</string>
+    <string name="unhide">إظهار</string>
     <string name="disabled_while_patching">معطّل أثناء التعديل</string>
     <string name="drop_apk_here">أفلت ملف (ملفات) APK هنا</string>
     <string name="release_to_drop">أفلت الملف هنا</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">إلغاء تثبيت %1$s؟</string>
     <string name="home_dialog_uninstall_message">يؤدي هذا إلى إزالة %1$s من الجهاز المتصل. يتم الاحتفاظ بـ APK المعدل على ذاكرة التخزين وسجلك ما لم تختر خلاف ذلك أدناه</string>
     <string name="home_dialog_uninstall_also_forget">إزالة أيضًا من تطبيقاتك</string>
+    <string name="home_dialog_hide_title">إخفاء %1$s؟</string>
+    <string name="home_dialog_hide_message">سيتم إخفاء %1$s من قائمة التطبيقات. يمكنك استعادته في أي وقت من علامة تبويب "المخفية" أو العثور عليه عبر البحث</string>
+    <string name="home_dialog_unhide_all_title">إلغاء إخفاء جميع التطبيقات؟</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">إدارة المصادر</string>
     <string name="home_header_multi_source_hint">يتم دمج التعديلات من كل مصدر مفعّل. يمكنك الإدارة من زر المصادر أعلاه</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">الكل</string>
     <string name="home_filter_updates">التحديثات</string>
     <string name="home_filter_on_device">على الجهاز</string>
+    <string name="home_filter_hidden">مخفي</string>
+    <string name="home_all_apps_hidden_title">تم إخفاء جميع التطبيقات</string>
+    <string name="home_all_apps_hidden_subtitle">لقد قمت بإخفاء كل تطبيق في الكتالوج</string>
+    <string name="home_no_hidden_apps">لا تطبيقات مخفية</string>
     <string name="home_group_by_source">حسب المصدر</string>
     <string name="home_group_other">أخرى</string>
     <string name="home_card_recommended_version">مُوصّى به · %1$s</string>
@@ -296,6 +306,9 @@
     <string name="home_action_update">تحديث</string>
     <string name="home_action_repatch">إعادة التعديل</string>
     <string name="home_action_uninstalling">جارٍ إلغاء التثبيت…</string>
+    <string name="home_action_hide_app">إخفاء التطبيق</string>
+    <string name="home_action_unhide_app">إلغاء إخفاء التطبيق</string>
+    <string name="home_action_unhide_all">إلغاء إخفاء الكل</string>
     <string name="home_detail_source_apk_label">APK المصدر</string>
     <string name="home_detail_patch_bundle_label">حُزمة التعديل</string>
     <string name="home_detail_no_sources_enabled">لا توجد مصادر مفعّلة</string>
@@ -695,6 +708,19 @@
     <string name="sources_page_summary">تم تفعيل %1$d من %2$d، %3$d تعديل عبر %4$d تطبيق</string>
     <string name="sources_page_priority_hint">اسحب المصادر لتعيين الأولوية. تأخذ الأرقام الأقل الأولوية عندما يتضمن مصدران نفس التعديل</string>
     <string name="sources_page_reloading">جارٍ إعادة تحميل المصادر…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">استيراد من Manager</string>
+    <string name="sources_import_step_export">في Morphe Manager، افتح الإعدادات ← النسخ الاحتياطي ← إعدادات Morphe ثم اضغط على تصدير</string>
+    <string name="sources_import_step_save">أبقِ خيار المصادر محددًا ثم احفظ الملف</string>
+    <string name="sources_import_step_choose">انقل الملف إلى هذا الكمبيوتر واختره أدناه</string>
+    <string name="sources_import_local_note">لا يتم استيراد ملفات .mpp المحلية. أضفها مجددًا باستخدام إضافة مصدر</string>
+    <string name="sources_import_choose_file">اختر الملف</string>
+    <string name="sources_import_error_invalid">هذا ليس ملف إعدادات تم تصديره من Morphe Manager</string>
+    <string name="sources_import_error_empty">لا يحتوي هذا الملف على مصادر لاستيرادها. حدد المصادر عند تصديره من Manager</string>
+    <string name="sources_export">تصدير من أجل المدير</string>
+    <string name="sources_export_local_note">ملفات .mpp المحلية غير مدرجة</string>
+    <string name="sources_export_success">تم تصدير المصادر. في المدير، قم باستيراد الملف باستخدام "دمج مع الموجود"</string>
+    <string name="sources_export_failed">تعذر تصدير المصادر</string>
     <string name="source_card_version">الإصدار</string>
     <string name="source_card_refresh_tooltip">التحقق مرة أخرى</string>
     <string name="source_card_refresh_description">التحقق من %1$s مرة أخرى</string>
@@ -967,7 +993,7 @@
     <string name="settings_after_install_subtitle">يتطلب جهازًا متصلًا</string>
     <string name="settings_signing_subtitle">Keystore المستخدم لتوقيع ملفات APK المعدلة</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">يقوم Android فقط بتحديث التطبيق الموقع بنفس المفتاح. إذا كان التطبيق المثبت يستخدم مفتاحًا مختلفًا، فحدد مخزن المفاتيح ذلك هنا</string>
+    <string name="settings_signing_same_key_note">يقوم Android فقط بتحديث التطبيق الموقع بنفس المفتاح. إذا كان التطبيق المثبت يستخدم مفتاحًا مختلفًا، فحدد مخزن المفاتيح ذلك هنا. يقوم Morphe Manager بتصدير مفتاحه في الإعدادات ← النسخ الاحتياطي ← مفتاح التوقيع</string>
     <string name="settings_strip_libs_subtitle">يتم الاحتفاظ بالمعماريات المحددة فقط في ملف APK المعدل</string>
     <string name="settings_developer_subtitle">لمطوري التعديلات</string>
     <string name="settings_about_up_to_date">محدَّث</string>
@@ -1445,7 +1471,7 @@
     <string name="handoff_unmount">Unmount</string>
     <string name="handoff_another_phone">جهاز آخر</string>
     <string name="handoff_fail_other_key_title">يستخدم %1$s على %2$s مفتاحًا مختلفًا</string>
-    <string name="handoff_fail_other_key_desc">التطبيق المثبت موقع بمفتاح مختلف. استبدله، أو قم بالتوقيع باستخدام نفس Keystore</string>
+    <string name="handoff_fail_other_key_desc">التطبيق المثبت موقع بمفتاح مختلف. استبدله، أو قم بالتوقيع باستخدام مخزن المفاتيح نفسه. إذا قام Morphe Manager بترقيعه، فقم بتصدير المفتاح من هناك في الإعدادات ← النسخ الاحتياطي ← مفتاح التوقيع، وحدده في إعدادات التوقيع هنا وقم بالترقيع مرة أخرى</string>
     <string name="handoff_fail_version_title">عدم تطابق إصدار %1$s الأصلي</string>
     <string name="handoff_fail_version_desc">يتطلب تثبيت Root نفس إصدار ملف APK هذا. يرجى تحديث التطبيق الأصلي من Google Play أولًا</string>
     <string name="handoff_fail_no_stock_title">%1$s الأصلي غير مثبت</string>
@@ -1459,7 +1485,7 @@
     <string name="handoff_copy_error">خطأ في النسخ</string>
     <string name="handoff_signing_settings">إعدادات التوقيع</string>
     <string name="handoff_other_key_title">يستخدم %2$s على %1$s مفتاحًا مختلفًا</string>
-    <string name="handoff_other_key_desc">لا يمكن لنظام Android تحديث تطبيق موقع بمفتاح مختلف. استبدل التطبيق الحالي، أو قم بالتوقيع باستخدام نفس Keystore</string>
+    <string name="handoff_other_key_desc">لا يمكن لـ Android تحديث تطبيق موقع بمفتاح مختلف. استبدل التطبيق الحالي، أو قم بالتوقيع باستخدام مخزن المفاتيح نفسه. إذا قام Morphe Manager بترقيعه، فقم بتصدير المفتاح من هناك في الإعدادات ← النسخ الاحتياطي ← مفتاح التوقيع، وحدده في إعدادات التوقيع هنا وقم بالترقيع مرة أخرى</string>
     <string name="handoff_replace_and_install">استبدال وتثبيت</string>
     <string name="handoff_wipe_title">قم بإلغاء تثبيت %1$s من %2$s أولًا</string>
     <string name="handoff_wipe_desc">يؤدي إلغاء التثبيت إلى مسح كل بيانات التطبيق نهائيًا. سيبدأ التطبيق المعدل من جديد</string>

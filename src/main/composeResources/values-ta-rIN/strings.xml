@@ -15,6 +15,9 @@
     <string name="close">மூடு</string>
     <string name="trust">நம்பகமானது</string>
     <string name="delete">அழி</string>
+    <string name="hide">மறை</string>
+    <string name="hidden">மறைக்கப்பட்டது</string>
+    <string name="unhide">மறைப்பை நீக்கு</string>
     <string name="disabled_while_patching">பேட்ச் செய்யும் போது முடக்கப்பட்டிருக்கும்</string>
     <string name="drop_apk_here">APK(களை) இங்கே விடவும்</string>
     <string name="release_to_drop">விடுவிக்கவும்</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s ஐ நிறுவலை நீக்க வேண்டுமா?</string>
     <string name="home_dialog_uninstall_message">இது இணைக்கப்பட்ட சாதனத்திலிருந்து %1$s ஐ நீக்குகிறது. நீங்கள் கீழே வேறுவிதமாகத் தேர்ந்தெடுக்காவிட்டால், டிஸ்க்கில் உள்ள பேட்ச் செய்யப்பட்ட APK மற்றும் உங்கள் வரலாறு அப்படியே இருக்கும்</string>
     <string name="home_dialog_uninstall_also_forget">உங்கள் ஆப்ஸ்களில் இருந்தும் நீக்கவும்</string>
+    <string name="home_dialog_hide_title">%1$s ஐ மறைக்கவா?</string>
+    <string name="home_dialog_hide_message">%1$s செயலிகளின் பட்டியலிலிருந்து மறைக்கப்படும். நீங்கள் அதை எப்போது வேண்டுமானாலும் மறைக்கப்பட்ட தாவலில் இருந்து மீட்டெடுக்கலாம் அல்லது தேடல் மூலம் கண்டறியலாம்</string>
+    <string name="home_dialog_unhide_all_title">அனைத்து செயலிகளையும் மறைக்க நீக்கவா?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">மூலங்களை நிர்வகிக்கவும்</string>
     <string name="home_header_multi_source_hint">செயல்படுத்தப்பட்ட ஒவ்வொரு மூலத்திலிருந்தும் பேட்ச்கள் இணைக்கப்பட்டுள்ளன. மேலே உள்ள மூலங்கள் பொத்தானிலிருந்து நிர்வகிக்கவும்</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">அனைத்தும்</string>
     <string name="home_filter_updates">புதுப்பிப்புகள்</string>
     <string name="home_filter_on_device">சாதனத்தில்</string>
+    <string name="home_filter_hidden">மறைக்கப்பட்டவை</string>
+    <string name="home_all_apps_hidden_title">அனைத்து செயலிகளும் மறைக்கப்பட்டுள்ளன</string>
+    <string name="home_all_apps_hidden_subtitle">கேட்டலாக்கில் உள்ள அனைத்து செயலிகளையும் நீங்கள் மறைத்துவிட்டீர்கள்</string>
+    <string name="home_no_hidden_apps">மறைக்கப்பட்ட செயலிகள் எதுவுமில்லை</string>
     <string name="home_group_by_source">மூலத்தின் அடிப்படையில்</string>
     <string name="home_group_other">மற்றவை</string>
     <string name="home_card_recommended_version">பரிந்துரைக்கப்பட்டது · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">புதுப்பி</string>
     <string name="home_action_repatch">மீண்டும் பேட்ச் செய்</string>
     <string name="home_action_uninstalling">நீக்கப்படுகிறது…</string>
+    <string name="home_action_hide_app">செயலியை மறை</string>
+    <string name="home_action_unhide_app">செயலியின் மறைப்பை நீக்கு</string>
+    <string name="home_action_unhide_all">அனைத்தையும் மறைக்க நீக்கு</string>
     <string name="home_detail_source_apk_label">மூல APK</string>
     <string name="home_detail_patch_bundle_label">பேட்ச் தொகுப்பு</string>
     <string name="home_detail_no_sources_enabled">மூலங்கள் எதுவும் செயல்படுத்தப்படவில்லை</string>
@@ -683,6 +696,20 @@
     <string name="sources_page_summary">%2$d-இல் %1$d இயக்கப்பட்டது, %4$d செயலிகளில் %3$d பேட்ச்கள்</string>
     <string name="sources_page_priority_hint">முன்னுரிமையை நிர்ணயிக்க மூலங்களை இழுக்கவும். இரண்டு மூலங்களில் ஒரே பேட்ச் இருக்கும்போது குறைந்த எண்கள் முன்னுரிமை பெறும்</string>
     <string name="sources_page_reloading">மூலங்கள் மீண்டும் ஏற்றப்படுகின்றன…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">மேலாளரிடமிருந்து இறக்குமதி செய்யவும்</string>
+    <string name="sources_import_step_export">Morphe மேலாளரில், Settings → Backup → Morphe settings என்பதற்குச் சென்று Export என்பதைத் தட்டவும்</string>
+    <string name="sources_import_step_save">Sources என்பதைத் தேர்ந்தெடுத்து கோப்பைச் சேமிக்கவும்</string>
+    <string name="sources_import_step_choose">கோப்பை இந்த கணினிக்கு நகர்த்தி கீழே அதைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="sources_import_local_note">உள்ளூர் .mpp கோப்புகள் இறக்குமதி செய்யப்படாது. Add source மூலம் அவற்றை மீண்டும் சேர்க்கவும்</string>
+    <string name="sources_import_choose_file">கோப்பைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="sources_import_error_invalid">இது Morphe மேலாளரிலிருந்து ஏற்றுமதி செய்யப்பட்ட அமைப்புகள் கோப்பு அல்ல</string>
+    <string name="sources_import_error_empty">இந்தக் கோப்பில் இறக்குமதி செய்ய ஆதாரங்கள் ஏதுமில்லை. மேலாளரிலிருந்து ஏற்றுமதி செய்யும்போது Sources என்பதைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="sources_import_added_and_skipped">%1$d சேர்க்கப்பட்டது, %2$d தவிர்க்கப்பட்டது</string>
+    <string name="sources_export">மேலாளருக்காக ஏற்றுமதி செய்க</string>
+    <string name="sources_export_local_note">உள்ளூர் .mpp கோப்புகள் சேர்க்கப்படவில்லை</string>
+    <string name="sources_export_success">மூலங்கள் ஏற்றுமதி செய்யப்பட்டன. மேலாளரில், 'தற்போதுள்ளதோடு ஒன்றிணை' விருப்பத்துடன் கோப்பை இறக்குமதி செய்யவும்</string>
+    <string name="sources_export_failed">மூலங்களை ஏற்றுமதி செய்ய முடியவில்லை</string>
     <string name="source_card_version">பதிப்பு</string>
     <string name="source_card_refresh_tooltip">மீண்டும் சரிபார்க்கவும்</string>
     <string name="source_card_refresh_description">%1$s-ஐ மீண்டும் சரிபார்க்கவும்</string>
@@ -955,7 +982,7 @@
     <string name="settings_after_install_subtitle">இணைக்கப்பட்ட சாதனம் தேவை</string>
     <string name="settings_signing_subtitle">மாற்றியமைக்கப்பட்ட APK-களில் கையொப்பமிடப் பயன்படுத்தப்படும் கீஸ்டோர்</string>
     <string name="settings_signing_keystore_title">கீஸ்டோர்</string>
-    <string name="settings_signing_same_key_note">ஒரே விசையினால் கையொப்பமிடப்பட்ட செயலியை மட்டுமே Android மேம்படுத்தும். நிறுவப்பட்ட செயலி வேறு விசையைப் பயன்படுத்தினால், இங்கே அந்த கீஸ்டோரைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="settings_signing_same_key_note">ஒரே விசையுடன் கையொப்பமிடப்பட்ட செயலியை மட்டுமே Android புதுப்பிக்கும். நிறுவப்பட்ட செயலி வேறு விசையைப் பயன்படுத்தினால், அந்த கீஸ்டோரை இங்கே தேர்ந்தெடுக்கவும். Morphe Manager அதன் விசையை Settings → Backup → Signing key என்பதில் ஏற்றுமதி செய்கிறது</string>
     <string name="settings_strip_libs_subtitle">தேர்ந்தெடுக்கப்பட்ட கட்டமைப்புகள் மட்டுமே பேட்ச் செய்யப்பட்ட APK-இல் வைக்கப்படும்</string>
     <string name="settings_developer_subtitle">பேட்ச் உருவாக்குநர்களுக்காக</string>
     <string name="settings_about_up_to_date">புதுப்பிக்கப்பட்டது</string>
@@ -1431,7 +1458,7 @@
     <string name="handoff_unmount">அன்மவுண்ட்</string>
     <string name="handoff_another_phone">மற்றொரு சாதனம்</string>
     <string name="handoff_fail_other_key_title">%2$s இல் உள்ள %1$s ஒரு வேறு விசையைப் பயன்படுத்துகிறது</string>
-    <string name="handoff_fail_other_key_desc">நிறுவப்பட்ட செயலி வேறு விசையினால் கையொப்பமிடப்பட்டுள்ளது. அதை மாற்றியமைக்கவும், அல்லது அதே கீஸ்டோரை கொண்டு கையொப்பமிடவும்</string>
+    <string name="handoff_fail_other_key_desc">நிறுவப்பட்ட செயலி வேறு விசையுடன் கையொப்பமிடப்பட்டுள்ளது. அதை மாற்றவும், அல்லது அதே கீஸ்டோரை கொண்டு கையொப்பமிடவும். Morphe Manager அதை பேட்ச் செய்திருந்தால், Settings → Backup → Signing key என்பதில் விசையை ஏற்றுமதி செய்து, இங்கே கையொப்பமிட அமைப்புகளில் அதைத் தேர்ந்தெடுத்து மீண்டும் பேட்ச் செய்யவும்</string>
     <string name="handoff_fail_version_title">Stock %1$s பதிப்பு பொருந்தவில்லை</string>
     <string name="handoff_fail_version_desc">Root mount-க்கு இந்த APK-உடன் அதே பதிப்பு தேவை. முதலில் Google Play-யிலிருந்து stock செயலியைப் புதுப்பிக்கவும்</string>
     <string name="handoff_fail_no_stock_title">Stock %1$s நிறுவப்படவில்லை</string>
@@ -1445,7 +1472,7 @@
     <string name="handoff_copy_error">நகல் பிழையி</string>
     <string name="handoff_signing_settings">கையொப்பமிடல் அமைப்புகள்</string>
     <string name="handoff_other_key_title">%1$s-ல் உள்ள %2$s ஒரு வேறு விசையைப் பயன்படுத்துகிறது</string>
-    <string name="handoff_other_key_desc">வெவ்வேறு விசையுடன் கையொப்பமிட்ட செயலியை Android-ஆல் புதுப்பிக்க முடியாது. இருக்கும் செயலியை மாற்றவும், அல்லது அதே கீஸ்டோர் மூலம் கையொப்பமிடவும்</string>
+    <string name="handoff_other_key_desc">வேறு விசையுடன் கையொப்பமிடப்பட்ட செயலியை Android-ஆல் புதுப்பிக்க முடியாது. தற்போதுள்ள செயலியை மாற்றவும், அல்லது அதே கீஸ்டோரை கொண்டு கையொப்பமிடவும். Morphe Manager அதை பேட்ச் செய்திருந்தால், Settings → Backup → Signing key என்பதில் விசையை ஏற்றுமதி செய்து, இங்கே கையொப்பமிட அமைப்புகளில் அதைத் தேர்ந்தெடுத்து மீண்டும் பேட்ச் செய்யவும்</string>
     <string name="handoff_replace_and_install">மாற்றி நிறுவு</string>
     <string name="handoff_wipe_title">முதலில் %2$s-லிருந்து %1$s-ஐ நீக்கு</string>
     <string name="handoff_wipe_desc">செயலியை நீக்குவது அனைத்து செயலித் தரவுகளையும் நிரந்தரமாக அழித்துவிடும். பேட்ச் செய்யப்பட்ட செயலி புதிதாகத் தொடங்கும்</string>

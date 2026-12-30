@@ -13,6 +13,7 @@
     <!-- Home Screen - SupportedAppListRow -->
     <!-- Home Screen - SupportedAppsListPane -->
     <!-- Home Screen - YourAppsPane -->
+    <string name="home_no_hidden_apps">ఏ యాపూ దాచలే </string>
     <!-- Home Screen - Time-of-day greetings -->
     <string name="home_greeting_3">సిద్ధమవ్వండి, ఇది ప్యాచ్ చేసే వేళ</string>
     <string name="home_greeting_4">మరో రోజు, మరో ప్రకటన లేని కళాఖండం</string>
@@ -33,6 +34,7 @@
     <!-- Batch Patching -->
     <!-- Icon Studio -->
     <!-- Source Management Sheet -->
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="source_card_apps">యాప్లు</string>
     <string name="source_card_disabled_tag">నిలిపివే</string>
     <!-- Signing Key Trust Dialog -->

@@ -15,6 +15,9 @@
     <string name="close">Κλείσιμο</string>
     <string name="trust">Εμπιστοσύνη</string>
     <string name="delete">Διαγραφή</string>
+    <string name="hide">Απόκρυψη</string>
+    <string name="hidden">Κρυμμένες</string>
+    <string name="unhide">Επανεμφάνιση</string>
     <string name="disabled_while_patching">Απενεργοποιημένο κατά την εφαρμογή patches</string>
     <string name="drop_apk_here">Αποθέστε APK(s) εδώ</string>
     <string name="release_to_drop">Αφήστε για να το ρίξετε</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Απεγκατάσταση του %1$s;</string>
     <string name="home_dialog_uninstall_message">Αυτό αφαιρεί το %1$s από τη συνδεδεμένη συσκευή. Το APK με patch στον δίσκο και το ιστορικό σας διατηρούνται εκτός αν επιλέξετε διαφορετικά παρακάτω</string>
     <string name="home_dialog_uninstall_also_forget">Επίσης αφαίρεση από τις Εφαρμογές μου</string>
+    <string name="home_dialog_hide_title">Απόκρυψη %1$s;</string>
+    <string name="home_dialog_hide_message">Το %1$s θα αποκρυφθεί από τη λίστα εφαρμογών. Μπορείτε να το επαναφέρετε ανά πάσα στιγμή από την καρτέλα «Αποκρυμμένα» ή να το βρείτε μέσω της αναζήτησης</string>
+    <string name="home_dialog_unhide_all_title">Επανεμφάνιση όλων των εφαρμογών;</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Διαχείριση πηγών</string>
     <string name="home_header_multi_source_hint">Τα patches από κάθε ενεργή πηγή ενώνονται. Διαχειριστείτε τα από το κουμπί πηγών παραπάνω</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Όλα</string>
     <string name="home_filter_updates">Ενημερώσεις</string>
     <string name="home_filter_on_device">Στη συσκευή</string>
+    <string name="home_filter_hidden">Κρυμμένες</string>
+    <string name="home_all_apps_hidden_title">Όλες οι εφαρμογές είναι κρυμμένες</string>
+    <string name="home_all_apps_hidden_subtitle">Έχετε αποκρύψει κάθε εφαρμογή στον κατάλογο</string>
+    <string name="home_no_hidden_apps">Καμία κρυμμένη εφαρμογή</string>
     <string name="home_group_by_source">Ανά πηγή</string>
     <string name="home_group_other">Άλλο</string>
     <string name="home_card_recommended_version">Προτεινόμενο · %1$s</string>
@@ -295,6 +305,9 @@
     <string name="home_action_update">Ενημέρωση</string>
     <string name="home_action_repatch">Επανεφαρμογή τροποποιήσεων</string>
     <string name="home_action_uninstalling">Απεγκατάσταση…</string>
+    <string name="home_action_hide_app">Απόκρυψη εφαρμογής</string>
+    <string name="home_action_unhide_app">Επανεμφάνιση εφαρμογής</string>
+    <string name="home_action_unhide_all">Επαναφάνιση όλων</string>
     <string name="home_detail_source_apk_label">APK προέλευσης</string>
     <string name="home_detail_patch_bundle_label">Πακέτο patch</string>
     <string name="home_detail_no_sources_enabled">Δεν υπάρχουν ενεργές πηγές</string>
@@ -693,6 +706,20 @@
     <string name="sources_page_summary">%1$d από τα %2$d ενεργοποιημένα, %3$d τροποποιήσεις σε %4$d εφαρμογές</string>
     <string name="sources_page_priority_hint">Σύρετε τις πηγές για να ορίσετε την προτεραιότητα. Οι μικρότεροι αριθμοί έχουν προτεραιότητα όταν δύο πηγές περιλαμβάνουν την ίδια τροποποίηση</string>
     <string name="sources_page_reloading">Επαναφόρτωση πηγών…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Εισαγωγή από το Manager</string>
+    <string name="sources_import_step_export">Στο Morphe Manager, ανοίξτε τις Ρυθμίσεις → Αντίγραφο ασφαλείας → Ρυθμίσεις Morphe και πατήστε Εξαγωγή</string>
+    <string name="sources_import_step_save">Κρατήστε επιλεγμένες τις Πηγές και αποθηκεύστε το αρχείο</string>
+    <string name="sources_import_step_choose">Μεταφέρετε το αρχείο σε αυτόν τον υπολογιστή και επιλέξτε το παρακάτω</string>
+    <string name="sources_import_local_note">Τα τοπικά αρχεία .mpp δεν εισάγονται. Προσθέστε τα ξανά με την εντολή Προσθήκη πηγής</string>
+    <string name="sources_import_choose_file">Επιλογή αρχείου</string>
+    <string name="sources_import_error_invalid">Αυτό δεν είναι αρχείο ρυθμίσεων που εξήχθη από το Morphe Manager</string>
+    <string name="sources_import_error_empty">Αυτό το αρχείο δεν έχει πηγές για εισαγωγή. Επιλέξτε Πηγές όταν το εξάγετε από το Manager</string>
+    <string name="sources_import_added_and_skipped">%1$d προστέθηκαν, %2$d παραλείφθηκαν</string>
+    <string name="sources_export">Εξαγωγή για τον Διαχειριστή</string>
+    <string name="sources_export_local_note">Τα τοπικά αρχεία .mpp δεν περιλαμβάνονται</string>
+    <string name="sources_export_success">Οι πηγές εξήχθησαν. Στον Διαχειριστή, εισαγάγετε το αρχείο με την επιλογή Συγχώνευση με τα υπάρχοντα</string>
+    <string name="sources_export_failed">Δεν ήταν δυνατή η εξαγωγή των πηγών</string>
     <string name="source_card_version">Έκδοση</string>
     <string name="source_card_refresh_tooltip">Έλεγχος ξανά</string>
     <string name="source_card_refresh_description">Έλεγχος του %1$s ξανά</string>
@@ -931,7 +958,7 @@
     <string name="settings_after_install_subtitle">Απαιτείται συνδεδεμένη συσκευή</string>
     <string name="settings_signing_subtitle">Keystore που χρησιμοποιείται για την υπογραφή τροποποιημένων APK</string>
     <string name="settings_signing_keystore_title">Χώρος αποθήκευσης κλειδιών</string>
-    <string name="settings_signing_same_key_note">Το Android ενημερώνει μόνο μια εφαρμογή που είναι υπογεγραμμένη με το ίδιο κλειδί. Εάν η εγκατεστημένη εφαρμογή χρησιμοποιεί διαφορετικό κλειδί, επιλέξτε αυτό το keystore εδώ</string>
+    <string name="settings_signing_same_key_note">Το Android ενημερώνει μια εφαρμογή μόνο εάν είναι υπογεγραμμένη με το ίδιο κλειδί. Εάν η εγκατεστημένη εφαρμογή χρησιμοποιεί διαφορετικό κλειδί, επιλέξτε το αντίστοιχο keystore εδώ. Το Morphe Manager εξάγει το κλειδί του στις Ρυθμίσεις $\rightarrow$ Αντίγραφο ασφαλείας $\rightarrow$ Κλειδί υπογραφής</string>
     <string name="settings_strip_libs_subtitle">Μόνο οι επιλεγμένες αρχιτεκτονικές διατηρούνται στο τροποποιημένο APK</string>
     <string name="settings_developer_subtitle">Για προγραμματιστές τροποποιήσεων</string>
     <string name="settings_about_up_to_date">Ενημερωμένο</string>
@@ -1408,7 +1435,7 @@
     <string name="handoff_unmount">Αποπροσάρτηση</string>
     <string name="handoff_another_phone">Άλλη συσκευή</string>
     <string name="handoff_fail_other_key_title">Το %1$s στο %2$s χρησιμοποιεί διαφορετικό κλειδί</string>
-    <string name="handoff_fail_other_key_desc">Η εγκατεστημένη εφαρμογή είναι υπογεγραμμένη με διαφορετικό κλειδί. Αντικαταστήστε την ή υπογράψτε την με το ίδιο keystore</string>
+    <string name="handoff_fail_other_key_desc">Η εγκατεστημένη εφαρμογή είναι υπογεγραμμένη με διαφορετικό κλειδί. Αντικαταστήστε την ή υπογράψτε την με το ίδιο keystore. Εάν το Morphe Manager την έχει τροποποιήσει, εξάγετε το κλειδί από εκεί στις Ρυθμίσεις $\rightarrow$ Αντίγραφο ασφαλείας $\rightarrow$ Κλειδί υπογραφής, επιλέξτε το στις ρυθμίσεις υπογραφής εδώ και πραγματοποιήστε ξανά την τροποποίηση</string>
     <string name="handoff_fail_version_title">Ασυμβατότητα έκδοσης Stock %1$s</string>
     <string name="handoff_fail_version_desc">Το Root mount απαιτεί την ίδια έκδοση με αυτό το APK. Ενημερώστε πρώτα την εργοστασιακή εφαρμογή από το Google Play</string>
     <string name="handoff_fail_no_stock_title">Το Stock %1$s δεν είναι εγκατεστημένο</string>
@@ -1422,7 +1449,7 @@
     <string name="handoff_copy_error">Σφάλμα αντιγραφής</string>
     <string name="handoff_signing_settings">Ρυθμίσεις υπογραφής</string>
     <string name="handoff_other_key_title">Το %2$s στο %1$s χρησιμοποιεί διαφορετικό κλειδί</string>
-    <string name="handoff_other_key_desc">Το Android δεν μπορεί να ενημερώσει μια εφαρμογή που έχει υπογραφεί με διαφορετικό κλειδί. Αντικαταστήστε την υπάρχουσα εφαρμογή ή υπογράψτε με το ίδιο αποθετήριο κλειδιών</string>
+    <string name="handoff_other_key_desc">Το Android δεν μπορεί να ενημερώσει μια εφαρμογή που είναι υπογεγραμμένη με διαφορετικό κλειδί. Αντικαταστήστε την υπάρχουσα εφαρμογή ή υπογράψτε την με το ίδιο keystore. Εάν το Morphe Manager την έχει τροποποιήσει, εξάγετε το κλειδί από εκεί στις Ρυθμίσεις $\rightarrow$ Αντίγραφο ασφαλείας $\rightarrow$ Κλειδί υπογραφής, επιλέξτε το στις ρυθμίσεις υπογραφής εδώ και πραγματοποιήστε ξανά την τροποποίηση</string>
     <string name="handoff_replace_and_install">Αντικατάσταση και εγκατάσταση</string>
     <string name="handoff_wipe_title">Απεγκαταστήστε πρώτα το %1$s από το %2$s</string>
     <string name="handoff_wipe_desc">Η απεγκατάσταση διαγράφει οριστικά όλα τα δεδομένα της εφαρμογής. Η τροποποιημένη εφαρμογή θα ξεκινήσει από την αρχή</string>

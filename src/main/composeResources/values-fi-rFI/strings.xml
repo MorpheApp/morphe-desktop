@@ -15,6 +15,9 @@
     <string name="close">Sulje</string>
     <string name="trust">Luottamus</string>
     <string name="delete">Poista</string>
+    <string name="hide">Piilota</string>
+    <string name="hidden">Piilotettu</string>
+    <string name="unhide">Näytä</string>
     <string name="disabled_while_patching">Poistettu käytöstä paikkauksen aikana</string>
     <string name="drop_apk_here">Raahaa APK(s) tähän</string>
     <string name="release_to_drop">Vapauta pudottaaksesi</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Poistetaanko asennus %1$s?</string>
     <string name="home_dialog_uninstall_message">Tämä poistaa %1$s yhdistetyltä laitteelta. Levylle tallennettu paikattu APK ja historiasi säilytetään, ellet valitse toisin alla</string>
     <string name="home_dialog_uninstall_also_forget">Poista myös sovelluksistasi</string>
+    <string name="home_dialog_hide_title">Piilotetaanko %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s piilotetaan sovellusluettelosta. Voit palauttaa sen milloin tahansa Piilotetut-välilehdeltä tai löytää sen haun avulla</string>
+    <string name="home_dialog_unhide_all_title">Näytetäänkö kaikki sovellukset?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Hallinnoi lähteitä</string>
     <string name="home_header_multi_source_hint">Paikkaukset kaikista käytössä olevista lähteistä yhdistetään. Hallinnoi yllä olevasta lähteet-painikkeesta</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Kaikki</string>
     <string name="home_filter_updates">Päivitykset</string>
     <string name="home_filter_on_device">Laitteella</string>
+    <string name="home_filter_hidden">Piilotetut</string>
+    <string name="home_all_apps_hidden_title">Kaikki sovellukset on piilotettu</string>
+    <string name="home_all_apps_hidden_subtitle">Olet piilottanut kaikki luettelon sovellukset</string>
+    <string name="home_no_hidden_apps">Ei piilotettuja sovelluksia</string>
     <string name="home_group_by_source">Lähteen mukaan</string>
     <string name="home_group_other">Muu</string>
     <string name="home_card_recommended_version">Suositeltu · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">Päivitä</string>
     <string name="home_action_repatch">Paikkaa uudelleen</string>
     <string name="home_action_uninstalling">Poistetaan asennusta…</string>
+    <string name="home_action_hide_app">Piilota sovellus</string>
+    <string name="home_action_unhide_app">Näytä sovellus</string>
+    <string name="home_action_unhide_all">Näytä kaikki</string>
     <string name="home_detail_source_apk_label">Lähde-APK</string>
     <string name="home_detail_patch_bundle_label">Paikkausnippu</string>
     <string name="home_detail_no_sources_enabled">Ei lähteitä käytössä</string>
@@ -684,6 +697,20 @@
     <string name="sources_page_summary">%1$d %2$d:sta käytössä, %3$d lisäosaa %4$d sovelluksessa</string>
     <string name="sources_page_priority_hint">Vedä lähteitä määrittääksesi ensisijaisuuden. Pienemmät numerot ovat ensisijaisia, jos kaksi lähdettä sisältää saman lisäosan</string>
     <string name="sources_page_reloading">Ladataan lähteitä uudelleen…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Tuo Managerista</string>
+    <string name="sources_import_step_export">Avaa Morphe Managerissa Asetukset → Varmuuskopio → Morphe-asetukset ja napauta Vie</string>
+    <string name="sources_import_step_save">Pidä Lähteet valittuna ja tallenna tiedosto</string>
+    <string name="sources_import_step_choose">Siirrä tiedosto tälle tietokoneelle ja valitse se alta</string>
+    <string name="sources_import_local_note">Paikallisia .mpp-tiedostoja ei tuoda. Lisää ne uudelleen kohdasta Lisää lähde</string>
+    <string name="sources_import_choose_file">Valitse tiedosto</string>
+    <string name="sources_import_error_invalid">Tämä ei ole Morphe Managerista viety asetustiedosto</string>
+    <string name="sources_import_error_empty">Tässä tiedostossa ei ole tuotavia lähteitä. Valitse Lähteet, kun viet sen Managerista</string>
+    <string name="sources_import_added_and_skipped">%1$d lisätty, %2$d ohitettu</string>
+    <string name="sources_export">Vie Manageriin</string>
+    <string name="sources_export_local_note">Paikallisia .mpp-tiedostoja ei sisällytetä</string>
+    <string name="sources_export_success">Lähteet vietiin. Tuo tiedosto Manageriin valinnalla "Yhdistä olemassa olevaan"</string>
+    <string name="sources_export_failed">Lähteetten vienti epäonnistui</string>
     <string name="source_card_version">Versio</string>
     <string name="source_card_refresh_tooltip">Tarkista uudelleen</string>
     <string name="source_card_refresh_description">Tarkista %1$s uudelleen</string>
@@ -956,7 +983,7 @@
     <string name="settings_after_install_subtitle">Vaatii yhdistetyn laitteen</string>
     <string name="settings_signing_subtitle">Muistotiedosto, jota käytetään muokattujen APK-tiedostojen allekirjoittamiseen</string>
     <string name="settings_signing_keystore_title">Muistotiedosto</string>
-    <string name="settings_signing_same_key_note">Android päivittää sovelluksen vain, jos se on allekirjoitettu samalla avaimella. Jos asennettu sovellus käyttää eri avainta, valitse kyseinen muistotiedosto tästä</string>
+    <string name="settings_signing_same_key_note">Android päivittää sovelluksen vain, jos se on allekirjoitettu samalla avaimella. Jos asennettu sovellus käyttää eri avainta, valitse kyseinen avaintiedosto tästä. Morphe Manager vie avaimen kohdasta Asetukset $\rightarrow$ Varmuuskopio $\rightarrow$ Allekirjoitusavain</string>
     <string name="settings_strip_libs_subtitle">Vain valitut arkkitehtuurit säilytetään muokatussa APK-tiedostossa</string>
     <string name="settings_developer_subtitle">Muokkauskehittäjille</string>
     <string name="settings_about_up_to_date">Ajantasainen</string>
@@ -1432,7 +1459,7 @@
     <string name="handoff_unmount">Irroita</string>
     <string name="handoff_another_phone">Toinen laite</string>
     <string name="handoff_fail_other_key_title">%1$s kohteessa %2$s käyttää eri avainta</string>
-    <string name="handoff_fail_other_key_desc">Asennettu sovellus on allekirjoitettu eri avaimella. Korvaa se tai allekirjoita samalla avainvarastolla</string>
+    <string name="handoff_fail_other_key_desc">Asennettu sovellus on allekirjoitettu eri avaimella. Korvaa se tai allekirjoita samalla avaintiedostolla. Jos Morphe Manager on muokannut sen, vie avain sieltä kohdasta Asetukset $\rightarrow$ Varmuuskopio $\rightarrow$ Allekirjoitusavain, valitse se täältä allekirjoitusasetuksista ja muokkaa uudelleen</string>
     <string name="handoff_fail_version_title">Alkuperäisen %1$s-version yhteensopimattomuus</string>
     <string name="handoff_fail_version_desc">Juuri-asennus vaatii saman version kuin tämä APK. Päivitä ensin alkuperäinen sovellus Google Playsta</string>
     <string name="handoff_fail_no_stock_title">Alkuperäistä %1$s-sovellusta ei ole asennettu</string>
@@ -1446,7 +1473,7 @@
     <string name="handoff_copy_error">Kopiointivirhe</string>
     <string name="handoff_signing_settings">Allekirjoitusasetukset</string>
     <string name="handoff_other_key_title">%2$s kohdassa %1$s käyttää eri avainta</string>
-    <string name="handoff_other_key_desc">Android ei voi päivittää eri avaimella allekirjoitettua sovellusta. Korvaa nykyinen sovellus tai allekirjoita samalla avainvarastolla</string>
+    <string name="handoff_other_key_desc">Android ei voi päivittää sovellusta, joka on allekirjoitettu eri avaimella. Korvaa nykyinen sovellus tai allekirjoita samalla avaintiedostolla. Jos Morphe Manager on muokannut sen, vie avain sieltä kohdasta Asetukset $\rightarrow$ Varmuuskopio $\rightarrow$ Allekirjoitusavain, valitse se täältä allekirjoitusasetuksista ja muokkaa uudelleen</string>
     <string name="handoff_replace_and_install">Korvaa ja asenna</string>
     <string name="handoff_wipe_title">Poista %1$s ensin käytöstä kohdassa %2$s</string>
     <string name="handoff_wipe_desc">Asennuksen poisto pyyhkii kaikki sovellustiedot pysyvästi. Muokattu sovellus alkaa alusta</string>

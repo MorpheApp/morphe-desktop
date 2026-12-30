@@ -20,6 +20,10 @@
         <item quantity="one">%1$d source</item>
         <item quantity="other">%1$d sources</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d source ajoutée</item>
+        <item quantity="other">%1$d sources ajoutées</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d bibliothèque</item>
         <item quantity="other">%1$d bibliothèques</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s commits</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Afficher %1$d application masquée</item>
+        <item quantity="other">Afficher %1$d applications masquées</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d application masquée</item>
+        <item quantity="other">%1$d applications masquées</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d application réaffichée</item>
+        <item quantity="other">%1$d applications réaffichées</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d application masquée sera réaffichée dans votre liste d'applications</item>
+        <item quantity="other">Les %1$d applications masquées seront réaffichées dans votre liste d'applications</item>
     </plurals>
 </resources>

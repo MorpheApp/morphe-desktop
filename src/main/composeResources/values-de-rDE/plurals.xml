@@ -20,6 +20,10 @@
         <item quantity="one">%1$d Quelle</item>
         <item quantity="other">%1$d Quellen</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d Quelle hinzugefügt</item>
+        <item quantity="other">%1$d Quellen hinzugefügt</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d Bibliothek</item>
         <item quantity="other">%1$d Bibliotheken</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s Commit</item>
         <item quantity="other">+%1$s Commits</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Zeige %1$d ausgeblendete App</item>
+        <item quantity="other">Zeige %1$d ausgeblendete Apps</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d App ausgeblendet</item>
+        <item quantity="other">%1$d Apps ausgeblendet</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d App wieder angezeigt</item>
+        <item quantity="other">%1$d Apps wieder angezeigt</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d ausgeblendete App wird in deine App-Liste zurückkehren</item>
+        <item quantity="other">Alle %1$d ausgeblendeten Apps werden wieder in Ihre App-Liste aufgenommen</item>
     </plurals>
 </resources>

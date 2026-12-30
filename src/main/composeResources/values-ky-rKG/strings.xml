@@ -15,6 +15,9 @@
     <string name="close">Жабуу</string>
     <string name="trust">Ишеним</string>
     <string name="delete">Өчүрүү</string>
+    <string name="hide">Жашыруу</string>
+    <string name="hidden">Жашырылган</string>
+    <string name="unhide">Жашыруудан чыгаруу</string>
     <string name="disabled_while_patching">Патчтоо учурунда өчүрүлгөн</string>
     <string name="drop_apk_here">APK (файлдарды) бул жерге таштаңыз</string>
     <string name="release_to_drop">Таштоо үчүн коёруңуз</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s өчүрүлсүнбү?</string>
     <string name="home_dialog_uninstall_message">Бул туташтырылган түзүлүштөн %1$s тиркемесин алып салат. Дисктеги патчтелген APK жана сиздин тарыхыңыз, төмөндө башкача тандамай койсоңуз, сакталат</string>
     <string name="home_dialog_uninstall_also_forget">Ошондой эле «Сиздин тиркемелер» тизмесинен алып салуу</string>
+    <string name="home_dialog_hide_title">%1$s жашырылсынбы?</string>
+    <string name="home_dialog_hide_message">%1$s колдонмолор тизмесинен жашырылат. Сиз аны каалаган убакта "Жашырылган" өтмөгүндөн калыбына келтире аласыз же издөө аркылуу таба аласыз</string>
+    <string name="home_dialog_unhide_all_title">Бардык колдонмолорду жашыруудан чыгаруу?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Булокторду башкаруу</string>
     <string name="home_header_multi_source_hint">Ар бир активдештирилген булактан келген патчтар бириктирилген. Жогорудагы булактар баскычынан башкарыңыз</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Баары</string>
     <string name="home_filter_updates">Жаңыртуулар</string>
     <string name="home_filter_on_device">Түзмөктө</string>
+    <string name="home_filter_hidden">Жашырылган</string>
+    <string name="home_all_apps_hidden_title">Бардык колдонмолор жашырылган</string>
+    <string name="home_all_apps_hidden_subtitle">Сиз каталогдогу бардык колдонмолорду жашырдыңыз</string>
+    <string name="home_no_hidden_apps">Жашырылган колдонмолор жок</string>
     <string name="home_group_by_source">Булагы боюнча</string>
     <string name="home_group_other">Башка</string>
     <string name="home_card_recommended_version">Сунушталган · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">Жаңыртуу</string>
     <string name="home_action_repatch">Кайра патчтоо</string>
     <string name="home_action_uninstalling">Өчүрүлүүдө…</string>
+    <string name="home_action_hide_app">Колдонмону жашыруу</string>
+    <string name="home_action_unhide_app">Колдонмону жашыруудан чыгаруу</string>
+    <string name="home_action_unhide_all">Баарын жашыруудан чыгаруу</string>
     <string name="home_detail_source_apk_label">Булак APK</string>
     <string name="home_detail_patch_bundle_label">Патч топтому</string>
     <string name="home_detail_no_sources_enabled">Эч кандай булак күйгүзүлгөн эмес</string>
@@ -684,6 +697,19 @@
     <string name="sources_page_summary">%2$d санаадан %1$d иштетилген, %4$d тиркемеде %3$d патч</string>
     <string name="sources_page_priority_hint">Артыкчылыкты белгилөө үчүн булактарды сүйрөңүз. Эки булак бир эле патчты камтыса, кичинекей сандар артыкчылыкка ээ болот</string>
     <string name="sources_page_reloading">Булактар кайра жүктөлүүдө…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Менеджерден импорттоо</string>
+    <string name="sources_import_step_export">Morphe Менеджерде, Орнотуулар → Резервдик көчүрүү → Morphe орнотуулары бөлүмүн ачып, Экспорт баскычын басыңыз</string>
+    <string name="sources_import_step_save">Булактарды тандалган бойдон калтырып, файлды сактаңыз</string>
+    <string name="sources_import_step_choose">Файлды бул компьютерге көчүрүп, төмөндөн тандаңыз</string>
+    <string name="sources_import_local_note">Жергиликтүү .mpp файлдары импортталбайт. Аларды "Булак кошуу" аркылуу кайра кошуңуз</string>
+    <string name="sources_import_choose_file">Файлды тандоо</string>
+    <string name="sources_import_error_invalid">Бул Morphe Менеджерден экспорттолгон орнотуулар файлы эмес</string>
+    <string name="sources_import_error_empty">Бул файлда импорттоого булактар жок. Менеджерден экспорттоо учурунда Булактарды тандаңыз</string>
+    <string name="sources_export">Менеджер үчүн экспорттоо</string>
+    <string name="sources_export_local_note">Жергиликтүү .mpp файлдары кошулган эмес</string>
+    <string name="sources_export_success">Булактар экспорттолду. Менеджерде файлды "Учурдагы менен бириктирүү" опциясы менен импорттоңуз</string>
+    <string name="sources_export_failed">Булактарды экспорттоого мүмкүн болгон жок</string>
     <string name="source_card_version">Версия</string>
     <string name="source_card_refresh_tooltip">Кайра текшерүү</string>
     <string name="source_card_refresh_description">%1$s кайра текшерүү</string>
@@ -923,7 +949,7 @@
     <string name="settings_after_install_subtitle">Туташтырылган түзүлүш керек</string>
     <string name="settings_signing_subtitle">Патчталган APK-ларды кол коюу үчүн колдонулган Keystore</string>
     <string name="settings_signing_keystore_title">Ачкычтарды сактоочу</string>
-    <string name="settings_signing_same_key_note">Android колдонмону бир эле ачкыч менен кол коюлган болсо гана жаңыртат. Эгерде орнотулган колдонмо башка ачкычты колдонсо, бул жерден ошол keystore-ду тандаңыз</string>
+    <string name="settings_signing_same_key_note">Android колдонмону бир эле ачкыч менен кол коюлган учурда гана жаңыртып турат. Эгер орнотулган колдонмо башка ачкычты колдонсо, бул жерден ошол ачкычтар сактагычты тандаңыз. Morphe Manager өзүнүн ачкычын Жөндөөлөр → Резервдик көчүрмө → Кол коюу ачкычы бөлүмүндө экспорттойт</string>
     <string name="settings_strip_libs_subtitle">Патчталган APK-да тандалган архитектуралар гана сакталат</string>
     <string name="settings_developer_subtitle">Патч geliştiricileri үчүн</string>
     <string name="settings_about_up_to_date">Актуалдуу</string>
@@ -1399,7 +1425,7 @@
     <string name="handoff_unmount">Монттоону алып салуу</string>
     <string name="handoff_another_phone">Башка түзмөк</string>
     <string name="handoff_fail_other_key_title">%2$s түзмөгүндөгү %1$s башка ачкычты колдонот</string>
-    <string name="handoff_fail_other_key_desc">Орнотулган тиркеме башка ачкыч менен кол коюлган. Аны алмаштырыңыз же бир эле keystore менен кол коюңуз</string>
+    <string name="handoff_fail_other_key_desc">Орнотулган колдонмо башка ачкыч менен кол коюлган. Аны алмаштырыңыз же бир эле ачкычтар сактагыч менен кол коюңуз. Эгер Morphe Manager аны патчтаган болсо, ачкычты ал жерден Жөндөөлөр → Резервдик көчүрмө → Кол коюу ачкычы бөлүмүнөн экспорттоп, бул жердеги кол коюу жөндөөлөрүнөн аны тандап, кайра патчтаңыз</string>
     <string name="handoff_fail_version_title">Штаттык %1$s версиясы дал келбейт</string>
     <string name="handoff_fail_version_desc">Root монтажы үчүн ушул APK менен бирдей версия керек. Алгач штаттык тиркемени Google Play'ден жаңылаңыз</string>
     <string name="handoff_fail_no_stock_title">Штаттык %1$s орнотулган эмес</string>
@@ -1413,7 +1439,7 @@
     <string name="handoff_copy_error">Көчүрүү катасы</string>
     <string name="handoff_signing_settings">Кол коюу жөндөөлөрү</string>
     <string name="handoff_other_key_title">%1$s аппаратындагы %2$s башка ачкычты колдонууда</string>
-    <string name="handoff_other_key_desc">Android башка ачкыч менен кол коюлган тиркемени жаңырता албайт. Учурдагы тиркемени алмаштырыңыз же бир эле ачкыч сактоочу менен кол коюңуз</string>
+    <string name="handoff_other_key_desc">Android башка ачкыч менен кол коюлган колдонмону жаңырता албайт. Учурдагы колдонмону алмаштырыңыз же бир эле ачкычтар сактагыч менен кол коюңуз. Эгер Morphe Manager аны патчтаган болсо, ачкычты ал жерден Жөндөөлөр → Резервдик көчүрмө → Кол коюу ачкычы бөлүмүнөн экспорттоп, бул жердеги кол коюу жөндөөлөрүнөн аны тандап, кайра патчтаңыз</string>
     <string name="handoff_replace_and_install">Алмаштыруу жана орнотуу</string>
     <string name="handoff_wipe_title">Алгач %2$s аппаратынан %1$s тиркемесин өчүрүңүз</string>
     <string name="handoff_wipe_desc">Тиркемени өчүрүү бардык тиркеме маалыматтарын биротоло өчүрөт. Патчтелген тиркеме жаңыдан башталат</string>

@@ -15,6 +15,9 @@
     <string name="close">Închide</string>
     <string name="trust">Încredere</string>
     <string name="delete">Șterge</string>
+    <string name="hide">Ascunde</string>
+    <string name="hidden">Ascuns</string>
+    <string name="unhide">Afișează</string>
     <string name="disabled_while_patching">Dezactivat în timpul aplicării patch-urilor</string>
     <string name="drop_apk_here">Pune APK(uri) aici</string>
     <string name="release_to_drop">Eliberați pentru a plasa</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Dezinstalezi %1$s?</string>
     <string name="home_dialog_uninstall_message">Aceasta elimină %1$s de pe dispozitivul conectat. APK patch-uit de pe disc și istoricul tău sunt păstrate, dacă nu alegi altfel mai jos</string>
     <string name="home_dialog_uninstall_also_forget">Elimină și din Aplicațiile tale</string>
+    <string name="home_dialog_hide_title">Ascunde %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s va fi ascunsă din lista de aplicații. O poți restaura oricând din fila Ascunse sau o poți găsi prin căutare</string>
+    <string name="home_dialog_unhide_all_title">Afișează toate aplicațiile?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Gestionează sursele</string>
     <string name="home_header_multi_source_hint">Patch-urile din fiecare sursă activată sunt unite. Gestionați din butonul de surse de mai sus</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Toate</string>
     <string name="home_filter_updates">Actualizări</string>
     <string name="home_filter_on_device">Pe dispozitiv</string>
+    <string name="home_filter_hidden">Ascunse</string>
+    <string name="home_all_apps_hidden_title">Toate aplicațiile sunt ascunse</string>
+    <string name="home_all_apps_hidden_subtitle">Ai ascuns fiecare aplicație din catalog</string>
+    <string name="home_no_hidden_apps">Nicio aplicație ascunsă</string>
     <string name="home_group_by_source">După sursă</string>
     <string name="home_group_other">Altele</string>
     <string name="home_card_recommended_version">Recomandat · %1$s</string>
@@ -285,6 +295,9 @@
     <string name="home_action_update">Actualizează</string>
     <string name="home_action_repatch">Patch-uiește din nou</string>
     <string name="home_action_uninstalling">Se dezinstalează…</string>
+    <string name="home_action_hide_app">Ascunde aplicația</string>
+    <string name="home_action_unhide_app">Afișează aplicația</string>
+    <string name="home_action_unhide_all">Afișează tot</string>
     <string name="home_detail_source_apk_label">APK sursă</string>
     <string name="home_detail_patch_bundle_label">Pachet de patch-uri</string>
     <string name="home_detail_no_sources_enabled">Nicio sursă activată</string>
@@ -683,6 +696,19 @@
     <string name="sources_page_summary">%1$d din %2$d activate, %3$d patch-uri în %4$d aplicații</string>
     <string name="sources_page_priority_hint">Trageți sursele pentru a seta prioritatea. Numerele mai mici au prioritate atunci când două surse includ același patch</string>
     <string name="sources_page_reloading">Se reîncarcă sursele…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Importă din Manager</string>
+    <string name="sources_import_step_export">În Morphe Manager, deschide Setări $\rightarrow$ Backup $\rightarrow$ Setări Morphe și apasă pe Export</string>
+    <string name="sources_import_step_save">Menține Surse selectat și salvează fișierul</string>
+    <string name="sources_import_step_choose">Mută fișierul pe acest computer și selectează-l mai jos</string>
+    <string name="sources_import_local_note">Fișierele .mpp locale nu sunt importate. Adaugă-le din nou folosind Adaugă sursă</string>
+    <string name="sources_import_choose_file">Alege fișierul</string>
+    <string name="sources_import_error_invalid">Acesta nu este un fișier de setări exportat din Morphe Manager</string>
+    <string name="sources_import_error_empty">Acest fișier nu are surse de importat. Selectați Surse atunci când îl exportați din Manager</string>
+    <string name="sources_export">Export pentru Manager</string>
+    <string name="sources_export_local_note">Fișierele .mpp locale nu sunt incluse</string>
+    <string name="sources_export_success">Sursele au fost exportate. În Manager, importați fișierul folosind "Merge with existing"</string>
+    <string name="sources_export_failed">Nu s-au putut exporta sursele</string>
     <string name="source_card_version">Versiune</string>
     <string name="source_card_refresh_tooltip">Verifică din nou</string>
     <string name="source_card_refresh_description">Verifică din nou %1$s</string>
@@ -955,7 +981,7 @@
     <string name="settings_after_install_subtitle">Necesită un dispozitiv conectat</string>
     <string name="settings_signing_subtitle">Keystore folosit pentru semnarea fișierelor APK patch-uite</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android actualizează o aplicație doar dacă este semnată cu aceeași cheie. Dacă aplicația instalată folosește o cheie diferită, selectați acel keystore aici</string>
+    <string name="settings_signing_same_key_note">Android actualizează o aplicație doar dacă este semnată cu aceeași cheie. Dacă aplicația instalată folosește o cheie diferită, selectați acel keystore aici. Morphe Manager își exportă cheia în Setări → Backup → Cheie de semnare</string>
     <string name="settings_strip_libs_subtitle">Doar arhitecturile selectate sunt păstrate în APK-ul patch-uit</string>
     <string name="settings_developer_subtitle">Pentru dezvoltatorii de patch-uri</string>
     <string name="settings_about_up_to_date">La zi</string>
@@ -1431,7 +1457,7 @@
     <string name="handoff_unmount">Demontare</string>
     <string name="handoff_another_phone">Alt dispozitiv</string>
     <string name="handoff_fail_other_key_title">%1$s pe %2$s folosește o cheie diferită</string>
-    <string name="handoff_fail_other_key_desc">Aplicația instalată este semnată cu o cheie diferită. Înlocuiește-o sau semnează cu același keystore</string>
+    <string name="handoff_fail_other_key_desc">Aplicația instalată este semnată cu o cheie diferită. Înlocuiți-o sau semnați cu același keystore. Dacă Morphe Manager a patch-uit-o, exportați cheia de acolo în Setări → Backup → Cheie de semnare, selectați-o în setările de semnare de aici și patch-uiți din nou</string>
     <string name="handoff_fail_version_title">Neconcordanță a versiunii stock %1$s</string>
     <string name="handoff_fail_version_desc">Montarea root necesită aceeași versiune ca acest APK. Actualizați mai întâi aplicația stock din Google Play</string>
     <string name="handoff_fail_no_stock_title">%1$s stock nu este instalat</string>
@@ -1445,7 +1471,7 @@
     <string name="handoff_copy_error">Eroare de copiere</string>
     <string name="handoff_signing_settings">Setări de semnare</string>
     <string name="handoff_other_key_title">%2$s pe %1$s utilizează o cheie diferită</string>
-    <string name="handoff_other_key_desc">Android nu poate actualiza o aplicație semnată cu o cheie diferită. Înlocuiește aplicația existentă sau semnează cu același keystore</string>
+    <string name="handoff_other_key_desc">Android nu poate actualiza o aplicație semnată cu o cheie diferită. Înlocuiți aplicația existentă sau semnați cu același keystore. Dacă Morphe Manager a patch-uit-o, exportați cheia de acolo în Setări → Backup → Cheie de semnare, selectați-o în setările de semnare de aici și patch-uiți din nou</string>
     <string name="handoff_replace_and_install">Înlocuiește și instalează</string>
     <string name="handoff_wipe_title">Deinstalează mai întâi %1$s de pe %2$s</string>
     <string name="handoff_wipe_desc">Deinstalarea șterge permanent toate datele aplicației. Aplicația patch-uită va începe de la zero</string>

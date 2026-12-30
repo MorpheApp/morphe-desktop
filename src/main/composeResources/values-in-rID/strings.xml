@@ -15,6 +15,9 @@
     <string name="close">Tutup</string>
     <string name="trust">Kepercayaan</string>
     <string name="delete">Hapus</string>
+    <string name="hide">Sembunyikan</string>
+    <string name="hidden">Disembunyikan</string>
+    <string name="unhide">Tampilkan</string>
     <string name="disabled_while_patching">Dinonaktifkan saat menambal</string>
     <string name="drop_apk_here">Letakkan APK(s) di sini</string>
     <string name="release_to_drop">Lepaskan untuk menaruh</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Copot %1$s?</string>
     <string name="home_dialog_uninstall_message">Ini akan menghapus %1$s dari perangkat yang terhubung. APK hasil tambalan di disk dan riwayat Anda tetap disimpan kecuali Anda memilih sebaliknya di bawah</string>
     <string name="home_dialog_uninstall_also_forget">Juga hapus dari aplikasi Anda</string>
+    <string name="home_dialog_hide_title">Sembunyikan %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s akan disembunyikan dari daftar aplikasi. Anda dapat mengembalikannya kapan saja dari tab Tersembunyi atau menemukannya melalui pencarian</string>
+    <string name="home_dialog_unhide_all_title">Tampilkan semua aplikasi?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Kelola sumber</string>
     <string name="home_header_multi_source_hint">Tambalan dari setiap sumber yang diaktifkan digabungkan. Kelola melalui tombol sumber di atas</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Semua</string>
     <string name="home_filter_updates">Pembaruan</string>
     <string name="home_filter_on_device">Di perangkat</string>
+    <string name="home_filter_hidden">Disembunyikan</string>
+    <string name="home_all_apps_hidden_title">Semua aplikasi disembunyikan</string>
+    <string name="home_all_apps_hidden_subtitle">Anda telah menyembunyikan setiap aplikasi di katalog</string>
+    <string name="home_no_hidden_apps">Tidak ada aplikasi tersembunyi</string>
     <string name="home_group_by_source">Berdasarkan sumber</string>
     <string name="home_group_other">Lainnya</string>
     <string name="home_card_recommended_version">Direkomendasikan · %1$s</string>
@@ -289,6 +299,9 @@
     <string name="home_action_update">Perbarui</string>
     <string name="home_action_repatch">Tambal ulang</string>
     <string name="home_action_uninstalling">Mencopot pemasangan...</string>
+    <string name="home_action_hide_app">Sembunyikan aplikasi</string>
+    <string name="home_action_unhide_app">Tampilkan kembali aplikasi</string>
+    <string name="home_action_unhide_all">Tampilkan kembali semua</string>
     <string name="home_detail_source_apk_label">APK sumber</string>
     <string name="home_detail_patch_bundle_label">Paket tambalan</string>
     <string name="home_detail_no_sources_enabled">Tidak ada sumber yang diaktifkan</string>
@@ -688,6 +701,20 @@
     <string name="sources_page_summary">%1$d dari %2$d diaktifkan, %3$d tambalan di %4$d aplikasi</string>
     <string name="sources_page_priority_hint">Seret sumber untuk mengatur prioritas. Angka yang lebih rendah diprioritaskan jika dua sumber menyertakan tambalan yang sama</string>
     <string name="sources_page_reloading">Memuat ulang sumber…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Impor dari Manager</string>
+    <string name="sources_import_step_export">Di Morphe Manager, buka Pengaturan → Cadangan → Pengaturan Morphe dan ketuk Ekspor</string>
+    <string name="sources_import_step_save">Biarkan Sumber terpilih dan simpan filenya</string>
+    <string name="sources_import_step_choose">Pindahkan file ke komputer ini dan pilih di bawah</string>
+    <string name="sources_import_local_note">File .mpp lokal tidak diimpor. Tambahkan kembali dengan Tambah sumber</string>
+    <string name="sources_import_choose_file">Pilih file</string>
+    <string name="sources_import_error_invalid">Ini bukan file pengaturan yang diekspor dari Morphe Manager</string>
+    <string name="sources_import_error_empty">File ini tidak memiliki sumber untuk diimpor. Pilih Sumber saat Anda mengekspornya dari Manager</string>
+    <string name="sources_import_added_and_skipped">%1$d ditambahkan, %2$d dilewati</string>
+    <string name="sources_export">Ekspor untuk Manajer</string>
+    <string name="sources_export_local_note">File .mpp lokal tidak disertakan</string>
+    <string name="sources_export_success">Sumber telah diekspor. Di Manajer, impor file dengan Gabungkan dengan yang ada</string>
+    <string name="sources_export_failed">Tidak dapat mengekspor sumber</string>
     <string name="source_card_version">Versi</string>
     <string name="source_card_refresh_tooltip">Periksa lagi</string>
     <string name="source_card_refresh_description">Periksa %1$s lagi</string>
@@ -960,7 +987,7 @@
     <string name="settings_after_install_subtitle">Membutuhkan perangkat yang terhubung</string>
     <string name="settings_signing_subtitle">Keystore yang digunakan untuk menandatangani APK yang telah dipatch</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android hanya memperbarui aplikasi yang ditandatangani dengan kunci yang sama. Jika aplikasi yang terinstal menggunakan kunci yang berbeda, pilih keystore tersebut di sini</string>
+    <string name="settings_signing_same_key_note">Android hanya memperbarui aplikasi yang ditandatangani dengan kunci yang sama. Jika aplikasi yang terinstal menggunakan kunci yang berbeda, pilih keystore tersebut di sini. Morphe Manager mengekspor kuncinya di Pengaturan $\rightarrow$ Cadangan $\rightarrow$ Kunci penandatanganan</string>
     <string name="settings_strip_libs_subtitle">Hanya arsitektur yang dipilih yang dipertahankan dalam APK yang telah dipatch</string>
     <string name="settings_developer_subtitle">Untuk pengembang patch</string>
     <string name="settings_about_up_to_date">Terbaru</string>
@@ -1436,7 +1463,7 @@
     <string name="handoff_unmount">Lepas pemasangan</string>
     <string name="handoff_another_phone">Perangkat lain</string>
     <string name="handoff_fail_other_key_title">%1$s di %2$s menggunakan kunci yang berbeda</string>
-    <string name="handoff_fail_other_key_desc">Aplikasi yang terinstal ditandatangani dengan kunci yang berbeda. Ganti aplikasi tersebut, atau tandatangani dengan keystore yang sama</string>
+    <string name="handoff_fail_other_key_desc">Aplikasi yang terinstal ditandatangani dengan kunci yang berbeda. Ganti aplikasi tersebut, atau tandatangani dengan keystore yang sama. Jika Morphe Manager telah menambalnya, ekspor kuncinya di sana dalam Pengaturan $\rightarrow$ Cadangan $\rightarrow$ Kunci penandatanganan, pilih kunci tersebut di pengaturan penandatanganan di sini dan tambal kembali</string>
     <string name="handoff_fail_version_title">Ketidakcocokan versi %1$s stok</string>
     <string name="handoff_fail_version_desc">Root mount memerlukan versi yang sama dengan APK ini. Perbarui aplikasi stok dari Google Play terlebih dahulu</string>
     <string name="handoff_fail_no_stock_title">%1$s stok tidak terinstal</string>
@@ -1450,7 +1477,7 @@
     <string name="handoff_copy_error">Kesalahan penyalinan</string>
     <string name="handoff_signing_settings">Setelan penandatanganan</string>
     <string name="handoff_other_key_title">%2$s di %1$s menggunakan kunci yang berbeda</string>
-    <string name="handoff_other_key_desc">Android tidak dapat memperbarui aplikasi yang ditandatangani dengan kunci yang berbeda. Ganti aplikasi yang ada, atau tanda tangani dengan keystore yang sama</string>
+    <string name="handoff_other_key_desc">Android tidak dapat memperbarui aplikasi yang ditandatangani dengan kunci yang berbeda. Ganti aplikasi yang ada, atau tandatangani dengan keystore yang sama. Jika Morphe Manager telah menambalnya, ekspor kuncinya di sana dalam Pengaturan $\rightarrow$ Cadangan $\rightarrow$ Kunci penandatanganan, pilih kunci tersebut di pengaturan penandatanganan di sini dan tambal kembali</string>
     <string name="handoff_replace_and_install">Ganti dan pasang</string>
     <string name="handoff_wipe_title">Copot pemasangan %1$s dari %2$s terlebih dahulu</string>
     <string name="handoff_wipe_desc">Pencopotan pemasangan menghapus semua data aplikasi secara permanen. Aplikasi yang ditambal akan dimulai dari awal</string>

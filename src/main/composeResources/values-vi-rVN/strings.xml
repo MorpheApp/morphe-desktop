@@ -15,6 +15,9 @@
     <string name="close">Đóng</string>
     <string name="trust">Tin cậy</string>
     <string name="delete">Xoá</string>
+    <string name="hide">Ẩn</string>
+    <string name="hidden">Ẩn</string>
+    <string name="unhide">Hiện</string>
     <string name="disabled_while_patching">Vô hiệu hóa trong khi vá</string>
     <string name="drop_apk_here">Thả (các) APK vào đây</string>
     <string name="release_to_drop">Nhả chuột để thả tệp</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Gỡ cài đặt %1$s?</string>
     <string name="home_dialog_uninstall_message">Thao tác này xóa %1$s khỏi thiết bị đã kết nối. APK đã vá trên đĩa và lịch sử của bạn vẫn được giữ trừ khi bạn chọn khác bên dưới</string>
     <string name="home_dialog_uninstall_also_forget">Cũng xóa khỏi Ứng dụng của bạn</string>
+    <string name="home_dialog_hide_title">Ẩn %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s sẽ bị ẩn khỏi danh sách ứng dụng. Bạn có thể khôi phục lại bất cứ lúc nào từ tab Ẩn hoặc tìm kiếm qua thanh tìm kiếm</string>
+    <string name="home_dialog_unhide_all_title">Hiện tất cả ứng dụng?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Quản lý nguồn</string>
     <string name="home_header_multi_source_hint">Các bản vá từ mọi nguồn đã bật được hợp nhất. Quản lý từ nút nguồn ở trên</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Tất cả</string>
     <string name="home_filter_updates">Cập nhật</string>
     <string name="home_filter_on_device">Trên thiết bị</string>
+    <string name="home_filter_hidden">Đã ẩn</string>
+    <string name="home_all_apps_hidden_title">Tất cả ứng dụng đã bị ẩn</string>
+    <string name="home_all_apps_hidden_subtitle">Bạn đã ẩn mọi ứng dụng trong danh mục</string>
+    <string name="home_no_hidden_apps">Không có ứng dụng nào đang ẩn</string>
     <string name="home_group_by_source">Theo nguồn</string>
     <string name="home_group_other">Khác</string>
     <string name="home_card_recommended_version">Được đề xuất · %1$s</string>
@@ -272,7 +282,18 @@
     <string name="home_greeting_super_late_3">Đến nước này rồi thì thức vá luôn, xem có gì mới hông~</string>
     <string name="home_greeting_super_late_4">Đêm nay không chỉ mình bạn thức đâu ^^</string>
     <string name="home_greeting_super_late_5">Cú đêm năng suất thật đấy</string>
+    <string name="home_greeting_halloween_1">Cho kẹo hay vá đây?</string>
     <string name="home_greeting_halloween_2">Không có con ma nào trong các APK này, chúng tôi đã kiểm tra</string>
+    <string name="home_greeting_halloween_3">Mùa ma quái, bản vá mới</string>
+    <string name="home_greeting_halloween_4">Có điều ma quái đang tới cùng bản vá</string>
+    <string name="home_greeting_winter_1">Chúc mừng mùa lễ, bản vá mới</string>
+    <string name="home_greeting_winter_2">Tuyết cứ rơi, vá cứ tới</string>
+    <string name="home_greeting_winter_3">Năm mới, bản vá mới</string>
+    <string name="home_greeting_winter_4">Vá xuyên màn tuyết</string>
+    <string name="home_greeting_new_year_1">Chúc mừng năm mới!</string>
+    <string name="home_greeting_new_year_2">Đếm ngược tới bản vá mới</string>
+    <string name="home_greeting_new_year_3">Năm mới, ứng dụng vẫn không quảng cáo</string>
+    <string name="home_greeting_new_year_4">Bỏ phiên bản cũ, đón phiên bản mới</string>
     <string name="home_action_reinstall_to_device">Cài đặt lại (ADB)</string>
     <string name="home_drag_overlay_title">Kéo thả (các) APK vào bất kỳ đâu để vá</string>
     <string name="home_drag_overlay_subtitle">Thả 1 tệp để chuẩn bị &amp; kiểm tra · Thả từ 2 tệp trở lên để mở Batch Patcher</string>
@@ -287,6 +308,9 @@
     <string name="home_action_update">Cập nhật</string>
     <string name="home_action_repatch">Vá lại</string>
     <string name="home_action_uninstalling">Đang gỡ cài đặt…</string>
+    <string name="home_action_hide_app">Ẩn ứng dụng</string>
+    <string name="home_action_unhide_app">Hiện ứng dụng</string>
+    <string name="home_action_unhide_all">Hiện tất cả</string>
     <string name="home_detail_source_apk_label">APK nguồn</string>
     <string name="home_detail_patch_bundle_label">Gói vá</string>
     <string name="home_detail_no_sources_enabled">Chưa bật nguồn nào</string>
@@ -355,6 +379,7 @@
     <string name="patch_selection_cmd_preview">Xem trước lệnh</string>
     <string name="patch_selection_root_mode_description">Chế độ gắn kết root</string>
     <string name="patch_selection_lock_unavailable">Không khả dụng cho chế độ gắn kết root</string>
+    <string name="patch_selection_lock_required">Bắt buộc</string>
     <string name="patch_selection_continue_on_error_tooltip">Tiếp tục vá ngay cả khi một bản vá thất bại</string>
     <string name="patch_selection_continue_on_error_description">Tiếp tục khi gặp lỗi</string>
     <string name="patch_selection_no_patches_found">Không tìm thấy bản vá nào</string>
@@ -685,6 +710,20 @@
     <string name="sources_page_summary">%1$d trên %2$d đã bật, %3$d bản vá trên %4$d ứng dụng</string>
     <string name="sources_page_priority_hint">Kéo các mã nguồn để thiết lập ưu tiên. Số nhỏ hơn sẽ được ưu tiên khi hai mã nguồn có cùng một bản vá</string>
     <string name="sources_page_reloading">Đang tải lại mã nguồn…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Nhập từ Manager</string>
+    <string name="sources_import_step_export">Trong Morphe Manager, hãy mở Cài đặt → Sao lưu → Cài đặt Morphe và nhấn Xuất</string>
+    <string name="sources_import_step_save">Giữ tùy chọn Nguồn được chọn và lưu tệp</string>
+    <string name="sources_import_step_choose">Di chuyển tệp sang máy tính này và chọn tệp đó bên dưới</string>
+    <string name="sources_import_local_note">Các tệp .mpp cục bộ không được nhập. Hãy thêm lại chúng bằng Thêm nguồn</string>
+    <string name="sources_import_choose_file">Chọn tệp</string>
+    <string name="sources_import_error_invalid">Đây không phải là tệp cài đặt được xuất từ Morphe Manager</string>
+    <string name="sources_import_error_empty">Tệp này không có nguồn nào để nhập. Hãy chọn Nguồn khi bạn xuất tệp từ Manager</string>
+    <string name="sources_import_added_and_skipped">%1$d đã được thêm, %2$d đã bị bỏ qua</string>
+    <string name="sources_export">Xuất cho Quản lý</string>
+    <string name="sources_export_local_note">Các tệp .mpp cục bộ không được bao gồm</string>
+    <string name="sources_export_success">Nguồn đã được xuất. Trong Quản lý, hãy nhập tệp bằng tùy chọn Hợp nhất với dữ liệu hiện có</string>
+    <string name="sources_export_failed">Không thể xuất các nguồn</string>
     <string name="source_card_version">Phiên bản</string>
     <string name="source_card_refresh_tooltip">Kiểm tra lại</string>
     <string name="source_card_refresh_description">Kiểm tra lại %1$s</string>
@@ -957,7 +996,7 @@
     <string name="settings_after_install_subtitle">Cần một thiết bị đã kết nối</string>
     <string name="settings_signing_subtitle">Kho khóa dùng để ký các APK đã vá</string>
     <string name="settings_signing_keystore_title">Kho khoá</string>
-    <string name="settings_signing_same_key_note">Android chỉ cập nhật ứng dụng được ký bằng cùng một khóa. Nếu ứng dụng đã cài đặt sử dụng khóa khác, hãy chọn kho khóa đó tại đây</string>
+    <string name="settings_signing_same_key_note">Android chỉ cập nhật ứng dụng được ký bằng cùng một khóa. Nếu ứng dụng đã cài đặt sử dụng một khóa khác, hãy chọn keystore đó tại đây. Morphe Manager xuất khóa của nó trong Cài đặt → Sao lưu → Khóa ký</string>
     <string name="settings_strip_libs_subtitle">Chỉ các kiến trúc được chọn mới được giữ lại trong APK đã vá</string>
     <string name="settings_developer_subtitle">Dành cho các nhà phát triển bản vá</string>
     <string name="settings_about_up_to_date">Đã cập nhật</string>
@@ -1092,6 +1131,8 @@
     <string name="settings_background_particles">Hạt</string>
     <string name="settings_background_lava">Đèn lava</string>
     <string name="settings_background_matrix">Ma trận</string>
+    <string name="settings_background_halloween">Halloween</string>
+    <string name="settings_background_fireworks">Pháo hoa</string>
     <string name="settings_background_random">Ngẫu nhiên</string>
     <string name="settings_background_random_active">Đang phát %1$s</string>
     <string name="settings_background_random_interval_title">Thay đổi nền</string>
@@ -1103,6 +1144,9 @@
     <string name="settings_background_random_interval_desc_3days">Thay đổi mỗi ba ngày theo lịch địa phương</string>
     <string name="settings_toggle_parallax_label">Hiệu ứng thị sai</string>
     <string name="settings_toggle_parallax_desc">Nền dịch chuyển theo chuột</string>
+    <string name="settings_appearance_seasonal_themes">Chủ đề theo mùa</string>
+    <string name="settings_appearance_seasonal_themes_description">Hình nền và lời chào lễ hội vào các dịp lễ</string>
+    <string name="settings_appearance_seasonal_background_notice">Hình nền %1$s sẽ bật đến %2$s khi chủ đề theo mùa đang bật</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Chế độ chuyên gia</string>
     <string name="settings_toggle_expert_mode_desc">Toàn quyền kiểm soát việc chọn và cấu hình bản vá</string>
@@ -1433,7 +1477,7 @@
     <string name="handoff_unmount">Gỡ gắn kết</string>
     <string name="handoff_another_phone">Thiết bị khác</string>
     <string name="handoff_fail_other_key_title">%1$s trên %2$s sử dụng khóa khác</string>
-    <string name="handoff_fail_other_key_desc">Ứng dụng được cài đặt được ký bằng một khóa khác. Hãy thay thế nó, hoặc ký bằng cùng một keystore</string>
+    <string name="handoff_fail_other_key_desc">Ứng dụng đã cài đặt được ký bằng một khóa khác. Thay thế ứng dụng đó hoặc ký bằng cùng một keystore. Nếu Morphe Manager đã vá ứng dụng, hãy xuất khóa tại đó trong Cài đặt → Sao lưu → Khóa ký, chọn khóa đó trong cài đặt ký tại đây và vá lại</string>
     <string name="handoff_fail_version_title">Sai lệch phiên bản %1$s gốc</string>
     <string name="handoff_fail_version_desc">Gắn kết Root yêu cầu cùng phiên bản với APK này. Hãy cập nhật ứng dụng gốc từ Google Play trước</string>
     <string name="handoff_fail_no_stock_title">%1$s gốc chưa được cài đặt</string>
@@ -1447,7 +1491,7 @@
     <string name="handoff_copy_error">Chép lỗi</string>
     <string name="handoff_signing_settings">Cài đặt ký tên</string>
     <string name="handoff_other_key_title">%2$s trên %1$s sử dụng một khóa khác</string>
-    <string name="handoff_other_key_desc">Android không thể cập nhật ứng dụng được ký bằng khóa khác. Hãy thay thế ứng dụng hiện có, hoặc ký bằng cùng một keystore</string>
+    <string name="handoff_other_key_desc">Android không thể cập nhật ứng dụng được ký bằng một khóa khác. Thay thế ứng dụng hiện có hoặc ký bằng cùng một keystore. Nếu Morphe Manager đã vá ứng dụng, hãy xuất khóa tại đó trong Cài đặt → Sao lưu → Khóa ký, chọn khóa đó trong cài đặt ký tại đây và vá lại</string>
     <string name="handoff_replace_and_install">Thay thế và cài đặt</string>
     <string name="handoff_wipe_title">Hãy gỡ cài đặt %1$s từ %2$s trước</string>
     <string name="handoff_wipe_desc">Gỡ cài đặt sẽ xóa vĩnh viễn tất cả dữ liệu ứng dụng. Ứng dụng đã vá sẽ bắt đầu mới hoàn toàn</string>

@@ -15,6 +15,9 @@
     <string name="close">Sluiten</string>
     <string name="trust">Vertrouwen</string>
     <string name="delete">Verwijderen</string>
+    <string name="hide">Verbergen</string>
+    <string name="hidden">Verborgen</string>
+    <string name="unhide">Weergeven</string>
     <string name="disabled_while_patching">Uitgeschakeld tijdens patchen</string>
     <string name="drop_apk_here">Sleep APK(s) hierheen</string>
     <string name="release_to_drop">Laat los om neer te zetten</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s verwijderen?</string>
     <string name="home_dialog_uninstall_message">Dit verwijdert %1$s van het verbonden apparaat. De gepatchte APK op schijf en je geschiedenis worden behouden tenzij je hieronder anders kiest</string>
     <string name="home_dialog_uninstall_also_forget">Ook verwijderen uit jouw apps</string>
+    <string name="home_dialog_hide_title">%1$s verbergen?</string>
+    <string name="home_dialog_hide_message">%1$s wordt verborgen in de app-lijst. Je kunt deze op elk moment herstellen via het tabblad Verborgen of vinden via de zoekfunctie</string>
+    <string name="home_dialog_unhide_all_title">Alle apps weergeven?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Bronnen beheren</string>
     <string name="home_header_multi_source_hint">Patches van elke ingeschakelde bron worden samengevoegd. Beheer via de bronknop hierboven</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Alle</string>
     <string name="home_filter_updates">Updates</string>
     <string name="home_filter_on_device">Op apparaat</string>
+    <string name="home_filter_hidden">Verborgen</string>
+    <string name="home_all_apps_hidden_title">Alle apps zijn verborgen</string>
+    <string name="home_all_apps_hidden_subtitle">Je hebt elke app in de catalogus verborgen</string>
+    <string name="home_no_hidden_apps">Geen verborgen apps</string>
     <string name="home_group_by_source">Op bron</string>
     <string name="home_group_other">Overige</string>
     <string name="home_card_recommended_version">Aanbevolen · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">Update</string>
     <string name="home_action_repatch">Opnieuw patchen</string>
     <string name="home_action_uninstalling">Verwijderen…</string>
+    <string name="home_action_hide_app">App verbergen</string>
+    <string name="home_action_unhide_app">App tonen</string>
+    <string name="home_action_unhide_all">Alles tonen</string>
     <string name="home_detail_source_apk_label">Bron-APK</string>
     <string name="home_detail_patch_bundle_label">Patchbundel</string>
     <string name="home_detail_no_sources_enabled">Geen bronnen ingeschakeld</string>
@@ -684,6 +697,20 @@
     <string name="sources_page_summary">%1$d van %2$d ingeschakeld, %3$d patches in %4$d apps</string>
     <string name="sources_page_priority_hint">Sleep bronnen om de prioriteit in te stellen. Lagere nummers hebben prioriteit wanneer twee bronnen dezelfde patch bevatten</string>
     <string name="sources_page_reloading">Bronnen worden opnieuw geladen…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Importer vanuit Manager</string>
+    <string name="sources_import_step_export">Open in Morphe Manager Instellingen → Reservekopie → Morphe-instellingen en tik op Exporteren</string>
+    <string name="sources_import_step_save">Houd Bronnen geselecteerd en sla het bestand op</string>
+    <string name="sources_import_step_choose">Verplaats het bestand naar deze computer en selecteer het hieronder</string>
+    <string name="sources_import_local_note">Lokale .mpp-bestanden worden niet geïmporteerd. Voeg ze opnieuw toe via Bron toevoegen</string>
+    <string name="sources_import_choose_file">Bestand kiezen</string>
+    <string name="sources_import_error_invalid">Dit is geen instellingenbestand dat is geëxporteerd vanuit Morphe Manager</string>
+    <string name="sources_import_error_empty">Dit bestand bevat geen bronnen om te importeren. Selecteer Bronnen wanneer u het bestand vanuit Manager exporteert</string>
+    <string name="sources_import_added_and_skipped">%1$d toegevoegd, %2$d overgeslagen</string>
+    <string name="sources_export">Exporteren voor Manager</string>
+    <string name="sources_export_local_note">Lokale .mpp-bestanden zijn niet inbegrepen</string>
+    <string name="sources_export_success">Bronnen geëxporteerd. Importeer het bestand in Manager met "Samenvoegen met bestaande"</string>
+    <string name="sources_export_failed">Kon de bronnen niet exporteren</string>
     <string name="source_card_version">Versie</string>
     <string name="source_card_refresh_tooltip">Opnieuw controleren</string>
     <string name="source_card_refresh_description">Controleer %1$s opnieuw</string>
@@ -956,7 +983,7 @@
     <string name="settings_after_install_subtitle">Vereist een verbonden apparaat</string>
     <string name="settings_signing_subtitle">Keystore gebruikt om gepatchte APK's te ondertekenen</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android werkt alleen een app bij die met dezelfde sleutel is ondertekend. Als de geïnstalleerde app een andere sleutel gebruikt, selecteer dan hier die keystore</string>
+    <string name="settings_signing_same_key_note">Android werkt alleen een app bij die met dezelfde sleutel is ondertekend. Als de geïnstalleerde app een andere sleutel gebruikt, selecteer dan hier dat keystore. Morphe Manager exporteert de sleutel via Instellingen $\rightarrow$ Back-up $\rightarrow$ Ondertekeningssleutel</string>
     <string name="settings_strip_libs_subtitle">Alleen geselecteerde architecturen worden bewaard in de gepatchte APK</string>
     <string name="settings_developer_subtitle">Voor patch-ontwikkelaars</string>
     <string name="settings_about_up_to_date">Up to date</string>
@@ -1432,7 +1459,7 @@
     <string name="handoff_unmount">Ontkoppelen</string>
     <string name="handoff_another_phone">Een ander apparaat</string>
     <string name="handoff_fail_other_key_title">%1$s op %2$s gebruikt een andere sleutel</string>
-    <string name="handoff_fail_other_key_desc">De geïnstalleerde app is ondertekend met een andere sleutel. Vervang deze, of onderteken met dezelfde keystore</string>
+    <string name="handoff_fail_other_key_desc">De geïnstalleerde app is ondertekend met een andere sleutel. Vervang deze, of onderteken met hetzelfde keystore. Als Morphe Manager deze heeft gepatcht, exporteer dan de sleutel daar via Instellingen $\rightarrow$ Back-up $\rightarrow$ Ondertekeningssleutel, selecteer deze hier in de ondertekeningsinstellingen en patch opnieuw</string>
     <string name="handoff_fail_version_title">Versie van standaard %1$s komt niet overeen</string>
     <string name="handoff_fail_version_desc">Root mount vereist dezelfde versie als deze APK. Werk eerst de standaardapp bij via Google Play</string>
     <string name="handoff_fail_no_stock_title">Standaard %1$s is niet geïnstalleerd</string>
@@ -1446,7 +1473,7 @@
     <string name="handoff_copy_error">Kopieerfout</string>
     <string name="handoff_signing_settings">Ondertekeningsinstellingen</string>
     <string name="handoff_other_key_title">%2$s op %1$s gebruikt een andere sleutel</string>
-    <string name="handoff_other_key_desc">Android kan geen app bijwerken die met een andere sleutel is ondertekend. Vervang de bestaande app, of onderteken met dezelfde keystore</string>
+    <string name="handoff_other_key_desc">Android kan een app die met een andere sleutel is ondertekend niet bijwerken. Vervang de bestaande app, of onderteken met hetzelfde keystore. Als Morphe Manager deze heeft gepatcht, exporteer dan de sleutel daar via Instellingen $\rightarrow$ Back-up $\rightarrow$ Ondertekeningssleutel, selecteer deze hier in de ondertekeningsinstellingen en patch opnieuw</string>
     <string name="handoff_replace_and_install">Vervangen en installeren</string>
     <string name="handoff_wipe_title">Verwijder eerst %1$s van %2$s</string>
     <string name="handoff_wipe_desc">Bij het verwijderen worden alle appgegevens definitief gewist. De gepatchte app zal opnieuw beginnen</string>

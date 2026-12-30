@@ -15,6 +15,9 @@
     <string name="close">Loka</string>
     <string name="trust">Traust</string>
     <string name="delete">Eyða</string>
+    <string name="hide">Fela</string>
+    <string name="hidden">Falið</string>
+    <string name="unhide">Birta</string>
     <string name="disabled_while_patching">Óvirkt meðan plástrun stendur</string>
     <string name="drop_apk_here">Leggið APK-skrá(ir) hér</string>
     <string name="release_to_drop">Slepptu til að setja niður</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Fjarlægja %1$s?</string>
     <string name="home_dialog_uninstall_message">Þetta fjarlægir %1$s af tengda tækinu. Plástraða APK á diski og saga þín eru geymd nema þú veljir annað hér að neðan</string>
     <string name="home_dialog_uninstall_also_forget">Fjarlægja einnig úr Forritunum þínum</string>
+    <string name="home_dialog_hide_title">Fela %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s verður falið úr appalista. Þú getur endurkallað það hvenær sem er undir faldum flipa eða fundið það með leit</string>
+    <string name="home_dialog_unhide_all_title">Birta öll forrit?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Stjórna heimildum</string>
     <string name="home_header_multi_source_hint">Plástrar frá öllum virkum heimildum eru sameinaðir. Stjórnaðu frá heimildahnappnum hér fyrir ofan</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Allur</string>
     <string name="home_filter_updates">Uppfærslur</string>
     <string name="home_filter_on_device">Á tækinu</string>
+    <string name="home_filter_hidden">Falið</string>
+    <string name="home_all_apps_hidden_title">Öll öpp eru falin</string>
+    <string name="home_all_apps_hidden_subtitle">Þú hefur falið öll forrit í vörulistanum</string>
+    <string name="home_no_hidden_apps">Engin falin öpp</string>
     <string name="home_group_by_source">Eftir uppsprettu</string>
     <string name="home_group_other">Annað</string>
     <string name="home_card_recommended_version">Ráðlagð · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">Uppfæra</string>
     <string name="home_action_repatch">Endurplástra</string>
     <string name="home_action_uninstalling">Fjarlægi…</string>
+    <string name="home_action_hide_app">Fela forrit</string>
+    <string name="home_action_unhide_app">Birta forrit</string>
+    <string name="home_action_unhide_all">Birta allt</string>
     <string name="home_detail_source_apk_label">Upprunaleg APK</string>
     <string name="home_detail_patch_bundle_label">Uppfærslupakki</string>
     <string name="home_detail_no_sources_enabled">Engar heimildir virkar</string>
@@ -684,6 +697,20 @@
     <string name="sources_page_summary">%1$d af %2$d virkt, %3$d breytistillingar í %4$d forritum</string>
     <string name="sources_page_priority_hint">Dragið heimildir til að setja forgang. Lágar tölur hafa forgang þegar tvær heimildir innihalda sömu breytistillingu</string>
     <string name="sources_page_reloading">Endurhlaðningu heimilda…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Flytja inn úr Manager</string>
+    <string name="sources_import_step_export">Opnaðu Stillingar → Öryggiskopy → Morphe stillingar í Morphe Manager og smelltu á Útgang</string>
+    <string name="sources_import_step_save">Haltu Sources valdu og vistaðu skrána</string>
+    <string name="sources_import_step_choose">Flyttu skrána yfir á þessa tölvu og veldu hana hér að neðan</string>
+    <string name="sources_import_local_note">Staðbundnar .mpp skrár eru ekki fluttar inn. Bættu þeim aftur við með Add source</string>
+    <string name="sources_import_choose_file">Veldu skrá</string>
+    <string name="sources_import_error_invalid">Þetta er ekki stillingsskrá sem var flutt út úr Morphe Manager</string>
+    <string name="sources_import_error_empty">Þessi skrá hefur engar uppsprettur til að flytja inn. Veldu Sources þegar þú flytur hana út úr Manager</string>
+    <string name="sources_import_added_and_skipped">%1$d bætt við, %2$d sleppt</string>
+    <string name="sources_export">Útflutta fyrir Manager</string>
+    <string name="sources_export_local_note">Hnappskráir .mpp eru ekki innifalin</string>
+    <string name="sources_export_success">Heildarútflutningur fullbatur. Flyttu skrána inn í Manager með valmundanum "Sameina við núverandi"</string>
+    <string name="sources_export_failed">Tókst ekki að flytja út heimildir</string>
     <string name="source_card_version">Útgáfa</string>
     <string name="source_card_refresh_tooltip">Athuga aftur</string>
     <string name="source_card_refresh_description">Athuga %1$s aftur</string>
@@ -923,7 +950,7 @@
     <string name="settings_after_install_subtitle">Þarf tengt tæki</string>
     <string name="settings_signing_subtitle">Lyklageymsla notuð til að undirrita plástraðar APK-skrár</string>
     <string name="settings_signing_keystore_title">Lyklageymsla</string>
-    <string name="settings_signing_same_key_note">Android uppfærir aðeins forrit sem er undirritað með sama lykli. Ef uppsett forrit notar annan lykil, veldu þá lyklageymslu hér</string>
+    <string name="settings_signing_same_key_note">Android uppfærir aðeins forrit sem undirritað er með sama lyklinum. Ef uppsetta forritin nota annan lykil, veldu þann lykilgeymslugarð hér. Morphe Manager exporters lykilinn sinn í Stillingar → Öryggisafrit → Undirritalykill</string>
     <string name="settings_strip_libs_subtitle">Aðeins valdar arkitektúrar eru haldnir í plástraðri APK-skrá</string>
     <string name="settings_developer_subtitle">Fyrir plástrunþróa</string>
     <string name="settings_about_up_to_date">Uppfært</string>
@@ -1399,7 +1426,7 @@
     <string name="handoff_unmount">Aftengja</string>
     <string name="handoff_another_phone">Annað tæki</string>
     <string name="handoff_fail_other_key_title">%1$s á %2$s notar annan lykil</string>
-    <string name="handoff_fail_other_key_desc">Uppsett appið er undirritað með öðrum lykili. Skiptu um það, eða undirritaðu með sama lykilgeymslunni</string>
+    <string name="handoff_fail_other_key_desc">Uppsetta forritið er undirritað með öðrum lykli. Skiptu út um það eða undirritaðu með sama lykilgeymslugarðinum. Ef Morphe Manager breytti því, exporters lykilinn þar í Stillingar → Öryggisafrit → Undirritalykill, veldu hann í undirritastillingunum hér og breyttu aftur</string>
     <string name="handoff_fail_version_title">Útgáfa upprunalegs %1$s samsvarar ekki</string>
     <string name="handoff_fail_version_desc">Root-festing krefst sömu útgáfu og þessi APK. Uppfærið upprunalega forritið í Google Play fyrst</string>
     <string name="handoff_fail_no_stock_title">Upprunalegur %1$s er ekki uppsettur</string>
@@ -1413,7 +1440,7 @@
     <string name="handoff_copy_error">Villa við afritun</string>
     <string name="handoff_signing_settings">Stillingar fyrir undirskrift</string>
     <string name="handoff_other_key_title">%2$s á %1$s notar annan lykil</string>
-    <string name="handoff_other_key_desc">Android getur ekki uppfært app sem er undirritað með öðrum lykili. Skiptu út núverandi appi eða undirritaðu með sama lykilsafni</string>
+    <string name="handoff_other_key_desc">Android getur ekki uppfærð forrit sem undirrituð eru með öðrum lykli. Skiptu út um núverandi forrit eða undirritaðu með sama lykilgeymslugarðinum. Ef Morphe Manager breytti því, exporters lykilinn þar í Stillingar → Öryggisafrit → Undirritalykill, veldu hann í undirritastillingunum hér og breyttu aftur</string>
     <string name="handoff_replace_and_install">Skipta út og setja upp</string>
     <string name="handoff_wipe_title">Fjarlæg %1$s af %2$s fyrst</string>
     <string name="handoff_wipe_desc">Með því að fjarlæga appið eyðist öll gögn þess varanlega. Bætta útgáfan mun byrja frá null</string>

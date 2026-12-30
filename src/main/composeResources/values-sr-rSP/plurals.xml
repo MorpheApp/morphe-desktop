@@ -25,6 +25,11 @@
         <item quantity="few">%1$d извор</item>
         <item quantity="other">%1$d извор</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d извор додат</item>
+        <item quantity="few">%1$d извора додато</item>
+        <item quantity="other">%1$d извора додато</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d библиотека</item>
         <item quantity="few">%1$d библиотеке</item>
@@ -186,5 +191,25 @@
         <item quantity="one">+%1$s комит</item>
         <item quantity="few">+%1$s комита</item>
         <item quantity="other">+%1$s комитовања</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Прикажи %1$d скривену апликацију</item>
+        <item quantity="few">Прикажи %1$d скривене апликације</item>
+        <item quantity="other">Прикажи %1$d скривене апликације</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d апликација је скривена</item>
+        <item quantity="few">%1$d апликације су скривене</item>
+        <item quantity="other">%1$d апликација је скривено</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d апликација је приказана</item>
+        <item quantity="few">%1$d апликације су приказане</item>
+        <item quantity="other">%1$d апликација је приказано</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d сакривена апликација ће се вратити на вашу листу апликација</item>
+        <item quantity="few">Свих %1$d сакривених апликација ће се вратити на вашу листу апликација</item>
+        <item quantity="other">Свих %1$d сакривених апликација ће се вратити на вашу листу апликација</item>
     </plurals>
 </resources>

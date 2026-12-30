@@ -15,6 +15,9 @@
     <string name="close">關閉</string>
     <string name="trust">信任</string>
     <string name="delete">刪除</string>
+    <string name="hide">隱藏</string>
+    <string name="hidden">已隱藏</string>
+    <string name="unhide">取消隱藏</string>
     <string name="disabled_while_patching">修補時停用</string>
     <string name="drop_apk_here">將 APK 拖曳到此處</string>
     <string name="release_to_drop">放開即可放入</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">確定要解除安裝 %1$s？</string>
     <string name="home_dialog_uninstall_message">此操作會從已連線的裝置移除 %1$s。除非您在下方另行選擇，否則磁碟上的已修補 APK 和您的記錄都會保留</string>
     <string name="home_dialog_uninstall_also_forget">同時從「您的應用程式」中移除</string>
+    <string name="home_dialog_hide_title">隱藏 %1$s？</string>
+    <string name="home_dialog_hide_message">%1$s 將從應用程式清單中隱藏。您可以隨時從「隱藏」分頁還原，或透過搜尋找到它</string>
+    <string name="home_dialog_unhide_all_title">取消隱藏所有應用程式？</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">管理來源</string>
     <string name="home_header_multi_source_hint">Morphe 會合併所有已啟用來源的修補程式。請使用上方的來源按鈕管理</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">全部</string>
     <string name="home_filter_updates">更新</string>
     <string name="home_filter_on_device">在裝置上</string>
+    <string name="home_filter_hidden">已隱藏</string>
+    <string name="home_all_apps_hidden_title">所有應用程式皆已隱藏</string>
+    <string name="home_all_apps_hidden_subtitle">您已隱藏目錄中的所有應用程式</string>
+    <string name="home_no_hidden_apps">沒有隱藏的應用程式</string>
     <string name="home_group_by_source">依來源</string>
     <string name="home_group_other">其他</string>
     <string name="home_card_recommended_version">建議 · %1$s</string>
@@ -298,6 +308,9 @@
     <string name="home_action_update">更新</string>
     <string name="home_action_repatch">重新修補</string>
     <string name="home_action_uninstalling">正在解除安裝…</string>
+    <string name="home_action_hide_app">隱藏應用程式</string>
+    <string name="home_action_unhide_app">取消隱藏應用程式</string>
+    <string name="home_action_unhide_all">取消隱藏全部</string>
     <string name="home_detail_source_apk_label">來源 APK</string>
     <string name="home_detail_patch_bundle_label">修補程式集</string>
     <string name="home_detail_no_sources_enabled">未啟用任何來源</string>
@@ -697,6 +710,20 @@
     <string name="sources_page_summary">已啟用 %1$d 個（共 %2$d 個），%4$d 個應用程式中包含 %3$d 個修補程式</string>
     <string name="sources_page_priority_hint">拖曳來源以設定優先順序。當兩個來源包含相同修補程式時，數字較小者優先</string>
     <string name="sources_page_reloading">正在重新載入來源…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">從 Manager 匯入</string>
+    <string name="sources_import_step_export">在 Morphe Manager 中，開啟「設定」→「備份」→「Morphe 設定」並點擊「匯出」</string>
+    <string name="sources_import_step_save">保持勾選「來源」並儲存檔案</string>
+    <string name="sources_import_step_choose">將檔案移至此電腦並在下方選擇該檔案</string>
+    <string name="sources_import_local_note">本地 .mpp 檔案不會被匯入。請使用「新增來源」再次新增</string>
+    <string name="sources_import_choose_file">選擇檔案</string>
+    <string name="sources_import_error_invalid">這不是從 Morphe Manager 匯出的設定檔案</string>
+    <string name="sources_import_error_empty">此檔案沒有可匯入的來源。從 Manager 匯出時請選擇「來源」</string>
+    <string name="sources_import_added_and_skipped">已新增 %1$d 個，跳過 %2$d 個</string>
+    <string name="sources_export">匯出至 Manager</string>
+    <string name="sources_export_local_note">不包含本地 .mpp 檔案</string>
+    <string name="sources_export_success">來源已匯出。在 Manager 中，請使用「與現有內容合併」匯入該檔案</string>
+    <string name="sources_export_failed">無法匯出來源</string>
     <string name="source_card_version">版本</string>
     <string name="source_card_refresh_tooltip">再次檢查</string>
     <string name="source_card_refresh_description">再次檢查 %1$s</string>
@@ -969,7 +996,7 @@
     <string name="settings_after_install_subtitle">需要連接裝置</string>
     <string name="settings_signing_subtitle">用來簽署已修補 APK 的金鑰儲存庫</string>
     <string name="settings_signing_keystore_title">金鑰庫</string>
-    <string name="settings_signing_same_key_note">Android 僅更新使用相同金鑰簽署的應用程式。如果安裝的應用程式使用不同的金鑰，請在此選擇該金鑰庫</string>
+    <string name="settings_signing_same_key_note">Android 僅會更新使用相同金鑰簽署的應用程式。如果已安裝的應用程式使用不同的金鑰，請在此選擇該金鑰庫。Morphe Manager 可在「設定」→「備份」→「簽署金鑰」中匯出其金鑰</string>
     <string name="settings_strip_libs_subtitle">修補後的 APK 中僅保留所選的架構</string>
     <string name="settings_developer_subtitle">適用於修補開發者</string>
     <string name="settings_about_up_to_date">最新版本</string>
@@ -1450,7 +1477,7 @@
     <string name="handoff_unmount">解除掛載</string>
     <string name="handoff_another_phone">另一台裝置</string>
     <string name="handoff_fail_other_key_title">%2$s 上的 %1$s 使用不同的金鑰</string>
-    <string name="handoff_fail_other_key_desc">安裝的應用程式使用了不同的金鑰簽名。請替換它，或使用相同的金鑰庫進行簽名</string>
+    <string name="handoff_fail_other_key_desc">已安裝的應用程式使用了不同的金鑰簽署。請替換該應用程式，或使用相同的金鑰庫進行簽署。如果是由 Morphe Manager 進行修補的，請在「設定」→「備份」→「簽署金鑰」中匯出金鑰，在此簽署設定中選擇該金鑰並再次修補</string>
     <string name="handoff_fail_version_title">原廠 %1$s 版本不匹配</string>
     <string name="handoff_fail_version_desc">Root 掛載需要與此 APK 相同的版本。請先從 Google Play 更新原廠應用程式</string>
     <string name="handoff_fail_no_stock_title">未安裝原廠 %1$s</string>
@@ -1464,7 +1491,7 @@
     <string name="handoff_copy_error">複製錯誤</string>
     <string name="handoff_signing_settings">簽署設定</string>
     <string name="handoff_other_key_title">%1$s 上的 %2$s 使用了不同的金鑰</string>
-    <string name="handoff_other_key_desc">Android 無法更新使用不同金鑰簽署的應用程式。請替換現有應用程式，或使用相同的金鑰庫簽署</string>
+    <string name="handoff_other_key_desc">Android 無法更新使用不同金鑰簽署的應用程式。請替換現有的應用程式，或使用相同的金鑰庫進行簽署。如果是由 Morphe Manager 進行修補的，請在「設定」→「備份」→「簽署金鑰」中匯出金鑰，在此簽署設定中選擇該金鑰並再次修補</string>
     <string name="handoff_replace_and_install">替換並安裝</string>
     <string name="handoff_wipe_title">請先從 %2$s 解除安裝 %1$s</string>
     <string name="handoff_wipe_desc">解除安裝將永久刪除所有應用程式數據。修補後的應用程式將重新開始</string>

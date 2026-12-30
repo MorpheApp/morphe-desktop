@@ -15,6 +15,9 @@
     <string name="close">Затваряне</string>
     <string name="trust">Доверие</string>
     <string name="delete">Изтриване</string>
+    <string name="hide">Скрий</string>
+    <string name="hidden">Скрито</string>
+    <string name="unhide">Покажи</string>
     <string name="disabled_while_patching">Деактивирано по време на пачване</string>
     <string name="drop_apk_here">Поставете APK(ове) тук</string>
     <string name="release_to_drop">Отпуснете, за да поставите</string>
@@ -198,6 +201,9 @@
     <string name="home_dialog_uninstall_title">Деинсталиране на %1$s?</string>
     <string name="home_dialog_uninstall_message">Това премахва %1$s от свързаното устройство. Пачваният APK на диска и историята ви се запазват, освен ако не изберете друго по-долу.</string>
     <string name="home_dialog_uninstall_also_forget">Премахване и от „Вашите приложения“</string>
+    <string name="home_dialog_hide_title">Скрий %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s ще бъде скрито от списъка с приложения. Можете да го възстановите по всяко време от раздела "Скрити" или да го намерите чрез търсене</string>
+    <string name="home_dialog_unhide_all_title">Покажи всички приложения?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Управление на източници</string>
     <string name="home_header_multi_source_hint">Кръпките от всеки активиран източник се обединяват. Управлявайте от бутона за източници по-горе</string>
@@ -231,6 +237,10 @@
     <string name="home_filter_all">Всички</string>
     <string name="home_filter_updates">Актуализации</string>
     <string name="home_filter_on_device">На устройството</string>
+    <string name="home_filter_hidden">Скрити</string>
+    <string name="home_all_apps_hidden_title">Всички приложения са скрити</string>
+    <string name="home_all_apps_hidden_subtitle">Скрили сте всяко приложение в каталога</string>
+    <string name="home_no_hidden_apps">Няма скрити приложения</string>
     <string name="home_group_by_source">По източник</string>
     <string name="home_group_other">Други</string>
     <string name="home_card_recommended_version">Препоръчано · %1$s</string>
@@ -291,6 +301,9 @@
     <string name="home_action_update">Актуализиране</string>
     <string name="home_action_repatch">Препачване</string>
     <string name="home_action_uninstalling">Деинсталиране…</string>
+    <string name="home_action_hide_app">Скрий приложение</string>
+    <string name="home_action_unhide_app">Покажи приложение</string>
+    <string name="home_action_unhide_all">Покажи всички</string>
     <string name="home_detail_source_apk_label">Изходен APK</string>
     <string name="home_detail_patch_bundle_label">Пакет с кръпки</string>
     <string name="home_detail_no_sources_enabled">Няма активирани източници</string>
@@ -689,6 +702,19 @@
     <string name="sources_page_summary">%1$d от %2$d са активирани, %3$d пачове в %4$d приложения</string>
     <string name="sources_page_priority_hint">Плъзгайте източниците, за да зададете приоритет. По-ниските числа имат приоритет, когато два източника включват един и същ пач</string>
     <string name="sources_page_reloading">Презареждане на източниците…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Импортиране от Manager</string>
+    <string name="sources_import_step_export">В Morphe Manager отворете Настройки $→$ Архивиране $→$ Настройки на Morphe и докоснете Експортиране</string>
+    <string name="sources_import_step_save">Оставете „Източници“ избрано и запишете файла</string>
+    <string name="sources_import_step_choose">Преместете файла на този компютър и го изберете по-долу</string>
+    <string name="sources_import_local_note">Локалните .mpp файлове не се импортират. Добавете ги отново чрез „Добавяне на източник“</string>
+    <string name="sources_import_choose_file">Избор на файл</string>
+    <string name="sources_import_error_invalid">Това не е файл с настройки, експортиран от Morphe Manager</string>
+    <string name="sources_import_error_empty">Този файл няма източници за импортиране. Изберете „Източници“, когато го експортирате от Manager</string>
+    <string name="sources_export">Експортиране за Manager</string>
+    <string name="sources_export_local_note">Локалните .mpp файлове не са включени</string>
+    <string name="sources_export_success">Източниците бяха експортирани. В Manager импортирайте файла с "Обединяване със съществуващи"</string>
+    <string name="sources_export_failed">Неуспешно експортиране на източниците</string>
     <string name="source_card_version">Версия</string>
     <string name="source_card_refresh_tooltip">Провери отново</string>
     <string name="source_card_refresh_description">Провери %1$s отново</string>
@@ -961,7 +987,7 @@
     <string name="settings_after_install_subtitle">Изисква свързано устройство</string>
     <string name="settings_signing_subtitle">Keystore, използван за подписване на пачваните APK</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android обновява приложение само, ако е подписано със същия ключ. Ако инсталираното приложение използва различен ключ, изберете съответния keystore тук</string>
+    <string name="settings_signing_same_key_note">Android актуализира приложение само ако е подписано със същия ключ. Ако инсталираното приложение използва различен ключ, изберете съответното хранилище на ключове тук. Morphe Manager експортира ключа си в Настройки $\rightarrow$ Резервно копие $\rightarrow$ Ключ за подписване</string>
     <string name="settings_strip_libs_subtitle">В пачнатия APK се запазват само избраните архитектури</string>
     <string name="settings_developer_subtitle">За разработчици на пачове</string>
     <string name="settings_about_up_to_date">Актуален</string>
@@ -1437,7 +1463,7 @@
     <string name="handoff_unmount">Демонтиране</string>
     <string name="handoff_another_phone">Друго устройство</string>
     <string name="handoff_fail_other_key_title">%1$s на %2$s използва различен ключ</string>
-    <string name="handoff_fail_other_key_desc">Инсталираното приложение е подписано с различен ключ. Заменете го или го подпишете със същия keystore</string>
+    <string name="handoff_fail_other_key_desc">Инсталираното приложение е подписано с различен ключ. Заменете го или го подпишете със същото хранилище на ключове. Ако Morphe Manager го е пачвало, експортирайте ключа от там в Настройки $\rightarrow$ Резервно копие $\rightarrow$ Ключ за подписване, изберете го в настройките за подписване тук и пачвайте отново</string>
     <string name="handoff_fail_version_title">Несъответствие във версията на оригиналния %1$s</string>
     <string name="handoff_fail_version_desc">Root монтирането изисква същата версия като този APK. Първо актуализирайте оригиналното приложение от Google Play</string>
     <string name="handoff_fail_no_stock_title">Оригиналният %1$s не е инсталиран</string>
@@ -1451,7 +1477,7 @@
     <string name="handoff_copy_error">Грешка при копиране</string>
     <string name="handoff_signing_settings">Настройки за подписване</string>
     <string name="handoff_other_key_title">%2$s на %1$s използва различен ключ</string>
-    <string name="handoff_other_key_desc">Android не може да актуализира приложение, подписано с различен ключ. Заменете съществуващото приложение или подпишете със същото хранилище за ключове</string>
+    <string name="handoff_other_key_desc">Android не може да актуализира приложение, подписано с различен ключ. Заменете съществуващото приложение или го подпишете със същото хранилище на ключове. Ако Morphe Manager го е пачвало, експортирайте ключа от там в Настройки $\rightarrow$ Резервно копие $\rightarrow$ Ключ за подписване, изберете го в настройките за подписване тук и пачвайте отново</string>
     <string name="handoff_replace_and_install">Замяна и инсталиране</string>
     <string name="handoff_wipe_title">Първо деинсталирайте %1$s от %2$s</string>
     <string name="handoff_wipe_desc">Деинсталирането изтрива трайно всички данни на приложението. Пачнатото приложение ще започне на чисто</string>

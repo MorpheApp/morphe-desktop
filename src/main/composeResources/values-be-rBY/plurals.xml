@@ -30,6 +30,12 @@
         <item quantity="many">%1$d крыніц</item>
         <item quantity="other">%1$d крыніцы</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d крыніца дададзена</item>
+        <item quantity="few">%1$d крыніцы дададзены</item>
+        <item quantity="many">%1$d крыніц дададзена</item>
+        <item quantity="other">%1$d крыніц дададзена</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d бібліятэка</item>
         <item quantity="few">%1$d бібліятэкі</item>
@@ -223,5 +229,29 @@
         <item quantity="few">+%1$s камітоў</item>
         <item quantity="many">+%1$s камітаў</item>
         <item quantity="other">+%1$s камітаў</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Паказаць %1$d схаваную праграму</item>
+        <item quantity="few">Паказаць %1$d схаваныя праграмы</item>
+        <item quantity="many">Паказаць %1$d схаваныя праграмы</item>
+        <item quantity="other">Паказаць %1$d схаваныя праграмы</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d праграма схавана</item>
+        <item quantity="few">%1$d праграм схавано</item>
+        <item quantity="many">%1$d праграм схавано</item>
+        <item quantity="other">%1$d праграм схавано</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d праграма адкрыта</item>
+        <item quantity="few">%1$d праграм адкрыта</item>
+        <item quantity="many">%1$d праграм адкрыта</item>
+        <item quantity="other">%1$d праграм адкрыта</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d схаваная праграма вернецца ў спіс праграм</item>
+        <item quantity="few">Усе %1$d схаваных праграм вернуцца ў спіс праграм</item>
+        <item quantity="many">Усе %1$d схаваных праграм вернуцца ў спіс праграм一项</item>
+        <item quantity="other">Усе %1$d схаваных праграм вернуцца ў спіс праграм</item>
     </plurals>
 </resources>

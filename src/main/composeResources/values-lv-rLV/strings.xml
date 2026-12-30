@@ -15,6 +15,9 @@
     <string name="close">Aizvērt</string>
     <string name="trust">Uzticēts</string>
     <string name="delete">Dzēst</string>
+    <string name="hide">Slēpt</string>
+    <string name="hidden">Slēpts</string>
+    <string name="unhide">Atslēpt</string>
     <string name="disabled_while_patching">Atspējots patchēšanas laikā</string>
     <string name="drop_apk_here">Nometni APK(s) šeit</string>
     <string name="release_to_drop">Atlaidiet, lai nomestu</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Atinstalēt %1$s?</string>
     <string name="home_dialog_uninstall_message">Tas noņem %1$s no pievienotās ierīces. Lāpītais APK diskā un jūsu vēsture tiek saglabāti, ja vien zemāk neizvēlaties citādi</string>
     <string name="home_dialog_uninstall_also_forget">Noņemt arī no Jūsu lietotnēm</string>
+    <string name="home_dialog_hide_title">Slēpt %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s tiks slēpts no lietotņu saraksta. To var atjaunot jebkurā laikā no slēptās cilnes vai atrast, izmantojot meklēšanu</string>
+    <string name="home_dialog_unhide_all_title">Atslēpt visas lietotnes?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Pārvaldīt avotus</string>
     <string name="home_header_multi_source_hint">Lāpījumi no visiem iespējotajiem avotiem tiek apvienoti. Pārvaldiet tos, izmantojot avotu pogu augšā</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Visi</string>
     <string name="home_filter_updates">Atjauninājumi</string>
     <string name="home_filter_on_device">Īpaīsnē</string>
+    <string name="home_filter_hidden">Slēptās</string>
+    <string name="home_all_apps_hidden_title">Visas lietotnes ir slēptas</string>
+    <string name="home_all_apps_hidden_subtitle">Jūs esat slēpis visas lietotnes katalogā</string>
+    <string name="home_no_hidden_apps">Nav paslēptu lietotņu</string>
     <string name="home_group_by_source">Pēc avota</string>
     <string name="home_group_other">Citi</string>
     <string name="home_card_recommended_version">Ieteikts · %1$s</string>
@@ -288,6 +298,9 @@
     <string name="home_action_update">Atjaunināt</string>
     <string name="home_action_repatch">Pārpatchot</string>
     <string name="home_action_uninstalling">Deinstalējam…</string>
+    <string name="home_action_hide_app">Slēpt lietotni</string>
+    <string name="home_action_unhide_app">Atslēpt lietotni</string>
+    <string name="home_action_unhide_all">Atslēpt visu</string>
     <string name="home_detail_source_apk_label">Avota APK</string>
     <string name="home_detail_patch_bundle_label">Lāpījumu pakotne</string>
     <string name="home_detail_no_sources_enabled">Neviens avots nav iespējots</string>
@@ -686,6 +699,20 @@
     <string name="sources_page_summary">Aktīvi %1$d no %2$d, %3$d lāpījumi %4$d lietotnēs</string>
     <string name="sources_page_priority_hint">Velciet avotus, lai iestatītu prioritāti. Mazāki skaitļi prioritizē, ja divi avoti ietver vienu un to pašu lāpījumu</string>
     <string name="sources_page_reloading">Avoti tiek pārlādēti…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Importēt no Administratora</string>
+    <string name="sources_import_step_export">Morphe Administratorā atveriet Iestatījumy $\rightarrow$ Rezerves kopijas $\rightarrow$ Morphe iestatījumi un nospiediet Eksportēt</string>
+    <string name="sources_import_step_save">Atstājiet atlasītu Avotus un saglabājiet failu</string>
+    <string name="sources_import_step_choose">Pārceliet failu šajā datorā un atlasiet to zemāk</string>
+    <string name="sources_import_local_note">Lokālie .mpp faili netiek importēti. Pievienojiet tos vēlreiz, izmantojot Pievienot avotu</string>
+    <string name="sources_import_choose_file">Izvēlēties failu</string>
+    <string name="sources_import_error_invalid">Šis nav iestatījumu fails, kas eksportēts no Morphe Administratora</string>
+    <string name="sources_import_error_empty">Šajā failā nav avotu importēšanai. Eksportējot to no Administratora, atlasiet Avotus</string>
+    <string name="sources_import_added_and_skipped">%1$d added, %2$d skipped</string>
+    <string name="sources_export">Eksportēt vadītājam</string>
+    <string name="sources_export_local_note">Lokālie .mpp faili netiek iekļauti</string>
+    <string name="sources_export_success">Avoti eksportēti. Vadītājā importējiet failu, izmantojot "Apvienot ar esošajiem"</string>
+    <string name="sources_export_failed">Neizdevās eksportēt avotus</string>
     <string name="source_card_version">Versija</string>
     <string name="source_card_refresh_tooltip">Pārbaudīt vēlreiz</string>
     <string name="source_card_refresh_description">Pārbaudīt %1$s vēlreiz</string>
@@ -928,7 +955,7 @@
     <string name="settings_after_install_subtitle">Nepieciešams pievienota ierīce</string>
     <string name="settings_signing_subtitle">Atslēgu krātuve, ko izmanto lāpīto APK parakstīšanai</string>
     <string name="settings_signing_keystore_title">Atslēgu glabātava</string>
-    <string name="settings_signing_same_key_note">Android atjaunina tikai tās lietotnes, kas parakstītas ar to pašu atslēgu. Ja instalētā lietotne izmanto citu atslēgu, šeit izvēlieties šo atslēgu kopu</string>
+    <string name="settings_signing_same_key_note">Android atjaunina tikai lietotni, kas parakstīta ar to pašu atslēgu. Ja instalētā lietotne izmanto citu atslēgu, šeit izvēlieties šo atslēgu kopu. Morphe Manager eksportē savu atslēgu sadaļā Iestatījumi → Rezerves kopijas → Parakstīšanas atslēga</string>
     <string name="settings_strip_libs_subtitle">Pārveidotajā APK tiek saglabātas tikai izvēlētās arhitektūras</string>
     <string name="settings_developer_subtitle">Pārveidojumu izstrādātājiem</string>
     <string name="settings_about_up_to_date">Aktuāli</string>
@@ -1405,7 +1432,7 @@
     <string name="handoff_unmount">Atmontēt</string>
     <string name="handoff_another_phone">Citi ierīces</string>
     <string name="handoff_fail_other_key_title">%1$s ierīcē %2$s izmanto citu atslēgu</string>
-    <string name="handoff_fail_other_key_desc">Instalētā lietotne ir parakstīta ar citu atslēgu. Aizstājiet to vai parakstiet ar to pašu atslēgu</string>
+    <string name="handoff_fail_other_key_desc">Instalētā lietotne ir parakstīta ar citu atslēgu. Aizstājiet to vai parakstiet ar to pašu atslēgu kopu. Ja Morphe Manager to ir patched, eksportējiet atslēgu tur sadaļā Iestatījumi → Rezerves kopijas → Parakstīšanas atslēga, izvēlieties to šeit parakstīšanas iestatījumos un patched vēlreiz</string>
     <string name="handoff_fail_version_title">Saskanības kļūda stock %1$s versijai</string>
     <string name="handoff_fail_version_desc">Root mount prasīta tāda pati versija kā šim APK. Vispirms atjauniniet stock lietotni no Google Play</string>
     <string name="handoff_fail_no_stock_title">Stock %1$s nav instalēta</string>
@@ -1419,7 +1446,7 @@
     <string name="handoff_copy_error">Kopēšanas kļūda</string>
     <string name="handoff_signing_settings">Parakstīšanas iestatījumi</string>
     <string name="handoff_other_key_title">%2$s ierīcē %1$s tiek izmantota cita atslēga</string>
-    <string name="handoff_other_key_desc">Android nevar atjaunināt lietotni, kas parakstīta ar citu atslēgu. Aizstājiet esošo lietotni vai parakstiet ar to pašu atslēgu kopumu</string>
+    <string name="handoff_other_key_desc">Android nevar atjaunināt lietotni, kas parakstīta ar citu atslēgu. Aizstājiet esošo lietotni vai parakstiet ar to pašu atslēgu kopu. Ja Morphe Manager to ir patched, eksportējiet atslēgu tur sadaļā Iestatījumi → Rezerves kopijas → Parakstīšanas atslēga, izvēlieties to šeit parakstīšanas iestatījumos un patched vēlreiz</string>
     <string name="handoff_replace_and_install">Aizstāt un instalēt</string>
     <string name="handoff_wipe_title">Vispirms atvienojiet %1$s no %2$s</string>
     <string name="handoff_wipe_desc">Atvienojot, visi lietotnes dati tiek neatgriežami izdzēsti. Pēc tam patched lietotne tiks palaista no jauna</string>

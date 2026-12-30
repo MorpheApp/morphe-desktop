@@ -20,6 +20,10 @@
         <item quantity="one">%1$d წყარო</item>
         <item quantity="other">%1$d წყარო</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d წყარო დაემატა</item>
+        <item quantity="other">%1$d წყარო დაემატა</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d ბიბლიოთეკა</item>
         <item quantity="other">%1$d ბიბლიოთეკა</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s კომიტი</item>
         <item quantity="other">+%1$s კომიტი</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">აჩვენე %1$d დამალული აპლიკაცია</item>
+        <item quantity="other">აჩვენე %1$d დამალული აპლიკაცია</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d აპლიკაცია დამალულია</item>
+        <item quantity="other">%1$d აპლიკაცია დამალულია</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d აპლიკაცია აღარ არის დამალული</item>
+        <item quantity="other">%1$d აპლიკაცია აღარ არის დამალული</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d დამალული აპლიკაცია დაუბრუნდება თქვენს აპლიკაციების სიას</item>
+        <item quantity="other">ყველა %1$d დამალული აპლიკაცია დაუბრუნდება თქვენს აპლიკაციების სიას</item>
     </plurals>
 </resources>

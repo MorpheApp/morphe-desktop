@@ -30,6 +30,12 @@
         <item quantity="many">%1$d šaltinio</item>
         <item quantity="other">%1$d šaltinių</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d šaltinis pridėtas</item>
+        <item quantity="few">%1$d šaltiniai pridėti</item>
+        <item quantity="many">%1$d šaltinių pridėta</item>
+        <item quantity="other">%1$d šaltinių pridėta</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d biblioteka</item>
         <item quantity="few">%1$d bibliotekos</item>
@@ -223,5 +229,29 @@
         <item quantity="few">+%1$s commitai</item>
         <item quantity="many">+%1$s commitų</item>
         <item quantity="other">+%1$s commitų</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Rodyti %1$d paslėptą programėlę</item>
+        <item quantity="few">Rodyti %1$d paslėptas programėles</item>
+        <item quantity="many">Rodyti %1$d paslėptas programėles</item>
+        <item quantity="other">Rodyti %1$d paslėptas programėles</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d programėlė paslėpta</item>
+        <item quantity="few">%1$d programėlės paslėptos</item>
+        <item quantity="many">%1$d programos paslėptos</item>
+        <item quantity="other">%1$d programos paslėptos</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d programa atslėpta</item>
+        <item quantity="few">%1$d programos atslėptos</item>
+        <item quantity="many">%1$d programos atslėptos</item>
+        <item quantity="other">%1$d programos atslėptos</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d paslėpta programa grįš į jūsų programų sąrašą</item>
+        <item quantity="few">Visos %1$d paslėptos programos grįš į jūsų programų sąrašą</item>
+        <item quantity="many">Visos %1$d paslėptos programos grįš į jūsų programų sąrašą</item>
+        <item quantity="other">Visos %1$d paslėptos programėlės grįš į jūsų programėlių sąrašą</item>
     </plurals>
 </resources>

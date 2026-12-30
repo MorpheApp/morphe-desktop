@@ -20,6 +20,10 @@
         <item quantity="one">%1$d سەرچاوەیەک</item>
         <item quantity="other">%1$d سەرچاوە</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d سەرچاوە زیادکرا</item>
+        <item quantity="other">%1$d سەرچاوە زیادکران</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d کتێبخانە</item>
         <item quantity="other">%1$d کتێبخانەکان</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s کۆمیت</item>
         <item quantity="other">+%1$s کۆمیت</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">نیشاندانی %1$d ئەپ شاراوە</item>
+        <item quantity="other">نیشاندانی %1$d ئەپی شاراوە</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d ئەپ شاردراوەتەوە</item>
+        <item quantity="other">%1$d ئەپ شاردراوەتەوە</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d ئەپ دەرهێنرا لە شاراوەکان</item>
+        <item quantity="other">%1$d ئەپ دەرهێنرا لە شاراوەکان</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d ئەپی شاراوە دەگەڕێتەوە بۆ لیستی ئەپەکانت</item>
+        <item quantity="other">هەموو %1$d ئەپی شاراوە دەگەڕێنەوە بۆ لیستی ئەپەکانت</item>
     </plurals>
 </resources>

@@ -25,6 +25,11 @@
         <item quantity="few">%1$d izvora</item>
         <item quantity="other">%1$d izvora</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d izvor dodan</item>
+        <item quantity="few">%1$d izvora dodano</item>
+        <item quantity="other">%1$d izvora dodano</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d knjižnica</item>
         <item quantity="few">%1$d knjižnica</item>
@@ -186,5 +191,25 @@
         <item quantity="one">+%1$s commit</item>
         <item quantity="few">+%1$s commita</item>
         <item quantity="other">+%1$s commitova</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Prikaži %1$d skrivenu aplikaciju</item>
+        <item quantity="few">Prikaži %1$d skrivene aplikacije</item>
+        <item quantity="other">Prikaži %1$d skrivenih aplikacija</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d aplikacija je skrivena</item>
+        <item quantity="few">%1$d skrivene aplikacije</item>
+        <item quantity="other">%1$d skrivenih aplikacija</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d aplikacija je otkrivena</item>
+        <item quantity="few">%1$d aplikacija je ponovno prikazano</item>
+        <item quantity="other">%1$d aplikacija je ponovno prikazano</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d skrivena aplikacija će se vratiti na popis aplikacija</item>
+        <item quantity="few">Sve %1$d skrivene aplikacije će se vratiti na popis aplikacija</item>
+        <item quantity="other">Sve %1$d skrivene aplikacije će se vratiti na popis aplikacija</item>
     </plurals>
 </resources>

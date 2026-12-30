@@ -20,6 +20,10 @@
         <item quantity="one">%1$d ምንጭ</item>
         <item quantity="other">%1$d ምንጮች</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d ምንጭ ተጨምሯል</item>
+        <item quantity="other">%1$d ምንጮች ተጨምረዋል</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d ላይብረሪ</item>
         <item quantity="other">%1$d ላይብረሪዎች</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s ኮሚት</item>
         <item quantity="other">+%1$s ኮሚቶች</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d የተደበቀ መተግበሪያ አሳይ</item>
+        <item quantity="other">%1$d የተደበቁ መተግበሪያዎችን አሳይ</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d መተግበሪያ ተደብቋል</item>
+        <item quantity="other">%1$d መተግበሪያዎች ተደብቀዋል</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d መተግበሪያ ከሽкрытие ወጥቷል</item>
+        <item quantity="other">%1$d መተግበሪያዎች ከሽкрытие ወጥተዋል</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d የተደበቀ መተግበሪያ ወደ መተግበሪያዎች ዝርዝርዎ ይመለሳል</item>
+        <item quantity="other">ሁሉም %1$d የተደበቁ መተግበሪያዎች ወደ መተግበሪያዎች ዝርዝርዎ ይመለሳሉ</item>
     </plurals>
 </resources>

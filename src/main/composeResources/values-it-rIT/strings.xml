@@ -15,6 +15,9 @@
     <string name="close">Chiudi</string>
     <string name="trust">Fiducia</string>
     <string name="delete">Elimina</string>
+    <string name="hide">Nascondi</string>
+    <string name="hidden">Nascoste</string>
+    <string name="unhide">Mostra</string>
     <string name="disabled_while_patching">Disabilitato durante l'applicazione delle patch</string>
     <string name="drop_apk_here">Trascina qui l'APK (o gli APK)</string>
     <string name="release_to_drop">Rilascia per aggiungere</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Disinstallare %1$s?</string>
     <string name="home_dialog_uninstall_message">Questo rimuove %1$s dal dispositivo connesso. L'APK patchato su disco e la cronologia vengono mantenuti, a meno che tu non scelga diversamente qui sotto</string>
     <string name="home_dialog_uninstall_also_forget">Rimuovi anche da Le tue app</string>
+    <string name="home_dialog_hide_title">Nascondi %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s verrà nascosto dall'elenco delle app. Puoi ripristinarlo in qualsiasi momento dalla scheda Nascoste o trovarlo tramite la ricerca</string>
+    <string name="home_dialog_unhide_all_title">Mostrare tutte le app?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Gestisci sorgenti</string>
     <string name="home_header_multi_source_hint">Le patch di ogni sorgente attiva vengono unite. Gestiscile dal pulsante delle sorgenti qui sopra</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Tutti</string>
     <string name="home_filter_updates">Aggiornamenti</string>
     <string name="home_filter_on_device">Sul dispositivo</string>
+    <string name="home_filter_hidden">Nascoste</string>
+    <string name="home_all_apps_hidden_title">Tutte le app sono nascoste</string>
+    <string name="home_all_apps_hidden_subtitle">Hai nascosto ogni app nel catalogo</string>
+    <string name="home_no_hidden_apps">Nessuna applicazione nascosta</string>
     <string name="home_group_by_source">Per fonte</string>
     <string name="home_group_other">Altro</string>
     <string name="home_card_recommended_version">Consigliato · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">Aggiorna</string>
     <string name="home_action_repatch">Ripatcha</string>
     <string name="home_action_uninstalling">Disinstallazione…</string>
+    <string name="home_action_hide_app">Nascondi app</string>
+    <string name="home_action_unhide_app">Mostra app</string>
+    <string name="home_action_unhide_all">Mostra tutto</string>
     <string name="home_detail_source_apk_label">APK sorgente</string>
     <string name="home_detail_patch_bundle_label">Pacchetto patch</string>
     <string name="home_detail_no_sources_enabled">Nessuna sorgente attiva</string>
@@ -684,6 +697,20 @@
     <string name="sources_page_summary">%1$d di %2$d abilitati, %3$d modifiche in %4$d app</string>
     <string name="sources_page_priority_hint">Trascina le sorgenti per impostare la priorità. I numeri più bassi hanno la priorità quando due sorgenti includono la stessa modifica</string>
     <string name="sources_page_reloading">Ricaricamento sorgenti…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Importa da Manager</string>
+    <string name="sources_import_step_export">In Morphe Manager, apri Impostazioni → Backup → Impostazioni Morphe e tocca Esporta</string>
+    <string name="sources_import_step_save">Mantieni selezionate le Fonti e salva il file</string>
+    <string name="sources_import_step_choose">Sposta il file su questo computer e selezionalo qui sotto</string>
+    <string name="sources_import_local_note">I file .mpp locali non vengono importati. Aggiungili nuovamente con Aggiungi fonte</string>
+    <string name="sources_import_choose_file">Scegli file</string>
+    <string name="sources_import_error_invalid">Questo non è un file di impostazioni esportato da Morphe Manager</string>
+    <string name="sources_import_error_empty">Questo file non contiene fonti da importare. Seleziona Fonti quando lo esporti da Manager</string>
+    <string name="sources_import_added_and_skipped">%1$d aggiunti, %2$d saltati</string>
+    <string name="sources_export">Esporta per Manager</string>
+    <string name="sources_export_local_note">I file .mpp locali non sono inclusi</string>
+    <string name="sources_export_success">Fonti esportate. In Manager, importa il file con "Unisci con l'esistente"</string>
+    <string name="sources_export_failed">Impossibile esportare le fonti</string>
     <string name="source_card_version">Versione</string>
     <string name="source_card_refresh_tooltip">Controlla di nuovo</string>
     <string name="source_card_refresh_description">Controlla di nuovo %1$s</string>
@@ -944,7 +971,7 @@
     <string name="settings_after_install_subtitle">Richiede un dispositivo connesso</string>
     <string name="settings_signing_subtitle">Keystore utilizzato per firmare gli APK patchati</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android aggiorna solo un'app firmata con la stessa chiave. Se l'app installata utilizza una chiave diversa, seleziona qui quel keystore</string>
+    <string name="settings_signing_same_key_note">Android aggiorna solo un'app firmata con la stessa chiave. Se l'app installata utilizza una chiave diversa, seleziona quel keystore qui. Morphe Manager esporta la sua chiave in Impostazioni → Backup → Chiave di firma</string>
     <string name="settings_strip_libs_subtitle">Solo le architetture selezionate vengono mantenute nell'APK patchato</string>
     <string name="settings_developer_subtitle">Per gli sviluppatori di patch</string>
     <string name="settings_about_up_to_date">Aggiornato</string>
@@ -1420,7 +1447,7 @@
     <string name="handoff_unmount">Smonta</string>
     <string name="handoff_another_phone">Un altro dispositivo</string>
     <string name="handoff_fail_other_key_title">%1$s su %2$s utilizza una chiave diversa</string>
-    <string name="handoff_fail_other_key_desc">L'app installata è firmata con una chiave diversa. Sostituiscila o firma con lo stesso keystore</string>
+    <string name="handoff_fail_other_key_desc">L'app installata è firmata con una chiave diversa. Sostituiscila o firma con lo stesso keystore. Se Morphe Manager l'ha patchata, esporta la chiave lì in Impostazioni → Backup → Chiave di firma, selezionala nelle impostazioni di firma qui e patcha di nuovo</string>
     <string name="handoff_fail_version_title">Versione di %1$s originale non corrispondente</string>
     <string name="handoff_fail_version_desc">Il mount root richiede la stessa versione di questo APK. Aggiorna prima l'app originale da Google Play</string>
     <string name="handoff_fail_no_stock_title">%1$s originale non installato</string>
@@ -1434,7 +1461,7 @@
     <string name="handoff_copy_error">Errore di copia</string>
     <string name="handoff_signing_settings">Impostazioni di firma</string>
     <string name="handoff_other_key_title">%2$s su %1$s utilizza una chiave diversa</string>
-    <string name="handoff_other_key_desc">Android non può aggiornare un'app firmata con una chiave diversa. Sostituisci l'app esistente o firma con lo stesso keystore</string>
+    <string name="handoff_other_key_desc">Android non può aggiornare un'app firmata con una chiave diversa. Sostituisci l'app esistente o firma con lo stesso keystore. Se Morphe Manager l'ha patchata, esporta la chiave lì in Impostazioni → Backup → Chiave di firma, selezionala nelle impostazioni di firma qui e patcha di nuovo</string>
     <string name="handoff_replace_and_install">Sostituisci e installa</string>
     <string name="handoff_wipe_title">Disinstalla prima %1$s da %2$s</string>
     <string name="handoff_wipe_desc">La disinstallazione cancella permanentemente tutti i dati dell'app. L'app patchata partirà da zero</string>

@@ -15,6 +15,9 @@
     <plurals name="count_sources">
         <item quantity="other">%1$d ແຫຼ່ງ</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="other">ເພີ່ມແຫຼ່ງຂໍ້ມູນ %1$d ແຫຼ່ງ</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="other">%1$d ໄລບຣາລີ</item>
     </plurals>
@@ -112,5 +115,17 @@
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
         <item quantity="other">+%1$s ການຄອມມິດ</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="other">ສະແດງແອັບທີ່ຖືກເຊື່ອງໄວ້ %1$d ແອັບ</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="other">ເຊື່ອງແອັບ %1$d ແອັບແລ້ວ</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="other">ຍົກເລີກການເຊື່ອງແອັບ %1$d ແອັບແລ້ວ</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="other">ແອັບທີ່ຖືກເຊື່ອງໄວ້ທັງໝົດ %1$d ແອັບ ຈະກັບຄືນໄປທີ່ລາຍການແອັບຂອງທ່ານ</item>
     </plurals>
 </resources>

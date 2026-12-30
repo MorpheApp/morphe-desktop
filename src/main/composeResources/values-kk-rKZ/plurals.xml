@@ -20,6 +20,10 @@
         <item quantity="one">%1$d дереккөз </item>
         <item quantity="other">%1$d Дереккөздер</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d дереккөз қосылды</item>
+        <item quantity="other">%1$d дереккөз қосылды</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d кітапхана</item>
         <item quantity="other">%1$d кітапхана</item>
@@ -149,5 +153,21 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s коммит</item>
         <item quantity="other">+%1$s коммит</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d жасырылған бағдарламаны көрсету</item>
+        <item quantity="other">%1$d жасырылған бағдарламаларды көрсету</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d бағдарлама жасырылды</item>
+        <item quantity="other">%1$d бағдарлама жасырылды</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d бағдарлама жасырынбау күйіне келтірілді</item>
+        <item quantity="other">%1$d бағдарлама жасырынбау күйіне келтірілді</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d жасырылған бағдарлама бағдарламалар тізіміне қайтарылады</item>
+        <item quantity="other">Барлық %1$d жасырылған қосымшалар қосымшалар тізіміне қайтарады</item>
     </plurals>
 </resources>

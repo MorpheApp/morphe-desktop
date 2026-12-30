@@ -15,6 +15,9 @@
     <string name="close">Закрыть</string>
     <string name="trust">Доверять</string>
     <string name="delete">Удалить</string>
+    <string name="hide">Скрыть</string>
+    <string name="hidden">Скрытые</string>
+    <string name="unhide">Показать</string>
     <string name="disabled_while_patching">Отключено во время патчинга</string>
     <string name="drop_apk_here">Перетащите APK-файл(ы) сюда</string>
     <string name="release_to_drop">Отпустите, чтобы добавить</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Удалить %1$s?</string>
     <string name="home_dialog_uninstall_message">Это удалит %1$s с подключенного устройства. Пропатченный APK на диске и ваша история сохранятся, если вы не выберете иное ниже</string>
     <string name="home_dialog_uninstall_also_forget">Также удалить из ваших приложений</string>
+    <string name="home_dialog_hide_title">Скрыть %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s будет скрыто из списка приложений. Вы сможете восстановить его в любое время на вкладке «Скрытые» или найти через поиск</string>
+    <string name="home_dialog_unhide_all_title">Показать все приложения?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Управление источниками</string>
     <string name="home_header_multi_source_hint">Патчи из всех включённых источников объединяются. Управлять ими можно кнопкой источников выше</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Все</string>
     <string name="home_filter_updates">Обновления</string>
     <string name="home_filter_on_device">На устройстве</string>
+    <string name="home_filter_hidden">Скрытые</string>
+    <string name="home_all_apps_hidden_title">Все приложения скрыты</string>
+    <string name="home_all_apps_hidden_subtitle">Вы скрыли все приложения в каталоге</string>
+    <string name="home_no_hidden_apps">Нет скрытых приложений</string>
     <string name="home_group_by_source">По источнику</string>
     <string name="home_group_other">Другое</string>
     <string name="home_card_recommended_version">Рекомендуется · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">Обновить</string>
     <string name="home_action_repatch">Пропатчить снова</string>
     <string name="home_action_uninstalling">Удаление…</string>
+    <string name="home_action_hide_app">Скрыть приложение</string>
+    <string name="home_action_unhide_app">Показать приложение</string>
+    <string name="home_action_unhide_all">Показать все</string>
     <string name="home_detail_source_apk_label">Исходный APK</string>
     <string name="home_detail_patch_bundle_label">Пакет патчей</string>
     <string name="home_detail_no_sources_enabled">Не включены источники</string>
@@ -681,6 +694,19 @@
     <string name="sources_page_summary">Включено %1$d из %2$d, патчей: %3$d, приложений: %4$d</string>
     <string name="sources_page_priority_hint">Перетаскивайте источники, чтобы задать приоритет. Если два источника содержат один и тот же патч, приоритет у источника с меньшим номером</string>
     <string name="sources_page_reloading">Перезагрузка источников…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Импорт из Manager</string>
+    <string name="sources_import_step_export">В Morphe Manager откройте Настройки → Резервное копирование → Настройки Morphe и нажмите Экспорт</string>
+    <string name="sources_import_step_save">Оставьте галочку на пункте Источники и сохраните файл</string>
+    <string name="sources_import_step_choose">Перенесите файл на этот компьютер и выберите его ниже</string>
+    <string name="sources_import_local_note">Локальные файлы .mpp не импортируются. Добавьте их снова с помощью функции Добавить источник</string>
+    <string name="sources_import_choose_file">Выбрать файл</string>
+    <string name="sources_import_error_invalid">Это не файл настроек, экспортированный из Morphe Manager</string>
+    <string name="sources_import_error_empty">В этом файле нет источников для импорта. Выберите Источники при экспорте из Manager</string>
+    <string name="sources_export">Экспорт для Менеджера</string>
+    <string name="sources_export_local_note">Локальные файлы .mpp не включены</string>
+    <string name="sources_export_success">Источники экспортированы. В Менеджере импортируйте файл с опцией "Объединить с существующими"</string>
+    <string name="sources_export_failed">Не удалось экспортировать источники</string>
     <string name="source_card_version">Версия</string>
     <string name="source_card_refresh_tooltip">Проверить снова</string>
     <string name="source_card_refresh_description">Проверить %1$s снова</string>
@@ -953,7 +979,7 @@
     <string name="settings_after_install_subtitle">Требуется подключенное устройство</string>
     <string name="settings_signing_subtitle">Хранилище ключей, используемое для подписи пропатченных APK</string>
     <string name="settings_signing_keystore_title">Хранилище ключей</string>
-    <string name="settings_signing_same_key_note">Android обновляет приложение только в том случае, если оно подписано тем же ключом. Если установленное приложение использует другой ключ, выберите соответствующий хранилище ключей здесь</string>
+    <string name="settings_signing_same_key_note">Android обновляет приложение только в том случае, если оно подписано тем же ключом. Если установленное приложение использует другой ключ, выберите соответствующее хранилище ключей здесь. Morphe Manager экспортирует свой ключ в Настройки → Резервное копирование → Ключ подписи</string>
     <string name="settings_strip_libs_subtitle">В пропатченном APK сохраняются только выбранные архитектуры</string>
     <string name="settings_developer_subtitle">Для разработчиков патчей</string>
     <string name="settings_about_up_to_date">Актуальная версия</string>
@@ -1429,7 +1455,7 @@
     <string name="handoff_unmount">Размонтировать</string>
     <string name="handoff_another_phone">Другое устройство</string>
     <string name="handoff_fail_other_key_title">%1$s на %2$s использует другой ключ</string>
-    <string name="handoff_fail_other_key_desc">Установленное приложение подписано другим ключом. Замените его или подпишите тем же хранилищем ключей</string>
+    <string name="handoff_fail_other_key_desc">Установленное приложение подписано другим ключом. Замените его или подпишите тем же хранилищем ключей. Если приложение было пропатчено через Morphe Manager, экспортируйте ключ там в Настройки → Резервное копирование → Ключ подписи, выберите его в настройках подписи здесь и пропатчите снова</string>
     <string name="handoff_fail_version_title">Несоответствие версий стокового %1$s</string>
     <string name="handoff_fail_version_desc">Root-монтирование требует той же версии, что и этот APK. Сначала обновите стоковое приложение из Google Play</string>
     <string name="handoff_fail_no_stock_title">Стоковый %1$s не установлен</string>
@@ -1443,7 +1469,7 @@
     <string name="handoff_copy_error">Скопировать ошибку</string>
     <string name="handoff_signing_settings">Настройки подписи</string>
     <string name="handoff_other_key_title">%2$s на %1$s использует другой ключ</string>
-    <string name="handoff_other_key_desc">Android не может обновить приложение, подписанное другим ключом. Замените существующее приложение или подпишите тем же хранилищем ключей</string>
+    <string name="handoff_other_key_desc">Android не может обновить приложение, подписанное другим ключом. Замените существующее приложение или подпишите тем же хранилищем ключей. Если приложение было пропатчено через Morphe Manager, экспортируйте ключ там в Настройки → Резервное копирование → Ключ подписи, выберите его в настройках подписи здесь и пропатчите снова</string>
     <string name="handoff_replace_and_install">Заменить и установить</string>
     <string name="handoff_wipe_title">Сначала удалите %1$s с %2$s</string>
     <string name="handoff_wipe_desc">Удаление безвозвратно стирает все данные приложения. Патченное приложение будет запущено с чистого листа</string>

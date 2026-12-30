@@ -15,6 +15,9 @@
     <string name="close">ዝጋ</string>
     <string name="trust">እምነት</string>
     <string name="delete">ሰርዝ</string>
+    <string name="hide">ደብቅ</string>
+    <string name="hidden">የተደበቁ</string>
+    <string name="unhide">ግለጥ</string>
     <string name="disabled_while_patching">በማስተካከያ ወቅት አይሰራም</string>
     <string name="drop_apk_here">APK(ዎችን) እዚህ ይጣሉ</string>
     <string name="release_to_drop">ለመጣል ይልቀቁ</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s ይራገፍ?</string>
     <string name="home_dialog_uninstall_message">ይህ %1$sን ከተገናኘው መሳሪያ ያስወግደዋል። ከታች ሌላ ምርጫ ካልመረጡ በስተቀር በዲስኩ ላይ ያለው የተፓች APK እና ታሪክዎ ይቀጥላሉ</string>
     <string name="home_dialog_uninstall_also_forget">ከመተግበሪያዎችዎም ያስወግዱ</string>
+    <string name="home_dialog_hide_title">%1$sን ይደበቁ?</string>
+    <string name="home_dialog_hide_message">%1$s ከሥርዓተ-መተግበሪያዎች ዝርዝር ውስጥ ይደበቃል። በማንኛውም ጊዜ ከተደበቁው ታብ ውስጥ መልሰው ማግኘት ወይም በፍለጋ ማግኘት ይችላሉ</string>
+    <string name="home_dialog_unhide_all_title">ሁሉንም መተግበሪያዎች ግለጥ?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">ምንጮችን ያስተዳድሩ</string>
     <string name="home_header_multi_source_hint">ከሁሉም የነቁ ምንጮች የተገኙ ፓቾች ተጠቃለዋል። ከላይ ካለው የምንጮች ቁልፍ ያስተዳድሩ</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">ሁሉም</string>
     <string name="home_filter_updates">ማዘመኛዎች</string>
     <string name="home_filter_on_device">በመሣሪያው ላይ</string>
+    <string name="home_filter_hidden">የተደበቁ</string>
+    <string name="home_all_apps_hidden_title">ሁሉም መተግበሪያዎች ተደብቀዋል</string>
+    <string name="home_all_apps_hidden_subtitle">በዝርዝሩ ውስጥ ያሉትን ሁሉንም መተግበሪያዎች ደብቀዋል</string>
+    <string name="home_no_hidden_apps">የተደበቁ መተግበሪያዎች የሉም</string>
     <string name="home_group_by_source">በምንጭ በመከፋፈል</string>
     <string name="home_group_other">ሌሎች</string>
     <string name="home_card_recommended_version">የሚመከር · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">አዘምን</string>
     <string name="home_action_repatch">ድጋሚ አስተካክል</string>
     <string name="home_action_uninstalling">በማራገፍ ላይ…</string>
+    <string name="home_action_hide_app">መተግበሪያን ደብቅ</string>
+    <string name="home_action_unhide_app">መተግበሪያን ግለጥ</string>
+    <string name="home_action_unhide_all">ሁሉንም ግለጥ</string>
     <string name="home_detail_source_apk_label">የምንጭ APK</string>
     <string name="home_detail_patch_bundle_label">የፓች ጥቅል</string>
     <string name="home_detail_no_sources_enabled">የነቃ ምንጮች የሉም</string>
@@ -684,6 +697,20 @@
     <string name="sources_page_summary">ከ %2$d ውስጥ %1$d ተበቅለዋል፣ በ %4$d መተግበሪያዎች ውስጥ %3$d ፓቾች</string>
     <string name="sources_page_priority_hint">ቅድሚያ የሚሰጣቸውን ለማስቀመጥ ምንጮችን ይሳቡ። ሁለት ምንጮች ተመሳሳይ ፓች ሲያካትቱ ዝቅተኛ ቁጥሮች ቅድሚያ ያገኛሉ</string>
     <string name="sources_page_reloading">ምንጮች በድጋሚ እየተጫኑ ነው…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">ከማናጀር አስመጣ</string>
+    <string name="sources_import_step_export">በMorphe Manager ውስጥ Settings → Backup → Morphe settingsን ይክፈቱ እና Export የሚለውን ይጫኑ</string>
+    <string name="sources_import_step_save">Sources የተመረጠ መሆኑን ያረጋግጡ እና ፋይሉን ያስቀምጡ</string>
+    <string name="sources_import_step_choose">ፋይሉን ወደዚህ ኮምፒውተር ያዛውሩ እና ከታች ይምረጡት</string>
+    <string name="sources_import_local_note">የአካባቢ .mpp ፋይሎች አይጫኑም። በAdd source አማካኝነት እንደገና ይጨምሯቸው</string>
+    <string name="sources_import_choose_file">ፋይል ይምረጡ</string>
+    <string name="sources_import_error_invalid">ይህ ከMorphe Manager የተላከ የቅንብሮች ፋይል አይደለም</string>
+    <string name="sources_import_error_empty">ይህ ፋይል የሚጫኑ ምንጮች የሉትም። ከማናጀር ሲልኩት Sourcesን ይምረጡ</string>
+    <string name="sources_import_added_and_skipped">%1$d ተጨምሯል፣ %2$d ተለይተዋል</string>
+    <string name="sources_export">ለማናጀር ኤክስፖርት አድርግ</string>
+    <string name="sources_export_local_note">የአካባቢ .mpp ፋይሎች አልተካተቱም</string>
+    <string name="sources_export_success">ምንጮች ኤክስፖርት ተደርገዋል። በማናጀር ውስጥ ፋይሉን "ከነባሩ ጋር አዋህድ" በሚለው አማራጭ ኢምፖርት ያድርጉ</string>
+    <string name="sources_export_failed">ምንጮቹን ኤክስፖርት ማድረግ አልተቻለም</string>
     <string name="source_card_version">ስሪት</string>
     <string name="source_card_refresh_tooltip">እንደገና አረጋግጥ</string>
     <string name="source_card_refresh_description">%1$sን እንደገና አረጋግጥ</string>
@@ -956,7 +983,7 @@
     <string name="settings_after_install_subtitle">የተገናኘ መሳሪያ ያስፈልገዋል</string>
     <string name="settings_signing_subtitle">ፓች የተደረጉ APKዎችን ለመፈረም የሚያገለግል Keystore</string>
     <string name="settings_signing_keystore_title">ኪስቶር</string>
-    <string name="settings_signing_same_key_note">Android መተግበሪያን የሚያዘምነው በዚያው ቁልፍ ከተፈረመ ብቻ ነው። የተጫነው መተግበሪያ ሌላ ቁልፍ የሚጠቀም ከሆነ፣ እዚህ ላይ ያንን ኪስቶር ይምረጡ</string>
+    <string name="settings_signing_same_key_note">Android በዚያው ቁልፍ የተፈረመ መተግበሪያን ብቻ ነው የሚያዘምነው። የተጫነው መተግበሪያ የተለየ ቁልፍ የሚጠቀም ከሆነ፣ ያንን የቁልፍ ማከማቻ እዚህ ይምረጡ። Morphe Manager ቁልፉን በቅንብሮች $\to$ መጠባበቂያ $\to$ የመፈረሚያ ቁልፍ ውስጥ ያወጣዋል</string>
     <string name="settings_strip_libs_subtitle">በተስተካከለው APK ውስጥ የተመረጡ አርክቴክቸሮች ብቻ ይቀመጣሉ</string>
     <string name="settings_developer_subtitle">ለፓች አበልጻጊዎች</string>
     <string name="settings_about_up_to_date">እለው ነው</string>
@@ -1433,7 +1460,7 @@
     <string name="handoff_unmount">ንቀል</string>
     <string name="handoff_another_phone">ሌላ መሳሪያ</string>
     <string name="handoff_fail_other_key_title">በ %2$s ላይ ያለው %1$s የተለየ ቁልፍ ይጠቀማል</string>
-    <string name="handoff_fail_other_key_desc">የተጫነው መተግበሪያ የተፈረመው በተለየ ቁልፍ ነው። ይተኩት፣ ወይም በዚያው የቁልፍ ማከማቻ ይፈርሙ</string>
+    <string name="handoff_fail_other_key_desc">የተጫነው መተግበሪያ የተፈረመው በተለየ ቁልፍ ነው። ይቀይሩት ወይም በዚያው የቁልፍ ማከማቻ ይፈርሙ። Morphe Manager ካሻሻለው፣ ቁልፉን በSettings $\to$ Backup $\to$ Signing key ውስጥ ያውጡት፣ እዚህ በመፈረሚያ ቅንብሮች ውስጥ ይምረጡት እና እንደገና ያሻሽሉት</string>
     <string name="handoff_fail_version_title">የመጀመሪያው የ %1$s ስሪት አለመጣጣም</string>
     <string name="handoff_fail_version_desc">Root mount ከዚህ APK ጋር ተመሳሳይ ስሪት ያስፈልገዋል። በመጀመሪያ የፋብሪካውን መተግበሪያ ከGoogle Play ያዘምኑ</string>
     <string name="handoff_fail_no_stock_title">የፋብሪካው %1$s አልተጫነም</string>
@@ -1447,7 +1474,7 @@
     <string name="handoff_copy_error">የኮፒ ስህተት</string>
     <string name="handoff_signing_settings">የፊርማ ቅንብሮች</string>
     <string name="handoff_other_key_title">%1$s ላይ ያለ %2$s የተለየ ቁልፍ ይጠቀማል</string>
-    <string name="handoff_other_key_desc">Android በተለየ ቁልፍ የተፈረመ መተግበሪያን ማዘመን አይችልም። ያለውን መተግበሪያ ይቀይሩ፣ ወይም በዚያው የቁልፍ ማከማቻ ይፈርሙ</string>
+    <string name="handoff_other_key_desc">Android በተለየ ቁልፍ የተፈረመን መተግበሪያ ሊያዘምነው አይችልም። ያለውን መተግበሪያ ይቀይሩት ወይም በዚያው የቁልፍ ማከማቻ ይፈርሙ። Morphe Manager ካሻሻለው፣ ቁልፉን በቅንብሮች (Settings) $\to$ መጠባበቂያ (Backup) $\to$ የመፈረሚያ ቁልፍ (Signing key) ውስጥ ያውጡት፣ እዚህ በመፈረሚያ ቅንብሮች ውስጥ ይምረጡት እና እንደገና ያሻሽሉት</string>
     <string name="handoff_replace_and_install">ይቀይሩ እና ይጫኑ</string>
     <string name="handoff_wipe_title">መጀመሪያ %1$sን ከ %2$s ያራግፉ</string>
     <string name="handoff_wipe_desc">መተግበሪያን ማራገፍ ሁሉንም የመተግበሪያ መረጃዎች በቋሚነት ይሰርዛል። የተስተካከለው መተግበሪያ እንደ አዲስ ይጀምራል</string>

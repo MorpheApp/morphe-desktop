@@ -15,6 +15,9 @@
     <string name="close">닫기</string>
     <string name="trust">신뢰</string>
     <string name="delete">삭제</string>
+    <string name="hide">숨기기</string>
+    <string name="hidden">숨겨짐</string>
+    <string name="unhide">숨기기 해제</string>
     <string name="disabled_while_patching">패치 중 비활성화됨</string>
     <string name="drop_apk_here">APK(들)를 여기에 놓으세요</string>
     <string name="release_to_drop">놓으려면 떼세요</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s를 제거할까요?</string>
     <string name="home_dialog_uninstall_message">그러면 연결된 기기에서 %1$s가 제거됩니다. 아래에서 달리 선택하지 않는 한 디스크의 패치된 APK와 기록은 유지됩니다</string>
     <string name="home_dialog_uninstall_also_forget">내 앱에서도 제거</string>
+    <string name="home_dialog_hide_title">%1$s 숨기기?</string>
+    <string name="home_dialog_hide_message">%1$s이 앱 목록에서 숨겨집니다. 숨김 탭에서 언제든지 복원하거나 검색을 통해 찾을 수 있습니다</string>
+    <string name="home_dialog_unhide_all_title">모든 앱의 숨김을 해제하시겠습니까?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">소스 관리</string>
     <string name="home_header_multi_source_hint">사용하도록 설정된 모든 소스의 패치가 통합됩니다. 위의 소스 버튼에서 관리하세요</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">모두</string>
     <string name="home_filter_updates">업데이트</string>
     <string name="home_filter_on_device">기기에 있음</string>
+    <string name="home_filter_hidden">숨겨짐</string>
+    <string name="home_all_apps_hidden_title">모든 앱이 숨겨졌습니다</string>
+    <string name="home_all_apps_hidden_subtitle">카탈로그의 모든 앱을 숨겼습니다</string>
+    <string name="home_no_hidden_apps">숨겨진 앱이 없습니다</string>
     <string name="home_group_by_source">소스별</string>
     <string name="home_group_other">기타</string>
     <string name="home_card_recommended_version">권장 · %1$s</string>
@@ -298,6 +308,9 @@
     <string name="home_action_update">업데이트</string>
     <string name="home_action_repatch">다시 패치</string>
     <string name="home_action_uninstalling">제거하는 중…</string>
+    <string name="home_action_hide_app">앱 숨기기</string>
+    <string name="home_action_unhide_app">앱 숨김 해제</string>
+    <string name="home_action_unhide_all">모두 숨김 해제</string>
     <string name="home_detail_source_apk_label">소스 APK</string>
     <string name="home_detail_patch_bundle_label">패치 번들</string>
     <string name="home_detail_no_sources_enabled">사용하도록 설정된 소스 없음</string>
@@ -697,6 +710,20 @@
     <string name="sources_page_summary">%2$d개 중 %1$d개 활성화됨, %4$d개 앱에 걸쳐 %3$d개 패치</string>
     <string name="sources_page_priority_hint">소스를 드래그하여 우선순위를 설정하세요. 두 소스에 동일한 패치가 포함된 경우 숫자가 낮을수록 우선순위가 높습니다</string>
     <string name="sources_page_reloading">소스를 다시 불러오는 중…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Manager에서 가져오기</string>
+    <string name="sources_import_step_export">Morphe Manager에서 설정 → 백업 → Morphe 설정으로 이동하여 내보내기를 누르세요</string>
+    <string name="sources_import_step_save">소스가 선택된 상태로 파일을 저장하세요</string>
+    <string name="sources_import_step_choose">파일을 이 컴퓨터로 옮긴 후 아래에서 선택하세요</string>
+    <string name="sources_import_local_note">로컬 .mpp 파일은 가져올 수 없습니다. 소스 추가를 통해 다시 추가하세요</string>
+    <string name="sources_import_choose_file">파일 선택</string>
+    <string name="sources_import_error_invalid">이 파일은 Morphe Manager에서 내보낸 설정 파일이 아닙니다</string>
+    <string name="sources_import_error_empty">이 파일에는 가져올 소스가 없습니다. Manager에서 내보낼 때 소스를 선택하세요</string>
+    <string name="sources_import_added_and_skipped">%1$d개 추가됨, %2$d개 건너뜀</string>
+    <string name="sources_export">Manager용으로 내보내기</string>
+    <string name="sources_export_local_note">로컬 .mpp 파일은 포함되지 않습니다</string>
+    <string name="sources_export_success">소스가 내보내졌습니다. Manager에서 '기존 항목과 병합'을 사용하여 파일을 가져오십시오</string>
+    <string name="sources_export_failed">소스를 내보낼 수 없습니다</string>
     <string name="source_card_version">버전</string>
     <string name="source_card_refresh_tooltip">다시 확인</string>
     <string name="source_card_refresh_description">%1$s 다시 확인</string>
@@ -969,7 +996,7 @@
     <string name="settings_after_install_subtitle">연결된 기기가 필요합니다</string>
     <string name="settings_signing_subtitle">패치된 APK에 서명하는 데 사용되는 키스토어</string>
     <string name="settings_signing_keystore_title">키스토어</string>
-    <string name="settings_signing_same_key_note">Android는 동일한 키로 서명된 앱만 업데이트합니다. 설치된 앱이 다른 키를 사용하는 경우, 여기에서 해당 키스토어를 선택하십시오</string>
+    <string name="settings_signing_same_key_note">Android는 동일한 키로 서명된 앱만 업데이트합니다. 설치된 앱이 다른 키를 사용하는 경우, 여기에서 해당 키스토어를 선택하세요. Morphe Manager는 설정 → 백업 → 서명 키에서 키를 내보냅니다</string>
     <string name="settings_strip_libs_subtitle">패치된 APK에는 선택한 아키텍처만 유지됩니다</string>
     <string name="settings_developer_subtitle">패치 개발자용</string>
     <string name="settings_about_up_to_date">최신 버전</string>
@@ -1450,7 +1477,7 @@
     <string name="handoff_unmount">마운트 해제</string>
     <string name="handoff_another_phone">다른 기기</string>
     <string name="handoff_fail_other_key_title">%2$s의 %1$s는 다른 키를 사용합니다</string>
-    <string name="handoff_fail_other_key_desc">설치된 앱이 다른 키로 서명되었습니다. 앱을 교체하거나 동일한 키스토어로 서명하세요</string>
+    <string name="handoff_fail_other_key_desc">설치된 앱이 다른 키로 서명되었습니다. 앱을 교체하거나 동일한 키스토어로 서명하세요. Morphe Manager가 패치한 경우, 설정 → 백업 → 서명 키에서 키를 내보낸 후 여기 서명 설정에서 선택하고 다시 패치하세요</string>
     <string name="handoff_fail_version_title">순정 %1$s 버전 불일치</string>
     <string name="handoff_fail_version_desc">루트 마운트에는 이 APK와 동일한 버전이 필요합니다. 먼저 Google Play에서 순정 앱을 업데이트하세요</string>
     <string name="handoff_fail_no_stock_title">순정 %1$s가 설치되지 않았습니다</string>
@@ -1464,7 +1491,7 @@
     <string name="handoff_copy_error">오류 복사</string>
     <string name="handoff_signing_settings">서명 설정</string>
     <string name="handoff_other_key_title">%1$s의 %2$s가 다른 키를 사용하고 있습니다</string>
-    <string name="handoff_other_key_desc">Android에서는 다른 키로 서명된 앱을 업데이트할 수 없습니다. 기존 앱을 교체하거나 동일한 키스토어로 서명하세요</string>
+    <string name="handoff_other_key_desc">Android는 다른 키로 서명된 앱을 업데이트할 수 없습니다. 기존 앱을 교체하거나 동일한 키스토어로 서명하세요. Morphe Manager가 패치한 경우, 설정 → 백업 → 서명 키에서 키를 내보낸 후 여기 서명 설정에서 선택하고 다시 패치하세요</string>
     <string name="handoff_replace_and_install">교체 및 설치</string>
     <string name="handoff_wipe_title">먼저 %2$s에서 %1$s을 제거하세요</string>
     <string name="handoff_wipe_desc">언인스톨하면 모든 앱 데이터가 영구적으로 삭제됩니다. 패치된 앱은 초기 상태로 시작됩니다</string>

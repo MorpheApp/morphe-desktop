@@ -15,6 +15,9 @@
     <string name="close">Isara</string>
     <string name="trust">Tiwala</string>
     <string name="delete">Burahin</string>
+    <string name="hide">Itago</string>
+    <string name="hidden">Nakatago</string>
+    <string name="unhide">Ipakita muli</string>
     <string name="disabled_while_patching">Naka-disable habang nagpa-patch</string>
     <string name="drop_apk_here">I-drop ang APK(s) dito</string>
     <string name="release_to_drop">Bitawan upang i-drop</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">I-uninstall ang %1$s?</string>
     <string name="home_dialog_uninstall_message">Aalisin nito ang %1$s mula sa konektadong device. Ang na-patch na APK sa disk at ang iyong history ay mananatili maliban kung pipiliin mo kung hindi sa ibaba</string>
     <string name="home_dialog_uninstall_also_forget">Alisin din sa iyong mga app</string>
+    <string name="home_dialog_hide_title">Itago ang %1$s?</string>
+    <string name="home_dialog_hide_message">Ang %1$s ay itatago mula sa listahan ng mga app. Maaari mo itong ibalik anumang oras mula sa tab na Nakatago o hanapin ito sa pamamagitan ng search</string>
+    <string name="home_dialog_unhide_all_title">Ipakita muli ang lahat ng app?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Pamahalaan ang mga source</string>
     <string name="home_header_multi_source_hint">Pinagsasama ang mga patch mula sa bawat naka-enable na source. Pamahalaan gamit ang sources button sa itaas</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Lahat</string>
     <string name="home_filter_updates">Mga update</string>
     <string name="home_filter_on_device">Nasa device</string>
+    <string name="home_filter_hidden">Nakatago</string>
+    <string name="home_all_apps_hidden_title">Nakatago ang lahat ng app</string>
+    <string name="home_all_apps_hidden_subtitle">Itinago mo ang bawat app sa catalog</string>
+    <string name="home_no_hidden_apps">Walang mga nakatagong aplikasyon</string>
     <string name="home_group_by_source">Sa mapagkukunan</string>
     <string name="home_group_other">Iba pa</string>
     <string name="home_card_recommended_version">Inirerekomenda · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">I-update</string>
     <string name="home_action_repatch">Ire-patch</string>
     <string name="home_action_uninstalling">Ina-uninstall…</string>
+    <string name="home_action_hide_app">Itago ang app</string>
+    <string name="home_action_unhide_app">Ipakita muli ang app</string>
+    <string name="home_action_unhide_all">Ipakita lahat</string>
     <string name="home_detail_source_apk_label">Source na APK</string>
     <string name="home_detail_patch_bundle_label">Patch bundle</string>
     <string name="home_detail_no_sources_enabled">Walang naka-enable na source</string>
@@ -684,6 +697,20 @@
     <string name="sources_page_summary">%1$d sa %2$d ang naka-enable, %3$d patch sa %4$d app</string>
     <string name="sources_page_priority_hint">I-drag ang mga mapagkukunan para itakda ang priyoridad. Mas may priyoridad ang mga mas mababang numero kapag ang dalawang mapagkukunan ay may parehong patch</string>
     <string name="sources_page_reloading">Iniloload muli ang mga mapagkukunan…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Mag-import mula sa Manager</string>
+    <string name="sources_import_step_export">Sa Morphe Manager, buksan ang Settings → Backup → Morphe settings at i-tap ang Export</string>
+    <string name="sources_import_step_save">Panatilihing nakapili ang Sources at i-save ang file</string>
+    <string name="sources_import_step_choose">Ilipat ang file sa computer na ito at piliin ito sa ibaba</string>
+    <string name="sources_import_local_note">Hindi nai-import ang mga lokal na .mpp file. Idagdag silang muli gamit ang Add source</string>
+    <string name="sources_import_choose_file">Pumili ng file</string>
+    <string name="sources_import_error_invalid">Hindi ito settings file na na-export mula sa Morphe Manager</string>
+    <string name="sources_import_error_empty">Ang file na ito ay walang mga source na mai-import. Piliin ang Sources kapag na-export ito mula sa Manager</string>
+    <string name="sources_import_added_and_skipped">%1$d ang nadagdag, %2$d ang nilaktawan</string>
+    <string name="sources_export">I-export para sa Manager</string>
+    <string name="sources_export_local_note">Hindi kasama ang mga lokal na .mpp file</string>
+    <string name="sources_export_success">Na-export na ang mga source. Sa Manager, i-import ang file gamit ang Merge with existing</string>
+    <string name="sources_export_failed">Hindi ma-export ang mga source</string>
     <string name="source_card_version">Bersyon</string>
     <string name="source_card_refresh_tooltip">Suriin muli</string>
     <string name="source_card_refresh_description">Suriin muli ang %1$s</string>
@@ -956,7 +983,7 @@
     <string name="settings_after_install_subtitle">Kailangan ng nakakonektang device</string>
     <string name="settings_signing_subtitle">Keystore na ginamit para lagdaan ang mga patched APK</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Inu-update lamang ng Android ang app na nilagdaan ng parehong key. Kung ang nakainstall na app ay gumagamit ng ibang key, piliin ang keystore na iyon dito</string>
+    <string name="settings_signing_same_key_note">Inu-update lamang ng Android ang app na nilagdaan gamit ang parehong key. Kung ang nakainstall na app ay gumagamit ng ibang key, piliin ang keystore na iyon dito. Ine-export ng Morphe Manager ang key nito sa Settings → Backup → Signing key</string>
     <string name="settings_strip_libs_subtitle">Ang mga piniling arkitektura lamang ang pinananatili sa patched APK</string>
     <string name="settings_developer_subtitle">Para sa mga patch developer</string>
     <string name="settings_about_up_to_date">Napapanahon na</string>
@@ -1432,7 +1459,7 @@
     <string name="handoff_unmount">I-unmount</string>
     <string name="handoff_another_phone">Ibang device</string>
     <string name="handoff_fail_other_key_title">Ang %1$s sa %2$s ay gumagamit ng ibang key</string>
-    <string name="handoff_fail_other_key_desc">Ang nakainstall na app ay nilagdaan ng ibang key. Palitan ito, o lagdaan gamit ang parehong keystore</string>
+    <string name="handoff_fail_other_key_desc">Ang nakainstall na app ay nilagdaan gamit ang ibang key. Palitan ito, o lagdaan gamit ang parehong keystore. Kung pinatsh ito ng Morphe Manager, i-export ang key doon sa Settings → Backup → Signing key, piliin ito sa signing settings dito at i-patch muli</string>
     <string name="handoff_fail_version_title">Hindi tugma ang bersyon ng stock %1$s</string>
     <string name="handoff_fail_version_desc">Ang root mount ay nangangailangan ng parehong bersyon gaya ng APK na ito. I-update muna ang stock app mula sa Google Play</string>
     <string name="handoff_fail_no_stock_title">Hindi nakainstall ang stock %1$s</string>
@@ -1446,7 +1473,7 @@
     <string name="handoff_copy_error">Error sa pagkopya</string>
     <string name="handoff_signing_settings">Mga pagpipilian sa pag-sign</string>
     <string name="handoff_other_key_title">Ang %2$s sa %1$s ay gumagamit ng ibang key</string>
-    <string name="handoff_other_key_desc">Hindi maaaring i-update ng Android ang app na na-sign gamit ang ibang key. Palitan ang kasalukuyang app, o mag-sign gamit ang parehong keystore</string>
+    <string name="handoff_other_key_desc">Hindi ma-update ng Android ang app na nilagdaan gamit ang ibang key. Palitan ang kasalukuyang app, o lagdaan gamit ang parehong keystore. Kung pinatsh ito ng Morphe Manager, i-export ang key doon sa Settings → Backup → Signing key, piliin ito sa signing settings dito at i-patch muli</string>
     <string name="handoff_replace_and_install">Palitan at i-install</string>
     <string name="handoff_wipe_title">I-uninstall muna ang %1$s mula sa %2$s</string>
     <string name="handoff_wipe_desc">Ang pag-uninstall ay permanenteng bubura sa lahat ng data ng app. Magsisimula muli ang patched app</string>

@@ -15,6 +15,9 @@
     <string name="close">ປິດ</string>
     <string name="trust">ຄວາມເຊື່ອໝັ້ນ</string>
     <string name="delete">ລຶບ</string>
+    <string name="hide">ເຊື່ອງ</string>
+    <string name="hidden">ຖືກເຊື່ອງ</string>
+    <string name="unhide">ເລີກເຊື່ອງ</string>
     <string name="disabled_while_patching">ຖືກປິດໃຊ້ງານໃນຂະນະທີ່ກຳລັງ patch</string>
     <string name="drop_apk_here">ວາງ APK(s) ທີ່ນີ້</string>
     <string name="release_to_drop">ປ່ອຍເພື່ອວາງ</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">ຖອນການຕິດຕັ້ງ %1$s ບໍ?</string>
     <string name="home_dialog_uninstall_message">ການເຮັດແບບນີ້ຈະລຶບ %1$s ອອກຈາກອຸປະກອນທີ່ເຊື່ອມຕໍ່. ໄຟລ໌ APK ທີ່ຖືກປັບແກ້ໃນດິດ ແລະ ປະຫວັດຂອງທ່ານຈະຖືກເກັບໄວ້ ເວັ້ນເສຍແຕ່ທ່ານຈະເລືອກເປັນຢ່າງອື່ນລຸ່ມນີ້</string>
     <string name="home_dialog_uninstall_also_forget">ລຶບອອກຈາກ ແອັບຂອງທ່ານ ນຳດ້ວຍ</string>
+    <string name="home_dialog_hide_title">ເຊື່ອງ %1$s ບໍ?</string>
+    <string name="home_dialog_hide_message">%1$s ຈະຖືກເຊື່ອງຈາກລາຍຊື່ແອັບ. ທ່ານສາມາດກູ້ຄືນໄດ້ທຸກເວລາຈາກແຖບ "ຖືກເຊື່ອງ" ຫຼື ຊອກຫາຜ່ານການຄົ້ນຫາ</string>
+    <string name="home_dialog_unhide_all_title">ເລີກເຊື່ອງແອັບທັງໝົດບໍ?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">ຈັດການແຫຼ່ງທີ່ມາ</string>
     <string name="home_header_multi_source_hint">ແພັດຊ໌ຈາກທຸກແຫຼ່ງທີ່ເປີດໃຊ້ງານຈະຖືກລວມເຂົ້າກັນ. ຈັດການໄດ້ຈາກປຸ່ມແຫຼ່ງທີ່ມາດ້ານເທິງ</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">ທັງໝົດ</string>
     <string name="home_filter_updates">ການອັບເດດ</string>
     <string name="home_filter_on_device">ຢູ່ໃນອຸປະກອນ</string>
+    <string name="home_filter_hidden">ຖືກເຊື່ອງ</string>
+    <string name="home_all_apps_hidden_title">ແອັບທັງໝົດຖືກເຊື່ອງ</string>
+    <string name="home_all_apps_hidden_subtitle">ທ່ານໄດ້ເຊື່ອງທຸກແອັບໃນລາຍການ</string>
+    <string name="home_no_hidden_apps">ບໍ່ມີແອັບທີ່ຖືກເຊື່ອງ</string>
     <string name="home_group_by_source">ຕາມແຫຼ່ງທີ່ມາ</string>
     <string name="home_group_other">ອື່ນໆ</string>
     <string name="home_card_recommended_version">ແນະນຳ · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">ອັບເດດ</string>
     <string name="home_action_repatch">ປັບປຸງຄືນ</string>
     <string name="home_action_uninstalling">ກຳລັງຖອນການຕິດຕັ້ງ…</string>
+    <string name="home_action_hide_app">ເຊື່ອງແອັບ</string>
+    <string name="home_action_unhide_app">ເລີກເຊື່ອງແອັບ</string>
+    <string name="home_action_unhide_all">ເລີກເຊື່ອງທັງໝົດ</string>
     <string name="home_detail_source_apk_label">APK ແຫຼ່ງທີ່ມາ</string>
     <string name="home_detail_patch_bundle_label">ຊຸດແພັດຊ໌</string>
     <string name="home_detail_no_sources_enabled">ບໍ່ມີແຫຼ່ງຂໍ້ມູນທີ່ເປີດໃຊ້ງານ</string>
@@ -684,6 +697,20 @@
     <string name="sources_page_summary">ເປີດໃຊ້ງານ %1$d ຈາກ %2$d, ມີ %3$d ບົດປັບປຸງ ໃນ %4$d ແອັບ</string>
     <string name="sources_page_priority_hint">ລາກແຫຼ່ງທີ່ມາເພື່ອຕັ້ງລໍາດັບຄວາມສໍາຄັນ. ຕົວເລກທີ່ນ້ອຍກວ່າຈະໄດ້ຮັບຄວາມສໍາຄັນກ່ອນ ເມື່ອມີສອງແຫຼ່ງທີ່ມາທີ່ມີບົດປັບປຸງດຽວກັນ</string>
     <string name="sources_page_reloading">ກຳລັງໂຫຼດແຫຼ່ງທີ່ມາຄືນໃໝ່…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">ນຳເຂົ້າຈາກ Manager</string>
+    <string name="sources_import_step_export">ໃນ Morphe Manager, ເປີດ ການຕັ້ງຄ່າ → ສຳຮອງຂໍ້ມູນ → ການຕັ້ງຄ່າ Morphe ແລະ ແຕະ ສົ່ງອອກ</string>
+    <string name="sources_import_step_save">ເລືອກ ແຫຼ່ງຂໍ້ມູນ ໄວ້ ແລະ ບັນທຶກໄຟລ໌</string>
+    <string name="sources_import_step_choose">ຍ້າຍໄຟລ໌ໄປທີ່ຄອມພິວເຕີເຄື່ອງນີ້ ແລະ ເລືອກໄຟລ໌ຢູ່ດ້ານລຸ່ມ</string>
+    <string name="sources_import_local_note">ໄຟລ໌ .mpp ພາຍໃນເຄື່ອງຈະບໍ່ຖືກນຳເຂົ້າ. ກະລຸນາເພີ່ມພວກມັນອີກຄັ້ງດ້ວຍ ເພີ່ມແຫຼ່ງຂໍ້ມູນ</string>
+    <string name="sources_import_choose_file">ເລືອກໄຟລ໌</string>
+    <string name="sources_import_error_invalid">ນີ້ບໍ່ແມ່ນໄຟລ໌ການຕັ້ງຄ່າທີ່ຖືກສົ່ງອອກຈາກ Morphe Manager</string>
+    <string name="sources_import_error_empty">ໄຟລ໌ນີ້ບໍ່ມີແຫຼ່ງຂໍ້ມູນທີ່ຈະນຳເຂົ້າ. ກະລຸນາເລືອກ ແຫຼ່ງຂໍ້ມູນ ເມື່ອທ່ານສົ່ງອອກຈາກ Manager</string>
+    <string name="sources_import_added_and_skipped">ເພີ່ມແລ້ວ %1$d, ຂ້າມ %2$d</string>
+    <string name="sources_export">ສົ່ງອອກສຳລັບຜູ້ຈັດການ</string>
+    <string name="sources_export_local_note">ໄຟລ໌ .mpp ທ້ອງຖິ່ນບໍ່ໄດ້ຖືກລວມເຂົ້າ</string>
+    <string name="sources_export_success">ສົ່ງອອກແຫຼ່ງຂໍ້ມູນສຳເລັດແລ້ວ. ໃນຜູ້ຈັດການ, ໃຫ້ນຳເຂົ້າໄຟລ໌ດ້ວຍ 'ລວມເຂົ້າກັບສິ່ງທີ່ມີຢູ່'</string>
+    <string name="sources_export_failed">ບໍ່ສາມາດສົ່ງອອກແຫຼ່ງຂໍ້ມູນໄດ້</string>
     <string name="source_card_version">ເວີຊັນ</string>
     <string name="source_card_refresh_tooltip">ກວດສອບຄືນໃໝ່</string>
     <string name="source_card_refresh_description">ກວດສອບ %1$s ຄືນໃໝ່</string>
@@ -923,7 +950,7 @@
     <string name="settings_after_install_subtitle">ຕ້ອງການອຸປະກອນທີ່ເຊື່ອມຕໍ່</string>
     <string name="settings_signing_subtitle">Keystore ທີ່ໃຊ້ເພື່ອເຊັນ APK ທີ່ຖືກແພັດຊ໌</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android ຈະອັບເດດແອັບທີ່ເຊັນດ້ວຍຄີດຽວກັນເທົ່ານັ້ນ. ຖ້າແອັບທີ່ຕິດຕັ້ງໃຊ້ຄີທີ່ແຕກຕ່າງ, ໃຫ້ເລືອກ keystore ນັ້ນຢູ່ທີ່ນີ້</string>
+    <string name="settings_signing_same_key_note">Android ຈະອັບເດດແອັບທີ່ເຊັນດ້ວຍຄີດຽວກັນເທົ່ານັ້ນ. ຖ້າແອັບທີ່ຕິດຕັ້ງໃຊ້ຄີທີ່ແຕກຕ່າງ, ໃຫ້ເລືອກ keystore ນັ້ນຢູ່ທີ່ນີ້. Morphe Manager ສົ່ງອອກຄີຂອງມັນໃນ ການຕັ້ງຄ່າ → ສຳຮອງຂໍ້ມູນ → Signing key</string>
     <string name="settings_strip_libs_subtitle">ມີພຽງແຕ່ສະຖາປັດຕະຍະກຳທີ່ຖືກເລືອກເທົ່ານັ້ນທີ່ຈະຖືກເກັບໄວ້ໃນ APK ທີ່ຖືກປັບແກ້</string>
     <string name="settings_developer_subtitle">ສຳລັບນັກພັດທະນາ patch</string>
     <string name="settings_about_up_to_date">ເປັນເວີຊັນຫຼ້າສຸດແລ້ວ</string>
@@ -1399,7 +1426,7 @@
     <string name="handoff_unmount">ຖອດການຕິດຕັ້ງ</string>
     <string name="handoff_another_phone">ອຸປະກອນອື່ນ</string>
     <string name="handoff_fail_other_key_title">%1$s ໃນ %2$s ໃຊ້ກຸນທີ່ແຕກຕ່າງກັນ</string>
-    <string name="handoff_fail_other_key_desc">ແອັບທີ່ຕິດຕັ້ງຖືກລົງນາມດ້ວຍກຸນທີ່ແຕກຕ່າງກັນ. ປ່ຽນແທນມັນ, ຫຼື ລົງນາມດ້ວຍ keystore ດຽວກັນ</string>
+    <string name="handoff_fail_other_key_desc">ແອັບທີ່ຕິດຕັ້ງຖືກເຊັນດ້ວຍຄີທີ່ແຕກຕ່າງ. ປ່ຽນແທນມັນ, ຫຼື ເຊັນດ້ວຍ keystore ດຽວກັນ. ຖ້າ Morphe Manager ໄດ້ປັບແກ້ມັນ, ໃຫ້ສົ່ງອອກຄີຢູ່ທີ່ນັ້ນໃນ ການຕັ້ງຄ່າ → ສຳຮອງຂໍ້ມູນ → Signing key, ເລືອກມັນໃນການຕັ້ງຄ່າການເຊັນຢູ່ທີ່ນີ້ ແລະ ປັບແກ້ຄືນໃໝ່</string>
     <string name="handoff_fail_version_title">ເວີຊັນຂອງ Stock %1$s ບໍ່ກົງກັນ</string>
     <string name="handoff_fail_version_desc">Root mount ຕ້ອງການເວີຊັນດຽວກັນກັບ APK ນີ້. ອັບເດດແອັບ stock ຈາກ Google Play ກ່ອນ</string>
     <string name="handoff_fail_no_stock_title">ບໍ່ໄດ້ຕິດຕັ້ງ Stock %1$s</string>
@@ -1413,7 +1440,7 @@
     <string name="handoff_copy_error">ຂໍ້ຜິດພາດໃນການຄັດລອກ</string>
     <string name="handoff_signing_settings">ການຕັ້ງຄ່າການເຊັນຊື່</string>
     <string name="handoff_other_key_title">%2$s ໃນ %1$s ໃຊ້ຄີທີ່ແຕກຕ່າງກັນ</string>
-    <string name="handoff_other_key_desc">Android ບໍ່ສາມາດອັບເດດແອັບທີ່ເຊັນດ້ວຍຄີທີ່ແຕກຕ່າງກັນໄດ້. ໃຫ້ປ່ຽນແທນແອັບທີ່ມີຢູ່, ຫຼື ເຊັນດ້ວຍ keystore ດຽວກັນ</string>
+    <string name="handoff_other_key_desc">Android ບໍ່ສາມາດອັບເດດແອັບທີ່ເຊັນດ້ວຍຄີທີ່ແຕກຕ່າງໄດ້. ປ່ຽນແທນແອັບທີ່ມີຢູ່, ຫຼື ເຊັນດ້ວຍ keystore ດຽວກັນ. ຖ້າ Morphe Manager ໄດ້ patch ມັນ, ໃຫ້ສົ່ງອອກຄີຢູ່ທີ່ນັ້ນໃນ ການຕັ້ງຄ່າ → ສຳຮອງຂໍ້ມູນ → Signing key, ເລືອກມັນໃນການຕັ້ງຄ່າການເຊັນຢູ່ທີ່ນີ້ ແລະ patch ຄືນໃໝ່</string>
     <string name="handoff_replace_and_install">ປ່ຽນແທນ ແລະ ຕິດຕັ້ງ</string>
     <string name="handoff_wipe_title">ຖອນການຕິດຕັ້ງ %1$s ຈາກ %2$s ກ່ອນ</string>
     <string name="handoff_wipe_desc">ການຖອນການຕິດຕັ້ງຈະລຶບຂໍ້ມູນແອັບທັງໝົດຢ່າງຖາວອນ. ແອັບທີ່ຖືກ patch ຈະເລີ່ມຕົ້ນໃໝ່</string>

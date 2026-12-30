@@ -15,6 +15,9 @@
     <string name="close">Bigire</string>
     <string name="trust">Bawerî</string>
     <string name="delete">Jêbire</string>
+    <string name="hide">Veşêre</string>
+    <string name="hidden">Veşartî</string>
+    <string name="unhide">Veşartinê rake</string>
     <string name="disabled_while_patching">Di dema patchingê de bêkar e</string>
     <string name="drop_apk_here">APK(yan) li vir berde</string>
     <string name="release_to_drop">Berde da ku were danîn</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s paqij bike?</string>
     <string name="home_dialog_uninstall_message">Ev %1$s ji amûrê girêdayî radike. APKya patched li ser dîskê û dîroka we tên parastin, heta ku hûn li jêr tişteke din hilbijêrin</string>
     <string name="home_dialog_uninstall_also_forget">Herwiha ji Appên Te rake</string>
+    <string name="home_dialog_hide_title">%1$s veşêre?</string>
+    <string name="home_dialog_hide_message">%1$s dê ji lîsteya sepanan veşêre. Tu dikarî di her demê de ji tabê "Veşartî" bizivîne an bi lêgerînê bibîne</string>
+    <string name="home_dialog_unhide_all_title">Hemû sepanan derxîne?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Çavdêriya çavkaniyan</string>
     <string name="home_header_multi_source_hint">Patchên ji her çavkaniyeke çalak hatine yekkirin. Bi tombola çavkaniyan a li jor bide rêve</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Hemû</string>
     <string name="home_filter_updates">Nûvekirin</string>
     <string name="home_filter_on_device">Li ser amûrê</string>
+    <string name="home_filter_hidden">Veşartî</string>
+    <string name="home_all_apps_hidden_title">Hemû app hatin veşartin</string>
+    <string name="home_all_apps_hidden_subtitle">Te hemû sepanên di kataloga de veşartine</string>
+    <string name="home_no_hidden_apps">Tu app veşartî tune ne</string>
     <string name="home_group_by_source">Bi çavkaniyê</string>
     <string name="home_group_other">Din</string>
     <string name="home_card_recommended_version">Pêşniyarkirî · %1$s</string>
@@ -286,6 +296,9 @@
     <string name="home_action_update">Nûkirin</string>
     <string name="home_action_repatch">Dîsa çareserkirin</string>
     <string name="home_action_uninstalling">Ji bo jêkirinê…</string>
+    <string name="home_action_hide_app">Sepan veşêre</string>
+    <string name="home_action_unhide_app">Sepan derxîne</string>
+    <string name="home_action_unhide_all">Hemûyan derxîne</string>
     <string name="home_detail_source_apk_label">APK ya çavkaniyê</string>
     <string name="home_detail_patch_bundle_label">Paketa patch-ê</string>
     <string name="home_detail_no_sources_enabled">Çavkaniyên çalak tune ne</string>
@@ -684,6 +697,20 @@
     <string name="sources_page_summary">%1$d ji %2$d hatin çalakkirin, %3$d patchan di nav %4$d sepan de</string>
     <string name="sources_page_priority_hint">Çavkaniyan bikişîne da ku pêşînîya wan belge bikin. Gava du çavkanî heman patchi in, hejmarên piçûktir pêşînîya wan heye</string>
     <string name="sources_page_reloading">Çavkanî tên nûkirin…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Ji Manager import bike</string>
+    <string name="sources_import_step_export">Di Morphe Manager de, Settings → Backup → Morphe settings veke û li Export bitikîne</string>
+    <string name="sources_import_step_save">Sources hilbijêre û pelê save bike</string>
+    <string name="sources_import_step_choose">Pelê bibe vê komputerê û li jêr wê hilbijêre</string>
+    <string name="sources_import_local_note">Pelên .mpp yên local nayên importkirin. Bi Add source careke din lê zêde bike</string>
+    <string name="sources_import_choose_file">Pelê hilbijêre</string>
+    <string name="sources_import_error_invalid">Ev ne pelek settings e ku ji Morphe Manager hatiye exportkirin</string>
+    <string name="sources_import_error_empty">Di vê pelê de tu çavkanî nayên importkirin. Gava tu ji Manager export dikî, Sources hilbijêre</string>
+    <string name="sources_import_added_and_skipped">%1$d hatin zêdekirin, %2$d hatin weşandin</string>
+    <string name="sources_export">Ji bo Rêveber eksport bike</string>
+    <string name="sources_export_local_note">Dosyên .mpp yên lokal nayên belgekirin</string>
+    <string name="sources_export_success">Çavkanî hatin eksportkirin. Di Rêveber de, dosyeyê bi "Bi heystiyên heyî bînvêkirin" import bike</string>
+    <string name="sources_export_failed">Êksportkirina çavkaniyên nehat serkeftin</string>
     <string name="source_card_version">Versiyon</string>
     <string name="source_card_refresh_tooltip">Careke din kontrol bike</string>
     <string name="source_card_refresh_description">%1$s careke din kontrol bike</string>
@@ -925,7 +952,7 @@
     <string name="settings_after_install_subtitle">Pêdiviya bi amûreke girêdayî heye</string>
     <string name="settings_signing_subtitle">Keystore ku ji bo îmzekirina APKyên patchwork tê bikaranîn</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android tenê aplikasyoneke bi heman kîlîyê hatî îmzekirin nû dike. Ger aplikasyona hatî sazkirin kîlîyeke cuda bikar bîne, li vir wê keystoreyê hilbijêre</string>
+    <string name="settings_signing_same_key_note">Android tenê aplikasyonekê nû dike ku bi kîleyeke wekhev hatibe îmzekirin. Ger aplikasyona hatî sazkirin kîleyeke cuda bikar bîne, li vir wê keystoreyê hilbijêre. Morphe Manager kîleya xwe li Settings → Backup → Signing key eksport dike</string>
     <string name="settings_strip_libs_subtitle">Tenê arşîtektûrên hatine hilbijartin di APKya patchwork de tên parastin</string>
     <string name="settings_developer_subtitle">Ji bo pêşdevekirên patchwork</string>
     <string name="settings_about_up_to_date">Hata nû</string>
@@ -1401,7 +1428,7 @@
     <string name="handoff_unmount">Unmount</string>
     <string name="handoff_another_phone">Amûrek din</string>
     <string name="handoff_fail_other_key_title">%1$s li ser %2$s kêlekeke din bikar tîne</string>
-    <string name="handoff_fail_other_key_desc">Appê hat sazkirin bi kîleteke din hatiye îmzekirin. Guherîne, an bi heman keystore'ê îmze bike</string>
+    <string name="handoff_fail_other_key_desc">Aplikasyona hatî sazkirin bi kîleyeke cuda hatiye îmzekirin. Guherîne, an bi heman keystoreyê îmze bike. Ger Morphe Manager wê patch kiribe, kîleyê li wir di Settings → Backup → Signing key eksport bike, li vir di mîsalên îmzekirinê de hilbijêre û dîsa patch bike</string>
     <string name="handoff_fail_version_title">Nahevîtiya versiyona %1$s ê stock</string>
     <string name="handoff_fail_version_desc">Root mount pêdiviya bi heman versiyona vê APK'ê dike. Berê appê stock ji Google Play nû bike</string>
     <string name="handoff_fail_no_stock_title">%1$s ê stock nehatî sazkirin e</string>
@@ -1415,7 +1442,7 @@
     <string name="handoff_copy_error">Xeletiya kopyeyê</string>
     <string name="handoff_signing_settings">Mîhengên îmzekirinê</string>
     <string name="handoff_other_key_title">%2$s li ser %1$s kîleya cuda bi kar tîne</string>
-    <string name="handoff_other_key_desc">Android nikare appekê ya ku bi kîleya cuda hatî îmzekirin nû bike. Appa heyî biguherîne, an bi heman keystore-î îmze bike</string>
+    <string name="handoff_other_key_desc">Android nikare aplikasyonekê nû bike ku bi kîleyeke cuda hatibe îmzekirin. Aplikasyona heyî guherîne, an bi heman keystoreyê îmze bike. Ger Morphe Manager wê patch kiribe, kîleyê li wir di Settings → Backup → Signing key eksport bike, li vir di mîsalên îmzekirinê de hilbijêre û dîsa patch bike</string>
     <string name="handoff_replace_and_install">Biguherîne û sazkirine</string>
     <string name="handoff_wipe_title">Pêşî %1$s ji %2$s jê bibe</string>
     <string name="handoff_wipe_desc">Jêbirina herikî hemû daneyên aplikasyonê jê dibe. Aplikasyona patchwork dê ji nû ve dest pê bike</string>

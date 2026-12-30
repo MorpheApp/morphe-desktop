@@ -15,6 +15,9 @@
     <string name="close">閉じる</string>
     <string name="trust">信頼</string>
     <string name="delete">削除</string>
+    <string name="hide">非表示</string>
+    <string name="hidden">非表示</string>
+    <string name="unhide">再表示</string>
     <string name="disabled_while_patching">パッチ適用中は無効です</string>
     <string name="drop_apk_here">APK(s) をここにドロップしてください</string>
     <string name="release_to_drop">離すとドロップ</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s をアンインストールしますか？</string>
     <string name="home_dialog_uninstall_message">これにより、接続されたデバイスから %1$s が削除されます。ディスク上のパッチ適用済み APK および履歴は、以下で別途選択しない限り保持されます</string>
     <string name="home_dialog_uninstall_also_forget">「マイアプリ」からも削除</string>
+    <string name="home_dialog_hide_title">%1$s を非表示にしますか？</string>
+    <string name="home_dialog_hide_message">%1$s はアプリリストから非表示になります。「非表示」タブからいつでも復元できるほか、検索で見つけることも可能です</string>
+    <string name="home_dialog_unhide_all_title">すべてのアプリを再表示しますか？</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">ソースを管理</string>
     <string name="home_header_multi_source_hint">有効なすべてのソースのパッチが統合されます。上のソースボタンから管理できます</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">すべて</string>
     <string name="home_filter_updates">アップデート</string>
     <string name="home_filter_on_device">デバイス上</string>
+    <string name="home_filter_hidden">非表示</string>
+    <string name="home_all_apps_hidden_title">すべてのアプリが非表示です</string>
+    <string name="home_all_apps_hidden_subtitle">カタログ内のすべてのアプリが非表示になっています</string>
+    <string name="home_no_hidden_apps">非表示のアプリはありません</string>
     <string name="home_group_by_source">ソース別</string>
     <string name="home_group_other">その他</string>
     <string name="home_card_recommended_version">推奨 · %1$s</string>
@@ -298,6 +308,9 @@
     <string name="home_action_update">更新</string>
     <string name="home_action_repatch">再パッチ</string>
     <string name="home_action_uninstalling">アンインストール中…</string>
+    <string name="home_action_hide_app">アプリを非表示</string>
+    <string name="home_action_unhide_app">アプリを再表示</string>
+    <string name="home_action_unhide_all">すべて再表示</string>
     <string name="home_detail_source_apk_label">ソース APK</string>
     <string name="home_detail_patch_bundle_label">パッチバンドル</string>
     <string name="home_detail_no_sources_enabled">有効なソースがありません</string>
@@ -698,6 +711,20 @@
     <string name="sources_page_summary">%2$d 中 %1$d 個が有効、%4$d 個のアプリにまたがる %3$d 個のパッチ</string>
     <string name="sources_page_priority_hint">ソースをドラッグして優先順位を設定します。2つのソースに同じパッチが含まれている場合は、数値が小さい方が優先されます。</string>
     <string name="sources_page_reloading">ソースを再読み込み中…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">マネージャーからインポート</string>
+    <string name="sources_import_step_export">Morphe Manager で [設定] → [バックアップ] → [Morphe 設定] を開き、[エクスポート] をタップします</string>
+    <string name="sources_import_step_save">[ソース] を選択したままにして、ファイルを保存します</string>
+    <string name="sources_import_step_choose">ファイルをこのコンピュータに移動し、以下でファイルを選択してください</string>
+    <string name="sources_import_local_note">ローカルの .mpp ファイルはインポートされません。[ソースを追加] で再度追加してください</string>
+    <string name="sources_import_choose_file">ファイルを選択</string>
+    <string name="sources_import_error_invalid">これは Morphe Manager からエクスポートされた設定ファイルではありません</string>
+    <string name="sources_import_error_empty">このファイルにはインポートするソースがありません。マネージャーからエクスポートする際に [ソース] を選択してください</string>
+    <string name="sources_import_added_and_skipped">%1$d件追加、%2$d件スキップされました</string>
+    <string name="sources_export">マネージャー用にエクスポート</string>
+    <string name="sources_export_local_note">ローカルの.mppファイルは含まれません</string>
+    <string name="sources_export_success">ソースをエクスポートしました。マネージャーで「既存とマージ」を選択してファイルをインポートしてください</string>
+    <string name="sources_export_failed">ソースをエクスポートできませんでした</string>
     <string name="source_card_version">バージョン</string>
     <string name="source_card_refresh_tooltip">再確認</string>
     <string name="source_card_refresh_description">%1$sを再確認</string>
@@ -970,7 +997,7 @@
     <string name="settings_after_install_subtitle">接続されたデバイスが必要です</string>
     <string name="settings_signing_subtitle">パッチ適用済み APK の署名に使用されるキーストア</string>
     <string name="settings_signing_keystore_title">キーストア</string>
-    <string name="settings_signing_same_key_note">Androidは同じキーで署名されたアプリのみを更新します。インストールされているアプリに別のキーが使用されている場合は、ここでそのキーストアを選択してください</string>
+    <string name="settings_signing_same_key_note">Androidは同じ鍵で署名されたアプリのみを更新します。インストール済みのアプリに別の鍵が使用されている場合は、ここでそのキーストアを選択してください。Morphe Managerは、「設定」→「バックアップ」→「署名鍵」から鍵をエクスポートできます</string>
     <string name="settings_strip_libs_subtitle">パッチ適用済み APK には、選択したアーキテクチャのみが保持されます</string>
     <string name="settings_developer_subtitle">パッチ開発者向け</string>
     <string name="settings_about_up_to_date">最新の状態です</string>
@@ -1451,7 +1478,7 @@
     <string name="handoff_unmount">アンマウント</string>
     <string name="handoff_another_phone">別のデバイス</string>
     <string name="handoff_fail_other_key_title">%2$s上の%1$sは別のキーを使用しています</string>
-    <string name="handoff_fail_other_key_desc">インストールされているアプリは別のキーで署名されています。アプリを置き換えるか、同じキーストアで署名してください</string>
+    <string name="handoff_fail_other_key_desc">インストール済みのアプリは別の鍵で署名されています。アプリを置き換えるか、同じキーストアで署名してください。Morphe Managerでパッチを適用した場合は、「設定」→「バックアップ」→「署名鍵」から鍵をエクスポートし、ここでの署名設定でそれを選択して再度パッチを適用してください</string>
     <string name="handoff_fail_version_title">純正 %1$s のバージョンが一致しません</string>
     <string name="handoff_fail_version_desc">ルートマウントには、この APK と同じバージョンのアプリが必要です。まずGoogle Play ストアから純正アプリを更新してください</string>
     <string name="handoff_fail_no_stock_title">純正%1$sがインストールされていません</string>
@@ -1465,7 +1492,7 @@
     <string name="handoff_copy_error">エラーをコピー</string>
     <string name="handoff_signing_settings">署名設定</string>
     <string name="handoff_other_key_title">%1$s の %2$s は異なるキーを使用しています</string>
-    <string name="handoff_other_key_desc">Android では、異なるキーで署名されたアプリを更新することはできません。既存のアプリを置き換えるか、同じキーストアで署名してください</string>
+    <string name="handoff_other_key_desc">Androidは別の鍵で署名されたアプリを更新できません。既存のアプリを置き換えるか、同じキーストアで署名してください。Morphe Managerでパッチを適用した場合は、「設定」→「バックアップ」→「署名鍵」から鍵をエクスポートし、ここでの署名設定でそれを選択して再度パッチを適用してください</string>
     <string name="handoff_replace_and_install">置き換えてインストール</string>
     <string name="handoff_wipe_title">先に %2$s から %1$s をアンインストールしてください</string>
     <string name="handoff_wipe_desc">アンインストールすると、すべてのアプリデータが完全に消去されます。パッチ適用後のアプリは初期状態で開始されます</string>
