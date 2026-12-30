@@ -386,15 +386,12 @@ class HomeViewModel(
         }
     }
 
-    /** Dismisses the failed sources banner for the current failure set. */
-    fun dismissSourcesFailedBanner() {
-        sourcesFailedBannerDismissed = true
-        _uiState.value = _uiState.value.copy(showSourcesFailedBanner = false)
-    }
-
-    /** Dismisses the source update progress/completion banner. */
+    /** Dismisses the source update progress, completion, or partial-failure banner. */
     fun dismissSourceUpdateBanner() {
         sourceUpdateDismissJob?.cancel()
+        if (_uiState.value.sourceUpdateBanner.status == SourceUpdateStatus.PartialFailure) {
+            sourcesFailedBannerDismissed = true
+        }
         _uiState.update {
             it.copy(sourceUpdateBanner = it.sourceUpdateBanner.copy(visible = false))
         }
@@ -556,7 +553,7 @@ class HomeViewModel(
         loadJob?.cancel()
         sourceUpdateDismissJob?.cancel()
         loadJob = viewModelScope.launch {
-            _uiState.update { it.copy(isLoadingPatches = true, patchLoadError = null, showSourcesFailedBanner = false) }
+            _uiState.update { it.copy(isLoadingPatches = true, patchLoadError = null) }
 
             try {
                 val enabled = patchSourceManager.getEnabledRepositories()
@@ -734,19 +731,14 @@ class HomeViewModel(
                         patchesChannel = firstResolved?.channel,
                         patchSourceName = sourceName,
                         patchLoadError = null,
-                        showSourcesFailedBanner = failedSourceIds.isNotEmpty() && !sourcesFailedBannerDismissed,
-                        failedSourcesCount = failedSourceIds.size,
                         failedSourceIds = failedSourceIds,
-                        sourceUpdateBanner = if (showSuccessBanner) {
-                            SourceUpdateBannerState(
-                                visible = true,
-                                status = SourceUpdateStatus.Success,
-                                completed = enabled.size,
-                                total = enabled.size,
-                            )
-                        } else {
-                            state.sourceUpdateBanner.copy(visible = false)
-                        },
+                        sourceUpdateBanner = resolvedSourceUpdateBanner(
+                            current = state.sourceUpdateBanner,
+                            totalSources = enabled.size,
+                            failedCount = failedSourceIds.size,
+                            isOffline = isOffline,
+                            failureDismissed = sourcesFailedBannerDismissed,
+                        ),
                     )
                 }
                 if (showSuccessBanner) {
@@ -1843,6 +1835,29 @@ class HomeViewModel(
 
 }
 
+internal fun resolvedSourceUpdateBanner(
+    current: SourceUpdateBannerState,
+    totalSources: Int,
+    failedCount: Int,
+    isOffline: Boolean,
+    failureDismissed: Boolean,
+): SourceUpdateBannerState = when {
+    !isOffline && failedCount == 0 -> SourceUpdateBannerState(
+        visible = true,
+        status = SourceUpdateStatus.Success,
+        completed = totalSources,
+        total = totalSources,
+    )
+    failedCount > 0 && !failureDismissed -> SourceUpdateBannerState(
+        visible = true,
+        status = SourceUpdateStatus.PartialFailure,
+        completed = totalSources,
+        total = totalSources,
+        failedCount = failedCount,
+    )
+    else -> current.copy(visible = false)
+}
+
 /** Active patch source details. */
 data class ActivePatchSource(
     val id: String,
@@ -1958,10 +1973,6 @@ data class HomeUiState(
     val updateBannerSessionDismissed: Boolean = false,
     /** True if the multi-source intro hint should be displayed. */
     val showMultiSourceHint: Boolean = false,
-    /** True if at least one patch source failed to load while others succeeded. */
-    val showSourcesFailedBanner: Boolean = false,
-    /** Count of sources that failed to load. */
-    val failedSourcesCount: Int = 0,
     /** Source IDs that failed to load. */
     val failedSourceIds: Set<String> = emptySet(),
     /** Live source update progress/completion banner state. */

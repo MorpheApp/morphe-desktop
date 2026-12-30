@@ -30,6 +30,8 @@ import app.morphe.gui.data.repository.UpdateCheckRepository
 import app.morphe.gui.helpers.ApkDownloadCoordinator
 import app.morphe.gui.helpers.DownloadHelperRepository
 import app.morphe.gui.helpers.InMemoryConfigRepository
+import app.morphe.gui.ui.components.SourceUpdateBannerState
+import app.morphe.gui.ui.components.SourceUpdateStatus
 import app.morphe.gui.util.EnabledSourcesLoader
 import app.morphe.gui.util.SourceSnapshots
 import io.ktor.client.HttpClient
@@ -114,6 +116,39 @@ class HomeViewModelTest {
         awaitChangelogRequest().complete(Unit)
         awaitState { it.patchedStates[PATCHED] == PatchedAppState.PATCHED_WITH_UPDATES }
         Unit
+    }
+
+    @Test
+    fun `resolvedSourceUpdateBanner maps online, partial failure, dismissed, and offline outcomes`() {
+        val updating = SourceUpdateBannerState(visible = true, status = SourceUpdateStatus.Updating, completed = 2, total = 5)
+
+        (val visible, val status, val completed, val total) =
+            resolvedSourceUpdateBanner(updating, totalSources = 5, failedCount = 0, isOffline = false, failureDismissed = false)
+        assertEquals(true, visible)
+        assertEquals(SourceUpdateStatus.Success, status)
+        assertEquals(5, completed)
+        assertEquals(5, total)
+
+        val partial = resolvedSourceUpdateBanner(updating, totalSources = 5, failedCount = 2, isOffline = false, failureDismissed = false)
+        assertEquals(true, partial.visible)
+        assertEquals(SourceUpdateStatus.PartialFailure, partial.status)
+        assertEquals(2, partial.failedCount)
+
+        val dismissed = resolvedSourceUpdateBanner(partial, totalSources = 5, failedCount = 2, isOffline = false, failureDismissed = true)
+        assertEquals(false, dismissed.visible)
+
+        val offline = resolvedSourceUpdateBanner(updating, totalSources = 5, failedCount = 0, isOffline = true, failureDismissed = false)
+        assertEquals(false, offline.visible)
+    }
+
+    @Test
+    fun `dismissSourceUpdateBanner hides the active banner`() = runBlocking {
+        awaitChangelogRequest().complete(Unit)
+        awaitState { it.sourceUpdateBanner.visible }
+
+        viewModel.dismissSourceUpdateBanner()
+
+        assertEquals(false, viewModel.uiState.value.sourceUpdateBanner.visible)
     }
 
     private suspend fun awaitChangelogRequest() = withTimeout(TIMEOUT) { changelogRequests.receive() }

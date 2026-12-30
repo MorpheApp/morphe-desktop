@@ -135,6 +135,7 @@ fun SettingsLockBanner(
         subtitle = stringResource(Res.string.settings_lock_description),
         tone = MorpheBannerTone.Warning,
         badge = percent,
+        badgeKey = {},
         leading = {
             MorpheBannerProgressRing(progress = progress) {
                 Icon(

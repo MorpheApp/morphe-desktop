@@ -227,29 +227,6 @@ internal fun BlockedSourcesBanner(
     }
 }
 
-/** Warning banner displayed when one or more patch sources fail to load. */
-@Composable
-internal fun SourcesFailedBanner(
-    count: Int,
-    onManageSources: () -> Unit,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    MorpheBanner(
-        title = stringResource(Res.string.home_sources_failed_title),
-        subtitle = pluralStringResource(Res.plurals.home_header_sources_failed, count, count),
-        tone = MorpheBannerTone.Error,
-        icon = MorpheIcons.Warning,
-        onDismiss = onDismiss,
-        modifier = modifier,
-    ) {
-        MorpheBannerAction(
-            label = stringResource(Res.string.home_header_manage_sources_button),
-            onClick = onManageSources,
-        )
-    }
-}
-
 @Composable
 internal fun BrandingSection(isCompact: Boolean = false) {
     val themeState = LocalThemeState.current

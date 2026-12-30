@@ -5,7 +5,10 @@
 
 package app.morphe.gui.ui.components
 
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -23,7 +26,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.theme.LocalReducedMotion
-import app.morphe.gui.ui.theme.MorpheMotion
 
 /** Wavy progress ring with [content] in its middle; spins without an end when [progress] is null. */
 @Composable
@@ -39,7 +41,11 @@ fun MorpheProgressRing(
     val reducedMotion = LocalReducedMotion.current
     val animated by animateFloatAsState(
         targetValue = progress ?: 0f,
-        animationSpec = MorpheMotion.mediumTween(),
+        animationSpec = if (reducedMotion) {
+            snap()
+        } else {
+            spring(stiffness = Spring.StiffnessMediumLow, visibilityThreshold = 0.001f)
+        },
         label = "progressRing",
     )
     val stroke = with(LocalDensity.current) { Stroke(width = strokeWidth.toPx(), cap = StrokeCap.Round) }

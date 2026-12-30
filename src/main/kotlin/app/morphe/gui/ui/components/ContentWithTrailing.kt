@@ -31,7 +31,7 @@ internal fun ContentWithTrailing(
         val end = trailingMeasurables.firstOrNull()?.measure(Constraints(maxWidth = width))
         val beside = width - (end?.width ?: 0) - gapPx
         when {
-            end == null -> {
+            end == null || end.width == 0 -> {
                 val start = contentMeasurable.measure(Constraints(maxWidth = width))
                 layout(width, start.height) { start.placeRelative(0, 0) }
             }

@@ -5,6 +5,9 @@
 
 package app.morphe.gui.ui.components
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -14,9 +17,13 @@ import app.morphe.engine.UpdateInfo
 import app.morphe.engine.util.formatFileSize
 import app.morphe.gui.data.repository.AppUpdateState
 import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.theme.Defaults
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.util.currentLocale
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
+
+private enum class UpdateBannerLeading { Available, Downloading, Indeterminate, Ready, Failed }
 
 /** Non-blocking banner notifying the user of updates and driving inline download/restart progress. */
 @Composable
@@ -36,8 +43,19 @@ fun UpdateBanner(
     onDismissReadyForSession: () -> Unit = onDismissForSession,
     onShowChangelog: (() -> Unit)? = null,
 ) {
+    val reducedMotion = LocalReducedMotion.current
     val uriHandler = LocalUriHandler.current
     val locale = currentLocale()
+
+    val title: String
+    val subtitle: String
+    var subtitleKey: (String) -> Any? = { it.substringBefore(" · ") }
+    val tone: MorpheBannerTone
+    var badge: String? = null
+    var badgeKey: (String) -> Any? = { it }
+    val leadingKind: UpdateBannerLeading
+    var downloadProgress: Float? = null
+    var actions: (@Composable RowScope.() -> Unit)? = null
 
     when (updateState) {
         is AppUpdateState.Idle -> {
@@ -47,18 +65,14 @@ fun UpdateBanner(
                 stringResource(Res.string.update_banner_from_version, info.currentVersion)
             }
             val sizeSuffix = info.assetSizeBytes?.let { " · ${formatFileSize(it, locale)}" }.orEmpty()
-            val subtitle = when (installation) {
+            title = stringResource(Res.string.update_banner_available, info.latestVersion)
+            subtitle = when (installation) {
                 is AppInstallation.ManagedByHomebrew -> stringResource(Res.string.update_banner_homebrew_hint)
                 else -> "$baseSubtitle$sizeSuffix"
             }
-
-            MorpheBanner(
-                title = stringResource(Res.string.update_banner_available, info.latestVersion),
-                subtitle = subtitle,
-                tone = MorpheBannerTone.Info,
-                icon = MorpheIcons.NewReleases,
-                modifier = modifier,
-            ) {
+            tone = MorpheBannerTone.Info
+            leadingKind = UpdateBannerLeading.Available
+            actions = {
                 if (onShowChangelog != null) {
                     MorpheBannerAction(
                         label = stringResource(Res.string.changelog_dialog_title),
@@ -105,7 +119,8 @@ fun UpdateBanner(
         is AppUpdateState.Downloading -> {
             val progress = updateState.progress
             val total = updateState.totalBytes
-            val subtitle = if (total != null && total > 0L) {
+            title = stringResource(Res.string.update_banner_downloading, info.latestVersion)
+            subtitle = if (total != null && total > 0L) {
                 stringResource(
                     Res.string.update_banner_progress_size,
                     formatFileSize(updateState.bytesDownloaded, locale),
@@ -116,22 +131,13 @@ fun UpdateBanner(
             } else {
                 stringResource(Res.string.update_banner_from_version, info.currentVersion)
             }
-            val badge = progress?.let { "${(it * 100).toInt()}%" }
-
-            MorpheBanner(
-                title = stringResource(Res.string.update_banner_downloading, info.latestVersion),
-                subtitle = subtitle,
-                subtitleKey = { Unit },
-                tone = MorpheBannerTone.Info,
-                badge = badge,
-                badgeKey = { Unit },
-                modifier = modifier,
-                leading = {
-                    MorpheBannerProgressRing(progress = progress) {
-                        MorpheBannerRingIcon(MorpheIcons.Download)
-                    }
-                },
-            ) {
+            subtitleKey = { Unit }
+            tone = MorpheBannerTone.Info
+            badge = progress?.let { "${(it * 100).toInt()}%" }
+            badgeKey = { Unit }
+            leadingKind = UpdateBannerLeading.Downloading
+            downloadProgress = progress
+            actions = {
                 MorpheBannerAction(
                     label = stringResource(Res.string.cancel),
                     hoverAccent = MaterialTheme.colorScheme.error,
@@ -141,30 +147,21 @@ fun UpdateBanner(
         }
 
         is AppUpdateState.Verifying -> {
-            MorpheBanner(
-                title = stringResource(Res.string.update_banner_verifying, info.latestVersion),
-                subtitle = stringResource(Res.string.update_banner_verifying_subtitle),
-                tone = MorpheBannerTone.Info,
-                modifier = modifier,
-                leading = {
-                    MorpheBannerProgressRing(progress = null) {
-                        MorpheBannerRingIcon(MorpheIcons.Update)
-                    }
-                },
-            )
+            title = stringResource(Res.string.update_banner_verifying, info.latestVersion)
+            subtitle = stringResource(Res.string.update_banner_verifying_subtitle)
+            tone = MorpheBannerTone.Info
+            leadingKind = UpdateBannerLeading.Indeterminate
         }
 
         is AppUpdateState.ReadyToRestart -> {
-            MorpheBanner(
-                title = stringResource(Res.string.update_banner_ready, info.latestVersion),
-                subtitle = stringResource(
-                    if (isPatching) Res.string.update_banner_ready_patching_subtitle
-                    else Res.string.update_banner_ready_subtitle
-                ),
-                tone = MorpheBannerTone.Success,
-                icon = MorpheIcons.Check,
-                modifier = modifier,
-            ) {
+            title = stringResource(Res.string.update_banner_ready, info.latestVersion)
+            subtitle = stringResource(
+                if (isPatching) Res.string.update_banner_ready_patching_subtitle
+                else Res.string.update_banner_ready_subtitle
+            )
+            tone = MorpheBannerTone.Success
+            leadingKind = UpdateBannerLeading.Ready
+            actions = {
                 MorpheBannerAction(
                     label = stringResource(Res.string.update_banner_restart_button),
                     icon = MorpheIcons.Refresh,
@@ -179,27 +176,18 @@ fun UpdateBanner(
         }
 
         is AppUpdateState.Applying -> {
-            MorpheBanner(
-                title = stringResource(Res.string.update_banner_applying, info.latestVersion),
-                subtitle = stringResource(Res.string.update_banner_applying_subtitle),
-                tone = MorpheBannerTone.Info,
-                modifier = modifier,
-                leading = {
-                    MorpheBannerProgressRing(progress = null) {
-                        MorpheBannerRingIcon(MorpheIcons.Update)
-                    }
-                },
-            )
+            title = stringResource(Res.string.update_banner_applying, info.latestVersion)
+            subtitle = stringResource(Res.string.update_banner_applying_subtitle)
+            tone = MorpheBannerTone.Info
+            leadingKind = UpdateBannerLeading.Indeterminate
         }
 
         is AppUpdateState.Failed -> {
-            MorpheBanner(
-                title = stringResource(Res.string.update_banner_failed),
-                subtitle = updateState.message,
-                tone = MorpheBannerTone.Error,
-                icon = MorpheIcons.Error,
-                modifier = modifier,
-            ) {
+            title = stringResource(Res.string.update_banner_failed)
+            subtitle = updateState.message
+            tone = MorpheBannerTone.Error
+            leadingKind = UpdateBannerLeading.Failed
+            actions = {
                 MorpheBannerAction(
                     label = stringResource(Res.string.retry),
                     icon = MorpheIcons.Refresh,
@@ -217,4 +205,43 @@ fun UpdateBanner(
             }
         }
     }
+
+    MorpheBanner(
+        title = title,
+        subtitle = subtitle,
+        subtitleKey = subtitleKey,
+        tone = tone,
+        badge = badge,
+        badgeKey = badgeKey,
+        modifier = modifier,
+        leading = {
+            Crossfade(
+                targetState = leadingKind,
+                animationSpec = tween(if (reducedMotion) 0 else Defaults.ANIMATION_DURATION),
+                label = "updateBannerLeading",
+            ) { shown ->
+                when (shown) {
+                    UpdateBannerLeading.Available -> MorpheBannerDisc(
+                        icon = MorpheIcons.NewReleases,
+                        tone = MorpheBannerTone.Info,
+                    )
+                    UpdateBannerLeading.Downloading -> MorpheBannerProgressRing(progress = downloadProgress) {
+                        MorpheBannerRingIcon(MorpheIcons.Download)
+                    }
+                    UpdateBannerLeading.Indeterminate -> MorpheBannerProgressRing(progress = null) {
+                        MorpheBannerRingIcon(MorpheIcons.Update)
+                    }
+                    UpdateBannerLeading.Ready -> MorpheBannerDisc(
+                        icon = MorpheIcons.Check,
+                        tone = MorpheBannerTone.Success,
+                    )
+                    UpdateBannerLeading.Failed -> MorpheBannerDisc(
+                        icon = MorpheIcons.Error,
+                        tone = MorpheBannerTone.Error,
+                    )
+                }
+            }
+        },
+        actions = actions,
+    )
 }

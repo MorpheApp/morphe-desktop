@@ -687,7 +687,6 @@ fun HomeScreenContent(
                             onDismissUpdateVersion = { viewModel.dismissUpdateForVersion() },
                             onDismissMultiSourceHint = { viewModel.dismissMultiSourceHint() },
                             onManageSources = { openPage(HomePage.SOURCES) },
-                            onDismissSourcesFailed = { viewModel.dismissSourcesFailedBanner() },
                             onShowChangelog = {
                                 isChangelogOpen = true
                                 openChangelogToken++
