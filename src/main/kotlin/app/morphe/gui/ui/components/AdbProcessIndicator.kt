@@ -31,16 +31,24 @@ import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 
 /**
- * Header pill and dropdown showing currently running user-facing ADB processes
- * with manual Stop / Stop all controls. Hidden when no tracked process is active.
+ * Header pill and dropdown showing currently running user-facing ADB operations
+ * (excluding short-lived background polling and probes) with manual Stop / Stop all controls.
+ * Hidden when no tracked operation is active.
  */
 @Composable
 fun AdbProcessIndicator(modifier: Modifier = Modifier) {
     val processes by AdbProcessTracker.activeProcesses.collectAsState()
     var showPopup by remember { mutableStateOf(false) }
+    var showStopAllConfirm by remember { mutableStateOf(false) }
+    var stoppingIds by remember { mutableStateOf(emptySet<Long>()) }
 
-    LaunchedEffect(processes.isEmpty()) {
-        if (processes.isEmpty()) showPopup = false
+    LaunchedEffect(processes) {
+        val activeIds = processes.map { it.id }.toSet()
+        stoppingIds = stoppingIds.intersect(activeIds)
+        if (processes.isEmpty()) {
+            showPopup = false
+            showStopAllConfirm = false
+        }
     }
 
     if (processes.isEmpty()) return
@@ -120,10 +128,11 @@ fun AdbProcessIndicator(modifier: Modifier = Modifier) {
             border = outlineStroke(MaterialTheme.colorScheme.outline.copy(alpha = 0.12f)),
         ) {
             processes.forEach { proc ->
+                val isStopping = proc.id in stoppingIds
                 val elapsedSec = ((nowMs - proc.startedAtMs).coerceAtLeast(0L)) / 1_000L
                 val elapsedLabel = formatElapsed(elapsedSec)
                 val subtitle = listOfNotNull(
-                    proc.deviceId?.takeIf { it.isNotBlank() },
+                    proc.deviceLabel?.takeIf { it.isNotBlank() },
                     elapsedLabel,
                 ).joinToString(" · ")
 
@@ -133,7 +142,7 @@ fun AdbProcessIndicator(modifier: Modifier = Modifier) {
                         .clip(MorpheTheme.shapes.small),
                     text = {
                         Row(
-                            modifier = Modifier.widthIn(min = 220.dp),
+                            modifier = Modifier.widthIn(min = 240.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
@@ -170,10 +179,16 @@ fun AdbProcessIndicator(modifier: Modifier = Modifier) {
                             Row(
                                 modifier = Modifier
                                     .clip(MorpheTheme.shapes.small)
-                                    .background(MaterialTheme.colorScheme.error.copy(alpha = 0.12f))
+                                    .background(
+                                        MaterialTheme.colorScheme.error.copy(
+                                            alpha = if (isStopping) 0.06f else 0.12f,
+                                        )
+                                    )
                                     .handCursor()
-                                    .clickable {
-                                        AdbProcessTracker.stop(proc.id)
+                                    .clickable(enabled = !isStopping) {
+                                        if (AdbProcessTracker.stop(proc.id)) {
+                                            stoppingIds = stoppingIds + proc.id
+                                        }
                                     }
                                     .padding(horizontal = 8.dp, vertical = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically,
@@ -193,7 +208,7 @@ fun AdbProcessIndicator(modifier: Modifier = Modifier) {
                                     )
                                 }
                                 Text(
-                                    text = "Stop",
+                                    text = if (isStopping) "Stopping…" else "Stop",
                                     style = MorpheTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
                                     color = MaterialTheme.colorScheme.error,
                                 )
@@ -236,12 +251,60 @@ fun AdbProcessIndicator(modifier: Modifier = Modifier) {
                         }
                     },
                     onClick = {
-                        AdbProcessTracker.stopAll()
                         showPopup = false
+                        showStopAllConfirm = true
                     },
                 )
             }
+
+            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+            Text(
+                text = "Stops the local ADB command only; device-side changes may not roll back.",
+                style = MorpheTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
+                modifier = Modifier
+                    .widthIn(max = 260.dp)
+                    .padding(horizontal = 12.dp, vertical = 4.dp),
+            )
         }
+    }
+
+    if (showStopAllConfirm) {
+        AlertDialog(
+            onDismissRequest = { showStopAllConfirm = false },
+            title = {
+                Text(
+                    text = "Stop all running ADB tasks?",
+                    style = MorpheTheme.typography.titleMedium,
+                )
+            },
+            text = {
+                Text(
+                    text = "Stopping local ADB commands may leave partially completed changes on the device.",
+                    style = MorpheTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        AdbProcessTracker.stopAll()
+                        stoppingIds = processes.map { it.id }.toSet()
+                        showStopAllConfirm = false
+                    },
+                ) {
+                    Text(
+                        text = "Stop all",
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showStopAllConfirm = false }) {
+                    Text(text = "Cancel")
+                }
+            },
+        )
     }
 }
 
