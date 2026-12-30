@@ -42,6 +42,7 @@ fun AdbErrorCode.toStringResource(): StringResource = when (this) {
     AdbErrorCode.INSTALL_USER_RESTRICTED -> Res.string.adb_error_user_restricted
     AdbErrorCode.INSTALL_VERIFICATION_FAILURE -> Res.string.adb_error_verification_failure
     AdbErrorCode.INSTALL_GENERIC,
+    AdbErrorCode.INSTALL_TIMEOUT,
     AdbErrorCode.ROOT_MOUNT_FAILED -> Res.string.adb_error_generic
     AdbErrorCode.NO_ROOT_PERMISSION -> Res.string.result_adb_root_not_detected
     AdbErrorCode.STOCK_APP_NOT_INSTALLED -> Res.string.result_adb_stock_app_not_installed

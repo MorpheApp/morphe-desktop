@@ -18,6 +18,7 @@ import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
 
@@ -40,7 +41,10 @@ class AdbManager {
         )
 
         private const val DEFAULT_PROCESS_TIMEOUT_MS = 15_000L
-        private const val TRANSFER_PROCESS_TIMEOUT_MS = 120_000L
+        private const val TRANSFER_PROCESS_TIMEOUT_MS = 10 * 60_000L
+
+        private fun formatTimeout(timeoutMs: Long): String =
+            if (timeoutMs % 60_000L == 0L) "${timeoutMs / 60_000L}m" else "${timeoutMs / 1000L}s"
 
         internal fun selectSpoofInstaller(installedPackages: Set<String>): String =
             SPOOF_STORE_CANDIDATES.firstOrNull { it !in installedPackages } ?: SPOOF_STORE_CANDIDATES.first()
@@ -135,9 +139,16 @@ class AdbManager {
         builder: ProcessBuilder,
         timeoutMs: Long = DEFAULT_PROCESS_TIMEOUT_MS,
         discardOutput: Boolean = false,
+        cancellable: Boolean = true,
         onLine: ((String) -> Unit)? = null,
-    ): ProcessResult = runInterruptible(Dispatchers.IO) {
-        runProcessBlocking(builder, timeoutMs, discardOutput, onLine)
+    ): ProcessResult = if (cancellable) {
+        runInterruptible(Dispatchers.IO) {
+            runProcessBlocking(builder, timeoutMs, discardOutput, onLine)
+        }
+    } else {
+        withContext(Dispatchers.IO + NonCancellable) {
+            runProcessBlocking(builder, timeoutMs, discardOutput, onLine)
+        }
     }
 
     /** True if Morphe spawned the active ADB daemon rather than attaching to an existing one. */
@@ -258,11 +269,16 @@ class AdbManager {
             val res = runProcess(ProcessBuilder(adb, "start-server"), discardOutput = true)
             val exitCode = res.exitCode
             if (res.timedOut || exitCode != 0) {
+                val reason = if (res.timedOut) {
+                    "timed out after ${formatTimeout(DEFAULT_PROCESS_TIMEOUT_MS)}"
+                } else {
+                    "exit code $exitCode"
+                }
                 return@withContext Result.failure(
                     AdbException(
-                        "Failed to start ADB server (exit code $exitCode)",
+                        "Failed to start ADB server ($reason)",
                         AdbErrorCode.START_SERVER_FAILED,
-                        listOf("exit code $exitCode"),
+                        listOf(reason),
                     )
                 )
             }
@@ -304,12 +320,17 @@ class AdbManager {
             val output = res.text
             val exitCode = res.exitCode
             if (res.timedOut || exitCode != 0) {
-                Logger.warn("adb kill-server exited with code $exitCode: $output")
+                val reason = if (res.timedOut) {
+                    "timed out after ${formatTimeout(DEFAULT_PROCESS_TIMEOUT_MS)}"
+                } else {
+                    "exit code $exitCode"
+                }
+                Logger.warn("adb kill-server failed ($reason): $output")
                 return@withContext Result.failure(
                     AdbException(
-                        "Failed to kill ADB server (exit code $exitCode)",
+                        "Failed to kill ADB server ($reason)",
                         AdbErrorCode.KILL_SERVER_FAILED,
-                        listOf("exit code $exitCode"),
+                        listOf(reason),
                     )
                 )
             }
@@ -343,11 +364,19 @@ class AdbManager {
             val exitCode = res.exitCode
 
             if (res.timedOut || exitCode != 0) {
+                val reason = if (res.timedOut) {
+                    buildString {
+                        append("timed out after ${formatTimeout(DEFAULT_PROCESS_TIMEOUT_MS)}")
+                        if (output.isNotBlank()) append(": ${output.trim()}")
+                    }
+                } else {
+                    output
+                }
                 return@withContext Result.failure(
                     AdbException(
-                        "Failed to get connected devices: $output",
+                        "Failed to get connected devices: $reason",
                         AdbErrorCode.GET_DEVICES_FAILED,
-                        listOf(output),
+                        listOf(reason),
                     )
                 )
             }
@@ -486,6 +515,7 @@ class AdbManager {
                 val res = runProcess(
                     ProcessBuilder(command).redirectErrorStream(true),
                     timeoutMs = TRANSFER_PROCESS_TIMEOUT_MS,
+                    cancellable = false,
                 ) { line ->
                     onProgress(line)
                     Logger.debug("ADB: $line")
@@ -499,11 +529,11 @@ class AdbManager {
                     Result.success(Unit)
                 } else if (res.timedOut) {
                     val detail = buildString {
-                        append("APK install timed out after ${TRANSFER_PROCESS_TIMEOUT_MS / 1000}s")
+                        append("APK install timed out after ${formatTimeout(TRANSFER_PROCESS_TIMEOUT_MS)}")
                         if (outputStr.isNotBlank()) append(": ${outputStr.trim()}")
                     }
                     Logger.error(detail)
-                    Result.failure(AdbException(detail, AdbErrorCode.INSTALL_GENERIC, listOf(detail)))
+                    Result.failure(AdbException(detail, AdbErrorCode.INSTALL_TIMEOUT, listOf(detail)))
                 } else {
                     (val technicalMessage, val errorCode, val formatArgs) = parseInstallError(outputStr)
                     Result.failure(AdbException(technicalMessage, errorCode, formatArgs))
@@ -673,13 +703,14 @@ class AdbManager {
                 ProcessBuilder(adb, "-s", targetDevice.id, "push", apkFile.absolutePath, remoteTmp)
                     .redirectErrorStream(true),
                 timeoutMs = TRANSFER_PROCESS_TIMEOUT_MS,
+                cancellable = false,
             )
             val pushOutput = pushRes.text.trim()
             val pushExit = pushRes.exitCode
             if (pushRes.timedOut || pushExit != 0) {
                 val detail = if (pushRes.timedOut) {
                     buildString {
-                        append("timed out after ${TRANSFER_PROCESS_TIMEOUT_MS / 1000}s")
+                        append("timed out after ${formatTimeout(TRANSFER_PROCESS_TIMEOUT_MS)}")
                         if (pushOutput.isNotBlank()) append(": $pushOutput")
                     }
                 } else {
@@ -716,7 +747,19 @@ class AdbManager {
                 am start -S "$$packageName"
             """.trimIndent().replace("\n", " ")
 
-            val installResult = executeSuCommand(adb, targetDevice.id, installCommands)
+            val installResult = withContext(NonCancellable) {
+                val result = executeSuCommand(
+                    adb,
+                    targetDevice.id,
+                    installCommands,
+                    timeoutMs = TRANSFER_PROCESS_TIMEOUT_MS,
+                    cancellable = false,
+                )
+                if (result.isSuccess) {
+                    deployBootScript(adb, targetDevice.id, bootScript, mountScriptContent)
+                }
+                result
+            }
             if (installResult.isFailure) {
                 val err = installResult.exceptionOrNull()?.message ?: "Mount execution failed"
                 Logger.error("Root mount failed on ${targetDevice.id}: $err")
@@ -728,8 +771,6 @@ class AdbManager {
                     )
                 )
             }
-
-            deployBootScript(adb, targetDevice.id, bootScript, mountScriptContent)
 
             Logger.info("Mounted $packageName on ${targetDevice.id}")
             Result.success(Unit)
@@ -790,7 +831,13 @@ class AdbManager {
                 $${recompileShell(packageName)}
             """.trimIndent().replace("\n", " ")
 
-            val result = executeSuCommand(adb, targetDevice.id, unmountCmds)
+            val result = executeSuCommand(
+                adb,
+                targetDevice.id,
+                unmountCmds,
+                timeoutMs = TRANSFER_PROCESS_TIMEOUT_MS,
+                cancellable = false,
+            )
             if (result.isFailure) {
                 val err = result.exceptionOrNull()?.message ?: "Unmount failed"
                 Logger.error("Failed to unmount $packageName: $err")
@@ -943,12 +990,14 @@ class AdbManager {
                 ProcessBuilder(adb, "-s", deviceId, "push", tempFile.absolutePath, remoteTmp)
                     .redirectErrorStream(true),
                 timeoutMs = TRANSFER_PROCESS_TIMEOUT_MS,
+                cancellable = false,
             )
             if (!pushRes.timedOut && pushRes.exitCode == 0) {
                 executeSuCommand(
                     adb,
                     deviceId,
                     "mkdir -p /data/adb/service.d && mv \"$remoteTmp\" \"$remoteScriptPath\" && chmod 755 \"$remoteScriptPath\"",
+                    cancellable = false,
                 )
             }
         } catch (e: CancellationException) {
@@ -968,10 +1017,16 @@ class AdbManager {
         adb: String,
         deviceId: String,
         command: String,
+        timeoutMs: Long = DEFAULT_PROCESS_TIMEOUT_MS,
+        cancellable: Boolean = true,
     ): Result<String> = withContext(Dispatchers.IO) {
         for (suBinary in listOf("su -mm -c", "su -c")) {
             try {
-                val res = runProcess(ProcessBuilder(adb, "-s", deviceId, "shell", "$suBinary '$command'").redirectErrorStream(true))
+                val res = runProcess(
+                    ProcessBuilder(adb, "-s", deviceId, "shell", "$suBinary '$command'").redirectErrorStream(true),
+                    timeoutMs = timeoutMs,
+                    cancellable = cancellable,
+                )
                 val output = res.text.trim()
                 val exitCode = res.exitCode
                 if (!res.timedOut && exitCode == 0) {
@@ -980,7 +1035,15 @@ class AdbManager {
                 if (suBinary.contains("-mm") && (output.contains("invalid", ignoreCase = true) || output.contains("unknown", ignoreCase = true))) {
                     continue
                 }
-                return@withContext Result.failure(Exception(output.ifBlank { if (res.timedOut) "command timed out" else "exit code $exitCode" }))
+                val reason = if (res.timedOut) {
+                    buildString {
+                        append("command timed out after ${formatTimeout(timeoutMs)}")
+                        if (output.isNotBlank()) append(": $output")
+                    }
+                } else {
+                    output.ifBlank { "exit code $exitCode" }
+                }
+                return@withContext Result.failure(Exception(reason))
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Throwable) {
@@ -1008,6 +1071,7 @@ class AdbManager {
             val res = runProcess(
                 ProcessBuilder(adb, "-s", targetDeviceId, "uninstall", packageName).redirectErrorStream(true),
                 timeoutMs = TRANSFER_PROCESS_TIMEOUT_MS,
+                cancellable = false,
             )
             val output = res.text.trim()
             val exitCode = res.exitCode
@@ -1016,7 +1080,7 @@ class AdbManager {
             when {
                 res.timedOut -> {
                     val detail = buildString {
-                        append("timed out after ${TRANSFER_PROCESS_TIMEOUT_MS / 1000}s")
+                        append("timed out after ${formatTimeout(TRANSFER_PROCESS_TIMEOUT_MS)}")
                         if (output.isNotBlank()) append(": $output")
                     }
                     Logger.error("Uninstall failed: $detail")
@@ -1074,11 +1138,19 @@ class AdbManager {
             val mainRes = runProcess(ProcessBuilder(adb, "-s", deviceId, "logcat", "-c").redirectErrorStream(true))
             val mainOutput = mainRes.text
             if (mainRes.timedOut || mainRes.exitCode != 0) {
+                val reason = if (mainRes.timedOut) {
+                    buildString {
+                        append("timed out after ${formatTimeout(DEFAULT_PROCESS_TIMEOUT_MS)}")
+                        if (mainOutput.isNotBlank()) append(": ${mainOutput.trim()}")
+                    }
+                } else {
+                    mainOutput
+                }
                 return@withContext Result.failure(
                     AdbException(
-                        "Failed to clear logcat: $mainOutput",
+                        "Failed to clear logcat: $reason",
                         AdbErrorCode.CLEAR_LOGS_FAILED,
-                        listOf(mainOutput),
+                        listOf(reason),
                     )
                 )
             }
@@ -1123,11 +1195,16 @@ class AdbManager {
             }
             val exitCode = res.exitCode
             if (res.timedOut || exitCode != 0) {
+                val reason = if (res.timedOut) {
+                    "timed out after ${formatTimeout(TRANSFER_PROCESS_TIMEOUT_MS)}"
+                } else {
+                    "exit code $exitCode"
+                }
                 return@withContext Result.failure(
                     AdbException(
-                        "Failed to capture logcat (exit code $exitCode)",
+                        "Failed to capture logcat ($reason)",
                         AdbErrorCode.CAPTURE_LOGS_FAILED,
-                        listOf("exit code $exitCode"),
+                        listOf(reason),
                     )
                 )
             }
@@ -1232,7 +1309,15 @@ class AdbManager {
                     output.contains("Error", ignoreCase = true) ||
                     output.contains("Failure", ignoreCase = true)
                 ) {
-                    val detail = "pm ${argv.getOrNull(1) ?: ""} - ${output.ifBlank { "exit $exitCode" }}"
+                    val reason = if (res.timedOut) {
+                        buildString {
+                            append("timed out after ${formatTimeout(DEFAULT_PROCESS_TIMEOUT_MS)}")
+                            if (output.isNotBlank()) append(": $output")
+                        }
+                    } else {
+                        output.ifBlank { "exit $exitCode" }
+                    }
+                    val detail = "pm ${argv.getOrNull(1) ?: ""} - $reason"
                     return@withContext Result.failure(
                         AdbException(
                             "ADB shell command failed: $detail",
@@ -1272,11 +1357,17 @@ class AdbManager {
             )
             val out = res.text
             if (res.timedOut || res.exitCode != 0) {
+                val reason = if (res.timedOut) {
+                    "timed out after ${formatTimeout(DEFAULT_PROCESS_TIMEOUT_MS)}"
+                } else {
+                    "exit code ${res.exitCode}"
+                }
+                val detail = if (out.isNotBlank()) "$reason: ${out.trim().take(300)}" else reason
                 return@withContext Result.failure(
                     AdbException(
-                        "Failed to list packages: exit code ${res.exitCode}: ${out.trim().take(300)}",
+                        "Failed to list packages: $detail",
                         AdbErrorCode.PM_LIST_PACKAGES_FAILED,
-                        listOf("exit code ${res.exitCode}"),
+                        listOf(reason),
                     )
                 )
             }
@@ -1574,6 +1665,7 @@ enum class AdbErrorCode {
     INSTALL_USER_RESTRICTED,
     INSTALL_VERIFICATION_FAILURE,
     INSTALL_GENERIC,
+    INSTALL_TIMEOUT,
     ROOT_MOUNT_FAILED,
     NO_ROOT_PERMISSION,
     STOCK_APP_NOT_INSTALLED,
