@@ -67,6 +67,8 @@ class AdbManager {
      * Runs [builder] with a bounded [timeoutMs], closing stdin immediately, draining stdout on a
      * daemon thread so pipe buffers cannot stall, isolating [onLine] callback errors, and
      * destroying the subprocess on timeout or thread interruption.
+     *
+     * Note: [onLine] runs on the dedicated reader thread and must be thread-safe.
      */
     internal fun runProcessBlocking(
         builder: ProcessBuilder,
@@ -163,12 +165,12 @@ class AdbManager {
                 } catch (_: InterruptedException) {
                     Thread.currentThread().interrupt()
                 }
-                drainReader(READER_TIMEOUT_JOIN_MS)
+                val outputComplete = drainReader(READER_TIMEOUT_JOIN_MS)
                 ProcessResult(
                     exitCode = -1,
                     bytes = snapshotOutput(),
                     timedOut = true,
-                    outputComplete = false,
+                    outputComplete = outputComplete,
                 )
             } else {
                 val complete = drainReader(READER_DRAIN_TIMEOUT_MS)
@@ -1075,7 +1077,7 @@ class AdbManager {
             Result.success(Unit)
         } catch (e: CancellationException) {
             throw e
-        } catch (e: Throwable) {
+        } catch (e: Exception) {
             val msg = "Failed to deploy boot mount script on $deviceId: ${e.message ?: e}"
             Logger.error(msg, e)
             Result.failure(Exception(msg, e))

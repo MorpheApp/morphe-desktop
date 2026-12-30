@@ -77,7 +77,6 @@ class AdbManagerProcessTest {
             timeoutMs = 1_500L,
         )
         assertTrue(res.timedOut)
-        assertFalse(res.outputComplete)
         assertEquals(-1, res.exitCode)
         assertTrue(res.text.contains("before-sleep"), "Expected partial output to be preserved, got: ${res.text}")
         assertFalse(res.text.contains("after-sleep"))
@@ -123,8 +122,13 @@ class AdbManagerProcessTest {
     }
 
     @Test
-    fun `cancellable runProcess propagates CancellationException`() = runBlocking {
-        val script = if (isWindows) "Start-Sleep -Seconds 30" else "sleep 30"
+    fun `cancellable runProcess propagates CancellationException and terminates subprocess`() = runBlocking {
+        val script = if (isWindows) {
+            "Write-Output \"PID:\$PID\"; Start-Sleep -Seconds 30"
+        } else {
+            "echo \"PID:\$\$\"; sleep 30"
+        }
+        val pidRef = java.util.concurrent.atomic.AtomicLong(-1L)
         var caughtCancellation = false
         val job = launch {
             try {
@@ -132,15 +136,32 @@ class AdbManagerProcessTest {
                     shellCommand(script).redirectErrorStream(true),
                     timeoutMs = 30_000L,
                     cancellable = true,
-                )
+                ) { line ->
+                    val parsed = line.trim().removePrefix("PID:").toLongOrNull()
+                    if (parsed != null) pidRef.set(parsed)
+                }
             } catch (_: CancellationException) {
                 caughtCancellation = true
             }
         }
-        delay(500L)
+        val deadline = System.currentTimeMillis() + 5_000L
+        while (pidRef.get() == -1L && System.currentTimeMillis() < deadline) {
+            delay(50L)
+        }
+        val pid = pidRef.get()
+        assertTrue(pid > 0L, "Expected subprocess to report its PID before cancellation")
+
         job.cancel()
         job.join()
         assertTrue(caughtCancellation)
+
+        val exitDeadline = System.currentTimeMillis() + 3_000L
+        var alive = ProcessHandle.of(pid).map { it.isAlive }.orElse(false) == true
+        while (alive && System.currentTimeMillis() < exitDeadline) {
+            delay(50L)
+            alive = ProcessHandle.of(pid).map { it.isAlive }.orElse(false) == true
+        }
+        assertFalse(alive, "Expected subprocess PID $pid to be terminated after cancellation")
     }
 
     @Test
