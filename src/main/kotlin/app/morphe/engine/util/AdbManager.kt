@@ -15,6 +15,7 @@ import java.net.Socket
 import java.nio.file.Files
 import java.util.Collections
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.concurrent.thread
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -42,6 +43,9 @@ class AdbManager {
 
         private const val DEFAULT_PROCESS_TIMEOUT_MS = 15_000L
         private const val TRANSFER_PROCESS_TIMEOUT_MS = 10 * 60_000L
+        private const val READER_DRAIN_TIMEOUT_MS = 5_000L
+        private const val READER_TIMEOUT_JOIN_MS = 1_000L
+        private const val READER_FORCE_JOIN_MS = 500L
 
         private fun formatTimeout(timeoutMs: Long): String =
             if (timeoutMs % 60_000L == 0L) "${timeoutMs / 60_000L}m" else "${timeoutMs / 1000L}s"
@@ -50,19 +54,21 @@ class AdbManager {
             SPOOF_STORE_CANDIDATES.firstOrNull { it !in installedPackages } ?: SPOOF_STORE_CANDIDATES.first()
     }
 
-    private class ProcessResult(
+    internal class ProcessResult(
         val exitCode: Int,
         val bytes: ByteArray,
         val timedOut: Boolean,
+        val outputComplete: Boolean = true,
     ) {
         val text: String get() = bytes.decodeToString()
     }
 
     /**
-     * Runs [builder] with a bounded [timeoutMs], draining stdout on a daemon thread so pipe buffers
-     * cannot stall and destroying the subprocess on timeout or thread interruption.
+     * Runs [builder] with a bounded [timeoutMs], closing stdin immediately, draining stdout on a
+     * daemon thread so pipe buffers cannot stall, isolating [onLine] callback errors, and
+     * destroying the subprocess on timeout or thread interruption.
      */
-    private fun runProcessBlocking(
+    internal fun runProcessBlocking(
         builder: ProcessBuilder,
         timeoutMs: Long = DEFAULT_PROCESS_TIMEOUT_MS,
         discardOutput: Boolean = false,
@@ -73,8 +79,14 @@ class AdbManager {
             builder.redirectError(ProcessBuilder.Redirect.DISCARD)
         }
         val process = builder.start()
+        try {
+            process.outputStream.close()
+        } catch (_: Exception) {}
+
         val collectedLines = if (!discardOutput && onLine != null) StringBuffer() else null
         val collectedBytes = if (!discardOutput && onLine == null) ByteArrayOutputStream() else null
+        val streamReadFailed = AtomicBoolean(false)
+        val closingForShutdown = AtomicBoolean(false)
 
         fun snapshotOutput(): ByteArray = when {
             collectedLines != null -> collectedLines.toString().toByteArray()
@@ -88,9 +100,15 @@ class AdbManager {
             thread(start = true, isDaemon = true, name = "adb-process-reader") {
                 try {
                     if (onLine != null && collectedLines != null) {
-                        process.inputStream.bufferedReader().forEachLine { line ->
-                            collectedLines.append(line).append(System.lineSeparator())
-                            onLine(line)
+                        process.inputStream.bufferedReader().useLines { lines ->
+                            lines.forEach { line ->
+                                collectedLines.append(line).append(System.lineSeparator())
+                                try {
+                                    onLine(line)
+                                } catch (e: Exception) {
+                                    Logger.warn("ADB progress callback failed: ${e.message}")
+                                }
+                            }
                         }
                     } else if (collectedBytes != null) {
                         val buffer = ByteArray(8192)
@@ -104,38 +122,80 @@ class AdbManager {
                             }
                         }
                     }
-                } catch (_: Exception) {}
+                } catch (e: Exception) {
+                    if (!closingForShutdown.get()) {
+                        streamReadFailed.set(true)
+                        Logger.warn("ADB subprocess output reader failed: ${e.message}")
+                    }
+                }
             }
+        }
+
+        fun drainReader(joinMs: Long): Boolean {
+            val thread = readerThread ?: return true
+            thread.join(joinMs)
+            if (thread.isAlive) {
+                closingForShutdown.set(true)
+                try {
+                    process.inputStream.close()
+                } catch (_: Exception) {}
+                thread.join(READER_FORCE_JOIN_MS)
+            }
+            val complete = !thread.isAlive && !streamReadFailed.get()
+            if (!complete) {
+                Logger.warn(
+                    "ADB subprocess output may be incomplete " +
+                        "(readerAlive=${thread.isAlive}, streamReadFailed=${streamReadFailed.get()}): " +
+                        builder.command().joinToString(" ")
+                )
+            }
+            return complete
         }
 
         return try {
             val finished = process.waitFor(timeoutMs, TimeUnit.MILLISECONDS)
             if (!finished) {
                 Logger.warn("ADB subprocess timed out after ${timeoutMs}ms: ${builder.command().joinToString(" ")}")
+                closingForShutdown.set(true)
                 process.destroyForcibly()
                 try {
                     process.waitFor(1, TimeUnit.SECONDS)
                 } catch (_: InterruptedException) {
                     Thread.currentThread().interrupt()
                 }
-                readerThread?.join(1_000)
-                ProcessResult(exitCode = -1, bytes = snapshotOutput(), timedOut = true)
+                drainReader(READER_TIMEOUT_JOIN_MS)
+                ProcessResult(
+                    exitCode = -1,
+                    bytes = snapshotOutput(),
+                    timedOut = true,
+                    outputComplete = false,
+                )
             } else {
-                readerThread?.join(1_000)
-                ProcessResult(exitCode = process.exitValue(), bytes = snapshotOutput(), timedOut = false)
+                val complete = drainReader(READER_DRAIN_TIMEOUT_MS)
+                ProcessResult(
+                    exitCode = process.exitValue(),
+                    bytes = snapshotOutput(),
+                    timedOut = false,
+                    outputComplete = complete,
+                )
             }
         } catch (e: InterruptedException) {
+            closingForShutdown.set(true)
             process.destroyForcibly()
             Thread.currentThread().interrupt()
             throw e
         } finally {
+            closingForShutdown.set(true)
             if (process.isAlive) {
                 process.destroyForcibly()
             }
+            try {
+                process.inputStream.close()
+            } catch (_: Exception) {}
         }
     }
 
-    private suspend fun runProcess(
+    internal suspend fun runProcess(
         builder: ProcessBuilder,
         timeoutMs: Long = DEFAULT_PROCESS_TIMEOUT_MS,
         discardOutput: Boolean = false,
@@ -755,10 +815,11 @@ class AdbManager {
                     timeoutMs = TRANSFER_PROCESS_TIMEOUT_MS,
                     cancellable = false,
                 )
-                if (result.isSuccess) {
-                    deployBootScript(adb, targetDevice.id, bootScript, mountScriptContent)
+                if (result.isFailure) {
+                    result
+                } else {
+                    deployBootScript(adb, targetDevice.id, bootScript, mountScriptContent).map { result.getOrDefault("") }
                 }
-                result
             }
             if (installResult.isFailure) {
                 val err = installResult.exceptionOrNull()?.message ?: "Mount execution failed"
@@ -976,38 +1037,79 @@ class AdbManager {
             "am force-stop \"$packageName\"",
         ).joinToString("\n")
 
+    internal suspend fun deployBootScriptWith(
+        deviceId: String,
+        remoteScriptPath: String,
+        content: String,
+        runPush: suspend (localPath: String, remoteTmp: String) -> ProcessResult,
+        runSu: suspend (command: String) -> Result<String>,
+    ): Result<Unit> = withContext(Dispatchers.IO) {
+        val tempFile = File.createTempFile("morphe_mount_script_", ".sh")
+        try {
+            tempFile.writeText(content)
+            val remoteTmp = "/data/local/tmp/morphe_boot_${System.currentTimeMillis()}.sh"
+            val pushRes = runPush(tempFile.absolutePath, remoteTmp)
+            if (pushRes.timedOut || pushRes.exitCode != 0) {
+                val pushOutput = pushRes.text.trim()
+                val reason = if (pushRes.timedOut) {
+                    buildString {
+                        append("timed out after ${formatTimeout(TRANSFER_PROCESS_TIMEOUT_MS)}")
+                        if (pushOutput.isNotBlank()) append(": $pushOutput")
+                    }
+                } else {
+                    pushOutput.ifBlank { "exit code ${pushRes.exitCode}" }
+                }
+                val msg = "Failed to push boot mount script on $deviceId: $reason"
+                Logger.error(msg)
+                return@withContext Result.failure(Exception(msg))
+            }
+            val suResult = runSu(
+                "mkdir -p /data/adb/service.d && mv \"$remoteTmp\" \"$remoteScriptPath\" && chmod 755 \"$remoteScriptPath\""
+            )
+            if (suResult.isFailure) {
+                val err = suResult.exceptionOrNull()?.message ?: "root command failed"
+                val msg = "Failed to install boot mount script on $deviceId: $err"
+                Logger.error(msg)
+                return@withContext Result.failure(Exception(msg, suResult.exceptionOrNull()))
+            }
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            val msg = "Failed to deploy boot mount script on $deviceId: ${e.message ?: e}"
+            Logger.error(msg, e)
+            Result.failure(Exception(msg, e))
+        } finally {
+            tempFile.delete()
+        }
+    }
+
     private suspend fun deployBootScript(
         adb: String,
         deviceId: String,
         remoteScriptPath: String,
         content: String,
-    ) = withContext(Dispatchers.IO) {
-        val tempFile = File.createTempFile("morphe_mount_script_", ".sh")
-        try {
-            tempFile.writeText(content)
-            val remoteTmp = "/data/local/tmp/morphe_boot_${System.currentTimeMillis()}.sh"
-            val pushRes = runProcess(
-                ProcessBuilder(adb, "-s", deviceId, "push", tempFile.absolutePath, remoteTmp)
+    ): Result<Unit> = deployBootScriptWith(
+        deviceId = deviceId,
+        remoteScriptPath = remoteScriptPath,
+        content = content,
+        runPush = { localPath, remoteTmp ->
+            runProcess(
+                ProcessBuilder(adb, "-s", deviceId, "push", localPath, remoteTmp)
                     .redirectErrorStream(true),
                 timeoutMs = TRANSFER_PROCESS_TIMEOUT_MS,
                 cancellable = false,
             )
-            if (!pushRes.timedOut && pushRes.exitCode == 0) {
-                executeSuCommand(
-                    adb,
-                    deviceId,
-                    "mkdir -p /data/adb/service.d && mv \"$remoteTmp\" \"$remoteScriptPath\" && chmod 755 \"$remoteScriptPath\"",
-                    cancellable = false,
-                )
-            }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Throwable) {
-            Logger.warn("Failed to deploy boot mount script on $deviceId: ${e.message}")
-        } finally {
-            tempFile.delete()
-        }
-    }
+        },
+        runSu = { command ->
+            executeSuCommand(
+                adb,
+                deviceId,
+                command,
+                cancellable = false,
+            )
+        },
+    )
 
     /**
      * Runs [command] as root. It goes inside the single quotes of `su -c`, so it quotes with double quotes
