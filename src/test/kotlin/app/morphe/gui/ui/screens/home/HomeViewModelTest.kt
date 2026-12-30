@@ -41,15 +41,21 @@ import io.ktor.http.HttpStatusCode
 import java.io.File
 import java.nio.file.Files
 import java.util.UUID
+import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 
@@ -59,17 +65,25 @@ class HomeViewModelTest {
     private val scratch: File = Files.createTempDirectory("home-view-model-test").toFile()
     private val source =
         PatchSource(UUID.randomUUID().toString(), "Test Patches", PatchSourceType.GITHUB, url = "https://github.com/Owner/Test")
+    private val failing =
+        PatchSource(UUID.randomUUID().toString(), "Failing Patches", PatchSourceType.LOCAL, filePath = File(scratch, "missing.mpp").path)
+
+    // Requests other than changelogs stall, or fail at once while this is set.
+    @Volatile
+    private var networkDown = false
 
     // Holds each intercepted CHANGELOG.md request until the test completes it (which then fails with 403).
     private val changelogRequests = Channel<CompletableDeferred<Unit>>(Channel.UNLIMITED)
     private val httpClient = HttpClient().apply {
         plugin(HttpSend).intercept { request ->
             val url = request.url.buildString()
+            if (networkDown) throw HttpService.HttpException(HttpStatusCode.Forbidden, url)
             if (!url.endsWith("CHANGELOG.md")) awaitCancellation()
             CompletableDeferred<Unit>().also { changelogRequests.send(it) }.await()
             throw HttpService.HttpException(HttpStatusCode.Forbidden, url)
         }
     }
+    private val snapshotFile get() = File(MorpheData.patchesDir, ".snapshots/${source.id}.json")
     private val viewModel = runBlocking { createViewModel() }
 
     @AfterTest
@@ -77,7 +91,7 @@ class HomeViewModelTest {
         viewModel.viewModelScope.cancel()
         httpClient.close()
         scratch.deleteRecursively()
-        File(MorpheData.patchesDir, ".snapshots/${source.id}.json").delete()
+        snapshotFile.delete()
     }
 
     @Test
@@ -115,6 +129,31 @@ class HomeViewModelTest {
         // Requests are serialized, so the second one only arrives once the first is cancelled.
         awaitChangelogRequest().complete(Unit)
         awaitState { it.patchedStates[PATCHED] == PatchedAppState.PATCHED_WITH_UPDATES }
+        Unit
+    }
+
+    @Test
+    fun `a failed source keeps its error while another one is refreshed`() = runBlocking {
+        networkDown = true
+        viewModel.retryLoadPatches()
+        awaitState { it.patchLoadError != null }
+        // Wait for the failed load's background cleanup to delete the snapshot before rewriting it.
+        withTimeout(TIMEOUT) { while (snapshotFile.exists()) delay(10.milliseconds) }
+        saveSnapshot()
+        networkDown = false
+
+        // Use Unconfined so StateFlow doesn't conflate brief intermediate states during refresh.
+        val states = CopyOnWriteArrayList<HomeUiState>()
+        val recording = launch(Dispatchers.Unconfined) { viewModel.uiState.collect { states += it } }
+        viewModel.refreshSource(source.id)
+
+        val refreshing = awaitState { (val isLoadingPatches, val patchLoadError) -> !isLoadingPatches && patchLoadError == null }
+        recording.cancel()
+        assertEquals(setOf(source.id), refreshing.reloadingSourceIds)
+        assertEquals(setOf(setOf(source.id)), states.filter { it.isUpdatingSources }.map { it.reloadingSourceIds }.toSet())
+        val shown = viewModel.getResolvedSourcesSnapshot()?.resolved.orEmpty().associateBy { it.source.id }
+        assertEquals(setOf(source.id, failing.id), shown.keys)
+        assertNotNull(shown[failing.id]?.error)
         Unit
     }
 
@@ -159,7 +198,7 @@ class HomeViewModelTest {
     private suspend fun createViewModel(): HomeViewModel {
         saveSnapshot()
         val config = InMemoryConfigRepository().apply {
-            saveConfig(AppConfig(patchSource = listOf(source), activePatchSourceId = source.id, updateChannelPreference = "OFF"))
+            saveConfig(AppConfig(patchSource = listOf(source, failing), activePatchSourceId = source.id, updateChannelPreference = "OFF"))
         }
         val engineConfig = EngineConfigRepository(File(scratch, "engine-config.json"))
         val patchedApps = PatchedAppStore(File(scratch, PatchedAppStore.FILE_NAME)).apply { upsert(patchedRecord()) }

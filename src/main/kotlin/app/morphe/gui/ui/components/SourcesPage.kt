@@ -222,7 +222,7 @@ fun SourcesPage(
                                     }
                                 },
                                 onFollowLatest = { onFollowLatest(source) },
-                                onRetry = onRefresh,
+                                onRetry = { onRefreshSource(id) },
                                 onRefresh = { onRefreshSource(id) },
                                 onReviewSigner = { trustingSourceId = id },
                                 onShowInFolder = {

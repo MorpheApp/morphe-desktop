@@ -68,6 +68,7 @@ import app.morphe.gui.util.getUserMessage
 import app.morphe.gui.util.humanizePatchLoadError
 import app.morphe.gui.util.logIfFailed
 import app.morphe.gui.util.patchSourceHeaders
+import app.morphe.gui.util.withFailuresOf
 import app.morphe.morphe_desktop.generated.resources.*
 import app.morphe.patcher.patch.FormFactor
 import java.io.File
@@ -553,7 +554,8 @@ class HomeViewModel(
         loadJob?.cancel()
         sourceUpdateDismissJob?.cancel()
         loadJob = viewModelScope.launch {
-            _uiState.update { it.copy(isLoadingPatches = true, patchLoadError = null) }
+            // Replaces the last load's sources, or their cards would show as reloading until the new ones are known.
+            _uiState.update { it.copy(isLoadingPatches = true, reloadingSourceIds = forceSourceIds, patchLoadError = null) }
 
             try {
                 val enabled = patchSourceManager.getEnabledRepositories()
@@ -597,11 +599,17 @@ class HomeViewModel(
                     .takeIf { it.unionPatches.isNotEmpty() }
                     ?.let {
                         val refreshed = if (forceRefresh) resolveKeys.keys else forceSourceIds
+                        // Failed sources have no snapshot; preserve their prior errors unless refreshed or reconfigured.
+                        val unchanged = enabled.filter { [source, _] ->
+                            source.id !in refreshed && source.id !in it.patchesBySource &&
+                                lastResolveKeys[source.id] == resolveKeys[source.id]
+                        }
+                        val shown = it.withFailuresOf(cachedSourcesResult, unchanged)
                         showSnapshot(
-                            it,
+                            shown,
                             reloadingIds = buildSet {
                                 addAll(resolveKeys.keys)
-                                removeAll(it.patchesBySource.keys)
+                                removeAll(shown.resolved.map { (val source) -> source.id }.toSet())
                                 addAll(refreshed)
                             },
                         )

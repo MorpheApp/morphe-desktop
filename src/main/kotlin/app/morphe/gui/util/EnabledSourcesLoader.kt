@@ -336,6 +336,27 @@ fun EnabledSourcesLoader.Result?.sourceErrorMap(): Map<String, String> {
     }
 }
 
+/**
+ * Carries over prior failures from [previous] for [sources] during a reload, skipping any whose
+ * signing key changed (since trusting a new key may resolve the error).
+ */
+fun EnabledSourcesLoader.Result.withFailuresOf(
+    previous: EnabledSourcesLoader.Result?,
+    sources: List<Pair<PatchSource, PatchRepository?>>,
+): EnabledSourcesLoader.Result {
+    previous ?: return this
+    val signingKeys = sources.associate { [source, repo] -> source.id to repo?.signingKey }
+    val loadFailures = previous.loaded.perSource.filterNot { it.isSuccess }.associateBy { it.sourceId }
+    val failed = previous.resolved.filter { (val source, val error, val signingKey) ->
+        val id = source.id
+        id in signingKeys && signingKeys[id] == signingKey && (error != null || id in loadFailures)
+    }
+    return copy(
+        resolved = resolved + failed,
+        loaded = loaded.copy(perSource = loaded.perSource + failed.mapNotNull { loadFailures[it.source.id] }),
+    )
+}
+
 /** Logs patch source resolution failure. */
 fun EnabledSourcesLoader.Result.logIfFailed(prefix: String = "") {
     if (anyLoaded) return
