@@ -1,3 +1,16 @@
+# [2.10.0-dev.5](https://github.com/MorpheApp/morphe-desktop/compare/v2.10.0-dev.4...v2.10.0-dev.5) (2026-12-31)
+
+
+### Bug Fixes
+
+* Prevent ADB commands from hanging forever ([#514](https://github.com/MorpheApp/morphe-desktop/issues/514)) ([655d324](https://github.com/MorpheApp/morphe-desktop/commit/655d3242569fd6fd657635f2b2e44dc2a8801b79))
+
+
+### Features
+
+* Add notifications for batch patching, batch installs, and mounts ([27ad973](https://github.com/MorpheApp/morphe-desktop/commit/27ad973d19a278174e85b2f639d1e453b72f2c3f))
+* Remember window size and maximized state between launches ([3dc936e](https://github.com/MorpheApp/morphe-desktop/commit/3dc936e12f2960dae7f44c1c2ea9a8b11da7d9af))
+
 # [2.10.0-dev.4](https://github.com/MorpheApp/morphe-desktop/compare/v2.10.0-dev.3...v2.10.0-dev.4) (2026-12-30)
 
 
