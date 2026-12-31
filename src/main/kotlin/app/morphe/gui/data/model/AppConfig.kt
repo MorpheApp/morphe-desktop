@@ -40,6 +40,14 @@ data class NotificationPreferences(
     val playSound: Boolean = false,
 )
 
+/** Persisted window placement and un-maximized size (stored before X11 UI scaling). */
+@Serializable
+data class WindowPreferences(
+    val maximized: Boolean = true,
+    val width: Int = 1024,
+    val height: Int = 768,
+)
+
 /** Release tracking mode for a patch source. */
 @Serializable
 enum class FollowMode { FOLLOW_STABLE, FOLLOW_DEV, PINNED }
@@ -81,6 +89,7 @@ data class AppConfig(
     val downloadMissingAppIcons: Boolean = true,
     val motionPreference: MotionPreference = MotionPreference.SYSTEM,
     val notifications: NotificationPreferences = NotificationPreferences(),
+    val window: WindowPreferences = WindowPreferences(),
     val showMoreAppsCard: Boolean = true,
     val showGreetingPhrases: Boolean = true,
     val communityNoticeAcknowledged: Boolean = false,

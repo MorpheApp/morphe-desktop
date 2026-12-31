@@ -21,6 +21,7 @@ import app.morphe.gui.data.model.NotificationPreferences
 import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.model.SourceVersionPref
 import app.morphe.gui.data.model.UpdateChannelPreference
+import app.morphe.gui.data.model.WindowPreferences
 import app.morphe.gui.helpers.DownloadHelperPrefs
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeStyle
@@ -191,6 +192,11 @@ open class ConfigRepository(
     /** Applies [transform] to the download helper preferences and saves them if they changed. */
     suspend fun updateDownloadHelpers(transform: (DownloadHelperPrefs) -> DownloadHelperPrefs) {
         updateConfig { it.copy(downloadHelpers = transform(it.downloadHelpers)) }
+    }
+
+    /** Applies [transform] to the window preferences and saves them if they changed. */
+    suspend fun updateWindow(transform: (WindowPreferences) -> WindowPreferences) {
+        updateConfig { it.copy(window = transform(it.window)) }
     }
 
     suspend fun setBackgroundType(type: String) {
