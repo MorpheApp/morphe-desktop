@@ -50,6 +50,7 @@ import app.morphe.gui.data.repository.UpdateCheckRepository
 import app.morphe.gui.helpers.ApkDownloadCoordinator
 import app.morphe.gui.ui.components.SourceUpdateBannerState
 import app.morphe.gui.ui.components.SourceUpdateStatus
+import app.morphe.gui.ui.components.sources.SourceSortMode
 import app.morphe.gui.ui.screens.home.components.AppListFilter
 import app.morphe.gui.ui.screens.home.components.HomeAppSortMode
 import app.morphe.gui.ui.screens.patches.architecturesToKeep
@@ -457,6 +458,12 @@ class HomeViewModel(
         viewModelScope.launch { configRepository.setHomeAppSortMode(mode.name) }
     }
 
+    fun setSourceSortMode(mode: SourceSortMode) {
+        if (_uiState.value.sourceSortMode == mode) return
+        _uiState.value = _uiState.value.copy(sourceSortMode = mode)
+        viewModelScope.launch { configRepository.setSourceSortMode(mode.name) }
+    }
+
     /** Switches the home apps tab and persists the preference. */
     fun setAppListFilter(filter: AppListFilter) {
         if (_uiState.value.appListFilter == filter) return
@@ -550,7 +557,11 @@ class HomeViewModel(
     private var lastResolveKeys: Map<String, List<Any?>> = emptyMap()
 
     /** Loads patches from all enabled sources and aggregates their supported apps. */
-    private fun loadPatchesAndSupportedApps(forceRefresh: Boolean = false, forceSourceIds: Set<String> = emptySet()) {
+    private fun loadPatchesAndSupportedApps(
+        forceRefresh: Boolean = false,
+        forceSourceIds: Set<String> = emptySet(),
+        showUpdateBanner: Boolean = false,
+    ) {
         loadJob?.cancel()
         sourceUpdateDismissJob?.cancel()
         loadJob = viewModelScope.launch {
@@ -581,17 +592,23 @@ class HomeViewModel(
                 val resolveKeys = enabled.associate { [source, _] ->
                     source.id to listOf(source.type, source.url, source.filePath, source.usePreRelease, prefs[source.id])
                 }
+                val reloadingIds = if (forceRefresh) resolveKeys.keys
+                    else resolveKeys.filter { [id, key] -> lastResolveKeys[id] != key || id in forceSourceIds }.keys
+                val showBanner = showUpdateBanner || reloadingIds.isNotEmpty()
                 _uiState.update {
                     it.copy(
-                        reloadingSourceIds = if (forceRefresh) resolveKeys.keys
-                            else resolveKeys.filter { [id, key] -> lastResolveKeys[id] != key || id in forceSourceIds }.keys,
-                        sourceUpdateBanner = SourceUpdateBannerState(
-                            visible = true,
-                            status = SourceUpdateStatus.Updating,
-                            completed = 0,
-                            total = enabled.size,
-                            activeSource = enabled.firstOrNull()?.first,
-                        ),
+                        reloadingSourceIds = reloadingIds,
+                        sourceUpdateBanner = if (showBanner) {
+                            SourceUpdateBannerState(
+                                visible = true,
+                                status = SourceUpdateStatus.Updating,
+                                completed = 0,
+                                total = enabled.size,
+                                activeSource = enabled.firstOrNull()?.first,
+                            )
+                        } else {
+                            it.sourceUpdateBanner
+                        },
                     )
                 }
                 val snapshotKeys = resolveKeys.mapValues { it.value.toString() }
@@ -620,19 +637,23 @@ class HomeViewModel(
                     excludedMppPatterns = engineConfigRepository.loadConfig().excludedMppPatterns,
                     forceRefresh = forceRefresh,
                     forceRefreshIds = forceSourceIds,
-                    onSourceProgress = { (val completed, val total, val activeSource, val downloadFraction) ->
-                        _uiState.update { state ->
-                            state.copy(
-                                sourceUpdateBanner = SourceUpdateBannerState(
-                                    visible = true,
-                                    status = SourceUpdateStatus.Updating,
-                                    completed = completed,
-                                    total = total,
-                                    activeSource = activeSource ?: state.sourceUpdateBanner.activeSource,
-                                    downloadFraction = downloadFraction,
+                    onSourceProgress = if (showBanner) {
+                        { (val completed, val total, val activeSource, val downloadFraction) ->
+                            _uiState.update { state ->
+                                state.copy(
+                                    sourceUpdateBanner = SourceUpdateBannerState(
+                                        visible = true,
+                                        status = SourceUpdateStatus.Updating,
+                                        completed = completed,
+                                        total = total,
+                                        activeSource = activeSource ?: state.sourceUpdateBanner.activeSource,
+                                        downloadFraction = downloadFraction,
+                                    )
                                 )
-                            )
+                            }
                         }
+                    } else {
+                        null
                     },
                 )
 
@@ -726,7 +747,7 @@ class HomeViewModel(
                     lastFailedSourceIds = failedSourceIds
                 }
 
-                val showSuccessBanner = !isOffline && failedSourceIds.isEmpty()
+                val showSuccessBanner = showBanner && !isOffline && failedSourceIds.isEmpty()
                 _uiState.update { state ->
                     state.copy(
                         isLoadingPatches = false,
@@ -746,6 +767,7 @@ class HomeViewModel(
                             failedCount = failedSourceIds.size,
                             isOffline = isOffline,
                             failureDismissed = sourcesFailedBannerDismissed,
+                            showSuccess = showBanner,
                         ),
                     )
                 }
@@ -1396,7 +1418,7 @@ class HomeViewModel(
 
     /** Retries loading patches and supported apps. */
     fun retryLoadPatches(forceRefresh: Boolean = false) {
-        loadPatchesAndSupportedApps(forceRefresh = forceRefresh)
+        loadPatchesAndSupportedApps(forceRefresh = forceRefresh, showUpdateBanner = true)
     }
 
     fun refreshSource(sourceId: String) {
@@ -1755,6 +1777,7 @@ class HomeViewModel(
                 val homeGroupBySource,
                 val hiddenPackages,
                 val homeAppSortMode,
+                val sourceSortMode,
                 val preferredPatchSourceByPackage,
             ) = configRepository.loadConfig()
             val info = updateCheckRepository.getUpdateInfo()
@@ -1770,6 +1793,7 @@ class HomeViewModel(
                 groupBySource = homeGroupBySource,
                 hiddenPackages = hiddenPackages,
                 sortMode = HomeAppSortMode.fromPreference(homeAppSortMode),
+                sourceSortMode = SourceSortMode.fromPreference(sourceSortMode),
                 preferredPatchSourceByPackage = preferredPatchSourceByPackage,
             )
         }
@@ -1821,6 +1845,7 @@ class HomeViewModel(
                 val carriedGroupBySource = _uiState.value.groupBySource
                 val carriedHiddenPackages = _uiState.value.hiddenPackages
                 val carriedSortMode = _uiState.value.sortMode
+                val carriedSourceSortMode = _uiState.value.sourceSortMode
                 val carriedPreferredPatchSources = _uiState.value.preferredPatchSourceByPackage
                 val carriedSourceUpdateBanner = _uiState.value.sourceUpdateBanner
                 _uiState.value = HomeUiState(
@@ -1833,6 +1858,7 @@ class HomeViewModel(
                     groupBySource = carriedGroupBySource,
                     hiddenPackages = carriedHiddenPackages,
                     sortMode = carriedSortMode,
+                    sourceSortMode = carriedSourceSortMode,
                     preferredPatchSourceByPackage = carriedPreferredPatchSources,
                     sourceUpdateBanner = carriedSourceUpdateBanner,
                 )
@@ -1849,8 +1875,9 @@ internal fun resolvedSourceUpdateBanner(
     failedCount: Int,
     isOffline: Boolean,
     failureDismissed: Boolean,
+    showSuccess: Boolean = true,
 ): SourceUpdateBannerState = when {
-    !isOffline && failedCount == 0 -> SourceUpdateBannerState(
+    !isOffline && failedCount == 0 && showSuccess -> SourceUpdateBannerState(
         visible = true,
         status = SourceUpdateStatus.Success,
         completed = totalSources,
@@ -1967,6 +1994,7 @@ data class HomeUiState(
     val groupBySource: Boolean = false,
     val hiddenPackages: Set<String> = emptySet(),
     val sortMode: HomeAppSortMode = HomeAppSortMode.RECOMMENDED,
+    val sourceSortMode: SourceSortMode = SourceSortMode.MANUAL,
     /** Package currently being installed to the device. */
     val installingPackage: String? = null,
     /** Package currently being uninstalled from the device. */

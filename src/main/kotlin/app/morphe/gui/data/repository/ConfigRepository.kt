@@ -165,6 +165,10 @@ open class ConfigRepository(
         updateConfig { it.copy(homeAppSortMode = mode) }
     }
 
+    suspend fun setSourceSortMode(mode: String) {
+        updateConfig { it.copy(sourceSortMode = mode) }
+    }
+
     suspend fun setGlobalCardFill(fill: MorpheFill?) {
         updateConfig { it.copy(globalCardFill = fill) }
     }

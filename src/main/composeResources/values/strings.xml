@@ -732,6 +732,22 @@
     <string name="sources_page_summary">%1$d of %2$d enabled, %3$d patches across %4$d apps</string>
     <string name="sources_page_priority_hint">Drag sources to set priority. Lower numbers take priority when two sources include the same patch</string>
     <string name="sources_page_reloading">Reloading sources…</string>
+    <string name="sources_page_reorder_disabled_hint">Switch to Manual sort and clear filters to drag sources into priority order</string>
+    <string name="sources_sort_manual">Manual</string>
+    <string name="sources_sort_enabled_first">Enabled first</string>
+    <string name="sources_sort_last_updated">Last updated</string>
+    <string name="sources_sort_name_asc">Name (A to Z)</string>
+    <string name="sources_sort_name_desc">Name (Z to A)</string>
+    <string name="sources_filter_all">All</string>
+    <string name="sources_filter_enabled">Enabled</string>
+    <string name="sources_filter_disabled">Disabled</string>
+    <string name="sources_filter_needs_attention">Need attention</string>
+    <string name="sources_search_hint">Search sources or apps</string>
+    <string name="sources_search_no_matches">No sources match "%1$s"</string>
+    <string name="sources_filter_empty_enabled">No enabled sources</string>
+    <string name="sources_filter_empty_disabled">No disabled sources</string>
+    <string name="sources_filter_empty_issues">No sources need attention</string>
+    <string name="sources_clear_filters">Show all sources</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Import from Manager</string>
     <string name="sources_import_step_export">In Morphe Manager, open Settings → Backup → Morphe settings and tap Export</string>

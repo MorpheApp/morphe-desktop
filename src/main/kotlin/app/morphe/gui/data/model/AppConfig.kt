@@ -94,6 +94,7 @@ data class AppConfig(
     val showGreetingPhrases: Boolean = true,
     val communityNoticeAcknowledged: Boolean = false,
     val homeAppSortMode: String = "RECOMMENDED",
+    val sourceSortMode: String = "MANUAL",
     val preferredPatchChannel: String = "STABLE",
     val useSimpleMode: Boolean = true,
     val patchSource: List<PatchSource> = listOf(DEFAULT_PATCH_SOURCE),

@@ -718,6 +718,8 @@ fun HomeScreenContent(
                                         sources = allSources,
                                         blockedSources = blockedSources,
                                         sourceDetails = details,
+                                        sortMode = uiState.sourceSortMode,
+                                        onSortModeChange = viewModel::setSourceSortMode,
                                         totalPatches = snapshot?.unionPatches?.size ?: 0,
                                         totalApps = remember(details) { details.values.flatMap { d -> d.apps.map { it.packageName } }.toSet().size },
                                         onChannelChange = { source, preRelease -> viewModel.setSourceChannel(source, preRelease) },

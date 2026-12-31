@@ -32,6 +32,7 @@ import app.morphe.gui.helpers.DownloadHelperRepository
 import app.morphe.gui.helpers.InMemoryConfigRepository
 import app.morphe.gui.ui.components.SourceUpdateBannerState
 import app.morphe.gui.ui.components.SourceUpdateStatus
+import app.morphe.gui.ui.components.sources.SourceSortMode
 import app.morphe.gui.util.EnabledSourcesLoader
 import app.morphe.gui.util.SourceSnapshots
 import io.ktor.client.HttpClient
@@ -46,6 +47,7 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CompletableDeferred
@@ -84,6 +86,7 @@ class HomeViewModelTest {
         }
     }
     private val snapshotFile get() = File(MorpheData.patchesDir, ".snapshots/${source.id}.json")
+    private lateinit var patchSourceManager: PatchSourceManager
     private val viewModel = runBlocking { createViewModel() }
 
     @AfterTest
@@ -178,6 +181,55 @@ class HomeViewModelTest {
 
         val offline = resolvedSourceUpdateBanner(updating, totalSources = 5, failedCount = 0, isOffline = true, failureDismissed = false)
         assertEquals(false, offline.visible)
+
+        val suppressed = resolvedSourceUpdateBanner(
+            updating,
+            totalSources = 5,
+            failedCount = 0,
+            isOffline = false,
+            failureDismissed = false,
+            showSuccess = false,
+        )
+        assertEquals(false, suppressed.visible)
+
+        (val failureVisible = visible, val failureStatus = status) = resolvedSourceUpdateBanner(
+            updating,
+            totalSources = 5,
+            failedCount = 1,
+            isOffline = false,
+            failureDismissed = false,
+            showSuccess = false,
+        )
+        assertEquals(true, failureVisible)
+        assertEquals(SourceUpdateStatus.PartialFailure, failureStatus)
+    }
+
+    @Test
+    fun `reordering sources suppresses update banner and preserves sourceSortMode`() = runBlocking {
+        networkDown = true
+        viewModel.retryLoadPatches()
+        awaitState { it.patchLoadError != null }
+        viewModel.dismissSourceUpdateBanner()
+        viewModel.setSourceSortMode(SourceSortMode.NAME_ASC)
+
+        val states = CopyOnWriteArrayList<HomeUiState>()
+        val recording = launch(Dispatchers.Unconfined) { viewModel.uiState.collect { states += it } }
+        patchSourceManager.reorderSources(listOf(failing.id, source.id))
+
+        withTimeout(TIMEOUT) {
+            while (states.none { it.isLoadingPatches }) delay(10.milliseconds)
+        }
+        awaitState { !it.isLoadingPatches }
+        recording.cancel()
+
+        assertEquals(SourceSortMode.NAME_ASC, viewModel.uiState.value.sourceSortMode)
+        assertTrue(
+            states.none {
+                it.sourceUpdateBanner.visible &&
+                    (it.sourceUpdateBanner.status == SourceUpdateStatus.Updating ||
+                        it.sourceUpdateBanner.status == SourceUpdateStatus.Success)
+            }
+        )
     }
 
     @Test
@@ -207,6 +259,7 @@ class HomeViewModelTest {
         val seenPatches = SeenPatchesRepository()
         val blocklist = BlocklistRepository(httpClient, cacheFileProvider = { File(scratch, "blocked-sources.json") })
         val sources = PatchSourceManager(httpClient, config, blocklist).apply { initialize() }
+        patchSourceManager = sources
         val downloads = ApkDownloadCoordinator(resolveUrl = { url, _ -> url })
         return HomeViewModel(
             patchSourceManager = sources,

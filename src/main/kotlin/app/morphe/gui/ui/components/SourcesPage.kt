@@ -49,6 +49,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -68,6 +69,11 @@ import app.morphe.gui.ui.components.sources.ImportSourcesDialog
 import app.morphe.gui.ui.components.sources.SourceCard
 import app.morphe.gui.ui.components.sources.SourceCardActions
 import app.morphe.gui.ui.components.sources.SourceCardModel
+import app.morphe.gui.ui.components.sources.SourceFilterCounts
+import app.morphe.gui.ui.components.sources.SourceFilterMode
+import app.morphe.gui.ui.components.sources.SourceSortMode
+import app.morphe.gui.ui.components.sources.arrangeSources
+import app.morphe.gui.ui.components.sources.countSourcesByFilter
 import app.morphe.gui.ui.components.sources.resolveIssuesUrl
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheTheme
@@ -96,6 +102,8 @@ fun SourcesPage(
     onRefresh: () -> Unit = {},
     onRefreshSource: (id: String) -> Unit = {},
     onReorder: (orderedIds: List<String>) -> Unit = {},
+    sortMode: SourceSortMode = SourceSortMode.MANUAL,
+    onSortModeChange: (SourceSortMode) -> Unit = {},
     enabled: Boolean = true,
     sourceVersions: Map<String, String?> = emptyMap(),
     sourceUpdates: Map<String, String> = emptyMap(),
@@ -120,6 +128,9 @@ fun SourcesPage(
     var trustingSourceId by remember { mutableStateOf<String?>(null) }
     var flashId by remember { mutableStateOf<String?>(null) }
 
+    var filter by rememberSaveable { mutableStateOf(SourceFilterMode.ALL) }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+
     val sourcesById = remember(sources) { sources.associateBy { it.id } }
     var workingOrder by remember { mutableStateOf(sources.map { it.id }) }
     var draggingId by remember { mutableStateOf<String?>(null) }
@@ -130,9 +141,54 @@ fun SourcesPage(
     LaunchedEffect(sources.map { it.id }) {
         if (draggingId == null) workingOrder = sources.map { it.id }
     }
-    val canReorder = enabled && sources.size > 1
+    val hasMultipleSources = sources.size >= 2
+    LaunchedEffect(hasMultipleSources) {
+        if (!hasMultipleSources) {
+            filter = SourceFilterMode.ALL
+            searchQuery = ""
+        }
+    }
+    val blockedIds = blockedSources.keys
+    val errorIds = sourceErrors.keys
+    val signerChangedIds = sourceSignerChanged.keys
+    val isFilteredOrSorted =
+        sortMode != SourceSortMode.MANUAL || filter != SourceFilterMode.ALL || searchQuery.isNotBlank()
+    val canReorder = enabled && hasMultipleSources && !isFilteredOrSorted
+    LaunchedEffect(canReorder) {
+        if (!canReorder && draggingId != null) {
+            draggingId = null
+            workingOrder = sources.map { it.id }
+        }
+    }
     val enabledCount = sources.count { (val id, val isEnabled = enabled) -> isEnabled && id !in blockedSources }
     val ordered = workingOrder.mapNotNull { sourcesById[it] }
+    val priorityPositionById = remember(ordered) {
+        ordered.withIndex().associate { [index, source] -> source.id to (index + 1) }
+    }
+    val filterCounts = remember(ordered, blockedIds, errorIds, signerChangedIds) {
+        countSourcesByFilter(ordered, blockedIds, errorIds, signerChangedIds)
+    }
+    val displayed = remember(
+        ordered,
+        sortMode,
+        filter,
+        searchQuery,
+        blockedIds,
+        errorIds,
+        signerChangedIds,
+        sourceDetails,
+    ) {
+        arrangeSources(
+            sources = ordered,
+            sortMode = sortMode,
+            filter = filter,
+            query = searchQuery,
+            blockedIds = blockedIds,
+            errorIds = errorIds,
+            signerChangedIds = signerChangedIds,
+            detailsById = sourceDetails,
+        )
+    }
 
     var entranceShown by rememberSaveable { mutableStateOf(false) }
     val playEntrance = remember { !entranceShown }
@@ -157,17 +213,41 @@ fun SourcesPage(
                     totalApps = totalApps,
                     isLoading = isLoading && reloadingSourceIds.isNotEmpty(),
                     enabled = enabled,
+                    isReorderDisabledByView = hasMultipleSources && isFilteredOrSorted,
                     onRefresh = onRefresh,
                     onAdd = { showAddDialog = true },
                     onImport = { showImportDialog = true },
                     onExport = onExport,
                 )
-                Spacer(Modifier.height(22.dp))
+                if (hasMultipleSources) {
+                    Spacer(Modifier.height(16.dp))
+                    SourcesToolbar(
+                        filter = filter,
+                        onFilterChange = { filter = it },
+                        counts = filterCounts,
+                        searchQuery = searchQuery,
+                        onSearchQueryChange = { searchQuery = it },
+                        sortMode = sortMode,
+                        onSortModeChange = onSortModeChange,
+                    )
+                    Spacer(Modifier.height(16.dp))
+                } else {
+                    Spacer(Modifier.height(22.dp))
+                }
 
                 DeveloperMppExclusionsSection(enabled = enabled)
 
-                SourceGrid(minCellWidth = 340.dp, gap = 16.dp) {
-                    ordered.forEachIndexed { index, source ->
+                if (displayed.isEmpty() && ordered.isNotEmpty()) {
+                    SourcesEmptyFilterState(
+                        filter = filter,
+                        searchQuery = searchQuery,
+                        onClear = {
+                            filter = SourceFilterMode.ALL
+                            searchQuery = ""
+                        },
+                    )
+                } else SourceGrid(minCellWidth = 340.dp, gap = 16.dp) {
+                    displayed.forEachIndexed { index, source ->
                         key(source.id) {
                             val id = source.id
                             val isDragging = draggingId == id
@@ -186,7 +266,7 @@ fun SourcesPage(
                             val flashShape = MorpheTheme.shapes.large
                             val model = SourceCardModel(
                                 source = source,
-                                position = index + 1,
+                                position = priorityPositionById[id] ?: (index + 1),
                                 version = sourceVersions[id],
                                 updateVersion = sourceUpdates[id],
                                 error = sourceErrors[id],
@@ -341,11 +421,15 @@ fun SourcesPage(
             },
             onShowExisting = { existing ->
                 close()
+                filter = SourceFilterMode.ALL
+                searchQuery = ""
                 flashId = existing.id
             },
             onSwitchExisting = { existing, preRelease ->
                 close()
                 onChannelChange(existing, preRelease)
+                filter = SourceFilterMode.ALL
+                searchQuery = ""
                 flashId = existing.id
             },
             onRemove = { src ->
@@ -427,6 +511,7 @@ private fun PageHeader(
     totalApps: Int,
     isLoading: Boolean,
     enabled: Boolean,
+    isReorderDisabledByView: Boolean = false,
     onRefresh: () -> Unit,
     onAdd: () -> Unit,
     onImport: () -> Unit,
@@ -481,7 +566,10 @@ private fun PageHeader(
             Res.string.sources_page_summary,
             enabledCount, sources.size, totalPatches, totalApps,
         )
-        val hint = stringResource(Res.string.sources_page_priority_hint)
+        val hint = stringResource(
+            if (isReorderDisabledByView) Res.string.sources_page_reorder_disabled_hint
+            else Res.string.sources_page_priority_hint
+        )
         Text(
             text = summary?.let { buildAnnotatedString { append(it) } } ?: buildAnnotatedString {
                 withStyle(SpanStyle(color = scheme.onSurface, fontWeight = FontWeight.Medium)) { append(counts) }
@@ -491,6 +579,114 @@ private fun PageHeader(
             style = MorpheTheme.typography.bodySmall.copy(fontSize = 12.5.sp),
             color = scheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 6.dp),
+        )
+    }
+}
+
+@Composable
+private fun SourcesToolbar(
+    filter: SourceFilterMode,
+    onFilterChange: (SourceFilterMode) -> Unit,
+    counts: SourceFilterCounts,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
+    sortMode: SourceSortMode,
+    onSortModeChange: (SourceSortMode) -> Unit,
+) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
+        val allLabel = stringResource(Res.string.sources_filter_all)
+        val enabledLabel = stringResource(Res.string.sources_filter_enabled)
+        MorpheChoiceChip(
+            text = "$allLabel · ${counts.all}",
+            active = filter == SourceFilterMode.ALL,
+            onClick = { onFilterChange(SourceFilterMode.ALL) },
+        )
+        MorpheChoiceChip(
+            text = "$enabledLabel · ${counts.enabled}",
+            active = filter == SourceFilterMode.ENABLED,
+            onClick = { onFilterChange(SourceFilterMode.ENABLED) },
+        )
+        if (counts.disabled > 0 || filter == SourceFilterMode.DISABLED) {
+            val disabledLabel = stringResource(Res.string.sources_filter_disabled)
+            MorpheChoiceChip(
+                text = if (counts.disabled > 0) "$disabledLabel · ${counts.disabled}" else disabledLabel,
+                active = filter == SourceFilterMode.DISABLED,
+                onClick = { onFilterChange(SourceFilterMode.DISABLED) },
+            )
+        }
+        if (counts.needsAttention > 0 || filter == SourceFilterMode.NEEDS_ATTENTION) {
+            val issuesLabel = stringResource(Res.string.sources_filter_needs_attention)
+            MorpheChoiceChip(
+                text = if (counts.needsAttention > 0) "$issuesLabel · ${counts.needsAttention}" else issuesLabel,
+                active = filter == SourceFilterMode.NEEDS_ATTENTION,
+                accent = MorpheTheme.colors.danger,
+                onClick = { onFilterChange(SourceFilterMode.NEEDS_ATTENTION) },
+            )
+        }
+        Box(modifier = Modifier.weight(1f).widthIn(min = 180.dp, max = 280.dp)) {
+            SlimSearchField(
+                value = searchQuery,
+                onValueChange = onSearchQueryChange,
+                placeholder = stringResource(Res.string.sources_search_hint),
+            )
+        }
+        MorpheDropdown(
+            label = sortMode.label,
+            items = SourceSortMode.entries.map { mode ->
+                MorpheDropdownItem(label = mode.label, selected = mode == sortMode) {
+                    onSortModeChange(mode)
+                }
+            },
+            modifier = Modifier.width(168.dp),
+        )
+    }
+}
+
+@Composable
+private fun SourcesEmptyFilterState(
+    filter: SourceFilterMode,
+    searchQuery: String,
+    onClear: () -> Unit,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val trimmedQuery = searchQuery.trim()
+    val title = when {
+        trimmedQuery.isNotEmpty() -> stringResource(Res.string.no_matches)
+        filter == SourceFilterMode.ENABLED -> stringResource(Res.string.sources_filter_empty_enabled)
+        filter == SourceFilterMode.DISABLED -> stringResource(Res.string.sources_filter_empty_disabled)
+        filter == SourceFilterMode.NEEDS_ATTENTION -> stringResource(Res.string.sources_filter_empty_issues)
+        else -> stringResource(Res.string.no_matches)
+    }
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(top = 48.dp, bottom = 24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            text = title,
+            style = MorpheTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+            color = scheme.onSurface,
+            textAlign = TextAlign.Center,
+        )
+        if (trimmedQuery.isNotEmpty()) {
+            Text(
+                text = stringResource(Res.string.sources_search_no_matches, trimmedQuery),
+                style = MorpheTheme.typography.bodySmall,
+                color = scheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+        }
+        Spacer(Modifier.height(4.dp))
+        MorpheButton(
+            label = stringResource(Res.string.sources_clear_filters),
+            variant = MorpheButtonVariant.OUTLINED,
+            size = MorpheButtonSize.COMPACT,
+            onClick = onClear,
         )
     }
 }
