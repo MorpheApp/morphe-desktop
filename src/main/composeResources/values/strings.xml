@@ -400,7 +400,7 @@
     <string name="patch_selection_continue_on_error_description">Continue on error</string>
     <string name="patch_selection_no_patches_found">No patches found</string>
     <string name="patch_selection_no_source_patches_for_app">None of your enabled sources have patches for this app</string>
-    <string name="patch_selection_no_search_matches">No patches match your search</string>
+    <string name="patch_selection_search_no_matches">No patches match "%1$s"</string>
     <string name="patch_selection_action_patch">Patch (%1$d)</string>
     <string name="patch_selection_filter_selected">Selected</string>
     <string name="patch_selection_configure_options_description">Configure options</string>
@@ -431,7 +431,7 @@
     <string name="patch_selection_arch_keep">keep</string>
     <string name="patch_selection_arch_strip">strip</string>
     <string name="patch_selection_arch_not_in_apk">not in apk</string>
-    <string name="patch_selection_no_matches_in_bundle">No matches in this bundle</string>
+    <string name="patch_selection_bundle_search_no_matches">No patches in this bundle match "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Patches file missing and could not be downloaded: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Failed to list patches: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Preview the equivalent CLI command</string>
@@ -800,6 +800,7 @@
     <string name="source_card_priority">Priority %1$d</string>
     <string name="source_card_enable_description">Enable %1$s</string>
     <string name="versions_search_hint">Search versions</string>
+    <string name="versions_rail_search_no_matches">No versions match "%1$s"</string>
     <string name="versions_in_use">In use</string>
     <string name="versions_downloaded">Downloaded</string>
     <string name="versions_following_stable">Following stable</string>
@@ -822,6 +823,7 @@
     <string name="versions_universal_scope">Any app</string>
     <string name="versions_new_app">New app</string>
     <string name="versions_search_apps_and_patches">Search apps and patches</string>
+    <string name="versions_search_no_matches">No apps or patches match "%1$s"</string>
     <string name="versions_patch_removed">Removed</string>
     <string name="versions_patch_off">Off by default</string>
     <string name="versions_patch_off_tip">Disabled by default unless enabled manually</string>
@@ -949,8 +951,8 @@
 
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Open Source licenses</string>
-    <string name="licenses_dialog_empty_failed">// failed to load licenses</string>
-    <string name="licenses_dialog_empty_no_matches">// no matches</string>
+    <string name="licenses_dialog_empty_failed">Failed to load licenses</string>
+    <string name="licenses_search_no_matches">No libraries match "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d matched</string>
     <string name="licenses_search_placeholder">Search libraries, SPDX id, uniqueId…</string>
     <string name="licenses_row_authors_label">Authors</string>
@@ -959,7 +961,7 @@
     <string name="licenses_notice_button">Notice</string>
     <string name="licenses_notice_title">Morphe Notice</string>
     <string name="licenses_notice_subtitle">Required attribution &amp; warranty statement (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// full license text not bundled</string>
+    <string name="licenses_text_not_bundled">Full license text is not bundled</string>
     <string name="licenses_text_open_canonical">Open the canonical license text:</string>
     <string name="licenses_text_open_license_button">Open license</string>
 
@@ -1001,7 +1003,7 @@
     <string name="settings_language_display_title">Display language</string>
     <string name="settings_language_display_desc">Translated by the community on Crowdin</string>
     <string name="settings_reset_appearance">Reset appearance</string>
-    <string name="settings_search_no_results_for">Nothing matches "%1$s"</string>
+    <string name="settings_search_no_results_for">No settings match "%1$s"</string>
     <string name="settings_lock_title">Patching %1$s</string>
     <string name="settings_lock_title_unknown">Patching</string>
     <string name="settings_lock_description">Settings that affect patching output are locked while patching is in progress. Appearance settings remain available</string>
@@ -1141,7 +1143,7 @@
     <string name="settings_section_language">Language</string>
     <string name="settings_language_dialog_title">App language</string>
     <string name="settings_language_translate_title">Help translate Morphe</string>
-    <string name="settings_language_search_no_results">No results found</string>
+    <string name="settings_language_search_no_matches">No languages match "%1$s"</string>
     <string name="settings_appearance_translation_language">Translate content into</string>
     <string name="settings_appearance_translation_language_automatic_description">App language, or the system language while the app is in English</string>
     <string name="settings_section_theme">Theme</string>

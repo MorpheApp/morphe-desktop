@@ -77,6 +77,7 @@ import app.morphe.gui.ui.components.MorpheDropdown
 import app.morphe.gui.ui.components.MorpheDropdownItem
 import app.morphe.gui.ui.components.MorphePanel
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
+import app.morphe.gui.ui.components.MorpheSearchEmptyState
 import app.morphe.gui.ui.components.SlimSearchField
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.ApkInfo
@@ -358,18 +359,28 @@ internal fun SupportedAppsListPane(
                             }
                         }
                     } else {
+                        val trimmedQuery = searchQuery.trim()
                         val emptyTitle = when {
-                            searchQuery.isNotBlank() -> stringResource(Res.string.no_matches)
+                            trimmedQuery.isNotEmpty() -> stringResource(Res.string.no_matches)
                             filter == AppListFilter.HIDDEN -> stringResource(Res.string.home_no_hidden_apps)
                             filter == AppListFilter.PATCHED -> stringResource(Res.string.home_your_apps_empty_title)
                             else -> stringResource(Res.string.home_list_no_supported_apps)
                         }
                         val emptySubtitle = when {
-                            searchQuery.isNotBlank() -> stringResource(Res.string.home_list_no_apps_match, searchQuery)
+                            trimmedQuery.isNotEmpty() -> stringResource(Res.string.home_list_no_apps_match, trimmedQuery)
                             filter == AppListFilter.PATCHED -> stringResource(Res.string.home_your_apps_empty_subtitle)
-                            else -> ""
+                            else -> null
                         }
-                        YourAppsEmptyHint(title = emptyTitle, subtitle = emptySubtitle)
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            MorpheSearchEmptyState(
+                                title = emptyTitle,
+                                subtitle = emptySubtitle,
+                                icon = if (trimmedQuery.isNotEmpty()) MorpheIcons.Search else null,
+                            )
+                        }
                     }
                 }
                 else -> {

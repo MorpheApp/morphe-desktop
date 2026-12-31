@@ -175,13 +175,15 @@ internal fun LicensesPane(
                                     )
                                 }
                             }
-                            libs == null -> EmptyHint(
-                                text = stringResource(Res.string.licenses_dialog_empty_failed),
-                                isError = true,
+                            libs == null -> MorpheSearchEmptyState(
+                                title = stringResource(Res.string.licenses_dialog_empty_failed),
+                                icon = MorpheIcons.Error,
+                                iconTint = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.align(Alignment.Center),
                             )
-                            filtered.isEmpty() -> EmptyHint(
-                                text = stringResource(Res.string.licenses_dialog_empty_no_matches),
-                                isError = false,
+                            filtered.isEmpty() -> MorpheSearchEmptyState(
+                                subtitle = stringResource(Res.string.licenses_search_no_matches, searchQuery.trim()),
+                                modifier = Modifier.align(Alignment.Center),
                             )
                             else -> {
                                 LazyColumn(
@@ -422,18 +424,6 @@ private fun LinkPill(
     )
 }
 
-@Composable
-private fun EmptyHint(text: String, isError: Boolean) {
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(
-            text = text,
-            style = MorpheTheme.typography.labelSmall,
-            color = if (isError) MaterialTheme.colorScheme.error
-                    else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
-        )
-    }
-}
-
 /** Morphe project warranty notice text required by GPLv3 §7b. */
 private const val MORPHE_NOTICE = """
     Morphe NOTICE
@@ -591,27 +581,17 @@ private fun LicenseTextPane(
                         style = MorpheScrollbarStyle(),
                     )
                 } else {
-                    Column(
-                        modifier = Modifier.fillMaxSize().padding(20.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        Text(
-                            text = stringResource(Res.string.licenses_text_not_bundled),
-                            style = MorpheTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        license.url?.takeIf { it.isNotBlank() }?.let { url ->
-                            Text(
-                                text = stringResource(Res.string.licenses_text_open_canonical),
-                                style = MorpheTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            LinkPill(
-                                label = stringResource(Res.string.licenses_text_open_license_button),
-                                url = url,
-                            )
-                        }
-                    }
+                    val url = license.url?.takeIf { it.isNotBlank() }
+                    val uriHandler = LocalUriHandler.current
+                    MorpheSearchEmptyState(
+                        title = stringResource(Res.string.licenses_text_not_bundled),
+                        subtitle = if (url != null) stringResource(Res.string.licenses_text_open_canonical) else null,
+                        icon = MorpheIcons.Description,
+                        actionLabel = if (url != null) stringResource(Res.string.licenses_text_open_license_button) else null,
+                        actionIcon = MorpheIcons.OpenInNew,
+                        onAction = url?.let { target -> { uriHandler.openUri(target) } },
+                        modifier = Modifier.fillMaxSize(),
+                    )
                 }
             }
         }

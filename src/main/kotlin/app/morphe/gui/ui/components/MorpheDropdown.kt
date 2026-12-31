@@ -352,11 +352,10 @@ internal fun DropdownMenuPopup(
                 Box(Modifier.heightIn(max = maxHeight)) {
                     Column(Modifier.verticalScroll(listScroll).padding(vertical = 4.dp)) {
                         if (shown.isEmpty()) {
-                            Text(
-                                stringResource(Res.string.no_matches),
-                                style = MorpheTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(10.dp)
+                            MorpheSearchEmptyState(
+                                compact = true,
+                                icon = if (searchable && query.isNotBlank()) MorpheIcons.Search else null,
+                                modifier = Modifier.fillMaxWidth(),
                             )
                         }
                         shown.forEach { (val label, val icon, val selected, val onClick) ->

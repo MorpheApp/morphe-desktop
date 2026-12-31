@@ -606,25 +606,3 @@ private fun FooterState(text: String, color: Color) {
         Text(text, style = footerStyle(), color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
-
-/** Shown when nothing matches the search. */
-@Composable
-fun SettingsNoResults(query: String, modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier.fillMaxWidth().padding(vertical = 64.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        Icon(
-            imageVector = MorpheIcons.Search,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
-            modifier = Modifier.size(32.dp),
-        )
-        Text(
-            text = stringResource(Res.string.settings_search_no_results_for, query.trim()),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-}

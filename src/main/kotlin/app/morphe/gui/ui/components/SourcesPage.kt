@@ -44,12 +44,13 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -195,8 +196,12 @@ fun SourcesPage(
     LaunchedEffect(Unit) { entranceShown = true }
 
     val uriHandler = LocalUriHandler.current
+    val density = LocalDensity.current
     val scroll = rememberScrollState()
-    Box(modifier.fillMaxSize().dragCursor(active = draggingId != null)) {
+    var headerHeightPx by remember { mutableIntStateOf(0) }
+    val isEmptyFilterState = displayed.isEmpty() && ordered.isNotEmpty()
+    BoxWithConstraints(modifier.fillMaxSize().dragCursor(active = draggingId != null)) {
+        val viewportHeight = maxHeight
         Column(
             modifier = Modifier.fillMaxSize().verticalScroll(scroll),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -204,48 +209,80 @@ fun SourcesPage(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 36.dp, end = 36.dp, top = 28.dp, bottom = 72.dp),
+                    .padding(
+                        start = 36.dp,
+                        end = 36.dp,
+                        top = 28.dp,
+                        bottom = if (isEmptyFilterState) 28.dp else 72.dp,
+                    ),
             ) {
-                PageHeader(
-                    sources = sources,
-                    enabledCount = enabledCount,
-                    totalPatches = totalPatches,
-                    totalApps = totalApps,
-                    isLoading = isLoading && reloadingSourceIds.isNotEmpty(),
-                    enabled = enabled,
-                    isReorderDisabledByView = hasMultipleSources && isFilteredOrSorted,
-                    onRefresh = onRefresh,
-                    onAdd = { showAddDialog = true },
-                    onImport = { showImportDialog = true },
-                    onExport = onExport,
-                )
-                if (hasMultipleSources) {
-                    Spacer(Modifier.height(16.dp))
-                    SourcesToolbar(
-                        filter = filter,
-                        onFilterChange = { filter = it },
-                        counts = filterCounts,
-                        searchQuery = searchQuery,
-                        onSearchQueryChange = { searchQuery = it },
-                        sortMode = sortMode,
-                        onSortModeChange = onSortModeChange,
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .onSizeChanged { headerHeightPx = it.height },
+                ) {
+                    PageHeader(
+                        sources = sources,
+                        enabledCount = enabledCount,
+                        totalPatches = totalPatches,
+                        totalApps = totalApps,
+                        isLoading = isLoading && reloadingSourceIds.isNotEmpty(),
+                        enabled = enabled,
+                        isReorderDisabledByView = hasMultipleSources && isFilteredOrSorted,
+                        onRefresh = onRefresh,
+                        onAdd = { showAddDialog = true },
+                        onImport = { showImportDialog = true },
+                        onExport = onExport,
                     )
-                    Spacer(Modifier.height(16.dp))
-                } else {
-                    Spacer(Modifier.height(22.dp))
+                    if (hasMultipleSources) {
+                        Spacer(Modifier.height(16.dp))
+                        SourcesToolbar(
+                            filter = filter,
+                            onFilterChange = { filter = it },
+                            counts = filterCounts,
+                            searchQuery = searchQuery,
+                            onSearchQueryChange = { searchQuery = it },
+                            sortMode = sortMode,
+                            onSortModeChange = onSortModeChange,
+                        )
+                        Spacer(Modifier.height(16.dp))
+                    } else {
+                        Spacer(Modifier.height(22.dp))
+                    }
+
+                    DeveloperMppExclusionsSection(enabled = enabled)
                 }
 
-                DeveloperMppExclusionsSection(enabled = enabled)
-
-                if (displayed.isEmpty() && ordered.isNotEmpty()) {
-                    SourcesEmptyFilterState(
-                        filter = filter,
-                        searchQuery = searchQuery,
-                        onClear = {
-                            filter = SourceFilterMode.ALL
-                            searchQuery = ""
-                        },
-                    )
+                if (isEmptyFilterState) {
+                    val trimmedQuery = searchQuery.trim()
+                    val title = when {
+                        trimmedQuery.isNotEmpty() -> stringResource(Res.string.no_matches)
+                        filter == SourceFilterMode.ENABLED -> stringResource(Res.string.sources_filter_empty_enabled)
+                        filter == SourceFilterMode.DISABLED -> stringResource(Res.string.sources_filter_empty_disabled)
+                        filter == SourceFilterMode.NEEDS_ATTENTION -> stringResource(Res.string.sources_filter_empty_issues)
+                        else -> stringResource(Res.string.no_matches)
+                    }
+                    val remainingHeight = (viewportHeight - with(density) { headerHeightPx.toDp() } - 28.dp - 28.dp)
+                        .coerceAtLeast(0.dp)
+                    Box(
+                        modifier = Modifier.fillMaxWidth().heightIn(min = remainingHeight),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        MorpheSearchEmptyState(
+                            title = title,
+                            subtitle = if (trimmedQuery.isNotEmpty()) {
+                                stringResource(Res.string.sources_search_no_matches, trimmedQuery)
+                            } else {
+                                null
+                            },
+                            icon = if (trimmedQuery.isNotEmpty()) MorpheIcons.Search else null,
+                            actionLabel = stringResource(Res.string.sources_clear_filters),
+                            onAction = {
+                                filter = SourceFilterMode.ALL
+                                searchQuery = ""
+                            },
+                        )
+                    }
                 } else SourceGrid(minCellWidth = 340.dp, gap = 16.dp) {
                     displayed.forEachIndexed { index, source ->
                         key(source.id) {
@@ -643,50 +680,6 @@ private fun SourcesToolbar(
                 }
             },
             modifier = Modifier.width(168.dp),
-        )
-    }
-}
-
-@Composable
-private fun SourcesEmptyFilterState(
-    filter: SourceFilterMode,
-    searchQuery: String,
-    onClear: () -> Unit,
-) {
-    val scheme = MaterialTheme.colorScheme
-    val trimmedQuery = searchQuery.trim()
-    val title = when {
-        trimmedQuery.isNotEmpty() -> stringResource(Res.string.no_matches)
-        filter == SourceFilterMode.ENABLED -> stringResource(Res.string.sources_filter_empty_enabled)
-        filter == SourceFilterMode.DISABLED -> stringResource(Res.string.sources_filter_empty_disabled)
-        filter == SourceFilterMode.NEEDS_ATTENTION -> stringResource(Res.string.sources_filter_empty_issues)
-        else -> stringResource(Res.string.no_matches)
-    }
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(top = 48.dp, bottom = 24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Text(
-            text = title,
-            style = MorpheTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-            color = scheme.onSurface,
-            textAlign = TextAlign.Center,
-        )
-        if (trimmedQuery.isNotEmpty()) {
-            Text(
-                text = stringResource(Res.string.sources_search_no_matches, trimmedQuery),
-                style = MorpheTheme.typography.bodySmall,
-                color = scheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-            )
-        }
-        Spacer(Modifier.height(4.dp))
-        MorpheButton(
-            label = stringResource(Res.string.sources_clear_filters),
-            variant = MorpheButtonVariant.OUTLINED,
-            size = MorpheButtonSize.COMPACT,
-            onClick = onClear,
         )
     }
 }

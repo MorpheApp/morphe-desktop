@@ -70,7 +70,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpSize
@@ -247,27 +246,10 @@ fun LanguagePane(
                     }
                 }
                 filteredLanguages.isEmpty() -> {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 24.dp)
-                            .align(Alignment.Center),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-                    ) {
-                        Icon(
-                            imageVector = MorpheIcons.Search,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                            modifier = Modifier.size(32.dp),
-                        )
-                        Text(
-                            text = stringResource(Res.string.settings_language_search_no_results),
-                            style = MorpheTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
-                        )
-                    }
+                    MorpheSearchEmptyState(
+                        subtitle = stringResource(Res.string.settings_language_search_no_matches, searchQuery.trim()),
+                        modifier = Modifier.align(Alignment.Center),
+                    )
                 }
                 else -> {
                     LazyVerticalGrid(

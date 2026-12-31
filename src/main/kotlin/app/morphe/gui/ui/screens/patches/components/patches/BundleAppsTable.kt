@@ -81,6 +81,7 @@ import app.morphe.gui.ui.components.MorpheBadgeVariant
 import app.morphe.gui.ui.components.MorpheChevron
 import app.morphe.gui.ui.components.MorphePopupSurface
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
+import app.morphe.gui.ui.components.MorpheSearchEmptyState
 import app.morphe.gui.ui.components.MorpheTooltip
 import app.morphe.gui.ui.components.SlimSearchField
 import app.morphe.gui.ui.components.appAccentColor
@@ -266,12 +267,19 @@ internal fun BundleAppsTable(
             )
         }
         if (shownRows.isEmpty()) {
-            Text(
-                text = stringResource(Res.string.no_matches),
-                style = MorpheTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = outerInsetModifier,
-            )
+            Box(
+                modifier = if (scrollable) Modifier.weight(1f).fillMaxWidth() else Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center,
+            ) {
+                MorpheSearchEmptyState(
+                    subtitle = if (needle.isNotEmpty()) {
+                        stringResource(Res.string.versions_search_no_matches, needle)
+                    } else {
+                        null
+                    },
+                    icon = if (needle.isNotEmpty()) MorpheIcons.Search else null,
+                )
+            }
             return@Column
         }
         if (scrollable) {
@@ -513,14 +521,14 @@ private fun AppFilterPopupContent(
     onSelect: (String?) -> Unit,
 ) {
     var query by remember { mutableStateOf("") }
+    val trimmedQuery = query.trim()
     val appRows = remember(rows) { rows.filter { it.app != null } }
-    val shown = remember(rows, query, universalLabel) {
-        val needle = query.trim()
-        if (needle.isEmpty()) rows
+    val shown = remember(rows, trimmedQuery, universalLabel) {
+        if (trimmedQuery.isEmpty()) rows
         else rows.filter { row ->
             val displayName = row.app?.displayName ?: universalLabel
             val packageName = row.app?.packageName.orEmpty()
-            displayName.contains(needle, ignoreCase = true) || packageName.contains(needle, ignoreCase = true)
+            displayName.contains(trimmedQuery, ignoreCase = true) || packageName.contains(trimmedQuery, ignoreCase = true)
         }
     }
     val listState = rememberLazyListState()
@@ -539,13 +547,22 @@ private fun AppFilterPopupContent(
             onValueChange = { query = it },
             placeholder = stringResource(Res.string.source_card_search_apps, appRows.size),
         )
-        Row(Modifier.fillMaxWidth().padding(rowPadding), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(pluralStringResource(Res.plurals.versions_app_count, appRows.size, appRows.size), style = metaStyle, color = muted)
-            Text(stringResource(Res.string.source_card_patches), style = metaStyle, color = muted)
-        }
         if (shown.isEmpty()) {
-            Text(stringResource(Res.string.no_matches), style = MorpheTheme.typography.bodySmall, color = muted, modifier = Modifier.padding(rowPadding))
+            MorpheSearchEmptyState(
+                compact = true,
+                subtitle = if (trimmedQuery.isNotEmpty()) {
+                    stringResource(Res.string.home_list_no_apps_match, trimmedQuery)
+                } else {
+                    null
+                },
+                icon = if (trimmedQuery.isNotEmpty()) MorpheIcons.Search else null,
+                modifier = Modifier.fillMaxWidth(),
+            )
         } else {
+            Row(Modifier.fillMaxWidth().padding(rowPadding), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(pluralStringResource(Res.plurals.versions_app_count, appRows.size, appRows.size), style = metaStyle, color = muted)
+                Text(stringResource(Res.string.source_card_patches), style = metaStyle, color = muted)
+            }
             Box(Modifier.fillMaxWidth().heightIn(max = AppsListMaxHeight)) {
                 LazyColumn(
                     state = listState,
@@ -904,10 +921,16 @@ private fun PatchPanel(
             verticalArrangement = Arrangement.spacedBy(PanelGap),
         ) {
             if (shown.isEmpty()) {
-                Text(
-                    text = stringResource(Res.string.no_matches),
-                    style = MorpheTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                val trimmedQuery = query.trim()
+                MorpheSearchEmptyState(
+                    compact = true,
+                    subtitle = if (trimmedQuery.isNotEmpty()) {
+                        stringResource(Res.string.patch_selection_search_no_matches, trimmedQuery)
+                    } else {
+                        null
+                    },
+                    icon = if (trimmedQuery.isNotEmpty()) MorpheIcons.Search else null,
+                    modifier = Modifier.fillMaxWidth(),
                 )
             } else {
                 BoxWithConstraints(Modifier.fillMaxWidth()) {

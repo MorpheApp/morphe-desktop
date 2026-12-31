@@ -38,6 +38,7 @@ import app.morphe.gui.PatchingScreenRoute
 import app.morphe.gui.batch.BatchPatchCoordinator
 import app.morphe.gui.navigateComplex
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
+import app.morphe.gui.ui.components.MorpheSearchEmptyState
 import app.morphe.gui.ui.components.ScreenErrorDialog
 import app.morphe.gui.ui.components.rememberTranslatedMatcher
 import app.morphe.gui.ui.icons.MorpheIcons
@@ -249,10 +250,8 @@ fun PatchSelectionScreenContent(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = stringResource(Res.string.patch_selection_no_search_matches),
-                        style = MorpheTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    MorpheSearchEmptyState(
+                        subtitle = stringResource(Res.string.patch_selection_search_no_matches, uiState.searchQuery.trim()),
                     )
                 }
             }
@@ -413,10 +412,11 @@ fun PatchSelectionScreenContent(
                                     modifier = Modifier.fillMaxSize(),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Text(
-                                        text = stringResource(Res.string.patch_selection_no_matches_in_bundle),
-                                        style = MorpheTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    MorpheSearchEmptyState(
+                                        subtitle = stringResource(
+                                            Res.string.patch_selection_bundle_search_no_matches,
+                                            uiState.searchQuery.trim(),
+                                        ),
                                     )
                                 }
                             } else {
