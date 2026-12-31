@@ -114,6 +114,7 @@ class GitLabPatchSource(
 
         // Resolve .mpp asset sizes in parallel via HEAD requests, newest releases only.
         val mppUrls: Set<String> = rawReleases
+            .asSequence()
             .take(SIZED_RELEASES)
             .flatMap { it.assets }
             .filter { it.first.endsWith(".mpp", ignoreCase = true) }

@@ -10,6 +10,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -32,7 +33,7 @@ class AdbManagerProcessTest {
         val script = if (isWindows) {
             "1..3000 | ForEach-Object { Write-Output ('O' * 80); [Console]::Error.WriteLine('E' * 80) }"
         } else {
-            "i=0; while [ \$i -lt 3000 ]; do printf '%080d\\n' \$i; printf '%080d\\n' \$i >&2; i=\$((i+1)); done"
+            $$"i=0; while [ $i -lt 3000 ]; do printf '%080d\\n' $i; printf '%080d\\n' $i >&2; i=$((i+1)); done"
         }
         val res = adbManager.runProcessBlocking(
             shellCommand(script).redirectErrorStream(true),
@@ -63,9 +64,9 @@ class AdbManagerProcessTest {
     @Test
     fun `cancellable runProcess propagates CancellationException and terminates subprocess`() = runBlocking {
         val script = if (isWindows) {
-            "Write-Output ('PID:' + \$PID); Start-Sleep -Seconds 30"
+            $$"Write-Output ('PID:' + $PID); Start-Sleep -Seconds 30"
         } else {
-            "echo PID:\$\$; exec sleep 30"
+            "echo PID:$$; exec sleep 30"
         }
         val pidRef = AtomicLong(-1L)
         var caughtCancellation = false
@@ -86,7 +87,7 @@ class AdbManagerProcessTest {
         try {
             val deadline = System.currentTimeMillis() + 10_000L
             while (pidRef.get() == -1L && System.currentTimeMillis() < deadline) {
-                delay(50L)
+                delay(50.milliseconds)
             }
             val pid = pidRef.get()
             assertTrue(pid > 0L, "Expected subprocess to report its PID before cancellation")
@@ -98,7 +99,7 @@ class AdbManagerProcessTest {
             val exitDeadline = System.currentTimeMillis() + 3_000L
             var alive = ProcessHandle.of(pid).map { it.isAlive }.orElse(false) == true
             while (alive && System.currentTimeMillis() < exitDeadline) {
-                delay(50L)
+                delay(50.milliseconds)
                 alive = ProcessHandle.of(pid).map { it.isAlive }.orElse(false) == true
             }
             assertFalse(alive, "Expected subprocess PID $pid to be terminated after cancellation")
@@ -122,7 +123,7 @@ class AdbManagerProcessTest {
                 cancellable = false,
             )
         }
-        delay(200L)
+        delay(200.milliseconds)
         job.cancel()
         job.join()
         assertTrue(result != null && !result.timedOut && result.exitCode == 0)

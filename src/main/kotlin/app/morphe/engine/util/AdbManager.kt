@@ -749,7 +749,6 @@ class AdbManager {
                     targetDevice.id,
                     installCommands,
                     timeoutMs = TRANSFER_PROCESS_TIMEOUT_MS,
-                    cancellable = false,
                 )
                 if (result.isFailure) {
                     result
@@ -833,7 +832,6 @@ class AdbManager {
                 targetDevice.id,
                 unmountCmds,
                 timeoutMs = TRANSFER_PROCESS_TIMEOUT_MS,
-                cancellable = false,
             )
             if (result.isFailure) {
                 val err = result.exceptionOrNull()?.message ?: "Unmount failed"
@@ -998,7 +996,6 @@ class AdbManager {
                 adb,
                 deviceId,
                 "mkdir -p /data/adb/service.d && mv \"$remoteTmp\" \"$remoteScriptPath\" && chmod 755 \"$remoteScriptPath\"",
-                cancellable = false,
             )
             if (suResult.isFailure) {
                 val err = suResult.exceptionOrNull()?.message ?: "root command failed"
@@ -1027,14 +1024,13 @@ class AdbManager {
         deviceId: String,
         command: String,
         timeoutMs: Long = DEFAULT_PROCESS_TIMEOUT_MS,
-        cancellable: Boolean = true,
     ): Result<String> = withContext(Dispatchers.IO) {
         for (suBinary in listOf("su -mm -c", "su -c")) {
             try {
                 val res = runProcess(
                     ProcessBuilder(adb, "-s", deviceId, "shell", "$suBinary '$command'").redirectErrorStream(true),
                     timeoutMs = timeoutMs,
-                    cancellable = cancellable,
+                    cancellable = false,
                 )
                 val output = res.text.trim()
                 val exitCode = res.exitCode
