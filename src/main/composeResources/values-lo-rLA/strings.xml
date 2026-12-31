@@ -979,7 +979,7 @@
     <string name="settings_notifications_desc">ສະແດງການແຈ້ງເຕືອນເມື່ອການປັບແຕ່ງ ຫຼື ການຕິດຕັ້ງສຳເລັດໃນພື້ນຫຼັງ</string>
     <string name="settings_notifications_test">ສົ່ງການທົດສອບ</string>
     <string name="settings_notifications_patching_title">Patching ສຳເລັດແລ້ວ</string>
-    <string name="settings_notifications_patching_desc">ແຈ້ງເຕືອນເມື່ອການ patching ສຳເລັດ ຫຼື ລົ້ມເຫຼວ</string>
+    <string name="settings_notifications_patching_desc">ແຈ້ງເຕືອນເມື່ອການປັບປຸງແບບດ່ຽວ ຫຼື ແບບກຸ່ມ ສຳເລັດ ຫຼື ລົ້ມເຫຼວ</string>
     <string name="settings_notifications_install_title">ການຕິດຕັ້ງສຳເລັດ ຫຼື ລົ້ມເຫຼວ</string>
     <string name="settings_notifications_install_desc">ແຈ້ງເຕືອນເມື່ອການຕິດຕັ້ງສຳເລັດ ຫຼື ລົ້ມເຫຼວໃນອຸປະກອນ</string>
     <string name="settings_notifications_sound_title">ຫຼິ້ນສຽງ</string>
@@ -1037,6 +1037,12 @@
     <string name="notification_installed_title">%1$s ຖືກຕິດຕັ້ງແລ້ວ</string>
     <string name="notification_installed_body">ຕິດຕັ້ງໃນ %1$s</string>
     <string name="notification_install_failed_title">ຕິດຕັ້ງ %1$s ບໍ່ສຳເລັດ</string>
+    <string name="notification_batch_patch_partial_title">ການປັບປຸງແບບກຸ່ມສຳເລັດແລ້ວ</string>
+    <string name="notification_batch_patch_partial_body">ປັບປຸງແລ້ວ %1$d, ຜິດພາດ %2$d</string>
+    <string name="notification_batch_install_partial_body">ຜິດພາດ %1$d ໃນ %2$s</string>
+    <string name="notification_mounted_title">%1$s ຖືກຕິດຕັ້ງແລ້ວ</string>
+    <string name="notification_mounted_body">ຕິດຕັ້ງໃນ %1$s</string>
+    <string name="notification_mount_failed_title">ບໍ່ສາມາດຕິດຕັ້ງ %1$s ໄດ້</string>
     <string name="notification_test_title">ການແຈ້ງເຕືອນທົດສອບ</string>
     <string name="notification_test_body">ການແຈ້ງເຕືອນຈະປາກົດຂຶ້ນທີ່ນີ້ ເມື່ອການປັບປຸງ ຫຼື ການຕິດຕັ້ງໃນພື້ນຫຼັງສຳເລັດ</string>
     <!-- Settings - Appearance -->

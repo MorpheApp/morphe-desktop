@@ -1012,7 +1012,7 @@
     <string name="settings_notifications_desc">Näytä ilmoitus, kun muokkaus tai asennus valmistuu taustalla</string>
     <string name="settings_notifications_test">Lähetä testi</string>
     <string name="settings_notifications_patching_title">Muokkaus valmistui</string>
-    <string name="settings_notifications_patching_desc">Ilmoita, kun paikkaus onnistuu tai epäonnistuu</string>
+    <string name="settings_notifications_patching_desc">Ilmoita, kun yksittäinen tai eräpäivitys onnistuu tai epäonnistuu</string>
     <string name="settings_notifications_install_title">Asennus valmistui tai epäonnistui</string>
     <string name="settings_notifications_install_desc">Ilmoita, kun asennus valmistuu tai epäonnistuu laitteella</string>
     <string name="settings_notifications_sound_title">Toista ääni</string>
@@ -1070,6 +1070,12 @@
     <string name="notification_installed_title">%1$s on asennettu</string>
     <string name="notification_installed_body">Asennettu %1$s</string>
     <string name="notification_install_failed_title">%1$s asennus epäonnistui</string>
+    <string name="notification_batch_patch_partial_title">Eräpäivitys valmistui</string>
+    <string name="notification_batch_patch_partial_body">%1$d korjattu, %2$d epäonnistui</string>
+    <string name="notification_batch_install_partial_body">%1$d epäonnistui kohteessa %2$s</string>
+    <string name="notification_mounted_title">%1$s on liitetty</string>
+    <string name="notification_mounted_body">Liitetty kohteeseen %1$s</string>
+    <string name="notification_mount_failed_title">%1$s liittäminen epäonnistui</string>
     <string name="notification_test_title">Testi-ilmoitus</string>
     <string name="notification_test_body">Ilmoitukset näkyvät täällä, kun paikkaus tai asennus valmistuu taustalla</string>
     <!-- Settings - Appearance -->

@@ -170,4 +170,32 @@
         <item quantity="one">%1$d жашыруулган колдонмо колдонмолор тизмесине кайтарылат</item>
         <item quantity="other">Бардык %1$d жашыруулган колдонмолор колдонмолор тизмесине кайтарылат</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d тиркеме патчталды</item>
+        <item quantity="other">%1$d тиркеме патчталды</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">%1$d тиркеме үчүн патчтоо ишке ашкан жок</item>
+        <item quantity="other">%1$d тиркеме үчүн патчтоо ишке ашкан жок</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d тиркеме орнотулду</item>
+        <item quantity="other">%1$d тиркеме орнотулду</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d тиркемени орнотуу мүмкүн болгон жок</item>
+        <item quantity="other">%1$d тиркемени орнотуу мүмкүн болгон жок</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d тиркеменин %1$d-си орнотулду</item>
+        <item quantity="other">%2$d тиркеменин %1$d-си орнотулду</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s %3$d түзүлүштүн %2$d-сине орнотулду</item>
+        <item quantity="other">%1$s %3$d түзүлүштүн %2$d-сине орнотулду</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s %3$d түзүлүштүн %2$d-сине туташтырылды</item>
+        <item quantity="other">%1$s %3$d түзүлүштүн %2$d-сине туташтырылды</item>
+    </plurals>
 </resources>

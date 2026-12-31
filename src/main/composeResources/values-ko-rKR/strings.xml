@@ -1025,7 +1025,7 @@
     <string name="settings_notifications_desc">백그라운드에서 패치 또는 설치가 완료되면 알림을 표시합니다</string>
     <string name="settings_notifications_test">테스트 전송</string>
     <string name="settings_notifications_patching_title">패치 완료</string>
-    <string name="settings_notifications_patching_desc">패치 성공 또는 실패 시 알림</string>
+    <string name="settings_notifications_patching_desc">단일 또는 일괄 패치 성공 또는 실패 시 알림</string>
     <string name="settings_notifications_install_title">설치 완료 또는 실패</string>
     <string name="settings_notifications_install_desc">기기에서 설치가 완료되거나 실패했을 때 알림</string>
     <string name="settings_notifications_sound_title">소리 재생</string>
@@ -1083,6 +1083,12 @@
     <string name="notification_installed_title">%1$s이 설치됨</string>
     <string name="notification_installed_body">%1$s에 설치됨</string>
     <string name="notification_install_failed_title">%1$s 설치 실패</string>
+    <string name="notification_batch_patch_partial_title">일괄 패치 완료</string>
+    <string name="notification_batch_patch_partial_body">%1$d개 패치됨, %2$d개 실패함</string>
+    <string name="notification_batch_install_partial_body">%2$s에서 %1$d개 실패함</string>
+    <string name="notification_mounted_title">%1$s이(가) 마운트되었습니다</string>
+    <string name="notification_mounted_body">%1$s에 마운트됨</string>
+    <string name="notification_mount_failed_title">%1$s 마운트 실패</string>
     <string name="notification_test_title">테스트 알림</string>
     <string name="notification_test_body">백그라운드에서 패치 또는 설치가 완료되면 여기에 알림이 표시됩니다</string>
     <!-- Settings - Appearance -->

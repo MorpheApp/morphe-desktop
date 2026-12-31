@@ -170,4 +170,32 @@
         <item quantity="one">%1$d peidetud rakendus naaseb teie rakenduste loendisse</item>
         <item quantity="other">Kõik %1$d peidetud rakendust naasevad teie rakenduste loendisse</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d rakendus parandatud</item>
+        <item quantity="other">%1$d rakendust parandatud</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Parandamine ebaõnnestus %1$d rakenduse puhul</item>
+        <item quantity="other">Parandamine ebaõnnestus %1$d rakenduse puhul</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d rakendus installitud</item>
+        <item quantity="other">%1$d rakendust installitud</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d rakenduse installimine ebaõnnestus</item>
+        <item quantity="other">%1$d rakenduse installimine ebaõnnestus</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d rakendus %2$d-st installitud</item>
+        <item quantity="other">%1$d rakendust %2$d-st installitud</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s installitud %2$d seadmele %3$d-st</item>
+        <item quantity="other">%1$s installitud %2$d seadmele %3$d-st</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s onnutatud %2$d seadme %3$d seast</item>
+        <item quantity="other">%1$s onnutatud %2$d seadmet %3$d seast</item>
+    </plurals>
 </resources>

@@ -254,4 +254,46 @@
         <item quantity="few">Vseh %1$d skritih aplikacij se bo vrnilo na seznam aplikacij</item>
         <item quantity="other">Vse %1$d skritih aplikacij se bodo vrnile na seznam aplikacij</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d aplikacija popravljena</item>
+        <item quantity="two">%1$d aplikacij popravljenih</item>
+        <item quantity="few">%1$d aplikacij popravljenih</item>
+        <item quantity="other">%1$d aplikacij popravljenih</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Popravek %1$d aplikacije je spodbil</item>
+        <item quantity="two">Popravek %1$d aplikacij je spodbil</item>
+        <item quantity="few">Popravek %1$d aplikacij je spodbil</item>
+        <item quantity="other">Popravek %1$d aplikacij ni uspel</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d aplikacija nameščena</item>
+        <item quantity="two">%1$d aplikaciji nameščeni</item>
+        <item quantity="few">%1$d aplikacije nameščene</item>
+        <item quantity="other">%1$d aplikacij nameščenih</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Namestitev %1$d aplikacije ni uspela</item>
+        <item quantity="two">Namestavitev %1$d aplikacij ni uspela</item>
+        <item quantity="few">Namestavitev %1$d aplikacij ni uspela</item>
+        <item quantity="other">Namestavitev %1$d aplikacij ni uspela</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Namestavljena je %1$d od %2$d aplikacij</item>
+        <item quantity="two">Namestavljenih je %1$d od %2$d aplikacij</item>
+        <item quantity="few">Namestavljenih je %1$d od %2$d aplikacij</item>
+        <item quantity="other">Namestavljenih je %1$d od %2$d aplikacij</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s nameščeno na %2$d od %3$d napravy</item>
+        <item quantity="two">%1$s nameščeno na %2$d od %3$d naprav</item>
+        <item quantity="few">%1$s nameščeno na %2$d od %3$d naprav</item>
+        <item quantity="other">%1$s nameščeno na %2$d od %3$d naprav</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s montirano na %2$d od %3$d napravy</item>
+        <item quantity="two">%1$s montirano na %2$d od %3$d naprav</item>
+        <item quantity="few">%1$s montirano na %2$d od %3$d naprav</item>
+        <item quantity="other">%1$s montirano na %2$d od %3$d naprav</item>
+    </plurals>
 </resources>

@@ -979,7 +979,7 @@
     <string name="settings_notifications_desc">Фондық режимде патштау немесе орнату аяқталғанда хабарландыруды көрсету</string>
     <string name="settings_notifications_test">Тест жіберу</string>
     <string name="settings_notifications_patching_title">Патчтау аяқталды</string>
-    <string name="settings_notifications_patching_desc">Патчтау сәтті аяқталғанда немесе қателік болғанда хабарлау</string>
+    <string name="settings_notifications_patching_desc">Жеке немесе топтық патчинг сәтті аяқталғанда немесе қателік occurred кезінде хабарлау</string>
     <string name="settings_notifications_install_title">Орнату аяқталды немесе сәтсіз аяқталды</string>
     <string name="settings_notifications_install_desc">Құрылғыда орнату аяқталғанда немесе сәтсіз аяқталғанда хабарлау</string>
     <string name="settings_notifications_sound_title">Дыбысты қосу</string>
@@ -1037,6 +1037,12 @@
     <string name="notification_installed_title">%1$s орнатылды</string>
     <string name="notification_installed_body">%1$s күні орнатылды</string>
     <string name="notification_install_failed_title">%1$s орнату сәтсіз аяқталды</string>
+    <string name="notification_batch_patch_partial_title">Топтық патчинг аяқталды</string>
+    <string name="notification_batch_patch_partial_body">%1$d түзетілді, %2$d сәтсіз аяқталды</string>
+    <string name="notification_batch_install_partial_body">%2$s құрылғысында %1$d сәтсіз аяқталды</string>
+    <string name="notification_mounted_title">%1$s орнатылды</string>
+    <string name="notification_mounted_body">%1$s құрылғысына орнатылды</string>
+    <string name="notification_mount_failed_title">%1$s құрылғысын орнату сәтсіз аяқталды</string>
     <string name="notification_test_title">Сынақ хабарландыруы</string>
     <string name="notification_test_body">Фондық режимде патчтау немесе орнату аяқталғанда хабарландырулар осында пайда болады</string>
     <!-- Settings - Appearance -->

@@ -170,4 +170,32 @@
         <item quantity="one">%1$d gizli uygulama, uygulama listenize geri dönecek</item>
         <item quantity="other">%1$d gizli uygulamanın tamamı, uygulama listenize geri dönecek</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d uygulama yamandı</item>
+        <item quantity="other">%1$d uygulama yamandı</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">%1$d uygulama için yamama başarısız oldu</item>
+        <item quantity="other">%1$d uygulama için yamama başarısız oldu</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d uygulama yüklendi</item>
+        <item quantity="other">%1$d uygulama yüklendi</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d uygulama yüklenemedi</item>
+        <item quantity="other">%1$d uygulama yüklenemedi</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d uygulamanın %1$d'si yüklendi</item>
+        <item quantity="other">%2$d uygulamanın %1$d'si yüklendi</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s, %3$d cihazın %2$d'sine yüklendi</item>
+        <item quantity="other">%1$s, %3$d cihazın %2$d'sine yüklendi</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s, %3$d cihazın %2$d'sine bağlandı</item>
+        <item quantity="other">%1$s, %3$d cihazdan %2$d tanesine bağlandı</item>
+    </plurals>
 </resources>

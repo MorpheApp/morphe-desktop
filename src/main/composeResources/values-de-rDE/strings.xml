@@ -1020,7 +1020,7 @@
     <string name="settings_notifications_desc">Eine Benachrichtigung anzeigen, wenn das Patchen oder die Installation im Hintergrund abgeschlossen ist</string>
     <string name="settings_notifications_test">Test senden</string>
     <string name="settings_notifications_patching_title">Patch-Vorgang abgeschlossen</string>
-    <string name="settings_notifications_patching_desc">Benachrichtigen, wenn das Patchen erfolgreich war oder fehlgeschlagen ist</string>
+    <string name="settings_notifications_patching_desc">Benachrichtigen, wenn ein einzelnes oder ein Stapel-Patching erfolgreich war oder fehlgeschlagen ist</string>
     <string name="settings_notifications_install_title">Installation abgeschlossen oder fehlgeschlagen</string>
     <string name="settings_notifications_install_desc">Benachrichtigen, wenn die Installation auf einem Gerät abgeschlossen wurde oder fehlgeschlagen ist</string>
     <string name="settings_notifications_sound_title">Ton abspielen</string>
@@ -1078,6 +1078,12 @@
     <string name="notification_installed_title">%1$s ist installiert</string>
     <string name="notification_installed_body">Installiert am %1$s</string>
     <string name="notification_install_failed_title">Installation von %1$s fehlgeschlagen</string>
+    <string name="notification_batch_patch_partial_title">Stapel-Patching beendet</string>
+    <string name="notification_batch_patch_partial_body">%1$d gepatcht, %2$d fehlgeschlagen</string>
+    <string name="notification_batch_install_partial_body">%1$d fehlgeschlagen auf %2$s</string>
+    <string name="notification_mounted_title">%1$s ist gemountet</string>
+    <string name="notification_mounted_body">Gemountet auf %1$s</string>
+    <string name="notification_mount_failed_title">Mounten von %1$s fehlgeschlagen</string>
     <string name="notification_test_title">Test-Benachrichtigung</string>
     <string name="notification_test_body">Benachrichtigungen erscheinen hier, wenn das Patchen oder die Installation im Hintergrund abgeschlossen ist</string>
     <!-- Settings - Appearance -->

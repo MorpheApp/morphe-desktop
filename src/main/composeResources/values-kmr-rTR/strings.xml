@@ -981,7 +981,7 @@
     <string name="settings_notifications_desc">Dema ku patching an sazkirin di paşbingavê de bi dawî dibe, agahdariyekê nîşan bide</string>
     <string name="settings_notifications_test">Testê bişîne</string>
     <string name="settings_notifications_patching_title">Patching bi dawî bû</string>
-    <string name="settings_notifications_patching_desc">Dema ku patching bi ser bikeve an bi şaşbikeve agahdar bike</string>
+    <string name="settings_notifications_patching_desc">Dema patchkirina tekik an a batchê bi ser bikeve an bişike agahdar be</string>
     <string name="settings_notifications_install_title">Sazkirin bi dawî bû an bi şaşbikeve</string>
     <string name="settings_notifications_install_desc">Dema ku sazkirin li ser amûrê bi dawî dibe an bi şaşbikeve agahdar bike</string>
     <string name="settings_notifications_sound_title">Dengekî lê bide</string>
@@ -1039,6 +1039,12 @@
     <string name="notification_installed_title">%1$s hat sazkirin</string>
     <string name="notification_installed_body">Di %1$s de hate sazkirin</string>
     <string name="notification_install_failed_title">Sazkirina %1$s têk çû</string>
+    <string name="notification_batch_patch_partial_title">Patchkirina batchê bi dawî bû</string>
+    <string name="notification_batch_patch_partial_body">%1$d hatin patchkirin, %2$d têk çûn</string>
+    <string name="notification_batch_install_partial_body">%1$d li ser %2$s têk çûn</string>
+    <string name="notification_mounted_title">%1$s hatiye mountkirin</string>
+    <string name="notification_mounted_body">Li ser %1$s hatiye mountkirin</string>
+    <string name="notification_mount_failed_title">Mountkirina %1$s neser ket</string>
     <string name="notification_test_title">Agahdariya testê</string>
     <string name="notification_test_body">Dema ku çêkirin an sazkirin di paşperdeyê de bi dawî dibe, agahdarî li virê nayên</string>
     <!-- Settings - Appearance -->

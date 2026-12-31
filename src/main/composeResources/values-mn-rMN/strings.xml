@@ -1013,7 +1013,7 @@
     <string name="settings_notifications_desc">Арын горимд патчилах эсвэл суулгах үйл явц дуусах үед мэдэгдэл харуулах</string>
     <string name="settings_notifications_test">Тест илгээх</string>
     <string name="settings_notifications_patching_title">Патчилах үйл явц дууслаа</string>
-    <string name="settings_notifications_patching_desc">Патчилах үйл явц амжилттай болсон эсвэл алдаа гарсан үед мэдэгдэх</string>
+    <string name="settings_notifications_patching_desc">Нэг эсвэл багц патч хийхэд амжилттай эсвэл алдаа гарсан үед мэдэгдэл илгээх</string>
     <string name="settings_notifications_install_title">Суулгалт дууслаа эсвэл алдаа гарлаа</string>
     <string name="settings_notifications_install_desc">Төхөөрөмж дээр суулгалт дууссан эсвэл бүтэлгүйтсэн үед мэдэгдэх</string>
     <string name="settings_notifications_sound_title">Дуу гаргах</string>
@@ -1071,6 +1071,12 @@
     <string name="notification_installed_title">%1$s суурилагдлаа</string>
     <string name="notification_installed_body">%1$s дээр суурилуулагдсан</string>
     <string name="notification_install_failed_title">%1$s-ийг суулгаж чадсангүй</string>
+    <string name="notification_batch_patch_partial_title">Багц патч хийх үйл явц дууслаа</string>
+    <string name="notification_batch_patch_partial_body">%1$d засагдсан, %2$d бүтэлгүйтвэл болсон</string>
+    <string name="notification_batch_install_partial_body">%2$s дээр %1$d бүтэлгүйтвэл болсон</string>
+    <string name="notification_mounted_title">%1$s холбогдсон</string>
+    <string name="notification_mounted_body">%1$s дээр холбогдсон</string>
+    <string name="notification_mount_failed_title">%1$s-ийг холбож чадсангүй</string>
     <string name="notification_test_title">Тест мэдэгдэл</string>
     <string name="notification_test_body">Арын горимд патчлалт эсвэл суурилалт дуусах үед мэдэгдлүүд энд гарна</string>
     <!-- Settings - Appearance -->

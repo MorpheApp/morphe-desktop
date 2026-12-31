@@ -1016,7 +1016,7 @@
     <string name="settings_notifications_desc">Jakinarazpen bat erakutsi patching-a edo instalazioa atzealdean amaitu denean</string>
     <string name="settings_notifications_test">Probak bidali</string>
     <string name="settings_notifications_patching_title">Patching-a amaituta</string>
-    <string name="settings_notifications_patching_desc">Jakinarazi patching-a arrakastetsua edo huts egin denean</string>
+    <string name="settings_notifications_patching_desc">Jakinarazi patching bakarka edo masiboki egitea arrakastetsua edo huts egin denean</string>
     <string name="settings_notifications_install_title">Instalazioa amaituta edo huts egin duna</string>
     <string name="settings_notifications_install_desc">Jakinarazi instalazioa gailu batean amaitu edo huts egin denean</string>
     <string name="settings_notifications_sound_title">Sundu bat playedu</string>
@@ -1074,6 +1074,12 @@
     <string name="notification_installed_title">%1$s instalatuta dago</string>
     <string name="notification_installed_body">%1$s-n instalatuta</string>
     <string name="notification_install_failed_title">%1$s instalatzeak huts egin du</string>
+    <string name="notification_batch_patch_partial_title">Patch masiboa amaieratu da</string>
+    <string name="notification_batch_patch_partial_body">%1$d patchingatuta, %2$d huts egin ditu</string>
+    <string name="notification_batch_install_partial_body">%1$d huts egin du %2$s-en</string>
+    <string name="notification_mounted_title">%1$s muntatuta dago</string>
+    <string name="notification_mounted_body">%1$s-en muntatuta</string>
+    <string name="notification_mount_failed_title">%1$s muntatzen huts egin du</string>
     <string name="notification_test_title">Jakinarazpen proba</string>
     <string name="notification_test_body">Jakinarazpenak hemen agertuko dira atzean patching-a edo instalazioa amaitu ethane</string>
     <!-- Settings - Appearance -->

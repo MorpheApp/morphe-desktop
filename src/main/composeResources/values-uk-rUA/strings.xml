@@ -1025,7 +1025,7 @@
     <string name="settings_notifications_desc">Показувати сповіщення, коли патчинг або встановлення завершується у фоновому режимі</string>
     <string name="settings_notifications_test">Надіслати тестове сповіщення</string>
     <string name="settings_notifications_patching_title">Патчинг завершено</string>
-    <string name="settings_notifications_patching_desc">Повідомляти про успіх або помилку патчингу</string>
+    <string name="settings_notifications_patching_desc">Повідомляти про успіх або помилку індивідуального чи пакетного патчингу</string>
     <string name="settings_notifications_install_title">Встановлення завершено або не вдалося</string>
     <string name="settings_notifications_install_desc">Повідомляти, коли встановлення на пристрої завершується або завершується помилкою</string>
     <string name="settings_notifications_sound_title">Відтворювати звук</string>
@@ -1083,6 +1083,12 @@
     <string name="notification_installed_title">%1$s встановлено</string>
     <string name="notification_installed_body">Встановлено на %1$s</string>
     <string name="notification_install_failed_title">Не вдалося встановити %1$s</string>
+    <string name="notification_batch_patch_partial_title">Пакетний патчинг завершено</string>
+    <string name="notification_batch_patch_partial_body">%1$d пропатчено, %2$d невдало</string>
+    <string name="notification_batch_install_partial_body">%1$d не вдалося на %2$s</string>
+    <string name="notification_mounted_title">%1$s змонтовано</string>
+    <string name="notification_mounted_body">Змонтовано на %1$s</string>
+    <string name="notification_mount_failed_title">Не вдалося змонтувати %1$s</string>
     <string name="notification_test_title">Тестове сповіщення</string>
     <string name="notification_test_body">Сповіщення з'являтимуться тут, коли патчинг або встановлення завершиться у фоновому режимі</string>
     <!-- Settings - Appearance -->

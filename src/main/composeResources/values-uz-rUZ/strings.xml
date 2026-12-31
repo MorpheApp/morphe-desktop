@@ -1012,7 +1012,7 @@
     <string name="settings_notifications_desc">Patchlash yoki o'rnatish fonda yakunlanganda bildirishnomani ko'rsatish</string>
     <string name="settings_notifications_test">Test yuborish</string>
     <string name="settings_notifications_patching_title">Patchlash yakunlandi</string>
-    <string name="settings_notifications_patching_desc">Patchlash muvaffaqiyatli yoki muvaffaqiyatsiz yakunlanganda xabar berish</string>
+    <string name="settings_notifications_patching_desc">Yakka tartibda yoki ommaviy patchlash muvaffaqiyatli yakunlanganda yoki xatolik yuz berganda xabar berish</string>
     <string name="settings_notifications_install_title">O'rnatish yakunlandi yoki xato yuz berdi</string>
     <string name="settings_notifications_install_desc">Qurilmada o'rnatish yakunlanganda yoki xato yuz berganda xabar berish</string>
     <string name="settings_notifications_sound_title">Ovozni yoqish</string>
@@ -1070,6 +1070,12 @@
     <string name="notification_installed_title">%1$s o'rnatildi</string>
     <string name="notification_installed_body">%1$s sanasida o'rnatilgan</string>
     <string name="notification_install_failed_title">%1$s o'rnatishda xatolik yuz berdi</string>
+    <string name="notification_batch_patch_partial_title">Ommaviy patchlash yakunlandi</string>
+    <string name="notification_batch_patch_partial_body">%1$d ta tuzatildi, %2$d ta xatolik yuz berdi</string>
+    <string name="notification_batch_install_partial_body">%2$s da %1$d ta xatolik yuz berdi</string>
+    <string name="notification_mounted_title">%1$s ulandi</string>
+    <string name="notification_mounted_body">%1$s ga ulandi</string>
+    <string name="notification_mount_failed_title">%1$s ni ulashda xatolik yuz berdi</string>
     <string name="notification_test_title">Test bildirishnomasi</string>
     <string name="notification_test_body">Patch qilish yoki o'rnatish fonda yakunlanganda bildirishnomalar shu yerda paydo bo'ladi</string>
     <!-- Settings - Appearance -->

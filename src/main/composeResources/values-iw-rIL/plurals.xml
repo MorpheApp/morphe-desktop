@@ -207,4 +207,39 @@
         <item quantity="two">%1$d אפליקציות הופנו חזרה</item>
         <item quantity="other">%1$d אפליקציות הופנו חזרה</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d אפליקציה תוקנה</item>
+        <item quantity="two">%1$d אפליקציות תוקנו</item>
+        <item quantity="other">%1$d אפליקציות תוקנו</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">התיקון נכשל עבור %1$d אפליקציה</item>
+        <item quantity="two">התיקון נכשל עבור %1$d אפליקציות</item>
+        <item quantity="other">התיקון נכשל עבור %1$d אפליקציות</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d אפליקציה הותקנה</item>
+        <item quantity="two">%1$d אפליקציות הותקנו</item>
+        <item quantity="other">%1$d אפליקציות הותקנו</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">ההתקנה של %1$d אפליקציה נכשלה</item>
+        <item quantity="two">ההתקנה של %1$d אפליקציות נכשלה</item>
+        <item quantity="other">ההתקנה של %1$d אפליקציות נכשלה</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d מתוך %2$d אפליקציות הותקנה</item>
+        <item quantity="two">%1$d מתוך %2$d אפליקציות הותקנו</item>
+        <item quantity="other">%1$d מתוך %2$d אפליקציות הותקנו</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s הותקן ב-%2$d מתוך %3$d מכשירים</item>
+        <item quantity="two">%1$s הותקן ב-%2$d מתוך %3$d מכשירים</item>
+        <item quantity="other">%1$s הותקן ב-%2$d מתוך %3$d מכשירים</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s מותקן במכשיר %2$d מתוך %3$d</item>
+        <item quantity="two">%1$s מותקן ב-%2$d מתוך %3$d מכשירים</item>
+        <item quantity="other">%1$s מותקן ב-%2$d מתוך %3$d מכשירים</item>
+    </plurals>
 </resources>

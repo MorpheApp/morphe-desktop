@@ -978,7 +978,7 @@
     <string name="settings_notifications_desc">Rodyti pranešimą, kai fone baigiasi pataisymas arba diegimas</string>
     <string name="settings_notifications_test">Siųsti testą</string>
     <string name="settings_notifications_patching_title">Pataisymas baigtas</string>
-    <string name="settings_notifications_patching_desc">Pranešti, kai pataisymas pavyksta arba nepavyksta</string>
+    <string name="settings_notifications_patching_desc">Pranešti, kai pavienių arba paketinių pataisymų procesas pavyksta arba nepavyksta</string>
     <string name="settings_notifications_install_title">Įdiegimas baigėsi arba nepavyko的に</string>
     <string name="settings_notifications_install_desc">Pranešti, kai įdiegimas į įrenginį baigiasi arba nepavyksta</string>
     <string name="settings_notifications_sound_title">Leidžiamas garsas</string>
@@ -1036,6 +1036,10 @@
     <string name="notification_installed_title">%1$s įdiegta</string>
     <string name="notification_installed_body">Įdiegta %1$s</string>
     <string name="notification_install_failed_title">Nepavyko įdiegti %1$s</string>
+    <string name="notification_batch_patch_partial_title">Paketinių pataisymų procesas baigėsi</string>
+    <string name="notification_mounted_title">%1$s pritvyrta</string>
+    <string name="notification_mounted_body">Pritvyrta %1$s</string>
+    <string name="notification_mount_failed_title">Nepavyko pritvirtinti %1$s</string>
     <string name="notification_test_title">Testinis pranešimas</string>
     <string name="notification_test_body">Pranešimai pasirodys čia, kai fone baigsis patch'avimas arba diegimas</string>
     <!-- Settings - Appearance -->

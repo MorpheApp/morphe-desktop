@@ -1013,7 +1013,7 @@
     <string name="settings_notifications_desc">Prikaži obvestilo, ko se popravljanje ali namestitev v ozadju konča</string>
     <string name="settings_notifications_test">Pošlji test</string>
     <string name="settings_notifications_patching_title">Popravljanje končano</string>
-    <string name="settings_notifications_patching_desc">Obveščaj, če je zakrpanje uspelo ali odpalo</string>
+    <string name="settings_notifications_patching_desc">Obavesti, ko posamezno ali skupajsno krpanje uspe ali ne uspe</string>
     <string name="settings_notifications_install_title">Namestitev končana ali odpala</string>
     <string name="settings_notifications_install_desc">Obveščaj, ko namestitev na napravo konča ali odpade</string>
     <string name="settings_notifications_sound_title">Vorodaj zvok</string>
@@ -1071,6 +1071,12 @@
     <string name="notification_installed_title">%1$s je nameščen</string>
     <string name="notification_installed_body">Nameščeno dne %1$s</string>
     <string name="notification_install_failed_title">Nameščitev %1$s ni uspela</string>
+    <string name="notification_batch_patch_partial_title">Skupajsno krpanje je končano</string>
+    <string name="notification_batch_patch_partial_body">%1$d popravljenih, %2$d neuspelih</string>
+    <string name="notification_batch_install_partial_body">%1$d neuspelih na %2$s</string>
+    <string name="notification_mounted_title">%1$s je montiran</string>
+    <string name="notification_mounted_body">Montirano na %1$s</string>
+    <string name="notification_mount_failed_title">Montiranje %1$s ni uspelo</string>
     <string name="notification_test_title">Testno obvestilo</string>
     <string name="notification_test_body">Obvestila se bodo pojavila tukaj, ko se popravljanje ali nameščitev v ozadju končata</string>
     <!-- Settings - Appearance -->

@@ -1011,7 +1011,7 @@
     <string name="settings_notifications_desc">Прикажи обавештење када закрпљивање или инсталација заврше у позадини</string>
     <string name="settings_notifications_test">Пошаљи тест</string>
     <string name="settings_notifications_patching_title">Закрпљивање завршено</string>
-    <string name="settings_notifications_patching_desc">Обавести када закрпљивање успе или неуспе</string>
+    <string name="settings_notifications_patching_desc">Обавести када појединачно или групно patched-овање успе или неуспе</string>
     <string name="settings_notifications_install_title">Инсталација завршена или неуспешна</string>
     <string name="settings_notifications_install_desc">Обавести када инсталација заврши или неуспе на уређају</string>
     <string name="settings_notifications_sound_title">Пусти звук</string>
@@ -1069,6 +1069,10 @@
     <string name="notification_installed_title">%1$s је инсталиран</string>
     <string name="notification_installed_body">Инсталирано на %1$s</string>
     <string name="notification_install_failed_title">Инсталирање %1$s није успело</string>
+    <string name="notification_batch_patch_partial_title">Групно patched-овање је завршено</string>
+    <string name="notification_mounted_title">%1$s је монтирано</string>
+    <string name="notification_mounted_body">Монтирано на %1$s</string>
+    <string name="notification_mount_failed_title">Неуспешно монтирање %1$s</string>
     <string name="notification_test_title">Тест обавештење</string>
     <string name="notification_test_body">Обавештења ће се појавити овде када се закрпљивање или инсталација заврше у позадини</string>
     <!-- Settings - Appearance -->

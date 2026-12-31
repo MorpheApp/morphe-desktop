@@ -170,4 +170,32 @@
         <item quantity="one">%1$d falið app mun skila sér í applistann þinn</item>
         <item quantity="other">Öll %1$d faldar forrit munu snúa aftur í forritalistann þinn</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d forrit lagað</item>
+        <item quantity="other">%1$d forrit lögð</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Lögun mistókst fyrir %1$d forriti</item>
+        <item quantity="other">Lögun mistókst fyrir %1$d forritum</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d forrit uppsett</item>
+        <item quantity="other">%1$d forrit uppsett</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Ekki tókst að uppsetja %1$d app</item>
+        <item quantity="other">Ekki tókst að uppsetja %1$d app</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d af %2$d app uppsett</item>
+        <item quantity="other">%1$d af %2$d app uppsett</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s uppsett á %2$d af %3$d tækjum</item>
+        <item quantity="other">%1$s uppsett á %2$d af %3$d tækjum</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s tengt við %2$d af %3$d tæki</item>
+        <item quantity="other">%1$s tengt við %2$d af %3$d tækjum</item>
+    </plurals>
 </resources>

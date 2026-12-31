@@ -1011,7 +1011,7 @@
     <string name="settings_notifications_desc">Прикажи известување кога закрпувањето или инсталацијата ќе завршат во позадина</string>
     <string name="settings_notifications_test">Испрати тест</string>
     <string name="settings_notifications_patching_title">Закрпувањето заврши</string>
-    <string name="settings_notifications_patching_desc">Извести кога закрпувањето ќе успее или не успее</string>
+    <string name="settings_notifications_patching_desc">Известувај кога поединечното или групното закрпување ќе успее или ќе неуспее</string>
     <string name="settings_notifications_install_title">Инсталацијата заврши или не успеа</string>
     <string name="settings_notifications_install_desc">Извести кога инсталацијата ќе заврши или не успее на уредот</string>
     <string name="settings_notifications_sound_title">Пушти звук</string>
@@ -1069,6 +1069,12 @@
     <string name="notification_installed_title">%1$s е инсталиран</string>
     <string name="notification_installed_body">Инсталирано на %1$s</string>
     <string name="notification_install_failed_title">Неуспешна инсталација на %1$s</string>
+    <string name="notification_batch_patch_partial_title">Групното закрпување е завршено</string>
+    <string name="notification_batch_patch_partial_body">%1$d се закрпи, %2$d не успеа</string>
+    <string name="notification_batch_install_partial_body">%1$d не успеа на %2$s</string>
+    <string name="notification_mounted_title">%1$s е монтирано</string>
+    <string name="notification_mounted_body">Монтирано на %1$s</string>
+    <string name="notification_mount_failed_title">Неуспешно монтирање на %1$s</string>
     <string name="notification_test_title">Тест известување</string>
     <string name="notification_test_body">Известувањата ќе се појават овде кога закрпувањето или инсталацијата во позадина ќе завршат</string>
     <!-- Settings - Appearance -->

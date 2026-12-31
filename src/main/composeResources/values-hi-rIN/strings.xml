@@ -986,7 +986,7 @@
     <string name="settings_notifications_desc">जब बैकग्राउंड में पैचिंग या इंस्टॉलेशन पूरा हो जाए तो एक सूचना दिखाएं</string>
     <string name="settings_notifications_test">टेस्ट भेजें</string>
     <string name="settings_notifications_patching_title">पैचिंग पूरी हुई</string>
-    <string name="settings_notifications_patching_desc">पैचिंग सफल होने या विफल होने पर सूचित करें</string>
+    <string name="settings_notifications_patching_desc">सिंगल या बैच पैचिंग सफल होने या विफल होने पर सूचित करें</string>
     <string name="settings_notifications_install_title">इंस्टॉलेशन पूरा हुआ या विफल रहा</string>
     <string name="settings_notifications_install_desc">जब किसी डिवाइस पर इंस्टॉलेशन पूरा हो जाए या विफल हो जाए तो सूचित करें</string>
     <string name="settings_notifications_sound_title">ध्वनि बजाएं</string>
@@ -1044,6 +1044,12 @@
     <string name="notification_installed_title">%1$s इंस्टॉल हो गया है</string>
     <string name="notification_installed_body">%1$s पर इंस्टॉल किया गया</string>
     <string name="notification_install_failed_title">%1$s को इंस्टॉल करने में विफलता</string>
+    <string name="notification_batch_patch_partial_title">बैच पैचिंग समाप्त हुई</string>
+    <string name="notification_batch_patch_partial_body">%1$d पैच किए गए, %2$d विफल</string>
+    <string name="notification_batch_install_partial_body">%2$s पर %1$d विफल</string>
+    <string name="notification_mounted_title">%1$s माउंट हो गया है</string>
+    <string name="notification_mounted_body">%1$s पर माउंट किया गया</string>
+    <string name="notification_mount_failed_title">%1$s को माउंट करने में विफल</string>
     <string name="notification_test_title">टेस्ट नोटिफिकेशन</string>
     <string name="notification_test_body">जब बैकग्राउंड में पैचिंग या इंस्टॉलेशन पूरा हो जाएगा तो नोटिफिकेशन यहाँ दिखाई देंगे</string>
     <!-- Settings - Appearance -->

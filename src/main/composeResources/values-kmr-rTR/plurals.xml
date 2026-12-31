@@ -170,4 +170,32 @@
         <item quantity="one">%1$d appê veşartî dê vegere lîsteya appên te</item>
         <item quantity="other">Hemû %1$d appên veşartî dê vegerin lîsteya appên te</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d app hat patchkirin</item>
+        <item quantity="other">%1$d app hatin patchkirin</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Patchkirina %1$d appî bi sernekeft bû</item>
+        <item quantity="other">Patchkirina %1$d appan bi sernekeft bû</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d app hat sazkirin</item>
+        <item quantity="other">%1$d app hatin sazkirin</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Sazkirina %1$d aplikasyonê têk çû</item>
+        <item quantity="other">Sazkirina %1$d aplikasyonan têk çû</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d ji %2$d aplikasyon hatin sazkirin</item>
+        <item quantity="other">%1$d ji %2$d aplikasyonan hatin sazkirin</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s li ser %2$d ji %3$d amiran hat sazkirin</item>
+        <item quantity="other">%1$s li ser %2$d ji %3$d amiran hat sazkirin</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s li ser %2$d ji %3$d amiran hat monta kirin</item>
+        <item quantity="other">%1$s li ser %2$d ji %3$d amiran hatiye girêdan</item>
+    </plurals>
 </resources>

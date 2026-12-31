@@ -170,4 +170,32 @@
         <item quantity="one">I-app eyodwa efihliwe %1$d izobuyela ohlwini lwakho lwe-app</item>
         <item quantity="other">Ama-app afihliwe wonke %1$d azobuyela ohlwini lwakho lwe-app</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">i-app eyodwa i-patched %1$d</item>
+        <item quantity="other">ama-app angu-%1$d a-patched</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Ukupatsha kuhlulekile ku-app eyodwa %1$d</item>
+        <item quantity="other">Ukupatsha kuhlulekile kuma-app angu-%1$d</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">i-app eyodwa ifakiwe %1$d</item>
+        <item quantity="other">ama-app angu-%1$d afakiwe</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Kuhlulekile ukufaka i-app eyodwa %1$d</item>
+        <item quantity="other">Kuhlulekile ukufaka ohlelo %1$d</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">u %1$d we %2$d ohlelo olufakwe</item>
+        <item quantity="other">u %1$d we %2$d ohlelo olufakwe</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">u %1$s ufakwe ku %2$d we %3$d idivayisi</item>
+        <item quantity="other">u %1$s ufakwe ku %2$d we %3$d amadivayisi</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">u %1$s uxhunywe ku %2$d we %3$d idivayisi</item>
+        <item quantity="other">u %1$s uxhunywe ku %2$d we %3$d amadivayisi</item>
+    </plurals>
 </resources>

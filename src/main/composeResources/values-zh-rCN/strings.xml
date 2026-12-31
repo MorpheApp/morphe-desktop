@@ -1013,7 +1013,7 @@
     <string name="settings_notifications_desc">在后台补丁或安装完成时显示通知</string>
     <string name="settings_notifications_test">发送测试</string>
     <string name="settings_notifications_patching_title">补丁完成</string>
-    <string name="settings_notifications_patching_desc">在补丁成功或失败时通知</string>
+    <string name="settings_notifications_patching_desc">在单个或批量补丁成功或失败时通知</string>
     <string name="settings_notifications_install_title">安装完成或失败</string>
     <string name="settings_notifications_install_desc">设备安装完成或失败时发出通知</string>
     <string name="settings_notifications_sound_title">播放声音</string>
@@ -1071,6 +1071,12 @@
     <string name="notification_installed_title">%1$s 已安装</string>
     <string name="notification_installed_body">已安装于 %1$s</string>
     <string name="notification_install_failed_title">安装 %1$s 失败</string>
+    <string name="notification_batch_patch_partial_title">批量补丁已完成</string>
+    <string name="notification_batch_patch_partial_body">%1$d 个已修复，%2$d 个失败</string>
+    <string name="notification_batch_install_partial_body">%2$s 上有 %1$d 个失败</string>
+    <string name="notification_mounted_title">%1$s 已挂载</string>
+    <string name="notification_mounted_body">已挂载到 %1$s</string>
+    <string name="notification_mount_failed_title">挂载 %1$s 失败</string>
     <string name="notification_test_title">测试通知</string>
     <string name="notification_test_body">当后台补丁或安装完成时，通知将在此显示</string>
     <!-- Settings - Appearance -->

@@ -170,4 +170,32 @@
         <item quantity="one">%1$d rejtett alkalmazás visszatér az alkalmazáslistájába</item>
         <item quantity="other">Összesen %1$d rejtett alkalmazás visszakerül az alkalmazáslistájába</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d app javítva</item>
+        <item quantity="other">%1$d app javítva</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">A javítás sikertelen %1$d app esetében</item>
+        <item quantity="other">A javítás sikertelen %1$d app esetében</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d app telepítve</item>
+        <item quantity="other">%1$d app telepítve</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d alkalmazás telepítése sikertelen</item>
+        <item quantity="other">%1$d alkalmazás telepítése sikertelen</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d / %2$d alkalmazás telepítve</item>
+        <item quantity="other">%1$d / %2$d alkalmazás telepítve</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s telepítve %2$d / %3$d eszközre</item>
+        <item quantity="other">%1$s telepítve %2$d / %3$d eszközre</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s csatolva a %3$d eszközből a %2$d. eszközhöz</item>
+        <item quantity="other">%1$s csatolva a %3$d eszközből a %2$d. eszközhöz</item>
+    </plurals>
 </resources>

@@ -1013,7 +1013,7 @@
     <string name="settings_notifications_desc">แสดงการแจ้งเตือนเมื่อการแพตช์หรือการติดตั้งในพื้นหลังเสร็จสิ้น</string>
     <string name="settings_notifications_test">ส่งการทดสอบ</string>
     <string name="settings_notifications_patching_title">การแพตช์เสร็จสิ้น</string>
-    <string name="settings_notifications_patching_desc">แจ้งเตือนเมื่อการแพตช์สำเร็จหรือล้มเหลว</string>
+    <string name="settings_notifications_patching_desc">แจ้งเตือนเมื่อการแพตช์แบบเดี่ยวหรือแบบชุดสำเร็จหรือล้มเหลว</string>
     <string name="settings_notifications_install_title">การติดตั้งเสร็จสิ้นหรือล้มเหลว</string>
     <string name="settings_notifications_install_desc">แจ้งเตือนเมื่อการติดตั้งบนอุปกรณ์เสร็จสิ้นหรือล้มเหลว</string>
     <string name="settings_notifications_sound_title">เล่นเสียง</string>
@@ -1071,6 +1071,12 @@
     <string name="notification_installed_title">ติดตั้ง %1$s แล้ว</string>
     <string name="notification_installed_body">ติดตั้งแล้วเมื่อ %1$s</string>
     <string name="notification_install_failed_title">ไม่สามารถติดตั้ง %1$s ได้</string>
+    <string name="notification_batch_patch_partial_title">การแพตช์เป็นชุดเสร็จสิ้นแล้ว</string>
+    <string name="notification_batch_patch_partial_body">%1$d ถูกแพตช์, %2$d ล้มเหลว</string>
+    <string name="notification_batch_install_partial_body">%1$d ล้มเหลวบน %2$s</string>
+    <string name="notification_mounted_title">%1$s ถูกเมานต์แล้ว</string>
+    <string name="notification_mounted_body">เมานต์บน %1$s</string>
+    <string name="notification_mount_failed_title">ไม่สามารถเมานต์ %1$s ได้</string>
     <string name="notification_test_title">การแจ้งเตือนทดสอบ</string>
     <string name="notification_test_body">การแจ้งเตือนจะปรากฏที่นี่เมื่อการแพตช์หรือการติดตั้งในพื้นหลังเสร็จสิ้น</string>
     <!-- Settings - Appearance -->

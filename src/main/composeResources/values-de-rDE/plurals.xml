@@ -170,4 +170,32 @@
         <item quantity="one">%1$d ausgeblendete App wird in deine App-Liste zurückkehren</item>
         <item quantity="other">Alle %1$d ausgeblendeten Apps werden wieder in Ihre App-Liste aufgenommen</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d App gepatcht</item>
+        <item quantity="other">%1$d Apps gepatcht</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Patchen fehlgeschlagen für %1$d App</item>
+        <item quantity="other">Patchen fehlgeschlagen für %1$d Apps</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d App installiert</item>
+        <item quantity="other">%1$d Apps installiert</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Installation von %1$d App fehlgeschlagen</item>
+        <item quantity="other">Installation von %1$d Apps fehlgeschlagen</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d von %2$d App installiert</item>
+        <item quantity="other">%1$d von %2$d Apps installiert</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s auf %2$d von %3$d Gerät installiert</item>
+        <item quantity="other">%1$s auf %2$d von %3$d Geräten installiert</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s auf %2$d von %3$d Gerät gemountet</item>
+        <item quantity="other">%1$s auf %2$d von %3$d Geräten gemountet</item>
+    </plurals>
 </resources>

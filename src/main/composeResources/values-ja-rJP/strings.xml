@@ -1026,7 +1026,7 @@
     <string name="settings_notifications_desc">バックグラウンドでのパッチ適用またはインストールが完了したときに通知を表示します</string>
     <string name="settings_notifications_test">テスト送信</string>
     <string name="settings_notifications_patching_title">パッチ完了</string>
-    <string name="settings_notifications_patching_desc">パッチの成功または失敗時に通知する</string>
+    <string name="settings_notifications_patching_desc">単一または一括パッチの成功または失敗時に通知します</string>
     <string name="settings_notifications_install_title">インストール完了または失敗</string>
     <string name="settings_notifications_install_desc">デバイスでのインストール完了または失敗時に通知する</string>
     <string name="settings_notifications_sound_title">サウンドを再生</string>
@@ -1084,6 +1084,12 @@
     <string name="notification_installed_title">%1$s がインストールされました</string>
     <string name="notification_installed_body">%1$s にインストールされました</string>
     <string name="notification_install_failed_title">%1$s のインストールに失敗しました</string>
+    <string name="notification_batch_patch_partial_title">一括パッチが完了しました</string>
+    <string name="notification_batch_patch_partial_body">%1$d 件にパッチを適用、%2$d 件失敗しました</string>
+    <string name="notification_batch_install_partial_body">%2$s で %1$d 件失敗しました</string>
+    <string name="notification_mounted_title">%1$s がマウントされています</string>
+    <string name="notification_mounted_body">%1$s にマウントされました</string>
+    <string name="notification_mount_failed_title">%1$s のマウントに失敗しました</string>
     <string name="notification_test_title">テスト通知</string>
     <string name="notification_test_body">バックグラウンドでのパッチ適用またはインストールが完了すると、ここに通知が表示されます</string>
     <!-- Settings - Appearance -->

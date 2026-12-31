@@ -1012,7 +1012,7 @@
     <string name="settings_notifications_desc">Ցուցադրել ծանուցում, երբ փոփոխումը կամ տեղադրումը ավարտվում է հետնապլանում</string>
     <string name="settings_notifications_test">Ուղարկել թեստ</string>
     <string name="settings_notifications_patching_title">Փոփոխումն ավարտված է</string>
-    <string name="settings_notifications_patching_desc">Ծանուցել, երբ փաթեթավորումը հաջողվի կամ ձախողվի</string>
+    <string name="settings_notifications_patching_desc">Ծանուցել, երբ մեկ կամ խմբակային թարմացումը հաջողությամբ ավարտվի կամ ձախողվի</string>
     <string name="settings_notifications_install_title">Տեղադրումն ավարտվեց կամ ձախողվեց</string>
     <string name="settings_notifications_install_desc">Ծանուցել, երբ տեղադրումն ավարտվի կամ ձախողվի սարքի վրա</string>
     <string name="settings_notifications_sound_title">Հնչեցնել ձայն</string>
@@ -1070,6 +1070,12 @@
     <string name="notification_installed_title">%1$s-ը տեղադրված է</string>
     <string name="notification_installed_body">Տեղադրվել է %1$s-ին</string>
     <string name="notification_install_failed_title">Չհաջողվեց տեղադրել %1$s</string>
+    <string name="notification_batch_patch_partial_title">Խմբակային թարմացումն ավարտվել է</string>
+    <string name="notification_batch_patch_partial_body">%1$d-ն թարմացվեց, %2$d-ն ձախողվեց</string>
+    <string name="notification_batch_install_partial_body">%1$d-ն ձախողվեց %2$s-ի վրա</string>
+    <string name="notification_mounted_title">%1$s-ը մոնտաժված է</string>
+    <string name="notification_mounted_body">Մոնտաժված է %1$s-ի վրա</string>
+    <string name="notification_mount_failed_title">Չհաջողվեց մոնտաժել %1$s-ը</string>
     <string name="notification_test_title">Փորձնական ծանուցում</string>
     <string name="notification_test_body">Ծանուցումները կհայտնվեն այստեղ, երբ ֆոնային ռեժիմում թարմացումը կամ տեղադրումը ավարտվի</string>
     <!-- Settings - Appearance -->

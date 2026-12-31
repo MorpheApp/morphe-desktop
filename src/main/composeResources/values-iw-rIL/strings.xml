@@ -915,6 +915,7 @@
     <string name="settings_delete_apk_keep">שמור</string>
     <string name="settings_delete_apk_always">תמיד</string>
     <string name="settings_foreign_key_ask">שאל בכל פעם</string>
+    <string name="settings_notifications_patching_desc">התראה כאשר תיקון בודד או תיקון במקבץ הצליחו או נכשלו</string>
     <string name="settings_storage_caches">מטמון</string>
     <string name="settings_storage_clear_all_button">נקה הכל</string>
     <string name="settings_cache_desc_translations">תרגומים שמורים של יומני שינויים ותיאורי תיקונים</string>
@@ -924,6 +925,12 @@
     <string name="settings_next_patch_patches">טלאים</string>
     <string name="settings_next_patch_signed">חתום</string>
     <string name="notification_installed_body">הותקן ב-%1$s</string>
+    <string name="notification_batch_patch_partial_title">תיקון במקבץ הסתיים</string>
+    <string name="notification_batch_patch_partial_body">%1$d תוקנו, %2$d נכשלו</string>
+    <string name="notification_batch_install_partial_body">%1$d נכשלו ב-%2$s</string>
+    <string name="notification_mounted_title">%1$s מותקן</string>
+    <string name="notification_mounted_body">מותקן ב-%1$s</string>
+    <string name="notification_mount_failed_title">הטעינה של %1$s נכשלה</string>
     <!-- Settings - Appearance -->
     <string name="settings_section_language">שפה</string>
     <string name="settings_language_dialog_title">שפת היישום</string>

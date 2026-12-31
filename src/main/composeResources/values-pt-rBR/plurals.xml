@@ -170,4 +170,32 @@
         <item quantity="one">%1$d aplicativo oculto voltará para a sua lista de aplicativos</item>
         <item quantity="other">Todos os %1$d aplicativos ocultos voltarão para a sua lista de aplicativos</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d app modificado</item>
+        <item quantity="other">%1$d apps modificados</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Falha ao modificar %1$d app</item>
+        <item quantity="other">Falha ao modificar %1$d apps</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d app instalado</item>
+        <item quantity="other">%1$d apps instalados</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Falha ao instalar %1$d app</item>
+        <item quantity="other">Falha ao instalar %1$d apps</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d de %2$d app instalado</item>
+        <item quantity="other">%1$d de %2$d apps instalados</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s instalado em %2$d de %3$d dispositivo</item>
+        <item quantity="other">%1$s instalado em %2$d de %3$d dispositivos</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s montado em %2$d de %3$d dispositivo</item>
+        <item quantity="other">%1$s montado em %2$d de %3$d dispositivos</item>
+    </plurals>
 </resources>

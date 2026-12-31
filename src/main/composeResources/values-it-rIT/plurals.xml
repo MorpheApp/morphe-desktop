@@ -170,4 +170,32 @@
         <item quantity="one">%1$d applicazione nascosta tornerà nell'elenco delle app</item>
         <item quantity="other">Tutte le %1$d app nascoste torneranno all'elenco delle app</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d app patchata</item>
+        <item quantity="other">%1$d app patchate</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Patching fallito per %1$d app</item>
+        <item quantity="other">Patching fallito per %1$d app</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d app installata</item>
+        <item quantity="other">%1$d app installate</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Errore nell'installazione di %1$d app</item>
+        <item quantity="other">Errore nell'installazione di %1$d app</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Installata %1$d app su %2$d</item>
+        <item quantity="other">Installate %1$d app su %2$d</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s installato su %2$d di %3$d dispositivo</item>
+        <item quantity="other">%1$s installato su %2$d di %3$d dispositivi</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s montato su %2$d di %3$d dispositivo</item>
+        <item quantity="other">%1$s montato su %2$d di %3$d dispositivi</item>
+    </plurals>
 </resources>

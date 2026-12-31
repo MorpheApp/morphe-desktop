@@ -254,4 +254,46 @@
         <item quantity="many">Visos %1$d paslėptos programos grįš į jūsų programų sąrašą</item>
         <item quantity="other">Visos %1$d paslėptos programėlės grįš į jūsų programėlių sąrašą</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d programa pataisyta</item>
+        <item quantity="few">%1$d programos pataisytos</item>
+        <item quantity="many">%1$d programos pataisytos</item>
+        <item quantity="other">%1$d programos pataisytos</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Nepavyko pataisyti %1$d programos</item>
+        <item quantity="few">Nepavyko pataisyti %1$d programų</item>
+        <item quantity="many">Nepavyko pataisyti %1$d programų</item>
+        <item quantity="other">Nepavyko pataisyti %1$d programų</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d programėlė įdiegta</item>
+        <item quantity="few">%1$d programėlės įdiegtos</item>
+        <item quantity="many">%1$d programos įdiegtos</item>
+        <item quantity="other">%1$d programos įdiegtos</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Nepavyko įdiegti %1$d programos</item>
+        <item quantity="few">Nepavyko įdiegti %1$d programų</item>
+        <item quantity="many">Nepavyko įdiegti %1$d programų</item>
+        <item quantity="other">Nepavyko įdiegti %1$d programų</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Įdiegta %1$d iš %2$d programos</item>
+        <item quantity="few">Įdiegta %1$d iš %2$d programų</item>
+        <item quantity="many">Įdiegta %1$d iš %2$d programų</item>
+        <item quantity="other">Įdiegta %1$d iš %2$d programų</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s įdiegta į %2$d iš %3$d įrenginio</item>
+        <item quantity="few">%1$s įdiegta į %2$d iš %3$d įrenginių</item>
+        <item quantity="many">%1$s įdiegta į %2$d iš %3$d įrenginių</item>
+        <item quantity="other">%1$s įdiegtas %2$d iš %3$d įrenginių</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s sumontuotas %2$d iš %3$d įrenginio</item>
+        <item quantity="few">%1$s sumontuotas %2$d iš %3$d įrenginių</item>
+        <item quantity="many">%1$s sumontuotas %2$d iš %3$d įrenginių</item>
+        <item quantity="other">%1$s sumontuotas %2$d iš %3$d įrenginių</item>
+    </plurals>
 </resources>

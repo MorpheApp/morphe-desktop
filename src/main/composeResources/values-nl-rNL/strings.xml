@@ -1012,7 +1012,7 @@
     <string name="settings_notifications_desc">Toon een melding wanneer patchen of installatie op de achtergrond is voltooid</string>
     <string name="settings_notifications_test">Test verzenden</string>
     <string name="settings_notifications_patching_title">Patchen voltooid</string>
-    <string name="settings_notifications_patching_desc">Bericht sturen wanneer patchen slaagt of mislukt</string>
+    <string name="settings_notifications_patching_desc">Melding wanneer enkelvoudig patchen of batch-patchen slaagt of mislukt</string>
     <string name="settings_notifications_install_title">Installatie voltooid of mislukt</string>
     <string name="settings_notifications_install_desc">Bericht ontvangen wanneer installatie op een apparaat voltooid is of mislukt</string>
     <string name="settings_notifications_sound_title">Geluid afspelen</string>
@@ -1070,6 +1070,12 @@
     <string name="notification_installed_title">%1$s is geïnstalleerd</string>
     <string name="notification_installed_body">Geïnstalleerd op %1$s</string>
     <string name="notification_install_failed_title">Installatie van %1$s is mislukt</string>
+    <string name="notification_batch_patch_partial_title">Batch-patchen voltooid</string>
+    <string name="notification_batch_patch_partial_body">%1$d gepatcht, %2$d mislukt</string>
+    <string name="notification_batch_install_partial_body">%1$d mislukt op %2$s</string>
+    <string name="notification_mounted_title">%1$s is gekoppeld</string>
+    <string name="notification_mounted_body">Gekoppeld op %1$s</string>
+    <string name="notification_mount_failed_title">Koppelen van %1$s mislukt</string>
     <string name="notification_test_title">Testmelding</string>
     <string name="notification_test_body">Meldingen verschijnen hier wanneer het patchen of de installatie op de achtergrond is voltooid</string>
     <!-- Settings - Appearance -->

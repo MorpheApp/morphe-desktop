@@ -1031,7 +1031,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_notifications_desc">Mostrar una notificación cuando el parcheo o la instalación finalicen en segundo plano</string>
     <string name="settings_notifications_test">Enviar prueba</string>
     <string name="settings_notifications_patching_title">Parcheo finalizado</string>
-    <string name="settings_notifications_patching_desc">Notificar cuando el parcheo tenga éxito o falle</string>
+    <string name="settings_notifications_patching_desc">Notificar cuando el parcheo individual o por lotes tenga éxito o falle</string>
     <string name="settings_notifications_install_title">Instalación finalizada o fallida</string>
     <string name="settings_notifications_install_desc">Notificar cuando la instalación finalice o falle en un dispositivo</string>
     <string name="settings_notifications_sound_title">Reproducir un sonido</string>
@@ -1089,6 +1089,12 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="notification_installed_title">%1$s está instalado</string>
     <string name="notification_installed_body">Instalado en %1$s</string>
     <string name="notification_install_failed_title">Error al instalar %1$s</string>
+    <string name="notification_batch_patch_partial_title">Parcheo por lotes finalizado</string>
+    <string name="notification_batch_patch_partial_body">%1$d parcheados, %2$d fallidos</string>
+    <string name="notification_batch_install_partial_body">%1$d falló en %2$s</string>
+    <string name="notification_mounted_title">%1$s está montado</string>
+    <string name="notification_mounted_body">Montado en %1$s</string>
+    <string name="notification_mount_failed_title">Error al montar %1$s</string>
     <string name="notification_test_title">Notificación de prueba</string>
     <string name="notification_test_body">Las notificaciones aparecerán aquí cuando el parcheo o la instalación finalicen en segundo plano</string>
     <!-- Settings - Appearance -->

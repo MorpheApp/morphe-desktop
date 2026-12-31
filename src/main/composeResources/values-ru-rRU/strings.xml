@@ -1008,7 +1008,7 @@
     <string name="settings_notifications_desc">Показывать уведомление по завершении патчинга или установки в фоновом режиме</string>
     <string name="settings_notifications_test">Отправить тест</string>
     <string name="settings_notifications_patching_title">Патчинг завершен</string>
-    <string name="settings_notifications_patching_desc">Уведомлять об успешном или неудачном патчинге</string>
+    <string name="settings_notifications_patching_desc">Уведомлять об успешном или неудачном завершении одиночного или пакетного патчинга</string>
     <string name="settings_notifications_install_title">Установка завершена или произошла ошибка</string>
     <string name="settings_notifications_install_desc">Уведомлять о завершении или ошибке установки на устройстве</string>
     <string name="settings_notifications_sound_title">Воспроизводить звук</string>
@@ -1066,6 +1066,10 @@
     <string name="notification_installed_title">%1$s установлен</string>
     <string name="notification_installed_body">Установлено %1$s</string>
     <string name="notification_install_failed_title">Не удалось установить %1$s</string>
+    <string name="notification_batch_patch_partial_title">Массовый патчинг завершён</string>
+    <string name="notification_mounted_title">%1$s смонтировано</string>
+    <string name="notification_mounted_body">Смонтировано на %1$s</string>
+    <string name="notification_mount_failed_title">Не удалось смонтировать %1$s</string>
     <string name="notification_test_title">Тестовое уведомление</string>
     <string name="notification_test_body">Уведомления будут появляться здесь по завершении патчинга или установки в фоновом режиме</string>
     <!-- Settings - Appearance -->

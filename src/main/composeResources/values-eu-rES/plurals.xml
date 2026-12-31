@@ -170,4 +170,32 @@
         <item quantity="one">%1$d aplikazio ezkutatua zure aplikazioen zerrendara itzuliko da</item>
         <item quantity="other">%1$d aplikazio ezkutuko guztiak zure aplikazioen zerrendara itzuliko dira</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d aplikazio patched</item>
+        <item quantity="other">%1$d aplikazio patched</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Patching huts egin du %1$d aplikaziorekin</item>
+        <item quantity="other">Patching huts egin du %1$d aplikazioekin</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d aplikazio instalatu</item>
+        <item quantity="other">%1$d aplikazio instalatu</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d aplikazio instalatzea huts egin du</item>
+        <item quantity="other">%1$d aplikazio instalatzea huts egin du</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d aplikaziotik %1$d instalatuta</item>
+        <item quantity="other">%2$d aplikaziotik %1$d instalatuta</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s %3$d gailuzko %2$d gailuan instalatuta</item>
+        <item quantity="other">%1$s %3$d gailuzko %2$d gailuan instalatuta</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s %3$d gailuzko %2$d gailuan muntatuta</item>
+        <item quantity="other">%1$s %3$d gailuzko %2$d gailuan muntatuta</item>
+    </plurals>
 </resources>

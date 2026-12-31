@@ -282,9 +282,18 @@
     <string name="home_greeting_super_late_3">Saat ini, mending tetap bangun dan tambal</string>
     <string name="home_greeting_super_late_4">Anda dan server, keduanya terjaga</string>
     <string name="home_greeting_super_late_5">Aktif di malam hari dan produktif</string>
+    <string name="home_greeting_halloween_1">Dijahili atau tambalan?</string>
     <string name="home_greeting_halloween_2">Tidak ada hantu di dalam APK ini, kami sudah memeriksanya</string>
     <string name="home_greeting_halloween_3">Musim seram, tambalan segar</string>
+    <string name="home_greeting_halloween_4">Sesuatu yang nakal datang sambil menambal</string>
+    <string name="home_greeting_winter_1">Selamat berlibur, ini dia tambalan terbaru</string>
     <string name="home_greeting_winter_2">Biarkan salju, biarkan menambal</string>
+    <string name="home_greeting_winter_3">Tahun baru, tambalan baru</string>
+    <string name="home_greeting_winter_4">Menambal menembus salju</string>
+    <string name="home_greeting_new_year_1">Selamat Tahun Baru!</string>
+    <string name="home_greeting_new_year_2">Hitung mundur menuju tambalan terbaru</string>
+    <string name="home_greeting_new_year_3">Tahun baru, aplikasi tetap bebas iklan</string>
+    <string name="home_greeting_new_year_4">Bye versi lama, halo versi baru</string>
     <string name="home_action_reinstall_to_device">Pasang ulang (ADB)</string>
     <string name="home_drag_overlay_title">Lepaskan APK(s) di mana saja untuk menambal</string>
     <string name="home_drag_overlay_subtitle">Lepaskan 1 berkas untuk menyiapkan &amp; memeriksa · Lepaskan 2+ berkas untuk membuka Batch Patcher</string>
@@ -1016,7 +1025,7 @@
     <string name="settings_notifications_desc">Tampilkan notifikasi saat penambalan atau pemasangan selesai di latar belakang</string>
     <string name="settings_notifications_test">Kirim tes</string>
     <string name="settings_notifications_patching_title">Penambalan selesai</string>
-    <string name="settings_notifications_patching_desc">Beri tahu saat penambalan berhasil atau gagal</string>
+    <string name="settings_notifications_patching_desc">Beri tahu saat penambalan tunggal atau batch berhasil atau gagal</string>
     <string name="settings_notifications_install_title">Instalasi selesai atau gagal</string>
     <string name="settings_notifications_install_desc">Beri tahu saat instalasi selesai atau gagal pada perangkat</string>
     <string name="settings_notifications_sound_title">Putar suara</string>
@@ -1074,6 +1083,12 @@
     <string name="notification_installed_title">%1$s terpasang</string>
     <string name="notification_installed_body">Terpasang pada %1$s</string>
     <string name="notification_install_failed_title">Gagal memasang %1$s</string>
+    <string name="notification_batch_patch_partial_title">Penambalan batch telah selesai</string>
+    <string name="notification_batch_patch_partial_body">%1$d ditambal, %2$d gagal</string>
+    <string name="notification_batch_install_partial_body">%1$d gagal pada %2$s</string>
+    <string name="notification_mounted_title">%1$s terpasang</string>
+    <string name="notification_mounted_body">Terpasang pada %1$s</string>
+    <string name="notification_mount_failed_title">Gagal memasang %1$s</string>
     <string name="notification_test_title">Pemberitahuan uji coba</string>
     <string name="notification_test_body">Pemberitahuan akan muncul di sini setelah penambalan atau pemasangan selesai di latar belakang</string>
     <!-- Settings - Appearance -->
@@ -1122,6 +1137,8 @@
     <string name="settings_background_particles">Partikel</string>
     <string name="settings_background_lava">Lampu lava</string>
     <string name="settings_background_matrix">Matrix</string>
+    <string name="settings_background_halloween">Halloween</string>
+    <string name="settings_background_fireworks">Kembang api</string>
     <string name="settings_background_random">Acak</string>
     <string name="settings_background_random_active">Sedang memutar %1$s</string>
     <string name="settings_background_random_interval_title">Ubah latar belakang</string>
@@ -1133,6 +1150,9 @@
     <string name="settings_background_random_interval_desc_3days">Berubah setiap tiga hari kalender lokal</string>
     <string name="settings_toggle_parallax_label">Efek paralaks</string>
     <string name="settings_toggle_parallax_desc">Latar belakang bergeser mengikuti mouse</string>
+    <string name="settings_appearance_seasonal_themes">Tema musiman</string>
+    <string name="settings_appearance_seasonal_themes_description">Latar belakang meriah dan ucapan selamat selama libur</string>
+    <string name="settings_appearance_seasonal_background_notice">Latar belakang %1$s aktif hingga %2$s sementara tema musiman aktif</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Mode ahli</string>
     <string name="settings_toggle_expert_mode_desc">Kontrol penuh atas pemilihan dan konfigurasi tambalan</string>

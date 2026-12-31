@@ -296,4 +296,53 @@
         <item quantity="many">Fillfhaí %1$d apps ceilte ar ais go dtí do liosta apps</item>
         <item quantity="other">Fillfhaí %1$d apps ceilte ar ais go dtí do liosta apps</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">Tá %1$d app paisteáilte</item>
+        <item quantity="two">Tá %1$d app paisteáilte</item>
+        <item quantity="few">Tá %1$d app paisteáilte</item>
+        <item quantity="many">Tá %1$d app paisteáilte</item>
+        <item quantity="other">Tá %1$d app paisteáilte</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Éirigh siar an paiste le haghaidh %1$d app</item>
+        <item quantity="two">Éirigh siar an paiste le haghaidh %1$d n-aip</item>
+        <item quantity="few">Éirigh siar an paiste le haghaidh %1$d n-aip</item>
+        <item quantity="many">Éirigh siar an paiste le haghaidh %1$d n-aip</item>
+        <item quantity="other">Éirigh siar an paiste le haghaidh %1$d n-aip</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d app suiteáilte</item>
+        <item quantity="two">%1$d apps suiteáilte</item>
+        <item quantity="few">%1$d apps suiteáilte</item>
+        <item quantity="many">%1$d apps suiteáilte</item>
+        <item quantity="other">%1$d apps suiteáilte</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Theip ar %1$d app a shuiteáil</item>
+        <item quantity="two">Theip ar %1$d app a shuiteáil</item>
+        <item quantity="few">Theip ar %1$d app a shuiteáil</item>
+        <item quantity="many">Theip ar %1$d app a shuiteáil</item>
+        <item quantity="other">Theip ar %1$d app a shuiteáil</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d as %2$d app suiteáilte</item>
+        <item quantity="two">%1$d as %2$d aip suiteáilte</item>
+        <item quantity="few">%1$d as %2$d aip suiteáilte</item>
+        <item quantity="many">%1$d as %2$d aip suiteáilte</item>
+        <item quantity="other">%1$d as %2$d aip suiteáilte</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s suite ar %2$d as %3$d gléas</item>
+        <item quantity="two">%1$s suite ar %2$d as %3$d gléas</item>
+        <item quantity="few">%1$s suite ar %2$d as %3$d gléas</item>
+        <item quantity="many">%1$s suite ar %2$d as %3$d gléas</item>
+        <item quantity="other">%1$s suite ar %2$d as %3$d gléasに着</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s suite ar %2$d as %3$d gléasに着</item>
+        <item quantity="two">%1$s suite ar %2$d as %3$d gléasに着</item>
+        <item quantity="few">%1$s suite ar %2$d as %3$d gléasに着</item>
+        <item quantity="many">%1$s suite ar %2$d as %3$d gléas</item>
+        <item quantity="other">%1$s suite ar %2$d as %3$d gléas</item>
+    </plurals>
 </resources>

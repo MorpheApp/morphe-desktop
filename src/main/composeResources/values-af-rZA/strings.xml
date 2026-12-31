@@ -1012,7 +1012,7 @@
     <string name="settings_notifications_desc">Wys 'n kennisgewing wanneer pleistering of installasie in die agtergrond klaarkry</string>
     <string name="settings_notifications_test">Stuur toets</string>
     <string name="settings_notifications_patching_title">Pleistering voltooi</string>
-    <string name="settings_notifications_patching_desc">Kennisgewing wanneer pleistering slaag of misluk</string>
+    <string name="settings_notifications_patching_desc">Kennisgewing wanneer enkelvoudige of groepstpleistering slaag of misluk</string>
     <string name="settings_notifications_install_title">Installasie voltooi of misluk</string>
     <string name="settings_notifications_install_desc">Kennisgewing wanneer installasie op 'n toestel klaarkry of misluk</string>
     <string name="settings_notifications_sound_title">Speel 'n klank</string>
@@ -1070,6 +1070,12 @@
     <string name="notification_installed_title">%1$s is geïnstalleer</string>
     <string name="notification_installed_body">Geïnstalleer op %1$s</string>
     <string name="notification_install_failed_title">Kon nie %1$s installeer nie</string>
+    <string name="notification_batch_patch_partial_title">Groepspleistering voltooi</string>
+    <string name="notification_batch_patch_partial_body">%1$d gepleister, %2$d misluk</string>
+    <string name="notification_batch_install_partial_body">%1$d het misluk op %2$s</string>
+    <string name="notification_mounted_title">%1$s is gemonteer</string>
+    <string name="notification_mounted_body">Gemonteer op %1$s</string>
+    <string name="notification_mount_failed_title">Kon nie %1$s monteer nie</string>
     <string name="notification_test_title">Toetskennisgewing</string>
     <string name="notification_test_body">Kennisgewings sal hier verskyn wanneer die regmaak of installasie in die agtergrond voltooi is</string>
     <!-- Settings - Appearance -->

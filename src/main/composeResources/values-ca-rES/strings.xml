@@ -1017,7 +1017,7 @@
     <string name="settings_notifications_desc">Mostra una notificació quan el patxatge o la instal·lació s'acabin en segon pla</string>
     <string name="settings_notifications_test">Enviar prova</string>
     <string name="settings_notifications_patching_title">Patxatge finalitzat</string>
-    <string name="settings_notifications_patching_desc">Notifica quan el retallat s'ha completat o ha fallat</string>
+    <string name="settings_notifications_patching_desc">Notificar quan el pegat d'un sol element o per lots tingui èxit o falli</string>
     <string name="settings_notifications_install_title">Instal·lació finalitzada o fallida</string>
     <string name="settings_notifications_install_desc">Notifica quan la instal·lació finalitzi o falli en un dispositiu</string>
     <string name="settings_notifications_sound_title">Reprodueix un so</string>
@@ -1075,6 +1075,12 @@
     <string name="notification_installed_title">%1$s està instal·lat</string>
     <string name="notification_installed_body">Instalat el %1$s</string>
     <string name="notification_install_failed_title">Error en instal·lar %1$s</string>
+    <string name="notification_batch_patch_partial_title">El pegat per lots ha acabat</string>
+    <string name="notification_batch_patch_partial_body">%1$d patchats, %2$d fallits</string>
+    <string name="notification_batch_install_partial_body">%1$d fallits a %2$s</string>
+    <string name="notification_mounted_title">%1$s està muntat</string>
+    <string name="notification_mounted_body">Muntat a %1$s</string>
+    <string name="notification_mount_failed_title">Error en muntar %1$s</string>
     <string name="notification_test_title">Notificació de prova</string>
     <string name="notification_test_body">Les notificacions apareixeran aquí quan el pegat o la instal·lació s'hagin completat en segon pla</string>
     <!-- Settings - Appearance -->

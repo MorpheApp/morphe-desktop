@@ -978,7 +978,7 @@
     <string name="settings_notifications_desc">Фондо патчтөө же орнотуу аяктаганда билдирүүнү көрсөтүү</string>
     <string name="settings_notifications_test">Тест жөнөтүү</string>
     <string name="settings_notifications_patching_title">Патчтоо аяктады</string>
-    <string name="settings_notifications_patching_desc">Патчтоо ийгиликтүү аяктаганда же ката кеткенде билдирүү</string>
+    <string name="settings_notifications_patching_desc">Жеке же топтук патчинг ийгиликтүү аяктаганда же ката кеткенде билдирүү</string>
     <string name="settings_notifications_install_title">Орнотуу аяктады же ката кетти</string>
     <string name="settings_notifications_install_desc">Түзмөктө орнотуу аяктаганда же ката кеткенде билдирүү</string>
     <string name="settings_notifications_sound_title">Үн чыгаруу</string>
@@ -1036,6 +1036,12 @@
     <string name="notification_installed_title">%1$s орнотулду</string>
     <string name="notification_installed_body">%1$s күнү орнотулду</string>
     <string name="notification_install_failed_title">%1$s орнотуу мүмкүн болгон жок</string>
+    <string name="notification_batch_patch_partial_title">Топтук патчинг аяктады</string>
+    <string name="notification_batch_patch_partial_body">%1$d түзөтүлдү, %2$d ката кетти</string>
+    <string name="notification_batch_install_partial_body">%2$s боюнча %1$d ката кетти</string>
+    <string name="notification_mounted_title">%1$s монтаждалды</string>
+    <string name="notification_mounted_body">%1$s жерге монтаждалды</string>
+    <string name="notification_mount_failed_title">%1$s монтаждоо катасы</string>
     <string name="notification_test_title">Сыноо билдирүүсү</string>
     <string name="notification_test_body">Фондук режимде патчинг же орнотуу аяктаганда, билдирүүлөр ушул жерде пайда болот</string>
     <!-- Settings - Appearance -->

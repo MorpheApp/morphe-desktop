@@ -170,4 +170,32 @@
         <item quantity="one">%1$d skjult app vil vende tilbage til din appliste</item>
         <item quantity="other">Alle %1$d skjulte apps vil vende tilbage til din appliste</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d app patchet</item>
+        <item quantity="other">%1$d apps patchet</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Patchning mislykkedes for %1$d app</item>
+        <item quantity="other">Patchning mislykkedes for %1$d apps</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d app installeret</item>
+        <item quantity="other">%1$d apps installeret</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Kunne ikke installere %1$d app</item>
+        <item quantity="other">Kunne ikke installere %1$d apps</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d ud af %2$d app installeret</item>
+        <item quantity="other">%1$d ud af %2$d apps installeret</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s installeret på %2$d ud af %3$d enhed</item>
+        <item quantity="other">%1$s installeret på %2$d ud af %3$d enheder</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s monteret på %2$d ud af %3$d enhed</item>
+        <item quantity="other">%1$s monteret på %2$d ud af %3$d enheder</item>
+    </plurals>
 </resources>

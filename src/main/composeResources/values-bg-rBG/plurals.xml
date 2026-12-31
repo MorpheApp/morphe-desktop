@@ -170,4 +170,32 @@
         <item quantity="one">%1$d скрито приложение ще бъде върнато в списъка с приложения</item>
         <item quantity="other">Всички %1$d скрити приложения ще бъдат върнати в списъка с приложения</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d приложение е пачнато</item>
+        <item quantity="other">%1$d приложения са пачнати</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Пачването се провали за %1$d приложение</item>
+        <item quantity="other">Пачването се провали за %1$d приложения</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d приложение е инсталирано</item>
+        <item quantity="other">%1$d приложения са инсталирани</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Неуспешно инсталиране на %1$d приложение</item>
+        <item quantity="other">Неуспешно инсталиране на %1$d приложения</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Инсталирано %1$d от %2$d приложения</item>
+        <item quantity="other">Инсталирани %1$d от %2$d приложения</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s е инсталирано на %2$d от %3$d устройство</item>
+        <item quantity="other">%1$s е инсталирано на %2$d от %3$d устройства</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s е монтирано на %2$d от %3$d устройство</item>
+        <item quantity="other">%1$s е монтирано на %2$d от %3$d устройства</item>
+    </plurals>
 </resources>

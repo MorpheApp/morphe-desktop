@@ -170,4 +170,32 @@
         <item quantity="one">Ang %1$d nakatagong aplikasyon ay babalik sa iyong listahan ng mga aplikasyon</item>
         <item quantity="other">Lahat ng %1$d mga nakatagong aplikasyon ay babalik sa iyong listahan ng mga aplikasyon</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d app na-patch</item>
+        <item quantity="other">%1$d app na-patch</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Nabigo ang pag-patch para sa %1$d app</item>
+        <item quantity="other">Nabigo ang pag-patch para sa %1$d app</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d app na-install</item>
+        <item quantity="other">%1$d app na-install</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Nabigong i-install ang %1$d app</item>
+        <item quantity="other">Nabigong ma-install ang %1$d na app</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d sa %2$d na app ang na-install</item>
+        <item quantity="other">%1$d sa %2$d na app ang na-install</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">Na-install ang %1$s sa %2$d sa %3$d na device</item>
+        <item quantity="other">Na-install ang %1$s sa %2$d sa %3$d na device</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">Na-mount ang %1$s sa %2$d sa %3$d na device</item>
+        <item quantity="other">Na-mount ang %1$s sa %2$d sa %3$d na device</item>
+    </plurals>
 </resources>

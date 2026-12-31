@@ -128,4 +128,25 @@
     <plurals name="home_dialog_unhide_all_message">
         <item quantity="other">所有 %1$d 个隐藏的应用将返回到应用列表中</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="other">%1$d 个应用已修复</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="other">%1$d 个应用修复失败</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="other">%1$d 个应用已安装</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="other">安装 %1$d 个应用失败</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="other">%2$d 个应用中已安装 %1$d 个</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="other">%1$s 已在 %3$d 台设备中的 %2$d 台上安装</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="other">%1$s 已挂载到 %3$d 个设备中的 %2$d 个</item>
+    </plurals>
 </resources>

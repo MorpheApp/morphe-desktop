@@ -1016,7 +1016,7 @@
     <string name="settings_notifications_desc">Показване на известие, когато пачването или инсталирането приключи във фонов режим</string>
     <string name="settings_notifications_test">Изпрати тест</string>
     <string name="settings_notifications_patching_title">Патчването завърши</string>
-    <string name="settings_notifications_patching_desc">Известие при успешен или неуспешен патч</string>
+    <string name="settings_notifications_patching_desc">Известявай при успешен или неуспешен опит за единично или пакетно пачване</string>
     <string name="settings_notifications_install_title">Инсталацията завърши или се провали</string>
     <string name="settings_notifications_install_desc">Известие при завършване или провал на инсталацията на устройство</string>
     <string name="settings_notifications_sound_title">Възпроизвеждане на звук</string>
@@ -1074,6 +1074,12 @@
     <string name="notification_installed_title">%1$s е инсталиран</string>
     <string name="notification_installed_body">Инсталирано на %1$s</string>
     <string name="notification_install_failed_title">Неуспешен опит за инсталиране на %1$s</string>
+    <string name="notification_batch_patch_partial_title">Пакетното пачване приключи</string>
+    <string name="notification_batch_patch_partial_body">%1$d пачнати, %2$d неуспешни</string>
+    <string name="notification_batch_install_partial_body">%1$d неуспешни на %2$s</string>
+    <string name="notification_mounted_title">%1$s е монтиран</string>
+    <string name="notification_mounted_body">Монтиран на %1$s</string>
+    <string name="notification_mount_failed_title">Неуспешно монтиране на %1$s</string>
     <string name="notification_test_title">Тестово известие</string>
     <string name="notification_test_body">Тук ще се появяват известия, когато пачването или инсталирането приключат във фонов режим</string>
     <!-- Settings - Appearance -->

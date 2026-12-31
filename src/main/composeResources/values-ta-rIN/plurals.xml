@@ -162,4 +162,32 @@
         <item quantity="one">%1$d மறைக்கப்பட்ட செயலி உங்கள் செயலிகள் பட்டியலுக்குத் திரும்பும்</item>
         <item quantity="other">அனைத்து %1$d மறைக்கப்பட்ட செயலிகளும் உங்கள் செயலிகள் பட்டியலுக்குத் திரும்பும்</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d ஆப் பேட்ச் செய்யப்பட்டது</item>
+        <item quantity="other">%1$d ஆப்ஸ்கள் பேட்ச் செய்யப்பட்டன</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">%1$d ஆப்பிற்கு பேட்ச் செய்வது தோல்வியுற்றது</item>
+        <item quantity="other">%1$d ஆப்ஸிற்கு பேட்ச் செய்வது தோல்வியுற்றது</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d ஆப் நிறுவப்பட்டது</item>
+        <item quantity="other">%1$d ஆப்ஸ்கள் நிறுவப்பட்டன</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d ஆப்பை நிறுவுவதில் தோல்வி</item>
+        <item quantity="other">%1$d ஆப்ஸை நிறுவுவதில் தோல்வி</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d ஆப்புகளில் %1$d ஆப் நிறுவப்பட்டது</item>
+        <item quantity="other">%2$d செயலிகளில் %1$d நிறுவப்பட்டன</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%3$d சாதனங்களில் %2$d-ல் %1$s நிறுவப்பட்டது</item>
+        <item quantity="other">%3$d சாதனங்களில் %2$d-ல் %1$s நிறுவப்பட்டது</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%3$d சாதனங்களில் %2$d-ல் %1$s மவுண்ட் செய்யப்பட்டது</item>
+        <item quantity="other">%3$d சாதனங்களில் %2$d-ல் %1$s மவுண்ட் செய்யப்பட்டது</item>
+    </plurals>
 </resources>

@@ -170,4 +170,32 @@
         <item quantity="one">%1$d የተደበቀ መተግበሪያ ወደ መተግበሪያዎች ዝርዝርዎ ይመለሳል</item>
         <item quantity="other">ሁሉም %1$d የተደበቁ መተግበሪያዎች ወደ መተግበሪያዎች ዝርዝርዎ ይመለሳሉ</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d መተግበሪያ ተስተካክሏል</item>
+        <item quantity="other">%1$d መተግበሪያዎች ተስተካክለዋል</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">ለ%1$d መተግበሪያ ማስተካከል አልተሳካም</item>
+        <item quantity="other">ለ%1$d መተግበሪያዎች ማስተካከል አልተሳካም</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d መተግበሪያ ተጭኗል</item>
+        <item quantity="other">%1$d መተግበሪያዎች ተጭነዋል</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d መተግበሪያን ለመጫን አልተቻለም</item>
+        <item quantity="other">%1$d መተግበሪያዎችን ለመጫን አልተቻለም</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">ከ%2$d መተግበሪያዎች ውስጥ %1$d ተጭኗል</item>
+        <item quantity="other">ከ%2$d መተግበሪያዎች ውስጥ %1$d ተጭነዋል</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s ከ%3$d መሣሪያዎች ውስጥ በ%2$d ላይ ተጭኗል</item>
+        <item quantity="other">%1$s ከ%3$d መሣሪያዎች ውስጥ በ%2$d ላይ ተጭኗል</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s ከ %3$d መሳሪያዎች ውስጥ በ %2$d ላይ ተተክሏል</item>
+        <item quantity="other">%1$s ከ %3$d መሳሪያዎች ውስጥ በ %2$d ላይ ተተክሏል</item>
+    </plurals>
 </resources>

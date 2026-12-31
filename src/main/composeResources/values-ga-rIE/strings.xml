@@ -1024,7 +1024,7 @@
     <string name="settings_notifications_desc">Taispeáin fógra nuair a chríochnaíonn paistiú nó suiteáil sa chúlra</string>
     <string name="settings_notifications_test">Seol tástáil</string>
     <string name="settings_notifications_patching_title">Críochnaíodh an paisteáil</string>
-    <string name="settings_notifications_patching_desc">Cuir in iúl nuair a éiríonn nó a theipeann ar phaisteáil</string>
+    <string name="settings_notifications_patching_desc">Cuir in iúl nuair a éiríonn nó a theipeann ar phaisteáil singil nó bailiúla</string>
     <string name="settings_notifications_install_title">Suiteáil críochnaithe nó teipthe</string>
     <string name="settings_notifications_install_desc">Cuir in iúl nuair a chríochnaíonn an tsuiteáil nó nuair a theipeann uirthi ar ghléas</string>
     <string name="settings_notifications_sound_title">Seinn fuaim</string>
@@ -1082,6 +1082,12 @@
     <string name="notification_installed_title">Tá %1$s suiteáilte</string>
     <string name="notification_installed_body">Suiteáilte ar %1$s</string>
     <string name="notification_install_failed_title">Theip ar %1$s a shuiteáil</string>
+    <string name="notification_batch_patch_partial_title">Críochnaíodh an paisteáil bhaisc</string>
+    <string name="notification_batch_patch_partial_body">%1$d paisteáilte, theip ar %2$d</string>
+    <string name="notification_batch_install_partial_body">Theip ar %1$d ar %2$s</string>
+    <string name="notification_mounted_title">Tá %1$s feistithe</string>
+    <string name="notification_mounted_body">Suite ar %1$s</string>
+    <string name="notification_mount_failed_title">Theip ar fheistiú %1$s</string>
     <string name="notification_test_title">Fógra tástála</string>
     <string name="notification_test_body">Beidh fógraí le feiceáil anseo nuair a bheidh paisteáil nó suiteáil críochnaithe sa chúlra</string>
     <!-- Settings - Appearance -->

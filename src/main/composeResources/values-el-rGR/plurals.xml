@@ -170,4 +170,32 @@
         <item quantity="one">%1$d κρυμμένη εφαρμογή θα επιστρέψει στη λίστα εφαρμογών σας</item>
         <item quantity="other">Όλες οι %1$d κρυμμένες εφαρμογές θα επιστρέψουν στη λίστα εφαρμογών σας</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d εφαρμογή τροποποιήθηκε</item>
+        <item quantity="other">%1$d εφαρμογές τροποποιήθηκαν</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Η τροποποίηση απέτυχε για %1$d εφαρμογή</item>
+        <item quantity="other">Η τροποποίηση απέτυχε για %1$d εφαρμογές</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d εφαρμογή εγκαταστάθηκε</item>
+        <item quantity="other">%1$d εφαρμογές εγκαταστάθηκαν</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Αποτυχία εγκατάστασης %1$d εφαρμογής</item>
+        <item quantity="other">Αποτυχία εγκατάστασης %1$d εφαρμογών</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d από τις %2$d εφαρμογές εγκαταστάθηκε</item>
+        <item quantity="other">%1$d από τις %2$d εφαρμογές εγκαταστάθηκαν</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s εγκαταστάθηκε σε %2$d από τη %3$d συσκευή</item>
+        <item quantity="other">%1$s εγκαταστάθηκε σε %2$d από τις %3$d συσκευές</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s τοποθετήθηκε σε %2$d από τη %3$d συσκευή</item>
+        <item quantity="other">%1$s τοποθετήθηκε σε %2$d από τις %3$d συσκευές</item>
+    </plurals>
 </resources>

@@ -979,7 +979,7 @@
     <string name="settings_notifications_desc">Sýna tilkynningu þegar uppfærsla eða uppsetning klárast í bakgrunni</string>
     <string name="settings_notifications_test">Senda próf</string>
     <string name="settings_notifications_patching_title">Uppfærsla lokið</string>
-    <string name="settings_notifications_patching_desc">Tilkynna þegar uppfærsla heppnast eða mistekst</string>
+    <string name="settings_notifications_patching_desc">Tilkynna þegar einstök plástrun eða hópplástrun heppnast eða mistekst</string>
     <string name="settings_notifications_install_title">Uppsetning lokið eða mistókst</string>
     <string name="settings_notifications_install_desc">Tilkynna þegar uppsetning klárast eða mistekst á tækinu</string>
     <string name="settings_notifications_sound_title">Spila hljóð</string>
@@ -1037,6 +1037,12 @@
     <string name="notification_installed_title">%1$s er uppsett</string>
     <string name="notification_installed_body">Uppsett á %1$s</string>
     <string name="notification_install_failed_title">Mistókst að uppsetja %1$s</string>
+    <string name="notification_batch_patch_partial_title">Hópplástrun lokið</string>
+    <string name="notification_batch_patch_partial_body">%1$d plástrað, %2$d mistókst</string>
+    <string name="notification_batch_install_partial_body">%1$d mistókst á %2$s</string>
+    <string name="notification_mounted_title">%1$s er tengt</string>
+    <string name="notification_mounted_body">Tengt við %1$s</string>
+    <string name="notification_mount_failed_title">Mistókst að tengja %1$s</string>
     <string name="notification_test_title">Prófunartilkynning</string>
     <string name="notification_test_body">Tilkynningar munu birtast hér þegar plöstrun eða uppsetning lýkur í bakgrunni</string>
     <!-- Settings - Appearance -->

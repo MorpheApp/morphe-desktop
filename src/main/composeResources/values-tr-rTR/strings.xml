@@ -1016,7 +1016,7 @@
     <string name="settings_notifications_desc">Yamalama veya yükleme arka planda tamamlandığında bir bildirim göster</string>
     <string name="settings_notifications_test">Test gönder</string>
     <string name="settings_notifications_patching_title">Yamalama tamamlandı</string>
-    <string name="settings_notifications_patching_desc">Yamalama başarılı olduğunda veya başarısız olduğunda bildir</string>
+    <string name="settings_notifications_patching_desc">Tekli veya toplu yamalama başarılı olduğunda veya başarısız olduğunda bildir</string>
     <string name="settings_notifications_install_title">Yükleme tamamlandı veya başarısız oldu</string>
     <string name="settings_notifications_install_desc">Bir cihazda yükleme tamamlandığında veya başarısız olduğunda bildir</string>
     <string name="settings_notifications_sound_title">Ses çal</string>
@@ -1074,6 +1074,12 @@
     <string name="notification_installed_title">%1$s yüklendi</string>
     <string name="notification_installed_body">Kurulum: %1$s</string>
     <string name="notification_install_failed_title">%1$s yüklenemedi</string>
+    <string name="notification_batch_patch_partial_title">Toplu yamalama tamamlandı</string>
+    <string name="notification_batch_patch_partial_body">%1$d yamalandı, %2$d başarısız oldu</string>
+    <string name="notification_batch_install_partial_body">%2$s üzerinde %1$d başarısız oldu</string>
+    <string name="notification_mounted_title">%1$s bağlandı</string>
+    <string name="notification_mounted_body">%1$s üzerinde bağlandı</string>
+    <string name="notification_mount_failed_title">%1$s bağlanamadı</string>
     <string name="notification_test_title">Test bildirimi</string>
     <string name="notification_test_body">Yamama veya kurulum arka planda tamamlandığında bildirimler burada görünecektir</string>
     <!-- Settings - Appearance -->

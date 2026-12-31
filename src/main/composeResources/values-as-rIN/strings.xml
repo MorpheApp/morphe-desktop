@@ -1012,7 +1012,7 @@
     <string name="settings_notifications_desc">বেকগ্ৰাউণ্ডত পেচিং বা ইনষ্টলেচন শেষ হোৱাৰ পিছত এটা নটিফিকেচন দেখুৱাওক</string>
     <string name="settings_notifications_test">টেষ্ট পঠিয়াওক</string>
     <string name="settings_notifications_patching_title">পেচিং সম্পূৰ্ণ হৈছে</string>
-    <string name="settings_notifications_patching_desc">পেচিং সফল বা বিফল হ’লে জাননী দিয়ক</string>
+    <string name="settings_notifications_patching_desc">একক বা ব্যাচ প্যাচিং সফল বা বিফল হ’লে জাননী পঠাওক</string>
     <string name="settings_notifications_install_title">ইনষ্টলেচন সম্পূৰ্ণ বা বিফল হৈছে</string>
     <string name="settings_notifications_install_desc">ডিভাইচত ইনষ্টলেচন সম্পূৰ্ণ বা বিফল হ’লে জাননী দিয়ক</string>
     <string name="settings_notifications_sound_title">শব্দ বজাওক</string>
@@ -1070,6 +1070,12 @@
     <string name="notification_installed_title">%1$s ইনষ্টল হৈছে</string>
     <string name="notification_installed_body">%1$s তাৰিখত স্থাপন কৰা হৈছে</string>
     <string name="notification_install_failed_title">%1$s ইনষ্টল কৰাত ব্যৰ্থ হৈছে</string>
+    <string name="notification_batch_patch_partial_title">ব্যাচ প্যাচিং সমাপ্ত হৈছে</string>
+    <string name="notification_batch_patch_partial_body">%1$d পেচড কৰা হৈছে, %2$d ব্যৰ্থ হৈছে</string>
+    <string name="notification_batch_install_partial_body">%2$s ত %1$d ব্যৰ্থ হৈছে</string>
+    <string name="notification_mounted_title">%1$s মাউন্ট কৰা হৈছে</string>
+    <string name="notification_mounted_body">%1$s ত মাউন্ট কৰা হৈছে</string>
+    <string name="notification_mount_failed_title">%1$s মাউন্ট কৰাত ব্যৰ্থ হৈছে</string>
     <string name="notification_test_title">টেষ্ট নটিফিকেচন</string>
     <string name="notification_test_body">বেকগ্ৰাউণ্ডত পেচিং বা ইনষ্টলেচন শেষ হোৱাৰ পিছত ইয়াৰত নটিফিকেচন দেখা যাব</string>
     <!-- Settings - Appearance -->

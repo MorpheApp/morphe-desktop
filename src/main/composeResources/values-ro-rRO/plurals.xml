@@ -212,4 +212,39 @@
         <item quantity="few">Toate cele %1$d aplicații ascunse vor reveni în lista de aplicații</item>
         <item quantity="other">Toate cele %1$d aplicații ascunse vor reveni în lista de aplicații</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d aplicație patch-uită</item>
+        <item quantity="few">%1$d aplicații patch-uite</item>
+        <item quantity="other">%1$d aplicații patch-uite</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Patch-uirea a eșuat pentru %1$d aplicație</item>
+        <item quantity="few">Patch-uirea a eșuat pentru %1$d aplicații</item>
+        <item quantity="other">Patch-uirea a eșuat pentru %1$d aplicații</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d aplicație instalată</item>
+        <item quantity="few">%1$d aplicații instalate</item>
+        <item quantity="other">%1$d de aplicații instalate</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Nu s-a putut instala %1$d aplicație</item>
+        <item quantity="few">Nu s-au putut instala %1$d aplicații</item>
+        <item quantity="other">Nu s-au putut instala %1$d aplicații</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d din %2$d aplicații instalate</item>
+        <item quantity="few">%1$d din %2$d aplicații instalate</item>
+        <item quantity="other">%1$d din %2$d aplicații instalate</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s instalat pe %2$d din %3$d dispozitiv</item>
+        <item quantity="few">%1$s instalat pe %2$d din %3$d dispozitive</item>
+        <item quantity="other">%1$s instalat pe %2$d din %3$d dispozitive</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s montat pe %2$d din %3$d dispozitiv</item>
+        <item quantity="few">%1$s montat pe %2$d din %3$d dispozitive</item>
+        <item quantity="other">%1$s montat pe %2$d din %3$d dispozitive</item>
+    </plurals>
 </resources>

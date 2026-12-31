@@ -1014,7 +1014,7 @@
     <string name="settings_notifications_desc">აჩვენეთ შეტყობინება, როდესაც პატჩირება ან ინსტალაცია დასრულდება ფონურ რეჟიმში</string>
     <string name="settings_notifications_test">გაგზავნეთ ტესტი</string>
     <string name="settings_notifications_patching_title">პატჩინგი დასრულდა</string>
-    <string name="settings_notifications_patching_desc">შეტყობინება პატჩინგის წარმატებით დასრულების ან შეცდომის შესახებ</string>
+    <string name="settings_notifications_patching_desc">გაგზავნეთ შეტყობინება ცალკეული ან ჯგუფური პატჩინგის წარმატების ან წარუმატებლობის შესახებ</string>
     <string name="settings_notifications_install_title">ინსტალაცია დასრულდა ან ჩაიშალა</string>
     <string name="settings_notifications_install_desc">შეტყობინება მოწყობილობაზე ინსტალაციის დასრულების ან შეცდომის შესახებ</string>
     <string name="settings_notifications_sound_title">ხმის გაკვრა</string>
@@ -1072,6 +1072,12 @@
     <string name="notification_installed_title">%1$s დაინსტალირებულია</string>
     <string name="notification_installed_body">ინსტალირებულია %1$s-ზე</string>
     <string name="notification_install_failed_title">%1$s-ის ინსტალაცია ვერ მოხერხდა</string>
+    <string name="notification_batch_patch_partial_title">ჯგუფური პატჩინგი დასრულდა</string>
+    <string name="notification_batch_patch_partial_body">%1$d პატჩი დაინსტალირდა, %2$d ჩაიშალა</string>
+    <string name="notification_batch_install_partial_body">%1$d ჩაიშალა %2$s-ზე</string>
+    <string name="notification_mounted_title">%1$s დამონტაჟებულია</string>
+    <string name="notification_mounted_body">დამონტაჟებულია %1$s-ზე</string>
+    <string name="notification_mount_failed_title">%1$s-ის მონტაჟება ვერ მოხერხდა</string>
     <string name="notification_test_title">ტესტური შეტყობინება</string>
     <string name="notification_test_body">შეტყობინებები გამოჩნდება აქ, როდესაც პატჩინგი ან ინსტალაცია ფონურ რეჟიმში დასრულდება</string>
     <!-- Settings - Appearance -->

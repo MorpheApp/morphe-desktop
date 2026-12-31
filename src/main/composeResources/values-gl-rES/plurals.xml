@@ -171,4 +171,32 @@
         <item quantity="one">%1$d aplicación oculta volverá á túa lista de aplicacións</item>
         <item quantity="other">Todas as %1$d aplicacións ocultas volverán á túa lista de aplicacións</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d aplicación parcheada</item>
+        <item quantity="other">%1$d aplicacións parcheadas</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Fallou o parcheo de %1$d aplicación</item>
+        <item quantity="other">Fallou o parcheo de %1$d aplicacións</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d aplicación instalada</item>
+        <item quantity="other">%1$d aplicacións instaladas</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Fallou a instalación de %1$d aplicación</item>
+        <item quantity="other">Erro ao instalar %1$d aplicacións</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d de %2$d aplicación instalada</item>
+        <item quantity="other">%1$d de %2$d aplicacións instaladas</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s instalado en %2$d de %3$d dispositivo</item>
+        <item quantity="other">%1$s instalado en %2$d de %3$d dispositivos</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s montado en %2$d de %3$d dispositivo</item>
+        <item quantity="other">%1$s montado en %2$d de %3$d dispositivos</item>
+    </plurals>
 </resources>

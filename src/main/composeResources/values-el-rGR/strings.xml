@@ -987,7 +987,7 @@
     <string name="settings_notifications_desc">Εμφάνιση ειδοποίησης όταν η τροποποίηση ή η εγκατάσταση ολοκληρωθεί στο παρασκήνιο</string>
     <string name="settings_notifications_test">Αποστολή δοκιμής</string>
     <string name="settings_notifications_patching_title">Η τροποποίηση ολοκληρώθηκε</string>
-    <string name="settings_notifications_patching_desc">Ειδοποίηση όταν η τροποποίηση πετύχει ή αποτύχει</string>
+    <string name="settings_notifications_patching_desc">Ειδοποίηση όταν η μεμονωμένη ή η μαζική εφαρμογή διορθώσεων πετυχαίνει ή αποτυγχάνει</string>
     <string name="settings_notifications_install_title">Η εγκατάσταση ολοκληρώθηκε ή απέτυχε</string>
     <string name="settings_notifications_install_desc">Ειδοποίηση όταν η εγκατάσταση ολοκληρωθεί ή αποτύχει σε μια συσκευή</string>
     <string name="settings_notifications_sound_title">Αναπαραγωγή ήχου</string>
@@ -1045,6 +1045,12 @@
     <string name="notification_installed_title">Το %1$s είναι εγκατεστημένο</string>
     <string name="notification_installed_body">Εγκαταστάθηκε στις %1$s</string>
     <string name="notification_install_failed_title">Αποτυχία εγκατάστασης του %1$s</string>
+    <string name="notification_batch_patch_partial_title">Η μαζική εφαρμογή διορθώσεων ολοκληρώθηκε</string>
+    <string name="notification_batch_patch_partial_body">%1$d τροποποιήθηκαν, %2$d απέτυχαν</string>
+    <string name="notification_batch_install_partial_body">%1$d απέτυχαν στο %2$s</string>
+    <string name="notification_mounted_title">Το %1$s είναι προσαρτημένο</string>
+    <string name="notification_mounted_body">Προσαρτημένο στο %1$s</string>
+    <string name="notification_mount_failed_title">Αποτυχία προσάρτησης του %1$s</string>
     <string name="notification_test_title">Δοκιμαστική ειδοποίηση</string>
     <string name="notification_test_body">Οι ειδοποιήσεις θα εμφανίζονται εδώ όταν ολοκληρωθεί η εφαρμογή διορθώσεων ή η εγκατάσταση στο παρασκήνιο</string>
     <!-- Settings - Appearance -->

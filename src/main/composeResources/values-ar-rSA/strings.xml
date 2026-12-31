@@ -1022,7 +1022,7 @@
     <string name="settings_notifications_desc">إظهار إشعار عند انتهاء التعديل أو التثبيت في الخلفية</string>
     <string name="settings_notifications_test">إرسال اختبار</string>
     <string name="settings_notifications_patching_title">انتهى التعديل</string>
-    <string name="settings_notifications_patching_desc">التنبيه عند نجاح التعديل أو فشله</string>
+    <string name="settings_notifications_patching_desc">التنبيه عند نجاح أو فشل التعديل الفردي أو الجماعي</string>
     <string name="settings_notifications_install_title">انتهى التثبيت أو فشل</string>
     <string name="settings_notifications_install_desc">التنبيه عند انتهاء التثبيت أو فشله على الجهاز</string>
     <string name="settings_notifications_sound_title">تشغيل صوت</string>
@@ -1080,6 +1080,12 @@
     <string name="notification_installed_title">تم تثبيت %1$s</string>
     <string name="notification_installed_body">تم التثبيت في %1$s</string>
     <string name="notification_install_failed_title">فشل تثبيت %1$s</string>
+    <string name="notification_batch_patch_partial_title">اكتمل التعديل على دفعات</string>
+    <string name="notification_batch_patch_partial_body">تم تعديل %1$d، وفشل %2$d</string>
+    <string name="notification_batch_install_partial_body">فشل %1$d في %2$s</string>
+    <string name="notification_mounted_title">%1$s مُركّب</string>
+    <string name="notification_mounted_body">مُركّب على %1$s</string>
+    <string name="notification_mount_failed_title">فشل تركيب %1$s</string>
     <string name="notification_test_title">إشعار تجريبي</string>
     <string name="notification_test_body">ستظهر الإشعارات هنا عند انتهاء عملية التعديل أو التثبيت في الخلفية</string>
     <!-- Settings - Appearance -->

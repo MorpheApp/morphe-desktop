@@ -1024,7 +1024,7 @@
     <string name="settings_notifications_desc">Visa en avisering när modifiering eller installation avslutas i bakgrunden</string>
     <string name="settings_notifications_test">Skicka test</string>
     <string name="settings_notifications_patching_title">Modifieringen slutfördes</string>
-    <string name="settings_notifications_patching_desc">Meddela när modifieringen lyckas eller misslyckas</string>
+    <string name="settings_notifications_patching_desc">Meddela när enstaka eller gruppmodifiering lyckas eller misslyckas</string>
     <string name="settings_notifications_install_title">Installation slutförd eller misslyckades</string>
     <string name="settings_notifications_install_desc">Meddela när installationen slutförs eller misslyckas på en enhet</string>
     <string name="settings_notifications_sound_title">Spela ett ljud</string>
@@ -1082,6 +1082,12 @@
     <string name="notification_installed_title">%1$s är installerad</string>
     <string name="notification_installed_body">Installerades på %1$s</string>
     <string name="notification_install_failed_title">Det gick inte att installera %1$s</string>
+    <string name="notification_batch_patch_partial_title">Gruppmodifiering avslutad</string>
+    <string name="notification_batch_patch_partial_body">%1$d modifierades, %2$d misslyckades</string>
+    <string name="notification_batch_install_partial_body">%1$d misslyckades på %2$s</string>
+    <string name="notification_mounted_title">%1$s är monterad</string>
+    <string name="notification_mounted_body">Monterad på %1$s</string>
+    <string name="notification_mount_failed_title">Det gick inte att montera %1$s</string>
     <string name="notification_test_title">Testmeddelande</string>
     <string name="notification_test_body">Aviseringar visas här när patchning eller installation slutförs i bakgrunden</string>
     <!-- Settings - Appearance -->

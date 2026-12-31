@@ -170,4 +170,32 @@
         <item quantity="one">%1$d verborgen app wordt teruggezet in je app-lijst</item>
         <item quantity="other">Alle %1$d verborgen apps worden teruggezet in je app-lijst</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d app gepatcht</item>
+        <item quantity="other">%1$d apps gepatcht</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Patchen mislukt voor %1$d app</item>
+        <item quantity="other">Patchen mislukt voor %1$d apps</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d app geïnstalleerd</item>
+        <item quantity="other">%1$d apps geïnstalleerd</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Installatie van %1$d app mislukt</item>
+        <item quantity="other">Installatie van %1$d apps mislukt</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d van %2$d app geïnstalleerd</item>
+        <item quantity="other">%1$d van %2$d apps geïnstalleerd</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s geïnstalleerd op %2$d van %3$d apparaat</item>
+        <item quantity="other">%1$s geïnstalleerd op %2$d van %3$d apparaten</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s gekoppeld aan %2$d van %3$d apparaat</item>
+        <item quantity="other">%1$s gekoppeld aan %2$d van %3$d apparaten</item>
+    </plurals>
 </resources>

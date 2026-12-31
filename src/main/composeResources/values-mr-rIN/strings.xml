@@ -1012,7 +1012,7 @@
     <string name="settings_notifications_desc">बॅकग्राउंडमध्ये पॅचिंग किंवा इन्स्टॉलेशन पूर्ण झाल्यावर नोटिफिकेशन दाखवा</string>
     <string name="settings_notifications_test">चाचणी पाठवा</string>
     <string name="settings_notifications_patching_title">पॅचिंग पूर्ण झाले</string>
-    <string name="settings_notifications_patching_desc">पॅचिंग यशस्वी झाल्यावर किंवा अयशस्वी झाल्यावर सूचित करा</string>
+    <string name="settings_notifications_patching_desc">सिंगल किंवा बॅच पॅचिंग यशस्वी झाले किंवा अयशस्वी झाले तर सूचित करा</string>
     <string name="settings_notifications_install_title">इन्स्टॉलेशन पूर्ण झाले किंवा अयशस्वी झाले</string>
     <string name="settings_notifications_install_desc">डिव्हाइसवर इन्स्टॉलेशन पूर्ण झाल्यावर किंवा अयशस्वी झाल्यावर सूचित करा</string>
     <string name="settings_notifications_sound_title">ध्वनी वाजवा</string>
@@ -1070,6 +1070,12 @@
     <string name="notification_installed_title">%1$s स्थापित झाले आहे</string>
     <string name="notification_installed_body">%1$s वर स्थापित केले</string>
     <string name="notification_install_failed_title">%1$s स्थापित करण्यात अपयश आले</string>
+    <string name="notification_batch_patch_partial_title">बॅच पॅचिंग पूर्ण झाले</string>
+    <string name="notification_batch_patch_partial_body">%1$d पॅच झाले, %2$d अयशस्वी</string>
+    <string name="notification_batch_install_partial_body">%2$s वर %1$d अयशस्वी</string>
+    <string name="notification_mounted_title">%1$s माउंट झाले आहे</string>
+    <string name="notification_mounted_body">%1$s वर माउंट झाले</string>
+    <string name="notification_mount_failed_title">%1$s माउंट करण्यात अयशस्वी</string>
     <string name="notification_test_title">चाचणी सूचना</string>
     <string name="notification_test_body">बॅकग्राउंडमध्ये पॅचिंग किंवा इंस्टॉलेशन पूर्ण झाल्यावर येथे सूचना दिसतील</string>
     <!-- Settings - Appearance -->

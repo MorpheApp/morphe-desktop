@@ -128,4 +128,25 @@
     <plurals name="home_dialog_unhide_all_message">
         <item quantity="other">แอปที่ซ่อนอยู่ทั้งหมด %1$d แอปจะกลับไปอยู่ในรายการแอปของคุณ</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="other">แพตช์ %1$d แอปแล้ว</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="other">การแพตช์ %1$d แอปล้มเหลว</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="other">ติดตั้ง %1$d แอปแล้ว</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="other">ไม่สามารถติดตั้ง %1$d แอปได้</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="other">ติดตั้งแล้ว %1$d จาก %2$d แอป</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="other">ติดตั้ง %1$s บน %2$d จาก %3$d อุปกรณ์แล้ว</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="other">%1$s ติดตั้งแล้ว %2$d จาก %3$d อุปกรณ์</item>
+    </plurals>
 </resources>

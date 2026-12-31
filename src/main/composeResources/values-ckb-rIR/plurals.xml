@@ -170,4 +170,32 @@
         <item quantity="one">%1$d ئەپی شاراوە دەگەڕێتەوە بۆ لیستی ئەپەکانت</item>
         <item quantity="other">هەموو %1$d ئەپی شاراوە دەگەڕێنەوە بۆ لیستی ئەپەکانت</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d ئەپ پاتچکرا</item>
+        <item quantity="other">%1$d ئەپ پاتچکران</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">پاتچکردن بۆ %1$d ئەپ سەرکەوتوو نەبوو</item>
+        <item quantity="other">پاتچکردن بۆ %1$d ئەپ سەرکەوتوو نەبوو</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d ئەپ دابەزێنرا</item>
+        <item quantity="other">%1$d ئەپ دابەزێنراون</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">دامەزراندنی %1$d ئەپ سەرکەوتوو نەبوو</item>
+        <item quantity="other">دامەزراندنی %1$d ئەپ سەرکەوتوو نەبوو</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d لە %2$d ئەپ دامەزراوە</item>
+        <item quantity="other">%1$d لە %2$d ئەپ دامەزراوە</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s لەسەر %2$d لە %3$d ئامێر دابەزاوە</item>
+        <item quantity="other">%1$s لەسەر %2$d لە %3$d ئامێر دابەزاوە</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s لەسەر %2$d لە %3$d ئامێر جێگیرکراوە</item>
+        <item quantity="other">%1$s لەسەر %2$d لە %3$d ئامێر جێگیرکراوە</item>
+    </plurals>
 </resources>

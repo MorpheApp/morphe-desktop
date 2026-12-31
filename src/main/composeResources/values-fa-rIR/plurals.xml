@@ -170,4 +170,32 @@
         <item quantity="one">%1$d برنامهٔ پنهان به لیست برنامه‌های شما باز می‌گردد</item>
         <item quantity="other">تمام %1$d برنامه پنهان شده به لیست برنامه‌های شما باز می‌گردند</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d برنامه پچ شد</item>
+        <item quantity="other">%1$d برنامه پچ شدند</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">پچ کردن برای %1$d برنامه ناموفق بود</item>
+        <item quantity="other">پچ کردن برای %1$d برنامه ناموفق بود</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d برنامه نصب شد</item>
+        <item quantity="other">%1$d برنامه نصب شد</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">نصب %1$d برنامه ناموفق بود</item>
+        <item quantity="other">نصب %1$d برنامه ناموفق بود</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d از %2$d برنامه نصب شد</item>
+        <item quantity="other">%1$d از %2$d برنامه نصب شد</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s روی %2$d از %3$d دستگاه نصب شد</item>
+        <item quantity="other">%1$s روی %2$d از %3$d دستگاه نصب شد</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s روی %2$d از %3$d دستگاه متصل شد</item>
+        <item quantity="other">%1$s روی %2$d از %3$d دستگاه متصل شد</item>
+    </plurals>
 </resources>

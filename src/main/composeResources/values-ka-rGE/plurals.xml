@@ -170,4 +170,32 @@
         <item quantity="one">%1$d დამალული აპლიკაცია დაუბრუნდება თქვენს აპლიკაციების სიას</item>
         <item quantity="other">ყველა %1$d დამალული აპლიკაცია დაუბრუნდება თქვენს აპლიკაციების სიას</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d აპლიკაცია პატჩირებულია</item>
+        <item quantity="other">%1$d აპლიკაცია პატჩირებულია</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">პატჩირება ჩაიშალა %1$d აპლიკაციისთვის</item>
+        <item quantity="other">პატჩირება ჩაიშალა %1$d აპლიკაციისთვის</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d აპლიკაცია დაინსტალირდა</item>
+        <item quantity="other">%1$d აპლიკაცია დაინსტალირდა</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d აპლიკაციის ინსტალაცია ვერ მოხერხდა</item>
+        <item quantity="other">აპლიკაციების ინსტალაცია ვერ მოხერხდა: %1$d</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">ინსტალირებულია %1$d აპლიკაცია %2$d-დან</item>
+        <item quantity="other">ინსტალირებულია %1$d აპლიკაცია %2$d-დან</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s ინსტალირებულია %2$d მოწყობილობაზე %3$d-დან</item>
+        <item quantity="other">%1$s ინსტალირებულია %2$d მოწყობილობაზე %3$d-დან</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s დამაუნტებულია %2$d მოწყობილობაზე %3$d-დან</item>
+        <item quantity="other">%1$s დამაუნტებულია %2$d მოწყობილობაზე %3$d-დან</item>
+    </plurals>
 </resources>

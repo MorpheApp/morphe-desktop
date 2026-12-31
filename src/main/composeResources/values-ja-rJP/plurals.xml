@@ -128,4 +128,25 @@
     <plurals name="home_dialog_unhide_all_message">
         <item quantity="other">%1$d 個の非表示アプリすべてがアプリリストに戻ります</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="other">%1$d 個のアプリにパッチを適用しました</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="other">%1$d 個のアプリのパッチ適用に失敗しました</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="other">%1$d 個のアプリをインストールしました</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="other">%1$d 個のアプリのインストールに失敗しました</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="other">%2$d 個中 %1$d 個のアプリをインストールしました</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="other">%1$s は %3$d 台中 %2$d 台のデバイスにインストールされました</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="other">%1$s は %3$d 台中 %2$d 台のデバイスにマウントされました</item>
+    </plurals>
 </resources>

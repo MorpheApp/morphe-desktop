@@ -254,4 +254,46 @@
         <item quantity="many">Усі %1$d прихованих застосунків повернуться до списку застосунків</item>
         <item quantity="other">%1$d прихованого застосунку повернеться до списку застосунків</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d застосунок пропатчено</item>
+        <item quantity="few">%1$d застосунки пропатчено</item>
+        <item quantity="many">%1$d застосунків пропатчено</item>
+        <item quantity="other">%1$d застосунків пропатчено</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Помилка патчингу %1$d застосунку</item>
+        <item quantity="few">Помилка патчингу %1$d застосунків</item>
+        <item quantity="many">Помилка патчингу %1$d застосунків</item>
+        <item quantity="other">Помилка патчингу %1$d застосунків</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d застосунок встановлено</item>
+        <item quantity="few">%1$d застосунки встановлено</item>
+        <item quantity="many">%1$d застосунків встановлено</item>
+        <item quantity="other">%1$d застосунків встановлено</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Не вдалося встановити %1$d застосунок</item>
+        <item quantity="few">Не вдалося встановити %1$d застосунки</item>
+        <item quantity="many">Не вдалося встановити %1$d застосунків</item>
+        <item quantity="other">Не вдалося встановити %1$d застосунків</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Встановлено %1$d із %2$d застосунків</item>
+        <item quantity="few">Встановлено %1$d із %2$d застосунків</item>
+        <item quantity="many">Встановлено %1$d із %2$d застосунків</item>
+        <item quantity="other">Встановлено %1$d із %2$d застосунків</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s встановлено на %2$d з %3$d пристрою</item>
+        <item quantity="few">%1$s встановлено на %2$d з %3$d пристроїв</item>
+        <item quantity="many">%1$s встановлено на %2$d з %3$d пристроїв</item>
+        <item quantity="other">%1$s встановлено на %2$d з %3$d пристроїв</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s підмонтовано на %2$d з %3$d пристрою</item>
+        <item quantity="few">%1$s підмонтовано на %2$d з %3$d пристроїв</item>
+        <item quantity="many">%1$s підмонтовано на %2$d з %3$d пристроїв</item>
+        <item quantity="other">%1$s підмонтовано на %2$d з %3$d пристроїв</item>
+    </plurals>
 </resources>

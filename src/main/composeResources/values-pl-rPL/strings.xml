@@ -1026,7 +1026,7 @@
     <string name="settings_notifications_desc">Pokaż powiadomienie po zakończeniu modyfikowania lub instalacji w tle</string>
     <string name="settings_notifications_test">Wyślij testowe</string>
     <string name="settings_notifications_patching_title">Zakończono modyfikowanie</string>
-    <string name="settings_notifications_patching_desc">Powiadamiaj o powodzeniu lub niepowodzeniu modyfikowania</string>
+    <string name="settings_notifications_patching_desc">Powiadamiaj, gdy pojedyncze lub grupowe modyfikowanie powiedzie się lub zakończy niepowodzeniem</string>
     <string name="settings_notifications_install_title">Instalacja zakończona lub nieudana</string>
     <string name="settings_notifications_install_desc">Powiadamiaj o zakończeniu lub niepowodzeniu instalacji na urządzeniu</string>
     <string name="settings_notifications_sound_title">Odtwórz dźwięk</string>
@@ -1084,6 +1084,12 @@
     <string name="notification_installed_title">Zainstalowano %1$s</string>
     <string name="notification_installed_body">Zainstalowano na %1$s</string>
     <string name="notification_install_failed_title">Nie udało się zainstalować %1$s</string>
+    <string name="notification_batch_patch_partial_title">Zakończono modyfikowanie grupowe</string>
+    <string name="notification_batch_patch_partial_body">Zmodyfikowano: %1$d, niepowodzenia: %2$d</string>
+    <string name="notification_batch_install_partial_body">Niepowodzenia na %2$s: %1$d</string>
+    <string name="notification_mounted_title">Zamontowano %1$s</string>
+    <string name="notification_mounted_body">Zamontowano na %1$s</string>
+    <string name="notification_mount_failed_title">Nie udało się zamontować %1$s</string>
     <string name="notification_test_title">Powiadomienie testowe</string>
     <string name="notification_test_body">Powiadomienia będą pojawiać się tutaj po zakończeniu modyfikowania lub instalacji w tle</string>
     <!-- Settings - Appearance -->

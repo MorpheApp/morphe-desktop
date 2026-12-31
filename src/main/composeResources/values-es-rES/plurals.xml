@@ -170,4 +170,32 @@
         <item quantity="one">%1$d aplicación oculta volverá a tu lista de aplicaciones</item>
         <item quantity="other">Las %1$d aplicaciones ocultas volverán a tu lista de aplicaciones</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d aplicación parcheada</item>
+        <item quantity="other">%1$d aplicaciones parcheadas</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Error al parchear %1$d aplicación</item>
+        <item quantity="other">Error al parchear %1$d aplicaciones</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d aplicación instalada</item>
+        <item quantity="other">%1$d aplicaciones instaladas</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Error al instalar %1$d aplicación</item>
+        <item quantity="other">Error al instalar %1$d aplicaciones</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d de %2$d aplicación instalada</item>
+        <item quantity="other">%1$d de %2$d aplicaciones instaladas</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s instalado en %2$d de %3$d dispositivo</item>
+        <item quantity="other">%1$s instalado en %2$d de %3$d dispositivos</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s montado en %2$d de %3$d dispositivo</item>
+        <item quantity="other">%1$s montado en %2$d de %3$d dispositivos</item>
+    </plurals>
 </resources>

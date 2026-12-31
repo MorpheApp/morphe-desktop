@@ -1020,7 +1020,7 @@
     <string name="settings_notifications_desc">Kuva märguanne, kui paikamine või installimine taustal lõpeb</string>
     <string name="settings_notifications_test">Saada test</string>
     <string name="settings_notifications_patching_title">Paikamine lõppes</string>
-    <string name="settings_notifications_patching_desc">Teavita, kui paikamine õnnestub või ebaõnnestub</string>
+    <string name="settings_notifications_patching_desc">Teavita, kui üksikpaikamine või masspaikamine õnnestub või ebaõnnestub</string>
     <string name="settings_notifications_install_title">Paigaldamine lõppes või ebaõnnestus</string>
     <string name="settings_notifications_install_desc">Teavita, kui paigaldamine seadmes lõppeb või ebaõnnestub</string>
     <string name="settings_notifications_sound_title">Esita heli</string>
@@ -1078,6 +1078,12 @@
     <string name="notification_installed_title">%1$s on installitud</string>
     <string name="notification_installed_body">Paigaldatud seadmesse %1$s</string>
     <string name="notification_install_failed_title">%1$s installimine ebaõnnestus</string>
+    <string name="notification_batch_patch_partial_title">Masspaikamine on lõppenud</string>
+    <string name="notification_batch_patch_partial_body">%1$d paigatud, %2$d nurjus</string>
+    <string name="notification_batch_install_partial_body">%2$s juures nurjus %1$d</string>
+    <string name="notification_mounted_title">%1$s on haagitud</string>
+    <string name="notification_mounted_body">Haagitud %1$s-le</string>
+    <string name="notification_mount_failed_title">%1$s haakimine nurjus</string>
     <string name="notification_test_title">Testmärguanne</string>
     <string name="notification_test_body">Märguanded ilmunevad siia, kui paigalaapimine või installimine taustal lõpeb</string>
     <!-- Settings - Appearance -->

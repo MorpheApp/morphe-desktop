@@ -128,4 +128,25 @@
     <plurals name="home_dialog_unhide_all_message">
         <item quantity="other">Semua %1$d aplikasi tersembunyi akan kembali ke daftar aplikasi Anda</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="other">%1$d aplikasi ditambal</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="other">Penambalan gagal untuk %1$d aplikasi</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="other">%1$d aplikasi terpasang</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="other">Gagal memasang %1$d aplikasi</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="other">%1$d dari %2$d aplikasi terpasang</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="other">%1$s terpasang di %2$d dari %3$d perangkat</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="other">%1$s terpasang pada %2$d dari %3$d perangkat</item>
+    </plurals>
 </resources>

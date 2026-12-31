@@ -1012,7 +1012,7 @@
     <string name="settings_notifications_desc">Vis en notifikation, når patching eller installation afsluttes i baggrunden</string>
     <string name="settings_notifications_test">Send test</string>
     <string name="settings_notifications_patching_title">Patchning færdig</string>
-    <string name="settings_notifications_patching_desc">Giv besked, når patchning lykkes eller mislykkes</string>
+    <string name="settings_notifications_patching_desc">Giv besked, når enkeltvis eller batch-patchning lykkes eller mislykkes</string>
     <string name="settings_notifications_install_title">Installation færdig eller mislykkedes</string>
     <string name="settings_notifications_install_desc">Giv besked, når installationen færdiggøres eller mislykkes på en enhed</string>
     <string name="settings_notifications_sound_title">Afspil en lyd</string>
@@ -1070,6 +1070,12 @@
     <string name="notification_installed_title">%1$s er installeret</string>
     <string name="notification_installed_body">Installeret på %1$s</string>
     <string name="notification_install_failed_title">Kunne ikke installere %1$s</string>
+    <string name="notification_batch_patch_partial_title">Batch-patchning er afsluttet</string>
+    <string name="notification_batch_patch_partial_body">%1$d patchet, %2$d mislykkedes</string>
+    <string name="notification_batch_install_partial_body">%1$d mislykkedes på %2$s</string>
+    <string name="notification_mounted_title">%1$s er monteret</string>
+    <string name="notification_mounted_body">Monteret på %1$s</string>
+    <string name="notification_mount_failed_title">Kunne ikke montere %1$s</string>
     <string name="notification_test_title">Testnotifikation</string>
     <string name="notification_test_body">Meddelelser vil vises her, når patching eller installation afsluttes i baggrunden</string>
     <!-- Settings - Appearance -->

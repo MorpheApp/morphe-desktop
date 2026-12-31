@@ -1021,7 +1021,7 @@
     <string name="settings_notifications_desc">ئاگادارکردنەوەیەک نیشان بدە کاتێک پاتچکردن یان دامەزراندن لە پاشبنەمادا تەواو دەبێت</string>
     <string name="settings_notifications_test">ناردنی تاقیکردنەوە</string>
     <string name="settings_notifications_patching_title">پاتچکردن تەواو بوو</string>
-    <string name="settings_notifications_patching_desc">ئاگادارکەرەوە کاتێک پاتچکردن سەرکەوتوو دەبێت یان شکست دەهێنێت</string>
+    <string name="settings_notifications_patching_desc">ئاگادارکەرەوە کاتێک پاتچکردنی تاک یان کۆمەڵەیی سەرکەوتوو بێت یان شکستی ئاراستە بکات</string>
     <string name="settings_notifications_install_title">دامەزراندن تەواو بوو یان شکست هێنا</string>
     <string name="settings_notifications_install_desc">ئاگادارکەرەوە کاتێک دامەزاندن لەسەر ئامێرێک تەواو دەبێت یان شکست دەهێنێت</string>
     <string name="settings_notifications_sound_title">لێدانی دەنگێک</string>
@@ -1079,6 +1079,12 @@
     <string name="notification_installed_title">%1$s دابەزێنراوه‌</string>
     <string name="notification_installed_body">لە %1$s دابەزێنراوه‌</string>
     <string name="notification_install_failed_title">دامەزراندنی %1$s سەرکەوتوو نەبوو</string>
+    <string name="notification_batch_patch_partial_title">پاتچکردنی کۆمەڵەیی کۆتایی هات</string>
+    <string name="notification_batch_patch_partial_body">%1$d پاتچکرا، %2$d شکستی هێنا</string>
+    <string name="notification_batch_install_partial_body">%1$d شکستی هێنا لە %2$s</string>
+    <string name="notification_mounted_title">%1$s جێگیرکراوە</string>
+    <string name="notification_mounted_body">جێگیرکراوە لە %1$s</string>
+    <string name="notification_mount_failed_title">سەرکەوتوو نەبوو لە جێگیرکردنی %1$s</string>
     <string name="notification_test_title">ئاگادارکردنەوەی تاقیکردنەوە</string>
     <string name="notification_test_body">ئاگادارکردنەوەکان لێرە دەردەکەون کاتێک چاککردن یان دامەزراندن لە پاشبنەما و تەواو دەبێت</string>
     <!-- Settings - Appearance -->

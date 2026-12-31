@@ -170,4 +170,32 @@
         <item quantity="one">%1$d versteekte program sal terugkeer na jou programlys</item>
         <item quantity="other">Al %1$d versteekte programme sal terugkeer na jou programlys</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d toepassing gepatch</item>
+        <item quantity="other">%1$d toepassings gepatch</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Patching het misluk vir %1$d toepassing</item>
+        <item quantity="other">Patching het misluk vir %1$d toepassings</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d toepassing geïnstalleer</item>
+        <item quantity="other">%1$d toepassings geïnstalleer</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Kon nie %1$d-toepassing installeer nie</item>
+        <item quantity="other">Kon nie %1$d-toepassings installeer nie</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d van %2$d toepassing geïnstalleer</item>
+        <item quantity="other">%1$d van %2$d toepassings geïnstalleer</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s geïnstalleer op %2$d van %3$d toestel</item>
+        <item quantity="other">%1$s geïnstalleer op %2$d van %3$d toestelle</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s gekoppel aan %2$d van %3$d toestel</item>
+        <item quantity="other">%1$s gekoppel aan %2$d van %3$d toestelle</item>
+    </plurals>
 </resources>

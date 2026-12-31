@@ -1012,7 +1012,7 @@
     <string name="settings_notifications_desc">Mostrar uma notificação quando a modificação ou instalação terminar em segundo plano</string>
     <string name="settings_notifications_test">Enviar teste</string>
     <string name="settings_notifications_patching_title">Modificações aplicadas com sucesso</string>
-    <string name="settings_notifications_patching_desc">Notificar quando a aplicação de modificações for bem-sucedida ou falhar</string>
+    <string name="settings_notifications_patching_desc">Notificar quando a aplicação de patch individual ou em lote for bem-sucedida ou falhar</string>
     <string name="settings_notifications_install_title">Instalação concluída ou falhou</string>
     <string name="settings_notifications_install_desc">Notificar quando a instalação for concluída ou falhar em um dispositivo</string>
     <string name="settings_notifications_sound_title">Tocar um som</string>
@@ -1070,6 +1070,12 @@
     <string name="notification_installed_title">%1$s está instalado</string>
     <string name="notification_installed_body">Instalado em %1$s</string>
     <string name="notification_install_failed_title">Erro ao instalar %1$s</string>
+    <string name="notification_batch_patch_partial_title">Aplicação de patch em lote concluída</string>
+    <string name="notification_batch_patch_partial_body">%1$d corrigidos, %2$d com falha</string>
+    <string name="notification_batch_install_partial_body">%1$d falhou em %2$s</string>
+    <string name="notification_mounted_title">%1$s está montado</string>
+    <string name="notification_mounted_body">Montado em %1$s</string>
+    <string name="notification_mount_failed_title">Erro ao montar %1$s</string>
     <string name="notification_test_title">Notificação de teste</string>
     <string name="notification_test_body">As notificações aparecerão aqui quando a aplicação de patch ou a instalação terminar em segundo plano</string>
     <!-- Settings - Appearance -->

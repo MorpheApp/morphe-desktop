@@ -170,4 +170,32 @@
         <item quantity="one">%1$d টা লুকাই থকা এপ আপোনাৰ এপৰ তালিকালে উভতি আহিব</item>
         <item quantity="other">সকলোবোৰ %1$d টা লুকাই থকা এপ আপোনাৰ এপৰ তালিকালে উভতি আহিব</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d টা এপ patched হৈছে</item>
+        <item quantity="other">%1$d টা এপ patched হৈছে</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">%1$d টা এপৰ বাবে Patching বিফল হৈছে</item>
+        <item quantity="other">%1$d টা এপৰ বাবে Patching বিফল হৈছে</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d টা এপ ইনষ্টল হৈছে</item>
+        <item quantity="other">%1$d টা এপ ইনষ্টল হৈছে</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d টা এপ ইনষ্টল কৰাত ব্যৰ্থ হৈছে</item>
+        <item quantity="other">%1$d টা এপ ইনষ্টল কৰাত ব্যৰ্থ হৈছে</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d টাৰ ভিতৰত %1$d টা এপ ইনষ্টল হৈছে</item>
+        <item quantity="other">%2$d টাৰ ভিতৰত %1$d টা এপ ইনষ্টল হৈছে</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%3$d টাৰ ভিতৰত %2$d টা ডিভাইচত %1$s ইনষ্টল হৈছে</item>
+        <item quantity="other">%3$d টাৰ ভিতৰত %2$d টা ডিভাইচত %1$s ইনষ্টল হৈছে</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s %3$d টাৰ ভিতৰত %2$d টা ডিভাইচত মাউন্ট কৰা হৈছে</item>
+        <item quantity="other">%1$s %3$d টাৰ ভিতৰত %2$d টা ডিভাইচত মাউন্ট কৰা হৈছে</item>
+    </plurals>
 </resources>

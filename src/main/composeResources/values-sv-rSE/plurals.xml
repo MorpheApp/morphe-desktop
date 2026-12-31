@@ -170,4 +170,32 @@
         <item quantity="one">%1$d dold app kommer att återgå till din applista</item>
         <item quantity="other">Alla %1$d dolda appar kommer att återgå till din applista</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d app patchad</item>
+        <item quantity="other">%1$d appar patchade</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Patchning misslyckades för %1$d app</item>
+        <item quantity="other">Patchning misslyckades för %1$d appar</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d app installerad</item>
+        <item quantity="other">%1$d installerade appar</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Misslyckades med att installera %1$d app</item>
+        <item quantity="other">Misslyckades med att installera %1$d appar</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d av %2$d appar installerade</item>
+        <item quantity="other">%1$d av %2$d appar installerade</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s installerad på %2$d av %3$d enheter</item>
+        <item quantity="other">%1$s installerad på %2$d av %3$d enheter</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s monterad på %2$d av %3$d enhet</item>
+        <item quantity="other">%1$s monterad på %2$d av %3$d enheter</item>
+    </plurals>
 </resources>

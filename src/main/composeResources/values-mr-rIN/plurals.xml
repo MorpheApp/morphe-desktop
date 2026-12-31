@@ -170,4 +170,32 @@
         <item quantity="one">%1$d लपवलेले ॲप तुमच्या ॲप्सच्या सूचीत परत येईल</item>
         <item quantity="other">सर्व %1$d लपवलेली ॲप्स तुमच्या ॲप्सच्या सूचीमध्ये परत येतील</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d ॲप पॅच केले</item>
+        <item quantity="other">%1$d ॲप्स पॅच केले</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">%1$d ॲपसाठी पॅचिंग अयशस्वी झाले</item>
+        <item quantity="other">%1$d ॲप्ससाठी पॅचिंग अयशस्वी झाले</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d ॲप स्थापित केले</item>
+        <item quantity="other">%1$d ॲप्स स्थापित झाले</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d ॲप स्थापित करण्यात अयशस्वी</item>
+        <item quantity="other">%1$d ॲप्स स्थापित करण्यात अयशस्वी</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d पैकी %1$d ॲप स्थापित झाले</item>
+        <item quantity="other">%2$d पैकी %1$d ॲप्स स्थापित झाले</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s %3$d पैकी %2$d डिव्हाइसवर स्थापित झाले</item>
+        <item quantity="other">%1$s %3$d पैकी %2$d डिव्हाइसेसवर स्थापित झाले</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s %3$d पैकी %2$d डिव्हाइसवर माउंट झाले</item>
+        <item quantity="other">%3$d उपकरणांपैकी %2$d वर %1$s माउंट केले आहे</item>
+    </plurals>
 </resources>

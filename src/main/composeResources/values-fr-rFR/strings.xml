@@ -1027,7 +1027,7 @@
     <string name="settings_notifications_desc">Afficher une notification lorsque le patching ou l'installation se termine en arrière-plan</string>
     <string name="settings_notifications_test">Envoyer un test</string>
     <string name="settings_notifications_patching_title">Patching terminé</string>
-    <string name="settings_notifications_patching_desc">Notifier lorsque le patching réussit ou échoue</string>
+    <string name="settings_notifications_patching_desc">Notifier lorsque le patching individuel ou par lot réussit ou échoue</string>
     <string name="settings_notifications_install_title">Installation terminée ou échouée</string>
     <string name="settings_notifications_install_desc">Notifier lorsque l'installation se termine ou échoue sur un appareil</string>
     <string name="settings_notifications_sound_title">Jouer un son</string>
@@ -1085,6 +1085,12 @@
     <string name="notification_installed_title">%1$s est installé</string>
     <string name="notification_installed_body">Installé sur %1$s</string>
     <string name="notification_install_failed_title">Échec de l'installation de %1$s</string>
+    <string name="notification_batch_patch_partial_title">Patching par lot terminé</string>
+    <string name="notification_batch_patch_partial_body">%1$d patchées, %2$d échouées</string>
+    <string name="notification_batch_install_partial_body">%1$d échoué sur %2$s</string>
+    <string name="notification_mounted_title">%1$s est monté</string>
+    <string name="notification_mounted_body">Monté sur %1$s</string>
+    <string name="notification_mount_failed_title">Échec du montage de %1$s</string>
     <string name="notification_test_title">Notification de test</string>
     <string name="notification_test_body">Les notifications apparaîtront ici lorsque le correctif ou l'installation se terminera en arrière-plan</string>
     <!-- Settings - Appearance -->

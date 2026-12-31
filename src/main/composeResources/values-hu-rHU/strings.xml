@@ -930,6 +930,7 @@
     <string name="settings_delete_apk_keep">Megtartás</string>
     <string name="settings_delete_apk_always">Mindig</string>
     <string name="settings_foreign_key_ask">Minden alkalommal kérdezze</string>
+    <string name="settings_notifications_patching_desc">Értesítés egyedi vagy kötegelt javítás sikerése vagy sikertelensége esetén</string>
     <string name="settings_storage_caches">Gyorsítótárak</string>
     <string name="settings_storage_clear_all_button">Összes törlése</string>
     <string name="settings_cache_desc_translations">A változásnaplók és a javítási leírások gyorsít anzi tárolt fordításai</string>
@@ -939,6 +940,12 @@
     <string name="settings_next_patch_patches">Módosítások</string>
     <string name="settings_next_patch_signed">Aláírva</string>
     <string name="notification_installed_body">Telepítés dátuma: %1$s</string>
+    <string name="notification_batch_patch_partial_title">A kötegelt javítás befejeződött</string>
+    <string name="notification_batch_patch_partial_body">%1$d javítva, %2$d sikertelen</string>
+    <string name="notification_batch_install_partial_body">%1$d sikertelen %2$s eszközön</string>
+    <string name="notification_mounted_title">%1$s csatlakoztatva</string>
+    <string name="notification_mounted_body">Csatlakoztatva %1$s eszközhöz</string>
+    <string name="notification_mount_failed_title">Nem sikerült csatlakoztatni: %1$s</string>
     <!-- Settings - Appearance -->
     <string name="settings_section_language">Nyelv</string>
     <string name="settings_language_dialog_title">Alkalmazás nyelve</string>

@@ -1012,7 +1012,7 @@
     <string name="settings_notifications_desc">Magpakita ng abiso kapag natapos ang pag-patch o pag-install sa background</string>
     <string name="settings_notifications_test">Magpadala ng test</string>
     <string name="settings_notifications_patching_title">Tapos na ang pag-patch</string>
-    <string name="settings_notifications_patching_desc">Mag-abiso kapag nagtagumpay o nabigo ang pag-patch</string>
+    <string name="settings_notifications_patching_desc">Mag-notify kapag nagtagumpay o nabigo ang single o batch patching</string>
     <string name="settings_notifications_install_title">Tapos na o nabigo ang pag-install</string>
     <string name="settings_notifications_install_desc">Mag-abiso kapag natapos o nabigo ang pag-install sa isang device</string>
     <string name="settings_notifications_sound_title">Magpatugtog ng tunog</string>
@@ -1070,6 +1070,12 @@
     <string name="notification_installed_title">Na-install na ang %1$s</string>
     <string name="notification_installed_body">Na-install noong %1$s</string>
     <string name="notification_install_failed_title">Nabigong i-install ang %1$s</string>
+    <string name="notification_batch_patch_partial_title">Tapos na ang batch patching</string>
+    <string name="notification_batch_patch_partial_body">%1$d ang na-patch, %2$d ang nabigo</string>
+    <string name="notification_batch_install_partial_body">%1$d ang nabigo sa %2$s</string>
+    <string name="notification_mounted_title">Naka-mount ang %1$s</string>
+    <string name="notification_mounted_body">Naka-mount sa %1$s</string>
+    <string name="notification_mount_failed_title">Nabigong i-mount ang %1$s</string>
     <string name="notification_test_title">Test na abiso</string>
     <string name="notification_test_body">Lalabas dito ang mga abiso kapag natapos na ang patching o installation sa background</string>
     <!-- Settings - Appearance -->

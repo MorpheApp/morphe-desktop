@@ -128,4 +128,25 @@
     <plurals name="home_dialog_unhide_all_message">
         <item quantity="other">숨겨진 앱 %1$d개가 모두 앱 목록으로 돌아갑니다</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="other">%1$d개의 앱 패치됨</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="other">%1$d개의 앱 패치 실패</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="other">%1$d개의 앱 설치됨</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="other">%1$d개의 앱 설치 실패</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="other">%2$d개의 앱 중 %1$d개 설치됨</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="other">%3$d개의 기기 중 %2$d개에 %1$s 설치됨</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="other">%3$d개의 기기 중 %2$d개에 %1$s 마운트됨</item>
+    </plurals>
 </resources>

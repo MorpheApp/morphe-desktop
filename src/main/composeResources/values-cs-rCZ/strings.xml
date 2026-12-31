@@ -1008,7 +1008,7 @@
     <string name="settings_notifications_desc">Zobrazit oznámení, když záplatování nebo instalace na pozadí skončí</string>
     <string name="settings_notifications_test">Odeslat test</string>
     <string name="settings_notifications_patching_title">Záplatování dokončeno</string>
-    <string name="settings_notifications_patching_desc">Upozornit při úspěchu nebo selhání patchování</string>
+    <string name="settings_notifications_patching_desc">Upozornit při úspěchu nebo selhání jednorázového či hromadného patchování</string>
     <string name="settings_notifications_install_title">Instalace dokončena nebo selhala</string>
     <string name="settings_notifications_install_desc">Upozornit, když instalace na zařízení skončí nebo selže</string>
     <string name="settings_notifications_sound_title">Přehrát zvuk</string>
@@ -1066,6 +1066,10 @@
     <string name="notification_installed_title">%1$s je nainstalováno</string>
     <string name="notification_installed_body">Nainstalováno %1$s</string>
     <string name="notification_install_failed_title">Nepodařilo se nainstalovat %1$s</string>
+    <string name="notification_batch_patch_partial_title">Hromadné patchování dokončeno</string>
+    <string name="notification_mounted_title">%1$s je připojeno</string>
+    <string name="notification_mounted_body">Připojeno na %1$s</string>
+    <string name="notification_mount_failed_title">Nepodařilo se připojit %1$s</string>
     <string name="notification_test_title">Testovací oznámení</string>
     <string name="notification_test_body">Oznámení se zde zobrazí, když proběhne záplatování nebo instalace na pozadí</string>
     <!-- Settings - Appearance -->

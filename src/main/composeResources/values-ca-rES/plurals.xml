@@ -170,4 +170,32 @@
         <item quantity="one">%1$d aplicació oculta tornarà a la teva llista d'aplicacions</item>
         <item quantity="other">Totes les %1$d aplicacions ocultes tornaran a la teva llista d'aplicacions</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d app patxada</item>
+        <item quantity="other">%1$d apps patxades</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Ha fallit el patxat de %1$d app</item>
+        <item quantity="other">S'ha fallit el patxat de %1$d apps</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d app instal·lada</item>
+        <item quantity="other">%1$d apps instal·lades</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Ha fallit la instal·lació de %1$d app</item>
+        <item quantity="other">Error en la instal·lació de %1$d aplicacions</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d de %2$d aplicació instal·lada</item>
+        <item quantity="other">%1$d de %2$d aplicacions instal·lades</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s instal·lat en %2$d de %3$d dispositiu</item>
+        <item quantity="other">%1$s instal·lat en %2$d de %3$d dispositius</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s muntat en %2$d de %3$d dispositiu</item>
+        <item quantity="other">%1$s muntat en %2$d de %3$d dispositius</item>
+    </plurals>
 </resources>

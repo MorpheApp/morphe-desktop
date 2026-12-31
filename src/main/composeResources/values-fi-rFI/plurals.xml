@@ -170,4 +170,32 @@
         <item quantity="one">%1$d piilotettu sovellus palautetaan sovellusluetteloon</item>
         <item quantity="other">Kaikki %1$d piilotettua sovellusta palautetaan sovellusluetteloon</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d sovellus paikattu</item>
+        <item quantity="other">%1$d sovellusta paikattu</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Paikkaus epäonnistui %1$d sovellukselle</item>
+        <item quantity="other">Paikkaus epäonnistui %1$d sovellukselle</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d sovellus asennettu</item>
+        <item quantity="other">%1$d sovellusta asennettu</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Sovelluksen asennus epäonnistui %1$d krt</item>
+        <item quantity="other">%1$d sovelluksen asennus epäonnistui</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d sovelluksesta %2$d asennettu</item>
+        <item quantity="other">%1$d sovelluksesta %2$d asennettu</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s asennettu %2$d:lle %3$d laitteesta</item>
+        <item quantity="other">%1$s asennettu %2$d:lle %3$d laitteesta</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s liitetty %2$d:lle %3$d laitteesta</item>
+        <item quantity="other">%1$s liitetty %2$d:lle %3$d laitteesta</item>
+    </plurals>
 </resources>

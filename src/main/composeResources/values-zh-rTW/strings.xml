@@ -1025,7 +1025,7 @@
     <string name="settings_notifications_desc">在背景完成修補或安裝時顯示通知</string>
     <string name="settings_notifications_test">發送測試</string>
     <string name="settings_notifications_patching_title">修補已完成</string>
-    <string name="settings_notifications_patching_desc">在修補成功或失敗時通知</string>
+    <string name="settings_notifications_patching_desc">單個或批次修補成功或失敗時發送通知</string>
     <string name="settings_notifications_install_title">安裝完成或失敗</string>
     <string name="settings_notifications_install_desc">在裝置上完成或失敗安裝時通知</string>
     <string name="settings_notifications_sound_title">播放聲音</string>
@@ -1083,6 +1083,12 @@
     <string name="notification_installed_title">%1$s 已安裝</string>
     <string name="notification_installed_body">已安裝在 %1$s</string>
     <string name="notification_install_failed_title">無法安裝 %1$s</string>
+    <string name="notification_batch_patch_partial_title">批次修補已完成</string>
+    <string name="notification_batch_patch_partial_body">%1$d 個已修補，%2$d 個失敗</string>
+    <string name="notification_batch_install_partial_body">%2$s 上有 %1$d 個失敗</string>
+    <string name="notification_mounted_title">%1$s 已掛載</string>
+    <string name="notification_mounted_body">已掛載於 %1$s</string>
+    <string name="notification_mount_failed_title">無法掛載 %1$s</string>
     <string name="notification_test_title">測試通知</string>
     <string name="notification_test_body">當背景補丁或安裝完成時，通知將顯示在此處</string>
     <!-- Settings - Appearance -->

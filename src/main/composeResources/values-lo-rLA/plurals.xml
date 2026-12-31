@@ -128,4 +128,25 @@
     <plurals name="home_dialog_unhide_all_message">
         <item quantity="other">ແອັບທີ່ຖືກເຊື່ອງໄວ້ທັງໝົດ %1$d ແອັບ ຈະກັບຄືນໄປທີ່ລາຍການແອັບຂອງທ່ານ</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="other">ແອັບ %1$d ຖືກແປງແລ້ວ</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="other">ການແປງລົ້ມເຫຼວສຳລັບ %1$d ແອັບ</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="other">ຕິດຕັ້ງແອັບ %1$d ແລ້ວ</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="other">ຕິດຕັ້ງ %1$d ແອັບ ບໍ່ສຳເລັດ</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="other">ຕິດຕັ້ງແອັບ %1$d ຈາກ %2$d ແອັບແລ້ວ</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="other">%1$s ຖືກຕິດຕັ້ງໃນ %2$d ຈາກ %3$d ອຸປະກອນ</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="other">%1$s ຖືກມោນຕ໌ໃນ %2$d ຈາກ %3$d ອຸປະກອນ</item>
+    </plurals>
 </resources>

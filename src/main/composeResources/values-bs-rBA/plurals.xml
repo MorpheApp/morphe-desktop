@@ -212,4 +212,39 @@
         <item quantity="few">Sve %1$d skrivene aplikacije će se vratiti na vašu listu aplikacija</item>
         <item quantity="other">Sve %1$d skrivene aplikacije će se vratiti na vašu listu aplikacija</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d aplikacija je zakrpljena</item>
+        <item quantity="few">%1$d aplikacije su zakrpljene</item>
+        <item quantity="other">%1$d aplikacija je zakrpljeno</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Zakrpljanje nije uspjelo za %1$d aplikaciju</item>
+        <item quantity="few">Zakrpljanje nije uspjelo za %1$d aplikacije</item>
+        <item quantity="other">Zakrpljanje nije uspjelo za %1$d aplikacija</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d aplikacija je instalirana</item>
+        <item quantity="few">%1$d aplikacije su instalirane</item>
+        <item quantity="other">%1$d aplikacija je instalirano</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Neuspjela instalacija %1$d aplikacije</item>
+        <item quantity="few">Neuspjela instalacija %1$d aplikacije</item>
+        <item quantity="other">Neuspjela instalacija %1$d aplikacija</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Instalirana %1$d od %2$d aplikacije</item>
+        <item quantity="few">Instalirano %1$d od %2$d aplikacija</item>
+        <item quantity="other">Instalirano %1$d od %2$d aplikacija</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s je instalirano na %2$d od %3$d uređaja</item>
+        <item quantity="few">%1$s je instalirano na %2$d od %3$d uređaja</item>
+        <item quantity="other">%1$s je instalirano na %2$d od %3$d uređaja</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s montirano na %2$d od %3$d uređaja</item>
+        <item quantity="few">%1$s montirano na %2$d od %3$d uređaja</item>
+        <item quantity="other">%1$s montirano na %2$d od %3$d uređaja</item>
+    </plurals>
 </resources>

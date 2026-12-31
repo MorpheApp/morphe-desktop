@@ -1012,7 +1012,7 @@
     <string name="settings_notifications_desc">Tunjukkan notifikasi apabila penampalan atau pemasangan selesai di latar belakang</string>
     <string name="settings_notifications_test">Hantar ujian</string>
     <string name="settings_notifications_patching_title">Penampalan selesai</string>
-    <string name="settings_notifications_patching_desc">Maklumkan apabila penampalan berjaya atau gagal</string>
+    <string name="settings_notifications_patching_desc">Maklumkan apabila penampalan tunggal atau kelompok berjaya atau gagal</string>
     <string name="settings_notifications_install_title">Pemasangan selesai atau gagal</string>
     <string name="settings_notifications_install_desc">Maklumkan apabila pemasangan selesai atau gagal pada peranti</string>
     <string name="settings_notifications_sound_title">Mainkan bunyi</string>
@@ -1070,6 +1070,12 @@
     <string name="notification_installed_title">%1$s telah dipasang</string>
     <string name="notification_installed_body">Dipasang pada %1$s</string>
     <string name="notification_install_failed_title">Gagal memasang %1$s</string>
+    <string name="notification_batch_patch_partial_title">Penampalan kelompok selesai</string>
+    <string name="notification_batch_patch_partial_body">%1$d ditampal, %2$d gagal</string>
+    <string name="notification_batch_install_partial_body">%1$d gagal pada %2$s</string>
+    <string name="notification_mounted_title">%1$s telah dipasang</string>
+    <string name="notification_mounted_body">Dipasang pada %1$s</string>
+    <string name="notification_mount_failed_title">Gagal memasang %1$s</string>
     <string name="notification_test_title">Notifikasi ujian</string>
     <string name="notification_test_body">Notifikasi akan muncul di sini apabila penampalan atau pemasangan selesai di latar belakang</string>
     <!-- Settings - Appearance -->

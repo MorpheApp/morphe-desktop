@@ -1025,7 +1025,7 @@
     <string name="settings_notifications_desc">Yamaqlama və ya quraşdırma fonda başa çatdıqda bildiriş göstər</string>
     <string name="settings_notifications_test">Test göndər</string>
     <string name="settings_notifications_patching_title">Yamaqlama başa çatdı</string>
-    <string name="settings_notifications_patching_desc">Yamaqlama uğurlu olduqda və ya uğursuz olduqda bildiriş göndər</string>
+    <string name="settings_notifications_patching_desc">Təkli və ya toplu yamalama uğurlu olduqda və ya uğursuz olduqda bildiriş göndər</string>
     <string name="settings_notifications_install_title">Quraşdırma başa çatdı və ya uğursuz oldu</string>
     <string name="settings_notifications_install_desc">Quraşdırma cihazda başa çatdıqda və ya uğursuz olduqda bildiriş göndər</string>
     <string name="settings_notifications_sound_title">Səs çalınsın</string>
@@ -1083,6 +1083,12 @@
     <string name="notification_installed_title">%1$s quraşdırıldı</string>
     <string name="notification_installed_body">%1$s üzərində quraşdırıldı</string>
     <string name="notification_install_failed_title">%1$s quraşdırıla bilmədi</string>
+    <string name="notification_batch_patch_partial_title">Toplu yamaqlama bitdi</string>
+    <string name="notification_batch_patch_partial_body">%1$d yamaqlandı, %2$d uğursuz oldu</string>
+    <string name="notification_batch_install_partial_body">%2$s üzərində %1$d uğursuz oldu</string>
+    <string name="notification_mounted_title">%1$s montaj edilib</string>
+    <string name="notification_mounted_body">%1$s üzərində montaj edilib</string>
+    <string name="notification_mount_failed_title">%1$s montaj edilə bilmədi</string>
     <string name="notification_test_title">Test bildirişi</string>
     <string name="notification_test_body">Yamaqlama və ya quraşdırma arxa planda başa çatdıqda bildirişlər burada görünəcək</string>
     <!-- Settings - Appearance -->

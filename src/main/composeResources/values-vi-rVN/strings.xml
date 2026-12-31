@@ -1025,7 +1025,7 @@
     <string name="settings_notifications_desc">Hiển thị thông báo khi quá trình vá hoặc cài đặt hoàn tất trong nền</string>
     <string name="settings_notifications_test">Gửi thử nghiệm</string>
     <string name="settings_notifications_patching_title">Vá hoàn tất</string>
-    <string name="settings_notifications_patching_desc">Thông báo khi vá thành công hoặc thất bại</string>
+    <string name="settings_notifications_patching_desc">Thông báo khi vá đơn lẻ hoặc vá hàng loạt thành công hoặc thất bại</string>
     <string name="settings_notifications_install_title">Cài đặt hoàn tất hoặc thất bại</string>
     <string name="settings_notifications_install_desc">Thông báo khi cài đặt hoàn tất hoặc thất bại trên thiết bị</string>
     <string name="settings_notifications_sound_title">Phát âm thanh</string>
@@ -1083,6 +1083,12 @@
     <string name="notification_installed_title">%1$s đã được cài đặt</string>
     <string name="notification_installed_body">Đã cài đặt trên %1$s</string>
     <string name="notification_install_failed_title">Không thể cài đặt %1$s</string>
+    <string name="notification_batch_patch_partial_title">Đã hoàn tất vá hàng loạt</string>
+    <string name="notification_batch_patch_partial_body">%1$d đã vá, %2$d thất bại</string>
+    <string name="notification_batch_install_partial_body">%1$d thất bại trên %2$s</string>
+    <string name="notification_mounted_title">%1$s đã được gắn kết</string>
+    <string name="notification_mounted_body">Đã gắn kết trên %1$s</string>
+    <string name="notification_mount_failed_title">Không thể gắn kết %1$s</string>
     <string name="notification_test_title">Thông báo thử nghiệm</string>
     <string name="notification_test_body">Thông báo sẽ xuất hiện ở đây khi quá trình vá hoặc cài đặt hoàn tất trong nền</string>
     <!-- Settings - Appearance -->

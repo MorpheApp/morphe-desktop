@@ -170,4 +170,32 @@
         <item quantity="one">%1$dটি লুকানো অ্যাপ আপনার অ্যাপ তালিকায় ফিরে আসবে</item>
         <item quantity="other">সব %1$dটি লুকানো অ্যাপ আপনার অ্যাপ তালিকায় ফিরে আসবে</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d টি অ্যাপ প্যাচ করা হয়েছে</item>
+        <item quantity="other">%1$d টি অ্যাপ প্যাচ করা হয়েছে</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">%1$d টি অ্যাপের প্যাচিং ব্যর্থ হয়েছে</item>
+        <item quantity="other">%1$d টি অ্যাপের প্যাচিং ব্যর্থ হয়েছে</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d টি অ্যাপ ইনস্টল করা হয়েছে</item>
+        <item quantity="other">%1$d টি অ্যাপ ইনস্টল করা হয়েছে</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d টি অ্যাপ ইনস্টল করতে ব্যর্থ হয়েছে</item>
+        <item quantity="other">%1$d টি অ্যাপ ইনস্টল করতে ব্যর্থ হয়েছে</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d এর মধ্যে %1$d টি অ্যাপ ইনস্টল করা হয়েছে</item>
+        <item quantity="other">%2$d এর মধ্যে %1$d টি অ্যাপ ইনস্টল করা হয়েছে</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%3$d টি ডিভাইসের মধ্যে %2$d টি ডিভাইসে %1$s ইনস্টল করা হয়েছে</item>
+        <item quantity="other">%3$d টি ডিভাইসের মধ্যে %2$d টি ডিভাইসে %1$s ইনস্টল করা হয়েছে</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%3$d টি ডিভাইসের মধ্যে %2$d নম্বর ডিভাইসে %1$s মাউন্ট করা হয়েছে</item>
+        <item quantity="other">%3$d টি ডিভাইসের মধ্যে %2$d নম্বর ডিভাইসে %1$s মাউন্ট করা হয়েছে</item>
+    </plurals>
 </resources>

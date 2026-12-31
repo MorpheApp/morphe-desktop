@@ -1026,7 +1026,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="settings_notifications_desc">Prikaži obavijest kada patchanje ili instalacija završe u pozadini</string>
     <string name="settings_notifications_test">Pošalji test</string>
     <string name="settings_notifications_patching_title">Patchanje završeno</string>
-    <string name="settings_notifications_patching_desc">Obavijesti kada patchanje uspije ili ne uspije</string>
+    <string name="settings_notifications_patching_desc">Obavijesti kada pojedinačno ili grupno patchnje uspije ili ne uspije</string>
     <string name="settings_notifications_install_title">Instalacija završena ili ne uspjela</string>
     <string name="settings_notifications_install_desc">Obavijesti kada instalacija završi ili ne uspije na uređaju</string>
     <string name="settings_notifications_sound_title">Reproduciraj zvuk</string>
@@ -1084,6 +1084,12 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="notification_installed_title">%1$s je instaliran</string>
     <string name="notification_installed_body">Instalirano na %1$s</string>
     <string name="notification_install_failed_title">Nije moguće instalirati %1$s</string>
+    <string name="notification_batch_patch_partial_title">Grupno patchnje završeno</string>
+    <string name="notification_batch_patch_partial_body">%1$d patchano, %2$d nije uspjelo</string>
+    <string name="notification_batch_install_partial_body">%1$d nije uspjelo na %2$s</string>
+    <string name="notification_mounted_title">%1$s je montirano</string>
+    <string name="notification_mounted_body">Montirano na %1$s</string>
+    <string name="notification_mount_failed_title">Nije moguće montirati %1$s</string>
     <string name="notification_test_title">Testna obavijest</string>
     <string name="notification_test_body">Obavijesti će se pojaviti ovdje kada zakrpljivanje ili instalacija završe u pozadini</string>
     <!-- Settings - Appearance -->

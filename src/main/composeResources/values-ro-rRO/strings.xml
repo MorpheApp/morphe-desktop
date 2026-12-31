@@ -1010,7 +1010,7 @@
     <string name="settings_notifications_desc">Afișează o notificare atunci când patch-area sau instalarea se finalizează în fundal</string>
     <string name="settings_notifications_test">Trimite test</string>
     <string name="settings_notifications_patching_title">Patch-area a fost finalizată</string>
-    <string name="settings_notifications_patching_desc">Notifică atunci când patch-area reușește sau eșuează</string>
+    <string name="settings_notifications_patching_desc">Notificare când patch-ul individual sau în lot reușește sau eșuează</string>
     <string name="settings_notifications_install_title">Instalarea a fost finalizată sau a eșuat</string>
     <string name="settings_notifications_install_desc">Notifică atunci când instalarea se finalizează sau eșuează pe un dispozitiv</string>
     <string name="settings_notifications_sound_title">Redau un sunet</string>
@@ -1068,6 +1068,12 @@
     <string name="notification_installed_title">%1$s este instalat</string>
     <string name="notification_installed_body">Instalat pe %1$s</string>
     <string name="notification_install_failed_title">Nu s-a putut instala %1$s</string>
+    <string name="notification_batch_patch_partial_title">Patch-ul în lot a fost finalizat</string>
+    <string name="notification_batch_patch_partial_body">%1$d patchate, %2$d eșuate</string>
+    <string name="notification_batch_install_partial_body">%1$d eșuate pe %2$s</string>
+    <string name="notification_mounted_title">%1$s este montat</string>
+    <string name="notification_mounted_body">Montat pe %1$s</string>
+    <string name="notification_mount_failed_title">Nu s-a putut monta %1$s</string>
     <string name="notification_test_title">Notificare de test</string>
     <string name="notification_test_body">Notificările vor apărea aici când patch-ul sau instalarea se finalizează în fundal</string>
     <!-- Settings - Appearance -->

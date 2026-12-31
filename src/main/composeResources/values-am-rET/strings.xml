@@ -1012,7 +1012,7 @@
     <string name="settings_notifications_desc">ማስተካከያ ወይም ተከላ ከበስተጀርባ ሲጠናቀቅ ማሳወቂያ ያሳዩ</string>
     <string name="settings_notifications_test">ሙከራ ላክ</string>
     <string name="settings_notifications_patching_title">ማስተካከያው ተጠናቋል</string>
-    <string name="settings_notifications_patching_desc">የማስተካከያ ስራው ሲሳካ ወይም ሲወድቅ ያሳውቅ</string>
+    <string name="settings_notifications_patching_desc">ነጠላ ወይም የጅምላ ፓቺንግ ሲሳካ ወይም ሲወድቅ ያሳውቅ</string>
     <string name="settings_notifications_install_title">መጫን ተጠናቋል ወይም አልተሳካም</string>
     <string name="settings_notifications_install_desc">በመሣሪያ ላይ ተከላ ሲጠናቀቅ ወይም ሲወድቅ ያሳውቅ</string>
     <string name="settings_notifications_sound_title">ድምፅ አሰማ</string>
@@ -1070,6 +1070,12 @@
     <string name="notification_installed_title">%1$s ተጭኗል</string>
     <string name="notification_installed_body">በ %1$s ላይ ተጭኗል</string>
     <string name="notification_install_failed_title">%1$sን ለመጫን አልተቻለም</string>
+    <string name="notification_batch_patch_partial_title">የጅምላ ፓቺንግ ተጠናቋል</string>
+    <string name="notification_batch_patch_partial_body">%1$d ተስተካክሏል፣ %2$d አልተሳካም</string>
+    <string name="notification_batch_install_partial_body">%1$d በ %2$s ላይ አልተሳካም</string>
+    <string name="notification_mounted_title">%1$s ተገጥሟል</string>
+    <string name="notification_mounted_body">በ %1$s ላይ ተገጥሟል</string>
+    <string name="notification_mount_failed_title">%1$sን ለመግጠም አልተቻለም</string>
     <string name="notification_test_title">የሙከራ ማሳወቂያ</string>
     <string name="notification_test_body">ፓቺንግ ወይም ተከላ በስተጀርባ ሲጠናቀቅ ማሳወቂያዎች እዚህ ይታያሉ</string>
     <!-- Settings - Appearance -->

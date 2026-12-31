@@ -212,4 +212,39 @@
         <item quantity="one">%1$d slēpta lietotne tiks atgriezta jūsu lietotņu sarakstā</item>
         <item quantity="other">Visas %1$d slēptās lietotnes tiks atgriezti jūsu lietotņu sarakstā</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="zero">%1$d lietotnes patchētas</item>
+        <item quantity="one">%1$d lietotne patchēta</item>
+        <item quantity="other">%1$d lietotnes patchētas</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="zero">Patchēšana neizdevās %1$d lietotnēm</item>
+        <item quantity="one">Patchēšana neizdevās %1$d lietotnei</item>
+        <item quantity="other">Patchēšana neizdevās %1$d lietotnēm</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="zero">%1$d lietotnes uzstādītas</item>
+        <item quantity="one">%1$d lietotne uzstādīta</item>
+        <item quantity="other">%1$d lietotnes uzstādītas</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="zero">Neizdevās uzstādīt %1$d lietotnes</item>
+        <item quantity="one">Neizdevās uzstādīt %1$d lietotni</item>
+        <item quantity="other">Neizdevās uzstādīt %1$d lietotnes</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="zero">Uzstādītas %1$d no %2$d lietotnēm</item>
+        <item quantity="one">Uzstādīta %1$d no %2$d lietotnēm</item>
+        <item quantity="other">Uzstādītas %1$d no %2$d lietotnēm</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="zero">%1$s instalēts %2$d no %3$d ierīcēm</item>
+        <item quantity="one">%1$s instalēts %2$d no %3$d ierīces</item>
+        <item quantity="other">%1$s instalēts %2$d no %3$d ierīcēm</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="zero">%1$s montēts %2$d no %3$d ierīcēm</item>
+        <item quantity="one">%1$s montēts %2$d no %3$d ierīces</item>
+        <item quantity="other">%1$s montēts %2$d no %3$d ierīcēm</item>
+    </plurals>
 </resources>

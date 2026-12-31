@@ -170,4 +170,32 @@
         <item quantity="one">%1$d нууцлах апп апп-ын жагсаалтад буцна</item>
         <item quantity="other">Бүх %1$d нууцлах апп апп-ын жагсаалтад буцна</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d аппликейшн патчлагдсан</item>
+        <item quantity="other">%1$d аппликейшн патчлагдсан</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">%1$d аппликейшн патчлах үйлдэл амжилтгүй боллоо</item>
+        <item quantity="other">%1$d аппликейшн патчлах үйлдэл амжилтгүй боллоо</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d аппликейшн суурилуулагдсан</item>
+        <item quantity="other">%1$d аппликейшн суурилуулагдсан</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d аппликейшн суурилуулах үйлдэл амжилтгүй боллоо</item>
+        <item quantity="other">%1$d аппликейшн суурилуулах үйлдэл амжилтгүй боллоо</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d аппликейшнээс %1$d-ыг суурилуулсан</item>
+        <item quantity="other">%2$d аппликейшнээс %1$d нь суурилагдлаа</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s %3$d төхөөрөмжийн %2$d-р дээр суурилагдлаа</item>
+        <item quantity="other">%1$s %3$d төхөөрөмжийн %2$d-р дээр суурилагдлаа</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s %3$d төхөөрөмжийн %2$d-р дээр холбогдлоо</item>
+        <item quantity="other">%1$s %3$d төхөөрөмжийн %2$d-р дээр холбогдлоо</item>
+    </plurals>
 </resources>

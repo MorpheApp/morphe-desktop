@@ -1012,7 +1012,7 @@
     <string name="settings_notifications_desc">ব্যাকগ্রাউন্ডে প্যাচিং বা ইনস্টলেশন শেষ হলে একটি বিজ্ঞপ্তি দেখান</string>
     <string name="settings_notifications_test">টেস্ট পাঠান</string>
     <string name="settings_notifications_patching_title">প্যাচিং শেষ হয়েছে</string>
-    <string name="settings_notifications_patching_desc">প্যাচিং সফল বা ব্যর্থ হলে বিজ্ঞপ্তি দিন</string>
+    <string name="settings_notifications_patching_desc">একক বা ব্যাচ প্যাচিং সফল বা ব্যর্থ হলে বিজ্ঞপ্তি দিন</string>
     <string name="settings_notifications_install_title">ইনস্টলেশন সম্পন্ন হয়েছে অথবা ব্যর্থ হয়েছে</string>
     <string name="settings_notifications_install_desc">ডিভাইসে ইনস্টলেশন শেষ হলে বা ব্যর্থ হলে বিজ্ঞপ্তি দিন</string>
     <string name="settings_notifications_sound_title">একটি শব্দ বাজান</string>
@@ -1070,6 +1070,12 @@
     <string name="notification_installed_title">%1$s ইনস্টল করা হয়েছে</string>
     <string name="notification_installed_body">%1$s-এ ইনস্টল করা হয়েছে</string>
     <string name="notification_install_failed_title">%1$s ইনস্টল করতে ব্যর্থ হয়েছে</string>
+    <string name="notification_batch_patch_partial_title">ব্যাচ প্যাচিং শেষ হয়েছে</string>
+    <string name="notification_batch_patch_partial_body">%1$d প্যাচ করা হয়েছে, %2$d ব্যর্থ হয়েছে</string>
+    <string name="notification_batch_install_partial_body">%2$s-এ %1$d ব্যর্থ হয়েছে</string>
+    <string name="notification_mounted_title">%1$s মাউন্ট করা হয়েছে</string>
+    <string name="notification_mounted_body">%1$s-এ মাউন্ট করা হয়েছে</string>
+    <string name="notification_mount_failed_title">%1$s মাউন্ট করতে ব্যর্থ হয়েছে</string>
     <string name="notification_test_title">টেস্ট বিজ্ঞপ্তি</string>
     <string name="notification_test_body">ব্যাকগ্রাউন্ডে প্যাচিং বা ইনস্টলেশন শেষ হলে এখানে বিজ্ঞপ্তি দেখা যাবে</string>
     <!-- Settings - Appearance -->

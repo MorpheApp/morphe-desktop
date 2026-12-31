@@ -170,4 +170,32 @@
         <item quantity="one">%1$d жасырылған бағдарлама бағдарламалар тізіміне қайтарылады</item>
         <item quantity="other">Барлық %1$d жасырылған қосымшалар қосымшалар тізіміне қайтарады</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d қолданба патчтелді</item>
+        <item quantity="other">%1$d қолданба патчтелді</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">%1$d қолданба үшін патчтеу сәтсіз аяқталды</item>
+        <item quantity="other">%1$d қолданба үшін патчтеу сәтсіз аяқталды</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d қолданба орнатылды</item>
+        <item quantity="other">%1$d қолданба орнатылды</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d қолданбаны орнату мүмкін болмады</item>
+        <item quantity="other">%1$d қолданбаны орнату мүмкін болмады</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d қолданбаның %1$d-і орнатылды</item>
+        <item quantity="other">%2$d қолданбаның %1$d-і орнатылды</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s %3$d құрылғының %2$d-іне орнатылды</item>
+        <item quantity="other">%1$s %3$d құрылғының %2$d-іне орнатылды</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s %3$d құрылғының %2$d-іне орнатылды</item>
+        <item quantity="other">%1$s %3$d құрылғының %2$d-іне орнатылды</item>
+    </plurals>
 </resources>

@@ -170,4 +170,32 @@
         <item quantity="one">%1$d թաքցված հավելվածը կվերադառնա ձեր հավելվածների ցուցակ</item>
         <item quantity="other">Բոլոր %1$d թաքցված հավելվածները կվերադառնան ձեր հավելվածների ցուցակ</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d հավելված է փոփոխվել</item>
+        <item quantity="other">%1$d հավելված են փոփոխվել</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Փոփոխումը ձախողվել է %1$d հավելվածի համար</item>
+        <item quantity="other">Փոփոխումը ձախողվել է %1$d հավելվածների համար</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d հավելված տեղադրված է</item>
+        <item quantity="other">%1$d հավելվածներ տեղադրված են</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Չհաջողվեց տեղադրել %1$d հավելվածը</item>
+        <item quantity="other">Չհաջողվեց տեղադրել %1$d հավելվածները</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d-ից %1$d հավելված տեղադրված է</item>
+        <item quantity="other">%2$d հավելվածներից %1$d-ն տեղադրված է</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s-ը տեղադրված է %3$d սարքից %2$d-ի վրա</item>
+        <item quantity="other">%1$s-ը տեղադրված է %3$d սարքերից %2$d-ի վրա</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s-ը միացված է %3$d սարքից %2$d-ի վրա</item>
+        <item quantity="other">%1$s-ը միացված է %3$d սարքերից %2$d-ի վրա</item>
+    </plurals>
 </resources>

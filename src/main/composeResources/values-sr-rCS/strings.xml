@@ -1012,7 +1012,7 @@
     <string name="settings_notifications_desc">Prikaži obaveštenje kada zakrpljivanje ili instalacija završe u pozadini</string>
     <string name="settings_notifications_test">Pošalji test</string>
     <string name="settings_notifications_patching_title">Zakrpljivanje završeno</string>
-    <string name="settings_notifications_patching_desc">Obavesti kada zakrpljivanje uspe ili ne uspe</string>
+    <string name="settings_notifications_patching_desc">Obavesti kada pojedinačno ili grupno zakrpljivanje uspe ili ne uspe</string>
     <string name="settings_notifications_install_title">Instalacija završena ili neuspešna</string>
     <string name="settings_notifications_install_desc">Obavesti kada instalacija na uređaju završi ili ne uspe</string>
     <string name="settings_notifications_sound_title">Pusti zvuk</string>
@@ -1070,6 +1070,12 @@
     <string name="notification_installed_title">%1$s je instalirano</string>
     <string name="notification_installed_body">Instalirano na %1$s</string>
     <string name="notification_install_failed_title">Neuspešna instalacija %1$s</string>
+    <string name="notification_batch_patch_partial_title">Grupno zakrpljivanje je završeno</string>
+    <string name="notification_batch_patch_partial_body">%1$d ispravljeno, %2$d neuspešno</string>
+    <string name="notification_batch_install_partial_body">%1$d neuspešno na %2$s</string>
+    <string name="notification_mounted_title">%1$s je montirano</string>
+    <string name="notification_mounted_body">Montirano na %1$s</string>
+    <string name="notification_mount_failed_title">Neuspešno montiranje %1$s</string>
     <string name="notification_test_title">Test obaveštenje</string>
     <string name="notification_test_body">Obaveštenja će se pojaviti ovde kada zakrpljivanje ili instalacija završe u pozadini</string>
     <!-- Settings - Appearance -->

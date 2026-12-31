@@ -170,4 +170,32 @@
         <item quantity="one">%1$d छिपा हुआ ऐप आपकी ऐप सूची में वापस आ जाएगा</item>
         <item quantity="other">सभी %1$d छिपे हुए ऐप्स आपकी ऐप्स सूची में वापस आ जाएंगे</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d ऐप पैच किया गया</item>
+        <item quantity="other">%1$d ऐप्स पैच किए गए</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">%1$d ऐप के लिए पैचिंग विफल रही</item>
+        <item quantity="other">%1$d ऐप्स के लिए पैचिंग विफल रही</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d ऐप इंस्टॉल किया गया</item>
+        <item quantity="other">%1$d ऐप्स इंस्टॉल किए गए हैं</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d ऐप इंस्टॉल करने में विफल</item>
+        <item quantity="other">%1$d ऐप्स इंस्टॉल करने में विफल</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d में से %1$d ऐप इंस्टॉल हो गया</item>
+        <item quantity="other">%2$d में से %1$d ऐप्स इंस्टॉल किए गए</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s %3$d में से %2$d डिवाइस पर इंस्टॉल किया गया</item>
+        <item quantity="other">%1$s %3$d में से %2$d डिवाइस पर इंस्टॉल किए गए</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s %3$d में से %2$d डिवाइस पर माउंट किया गया</item>
+        <item quantity="other">%1$s %3$d में से %2$d डिवाइस पर माउंट किए गए</item>
+    </plurals>
 </resources>

@@ -1013,7 +1013,7 @@
     <string name="settings_notifications_desc">Паказваць паведамленне, калі патчаванне або ўсталёўка ў фоне завершацца</string>
     <string name="settings_notifications_test">Адправіць тэст</string>
     <string name="settings_notifications_patching_title">Патчаванне завершана</string>
-    <string name="settings_notifications_patching_desc">Паведамляць, калі патчаванне прайшло паспяхова або з памылкай</string>
+    <string name="settings_notifications_patching_desc">Павядамляць пра поспех або няўдачу адзінкавага або пакетнага патчынгу</string>
     <string name="settings_notifications_install_title">Усталёўка завершана або не ўдалася</string>
     <string name="settings_notifications_install_desc">Паведамляць, калі ўсталёўка на прыладнасці завершыцца або не ўдалася</string>
     <string name="settings_notifications_sound_title">Відтвараць гук</string>
@@ -1071,6 +1071,12 @@
     <string name="notification_installed_title">%1$s усталявана</string>
     <string name="notification_installed_body">Усталявана %1$s</string>
     <string name="notification_install_failed_title">Не ўдалося ўсталяваць %1$s</string>
+    <string name="notification_batch_patch_partial_title">Пакетны патчынг завершаны</string>
+    <string name="notification_batch_patch_partial_body">%1$d патчана, %2$d памылак</string>
+    <string name="notification_batch_install_partial_body">%1$d памылак пры %2$s</string>
+    <string name="notification_mounted_title">%1$s замацаваны</string>
+    <string name="notification_mounted_body">Замацавана ў %1$s</string>
+    <string name="notification_mount_failed_title">Не ўдалося замацаваць %1$s</string>
     <string name="notification_test_title">Тэставае апавяшчэнне</string>
     <string name="notification_test_body">Апавяшчэнні з'яўляцца тут, калі патчынг або ўсталёўка ў фоне завершацца</string>
     <!-- Settings - Appearance -->

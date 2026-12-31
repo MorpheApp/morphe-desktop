@@ -170,4 +170,32 @@
         <item quantity="one">%1$d скриена апликација ќе се врати во листата на апликации</item>
         <item quantity="other">Сите %1$d скриени апликации ќе се вратат во листата на апликации</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d апликација е закрпена</item>
+        <item quantity="other">%1$d апликации се закрпени</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Закрпувањето неуспеа за %1$d апликација</item>
+        <item quantity="other">Закрпувањето неуспеа за %1$d апликации</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d апликација е инсталирана</item>
+        <item quantity="other">%1$d апликации се инсталирани</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Неуспешна инсталација на %1$d апликација</item>
+        <item quantity="other">Не успеа инсталирање на %1$d апликации</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Инсталирана е %1$d од %2$d апликација</item>
+        <item quantity="other">Инсталирани се %1$d од %2$d апликации</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s е инсталиран на %2$d од %3$d уред</item>
+        <item quantity="other">%1$s е инсталиран на %2$d од %3$d уреди</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s е монтиран на %2$d од %3$d уред</item>
+        <item quantity="other">%1$s е монтиран на %2$d од %3$d уреди</item>
+    </plurals>
 </resources>

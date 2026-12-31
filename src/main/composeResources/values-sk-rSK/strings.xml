@@ -1009,7 +1009,7 @@
     <string name="settings_notifications_desc">Zobraziť upozornenie po dokončení plátania alebo inštalácie na pozadí</string>
     <string name="settings_notifications_test">Odoslať test</string>
     <string name="settings_notifications_patching_title">Aktualizovanie skončilo</string>
-    <string name="settings_notifications_patching_desc">Upozorniť pri úspešnom alebo neúspešnom aktualizovaní</string>
+    <string name="settings_notifications_patching_desc">Upozorniť pri úspechu alebo zlyhaní jednotlivého alebo hromadného patchovania</string>
     <string name="settings_notifications_install_title">Inštalácia skončila alebo zlyhala</string>
     <string name="settings_notifications_install_desc">Upozorniť, keď inštalácia na zariadení skončí alebo zlyhá</string>
     <string name="settings_notifications_sound_title">Hrať zvuk</string>
@@ -1067,6 +1067,10 @@
     <string name="notification_installed_title">%1$s je nainštalovaná</string>
     <string name="notification_installed_body">Nainštalované %1$s</string>
     <string name="notification_install_failed_title">Nepodarilo sa nainštalovať %1$s</string>
+    <string name="notification_batch_patch_partial_title">Hromadné patchovanie bolo dokončené</string>
+    <string name="notification_mounted_title">%1$s je pripojené</string>
+    <string name="notification_mounted_body">Pripojené na %1$s</string>
+    <string name="notification_mount_failed_title">Nepodarilo sa pripojiť %1$s</string>
     <string name="notification_test_title">Testovacia notifikácia</string>
     <string name="notification_test_body">Notifikácie sa tu zobrazia, keď v pozadí skončí záplata alebo inštalácia</string>
     <!-- Settings - Appearance -->

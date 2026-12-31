@@ -248,4 +248,46 @@
         <item quantity="many">%1$d aplikácií bolo zobrazených</item>
         <item quantity="other">%1$d aplikácií bolo zobrazených</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d aplikácia upravená</item>
+        <item quantity="few">%1$d aplikácie upravené</item>
+        <item quantity="many">%1$d aplikácií upravených</item>
+        <item quantity="other">%1$d aplikácií upravených</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Upravovanie zlyhalo pre %1$d aplikáciu</item>
+        <item quantity="few">Upravovanie zlyhalo pre %1$d aplikácie</item>
+        <item quantity="many">Upravovanie zlyhalo pre %1$d aplikácií</item>
+        <item quantity="other">Upravovanie zlyhalo pre %1$d aplikácií</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d aplikácia nainštalovaná</item>
+        <item quantity="few">%1$d aplikácie nainštalované</item>
+        <item quantity="many">%1$d aplikácií nainštalovaných</item>
+        <item quantity="other">%1$d aplikácií nainštalovaných</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Nepodarilo sa nainštalovať %1$d aplikáciu</item>
+        <item quantity="few">Nepodarilo sa nainštalovať %1$d aplikácií</item>
+        <item quantity="many">Nepodarilo sa nainštalovať %1$d aplikácií</item>
+        <item quantity="other">Nepodarilo sa nainštalovať %1$d aplikácií</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Nainštalovaná %1$d z %2$d aplikácie</item>
+        <item quantity="few">Nainštalovaných %1$d z %2$d aplikácií</item>
+        <item quantity="many">Nainštalovaných %1$d z %2$d aplikácií</item>
+        <item quantity="other">Nainštalovaných %1$d z %2$d aplikácií</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s nainštalované na %2$d z %3$d zariadenia</item>
+        <item quantity="few">%1$s nainštalované na %2$d z %3$d zariadení</item>
+        <item quantity="many">%1$s nainštalované na %2$d z %3$d zariadení</item>
+        <item quantity="other">%1$s nainštalované na %2$d z %3$d zariadení</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s primontované na %2$d z %3$d zariadenia</item>
+        <item quantity="few">%1$s primontované na %2$d z %3$d zariadení</item>
+        <item quantity="many">%1$s primontované na %2$d z %3$d zariadení</item>
+        <item quantity="other">%1$s primontované na %2$d z %3$d zariadení</item>
+    </plurals>
 </resources>

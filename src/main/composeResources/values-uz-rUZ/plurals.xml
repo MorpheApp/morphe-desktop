@@ -170,4 +170,32 @@
         <item quantity="one">%1$d ta yashirin ilova ilovalar roʻyxatiga qaytariladi</item>
         <item quantity="other">Barcha %1$d ta yashirin ilova ilovalar roʻyxatiga qaytariladi</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d ta ilova patchlandi</item>
+        <item quantity="other">%1$d ta ilova patchlandi</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">%1$d ta ilova uchun patch qilish muvaffaqiyatsiz tugadi</item>
+        <item quantity="other">%1$d ta ilova uchun patch qilish muvaffaqiyatsiz tugadi</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d ta ilova o'rnatildi</item>
+        <item quantity="other">%1$d ta ilova o'rnatildi</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d ta ilovani o'rnatish imkonsiz bo'ldi</item>
+        <item quantity="other">%1$d ta ilovani o'rnatish imkonsiz bo'ldi</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d tadan %1$d ta ilova o'rnatildi</item>
+        <item quantity="other">%2$d ta ilovadan %1$d tasi o'rnatildi</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s %3$d ta qurilmadan %2$d tasiga o'rnatildi</item>
+        <item quantity="other">%1$s %3$d ta qurilmadan %2$d tasiga o'rnatildi</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s %3$d ta qurilmadan %2$d tasiga ulandi</item>
+        <item quantity="other">%1$s %3$d ta qurilmadan %2$d tasiga ulandi</item>
+    </plurals>
 </resources>

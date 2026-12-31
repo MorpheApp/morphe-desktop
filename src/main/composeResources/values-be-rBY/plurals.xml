@@ -254,4 +254,46 @@
         <item quantity="many">Усе %1$d схаваных праграм вернуцца ў спіс праграм一项</item>
         <item quantity="other">Усе %1$d схаваных праграм вернуцца ў спіс праграм</item>
     </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">Прапацавана %1$d праграма</item>
+        <item quantity="few">Прапацавана %1$d праграм</item>
+        <item quantity="many">Прапацавана %1$d праграм</item>
+        <item quantity="other">Прапацавана %1$d праграм</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Памылка патчынга %1$d праграмы</item>
+        <item quantity="few">Памылка патчынга %1$d праграм</item>
+        <item quantity="many">Патчынг памылку для %1$d праграм</item>
+        <item quantity="other">Патчынг памылку для %1$d праграм</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d праграма ўсталявана</item>
+        <item quantity="few">%1$d праграмы ўсталяваны</item>
+        <item quantity="many">%1$d праграм усталявана</item>
+        <item quantity="other">%1$d праграмы ўсталяваны</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Не ўдалося ўсталяваць %1$d праграму</item>
+        <item quantity="few">Не ўдалося ўсталяваць %1$d праграмы</item>
+        <item quantity="many">Не ўдалося ўсталяваць %1$d праграм</item>
+        <item quantity="other">Не ўдалося ўсталяваць %1$d праграмы</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Усталявана %1$d з %2$d праграмы</item>
+        <item quantity="few">Усталявана %1$d з %2$d праграм</item>
+        <item quantity="many">Усталявана %1$d з %2$d праграм</item>
+        <item quantity="other">Усталявана %1$d з %2$d праграм</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s усталявана на %2$d з %3$d прылады</item>
+        <item quantity="few">%1$s усталявана на %2$d з %3$d прылад</item>
+        <item quantity="many">%1$s усталявана на %2$d з %3$d прылад</item>
+        <item quantity="other">%1$s усталявана на %2$d з %3$d прылад</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s падыменана на %2$d з %3$d прылады</item>
+        <item quantity="few">%1$s падыменана на %2$d з %3$d прылад</item>
+        <item quantity="many">%1$s падыменана на %2$d з %3$d прылад</item>
+        <item quantity="other">%1$s падыменана на %2$d з %3$d прылад</item>
+    </plurals>
 </resources>

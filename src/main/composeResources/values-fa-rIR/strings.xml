@@ -1023,7 +1023,7 @@
     <string name="settings_notifications_desc">نمایش اعلان هنگام پایان پچ‌کردن یا نصب در پس‌زمینه</string>
     <string name="settings_notifications_test">ارسال تست</string>
     <string name="settings_notifications_patching_title">پچ‌کردن به پایان رسید</string>
-    <string name="settings_notifications_patching_desc">اعلان هنگام موفقیت یا شکست پچ‌کردن</string>
+    <string name="settings_notifications_patching_desc">اعلان هنگام موفقیت یا شکست پچ‌کردن تکی یا گروهی</string>
     <string name="settings_notifications_install_title">نصب به پایان رسید یا ناموفق بود</string>
     <string name="settings_notifications_install_desc">اعلان هنگام پایان یا شکست نصب روی یک دستگاه</string>
     <string name="settings_notifications_sound_title">پخش صدا</string>
@@ -1081,6 +1081,12 @@
     <string name="notification_installed_title">%1$s نصب شد</string>
     <string name="notification_installed_body">نصب شده در %1$s</string>
     <string name="notification_install_failed_title">نصب %1$s ناموفق بود</string>
+    <string name="notification_batch_patch_partial_title">پچ‌کردن گروهی به پایان رسید</string>
+    <string name="notification_batch_patch_partial_body">%1$d پچ شد، %2$d شکست خورد</string>
+    <string name="notification_batch_install_partial_body">%1$d در %2$s شکست خورد</string>
+    <string name="notification_mounted_title">%1$s مانت شده است</string>
+    <string name="notification_mounted_body">مانت شده روی %1$s</string>
+    <string name="notification_mount_failed_title">مانت %1$s ناموفق بود</string>
     <string name="notification_test_title">اعلان آزمایشی</string>
     <string name="notification_test_body">زمانی که پچ کردن یا نصب در پس‌زمینه به پایان برسد، اعلان‌ها اینجا ظاهر می‌شوند</string>
     <!-- Settings - Appearance -->

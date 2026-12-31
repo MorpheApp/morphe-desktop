@@ -984,7 +984,7 @@
     <string name="settings_notifications_desc">Rādīt paziņojumu, kad labošana vai instalēšana fonā ir pabeigta</string>
     <string name="settings_notifications_test">Sūtīt testu</string>
     <string name="settings_notifications_patching_title">Labošana pabeigta</string>
-    <string name="settings_notifications_patching_desc">Paziņot, ja labošana izdevās vai neizdevās</string>
+    <string name="settings_notifications_patching_desc">Paziņot, ja vienas vai vairāku elementu labošana beidzas veiksmīgi vai neveiksmīgi</string>
     <string name="settings_notifications_install_title">Instalēšana pabeigta vai neizdevās</string>
     <string name="settings_notifications_install_desc">Paziņot, ja instalēšana ierīcē ir pabeigta vai neizdevās</string>
     <string name="settings_notifications_sound_title">Atskaņot skaņu</string>
@@ -1042,6 +1042,12 @@
     <string name="notification_installed_title">%1$s ir uzstādīta</string>
     <string name="notification_installed_body">Uzstādīts %1$s</string>
     <string name="notification_install_failed_title">Neizdevās uzstādīt %1$s</string>
+    <string name="notification_batch_patch_partial_title">Grupu labošana pabeigta</string>
+    <string name="notification_batch_patch_partial_body">%1$d labotas, %2$d neizdevās</string>
+    <string name="notification_batch_install_partial_body">%1$d neizdevās %2$s</string>
+    <string name="notification_mounted_title">%1$s ir montēts</string>
+    <string name="notification_mounted_body">Montēts uz %1$s</string>
+    <string name="notification_mount_failed_title">Neizdevās montēt %1$s</string>
     <string name="notification_test_title">Testa paziņojums</string>
     <string name="notification_test_body">Paziņojumi parādīsies šeit, kad fonā beigsies patchošana vai uzstādīšana</string>
     <!-- Settings - Appearance -->
