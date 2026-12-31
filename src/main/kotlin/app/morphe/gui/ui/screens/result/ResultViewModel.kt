@@ -477,7 +477,13 @@ class ResultViewModel(
                 }
             }
             val names = targets.joinToString(", ") { it.displayName }
-            AppNotifier.installFinished(app.name, names, results.all { it })
+            AppNotifier.installFinished(
+                appName = app.name,
+                deviceNames = names,
+                succeeded = results.count { it },
+                total = results.size,
+                isMount = current.isMount,
+            )
         }
     }
 

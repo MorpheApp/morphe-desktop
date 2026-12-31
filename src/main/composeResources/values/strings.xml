@@ -1054,7 +1054,7 @@
     <string name="settings_notifications_desc">Show a notification when patching or installation finishes in the background</string>
     <string name="settings_notifications_test">Send test</string>
     <string name="settings_notifications_patching_title">Patching finished</string>
-    <string name="settings_notifications_patching_desc">Notify when patching succeeds or fails</string>
+    <string name="settings_notifications_patching_desc">Notify when single or batch patching succeeds or fails</string>
     <string name="settings_notifications_install_title">Install finished or failed</string>
     <string name="settings_notifications_install_desc">Notify when installation finishes or fails on a device</string>
     <string name="settings_notifications_sound_title">Play a sound</string>
@@ -1112,6 +1112,12 @@
     <string name="notification_installed_title">%1$s is installed</string>
     <string name="notification_installed_body">Installed on %1$s</string>
     <string name="notification_install_failed_title">Failed to install %1$s</string>
+    <string name="notification_batch_patch_partial_title">Batch patching finished</string>
+    <string name="notification_batch_patch_partial_body">%1$d patched, %2$d failed</string>
+    <string name="notification_batch_install_partial_body">%1$d failed on %2$s</string>
+    <string name="notification_mounted_title">%1$s is mounted</string>
+    <string name="notification_mounted_body">Mounted on %1$s</string>
+    <string name="notification_mount_failed_title">Failed to mount %1$s</string>
     <string name="notification_test_title">Test notification</string>
     <string name="notification_test_body">Notifications will appear here when patching or installation finishes in the background</string>
 
