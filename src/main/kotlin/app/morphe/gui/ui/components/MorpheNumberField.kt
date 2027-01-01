@@ -36,6 +36,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.icons.MorpheIcons
@@ -66,7 +67,7 @@ fun MorpheNumberField(
     val currentOnValue by rememberUpdatedState(onValue)
 
     LaunchedEffect(value, decimals) {
-        if (parseNumber(textState.text) != value) {
+        if (parseNumber(textState.text)?.coerceIn(range) != value) {
             textState.setTextAndPlaceCursorAtEnd(fmt(value))
         }
     }
@@ -97,7 +98,14 @@ fun MorpheNumberField(
                 color = MaterialTheme.colorScheme.onSurface,
             ),
             cursorBrush = SolidColor(colors.primary),
-            modifier = Modifier.weight(1f).padding(start = 6.dp),
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 6.dp)
+                .onFocusChanged {
+                    if (!it.isFocused && parseNumber(textState.text) != value) {
+                        textState.setTextAndPlaceCursorAtEnd(fmt(value))
+                    }
+                },
         )
         Column(Modifier.fillMaxHeight().width(18.dp)) {
             Box(
