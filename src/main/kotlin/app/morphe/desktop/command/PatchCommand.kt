@@ -374,7 +374,7 @@ internal object PatchCommand : Callable<Int> {
         }
 
         // Check for any newer version while patching, and show it at the end.
-        val updateCheck = FutureTask(UpdateChecker::check)
+        val updateCheck = FutureTask { runBlocking { UpdateChecker.check() } }
         Thread(updateCheck, "Update check").apply { isDaemon = true }.start()
 
         val adbManager = if (deviceSerial != null) AdbManager() else null

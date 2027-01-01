@@ -58,7 +58,7 @@ internal object UpdateCommand : Callable<Int> {
             return EXIT_CODE_ERROR
         }
 
-        return when (val status = UpdateChecker.checkStatus(channel)) {
+        return when (val status = runBlocking { UpdateChecker.checkStatus(channel) }) {
             AppUpdateCheck.UpToDate -> {
                 Logger.info("Morphe Desktop v${UpdateChecker.currentVersion() ?: "unknown"} is already up to date.")
                 EXIT_CODE_SUCCESS

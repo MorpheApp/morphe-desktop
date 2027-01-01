@@ -11,6 +11,7 @@ import app.morphe.engine.UpdateChecker
 import app.morphe.engine.UpdateInfo
 import app.morphe.engine.util.Logger
 import app.morphe.gui.data.model.UpdateChannelPreference
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -61,6 +62,8 @@ class UpdateCheckRepository(
 
             val check = try {
                 UpdateChecker.checkStatus(channel)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Logger.error("UpdateCheck: threw exception", e)
                 AppUpdateCheck.Failed
