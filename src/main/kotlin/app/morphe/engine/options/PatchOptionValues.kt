@@ -211,14 +211,13 @@ fun parseCliOptionValue(value: String?): Any? {
 
         value.startsWith("\"") && value.endsWith("\"") -> value.substring(1, value.length - 1)
         value.startsWith("'") && value.endsWith("'") -> value.substring(1, value.length - 1)
-        value.endsWith("f") -> value.dropLast(1).toFloat()
-        value.endsWith("L") -> value.dropLast(1).toLong()
+        value.endsWith("L") -> value.dropLast(1).toLongOrNull() ?: value
         value.equals("true", ignoreCase = true) -> true
         value.equals("false", ignoreCase = true) -> false
-        value.toIntOrNull() != null -> value.toInt()
-        value.toLongOrNull() != null -> value.toLong()
-        value.toDoubleOrNull() != null -> value.toDouble()
-        value.toFloatOrNull() != null -> value.toFloat()
+        // A number written differently, such as 1.10, 007 or 1.0f, stays text until the option type is known
+        value.toIntOrNull()?.toString() == value -> value.toInt()
+        value.toLongOrNull()?.toString() == value -> value.toLong()
+        value.toDoubleOrNull()?.toString() == value -> value.toDouble()
         value == "null" -> null
         value == "int[]" -> emptyList<Int>()
         value == "long[]" -> emptyList<Long>()
