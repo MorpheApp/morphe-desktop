@@ -1,3 +1,10 @@
+# [2.10.0-dev.6](https://github.com/MorpheApp/morphe-desktop/compare/v2.10.0-dev.5...v2.10.0-dev.6) (2027-01-01)
+
+
+### Features
+
+* Add sort, filter, and search to the patch sources page ([a737669](https://github.com/MorpheApp/morphe-desktop/commit/a737669f70c6c8b8b70acc152699693fda0052f8))
+
 # [2.10.0-dev.5](https://github.com/MorpheApp/morphe-desktop/compare/v2.10.0-dev.4...v2.10.0-dev.5) (2026-12-31)
 
 
