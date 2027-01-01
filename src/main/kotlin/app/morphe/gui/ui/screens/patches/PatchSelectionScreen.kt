@@ -57,14 +57,7 @@ import org.koin.core.parameter.parametersOf
 @Composable
 fun PatchSelectionScreen(
     params: PatchSelectionParams,
-    viewModel: PatchSelectionViewModel = koinViewModel {
-        val effectiveList = params.patchesFilePaths.takeIf { it.isNotEmpty() } ?: listOf(params.patchesFilePath)
-        parametersOf(
-            params.apkPath, params.apkName, params.patchesFilePath, params.packageName, params.apkArchitectures,
-            effectiveList, params.patchSourceNames, params.initialSelectionByBundle, params.initialPatchOptions,
-            params.apkVersion, params.initialUseMount, params.batchEditPackageName != null,
-        )
-    }
+    viewModel: PatchSelectionViewModel = koinViewModel { parametersOf(params) }
 ) {
     PatchSelectionScreenContent(
         viewModel = viewModel,
