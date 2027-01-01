@@ -762,6 +762,7 @@ object PatchEngine {
                             formFactor = resolvedFormFactor,
                             inputApkPath = (keptOriginalApk ?: config.inputApk).absolutePath,
                             outputApkPath = finalApk.absolutePath,
+                            outputInAppFolder = config.outputApk == null && config.outputNameFormat.folderPerApp,
                             outputApkSha256 = sha,
                             outputApkSize = if (size > 0L) size else finalApk.length(),
                             patchSelectionByBundle = config.historyMetadata?.patchSelectionByBundle ?: emptyMap(),
