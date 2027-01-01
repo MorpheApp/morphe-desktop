@@ -52,9 +52,39 @@ jobs:
           fi
 
       - name: Release
+        id: release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEYSTORE_ENTRY_ALIAS: ${{ secrets.KEYSTORE_ENTRY_ALIAS }}
           KEYSTORE_ENTRY_PASSWORD: ${{ secrets.KEYSTORE_ENTRY_PASSWORD }}
-        run: npm exec semantic-release
+        run: |
+          tags_before="$(git tag | wc -l)"
+          npm exec semantic-release
+
+          # semantic-release does not report whether it released anything, but a release always adds a tag.
+          if [ "$(git tag | wc -l)" -gt "$tags_before" ]; then
+            echo "new_release_published=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # GITHUB_TOKEN cannot dispatch events to other repositories, so use a GitHub App token.
+      - name: Generate website deploy token
+        if: steps.release.outputs.new_release_published == 'true'
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.MORPHE_AAMATT_APP_ID }}
+          private-key: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
+          owner: MorpheApp
+
+      - name: Trigger website deploy
+        if: steps.release.outputs.new_release_published == 'true'
+        uses: actions/github-script@v9
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          script: |
+            await github.rest.repos.createDispatchEvent({
+              owner: 'MorpheApp',
+              repo: 'morphe-website',
+              event_type: 'trigger-deploy'
+            })
