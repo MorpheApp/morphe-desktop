@@ -5,6 +5,8 @@
 
 package app.morphe.engine.options
 
+import app.morphe.patcher.patch.coerceOptionValue
+import kotlin.reflect.KType
 import kotlin.reflect.typeOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -43,6 +45,32 @@ class OptionValueConverterTest {
     }
 
     @Test
+    fun `keeps text ending in a number suffix`() {
+        "#0f0f0f" convertsTo "#0f0f0f" because "Colors ending in f should stay strings"
+        "C:/stuff" convertsTo "C:/stuff" because "Paths ending in f should stay strings"
+        "YouTube XL" convertsTo "YouTube XL" because "Names ending in L should stay strings"
+        "f" convertsTo "f" because "The suffix f alone should stay a string"
+        "L" convertsTo "L" because "The suffix L alone should stay a string"
+        "[#0f0f0f,XL,1.0f,1L]" convertsTo listOf("#0f0f0f", "XL", 1.0f, 1L) because "Text in lists should stay strings"
+    }
+
+    @Test
+    fun `keeps numbers as written until the option type is known`() {
+        fun String.convertsFor(type: KType) = coerceOptionValue(type, convert(this))
+
+        for (text in listOf("1.10", "007", "+5", "1e3", "12345678.9")) {
+            assertEquals(text, text.convertsFor(typeOf<String>()))
+        }
+        assertEquals(listOf("1.10", "007"), "[1.10,007]".convertsFor(typeOf<List<String>>()))
+
+        assertEquals(1.1f, "1.10".convertsFor(typeOf<Float>()))
+        assertEquals(1.1, "1.10".convertsFor(typeOf<Double>()))
+        assertEquals(7, "007".convertsFor(typeOf<Int>()))
+        assertEquals(7L, "007".convertsFor(typeOf<Long>()))
+        assertEquals(listOf(7, 8), "[007,8]".convertsFor(typeOf<List<Int>>()))
+    }
+
+    @Test
     fun `converts escaped numbers to string`() {
         "\"1\"" convertsTo "1" because "Escaped numbers should convert to strings"
         "\"1.0\"" convertsTo "1.0" because "Escaped doubles should convert to strings"
@@ -78,7 +106,7 @@ class OptionValueConverterTest {
 
         "[\"\\\"\"]" convertsTo listOf("\"") because "Escaped quotes in strings should be converted to quotes"
         "[[\"\\\"\"]]" convertsTo listOf(listOf("\"")) because "Escaped quotes in strings nested in lists should be converted to quotes"
-        "[.1,.2f,,true,FALSE]" convertsTo listOf(.1, .2f, "", true, false) because "Values in lists should be converted to the correct type"
+        "[.1,.2f,,true,FALSE]" convertsTo listOf(".1", .2f, "", true, false) because "Values in lists should be converted like single values"
     }
 
     @Test
