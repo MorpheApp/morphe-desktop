@@ -125,7 +125,7 @@
         <item quantity="other">%1$d приложения в опашка</item>
     </plurals>
     <plurals name="batch_selected_count">
-        <item quantity="one">%1$d избрани</item>
+        <item quantity="one">%1$d избран</item>
         <item quantity="other">%1$d избрани</item>
     </plurals>
     <plurals name="handoff_phones">

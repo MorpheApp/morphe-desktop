@@ -254,7 +254,7 @@
     <string name="home_inspector_all_experimental_versions">সকলো সমৰ্থিত প্ৰয়োগিক সংস্কৰণ</string>
     <string name="home_inspector_mini_drop_hint">APK ডাউনলোড কৰিছে নেকি? ইয়াত পেলাই দিয়ক বা বিচাৰিবলৈ ক্লিক কৰক</string>
     <string name="home_inspector_updates_title">আপডেট উপলব্ধ (%1$d)</string>
-    <string name="home_inspector_idle_hint">সংস্কৰণ, উৎস আৰু ডাউনলোড লিংকসমূহ পৰীক্ষা কৰিবলৈ যিকোনো এপ منتخب কৰক</string>
+    <string name="home_inspector_idle_hint">সংস্কৰণ, উৎস আৰু ডাউনলোড লিংকসমূহ পৰীক্ষা কৰিবলৈ যিকোনো এপ বাছনি কৰক</string>
     <!-- Home Screen - Time-of-day greetings -->
     <string name="home_greeting_1">আপুনি কোনটো এপ পেচ কৰিব বিচাৰে?</string>
     <string name="home_greeting_2">এপসমূহক পুনৰ কিংবদন্তী কৰি তুলিবলৈ সাজু নে?</string>
@@ -274,7 +274,7 @@
     <string name="home_greeting_evening_1">শুভ সন্ধ্যা! সন্ধিয়াৰ পেচবোৰৰ মজাই সুকীয়া</string>
     <string name="home_greeting_evening_2">বিশ্রাম লৈছে নেকি? আগতে এটা এপ পেচ কৰি লওক</string>
     <string name="home_greeting_evening_3">কামৰ পৰা ওলাইছে নেকি? আগতে কিবা এটা পেচ কৰক</string>
-    <string name="home_greeting_late_night_1">এতিয়াও সাৰ wake হৈ আছে? পেচিং কৰিবলগীয়া এপবোৰো তেনেকৈয়ে আছে</string>
+    <string name="home_greeting_late_night_1">এতিয়াও সাৰ হৈ আছে? পেচিং কৰিবলগীয়া এপবোৰো তেনেকৈয়ে আছে</string>
     <string name="home_greeting_late_night_2">নৈশ পেচিং ছেচন? শ্ৰদ্ধা জনাইছোঁ</string>
     <string name="home_greeting_late_night_3">নাইট আউল মোড: সক্ৰিয় কৰা হৈছে</string>
     <string name="home_greeting_super_late_1">পেচিং কৰাৰ উপযুক্ত সময়... বুলি কোৱা হয়</string>
@@ -282,6 +282,18 @@
     <string name="home_greeting_super_late_3">এই সময়ত, জাগি থাকক আৰু পেচ কৰক</string>
     <string name="home_greeting_super_late_4">আপুনি আৰু চাৰ্ভাৰসমূহ, দুয়োটা জাগি আছে</string>
     <string name="home_greeting_super_late_5">নিশাচৰ আৰু উৎপাদনশীল</string>
+    <string name="home_greeting_halloween_1">ট্ৰিক নে প্যাচ?</string>
+    <string name="home_greeting_halloween_2">এই APK বোৰত কোনো ভূত নাই, আমি পৰীক্ষা কৰি চাইছোঁ</string>
+    <string name="home_greeting_halloween_3">ভূতুৰীয়া ঋতু, নতুন প্যাচ</string>
+    <string name="home_greeting_halloween_4">কিবা এটা দুষ্ট প্যাচ এইফালে আহিছে</string>
+    <string name="home_greeting_winter_1">শুভ ছুটী, নতুন প্যাচ</string>
+    <string name="home_greeting_winter_2">বৰফ পৰক, প্যাচ হওক</string>
+    <string name="home_greeting_winter_3">নতুন বছৰ, নতুন প্যাচ</string>
+    <string name="home_greeting_winter_4">বৰফৰ মাজেদি প্যাচিং কৰি আছে</string>
+    <string name="home_greeting_new_year_1">নৱবৰ্ষৰ শুভেচ্ছা!</string>
+    <string name="home_greeting_new_year_2">নতুন প্যাচৰ বাবে গণনা কৰি আছোঁ</string>
+    <string name="home_greeting_new_year_3">নতুন বছৰ, একেই বিজ্ঞাপনমুক্ত এপ</string>
+    <string name="home_greeting_new_year_4">পুৰণি সংস্কৰণবোৰ আঁতৰাওক, নতুনবোৰ আনক</string>
     <string name="home_action_reinstall_to_device">পুনৰ সংস্থাপন কৰক (ADB)</string>
     <string name="home_drag_overlay_title">পেচ কৰিবলৈ APK(s) যিকোনো ঠাইতে পেলাওক</string>
     <string name="home_drag_overlay_subtitle">ষ্টেজ আৰু পৰীক্ষা কৰিবলৈ ১ টা ফাইল পেলাওক · বেচ পেচাৰ খুলিবলৈ ২ বা ততোধিক ফাইল পেলাওক</string>
@@ -367,11 +379,12 @@
     <string name="patch_selection_cmd_preview">কমাণ্ডৰ প্ৰিভিউ</string>
     <string name="patch_selection_root_mode_description">ৰুট মাউণ্ট মোড</string>
     <string name="patch_selection_lock_unavailable">ৰুট মাউণ্টৰ বাবে উপলব্ধ নহয়</string>
+    <string name="patch_selection_lock_required">প্ৰয়োজনীয়</string>
     <string name="patch_selection_continue_on_error_tooltip">কোনো এটা পেচ ব্যৰ্থ হ'লেও পেচিং অব্যাহত ৰাখক</string>
     <string name="patch_selection_continue_on_error_description">ত্ৰুটিৰ পাছতো অব্যাহত ৰাখক</string>
     <string name="patch_selection_no_patches_found">কোনো পেচ পোৱা নগ'ল</string>
     <string name="patch_selection_no_source_patches_for_app">আপোনাৰ সক্ৰিয় উৎসবোৰৰ কোনো এটাত এই এপৰ বাবে কোনো পেচ নাই</string>
-    <string name="patch_selection_no_search_matches">আপোনাৰ সন্ধানৰ সৈতে কোনো পেচৰ মিল নাই</string>
+    <string name="patch_selection_search_no_matches">"%1$s" ৰ সৈতে কোনো পেচৰ মিল নাই</string>
     <string name="patch_selection_action_patch">পেচ (%1$d)</string>
     <string name="patch_selection_filter_selected">নিৰ্বাচিত</string>
     <string name="patch_selection_configure_options_description">বিকল্পসমূহ কনফিগাৰ কৰক</string>
@@ -402,7 +415,7 @@
     <string name="patch_selection_arch_keep">ৰাখক</string>
     <string name="patch_selection_arch_strip">strip কৰক</string>
     <string name="patch_selection_arch_not_in_apk">apk ত নাই</string>
-    <string name="patch_selection_no_matches_in_bundle">এই বান্ডেলত কোনো মিল পোৱা নাযায়</string>
+    <string name="patch_selection_bundle_search_no_matches">এই বান্ডেলৰ কোনো পেচৰ সৈতে "%1$s" ৰ মিল নাই</string>
     <string name="patch_selection_error_patches_file_missing">পেচ ফাইলটো নাই আৰু ডাউনলোড কৰিব পৰা নগ'ল: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">পেচসমূহ তালিকাভুক্ত কৰাত ব্যৰ্থ হৈছে: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">সমতুল্য CLI কমাণ্ডটোৰ প্ৰিভিউ কৰক</string>
@@ -681,7 +694,7 @@
     <string name="source_error_github_pat_required">পুল ৰিকুৱেষ্টৰ উৎসসমূহ ডাউনলোড কৰিবলৈ এটা GitHub PATৰ প্ৰয়োজন</string>
     <string name="source_error_pr_no_artifact">পুল ৰিকুৱেষ্টৰ বাবে কোনো আৰ্টিফেক্ট পোৱা নগ'ল</string>
     <string name="source_error_patcher_incompatible">এই উৎসটো patcher %1$s-ৰ বাবে নিৰ্মিত, কিন্তু Morphe %2$s-ত patcher %3$s অন্তৰ্ভুক্ত আছে। ইয়াক ব্যৱহাৰ কৰিবলৈ Morphe আপডেট কৰক</string>
-    <string name="source_error_bundle_linkage">এই উৎসটো Morphe %1$s ৰ সৈতে কাম নকৰে: ই %2$s লোড কৰিব নোৱাৰিলে। ইয়াৰ লেখকৰ ইয়াৰ আপডেট কৰাৰ প্ৰয়োজন হ'ব পাৰে</string>
+    <string name="source_error_bundle_linkage">এই উৎসটো Morphe %1$s ৰ সৈতে কাম নকৰে: ই %2$s লোড কৰিব নোৱাৰিলে। ইয়াৰ লেখকে ইয়াক আপডেট কৰাৰ প্ৰয়োজন হ'ব পাৰে</string>
     <string name="version_label_local">স্থানীয়</string>
     <string name="add_source">উত্‍স যোগ কৰক</string>
     <string name="source_sheet_title">প্যাচ উৎসসমূহ</string>
@@ -697,6 +710,22 @@
     <string name="sources_page_summary">%2$d ৰ ভিতৰত %1$d সক্ৰিয়, %4$d টা এপৰ ভিতৰত %3$d টা প্যাচ</string>
     <string name="sources_page_priority_hint">প্ৰাধান্য নিৰ্ধাৰণ কৰিবলৈ উৎসসমূহ টানি লওক। যেতিয়া দুটা উৎসৰ একেটা প্যাচ থাকে, তেতিয়া কম নম্বৰৰ উৎসৰ প্ৰাধান্য থাকে</string>
     <string name="sources_page_reloading">উৎসসমূহ পুনৰ লোড কৰি থকা হৈছে…</string>
+    <string name="sources_page_reorder_disabled_hint">উৎসসমূহক অগ্ৰাধিকাৰ ক্ৰমত স্থানান্তৰ কৰিবলৈ Manual সৰ্টলৈ পৰিৱৰ্তন কৰক আৰু ফিল্টাৰসমূহ মুছক</string>
+    <string name="sources_sort_manual">মেনিউৱেল</string>
+    <string name="sources_sort_enabled_first">সক্ৰিয়বোৰ আগতে</string>
+    <string name="sources_sort_last_updated">শেষবাৰ আপডেট কৰা</string>
+    <string name="sources_sort_name_asc">নাম (A ৰ পৰা Z)</string>
+    <string name="sources_sort_name_desc">নাম (Z ৰ পৰা A)</string>
+    <string name="sources_filter_all">সকলো</string>
+    <string name="sources_filter_enabled">সক্ৰিয়</string>
+    <string name="sources_filter_disabled">নিষ্ক্ৰিয়</string>
+    <string name="sources_filter_needs_attention">মনোযোগৰ প্ৰয়োজন</string>
+    <string name="sources_search_hint">উৎস বা এপসমূহ খোজক</string>
+    <string name="sources_search_no_matches">"%1$s" ৰ সৈতে কোনো উৎসৰ মিল নাই</string>
+    <string name="sources_filter_empty_enabled">কোনো সক্ৰিয় উৎস নাই</string>
+    <string name="sources_filter_empty_disabled">কোনো নিষ্ক্ৰিয় উৎস নাই</string>
+    <string name="sources_filter_empty_issues">কোনো উৎসৰ মনোযোগৰ প্ৰয়োজন নাই</string>
+    <string name="sources_clear_filters">সকলো উৎস দেখুৱাওক</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">মেনেজাৰৰ পৰা আমদানি কৰক</string>
     <string name="sources_import_step_export">Morphe মেনেজাৰত, Settings → Backup → Morphe settings খোলক আৰু Export ট্যাপ কৰক</string>
@@ -749,6 +778,7 @@
     <string name="source_card_priority">প্ৰাইঅৰিটি %1$d</string>
     <string name="source_card_enable_description">%1$s সক্ৰিয় কৰক</string>
     <string name="versions_search_hint">সংস্কৰণ সন্ধান কৰক</string>
+    <string name="versions_rail_search_no_matches">কোনো সংস্কৰণ "%1$s" ৰ সৈতে মিলা নাই</string>
     <string name="versions_in_use">ব্যৱহাৰত আছে</string>
     <string name="versions_downloaded">ডাউনলোড কৰা হৈছে</string>
     <string name="versions_following_stable">ষ্টেবল অনুসৰণ কৰিছে</string>
@@ -771,6 +801,7 @@
     <string name="versions_universal_scope">যিকোনো এপী</string>
     <string name="versions_new_app">নতুন এপী</string>
     <string name="versions_search_apps_and_patches">এপী আৰু পেচবোৰ বিচাৰক</string>
+    <string name="versions_search_no_matches">কোনো এপ বা পেচ "%1$s" ৰ সৈতে মিলা নাই</string>
     <string name="versions_patch_removed">আঁতৰোৱা হৈছে</string>
     <string name="versions_patch_off">ডিফল্টৰূপে বন্ধ</string>
     <string name="versions_patch_off_tip">হাতৰে সক্ৰিয় নকৰিলে ডিফল্টৰূপে নিষ্ক্ৰিয় হৈ থাকে</string>
@@ -794,11 +825,11 @@
     <string name="patch_source_dialog_builtin_note">এইটো হৈছে বিল্ট-ইন পেচ উৎস। ইয়াৰ নাম আৰু স্থান সলনি কৰিব নোৱাৰি। ইয়াৰ কাৰ্ডত ষ্টেবল আৰু প্ৰি-ৰিলিজৰ মাজত পৰিৱৰ্তন কৰক</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' আপডেট কৰা হোৱা নাই কাৰণ ইয়াৰ শেহতীয়া মুক্তিটো ইয়াৰ পূৰ্বৰ কিৰ দ্বাৰা স্বাক্ষৰিত হোৱা নাই</string>
-    <string name="sources_signing_key_new">নতুন কি</string>
+    <string name="sources_signing_key_new">নতুন কী</string>
     <string name="sources_signing_key_trust_message">শেহতীয়া মুক্তিটো এটা পৃথক কিৰ দ্বাৰা স্বাক্ষৰিত। হয়তো ডেভেলপাৰজনে তেওঁৰ কি সলনি কৰিছে, অথবা আন কাৰোবাৰ দ্বাৰা এই মুক্তিটো প্ৰকাশ কৰা হৈছে। ডেভেলপাৰজনে নতুন কি ঘোষণা কৰিলেহে ইয়াক বিশ্বাস কৰক</string>
     <string name="sources_signing_key_trust_message_unsigned">শেহতীয়া মুক্তিটো স্বাক্ষৰিত হোৱা নাই। হয়তো ডেভেলপাৰজনে মুক্তিসমূহ স্বাক্ষৰ কৰা বন্ধ কৰিছে, অথবা আন কাৰোবাৰ দ্বাৰা এই মুক্তিটো প্ৰকাশ কৰা হৈছে। ডেভেলপাৰজনে ইয়াৰ ঘোষণা কৰিলেহে ইয়াক বিশ্বাস কৰক</string>
     <string name="sources_signing_key_trust_title">নতুন কিটোক বিশ্বাস কৰিবনে?</string>
-    <string name="sources_signing_key_trusted">বিশ্বাসযোগ্য কি</string>
+    <string name="sources_signing_key_trusted">বিশ্বাসযোগ্য কী</string>
     <!-- Patch Source Dialogs -->
     <string name="patch_source_dialog_error_invalid_url">এটা বৈধ GitHub, GitLab, Codeberg, বা .json URL লিখক</string>
     <string name="patch_source_dialog_error_blocked">এই পেচৰ উৎসটো বাৰিত কৰা হৈছে আৰু ইয়াক যোগ কৰিব নোৱাৰি</string>
@@ -824,7 +855,7 @@
     <string name="patch_source_dialog_priority_tooltip"> অগ্ৰাধিকাৰ। এটা নম্বৰ টাইপ কৰক বা ⌥← / ⌥→ ব্যৱহাৰ কৰক</string>
     <string name="patch_source_dialog_priority_up">ওপৰলৈ নমুৱাওক</string>
     <string name="patch_source_dialog_priority_down">তললৈ নমুৱাওক</string>
-    <string name="patch_source_dialog_move_to">#%1$d লৈ লৈ যাওক, %2$s ৰ আগত</string>
+    <string name="patch_source_dialog_move_to">#%1$d লৈ যাওক, %2$s ৰ আগত</string>
     <string name="patch_source_dialog_move_after">%2$s ৰ পিছত, #%1$d লৈ স্থানান্তৰ কৰক</string>
     <string name="patch_source_dialog_new_tag">নতুন</string>
     <string name="patch_source_dialog_prerelease_warning">প্ৰি-ৰিলিজ বিল্ডসমূহৰ স্থিৰতা কম হ'ব পাৰে বা পেচিংত সমস্যা কৰিব পাৰে</string>
@@ -835,7 +866,7 @@
     <string name="patch_source_dialog_already_added">আপোনাৰ উৎসসমূহৰ ভিতৰত ইতিমধ্যে আছে</string>
     <string name="patch_source_dialog_position_of">%2$d ৰ ভিতৰত #%1$d</string>
     <string name="patch_source_dialog_duplicate_body">এই উৎসটোৰ দৰেই একে ৰিপজিটোৰী, সেয়েহে ইয়াক পুনৰ যোগ কৰিলে কোনো লাভ নহ'ব</string>
-    <string name="patch_source_dialog_duplicate_channel">একেconverse ৰিপজিটেৰী, বৰ্তমান %1$s ত আছে। ইয়াৰ পৰিৱৰ্তে আপুনি ইয়াৰ চেনেলটো সলনি কৰিব পাৰে</string>
+    <string name="patch_source_dialog_duplicate_channel">একে ৰিপজিটৰী, বৰ্তমান %1$s ত আছে। ইয়াৰ পৰিৱৰ্তে আপুনি ইয়াৰ চেনেলটো সলনি কৰিব পাৰে</string>
     <string name="patch_source_dialog_show">#%1$d দেখুওক</string>
     <string name="patch_source_dialog_switch">#%1$d ক %2$s লৈ সলনি কৰক</string>
     <string name="patch_source_dialog_pr_of">%1$s ৰ এটা পুল ৰিকুৱেষ্ট (#%2$d)। য’ত দুয়োটাৰ একেই পেচ থাকে, তালিকাৰ ওপৰত থকাটোৱে অগ্ৰাধিকাৰ পায়</string>
@@ -892,8 +923,8 @@
     <string name="home_multi_source_hint_title">একাধিক পেচ উৎস সক্ৰিয় কৰা হৈছে</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">মুক্ত উৎসৰ লাইচেন্সসমূহ</string>
-    <string name="licenses_dialog_empty_failed">// লাইচেন্সসমূহ লোড কৰাত ব্যৰ্থ হ'ল</string>
-    <string name="licenses_dialog_empty_no_matches">// কোনো মিল নাই</string>
+    <string name="licenses_dialog_empty_failed">লাইচেন্সসমূহ লোড কৰাত ব্যৰ্থ হৈছে</string>
+    <string name="licenses_search_no_matches">কোনো লাইব্ৰেৰী "%1$s" ৰ সৈতে মিলা নাই</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d মিলিল</string>
     <string name="licenses_search_placeholder">লাইব্ৰেৰী, SPDX id, uniqueId অনুসন্ধান কৰক…</string>
     <string name="licenses_row_authors_label">লেখকসকল</string>
@@ -902,7 +933,7 @@
     <string name="licenses_notice_button">জাননী</string>
     <string name="licenses_notice_title">Morphe জাননী</string>
     <string name="licenses_notice_subtitle">প্ৰয়োজনীয় স্বীকৃতি &amp; ৱাৰেণ্টি বিবৃতি (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// সম্পূৰ্ণ লাইচেন্স পাঠটো অন্তৰ্ভুক্ত কৰা হোৱা নাই</string>
+    <string name="licenses_text_not_bundled">সম্পূৰ্ণ লাইচেন্স পাঠটো অন্তৰ্ভুক্ত কৰা হোৱা নাই</string>
     <string name="licenses_text_open_canonical">মূল লাইচেন্স পাঠটো খোলক:</string>
     <string name="licenses_text_open_license_button">লাইচেন্স খোলক</string>
     <!-- Settings -->
@@ -943,7 +974,7 @@
     <string name="settings_language_display_title">প্ৰদৰ্শন ভাষা</string>
     <string name="settings_language_display_desc">Crowdin-ত সম্প্ৰদায়ৰ দ্বাৰা অনুবাদ কৰা হৈছে</string>
     <string name="settings_reset_appearance">ৰূপটো ৰিছেট কৰক</string>
-    <string name="settings_search_no_results_for">"%1$s" ৰ সৈতে একোৱেই মিল নাই</string>
+    <string name="settings_search_no_results_for">কোনো ছেটিংছ "%1$s" ৰ সৈতে মিলা নাই</string>
     <string name="settings_lock_title">%1$s পেচিং কৰি আছে</string>
     <string name="settings_lock_title_unknown">পেচিং কৰি আছে</string>
     <string name="settings_lock_description">প্যাচিং চলি থকাৰ সময়ত প্যাচিং আউটপুটত প্ৰভাৱ পেলোৱা ছেটিংছসমূহ লক কৰি ৰখা হয়। Appearance ছেটিংছসমূহ উপলব্ধ থাকে</string>
@@ -983,7 +1014,7 @@
     <string name="settings_after_install_subtitle">এটা সংযোগিত ডিভাইচৰ প্ৰয়োজন</string>
     <string name="settings_signing_subtitle">পেচ কৰা APKসমূহ স্বাক্ষৰ কৰিবলৈ ব্যৱহৃত কিষ্টষ্টৰ</string>
     <string name="settings_signing_keystore_title">কিষ্টষ্টৰ</string>
-    <string name="settings_signing_same_key_note">Android-এ একেটা একেৰেই কী-ৰ দ্বাৰা স্বাক্ষৰিত এপ্লিকেচনহে আপডেট কৰে। যদি সংস্থাপিত এপ্লিকেচনটোৱে অন্য কী ব্যৱহাৰ কৰে, তেন্তে ইয়াত সেই কিষ্টষ্টোৰটো বাছনি কৰক। Morphe Manager-এ ইয়াৰ কী Settings $&#13;ightarrow$ Backup $&#13;ightarrow$ Signing key-ত এক্সপোর্ট কৰে</string>
+    <string name="settings_signing_same_key_note">Android-এ কেৱল একে কীৰ দ্বাৰা স্বাক্ষৰিত এপ্লিকেচনহে আপডেট কৰে। যদি সংস্থাপিত এপ্লিকেচনটোৱে অন্য কী ব্যৱহাৰ কৰে, তেন্তে ইয়াত সেই কিষ্টষ্টোৰটো বাছনি কৰক। Morphe Manager-এ ইয়াৰ কী Settings → Backup → Signing key-ত এক্সপোর্ট কৰে</string>
     <string name="settings_strip_libs_subtitle">পেচ কৰা APK-ত কেৱল বাছনি কৰা আৰ্কিটেকচাৰসমূহ ৰখা হয়</string>
     <string name="settings_developer_subtitle">পেচ ডেভেলপাৰসকলৰ বাবে</string>
     <string name="settings_about_up_to_date">আপ-টু-ডেট</string>
@@ -1006,7 +1037,7 @@
     <string name="settings_foreign_key_replace">প্ৰতিস্থাপন কৰক</string>
     <string name="settings_foreign_key_desc_ask">বেলেগ কিৰ দ্বাৰা স্বাক্ষৰিত এটা এপ প্ৰতিস্থাপন কৰাৰ আগতে সোধক। আন-ইনষ্টল কৰিলে এপৰ সকলো ডাটা মুচি যাব</string>
     <string name="settings_foreign_key_desc_replace">বিদ্যমান এপটো আন-ইনষ্টল কৰক আৰু patched APKটো ইনষ্টল কৰক। ইয়াৰ দ্বাৰা এপৰ সকলো ডাটা স্থায়ীভাৱে মুচি যাব</string>
-    <string name="settings_foreign_key_signing_link">অথবা একেই কিষ্টোৰৰ সহায়ত চাইন কৰক: চাইনিং $\rightarrow$</string>
+    <string name="settings_foreign_key_signing_link">অথবা একেই কিষ্টষ্টোৰৰ সহায়ত চাইন কৰক: চাইনিং →</string>
     <string name="settings_notifications_subtitle">কেৱল Morphe বেকগ্ৰাউণ্ডত থাকোতে দেখা যাব</string>
     <string name="settings_notifications_title">চিষ্টেম নটিফিকেচন</string>
     <string name="settings_notifications_desc">বেকগ্ৰাউণ্ডত পেচিং বা ইনষ্টলেচন শেষ হোৱাৰ পিছত এটা নটিফিকেচন দেখুৱাওক</string>
@@ -1032,7 +1063,7 @@
     <string name="settings_cache_desc_logs">এপ লগ ফাইল আৰু ডিভাইচ লগক্যাট ডাম্পসমূহ</string>
     <string name="settings_cache_desc_app_icons">APK, ডিভাইচ আৰু প্লে ষ্টৰৰ আইকনসমূহ</string>
     <string name="settings_cache_desc_avatars">কেচ কৰা কন্ট্ৰিবিউটৰ আৰু সহায়কৰ এভাটাৰসমূহ</string>
-    <string name="settings_cache_desc_translations">চেইঞ্জলগ আৰু পেচ ডেস্គ្រিপচনৰ কেচড অনুবাদসমূহ</string>
+    <string name="settings_cache_desc_translations">চেইঞ্জলগ আৰু পেচ বিৱৰণৰ কেচড অনুবাদসমূহ</string>
     <string name="settings_cache_desc_downloaded_apks">হেল্পাৰ এপৰ দ্বাৰা ডাউনলোড কৰা মূল APK সমূহ</string>
     <string name="settings_preview_title">লাইভ প্ৰিভিউ</string>
     <string name="settings_preview_subtitle">পৰিবৰ্তনসমূহ তাৎক্ষণিকভাৱে প্ৰয়োগ হয়</string>
@@ -1082,7 +1113,7 @@
     <string name="settings_section_language">ভাষা</string>
     <string name="settings_language_dialog_title">এপৰ ভাষা</string>
     <string name="settings_language_translate_title">Morphe অনুবাদ কৰাত সহায় কৰক</string>
-    <string name="settings_language_search_no_results">কোনো ফলাফল পোৱা নগ'ল</string>
+    <string name="settings_language_search_no_matches">"%1$s" ৰ সৈতে কোনো ভাষাৰ মিল পোৱা নগ'ল</string>
     <string name="settings_appearance_translation_language">সামগ্ৰীসমূহক অনুবাদ কৰক</string>
     <string name="settings_appearance_translation_language_automatic_description">এপৰ ভাষা, অথবা এপটো ইংৰাজীত থাকোতে ব্যৱস্থাৰ ভাষা</string>
     <string name="settings_section_theme">থিম</string>
@@ -1091,7 +1122,7 @@
     <string name="settings_theme_dark">ডাৰ্ক</string>
     <string name="settings_theme_amoled">বিশুদ্ধ ক’লা</string>
     <string name="settings_appearance_color_style">ৰংৰ শৈলী</string>
-    <string name="settings_appearance_color_style_description">টিণ্টেড Morphe পেলেট, বা গ্ৰে-স্কেল মনochrome</string>
+    <string name="settings_appearance_color_style_description">টিণ্টেড Morphe পেলেট, বা গ্ৰে-স্কেল মনোক্ৰম</string>
     <string name="settings_appearance_style_morphe">Morphe</string>
     <string name="settings_appearance_monochrome">মনোখ্ৰোম</string>
     <string name="settings_toggle_sharp_corners_label">তীক্ষ্ণ কোণ</string>
@@ -1124,6 +1155,8 @@
     <string name="settings_background_particles">পৰ্টিকেলছ</string>
     <string name="settings_background_lava">লাভা ল্যাম্প</string>
     <string name="settings_background_matrix">মেট্ৰিক্স</string>
+    <string name="settings_background_halloween">হেলোৱিন</string>
+    <string name="settings_background_fireworks">আতচবাজী</string>
     <string name="settings_background_random">ৰেণ্ডম</string>
     <string name="settings_background_random_active">বৰ্তমান %1$s চলি আছে</string>
     <string name="settings_background_random_interval_title">পৃষ্ঠভূমি সলনি কৰক</string>
@@ -1135,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">স্থানীয় কেলেণ্ডাৰৰ প্ৰতি তিনি দিনত এবাৰ সলনি হয়</string>
     <string name="settings_toggle_parallax_label">পেৰালেক্স ইফেক্ট</string>
     <string name="settings_toggle_parallax_desc">মাউচৰ সৈতে বেকগ্ৰাউণ্ড সলনি হয়</string>
+    <string name="settings_appearance_seasonal_themes">মৌচুমী থিম</string>
+    <string name="settings_appearance_seasonal_themes_description">ছুটীৰ সময়ত উৎসৱী পটভূমি আৰু শুভেচ্ছা</string>
+    <string name="settings_appearance_seasonal_background_notice">মৌচুমী থিম সক্ৰিয় হৈ থকাৰ সময়ত %2$s লৈকে %1$s পটভূমি সক্ৰিয় থাকিব</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">এক্সপাৰ্ট মোড</string>
     <string name="settings_toggle_expert_mode_desc">প্যাচ নিৰ্বাচন আৰু কনফিগাৰেশ্যনৰ ওপৰত সম্পূৰ্ণ নিয়ন্ত্ৰণ</string>
@@ -1150,7 +1186,7 @@
     <string name="settings_dev_validate_label">ফিঙ্গারপ্ৰিন্ট বৈধকৰণ</string>
     <string name="settings_dev_validate_desc">পৰীক্ষা কৰক যে প্ৰতিটো match() এ ঠিক এটা পদ্ধতিৰ সৈতে মিল খায়। ই অধিক সময় লয়</string>
     <string name="settings_dev_verify_sdk_label">Android SDKৰ সত্যতা পৰীক্ষা</string>
-    <string name="settings_dev_verify_sdk_desc">আউটপুটটোৰ ওপৰত d8 আৰু zipalign চলাওক। মূল এপটোত ইতিমধ্যে থকা DEX সমস্যাসমূহক আও γνωৰ কৰা হয়</string>
+    <string name="settings_dev_verify_sdk_desc">আউটপুটটোৰ ওপৰত d8 আৰু zipalign চলাওক। মূল এপটোত ইতিমধ্যে থকা DEX সমস্যাসমূহক উপেক্ষা কৰা হয়</string>
     <string name="settings_dev_sdk_path_label">Android SDK ডাইৰেক্টৰী</string>
     <string name="settings_dev_sdk_path_auto">অটো-ডিটেক্ট কৰা হৈছে</string>
     <string name="settings_dev_sdk_not_found">Android SDK বিচাৰি পোৱা নগ’ল। ANDROID_HOME ছেট কৰক বা SDK ডাইৰেক্টৰীৰ বাবে ব্ৰাউজ কৰক</string>
@@ -1371,9 +1407,9 @@
     <string name="handoff_tag_done">সম্পন্ন</string>
     <string name="handoff_tag_half_done">পদক্ষৰ ২ · আংশিকভাৱে সংস্থাপিত</string>
     <string name="handoff_tag_failed">পদক্ষৰ ২ · সংস্থাপন বিফল</string>
-    <string name="handoff_tag_waiting">পদক্ষेप ২ · এটা ডিভাইচৰ বাবে অপেক্ষা কৰিছে</string>
-    <string name="handoff_tag_adb_off">পদক্ষेप ২ · ADB বন্ধ হৈ আছে</string>
-    <string name="handoff_tag_one_thing">পদক্ষेप ২ · স্বাক্ষৰ সংঘাত</string>
+    <string name="handoff_tag_waiting">পদক্ষেপ ২ · এটা ডিভাইচৰ বাবে অপেক্ষা কৰিছে</string>
+    <string name="handoff_tag_adb_off">পদক্ষেপ ২ · ADB বন্ধ হৈ আছে</string>
+    <string name="handoff_tag_one_thing">পদক্ষেপ ২ · স্বাক্ষৰ সংঘাত</string>
     <string name="handoff_meta_took">%1$s সময় লৈছে</string>
     <!-- Wrap the neon-highlighted status phrase in **...** -->
     <string name="handoff_headline_patched">%1$s **পাচড কৰা হৈছে।**</string>
@@ -1393,7 +1429,7 @@
     <string name="handoff_lede_patch_cancelled">সম্পূৰ্ণ হোৱাৰ আগতেই পেচিং বাতিল কৰা হৈছে</string>
     <string name="handoff_lede_partial">%1$s ত স্থাপন কৰা হৈছে। %2$s ত স্থাপন ব্যৰ্থ হৈছে</string>
     <string name="handoff_lede_no_device">স্থাপন কৰিবলৈ USB বা Wi-Fi ৰ জৰিয়তে এটা ডিভাইচ সংযোগ কৰক</string>
-    <string name="handoff_lede_no_device_auto">পৰীক্ষণ কৰাৰ পিছত স্বয়ংক্ৰিয়ভাৱে স্থাপন কৰিবলৈ এটা ডিভাইচ সংযোগ কৰক</string>
+    <string name="handoff_lede_no_device_auto">চিনাক্ত হ'লে স্বয়ংক্ৰিয়ভাৱে ইনষ্টল কৰিবলৈ এটা ডিভাইচ সংযোগ কৰক</string>
     <string name="handoff_lede_adb_off">APK টো আপোনাৰ ডিভাইচত হাতেৰে কপি কৰক, অথবা পোনপটীয়াভাৱে স্থাপন কৰিবলৈ ADB সক্ৰিয় কৰক</string>
     <string name="handoff_lede_adb_missing">APK টো আপোনাৰ ডিভাইচত হাতেৰে কপি কৰক, অথবা পোনপটীয়াভাৱে স্থাপন কৰিবলৈ Android SDK Platform Tools স্থাপন কৰক</string>
     <string name="handoff_lede_other_key">%1$s ত ইতিমধ্যে এটা পৃথক কীৰ সৈতে সংকেতযুক্ত %2$s আছে</string>
@@ -1465,7 +1501,7 @@
     <string name="handoff_unmount">আনমাউণ্ট কৰক</string>
     <string name="handoff_another_phone">আন এটা ডিভাইচ</string>
     <string name="handoff_fail_other_key_title">%2$s ত থকা %1$s এ এক পৃথক কী ব্যৱহাৰ কৰে</string>
-    <string name="handoff_fail_other_key_desc">সংস্থাপিত এপ্লিকেচনটো এটা ভিন্ন কী ৰ দ্বাৰা স্বাক্ষৰিত হৈছে। ইয়াক প্রতিস্থাপন কৰক, অথবা একেই কিষ্টষ্টোৰৰ সৈতে স্বাক্ষৰ কৰক। যদি Morphe Manager-এ ইয়াক পেচ কৰিছে, তেন্তে Settings $\rightarrow$ Backup $\rightarrow$ Signing key-ত কী টো এক্সপোর্ট কৰক, ইয়াত স্বাক্ষৰৰ ছেটিংছত ইয়াক বাছনি কৰক আৰু পুনৰ পেচ কৰক</string>
+    <string name="handoff_fail_other_key_desc">সংস্থাপিত এপ্লিকেচনটো এটা ভিন্ন কীৰ দ্বাৰা স্বাক্ষৰিত হৈছে। ইয়াক প্ৰতিস্থাপন কৰক, অথবা একেই কিষ্টষ্টোৰৰ সৈতে স্বাক্ষৰ কৰক। যদি Morphe Manager-এ ইয়াক পেচ কৰিছে, তেন্তে Settings → Backup → Signing key-ত কীটো এক্সপোর্ট কৰক, ইয়াত স্বাক্ষৰৰ ছেটিংছত ইয়াক বাছনি কৰক আৰু পুনৰ পেচ কৰক</string>
     <string name="handoff_fail_version_title">ষ্টক %1$s সংস্কৰণৰ অমিল</string>
     <string name="handoff_fail_version_desc">ৰুট মাউণ্টৰ বাবে এই APK ৰ দৰেই সংস্কৰণৰ প্ৰয়োজন। প্ৰথমে গুগল প্লেৰ পৰা ষ্টক এপটো আপডেট কৰক</string>
     <string name="handoff_fail_no_stock_title">ষ্টক %1$s স্থাপন কৰা হোৱা নাই</string>
@@ -1479,7 +1515,7 @@
     <string name="handoff_copy_error">কপি কৰাত ত্ৰুটি হৈছে</string>
     <string name="handoff_signing_settings">চাইনৰ ছেটিংছ</string>
     <string name="handoff_other_key_title">%1$s ত %2$s এ এক ভিন্ন কী ব্যৱহাৰ কৰিছে</string>
-    <string name="handoff_other_key_desc">Android-এ এটা ভিন্ন কী ৰ দ্বাৰা স্বাক্ষৰিত এপ আপডেট কৰিব নোৱাৰে। বিদ্যমান এপটো প্রতিস্থাপন কৰক, অথবা একেই কিষ্টষ্টোৰৰ সৈতে স্বাক্ষৰ কৰক। যদি Morphe Manager-এ ইয়াক পেচ কৰিছে, তেন্তে Settings $&#13;ightarrow$ Backup $&#13;ightarrow$ Signing key-ত কী টো এক্সপোর্ট কৰক, ইয়াত স্বাক্ষৰৰ ছেটিংছত ইয়াক বাছনি কৰক আৰু পুনৰ পেচ কৰক</string>
+    <string name="handoff_other_key_desc">Android-এ এটা ভিন্ন কীৰ দ্বাৰা স্বাক্ষৰিত এপ আপডেট কৰিব নোৱাৰে। বিদ্যমান এপটো প্ৰতিস্থাপন কৰক, অথবা একেই কিষ্টষ্টোৰৰ সৈতে স্বাক্ষৰ কৰক। যদি Morphe Manager-এ ইয়াক পেচ কৰিছে, তেন্তে Settings → Backup → Signing key-ত কীটো এক্সপোর্ট কৰক, ইয়াত স্বাক্ষৰৰ ছেটিংছত ইয়াক বাছনি কৰক আৰু পুনৰ পেচ কৰক</string>
     <string name="handoff_replace_and_install">প্ৰতিস্থাপন আৰু সংস্থাপন কৰক</string>
     <string name="handoff_wipe_title">প্ৰথমে %2$s পৰা %1$s আন-ইনষ্টল কৰক</string>
     <string name="handoff_wipe_desc">আন-ইনষ্টল কৰিলে সকলো app ডাটা স্থায়ীভাৱে মচি পেলাব। patched appটো নতুনকৈ আৰম্ভ হ'ব</string>
@@ -1487,7 +1523,7 @@
     <string name="handoff_install_anyway">যিকোনো পৰিস্থিতিতে সংস্থাপন কৰক</string>
     <string name="handoff_also">তদুপৰি</string>
     <string name="handoff_temp_cleaned">সাময়িক ফাইলসমূহ পৰিষ্কাৰ কৰা হৈছে</string>
-    <string name="handoff_temp_cleaned_auto_hint">patching-ৰ ঠিক পিছতে %1$s মুক্ত কৰা হৈছে</string>
+    <string name="handoff_temp_cleaned_auto_hint">পেচিঙৰ ঠিক পিছতে %1$s মুক্ত কৰা হৈছে</string>
     <string name="handoff_temp_cleaned_hint">%1$s মুক্ত কৰা হৈছে</string>
     <string name="handoff_temp_left">%1$s টা সাময়িক ফাইল বাকী আছে</string>
     <string name="handoff_temp_left_hint">অটো-ক্লিনআপ বন্ধ হৈছে। ফাইলসমূহ পৰিষ্কাৰ নকৰা পৰ্যন্ত থাকিব</string>

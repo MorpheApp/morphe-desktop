@@ -18,8 +18,7 @@
     </plurals>
     <plurals name="count_sources">
         <item quantity="one">%1$d fonte</item>
-        <item quantity="other">
-%1$d fontes</item>
+        <item quantity="other">%1$d fontes</item>
     </plurals>
     <plurals name="sources_import_added">
         <item quantity="one">%1$d fonte engadida</item>
@@ -144,7 +143,7 @@
     </plurals>
     <plurals name="handoff_lede_ready_update">
         <item quantity="one">Listo para instalar no seu dispositivo. %1$s en %2$s será actualizado no seu lugar e manterá os datos da aplicación</item>
-        <item quantity="other">Listo para instalar nos teus dispositivos. %1$s en %2$s actualizarseu no seu lugar e manterá os datos da aplicación</item>
+        <item quantity="other">Listo para instalar nos teus dispositivos. %1$s en %2$s será actualizado no seu lugar e manterá os datos da aplicación</item>
     </plurals>
     <plurals name="handoff_lede_installing">
         <item quantity="one">Instalando en %1$s. Mantén o dispositivo conectado</item>

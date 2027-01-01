@@ -54,7 +54,7 @@
     <string name="off">オフ</string>
     <string name="on">オン</string>
     <string name="browse">参照</string>
-    <string name="save">適用</string>
+    <string name="save">保存</string>
     <string name="select_folder">フォルダを選択</string>
     <string name="status_loading">読み込み中…</string>
     <string name="download">ダウンロード</string>
@@ -384,7 +384,7 @@
     <string name="patch_selection_continue_on_error_description">エラー時も続行</string>
     <string name="patch_selection_no_patches_found">パッチが見つかりません</string>
     <string name="patch_selection_no_source_patches_for_app">有効なソースにこのアプリ向けのパッチがありません</string>
-    <string name="patch_selection_no_search_matches">検索に一致するパッチがありません</string>
+    <string name="patch_selection_search_no_matches">「%1$s」に一致するパッチはありません</string>
     <string name="patch_selection_action_patch">パッチ (%1$d)</string>
     <string name="patch_selection_filter_selected">選択済み</string>
     <string name="patch_selection_configure_options_description">オプションを設定</string>
@@ -415,13 +415,13 @@
     <string name="patch_selection_arch_keep">保持</string>
     <string name="patch_selection_arch_strip">ストリップ</string>
     <string name="patch_selection_arch_not_in_apk">APK には含まれていません</string>
-    <string name="patch_selection_no_matches_in_bundle">このバンドルに一致するものはありません</string>
+    <string name="patch_selection_bundle_search_no_matches">このバンドル内に「%1$s」に一致するパッチはありません</string>
     <string name="patch_selection_error_patches_file_missing">パッチファイルが見つからず、ダウンロードもできませんでした: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">パッチ一覧の取得に失敗しました: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">同等の CLI コマンドをプレビュー</string>
     <string name="patch_selection_run_info_tooltip">この実行で使用された APK とパッチバンドル</string>
     <string name="patch_selection_run_info_description">実行情報</string>
-    <string name="patch_selection_badge_new">New</string>
+    <string name="patch_selection_badge_new">新規</string>
     <string name="patch_selection_option_required">このオプションは必須です</string>
     <string name="patch_selection_option_expected">期待される入力: %1$s</string>
     <string name="patch_selection_option_hint_list">カンマ区切りのリスト。各項目は %1$s</string>
@@ -711,6 +711,22 @@
     <string name="sources_page_summary">%2$d 中 %1$d 個が有効、%4$d 個のアプリにまたがる %3$d 個のパッチ</string>
     <string name="sources_page_priority_hint">ソースをドラッグして優先順位を設定します。2つのソースに同じパッチが含まれている場合は、数値が小さい方が優先されます。</string>
     <string name="sources_page_reloading">ソースを再読み込み中…</string>
+    <string name="sources_page_reorder_disabled_hint">手動ソートに切り替えてフィルターをクリアすると、ソースを優先順にドラッグできます</string>
+    <string name="sources_sort_manual">手動</string>
+    <string name="sources_sort_enabled_first">有効なものを優先</string>
+    <string name="sources_sort_last_updated">最終更新日</string>
+    <string name="sources_sort_name_asc">名前 (AからZ)</string>
+    <string name="sources_sort_name_desc">名前 (ZからA)</string>
+    <string name="sources_filter_all">すべて</string>
+    <string name="sources_filter_enabled">有効</string>
+    <string name="sources_filter_disabled">無効</string>
+    <string name="sources_filter_needs_attention">要確認</string>
+    <string name="sources_search_hint">ソースまたはアプリを検索</string>
+    <string name="sources_search_no_matches">「%1$s」に一致するソースはありません</string>
+    <string name="sources_filter_empty_enabled">有効なソースはありません</string>
+    <string name="sources_filter_empty_disabled">無効なソースはありません</string>
+    <string name="sources_filter_empty_issues">対応が必要なソースはありません</string>
+    <string name="sources_clear_filters">すべてのソースを表示</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">マネージャーからインポート</string>
     <string name="sources_import_step_export">Morphe Manager で [設定] → [バックアップ] → [Morphe 設定] を開き、[エクスポート] をタップします</string>
@@ -763,6 +779,7 @@
     <string name="source_card_priority">優先度 %1$d</string>
     <string name="source_card_enable_description">%1$s を有効にする</string>
     <string name="versions_search_hint">バージョンを検索</string>
+    <string name="versions_rail_search_no_matches">"%1$s"に一致するバージョンはありません</string>
     <string name="versions_in_use">使用中</string>
     <string name="versions_downloaded">ダウンロード済み</string>
     <string name="versions_following_stable">安定版を追従</string>
@@ -785,6 +802,7 @@
     <string name="versions_universal_scope">すべてのアプリ</string>
     <string name="versions_new_app">新しいアプリ</string>
     <string name="versions_search_apps_and_patches">アプリとパッチを検索</string>
+    <string name="versions_search_no_matches">"%1$s"に一致するアプリまたはパッチはありません</string>
     <string name="versions_patch_removed">削除</string>
     <string name="versions_patch_off">デフォルトでオフ</string>
     <string name="versions_patch_off_tip">手動で有効にしない限り、デフォルトで無効になります</string>
@@ -840,7 +858,7 @@
     <string name="patch_source_dialog_priority_down">下に移動</string>
     <string name="patch_source_dialog_move_to">#%1$d に移動し、%2$s の前に配置します</string>
     <string name="patch_source_dialog_move_after">#%1$d に移動し、%2$s の後に配置します</string>
-    <string name="patch_source_dialog_new_tag">新機能</string>
+    <string name="patch_source_dialog_new_tag">新規</string>
     <string name="patch_source_dialog_prerelease_warning">プレリリース版のビルドは不安定な場合があり、パッチ適用に支障をきたすことがあります</string>
     <string name="patch_source_dialog_no_mpp">.mpp ファイルが見つかりませんでした</string>
     <string name="patch_source_dialog_no_releases">まだリリースはありません</string>
@@ -906,8 +924,8 @@
     <string name="home_multi_source_hint_title">複数のパッチソースが有効になっています</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">オープンソースライセンス</string>
-    <string name="licenses_dialog_empty_failed">// ライセンスの読み込みに失敗しました</string>
-    <string name="licenses_dialog_empty_no_matches">// 一致なし</string>
+    <string name="licenses_dialog_empty_failed">ライセンスの読み込みに失敗しました</string>
+    <string name="licenses_search_no_matches">「%1$s」に一致するライブラリはありません</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d 件一致</string>
     <string name="licenses_search_placeholder">ライブラリ、SPDX ID、uniqueId を検索…</string>
     <string name="licenses_row_authors_label">作者</string>
@@ -916,7 +934,7 @@
     <string name="licenses_notice_button">通知</string>
     <string name="licenses_notice_title">Morphe からの通知</string>
     <string name="licenses_notice_subtitle">必須の帰属表示 &amp; 保証声明（GPLv3 §7）</string>
-    <string name="licenses_text_not_bundled">// 完全なライセンス文は同梱されていません</string>
+    <string name="licenses_text_not_bundled">ライセンスの全文は同梱されていません</string>
     <string name="licenses_text_open_canonical">正規のライセンス文を開く:</string>
     <string name="licenses_text_open_license_button">ライセンスを開く</string>
     <!-- Settings -->
@@ -957,7 +975,7 @@
     <string name="settings_language_display_title">表示言語</string>
     <string name="settings_language_display_desc">Crowdinのコミュニティによって翻訳されました</string>
     <string name="settings_reset_appearance">外観をリセット</string>
-    <string name="settings_search_no_results_for">「%1$s」に一致するものはありません</string>
+    <string name="settings_search_no_results_for">「%1$s」に一致する設定はありません</string>
     <string name="settings_lock_title">%1$s にパッチ適用中</string>
     <string name="settings_lock_title_unknown">パッチ処理</string>
     <string name="settings_lock_description">パッチ適用中は、パッチ出力に影響する設定がロックされます。外観設定は引き続き利用可能です</string>
@@ -1096,7 +1114,7 @@
     <string name="settings_section_language">言語</string>
     <string name="settings_language_dialog_title">アプリの言語</string>
     <string name="settings_language_translate_title">Morphe の翻訳に協力する</string>
-    <string name="settings_language_search_no_results">検索結果は見つかりませんでした</string>
+    <string name="settings_language_search_no_matches">「%1$s」に一致する言語はありません</string>
     <string name="settings_appearance_translation_language">コンテンツの翻訳先言語</string>
     <string name="settings_appearance_translation_language_automatic_description">アプリの言語、またはアプリが英語に設定されている場合はシステム言語を使用します</string>
     <string name="settings_section_theme">テーマ</string>
@@ -1360,7 +1378,7 @@
     <string name="changelog_section_app_support">アプリのサポート</string>
     <string name="changelog_section_fixes">修正</string>
     <string name="changelog_section_improvements">改善</string>
-    <string name="changelog_section_new">新機能</string>
+    <string name="changelog_section_new">新規</string>
     <string name="changelog_section_other">変更</string>
     <string name="changelog_section_performance">最適化</string>
     <string name="changelog_show_all">すべて表示（%1$d）</string>

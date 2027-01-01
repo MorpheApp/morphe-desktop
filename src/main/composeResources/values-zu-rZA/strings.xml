@@ -130,7 +130,7 @@
     <string name="adb_error_generic">Ukufakwa kuhlulekile: %1$s</string>
     <string name="adb_error_not_found">I-ADB ayitholakali. Sicela ufake i-Android SDK Platform Tools</string>
     <string name="adb_error_unauthorized">Idivayisi ixhumekile kodwa ayigcizelelwe. Sicela uvume isicelo se-USB debugging kudivayisi yakho</string>
-    <string name="adb_error_no_devices">Azikho izikhomba ezixhunywe. Sicela uxhoxe isikhomba sakho se-Android usebenzisa i-USB noma i-Wi-Fi debugging ivunyelwe</string>
+    <string name="adb_error_no_devices">Azikho amadivayisi axhunyiwe. Sicela uxhume idivayisi yakho ye-Android usebenzisa i-USB noma i-Wi-Fi debugging ivuliwe</string>
     <string name="adb_error_device_not_found">Idivayisi %1$s ayitholakali</string>
     <string name="adb_error_multiple_devices">Kuxhumeke izivayizi eziningi. Sicela ukhethe eyodwa</string>
     <string name="adb_error_apk_not_found">Ifayela le-APK alitholakali: %1$s</string>
@@ -202,9 +202,9 @@
     <string name="home_dialog_unhide_all_title">Vula zonke izinhlelo?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Phatha imithombo</string>
-    <string name="home_header_multi_source_hint">Izinhlelo ezivela kuzo zonke izithombo ezivuliwe zihlanganiswe. Phatha ngenkinobho yemitombo engenhla</string>
+    <string name="home_header_multi_source_hint">Ama-patch avela kuyo yonke imithombo evuliwe ahlanganisiwe. Phatha ngenkinobho yemithombo engenhla</string>
     <!-- Home Screen - SupportedAppListRow -->
-    <string name="home_app_row_latest_experimental">Okunye Okusha Okuzama</string>
+    <string name="home_app_row_latest_experimental">Okusha Okuzama</string>
     <string name="home_app_row_any">Noma yiphi</string>
     <string name="home_app_row_not_on_device">Akukho kuleli device</string>
     <string name="home_app_row_on_device">Ku-device</string>
@@ -220,13 +220,13 @@
     <string name="home_list_no_supported_apps">Azikho izinhlelo ezisekelayo</string>
     <string name="home_list_no_apps_match">Azikho izinhlelo ezihambisana ne "%1$s"</string>
     <string name="home_sort_recommended">Kunconywa</string>
-    <string name="home_sort_recommended_desc">Izinhlelo ezilungisiwe kuqala, bese kufunda ezifakiwe, bese kufunda ngokwegama</string>
+    <string name="home_sort_recommended_desc">Izinhlelo ezilungisiwe kuqala, bese ezifakiwe, bese ngokwegama</string>
     <string name="home_sort_name_asc">Igama (u-A kuya ku-Z)</string>
     <string name="home_sort_name_asc_desc">Ngokwe-alfabhethi</string>
     <string name="home_sort_name_desc">Igama (u-Z kuya ku-A)</string>
     <string name="home_sort_name_desc_desc">Ngokuphambene ne-alfabhethi</string>
     <string name="home_sort_updates_first">Izibuyekezo zokulungisa kuqala</string>
-    <string name="home_sort_updates_first_desc">Izinhlelo ezinesibuyekezo sokulungisa kuqala, bese kufunda okunconywayo</string>
+    <string name="home_sort_updates_first_desc">Izinhlelo ezinesibuyekezo sokulungisa kuqala, bese okunconywayo</string>
     <string name="home_sort_recently_patched">Ezilungiswe muva</string>
     <string name="home_sort_recently_patched_desc">Okulungisiwe okugcina kuqala</string>
     <!-- Home Screen - YourAppsPane -->
@@ -270,9 +270,9 @@
     <string name="home_greeting_morning_2">Sawubona! Izinhlelo zezinhlelo azizilungisi zodwa</string>
     <string name="home_greeting_afternoon_1">Ukukhathala ntambama? Phatshisa okuthile</string>
     <string name="home_greeting_afternoon_2">Ukulungisa izinhlelo emva kwesidlo sasemini kunomuzwa ohlukile</string>
-    <string name="home_greeting_afternoon_3">Ishifthi yasekuseni: uhlobo lokulungisa</string>
+    <string name="home_greeting_afternoon_3">Ishifthi yasemini: uhlobo lokulungisa</string>
     <string name="home_greeting_evening_1">Sawubona kusihlwa! Ukulungisa izinhlelo kusihlwa kunomuzwa ohlukile</string>
-    <string name="home_greeting_evening_2">Uyaphuza? Lungisa uhlelo kuqala</string>
+    <string name="home_greeting_evening_2">Uyaphumula? Lungisa uhlelo kuqala</string>
     <string name="home_greeting_evening_3">Uyaphuma emsebenzini? Lungisa okuthile kuqala</string>
     <string name="home_greeting_late_night_1">Usaphapheme? Kukhona nezinhlelo ezidinga ukulungiswa</string>
     <string name="home_greeting_late_night_2">Iseshini yokulungisa phakathi kobusuku? Inhlonipho</string>
@@ -282,6 +282,18 @@
     <string name="home_greeting_super_late_3">Ngalesi sikhathi, hlala uphapheme uphatshise</string>
     <string name="home_greeting_super_late_4">Wena namaseva, niphapheme nonke</string>
     <string name="home_greeting_super_late_5">Uphapheme ebusuku futhi uyasebenza</string>
+    <string name="home_greeting_halloween_1">Trick noma patch?</string>
+    <string name="home_greeting_halloween_2">Azikho izipoki kulezi ze-APK, sesihlolile</string>
+    <string name="home_greeting_halloween_3">Isizini yokwesaba, ama-patch amasha</string>
+    <string name="home_greeting_halloween_4">Kukhona okubi okuza lapha, ama-patch</string>
+    <string name="home_greeting_winter_1">Amaholide amnandi, ama-patch amasha</string>
+    <string name="home_greeting_winter_2">Makune iqhwa, makube nama-patch</string>
+    <string name="home_greeting_winter_3">Unyaka omusha, ama-patch amasha</string>
+    <string name="home_greeting_winter_4">Ukulungisa phakathi kweqhwa</string>
+    <string name="home_greeting_new_year_1">Unyaka Omusha Ojabulisayo!</string>
+    <string name="home_greeting_new_year_2">Sibalela ama-patch amasha</string>
+    <string name="home_greeting_new_year_3">Unyaka omusha, izinhlelo ezifanayo ezingenazo izikhangiso</string>
+    <string name="home_greeting_new_year_4">Khipha izinhlobo ezindala, faka ezintsha</string>
     <string name="home_action_reinstall_to_device">Faka kabusha (ADB)</string>
     <string name="home_drag_overlay_title">Faka i-APK(s) noma kuphi ukuze uphatshise</string>
     <string name="home_drag_overlay_subtitle">Faka ifayela elilodwa (1) ukuze ulilungise &amp; ulihlole · Faka amafayela amabili (2+) noma ngaphezulu ukuze uvule i-Batch Patcher</string>
@@ -345,14 +357,14 @@
     <string name="home_date_minutes_ago">kungaki %1$dm emuva</string>
     <string name="home_date_hours_ago">amahora %1$dh adlule</string>
     <string name="home_date_days_ago">%1$d izinsuku ezedlule</string>
-    <string name="home_your_apps_empty_title">Ayikho imisebenzi eyilungisiwe okwamanje</string>
+    <string name="home_your_apps_empty_title">Azikho izinhlelo ezilungisiwe okwamanje</string>
     <string name="home_your_apps_empty_subtitle">Lungisa uhlelo futhi luzovela lapha</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Iphutha</string>
     <string name="patches_title_select_bundle_version">Khetha inguqulo ye-bundle</string>
     <string name="patches_refresh_description">Vuselela</string>
-    <string name="patches_fetching_releases">Kutholwa izikhala</string>
-    <string name="patches_no_releases_found">Azikho izikhala ezitholakele</string>
+    <string name="patches_fetching_releases">Kulandwa ukukhishwa</string>
+    <string name="patches_no_releases_found">Azikho ukukhishwa okutholakele</string>
     <string name="patches_export_options_title">Thumela options.json</string>
     <string name="patches_latest_badge">Okusha</string>
     <string name="patches_local_patch_file">Ifayela le-patch lendawo</string>
@@ -367,11 +379,12 @@
     <string name="patch_selection_cmd_preview">Ukubuka imiyalelo</string>
     <string name="patch_selection_root_mode_description">Imode yokufaka iRoot</string>
     <string name="patch_selection_lock_unavailable">Alitholakala ku-root mount</string>
+    <string name="patch_selection_lock_required">Kudingeka</string>
     <string name="patch_selection_continue_on_error_tooltip">Qhubeka nokulungisa ngisho noma i-patch ihluleka</string>
     <string name="patch_selection_continue_on_error_description">Qhubeka lapho kukhona iphutha</string>
     <string name="patch_selection_no_patches_found">Azitholakali izi-patch</string>
-    <string name="patch_selection_no_source_patches_for_app">Akunye kwezinguquko zakho ezivuliwe ezinama-patch aleli app</string>
-    <string name="patch_selection_no_search_matches">Azikho izi-patch ezihambisana nokusesha kwakho</string>
+    <string name="patch_selection_no_source_patches_for_app">Akunye komthombo wakho ovuliwe onama-patch alolu hlelo</string>
+    <string name="patch_selection_search_no_matches">Azikho iziqiniseko ezihambisana ne"%1$s"</string>
     <string name="patch_selection_action_patch">Lungisa (%1$d)</string>
     <string name="patch_selection_filter_selected">Kukhethiwe</string>
     <string name="patch_selection_configure_options_description">Lungisa izinketho</string>
@@ -380,7 +393,7 @@
     <string name="patch_selection_icon_select_folder_title">Khetha ifolda yesithombe</string>
     <string name="patch_selection_icon_ready">Isithombe esingokwezifiso silungile</string>
     <string name="patch_selection_icon_none">Alikho isethi ye-icon eyenziwe</string>
-    <string name="patch_selection_icon_dialog_delete_title">Sisuze i-icon eyenziwe?</string>
+    <string name="patch_selection_icon_dialog_delete_title">Susa isithonjana esenziwe?</string>
     <string name="patch_selection_icon_dialog_delete_message">Lokhu kususa i-icon kanye ne-project eyonziwe namafayela akhiqizwe. Lokhu akukwazi ukubuyiswa</string>
     <string name="patch_selection_custom_icon_hint">Awudingeki ukwakha le folder wena uqobo! Chofoza i-icon ye-Design/Edit ukuze uyidale ku-Icon Studio noma uyifake ku-Manager</string>
     <string name="patch_selection_option_enabled">Ivunyelwe</string>
@@ -402,8 +415,8 @@
     <string name="patch_selection_arch_keep">gcina</string>
     <string name="patch_selection_arch_strip">susa</string>
     <string name="patch_selection_arch_not_in_apk">akukho e-apk</string>
-    <string name="patch_selection_no_matches_in_bundle">Akukho okufanayo kule bundle</string>
-    <string name="patch_selection_error_patches_file_missing">Ifayela lemaphathi alikho futhi alikwaziseka ukulandwa: %1$s</string>
+    <string name="patch_selection_bundle_search_no_matches">Azikho iziqiniseko kule bundle ezihambisana ne"%1$s"</string>
+    <string name="patch_selection_error_patches_file_missing">Ifayela le-patch alikho futhi alikwazanga ukulandwa: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Kuhleleke ukulista ama-patches: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Buka isibonelo somyalo we-CLI ofanayo</string>
     <string name="patch_selection_run_info_tooltip">I-APK kanye ne-patch bundle ezisetshenziswe kulolu hambo</string>
@@ -461,7 +474,7 @@
     <string name="patching_banner_no">Cha</string>
     <string name="patching_banner_desktop">Ideskithophu</string>
     <string name="patching_banner_patcher">I-Patcher</string>
-    <string name="patching_banner_runtime">Isikhathi sokuqala</string>
+    <string name="patching_banner_runtime">Isikhathi sokusebenza</string>
     <string name="patching_banner_native_libs">I-libs ye-native</string>
     <string name="patching_banner_os">Uhlelo lwe-OS</string>
     <string name="patching_banner_arch">I-Arch</string>
@@ -500,7 +513,7 @@
     <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
     <string name="patcher_message_18">Sishintsha isimo se-app kusukela ekungaphatshweni ukuya ekuphatshweni… 📦⚛️</string>
     <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
-    <string name="patcher_message_19">I-app yakho inomusha, futhi ukwelashwa kwayo kuphela ukwengeza amapatshi… 🩺🔔</string>
+    <string name="patcher_message_19">I-app yakho inomkhuhlane, futhi ukwelashwa kwayo kuphela ukwengeza ama-patch… 🩺🔔</string>
     <string name="patcher_message_20">Kususwa izinto ezingenasizakala. Sicela ulindele… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Patch elinye</string>
@@ -518,30 +531,30 @@
     <string name="patcher_cancelled_card_desc_simple">I-APK yakho yokuqala ayithintwanga. Qala kabusha ku-Home ukuze u-patch futhi</string>
     <string name="patcher_field_app">I-App</string>
     <string name="patcher_field_package">I-Package</string>
-    <string name="patcher_field_failed_patch">I-patch yehlukile</string>
+    <string name="patcher_field_failed_patch">I-patch ehlulekile</string>
     <string name="patcher_field_source">Umthombo</string>
     <string name="result_adb_root_not_detected">Ukufikeleleka kwe-root akuzange kutholakale ku-%1$s. Qinisekisa ukuthi i-Magisk/KernelSU/APatch ifakwe futhi imvume ye-su inikeziwe</string>
     <string name="result_adb_stock_app_not_installed">I-app ye-stock %1$s ayifakwe ku-%2$s. Faka i-app esemthethweni kuqala ngaphambi koku-mount</string>
     <string name="result_adb_mount_version_mismatch">I-app ye-Stock ku-%3$s ngu-v%1$s, kodwa i-APK ephathwe ngu-v%2$s. I-Root mount idinga izinguqulo ezifanayo</string>
-    <string name="result_adb_mount_abi_mismatch">Idivayis %3$s ngu-%1$s, kodwa i-APK ineqoqo le- [%2$s] kuphela. Ama-Native libraries ngeke akwazi ukulodwa</string>
+    <string name="result_adb_mount_abi_mismatch">Idivayisi %3$s ingu-%1$s, kodwa i-APK iqukethe [%2$s] kuphela. Ama-native libraries ngeke akwazi ukulayishwa</string>
     <string name="result_adb_not_found_hint">ADB ayitholakali. Faka i-Android SDK Platform Tools ukuze uvumele ukufaka ngqo</string>
     <!-- Batch Patching -->
     <string name="batch_patch_title">I-Batch patching</string>
-    <string name="batch_patch_preparing">Kulungiswa umsindo we-batch…</string>
+    <string name="batch_patch_preparing">Kulungiswa uhlu lwe-batch…</string>
     <string name="batch_patch_inspecting_apks">Kuhlolwa ama-APK (%1$d kwama-%2$d)…</string>
     <string name="batch_patch_preparing_next">Kulungiswa i-app elandelayo…</string>
     <string name="batch_patch_subtitle_running">Ku-patchwa %1$d kwama-%2$d · %3$s</string>
     <string name="batch_patch_subtitle_finished">%1$d kulungisiwe · %2$d kuhlulekile · %3$d kushiyiwe</string>
     <string name="batch_patch_subtitle_stopped">Kumiswe · %1$d kulungisiwe · %2$d kuhlulekile</string>
     <string name="batch_patch_policy_install_title">Faka lapho kuphelile</string>
-    <string name="batch_patch_policy_install_desc">Faka izinhlelo zezinhlelo ezilungisiwe ngokuzenzakalelayo kudivayisi ye-ADB ekhethiwe lapho ukulungisa kuphela</string>
+    <string name="batch_patch_policy_install_desc">Faka izinhlelo ezilungisiwe ngokuzenzakalelayo kudivayisi ye-ADB ekhethiwe lapho ukulungisa sekuphelile</string>
     <string name="batch_patch_policy_mount_title">Mount lapho kuphelile</string>
-    <string name="batch_patch_policy_mount_desc">Root-mount izinhlelo zezinhlelo ezilungisiwe ngokuzenzakalelayo kudivayisi ye-ADB ekhethiwe lapho ukulungisa kuphela</string>
+    <string name="batch_patch_policy_mount_desc">Root-mount izinhlelo ezilungisiwe ngokuzenzakalelayo kudivayisi ye-ADB ekhethiwe lapho ukulungisa sekuphelile</string>
     <string name="batch_patch_policy_mixed_title">Faka &amp; mount lapho kuphelile</string>
-    <string name="batch_patch_policy_mixed_desc">Faka noma root-mount izinhlelo zezinhlelo ezilungisiwe ngokuzenzakalelayo kudivayisi ye-ADB ekhethiwe lapho ukulungisa kuphela</string>
+    <string name="batch_patch_policy_mixed_desc">Faka noma root-mount izinhlelo ezilungisiwe ngokuzenzakalelayo kudivayisi ye-ADB ekhethiwe lapho ukulungisa sekuphelile</string>
     <string name="batch_patch_policy_target_device">Idivayisi eqondiswe kuyo: %1$s</string>
     <string name="batch_patch_multi_source_warning_title">Imithombo yemilapha eminingi ihlanganiswe</string>
-    <string name="batch_patch_multi_source_warning">Izinhlelo ezilindelwe ezithile zihlanganisa imilapha evela emithombeni eminingi evuliwe. Hlola ukukhethwa kohlelo lwakho uma kuvela ukungahambisani okungalinelwe</string>
+    <string name="batch_patch_multi_source_warning">Ezinye izinhlelo ezisemgqeni zihlanganisa ama-patch evela emithombeni eminingi evuliwe. Hlola ukukhethwa kohlelo lwakho uma kuvela ukungahambisani okungalindelekile</string>
     <string name="batch_patch_summary_saved_hint">Ama-APK alaphiwe agcinwe kufolda lwakho lokuphuma futhi alungele ukufakwa</string>
     <string name="batch_patch_action_start">Qala i-batch (%1$d)</string>
     <string name="batch_patch_action_add_apks">Faka ama-APK</string>
@@ -562,8 +575,8 @@
     <string name="batch_patch_action_view_error">Buka iphutha</string>
     <string name="batch_patch_action_save_selection">Gcina ukukhetha (%1$d)</string>
     <string name="batch_patch_state_needs_apk">Kudingeka i-APK</string>
-    <string name="batch_patch_state_no_patches">Azikho izipathi</string>
-    <string name="batch_patch_state_no_selection">Azikho izipathi ezikhethiwe</string>
+    <string name="batch_patch_state_no_patches">Azikho ama-patch</string>
+    <string name="batch_patch_state_no_selection">Azikho ama-patch akhethiwe</string>
     <string name="batch_patch_state_excluded">Kukhishwe</string>
     <string name="batch_patch_state_running">Kupathiwa…</string>
     <string name="batch_patch_state_cancelled">Kukhanselwe</string>
@@ -575,7 +588,7 @@
     <string name="batch_patch_detail_wrong_package">I-APK enamelele %1$s esikhundleni sika %2$s</string>
     <string name="batch_patch_detail_needs_apk">Akukho APK yendawo etholakele. Namathisa noma download-a i-APK esekelwayo</string>
     <string name="batch_patch_detail_version_mismatch">Inguqulo %1$s ayisekelwa ngokusemthethweni ama-patch avuliwe</string>
-    <string name="batch_patch_detail_no_patches">Akukho thina-patch evuliwe esekela lolu hlelo.</string>
+    <string name="batch_patch_detail_no_patches">Awukho umthombo ovuliwe osekela lolu hlelo.</string>
     <string name="batch_patch_detail_no_selection">Akukho ma-patch akhethiwe alolu hlelo.</string>
     <string name="batch_patch_detail_failed_patch">Kuhlulekile ku-patch: %1$s</string>
     <string name="batch_patch_dialog_stop_title">Yimise i-batch patching?</string>
@@ -588,7 +601,7 @@
     <string name="batch_patch_dialog_clear_title">Sula uhlu lwe-batch?</string>
     <string name="batch_patch_dialog_clear_message">Susa zonke izinhlelo ohlu lwe-batch lamanje?</string>
     <string name="batch_patch_dialog_source_title">Khetha imithombo ye-patch · %1$s</string>
-    <string name="batch_patch_drop_hint">Yisa ama-APK lapha ukuze uwafanise noma uwengeze ohlu lwe-batch</string>
+    <string name="batch_patch_drop_hint">Yisa ama-APK lapha ukuze uwanamathisele noma uwengeze ohlu lwe-batch</string>
     <string name="batch_patch_already_running">I-batch patching isebenza njengamanje. Vula isikrini se-batch ukuze ubone inqubekela phambili</string>
     <string name="batch_home_banner_running_title">Ukulungiswa kwama-batch kuyaqhubeka</string>
     <string name="batch_home_banner_finished_title">Ukulungiswa kwama-batch kuqedile</string>
@@ -654,7 +667,7 @@
     <string name="icon_studio_no_foreground_hint">Ayikho i-foreground okwamanje - faka i-layer (Isithombe / Umbhalo / Isimo). Ama-icon anesimo &amp; ezaziso avela ku-foreground, ngakho i-icon enomugqara kuphela ayibonisi lutho lapho (sibuyela ku-icon yonke)</string>
     <string name="icon_studio_replace_icon_button">Lungisa i-icon</string>
     <string name="icon_studio_text_label">Umbhalo</string>
-    <string name="icon_studio_toggle_bold">Uqobo</string>
+    <string name="icon_studio_toggle_bold">I-Bold</string>
     <string name="icon_studio_toggle_italic">I-italic</string>
     <string name="icon_studio_toggle_underline">Ugcizelelo</string>
     <string name="icon_studio_toggle_strike">Sika</string>
@@ -694,9 +707,25 @@
     <string name="source_sheet_add_pattern_description">Yengeza i-pattern</string>
     <string name="source_sheet_remove_pattern_description">Susa i-pattern</string>
     <string name="sources_management_signing_key_changed_hint">Ikey yokusayina ishintshile. Chofoza ukuze uyihlole</string>
-    <string name="sources_page_summary">%1$d kwe-%2$d kuvunyelwe, amaphetshi %3$d kuzinhlelo %4$d</string>
-    <string name="sources_page_priority_hint">Hambisa imithombo ukuze ubeke ukubaluleka. Izinombolo ezincane zinikezwa ukubaluleka kakhulu lapho imithombo emibili ihlanganisa iphetshi elifanayo</string>
+    <string name="sources_page_summary">%1$d kwe-%2$d kuvuliwe, ama-patch %3$d kuzinhlelo %4$d</string>
+    <string name="sources_page_priority_hint">Hambisa imithombo ukuze ubeke ukubaluleka. Izinombolo ezincane zinikezwa ukubaluleka okukhulu lapho imithombo emibili ihlanganisa i-patch efanayo</string>
     <string name="sources_page_reloading">Kulayishwa kabusha imithombo…</string>
+    <string name="sources_page_reorder_disabled_hint">Shintshela ku-Manual sort bese usula ama-filters ukuze uhwebe imithombo ngokulandelana kokubaluleka</string>
+    <string name="sources_sort_manual">Ngokuzenzela</string>
+    <string name="sources_sort_enabled_first">Vula kuqala</string>
+    <string name="sources_sort_last_updated">Ivuselelwe okugcina</string>
+    <string name="sources_sort_name_asc">Igama (A ku Z)</string>
+    <string name="sources_sort_name_desc">Igama (Z ku A)</string>
+    <string name="sources_filter_all">Zonke</string>
+    <string name="sources_filter_enabled">Ivuliwe</string>
+    <string name="sources_filter_disabled">Kukhubaziwe</string>
+    <string name="sources_filter_needs_attention">Kudingeka ukunakekelwa</string>
+    <string name="sources_search_hint">Funa imithombo noma izinhlelo</string>
+    <string name="sources_search_no_matches">Azikho imithombo ehambisana ne"%1$s"</string>
+    <string name="sources_filter_empty_enabled">Azikho imithombo evuliwe</string>
+    <string name="sources_filter_empty_disabled">Azikho imithombo evalwele</string>
+    <string name="sources_filter_empty_issues">Akukho mthombo odingaka ukunakekelwa</string>
+    <string name="sources_clear_filters">Khombisa zonke izimithombo</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Ngenisa kusuka ku-Manager</string>
     <string name="sources_import_step_export">Ku-Morphe Manager, vula i-Settings → Backup → Morphe settings bese uchofoza u-Export</string>
@@ -718,8 +747,8 @@
     <string name="source_card_pinned">Yinishelwe</string>
     <string name="source_card_cached">Igcachiwe</string>
     <string name="source_card_cached_tip">Kukwazekile ukufinyelela kulo mthombo. Kusetshenziswa ikhophi elandulwe</string>
-    <string name="source_card_patches">Amaphetshi</string>
-    <string name="source_card_browse_patches_tip">Bheka zonke iziqiniseko</string>
+    <string name="source_card_patches">Ama-patch</string>
+    <string name="source_card_browse_patches_tip">Bheka zonke izi-patch</string>
     <string name="source_card_browse_versions_tip">Bheka zonke izinguqulo</string>
     <string name="source_card_browse_apps_tip">Bheka zonke izinhlelo</string>
     <string name="source_card_size">Usayizi</string>
@@ -729,12 +758,12 @@
     <string name="source_card_updates_manual">Lungisa ifayela ngokwakho ukuze uvuselele</string>
     <string name="source_card_loads_newest">Isebenzisa i-.mpp entsha kule folder</string>
     <string name="source_card_loads_pr">Izi-auto-update kusuka ekwakheni kwamanje kwe-PR</string>
-    <string name="source_card_loads_json">Ivivinywa kusuka ku-JSON manifest</string>
+    <string name="source_card_loads_json">Ivuselelwa kusuka ku-JSON manifest</string>
     <string name="source_card_loads_channel">Izi-auto-update kusuka ohlelweni olukhethiwe</string>
     <string name="source_card_disabled">Lo mthombo uxishwe. Uvule ukuze ulayishe ama-patches</string>
     <string name="source_card_disabled_tag">Kukhubaziwe</string>
     <string name="source_card_blocked_tag">Ivalwe</string>
-    <string name="source_card_last_enabled">Okukodwa komthombo kumele kuhleleke ukuba kuvulekile</string>
+    <string name="source_card_last_enabled">Okungenani umthombo owodwa kumele uhlale uvuliwe</string>
     <string name="source_card_retry">Zama futhi</string>
     <string name="source_card_review_key">Buyekeza ukhiye wesayina</string>
     <string name="source_card_open_pull_request">Vula isicelo sokudonsa</string>
@@ -749,14 +778,15 @@
     <string name="source_card_priority">Okubalulekile %1$d</string>
     <string name="source_card_enable_description">Vula u-%1$s</string>
     <string name="versions_search_hint">Funa izinguqika</string>
+    <string name="versions_rail_search_no_matches">Azikho izinguqulo ezihambisana ne"%1$s"</string>
     <string name="versions_in_use">Kusetshenziswa</string>
     <string name="versions_downloaded">Kulandwe</string>
     <string name="versions_following_stable">Landela isiqika esizinzile</string>
     <string name="versions_following_prerelease">Landela isiqika sokuqala</string>
     <string name="versions_you_are_on">Kusetshenziswa njengamanje</string>
-    <string name="versions_go_to_in_use">Ya kuvsishoni esisetshenziswayo</string>
+    <string name="versions_go_to_in_use">Ya kunguqulo esisetshenziswayo</string>
     <string name="versions_auto_update">Ukuzivuselela</string>
-    <string name="versions_auto_update_tip_stable">Kuzivuselela ngokuzenzakalelayo ezikhalazweni ezizinzile ezintsha</string>
+    <string name="versions_auto_update_tip_stable">Kuzivuselela ngokuzenzakalelayo ezikhishweni ezizinzile ezintsha</string>
     <string name="versions_auto_update_tip_prerelease">Kuzivuselela ngokuzenzakalelayo ezakhiweni zama-pre-release amasha</string>
     <string name="versions_pin_tip">Kuhlala kule nguqulo kuze kube yilapho ishintshwa</string>
     <string name="versions_use">Sebenzisa u %1$s</string>
@@ -771,6 +801,7 @@
     <string name="versions_universal_scope">Noma iyiphi i-app</string>
     <string name="versions_new_app">I-app entsha</string>
     <string name="versions_search_apps_and_patches">Funa ama-app nama-patch</string>
+    <string name="versions_search_no_matches">Azikho izinhlelo noma ama-patches ahambisana ne"%1$s"</string>
     <string name="versions_patch_removed">Kususwe</string>
     <string name="versions_patch_off">Cimile ngokuzenzakalela</string>
     <string name="versions_patch_off_tip">Kukhishwa ngokuzenzakalela ngaphandle kokuthi kuvulwe ngesandla</string>
@@ -850,7 +881,7 @@
     <string name="device_indicator_adb_not_found_title">iADB ayitholakali</string>
     <string name="device_indicator_adb_not_found_subtitle">Faka i-Android SDK Platform Tools</string>
     <string name="device_indicator_no_devices_title">Azikho amadivayisi atholakele</string>
-    <string name="device_indicator_no_devices_subtitle">Xhuma isikhomba i-USB noma i-Wi-Fi debugging ivunyelwe</string>
+    <string name="device_indicator_no_devices_subtitle">Xhuma idivayisi usebenzisa i-USB noma i-Wi-Fi debugging ivuliwe</string>
     <string name="device_indicator_enable_debugging_title">Vula i-USB debugging</string>
     <string name="device_indicator_enable_debugging_subtitle">Izilungiselelo → Izinketho Zika-Developer → i-USB Debugging</string>
     <string name="device_indicator_status_connected">Kuxhumekile</string>
@@ -892,8 +923,8 @@
     <string name="home_multi_source_hint_title">Imithombo yama-patch eminingi isebenza</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Ama-license we-Open Source</string>
-    <string name="licenses_dialog_empty_failed">// kuhlulekile ukuloda ama-license</string>
-    <string name="licenses_dialog_empty_no_matches">// akukho okufanayo</string>
+    <string name="licenses_dialog_empty_failed">Kuhlulekile ukulanda amalayisense</string>
+    <string name="licenses_search_no_matches">Azikho izilayibrari ezihambisana ne"%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d kuhambisana</string>
     <string name="licenses_search_placeholder">Funa ama-library, i-SPDX id, i-uniqueId…</string>
     <string name="licenses_row_authors_label">Ababhali</string>
@@ -902,7 +933,7 @@
     <string name="licenses_notice_button">Isaziso</string>
     <string name="licenses_notice_title">Isaziso se-Morphe</string>
     <string name="licenses_notice_subtitle">Isitatimende sokunikeza ukubona &amp; i-warranty edingekayo (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// umbhalo wegilayensi ophelele awufakwanga</string>
+    <string name="licenses_text_not_bundled">Umbhalo ogcwele welayisense awubandakanyiswe</string>
     <string name="licenses_text_open_canonical">Vula umbhalo wegilayensi osemiyeni:</string>
     <string name="licenses_text_open_license_button">Vula igilayensi</string>
     <!-- Settings -->
@@ -928,7 +959,7 @@
     <string name="settings_section_notifications">Izaziso</string>
     <string name="settings_section_network">Inethiwekhi</string>
     <string name="settings_theme_subtitle">Kusebenza khona manje</string>
-    <string name="settings_accent_subtitle_default">%1$s · okuyisizathu</string>
+    <string name="settings_accent_subtitle_default">%1$s · okuzenzakalelayo</string>
     <string name="settings_accent_subtitle_custom">%1$s · okukhethiwe</string>
     <string name="settings_effects_subtitle">Cisha lokhu kumashini asebenza kancane</string>
     <string name="settings_motion_subtitle">Lawula ama-animation esikrinini semiphumela</string>
@@ -943,7 +974,7 @@
     <string name="settings_language_display_title">Ulimi lokubonisa</string>
     <string name="settings_language_display_desc">Ihlelwe ngumphakathi ku-Crowdin</string>
     <string name="settings_reset_appearance">Buyisela ukubonakala</string>
-    <string name="settings_search_no_results_for">Akukho okuhambisana no"%1$s"</string>
+    <string name="settings_search_no_results_for">Azikho izilungiselelo ezihambisana ne"%1$s"</string>
     <string name="settings_lock_title">Kupatchwa kwe-%1$s</string>
     <string name="settings_lock_title_unknown">Kupatchwa</string>
     <string name="settings_lock_description">Izilungiselelo ezinomthelela ekukhipheni kwe-patch zishiyeleke ngenkathi kupatchwa. Izilungiselelo zokubukeka zisatholakala</string>
@@ -975,7 +1006,7 @@
     <string name="settings_file_name_token_app">Igama lohlelo</string>
     <string name="settings_file_name_token_version">Inguqulo yohlelo</string>
     <string name="settings_file_name_token_patches">Inguqulo yama-patch</string>
-    <string name="settings_file_name_token_package">Igama লে-package</string>
+    <string name="settings_file_name_token_package">Igama le-package</string>
     <string name="settings_file_name_token_arch">Izakhiwo ezigcinwe</string>
     <string name="settings_file_name_token_version_code">Ikhodi yenguqulo</string>
     <string name="settings_file_name_token_date">Usuku lwe-patch</string>
@@ -983,7 +1014,7 @@
     <string name="settings_after_install_subtitle">Kudingeka idivayisi exhunywe</string>
     <string name="settings_signing_subtitle">I-Keystore esetshenziswe ukusayina ama-APK epatchiwe</string>
     <string name="settings_signing_keystore_title">I-Keystore</string>
-    <string name="settings_signing_same_key_note">I-Android ithupha i-app esayinawe ngekhiye efanayo kuphela. Uma i-app efakwe isebenzisa ikhiye elihlukile, khetha i-keystore lapha. I-Morphe Manager ikhipha ikhiye layo ku-Settings $\rightarrow$ Backup $\rightarrow$ Signing key</string>
+    <string name="settings_signing_same_key_note">I-Android ivuselela i-app esayiniwe ngekhiye elifanayo kuphela. Uma i-app efakiwe isebenzisa ikhiye elihlukile, khetha i-keystore lapha. I-Morphe Manager ikhipha ikhiye layo ku-Settings → Backup → Signing key</string>
     <string name="settings_strip_libs_subtitle">Izakhiwo ezikhethiwe kuphela ezigcinwe ku-APK epatchiwe</string>
     <string name="settings_developer_subtitle">Kuba abathuthukisi be-patch</string>
     <string name="settings_about_up_to_date">Sekuvuselelwe</string>
@@ -1063,7 +1094,7 @@
     <string name="settings_problem_keystore">Kukwazekile ukuvula i-keystore ngelamelo eligcinwe. Ukusayina kuzohluleka esigabeni sokusayina</string>
     <string name="settings_problem_github_token">I-GitHub yenqabe le thokeni. Imithombo ye-Pull request ayikwazi ukulandwa kuze kube yilapho isevuselelwe</string>
     <string name="settings_problem_adb">I-ADB ayitholakali. Ukufaka kudivayisi akutholakali</string>
-    <string name="notification_patched_title">%1$s isayiniwe</string>
+    <string name="notification_patched_title">%1$s ilungisiwe</string>
     <string name="notification_patched_body">Vula iMorphe ukuze ufake</string>
     <string name="notification_patch_failed_title">Ukusayina kwe-%1$s kuhleleke</string>
     <string name="notification_open_morphe_body">Vula iMorphe ukuze ubone imininingwane</string>
@@ -1082,7 +1113,7 @@
     <string name="settings_section_language">Ulimi</string>
     <string name="settings_language_dialog_title">Ulimi lohlelo</string>
     <string name="settings_language_translate_title">Siza ukuhumusha i-Morphe</string>
-    <string name="settings_language_search_no_results">Akukho imiphumela etholakele</string>
+    <string name="settings_language_search_no_matches">Azikho izilimi ezihambisana ne"%1$s"</string>
     <string name="settings_appearance_translation_language">Humusha okuqukethwe kube</string>
     <string name="settings_appearance_translation_language_automatic_description">Ulimi we-App, noma ulimi lwesistimu ngenkathi i-app isesiNgisini</string>
     <string name="settings_section_theme">Indikimba</string>
@@ -1107,7 +1138,7 @@
     <string name="settings_app_cards_reset_overrides">Setha kabusha ukudlula</string>
     <string name="settings_toggle_app_icons_label">Landa ama-icon e-app ashodekile</string>
     <string name="settings_toggle_app_icons_desc">Kuthola ama-icon e-Play Store ku-publicmetadata.co.uk kwizinhlelo ezingatholakali ngokwendawu noma kudivayisi exhunywe, kugcinwe izinsuku ezingu-30. Ithumela igama lepakeji lenhlelo. Uma icishwe, izinhlelo zikhombisa ezokuqala kwazo</string>
-    <string name="settings_appearance_more_apps_card">Ikhadi lezincwadi eziningi</string>
+    <string name="settings_appearance_more_apps_card">Ikhadi lezinhlelo eziningi</string>
     <string name="settings_appearance_more_apps_card_description">Ikhadi ngaphansi kwezinhlelo zakho eliqondisa ema-patch omphakathi</string>
     <string name="settings_appearance_greeting_phrases">Imisho yokubingelela</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Ikhombisa umlayezo wokubingelela</string>
@@ -1124,6 +1155,8 @@
     <string name="settings_background_particles">Amayisela</string>
     <string name="settings_background_lava">Ilampu le-Lava</string>
     <string name="settings_background_matrix">I-Matrix</string>
+    <string name="settings_background_halloween">i-Halloween</string>
+    <string name="settings_background_fireworks">Imicobobo</string>
     <string name="settings_background_random">Okungahleliwe</string>
     <string name="settings_background_random_active">Kudlala manje %1$s</string>
     <string name="settings_background_random_interval_title">Shintsha isizinda</string>
@@ -1135,10 +1168,13 @@
     <string name="settings_background_random_interval_desc_3days">Ishintsha njalo emva kwezinsuku ezintathu zekhalenda lwendawo</string>
     <string name="settings_toggle_parallax_label">Umphumela we-parallax</string>
     <string name="settings_toggle_parallax_desc">Ingemuva ishintsha ngokuhambisana nemawusi</string>
+    <string name="settings_appearance_seasonal_themes">Izindikimba zesizini</string>
+    <string name="settings_appearance_seasonal_themes_description">Izithombe zangemuva nezibingelelo ngezikhathi zamaholide</string>
+    <string name="settings_appearance_seasonal_background_notice">Isithombe sangemuva se-%1$s sizobe sikhona kuze kube ngu-%2$s ngenkathi izindikimba zesizini zivuliwe</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Imode yengcweti</string>
     <string name="settings_toggle_expert_mode_desc">Ukulawula ngokuphelele ukukhethwa kanye nokuhlelwa kwe-patch</string>
-    <string name="settings_expert_mode_disabled_in_flow">Buyela ekhaya ukuze ushintshe imodo</string>
+    <string name="settings_expert_mode_disabled_in_flow">Buyela ekhaya ukuze ushintshe imodi</string>
     <string name="settings_toggle_route_links_label">Amalinki ayisa ohlelweni olulungisiwe</string>
     <string name="settings_toggle_route_links_desc">Vula ama-web links asekelwayo enhlelweni e-patched kunokuba kube ku-browser noma enhlelweni yokuqala</string>
     <string name="settings_toggle_disable_stock_links_label">Phinda ucishe ama-links ezinhlelweni zokuqala</string>
@@ -1198,7 +1234,7 @@
     <string name="settings_cache_category_downloaded_apks">Ama-APK alandiwe</string>
     <string name="settings_cache_category_translations">Ukuhumusha</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Sus’ ama-APK alandiwe?</string>
-    <string name="settings_cache_confirm_downloaded_apks_message">Lokhu kuzosusa ama-APK aqala download-wa izinhlelo zezisizalo. Ama-original agcinwe nezinhlelo ezenziwe (patched) azikhathala</string>
+    <string name="settings_cache_confirm_downloaded_apks_message">Lokhu kuzosusa ama-APK alandwe yizinhlelo zezisizalo. Ama-APK okuqala agcinwe nezinhlelo ezilungisiwe azithintwa</string>
     <string name="settings_cache_confirm_translations_title">Sususwe ukuhumusha?</string>
     <string name="settings_cache_confirm_translations_message">Lokhu kususa ukuhumusha kwe-changelog kanye nezincazelo zezinhlelo ezigcinwe. Kuzotholakala futhi lapho kudingeka</string>
     <string name="settings_cache_category_cleared">%1$s isusaswe</string>
@@ -1264,7 +1300,7 @@
     <string name="settings_runtime_logs_title">Ama-log okusebenza kohlelo olulungisiwe</string>
     <string name="settings_runtime_logs_desc">Thatha ama-log ocingweni lwakho ngemuva kokuba uhlelo olulungisiwe lucashe noma lungasebenzi kahle. Sula ngaphambi kokubuyisela iphutha, bese ugcina imiphumela ehlungisiwe ukuze uyinamathisele embikweni wephutha</string>
     <string name="settings_runtime_logs_device_info">Idivayisi: %1$s</string>
-    <string name="settings_runtime_logs_no_device">Alikho ithuluzi elixhunyiwe. Xhuma ucingo lwakho usebenzisa i-USB noma i-Wi-Fi debugging ivuliwe</string>
+    <string name="settings_runtime_logs_no_device">Alikho idivayisi exhunyiwe. Xhuma ucingo lwakho usebenzisa i-USB noma i-Wi-Fi debugging ivuliwe</string>
     <string name="settings_runtime_logs_clearing">Kusulwa…</string>
     <string name="settings_runtime_logs_clear_button">Sula ama-log edivayisi</string>
     <string name="settings_runtime_logs_failed_to_clear">Kuhleleke ukususa ama-log</string>
@@ -1364,14 +1400,14 @@
     <string name="handoff_step_patched">Isinyathelo 1 · Sapatchwa</string>
     <string name="handoff_step_failed">Isinyathelo 1 · Sihlulekile</string>
     <string name="handoff_step_cancelled">Isinyathelo 1 · Sakhanselwa</string>
-    <string name="handoff_tag_install">Isinyathelo 2 · Faka সাজুক</string>
+    <string name="handoff_tag_install">Isinyathelo 2 · Faka</string>
     <string name="handoff_tag_installing">Isinyathelo 2 · kufakwa</string>
     <string name="handoff_tag_replacing">Isinyathelo 2 · kuthathiselwa</string>
-    <string name="handoff_tag_mounting">Isinyathelo 2 · ukufaka</string>
+    <string name="handoff_tag_mounting">Isinyathelo 2 · ukuxhuma</string>
     <string name="handoff_tag_done">Kuqedile</string>
     <string name="handoff_tag_half_done">Isinyathelo 2 · kufakwe ngokungapheleli</string>
     <string name="handoff_tag_failed">Isinyathelo 2 · ukufaka kwephuthe</string>
-    <string name="handoff_tag_waiting">Isinyathelo 2 · kulindwe ithuluzi</string>
+    <string name="handoff_tag_waiting">Isinyathelo 2 · kulindelwe idivayisi</string>
     <string name="handoff_tag_adb_off">Isinyathelo 2 · i-ADB icishiwe</string>
     <string name="handoff_tag_one_thing">Isinyathelo 2 · ukungqubuzana kwesigaba</string>
     <string name="handoff_meta_took">Kuthathe %1$s</string>
@@ -1379,7 +1415,7 @@
     <string name="handoff_headline_patched">%1$s **ilungisiwe.**</string>
     <string name="handoff_headline_installing">%1$s **ifaka.**</string>
     <string name="handoff_headline_installed">%1$s **ifakiwe.**</string>
-    <string name="handoff_headline_mounted">%1$s **ifakwe.**</string>
+    <string name="handoff_headline_mounted">%1$s **ixhunyiwe.**</string>
     <string name="handoff_headline_not_installed">%1$s **ilungisiwe, ayifakiwe.**</string>
     <string name="handoff_headline_not_mounted">%1$s **ilungisiwe, ayifakwe.**</string>
     <string name="handoff_headline_failed">%1$s **ihlulekile.**</string>
@@ -1394,8 +1430,8 @@
     <string name="handoff_lede_partial">Kufakwe ku-%1$s. Ukufaka kwephutha ku-%2$s</string>
     <string name="handoff_lede_no_device">Xhumisa idivayisi nge-USB noma i-Wi-Fi ukuze ufake</string>
     <string name="handoff_lede_no_device_auto">Xhumisa idivayisi ukuze ufake ngokuzenzakalelayo lapho itholakala</string>
-    <string name="handoff_lede_adb_off">Kopisha i-APK kudivayisi yakho ngendlela yemifanekiso, noma uvule i-ADB ukuze ufake ngqo</string>
-    <string name="handoff_lede_adb_missing">Kopisha i-APK kudivayisi yakho ngendlela yemifanekiso, noma ufake i-Android SDK Platform Tools ukuze ufake ngqo</string>
+    <string name="handoff_lede_adb_off">Kopisha i-APK kudivayisi yakho ngesandla, noma uvule i-ADB ukuze ufake ngqo</string>
+    <string name="handoff_lede_adb_missing">Kopisha i-APK kudivayisi yakho ngesandla, noma ufake i-Android SDK Platform Tools ukuze ufake ngqo</string>
     <string name="handoff_lede_other_key">u%1$s usevele ene %2$s esayiniwe ngesikhiye esihlukile</string>
     <string name="handoff_lede_other_key_auto">u%1$s usevele ene %2$s esayiniwe ngesikhiye esihlukile. Ukufaka ngokuzenzakalelayo kumile ukuze kuvunyelwe</string>
     <string name="handoff_lede_apk_gone">I-APK elungisiwe ayisasekhompuyutha le. Lungisa uhlelo futhi ukuze ulufake</string>
@@ -1417,7 +1453,7 @@
     <string name="handoff_phone_description">%1$s, idivayisi</string>
     <string name="handoff_check_checking">Kuhlolwa idivayisi…</string>
     <string name="handoff_check_fresh">%1$s ayifakwanga · ukufaka okusha</string>
-    <string name="handoff_check_update">%1$s ifakiwe (Morphe) · iz 업데이트 zikhona futhi zigcina idatha yohlelo</string>
+    <string name="handoff_check_update">%1$s ifakiwe (Morphe) · ivuselelwa khona futhi igcina idatha yohlelo</string>
     <string name="handoff_check_installed">%1$s ifakiwe · izothathelwa indawo</string>
     <string name="handoff_check_next_to_stock">Stock %1$s ifakiwe · ifakwa kanye nohlelo lwe-stock</string>
     <string name="handoff_check_other_key">%1$s isayiniwe ngesikhiyi esihlukile · ukufaka okujwayelekile kuzohluleka</string>
@@ -1465,7 +1501,7 @@
     <string name="handoff_unmount">Khulula</string>
     <string name="handoff_another_phone">Elinye idivayisi</string>
     <string name="handoff_fail_other_key_title">u%1$s ku %2$s usebenzisa ukhiye ohlukile</string>
-    <string name="handoff_fail_other_key_desc">I-app efakwe isayinawe ngekhiye elihlukile. Yiguqule, noma usayine nge-keystore efanayo. Uma i-Morphe Manager iyilungise, khipha ikhiye lapho ku-Settings $\rightarrow$ Backup $\rightarrow$ Signing key, uyikhethe ezilungelweni zokusayina lapha bese uyilungisa futhi</string>
+    <string name="handoff_fail_other_key_desc">I-app efakiwe isayiniwe ngekhiye elihlukile. Yiguqule, noma usayine nge-keystore efanayo. Uma i-Morphe Manager iyilungise, khipha ikhiye lapho ku-Settings → Backup → Signing key, uyikhethe ezilungiselelweni zokusayina lapha bese uyilungisa futhi</string>
     <string name="handoff_fail_version_title">Ukungafani kwe-version ye-Stock %1$s</string>
     <string name="handoff_fail_version_desc">I-Root mount idinga i-version efanayo nale APK. Vuselela i-app ye-stock ku-Google Play kuqala</string>
     <string name="handoff_fail_no_stock_title">I-Stock %1$s ayifakwe</string>
@@ -1479,10 +1515,10 @@
     <string name="handoff_copy_error">Iphutha lokukopisha</string>
     <string name="handoff_signing_settings">Izilungiselelo zesayina</string>
     <string name="handoff_other_key_title">%2$s ku-%1$s isebenzisa ukhiye ohlukile</string>
-    <string name="handoff_other_key_desc">I-Android ayikwazi ukuthupha i-app esayinawe ngekhiye elihlukile. Guqula i-app esekhona, noma usayine nge-keystore efanayo. Uma i-Morphe Manager iyilungise, khipha ikhiye lapho ku-Settings $\rightarrow$ Backup $\rightarrow$ Signing key, uyikhethe ezilungelweni zokusayina lapha bese uyilungisa futhi</string>
+    <string name="handoff_other_key_desc">I-Android ayikwazi ukuvuselela i-app esayiniwe ngekhiye elihlukile. Guqula i-app esekhona, noma usayine nge-keystore efanayo. Uma i-Morphe Manager iyilungise, khipha ikhiye lapho ku-Settings → Backup → Signing key, uyikhethe ezilungiselelweni zokusayina lapha bese uyilungisa futhi</string>
     <string name="handoff_replace_and_install">Thatha indawo ufake</string>
     <string name="handoff_wipe_title">Susa u-%1$s ku-%2$s kuqala</string>
-    <string name="handoff_wipe_desc">Ukukhipha isusa yonke idatha ye-app ngokuhamba phakathi. I-app e-patched izoqala kabusha</string>
+    <string name="handoff_wipe_desc">Ukususwa kususa yonke idatha yohlelo ngokungapheli. Uhlelo olulungisiwe luzoqala kabusha</string>
     <string name="handoff_uninstall_and_install">Susa ufake</string>
     <string name="handoff_install_anyway">Faka noma kunjani</string>
     <string name="handoff_also">Futhi</string>
@@ -1563,10 +1599,10 @@
     <string name="handoff_toast_unmounted">Kukhishwe ku-%1$s</string>
     <string name="handoff_toast_deleted">Kususiwe %1$s</string>
     <string name="handoff_toast_links_restored">Ukuphathwa kwe-link okujwayelekile kubuyiselwe</string>
-    <string name="handoff_toast_pick_one">Khetha okukodwa okubalana ne-device</string>
+    <string name="handoff_toast_pick_one">Khetha okungenani idivayisi eyodwa</string>
     <!-- APK Download Helpers -->
     <string name="download_helper_get_with">Landa nge-%1$s</string>
-    <string name="download_helper_get_with_desc">Landa iAPK yokuqala bese iyilodwa ngokuzenzakalelayo</string>
+    <string name="download_helper_get_with_desc">Landa i-APK yokuqala bese iyilayisha ngokuzenzakalelayo</string>
     <string name="download_helper_busy_desc">Kukhona okunye okulandwayo okusebenza manje</string>
     <string name="download_helper_open_in_browser">Vula kubrowser</string>
     <string name="download_helper_open_in_browser_desc">Vula ikhasi lokulanda kubrowser yakho</string>
@@ -1588,7 +1624,7 @@
     <string name="download_helper_trust_warning">Ama-app osizo asebenza ngqo kukhompyutha yakho, ngakho thembela kuphela kulabo obaziyo. IMorphe isahlola iphakheji ne-version lalo lonke ifayela elibuyiselwe ngaphambi kokulungisa</string>
     <string name="download_helper_run_file_title">Sishayise leli fayela?</string>
     <string name="download_helper_run_file_subtitle">IMorphe isebenzisa leli fayela kanye ukuze ifunde i-metadata yaso yosizo</string>
-    <string name="download_helper_run_file_warning">Lokhu kuqhuba ifayela ngaphambi kokuba ulithembe, ngokufunda konke okuqukethwe ikhompuyutha yakho. Qhuba amafayela owaziyo kuphela. IMorphe izobuza ukuthi uyafuna ukulithemba yini emva kwalokho</string>
+    <string name="download_helper_run_file_warning">Lokhu kuqhuba ifayela ngaphambi kokuba ulithembe, ngokufinyelela okugcwele kukhompyutha yakho. Qhuba kuphela amafayela owaziyo. IMorphe izobuza ukuthi uyafuna ukulithemba yini emva kwalokho</string>
     <string name="download_helper_run_file_confirm">Qhubeka</string>
     <string name="download_helper_not_now">Hhayi manje</string>
     <string name="download_helper_getting_with">Kudownloadwa ngokusebenzisa %1$s</string>
@@ -1596,7 +1632,7 @@
     <string name="download_helper_cancelled_title">Kukhanselwe ku-%1$s</string>
     <string name="download_helper_wrong_file_title">I-APK ayihambisani ne%1$s %2$s</string>
     <!-- Field label above target ABI and device form factor, e.g. arm64-v8a · Phone -->
-    <string name="download_helper_for_label">Umhlaba</string>
+    <string name="download_helper_for_label">Okuhloswe</string>
     <string name="download_helper_step_started">Kuqala %1$s</string>
     <string name="download_helper_step_downloading">Kudownloadwa ngokusebenzisa %1$s</string>
     <string name="download_helper_step_downloaded">Kulandwe</string>

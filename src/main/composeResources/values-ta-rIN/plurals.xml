@@ -52,6 +52,10 @@
         <item quantity="one">%1$d பண்டிலை பதிவிறக்கவும்</item>
         <item quantity="other">%1$d பண்டில்களை பதிவிறக்கவும்</item>
     </plurals>
+    <plurals name="patching_graph_cpu_cores_detail">
+        <item quantity="one">%1$d கோர்</item>
+        <item quantity="other">%1$d கோர்கள்</item>
+    </plurals>
     <plurals name="patcher_warning_count">
         <item quantity="one">%1$d எச்சரிக்கை</item>
         <item quantity="other">%1$d எச்சரிக்கைகள்</item>
@@ -83,6 +87,10 @@
     <plurals name="changelog_fix_count">
         <item quantity="one">%1$d சரிசெய்தல்</item>
         <item quantity="other">%1$d சரிசெய்தல்கள்</item>
+    </plurals>
+    <plurals name="changelog_performance_count">
+        <item quantity="one">%1$d மேம்படுத்தல்</item>
+        <item quantity="other">%1$d தேர்வுமுறைகள்</item>
     </plurals>
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d கோப்பு)</item>
@@ -143,8 +151,8 @@
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
-        <item quantity="one">+%1$s কমিட்</item>
-        <item quantity="other">+%1$s কমিட்கள்</item>
+        <item quantity="one">+%1$s கமிட்</item>
+        <item quantity="other">+%1$s கமிட்கள்</item>
     </plurals>
     <plurals name="home_show_hidden_apps_count">
         <item quantity="one">%1$d மறைக்கப்பட்ட செயலியைக்காட்டு</item>

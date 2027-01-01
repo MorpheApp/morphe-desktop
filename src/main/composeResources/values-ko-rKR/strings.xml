@@ -384,7 +384,7 @@
     <string name="patch_selection_continue_on_error_description">오류 시 계속</string>
     <string name="patch_selection_no_patches_found">패치를 찾을 수 없습니다</string>
     <string name="patch_selection_no_source_patches_for_app">사용하도록 설정된 소스 중 이 앱에 대한 패치가 없습니다</string>
-    <string name="patch_selection_no_search_matches">검색어와 일치하는 패치가 없습니다</string>
+    <string name="patch_selection_search_no_matches">"%1$s"에 해당하는 패치가 없습니다</string>
     <string name="patch_selection_action_patch">패치(%1$d)</string>
     <string name="patch_selection_filter_selected">선택됨</string>
     <string name="patch_selection_configure_options_description">옵션 구성</string>
@@ -415,7 +415,7 @@
     <string name="patch_selection_arch_keep">유지</string>
     <string name="patch_selection_arch_strip">제거</string>
     <string name="patch_selection_arch_not_in_apk">APK에 없음</string>
-    <string name="patch_selection_no_matches_in_bundle">이 번들에 일치하는 항목이 없습니다</string>
+    <string name="patch_selection_bundle_search_no_matches">이 번들에 "%1$s"에 해당하는 패치가 없습니다</string>
     <string name="patch_selection_error_patches_file_missing">패치 파일이 없고 다운로드할 수 없습니다: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">패치 목록을 가져오지 못했습니다: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">동일한 CLI 명령 미리보기</string>
@@ -597,7 +597,7 @@
     <string name="batch_patch_dialog_leave_title">나중에 사용하기 위해 배치 대기열을 유지하시겠습니까?</string>
     <string name="batch_patch_dialog_leave_message">이 대기열을 유지하여 나중에 더 많은 앱을 추가하고 다시 시작하거나, 지금 삭제할 수 있습니다</string>
     <string name="batch_patch_dialog_leave_keep">목록 유지</string>
-    <string name="batch_patch_dialog_leave_clear">현재 재생목록 지우기</string>
+    <string name="batch_patch_dialog_leave_clear">대기열 지우기</string>
     <string name="batch_patch_dialog_clear_title">배치 목록을 지우겠습니까?</string>
     <string name="batch_patch_dialog_clear_message">현재 배치 목록에서 모든 앱을 제거하시겠습니까?</string>
     <string name="batch_patch_dialog_source_title">패치 소스 선택 · %1$s</string>
@@ -607,11 +607,11 @@
     <string name="batch_home_banner_finished_title">일괄 패치 완료</string>
     <string name="batch_home_banner_stopped_title">일괄 패치 중지됨</string>
     <string name="batch_home_banner_queued_title">일괄 대기열 저장됨</string>
-    <string name="batch_home_banner_open_queue">현재 재생목록 열기</string>
+    <string name="batch_home_banner_open_queue">대기열 열기</string>
     <string name="batch_home_updates_patch_all">모두 패치</string>
     <string name="batch_home_multiselect_toggle">선택</string>
     <string name="batch_home_multiselect_select_all">모두 선택</string>
-    <string name="batch_home_multiselect_deselect_all">모두 선택 해제하였습니다</string>
+    <string name="batch_home_multiselect_deselect_all">모두 선택 해제</string>
     <string name="batch_home_multiselect_patch">선택 항목 패치 (%1$d)</string>
     <string name="batch_home_multiselect_add">대기열에 추가 (%1$d)</string>
     <string name="batch_helper_waiting">다운로드 헬퍼 대기 중</string>
@@ -710,6 +710,22 @@
     <string name="sources_page_summary">%2$d개 중 %1$d개 활성화됨, %4$d개 앱에 걸쳐 %3$d개 패치</string>
     <string name="sources_page_priority_hint">소스를 드래그하여 우선순위를 설정하세요. 두 소스에 동일한 패치가 포함된 경우 숫자가 낮을수록 우선순위가 높습니다</string>
     <string name="sources_page_reloading">소스를 다시 불러오는 중…</string>
+    <string name="sources_page_reorder_disabled_hint">수동 정렬로 전환하고 필터를 지워 소스를 우선순위 순서대로 드래그하세요</string>
+    <string name="sources_sort_manual">수동</string>
+    <string name="sources_sort_enabled_first">활성화된 소스 우선</string>
+    <string name="sources_sort_last_updated">최근 업데이트 우선</string>
+    <string name="sources_sort_name_asc">이름 (오름차순)</string>
+    <string name="sources_sort_name_desc">이름 (내림차순)</string>
+    <string name="sources_filter_all">모두</string>
+    <string name="sources_filter_enabled">활성화됨</string>
+    <string name="sources_filter_disabled">비활성화됨</string>
+    <string name="sources_filter_needs_attention">주의 필요</string>
+    <string name="sources_search_hint">소스 또는 앱 검색</string>
+    <string name="sources_search_no_matches">"%1$s"와 일치하는 소스가 없습니다</string>
+    <string name="sources_filter_empty_enabled">활성화된 소스가 없습니다</string>
+    <string name="sources_filter_empty_disabled">비활성화된 소스가 없습니다</string>
+    <string name="sources_filter_empty_issues">주의가 필요한 소스가 없습니다</string>
+    <string name="sources_clear_filters">모든 소스 표시</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Manager에서 가져오기</string>
     <string name="sources_import_step_export">Morphe Manager에서 설정 → 백업 → Morphe 설정으로 이동하여 내보내기를 누르세요</string>
@@ -762,6 +778,7 @@
     <string name="source_card_priority">우선순위 %1$d</string>
     <string name="source_card_enable_description">%1$s 활성화</string>
     <string name="versions_search_hint">버전 검색</string>
+    <string name="versions_rail_search_no_matches">"%1$s"와 일치하는 버전이 없습니다</string>
     <string name="versions_in_use">사용 중</string>
     <string name="versions_downloaded">다운로드</string>
     <string name="versions_following_stable">안정 버전 추적</string>
@@ -784,6 +801,7 @@
     <string name="versions_universal_scope">모든 앱</string>
     <string name="versions_new_app">새 앱</string>
     <string name="versions_search_apps_and_patches">앱 및 패치 검색</string>
+    <string name="versions_search_no_matches">"%1$s"와 일치하는 앱 또는 패치가 없습니다</string>
     <string name="versions_patch_removed">제거됨</string>
     <string name="versions_patch_off">기본적으로 꺼짐</string>
     <string name="versions_patch_off_tip">수동으로 설정하지 않으면 기본적으로 비활성화됨</string>
@@ -846,7 +864,7 @@
     <string name="patch_source_dialog_unreachable">연결할 수 없습니다</string>
     <string name="patch_source_dialog_ghost_hint">링크를 붙여넣거나 .mpp 파일을 드롭하세요</string>
     <string name="patch_source_dialog_already_added">이미 내 소스에 있습니다</string>
-    <string name="patch_source_dialog_position_of">#%2$d 중 %1$d</string>
+    <string name="patch_source_dialog_position_of">#%1$d 중 %2$d</string>
     <string name="patch_source_dialog_duplicate_body">이 소스와 동일한 리포지토리이므로 다시 추가해도 아무 소용이 없습니다</string>
     <string name="patch_source_dialog_duplicate_channel">동일한 리포지토리이며 현재 %1$s에 있습니다. 대신 채널을 변경할 수 있습니다</string>
     <string name="patch_source_dialog_show">#%1$d 보기</string>
@@ -905,8 +923,8 @@
     <string name="home_multi_source_hint_title">여러 패치 소스가 활성화됨</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">오픈 소스 라이선스</string>
-    <string name="licenses_dialog_empty_failed">// 라이선스를 불러오지 못했습니다</string>
-    <string name="licenses_dialog_empty_no_matches">// 일치하는 항목 없음</string>
+    <string name="licenses_dialog_empty_failed">라이선스를 불러올 수 없습니다</string>
+    <string name="licenses_search_no_matches">"%1$s"와 일치하는 라이브러리가 없습니다</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d 일치</string>
     <string name="licenses_search_placeholder">라이브러리, SPDX ID, uniqueId 검색…</string>
     <string name="licenses_row_authors_label">작성자</string>
@@ -915,7 +933,7 @@
     <string name="licenses_notice_button">고지</string>
     <string name="licenses_notice_title">Morphe 알림</string>
     <string name="licenses_notice_subtitle">필수 저작자 표시 &amp; 보증 고지(GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// 전체 라이선스 텍스트가 포함되지 않음</string>
+    <string name="licenses_text_not_bundled">전체 라이선스 텍스트가 포함되어 있지 않습니다</string>
     <string name="licenses_text_open_canonical">표준 라이선스 텍스트 열기:</string>
     <string name="licenses_text_open_license_button">라이선스 열기</string>
     <!-- Settings -->
@@ -956,7 +974,7 @@
     <string name="settings_language_display_title">표시 언어</string>
     <string name="settings_language_display_desc">Crowdin에서 커뮤니티에 의해 번역되었습니다</string>
     <string name="settings_reset_appearance">모양 초기화</string>
-    <string name="settings_search_no_results_for">"%1$s"과(와) 일치하는 항목이 없습니다</string>
+    <string name="settings_search_no_results_for">"%1$s"와 일치하는 설정이 없습니다</string>
     <string name="settings_lock_title">%1$s 패치 중</string>
     <string name="settings_lock_title_unknown">패치</string>
     <string name="settings_lock_description">패치가 진행되는 동안 패치 출력에 영향을 주는 설정은 잠깁니다. 외관 설정은 계속 사용할 수 있습니다</string>
@@ -1095,7 +1113,7 @@
     <string name="settings_section_language">언어</string>
     <string name="settings_language_dialog_title">앱 언어</string>
     <string name="settings_language_translate_title">Morphe 번역 도움주기</string>
-    <string name="settings_language_search_no_results">검색 결과가 없습니다</string>
+    <string name="settings_language_search_no_matches">"%1$s"와 일치하는 언어가 없습니다</string>
     <string name="settings_appearance_translation_language">콘텐츠 번역 대상 언어</string>
     <string name="settings_appearance_translation_language_automatic_description">앱 언어, 또는 앱이 영어로 설정된 경우 시스템 언어</string>
     <string name="settings_section_theme">테마</string>
@@ -1396,7 +1414,7 @@
     <!-- Wrap the neon-highlighted status phrase in **...** -->
     <string name="handoff_headline_patched">%1$s이(가) **패치되었습니다.**</string>
     <string name="handoff_headline_installing">%1$s을(를) **설치 중입니다.**</string>
-    <string name="handoff_headline_installed">%1$s 설치됨.**</string>
+    <string name="handoff_headline_installed">%1$s **설치됨.**</string>
     <string name="handoff_headline_mounted">%1$s이(가) **마운트되었습니다.**</string>
     <string name="handoff_headline_not_installed">%1$s이(가) **패치되었으나 설치되지 않았습니다.**</string>
     <string name="handoff_headline_not_mounted">%1$s이(가) **패치되었으나 마운트되지 않았습니다.**</string>

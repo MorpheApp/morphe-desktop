@@ -282,6 +282,18 @@
     <string name="home_greeting_super_late_3">På dette tidspunktet, bare forbli våken og patch</string>
     <string name="home_greeting_super_late_4">Du og serverne, begge våkne</string>
     <string name="home_greeting_super_late_5">Nattaktiv og produktiv</string>
+    <string name="home_greeting_halloween_1">Spøk eller patch?</string>
+    <string name="home_greeting_halloween_2">Ingen spøkelser i disse APK-ene, vi har sjekket</string>
+    <string name="home_greeting_halloween_3">Skummel sesong, ferske patcher</string>
+    <string name="home_greeting_halloween_4">Noe ondt patcher denne veien</string>
+    <string name="home_greeting_winter_1">God jul, ferske patcher</string>
+    <string name="home_greeting_winter_2">La det snø, la det patche</string>
+    <string name="home_greeting_winter_3">Nytt år, nye patcher</string>
+    <string name="home_greeting_winter_4">Patcher gjennom snøen</string>
+    <string name="home_greeting_new_year_1">Godt nyttår!</string>
+    <string name="home_greeting_new_year_2">Nedtelling til ferske patcher</string>
+    <string name="home_greeting_new_year_3">Nytt år, samme annonsefrie apper</string>
+    <string name="home_greeting_new_year_4">Ut med de gamle versjonene, inn med de nye</string>
     <string name="home_action_reinstall_to_device">Installer på nytt (ADB)</string>
     <string name="home_drag_overlay_title">Slipp APK(er) hvor som helst for å patche</string>
     <string name="home_drag_overlay_subtitle">Slipp 1 fil for å klargjøre &amp; inspisere · Slipp 2+ filer for å åpne Batch Patcher</string>
@@ -344,7 +356,7 @@
     <string name="home_date_seconds_ago">%1$ds siden</string>
     <string name="home_date_minutes_ago">%1$dm siden</string>
     <string name="home_date_hours_ago">for %1$dh siden</string>
-    <string name="home_date_days_ago">for %1$d dager siden</string>
+    <string name="home_date_days_ago">%1$d dager siden</string>
     <string name="home_your_apps_empty_title">Ingen patchede apper ennå</string>
     <string name="home_your_apps_empty_subtitle">Patch en app, så vises den her</string>
     <!-- Patches Screen -->
@@ -367,11 +379,12 @@
     <string name="patch_selection_cmd_preview">Forhåndsvisning av kommando</string>
     <string name="patch_selection_root_mode_description">Root-monteringsmodus</string>
     <string name="patch_selection_lock_unavailable">Utilgjengelig for root-montering</string>
+    <string name="patch_selection_lock_required">Påkrevd</string>
     <string name="patch_selection_continue_on_error_tooltip">Fortsett patching selv om en patch mislykkes</string>
     <string name="patch_selection_continue_on_error_description">Fortsett ved feil</string>
     <string name="patch_selection_no_patches_found">Ingen patcher funnet</string>
     <string name="patch_selection_no_source_patches_for_app">Ingen av de aktiverte kildene har patcher for denne appen</string>
-    <string name="patch_selection_no_search_matches">Ingen patcher samsvarer med søket</string>
+    <string name="patch_selection_search_no_matches">Ingen patcher samsvarer med "%1$s"</string>
     <string name="patch_selection_action_patch">Patch (%1$d)</string>
     <string name="patch_selection_filter_selected">Valgte</string>
     <string name="patch_selection_configure_options_description">Konfigurer alternativer</string>
@@ -402,7 +415,7 @@
     <string name="patch_selection_arch_keep">behold</string>
     <string name="patch_selection_arch_strip">stripp</string>
     <string name="patch_selection_arch_not_in_apk">ikke i apk</string>
-    <string name="patch_selection_no_matches_in_bundle">Ingen treff i denne pakken</string>
+    <string name="patch_selection_bundle_search_no_matches">Ingen patcher i denne pakken samsvarer med "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Patch-fil mangler og kunne ikke lastes ned: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Kunne ikke liste patcher: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Forhåndsvis den tilsvarende CLI-kommandoen</string>
@@ -697,6 +710,22 @@
     <string name="sources_page_summary">%1$d av %2$d aktivert, %3$d patcher på tvers av %4$d apper</string>
     <string name="sources_page_priority_hint">Dra kildene for å angi prioritet. Lavere tall har prioritet når to kilder inneholder samme patch</string>
     <string name="sources_page_reloading">Lasting inn kilder på nytt…</string>
+    <string name="sources_page_reorder_disabled_hint">Bytt til manuell sortering og tøm filtrene for å dra kilder inn i prioritert rekkefølge</string>
+    <string name="sources_sort_manual">Manuell</string>
+    <string name="sources_sort_enabled_first">Aktivert først</string>
+    <string name="sources_sort_last_updated">Sist oppdatert</string>
+    <string name="sources_sort_name_asc">Navn (A til Å)</string>
+    <string name="sources_sort_name_desc">Navn (Å til A)</string>
+    <string name="sources_filter_all">Alle</string>
+    <string name="sources_filter_enabled">Aktivert</string>
+    <string name="sources_filter_disabled">Deaktivert</string>
+    <string name="sources_filter_needs_attention">Krever oppmerksomhet</string>
+    <string name="sources_search_hint">Søk i kilder eller apper</string>
+    <string name="sources_search_no_matches">Ingen kilder samsvarer med "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Ingen aktiverte kilder</string>
+    <string name="sources_filter_empty_disabled">Ingen deaktiverte kilder</string>
+    <string name="sources_filter_empty_issues">Ingen kilder trenger oppmerksomhet</string>
+    <string name="sources_clear_filters">Vis alle kilder</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Importer fra Manager</string>
     <string name="sources_import_step_export">I Morphe Manager, åpne Innstillinger $→$ Sikkerhetskopiering $→$ Morphe-innstillinger og trykk på Eksporter</string>
@@ -749,6 +778,7 @@
     <string name="source_card_priority">Prioritet %1$d</string>
     <string name="source_card_enable_description">Aktiver %1$s</string>
     <string name="versions_search_hint">Søk etter versjoner</string>
+    <string name="versions_rail_search_no_matches">Ingen versjoner samsvarer med "%1$s"</string>
     <string name="versions_in_use">I bruk</string>
     <string name="versions_downloaded">Nedlastet</string>
     <string name="versions_following_stable">Følger stabil</string>
@@ -771,6 +801,7 @@
     <string name="versions_universal_scope">Alle apper</string>
     <string name="versions_new_app">Ny app</string>
     <string name="versions_search_apps_and_patches">Søk i apper og patcher</string>
+    <string name="versions_search_no_matches">Ingen apper eller patcher samsvarer med "%1$s"</string>
     <string name="versions_patch_removed">Fjernet</string>
     <string name="versions_patch_off">Av som standard</string>
     <string name="versions_patch_off_tip">Deaktivert som standard med mindre det aktiveres manuelt</string>
@@ -791,7 +822,7 @@
     <string name="source_prerelease_body">Forhåndsutgitte build'er er fortsatt under utvikling. Patcher kan mislykkes eller ødelegge appen, og funksjoner kan endres uten forvarsel.</string>
     <string name="source_prerelease_confirm">Aktiver</string>
     <string name="patch_source_dialog_kind_local">Lokal</string>
-    <string name="patch_source_dialog_builtin_note">Dette er den innebygde kildekoden for patcher. Navnet og plasseringen kan ikke endres. Bytt mellom stabil og pre-release på kortet</string>
+    <string name="patch_source_dialog_builtin_note">Dette er den innebygde patch-kilden. Navnet og plasseringen kan ikke endres. Bytt mellom stabil og pre-release på kortet</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">'%1$s' ble ikke oppdatert fordi den nyeste utgivelsen ikke er signert med nøkkelen som ble brukt tidligere</string>
     <string name="sources_signing_key_new">Ny nøkkel</string>
@@ -892,8 +923,8 @@
     <string name="home_multi_source_hint_title">Flere patch-kilder aktivert</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Lisenser for åpen kildekode</string>
-    <string name="licenses_dialog_empty_failed">// kunne ikke laste lisenser</string>
-    <string name="licenses_dialog_empty_no_matches">// ingen treff</string>
+    <string name="licenses_dialog_empty_failed">Kunne ikke laste lisenser</string>
+    <string name="licenses_search_no_matches">Ingen biblioteker samsvarer med "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d samsvarte</string>
     <string name="licenses_search_placeholder">Søk i biblioteker, SPDX-id, uniqueId…</string>
     <string name="licenses_row_authors_label">Forfattere</string>
@@ -902,7 +933,7 @@
     <string name="licenses_notice_button">Merknad</string>
     <string name="licenses_notice_title">Morphe-merknad</string>
     <string name="licenses_notice_subtitle">Påkrevd kildeangivelse &amp; garantierklæring (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// full lisenstekst ikke inkludert</string>
+    <string name="licenses_text_not_bundled">Fullstendig lisenstekst er ikke inkludert</string>
     <string name="licenses_text_open_canonical">Åpne den kanoniske lisensteksten:</string>
     <string name="licenses_text_open_license_button">Åpne lisens</string>
     <!-- Settings -->
@@ -943,7 +974,7 @@
     <string name="settings_language_display_title">Visningsspråk</string>
     <string name="settings_language_display_desc">Oversatt av fellesskapet på Crowdin</string>
     <string name="settings_reset_appearance">Tilbakestill utseende</string>
-    <string name="settings_search_no_results_for">Ingenting samsvarer med "%1$s"</string>
+    <string name="settings_search_no_results_for">Ingen innstillinger samsvarer med "%1$s"</string>
     <string name="settings_lock_title">Patcher %1$s</string>
     <string name="settings_lock_title_unknown">Patching</string>
     <string name="settings_lock_description">Innstillinger som påvirker patching-resultatet er låst mens patching pågår. Utseendets innstillinger er fortsatt tilgjengelige</string>
@@ -1082,7 +1113,7 @@
     <string name="settings_section_language">Språk</string>
     <string name="settings_language_dialog_title">App-språk</string>
     <string name="settings_language_translate_title">Hjelp til med å oversette Morphe</string>
-    <string name="settings_language_search_no_results">Ingen resultater funnet</string>
+    <string name="settings_language_search_no_matches">Ingen språk samsvarer med "%1$s"</string>
     <string name="settings_appearance_translation_language">Oversett innhold til</string>
     <string name="settings_appearance_translation_language_automatic_description">App-språk, eller systemspråket mens appen er på engelsk</string>
     <string name="settings_section_theme">Tema</string>
@@ -1106,7 +1137,7 @@
     <string name="settings_app_cards_color_all">Farge for hvert kort</string>
     <string name="settings_app_cards_reset_overrides">Nullstill overstyringer</string>
     <string name="settings_toggle_app_icons_label">Last ned manglende appikoner</string>
-    <string name="settings_toggle_app_icons_desc">Henter Play Store-ikoner fra publicmetadata.co.uk for apper som ikke finnes lokalt eller på en tilkoblet enhet, bufret i 30 dager. Sender appens pakkenavn. Når dette er av, viser appene sine opprinnelige</string>
+    <string name="settings_toggle_app_icons_desc">Henter Play Store-ikoner fra publicmetadata.co.uk for apper som ikke finnes lokalt eller på en tilkoblet enhet, bufret i 30 dager. Sender appens pakkenavn. Når dette er av, viser appene sine initialer</string>
     <string name="settings_appearance_more_apps_card">Kort for flere apper</string>
     <string name="settings_appearance_more_apps_card_description">Et kort under appene dine som fører til fellesskapspatcher</string>
     <string name="settings_appearance_greeting_phrases">Hilsningsfraser</string>
@@ -1124,6 +1155,8 @@
     <string name="settings_background_particles">Partikler</string>
     <string name="settings_background_lava">Lavalampe</string>
     <string name="settings_background_matrix">Matrise</string>
+    <string name="settings_background_halloween">Halloween</string>
+    <string name="settings_background_fireworks">Fyrverkeri</string>
     <string name="settings_background_random">Tilfeldig</string>
     <string name="settings_background_random_active">Spiller nå %1$s</string>
     <string name="settings_background_random_interval_title">Endre bakgrunn</string>
@@ -1135,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">Endres hver tredje lokale kalenderdag</string>
     <string name="settings_toggle_parallax_label">Parallakseeffekt</string>
     <string name="settings_toggle_parallax_desc">Bakgrunnen flytter seg med musen</string>
+    <string name="settings_appearance_seasonal_themes">Sesongtemaer</string>
+    <string name="settings_appearance_seasonal_themes_description">Festlige bakgrunner og hilsener i høytidene</string>
+    <string name="settings_appearance_seasonal_background_notice">Bakgrunnen %1$s er aktiv til %2$s mens sesongtemaer er på</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Ekspertmodus</string>
     <string name="settings_toggle_expert_mode_desc">Full kontroll over valg av patcher og konfigurasjon</string>
@@ -1240,7 +1276,7 @@
     <string name="settings_signing_failed_to_generate">Kunne ikke generere: %1$s</string>
     <string name="settings_signing_generated_button">Nøkkellager generert</string>
     <string name="settings_signing_generate_button">Generer nøkkellager</string>
-    <string name="settings_signing_generate_dialog_title">Ny nøkkellager</string>
+    <string name="settings_signing_generate_dialog_title">Nytt nøkkellager</string>
     <string name="settings_signing_generate_dialog_message">Lagre disse legitimasjonene. Oppdatering av en app signert med dette nøkkellageret krever samme nøkkellager og legitimasjoner</string>
     <string name="settings_signing_generate_dialog_optional">Valgfritt</string>
     <string name="settings_signing_generate_dialog_choose">Velg lagringssted…</string>
@@ -1297,16 +1333,16 @@
     <string name="settings_download_helpers_empty_title">Ingen hjelperapper ennå</string>
     <string name="settings_download_helpers_empty_desc">Kjør en hjelper-app én gang for å registrere den her, eller legg den til manuelt. Morphe vil spørre om den skal stoles på før den brukes</string>
     <string name="settings_download_helpers_untrust">Fjern tillit</string>
-    <string name="settings_download_helpers_tag_trusted">Stolt på</string>
-    <string name="settings_download_helpers_tag_not_trusted">Ikke stolt på</string>
+    <string name="settings_download_helpers_tag_trusted">Betrodd</string>
+    <string name="settings_download_helpers_tag_not_trusted">Ikke betrodd</string>
     <string name="settings_download_helpers_tag_missing">Mangler</string>
     <string name="settings_download_helpers_tag_updated">Oppdatert fra %1$s</string>
-    <string name="settings_download_helpers_untrusted_desc">Ikke brukt før den er stolt på</string>
+    <string name="settings_download_helpers_untrusted_desc">Ikke brukt før den er betrodd</string>
     <string name="settings_download_helpers_missing_desc">Hjelperfil ikke funnet. Kjør den på nytt fra den nye plasseringen, eller glem den</string>
     <string name="settings_download_helpers_open_right_away">Åpne hjelper med en gang</string>
-    <string name="settings_download_helpers_open_right_away_desc">Hoppper over nedlastingsmenyen og åpner den stolt på hjelperen direkte når bare én er stolt på</string>
+    <string name="settings_download_helpers_open_right_away_desc">Hopper over nedlastingsmenyen og åpner den betrodde hjelperen direkte når bare én er betrodd</string>
     <string name="settings_download_helpers_batch">Last ned APK-er automatisk i batch</string>
-    <string name="settings_download_helpers_batch_desc">Lastes ned manglende APK-er for køede apper ved hjelp av den første stolt på hjelperen</string>
+    <string name="settings_download_helpers_batch_desc">Lastes ned manglende APK-er for køede apper ved hjelp av den første betrodde hjelperen</string>
     <string name="settings_download_helpers_docs">Bygger du en hjelper?</string>
     <string name="settings_download_helpers_docs_desc">Dokumentasjon for bygging av en JAR eller kjørbar hjelper kompatibel med Morphe</string>
     <!-- App Info Dialog -->

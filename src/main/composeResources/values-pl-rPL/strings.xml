@@ -331,7 +331,7 @@
     <string name="home_detail_choose_apk_button">Wybierz plik APK</string>
     <string name="home_detail_select_apk_title">Wybierz plik APK do zmodyfikowania</string>
     <string name="home_detail_new_source_button">Nowe źródło</string>
-    <string name="home_detail_local_mpp_button">Nowe źródło</string>
+    <string name="home_detail_local_mpp_button">Lokalny .mpp</string>
     <string name="home_detail_select_patch_bundle_title">Wybierz pakiet modyfikacji</string>
     <string name="home_detail_latest_available">najnowszy dostępny</string>
     <string name="home_detail_pinned_badge">Przypięte</string>
@@ -384,7 +384,7 @@
     <string name="patch_selection_continue_on_error_description">Kontynuuj w przypadku błędu</string>
     <string name="patch_selection_no_patches_found">Nie znaleziono modyfikacji</string>
     <string name="patch_selection_no_source_patches_for_app">Żadne z włączonych źródeł nie zawiera modyfikacji dla tej aplikacji</string>
-    <string name="patch_selection_no_search_matches">Brak modyfikacji pasujących do wyszukiwania</string>
+    <string name="patch_selection_search_no_matches">Brak modyfikacji pasujących do "%1$s"</string>
     <string name="patch_selection_action_patch">Zmodyfikuj (%1$d)</string>
     <string name="patch_selection_filter_selected">Wybrane</string>
     <string name="patch_selection_configure_options_description">Skonfiguruj opcje</string>
@@ -415,7 +415,7 @@
     <string name="patch_selection_arch_keep">zachowaj</string>
     <string name="patch_selection_arch_strip">usuń</string>
     <string name="patch_selection_arch_not_in_apk">brak w pliku apk</string>
-    <string name="patch_selection_no_matches_in_bundle">Brak wyników w tym pakiecie</string>
+    <string name="patch_selection_bundle_search_no_matches">Brak modyfikacji w tym pakiecie pasujących do "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Brakuje pliku modyfikacji i nie udało się go pobrać: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Nie udało się wczytać listy modyfikacji: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Podgląd odpowiednika w poleceniu CLI</string>
@@ -711,6 +711,22 @@
     <string name="sources_page_summary">Włączono %1$d z %2$d, liczba modyfikacji: %3$d (w %4$d aplikacjach)</string>
     <string name="sources_page_priority_hint">Przeciągaj źródła, aby ustawić ich priorytet. Niższe numery mają pierwszeństwo, gdy dwa źródła zawierają tę samą modyfikację</string>
     <string name="sources_page_reloading">Ponowne wczytywanie źródeł…</string>
+    <string name="sources_page_reorder_disabled_hint">Przełącz na sortowanie ręczne i wyczyść filtry, aby przeciągać źródła i ustalać ich priorytet</string>
+    <string name="sources_sort_manual">Ręcznie</string>
+    <string name="sources_sort_enabled_first">Najpierw włączone</string>
+    <string name="sources_sort_last_updated">Ostatnia aktualizacja</string>
+    <string name="sources_sort_name_asc">Nazwa (A do Z)</string>
+    <string name="sources_sort_name_desc">Nazwa (Z do A)</string>
+    <string name="sources_filter_all">Wszystkie</string>
+    <string name="sources_filter_enabled">Włączone</string>
+    <string name="sources_filter_disabled">Wyłączone</string>
+    <string name="sources_filter_needs_attention">Wymagające uwagi</string>
+    <string name="sources_search_hint">Szukaj źródeł lub aplikacji</string>
+    <string name="sources_search_no_matches">Brak źródeł pasujących do "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Brak włączonych źródeł</string>
+    <string name="sources_filter_empty_disabled">Brak wyłączonych źródeł</string>
+    <string name="sources_filter_empty_issues">Żadne źródła nie wymagają uwagi</string>
+    <string name="sources_clear_filters">Pokaż wszystkie źródła</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Importuj z Managera</string>
     <string name="sources_import_step_export">W Morphe Manager otwórz Ustawienia → Kopia zapasowa → Ustawienia Morphe i dotknij Eksportuj</string>
@@ -763,6 +779,7 @@
     <string name="source_card_priority">Priorytet %1$d</string>
     <string name="source_card_enable_description">Włącz %1$s</string>
     <string name="versions_search_hint">Szukaj wersji</string>
+    <string name="versions_rail_search_no_matches">Brak wersji pasujących do "%1$s"</string>
     <string name="versions_in_use">W użyciu</string>
     <string name="versions_downloaded">Pobrana</string>
     <string name="versions_following_stable">Śledzenie wersji stabilnych</string>
@@ -785,6 +802,7 @@
     <string name="versions_universal_scope">Dowolna aplikacja</string>
     <string name="versions_new_app">Nowa aplikacja</string>
     <string name="versions_search_apps_and_patches">Szukaj aplikacji i modyfikacji</string>
+    <string name="versions_search_no_matches">Brak aplikacji ani modyfikacji pasujących do "%1$s"</string>
     <string name="versions_patch_removed">Usunięta</string>
     <string name="versions_patch_off">Domyślnie wyłączona</string>
     <string name="versions_patch_off_tip">Domyślnie wyłączona, o ile nie zostanie włączona ręcznie</string>
@@ -906,8 +924,8 @@
     <string name="home_multi_source_hint_title">Włączono wiele źródeł modyfikacji</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Licencje otwartoźródłowe</string>
-    <string name="licenses_dialog_empty_failed">// nie udało się wczytać licencji</string>
-    <string name="licenses_dialog_empty_no_matches">// brak wyników</string>
+    <string name="licenses_dialog_empty_failed">Nie udało się wczytać licencji</string>
+    <string name="licenses_search_no_matches">Brak bibliotek pasujących do "%1$s"</string>
     <string name="licenses_dialog_footer_matched">Dopasowano: %1$d / %2$d</string>
     <string name="licenses_search_placeholder">Szukaj bibliotek, ID SPDX, uniqueId…</string>
     <string name="licenses_row_authors_label">Autorzy</string>
@@ -916,7 +934,7 @@
     <string name="licenses_notice_button">Nota prawna</string>
     <string name="licenses_notice_title">Nota prawna Morphe</string>
     <string name="licenses_notice_subtitle">Wymagane uznanie autorstwa i oświadczenie o gwarancji (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// pełny tekst licencji nie został dołączony</string>
+    <string name="licenses_text_not_bundled">Pełny tekst licencji nie został dołączony</string>
     <string name="licenses_text_open_canonical">Otwórz kanoniczny tekst licencji:</string>
     <string name="licenses_text_open_license_button">Otwórz licencję</string>
     <!-- Settings -->
@@ -957,7 +975,7 @@
     <string name="settings_language_display_title">Język wyświetlania</string>
     <string name="settings_language_display_desc">Przetłumaczone przez społeczność na Crowdin</string>
     <string name="settings_reset_appearance">Zresetuj wygląd</string>
-    <string name="settings_search_no_results_for">Nic nie pasuje do "%1$s"</string>
+    <string name="settings_search_no_results_for">Brak ustawień pasujących do "%1$s"</string>
     <string name="settings_lock_title">Modyfikowanie %1$s</string>
     <string name="settings_lock_title_unknown">Modyfikowanie</string>
     <string name="settings_lock_description">Ustawienia wpływające na wynik modyfikowania są zablokowane podczas jego trwania. Ustawienia wyglądu pozostają dostępne</string>
@@ -1096,7 +1114,7 @@
     <string name="settings_section_language">Język</string>
     <string name="settings_language_dialog_title">Język aplikacji</string>
     <string name="settings_language_translate_title">Pomóż przetłumaczyć Morphe</string>
-    <string name="settings_language_search_no_results">Nie znaleziono wyników</string>
+    <string name="settings_language_search_no_matches">Brak języków pasujących do "%1$s"</string>
     <string name="settings_appearance_translation_language">Tłumacz treści na</string>
     <string name="settings_appearance_translation_language_automatic_description">Język aplikacji lub język systemu, gdy aplikacja jest po angielsku</string>
     <string name="settings_section_theme">Motyw</string>

@@ -125,7 +125,7 @@
         <item quantity="other">%1$d aplicaciones en cola</item>
     </plurals>
     <plurals name="batch_selected_count">
-        <item quantity="one">%1$d seleccionados</item>
+        <item quantity="one">%1$d seleccionado</item>
         <item quantity="other">%1$d seleccionados</item>
     </plurals>
     <plurals name="handoff_phones">

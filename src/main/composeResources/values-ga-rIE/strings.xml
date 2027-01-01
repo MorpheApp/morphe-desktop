@@ -198,7 +198,7 @@
     <string name="home_dialog_uninstall_message">Baineann sé seo %1$s den ghléas ceangailte. Coinnítear an APK paistithe ar diosca agus do stair mura roghnaíonn tú a mhalairt thíos</string>
     <string name="home_dialog_uninstall_also_forget">Bain ó do chuid aipeanna freisin</string>
     <string name="home_dialog_hide_title">Folaigh %1$s?</string>
-    <string name="home_dialog_hide_message">Déanfaidh %1$s a bheith folaithe ó liosta na n-aip. Is féidir leat é a athghcur ag aon ama ón gclár Folaithe nó é a aimsiú trí shucumaine</string>
+    <string name="home_dialog_hide_message">Beidh %1$s folaithe ó liosta na n-aip. Is féidir leat é a athchur ag aon ama ón gclár Folaithe nó é a aimsiú trí chuardach</string>
     <string name="home_dialog_unhide_all_title">Nocht gach aip?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Bainistigh foinsí</string>
@@ -384,7 +384,7 @@
     <string name="patch_selection_continue_on_error_description">Lean ar aghaidh ar earráid</string>
     <string name="patch_selection_no_patches_found">Níor aimsíodh aon phaiste</string>
     <string name="patch_selection_no_source_patches_for_app">Níl paistí don aip seo ag aon cheann de na foinsí atá cumasaithe agat.</string>
-    <string name="patch_selection_no_search_matches">Níl aon phaiste ag teacht le do chuardach</string>
+    <string name="patch_selection_search_no_matches">Níl aon phaiste ann a mheaitseálann "%1$s"</string>
     <string name="patch_selection_action_patch">Paiste (%1$d)</string>
     <string name="patch_selection_filter_selected">Roghnaithe</string>
     <string name="patch_selection_configure_options_description">Cumraigh roghanna</string>
@@ -415,7 +415,7 @@
     <string name="patch_selection_arch_keep">coinnigh</string>
     <string name="patch_selection_arch_strip">stiall</string>
     <string name="patch_selection_arch_not_in_apk">ní san APK</string>
-    <string name="patch_selection_no_matches_in_bundle">Níl aon mheaitseáil sa bhabhta seo</string>
+    <string name="patch_selection_bundle_search_no_matches">Níl aon phaiste sa bhabhta seo a mheaitseálann "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Tá an comhad paistí ar iarraidh agus níorbh fhéidir é a íoslódáil: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Teip ar liostú na paistí: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Réamhamharc ar an ordú CLI coibhéiseach</string>
@@ -511,7 +511,7 @@
     <string name="patcher_message_16">Ag brú amach cumhacht bhreise, cosúil le sú ó líomóid dhigiteach… 🍋</string>
     <string name="patcher_message_17">Ag spreagadh na haipe glacadh lena féin nua, níos fearr… 🌱</string>
     <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
-    <string name="patcher_message_18">Ag athrú forluí na haipe ó neamhpháistí go páistí… 📦⚛️</string>
+    <string name="patcher_message_18">Ag athrú forluí na haipe ó neamhphaisteáilte go paisteáilte… 📦⚛️</string>
     <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
     <string name="patcher_message_19">Tá fiabhras ar d’aipe, agus is é an t-aon oideas atá ann ná níos mó paistí… 🩺🔔</string>
     <string name="patcher_message_20">Ag baint na amaidí. Fan le do thoil… 🗑️</string>
@@ -592,7 +592,7 @@
     <string name="batch_patch_detail_no_selection">Níl aon phaistí roghnaithe don aip seo.</string>
     <string name="batch_patch_detail_failed_patch">Teip ar an paiste: %1$s</string>
     <string name="batch_patch_dialog_stop_title">Stop a dhéanamh de phaisteáil bhaisc?</string>
-    <string name="batch_patch_dialog_stop_message">Cuirfear deireadh leis an aip atá á paisteáil faoi láthair, agus sárófar na haipeanna eile atá sa scuaine. Coimeádfar na haipeanna atá paisteáilte cheana féin.</string>
+    <string name="batch_patch_dialog_stop_message">Cuirfear deireadh leis an aip atá á paisteáil faoi láthair, agus scipfear na haipeanna eile atá sa scuaine. Coimeádfar na haipeanna atá paisteáilte cheana féin.</string>
     <string name="batch_patch_dialog_stop_confirm">Stop an baisc</string>
     <string name="batch_patch_dialog_leave_title">Coinnigh an scuaine baisceanna don am atá le teacht?</string>
     <string name="batch_patch_dialog_leave_message">Is féidir leat an scuab seo a choinneáil chun tuilleadh aipeanna a chur leis agus tús a chur leis níos déanaí, nó é a ghlanadh anois.</string>
@@ -617,9 +617,9 @@
     <string name="batch_helper_waiting">Ag fanacht ar chúntóir íoslódála</string>
     <string name="batch_helper_downloading">Ag íoslódáil le cúntóir…</string>
     <string name="batch_helper_downloading_percent">Ag íoslódáil le cúntóir · %1$s</string>
-    <string name="batch_helper_cancelled"> instantiate Díalta sa chúntóir</string>
-    <string name="batch_helper_failed">Éirigh an cúntóir failure APK a íoslódáil</string>
-    <string name="batch_helper_wrong_file">D’fhág an cúntóir APK neamshaolta agus scriosadh é</string>
+    <string name="batch_helper_cancelled">Cealaithe sa chúntóir</string>
+    <string name="batch_helper_failed">Theip ar an gcúntóir APK a íoslódáil</string>
+    <string name="batch_helper_wrong_file">Thug an cúntóir APK gan súil leis ar ais agus scriosadh é</string>
     <!-- Icon Studio -->
     <string name="icon_studio_title">Stiúideo Deilbhíní</string>
     <string name="icon_studio_shape_circle">Ciorcal</string>
@@ -710,18 +710,35 @@
     <string name="sources_page_summary">%1$d as %2$d cumasaithe, %3$d paiste thar %4$d aip</string>
     <string name="sources_page_priority_hint">Tarraing foinsí chun tosaíocht a shocrú. Bíonn tosaíocht ag uimhreacha níos ísle nuair a bhíonn an paiste céanna i gceist i dhá fhoinse</string>
     <string name="sources_page_reloading">Foinsí á n-athlódáil…</string>
+    <string name="sources_page_reorder_disabled_hint">Athraigh go Sórtáil Lámha agus glan scagairte chun foinsí a tharraingt isteach i nós priority</string>
+    <string name="sources_sort_manual">Láimhe</string>
+    <string name="sources_sort_enabled_first">Cumasaithe ar dtús</string>
+    <string name="sources_sort_last_updated">Nuashonraithe is déanaí</string>
+    <string name="sources_sort_name_asc">Ainm (A go Z)</string>
+    <string name="sources_sort_name_desc">Ainm (Z go A)</string>
+    <string name="sources_filter_all">Uile</string>
+    <string name="sources_filter_enabled">Cumasaithe</string>
+    <string name="sources_filter_disabled">Díchumasaithe</string>
+    <string name="sources_filter_needs_attention">Teastaíonn aird</string>
+    <string name="sources_search_hint">Cuardaigh foinsí nó aipprecipitationí</string>
+    <string name="sources_search_no_matches">Níl aon fhoinsí a mheaitseálann "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Níl aon fhoinsí cumasaithe ann</string>
+    <string name="sources_filter_empty_disabled">Níl aon fhoinsí díchumasaithe ann</string>
+    <string name="sources_filter_empty_issues">Níl aon fhoinsí ag teastáil aird orthu</string>
+    <string name="sources_clear_filters">Taispeáin gach foinse</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
-    <string name="sources_import">Iompórtáil ó Bainisteoir一项</string>
+    <string name="sources_import">Iompórtáil ó Bainisteoir</string>
     <string name="sources_import_step_export">I Morphe Manager, oscail Socruithe → Taisceáil → Socruithe Morphe agus tapáil Export</string>
     <string name="sources_import_step_save">Coinnigh Foinsí roghnaithe agus sábháil an comhad</string>
     <string name="sources_import_step_choose">Bog an comhad go dtí an ríomhaire seo agus roghnaigh é thíos</string>
-    <string name="sources_import_local_note">Ní iompórtáiltear comhaid .mpp áitiúla. Cuir leo arís le Cuir fonsa le</string>
+    <string name="sources_import_local_note">Ní iompórtáiltear comhaid .mpp áitiúla. Cuir leo arís le Cuir foinse leis</string>
     <string name="sources_import_choose_file">Roghnaigh comhad</string>
-    <string name="sources_import_error_invalid">Ní comhad socruithe é seo anaonraíodh ó Morphe Manager</string>
-    <string name="sources_import_error_empty">Níl aon fhoinsí le hiompórtáil sa comhad seo. Roghnaigh Foinsí nuair aonraíonn tú é ó Bainisteoir</string>
+    <string name="sources_import_error_invalid">Ní comhad socruithe é seo a easpórtáladh ó Morphe Manager</string>
+    <string name="sources_import_error_empty">Níl aon fhoinsí le hiompórtáil sa comhad seo. Roghnaigh Foinsí nuair a easpórtálann tú é ó Bainisteoir</string>
+    <string name="sources_import_added_and_skipped">%1$d curtha leis, %2$d fágtha ar lár</string>
     <string name="sources_export">Easpórtáil don Bhainisteoir</string>
     <string name="sources_export_local_note">Ní háireofar comhaid .mpp áitiúla</string>
-    <string name="sources_export_success">Easpórtáilte na foinsí. Sa Bhainisteoir, iompórtáil an comhad le "Ceangail le ceann existing"</string>
+    <string name="sources_export_success">Easpórtáilte na foinsí. Sa Bhainisteoir, iompórtáil an comhad le "Ceangail le ceann atá ann cheana"</string>
     <string name="sources_export_failed">Níorbh fhéidir na foinsí a easpórtáil</string>
     <string name="source_card_version">Leagan</string>
     <string name="source_card_refresh_tooltip">Seiceáil arís</string>
@@ -761,6 +778,7 @@
     <string name="source_card_priority">Tosaíocht %1$d</string>
     <string name="source_card_enable_description">Cumasaigh %1$s</string>
     <string name="versions_search_hint">Cuardaigh leaganacha</string>
+    <string name="versions_rail_search_no_matches">Níl aon leagan a mheaitseálann "%1$s"</string>
     <string name="versions_in_use">In úsáid</string>
     <string name="versions_downloaded">Íoslódáilte</string>
     <string name="versions_following_stable">Ag leanúint cobhsaí</string>
@@ -783,6 +801,7 @@
     <string name="versions_universal_scope">Aon aip</string>
     <string name="versions_new_app">Aip nua</string>
     <string name="versions_search_apps_and_patches">Cuardaigh aipeanna agus paistí</string>
+    <string name="versions_search_no_matches">Níl aon aipéanna ná phaistí a mheaitseálann "%1$s"</string>
     <string name="versions_patch_removed">Bainte</string>
     <string name="versions_patch_off">Múchta de réir réamhshocraithe</string>
     <string name="versions_patch_off_tip">Díchumasaithe de réir réamhshocraithe mura bhfuil sé cumasaithe de láimh</string>
@@ -894,7 +913,7 @@
     <string name="update_banner_failed">Theip ar an nuashonrú</string>
     <string name="update_banner_restart_button">Atosaigh anois</string>
     <string name="update_banner_open_releases">Eisiúintí oscailte</string>
-    <string name="update_banner_homebrew_hint">Bainistithe ag Homebrew · rith uasghrádú grúdaireachta morphe</string>
+    <string name="update_banner_homebrew_hint">Bainistithe ag Homebrew · rith brew upgrade morphe</string>
     <string name="update_banner_progress_size">%1$s / %2$s</string>
     <string name="home_updating_sources">Ag nuashonrú na foinsí…</string>
     <string name="home_update_success">Foinsí nuashonraithe críochnaithe</string>
@@ -904,8 +923,8 @@
     <string name="home_multi_source_hint_title">Cumasaithe paiste ilfhoinsí</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Ceadúnais Foinse Oscailte</string>
-    <string name="licenses_dialog_empty_failed">// theip ar cheadúnais a lódáil</string>
-    <string name="licenses_dialog_empty_no_matches">// gan aon mheaitseálacha</string>
+    <string name="licenses_dialog_empty_failed">Theip ar cheadúnais a lódáil</string>
+    <string name="licenses_search_no_matches">Níl aon leabharlanna a mheaitseálann "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d meaitseáilte</string>
     <string name="licenses_search_placeholder">Cuardaigh leabharlanna, SPDX id, uniqueId…</string>
     <string name="licenses_row_authors_label">Údair</string>
@@ -914,7 +933,7 @@
     <string name="licenses_notice_button">Fógra</string>
     <string name="licenses_notice_title">Fógra Morphe</string>
     <string name="licenses_notice_subtitle">Ráiteas riachtanach aitheantais &amp; baránta (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// níl téacs iomlán an cheadúnais san áireamh</string>
+    <string name="licenses_text_not_bundled">Níl téacs iomlán an cheadúnais san áireamh</string>
     <string name="licenses_text_open_canonical">Oscail téacs canónta an cheadúnais:</string>
     <string name="licenses_text_open_license_button">Oscail ceadúnas</string>
     <!-- Settings -->
@@ -955,7 +974,7 @@
     <string name="settings_language_display_title">Teanga taispeána</string>
     <string name="settings_language_display_desc">Aistrithe ag an bpobal ar Crowdin</string>
     <string name="settings_reset_appearance">Athshocraigh an chuma</string>
-    <string name="settings_search_no_results_for">Níl aon rud a mheaitseálann le "%1$s"</string>
+    <string name="settings_search_no_results_for">Níl aon socrú a mheaitseálann "%1$s"</string>
     <string name="settings_lock_title">Ag paisteáil %1$s</string>
     <string name="settings_lock_title_unknown">Ag paisteáil</string>
     <string name="settings_lock_description">Tá socruithe a théann i bhfeidhm ar aschur an phaitseála faoi ghlas fad is atá an phaitseáil ar siúl. Fanann socruithe cuma ar fáil</string>
@@ -995,7 +1014,7 @@
     <string name="settings_after_install_subtitle">Teastaíonn gléas nasctha</string>
     <string name="settings_signing_subtitle">Stór eochracha a úsáidtear chun comhaid APK paiteáilte a shíniú</string>
     <string name="settings_signing_keystore_title">Stór eochracha</string>
-    <string name="settings_signing_same_key_note">Ní dhéanann Android feidhmchlár a nuashonrú ach amháin má tá sé sínithe leis an eochair chéanna. Má úsáideann an feidhmchlár atá suiteáilte eochair dhifriúil, roghnaigh an stór eochracha sin anseo. Eascraíonn Morphe Manager a eochair i Socruithe → Tátáil → Eochair sínithe</string>
+    <string name="settings_signing_same_key_note">Ní dhéanann Android aip a nuashonrú ach amháin má tá sí sínithe leis an eochair chéanna. Má úsáideann an aip atá suiteáilte eochair dhifriúil, roghnaigh an stór eochracha sin anseo. Easpórtálann Morphe Manager a eochair i Socruithe → Taisceáil → Eochair sínithe</string>
     <string name="settings_strip_libs_subtitle">Ní choinnítear ach ailtireachtaí roghnaithe san APK paisteáilte</string>
     <string name="settings_developer_subtitle">Do fhorbróirí paiste</string>
     <string name="settings_about_up_to_date">Cothrom le dáta</string>
@@ -1044,8 +1063,8 @@
     <string name="settings_cache_desc_logs">Comhaid loga aipeanna agus dumpálacha logcat gléasanna</string>
     <string name="settings_cache_desc_app_icons">Deilbhíní ó APKanna, ó ghléasanna agus ón Play Store</string>
     <string name="settings_cache_desc_avatars">Abhatár rannpháirtí agus tacaíochta taiscthe</string>
-    <string name="settings_cache_desc_translations">Aistrithe tógtha de loga athruithe agus cur Siúcra ar thuairiscí</string>
-    <string name="settings_cache_desc_downloaded_apks">APKá bunáisteach íoslódáilte ag apps cúntóra</string>
+    <string name="settings_cache_desc_translations">Aistrithe tógtha de loga athruithe agus cur síos ar phaistí</string>
+    <string name="settings_cache_desc_downloaded_apks">APKanna bunaidh íoslódáilte ag aipeanna cúntóra</string>
     <string name="settings_preview_title">Réamhamharc beo</string>
     <string name="settings_preview_subtitle">Tagann athruithe i bhfeidhm láithreach</string>
     <string name="settings_preview_footnote">Réamhamharc scálaithe den scáileán baile, ag léiriú an téama, an datha aicinn, na gcoirnéal, na n-imlínte, na beochana cúlra agus na gcártaí aipeanna</string>
@@ -1094,7 +1113,7 @@
     <string name="settings_section_language">Teanga</string>
     <string name="settings_language_dialog_title">Teanga an aip</string>
     <string name="settings_language_translate_title">Cabhraigh le Morphe a aistriú</string>
-    <string name="settings_language_search_no_results">Níor aimsíodh aon torthaí</string>
+    <string name="settings_language_search_no_matches">Níl aon teangacha a mheaitseálann "%1$s"</string>
     <string name="settings_appearance_translation_language">Aistrigh ábhar go</string>
     <string name="settings_appearance_translation_language_automatic_description">Teanga an aip, nó teanga an chórais nuair a bhíonn an aip i mBéarla</string>
     <string name="settings_section_theme">Téama</string>
@@ -1215,7 +1234,7 @@
     <string name="settings_cache_category_downloaded_apks">APKá íoslódáilte</string>
     <string name="settings_cache_category_translations">Aistriúcháin</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Scrios APKá íoslódáilte?</string>
-    <string name="settings_cache_confirm_downloaded_apks_message">Scriosfar APKá bunáisteach íoslódáilte ag apps cúntóra anseo. Ní bíðfidh tionchar ar bhunáistigh a choimeádadh ná ar apps patched</string>
+    <string name="settings_cache_confirm_downloaded_apks_message">Scriosfaidh sé seo APKanna bunaidh a d’íoslódáil aipeanna cúntóra. Ní bheidh tionchar ar APKanna bunaidh a coinníodh ná ar aipeanna paisteáilte</string>
     <string name="settings_cache_confirm_translations_title">Glan aistriúcháin?</string>
     <string name="settings_cache_confirm_translations_message">Scriosann sé seo aistriúcháin taiscealaite den chlog changbhála agus dea-scríbhinn phaistí. Beidh siad á gfháil arís nuair a bhíonn gá leo</string>
     <string name="settings_cache_category_cleared">Glanadh %1$s</string>
@@ -1301,31 +1320,31 @@
     <string name="settings_access_token_unreachable">Níorbh fhéidir teagmháil a dhéanamh le %1$s chun an comhartha seo a sheiceáil</string>
     <!-- Settings - APK Download Helpers -->
     <string name="settings_section_download_helpers">Cúntóirí íoslódála APK</string>
-    <string name="settings_download_helpers_subtitle">Is féidir le aip chúnta APKá bunleaghsa a íoslódáil duit</string>
+    <string name="settings_download_helpers_subtitle">Is féidir le aip chúnta APKanna bunaidh a íoslódáil duit</string>
     <string name="settings_download_helpers_apps_title">Aip chúnta</string>
-    <string name="settings_download_helpers_apps_desc">Ardaíonn aipeanna cúnaigh iad féin an chéad uair a rithtear iad. Ní úsáidtear ach cúnaigh iontaofa, agus seiceálann Morphe gach comhad sula n-athraítear é</string>
+    <string name="settings_download_helpers_apps_desc">Cláraíonn aipeanna cúntóra iad féin an chéad uair a rithtear iad. Ní úsáidtear ach cúntóirí iontaofa, agus seiceálann Morphe gach comhad sula bpaisteáiltear é</string>
     <string name="settings_download_helpers_trusted_count">Iontaofa: %1$d as %2$d</string>
     <string name="settings_download_helpers_rescan">Scanáil arís</string>
     <string name="settings_download_helpers_add">Cuir cúntóir leis…</string>
     <string name="settings_download_helpers_add_title">Roghnaigh app cúnaigh</string>
     <string name="settings_download_helpers_add_no_answer">Ní fhreagair an comhad a roghnaíodh mar chúnaigh íoslódála</string>
     <string name="settings_download_helpers_add_invalid">Thug an comhad a roghnaíodh méadashonra cúnaigh mícheart ar ais</string>
-    <string name="settings_download_helpers_add_not_saved">Ní raith sé an cúnaigh a shábháil i bhfólder na cúnaigh</string>
+    <string name="settings_download_helpers_add_not_saved">Níorbh fhéidir an cúntóir a shábháil i bhfillteán an chúntóra</string>
     <string name="settings_download_helpers_empty_title">Níl aon aipeanna cúntóra fós</string>
-    <string name="settings_download_helpers_empty_desc">Rith app cúnaigh uair amháin chun í a ardú anseo, nó cuir isteach í go lámha. Fiafraigh Morphe an bhfuil iontaoibh aici sula n-úsáidtear í</string>
+    <string name="settings_download_helpers_empty_desc">Rith aip chúntóra uair amháin chun í a chlárú anseo, nó cuir isteach í go lámha. Fiafraigh de Morphe an bhfuil iontaoibh aici sula n-úsáidtear í</string>
     <string name="settings_download_helpers_untrust">Ná bíodh muinín ann</string>
     <string name="settings_download_helpers_tag_trusted">Meithealta</string>
     <string name="settings_download_helpers_tag_not_trusted">Ní meithealta</string>
     <string name="settings_download_helpers_tag_missing">Ar iarraidh</string>
     <string name="settings_download_helpers_tag_updated">Nuashonraithe ó %1$s</string>
     <string name="settings_download_helpers_untrusted_desc">Ní úsáidtear go dtí go mbeidh iontaoibh aici</string>
-    <string name="settings_download_helpers_missing_desc">Ní bhfugai comhad cúnaigh. Rith é arís ón áit nua, nó déan é a dhearmad</string>
+    <string name="settings_download_helpers_missing_desc">Níor aimsíodh comhad an chúntóra. Rith é arís ón áit nua, nó déan é a dhearmad</string>
     <string name="settings_download_helpers_open_right_away">Oscail an cúntóir láithreach</string>
-    <string name="settings_download_helpers_open_right_away_desc">Scaipann antáblóg íoslódála agus osclaíonn an cúntóir iontaofa go díreach nuair nach bhfuil ach ceann amháin iontaofa</string>
+    <string name="settings_download_helpers_open_right_away_desc">Scipeálann an roghchlár íoslódála agus osclaíonn an cúntóir iontaofa go díreach nuair nach bhfuil ach ceann amháin iontaofa</string>
     <string name="settings_download_helpers_batch">Íoslódáil APKanna go huathoibríoch i mbaisceanna</string>
-    <string name="settings_download_helpers_batch_desc">Íoslódaíonn APKanna atá missing do apps sa chéile seo ag baint úsáide as an gcéad chúntóir iontaofa</string>
+    <string name="settings_download_helpers_batch_desc">Íoslódaíonn APKanna atá ar iarraidh d’aipeanna sa scuaine ag baint úsáide as an gcéad chúntóir iontaofa</string>
     <string name="settings_download_helpers_docs">An bhfuil tú ag tógáil cúntóir?</string>
-    <string name="settings_download_helpers_docs_desc">Doiciméadú maidir le JAR nó cúntóir rannaithe a thógáil atá comhtháirí le Morphe</string>
+    <string name="settings_download_helpers_docs_desc">Doiciméadú maidir le cúntóir JAR nó inrite a thógáil atá comhoiriúnach le Morphe</string>
     <!-- App Info Dialog -->
     <string name="about_component">Deasc</string>
     <string name="about_version_patcher">Paisteálaí v%1$s</string>
@@ -1482,7 +1501,7 @@
     <string name="handoff_unmount">Díghléasadh</string>
     <string name="handoff_another_phone">Gléas eile</string>
     <string name="handoff_fail_other_key_title">Úsáideann %1$s ar %2$s eochair dhifriúil</string>
-    <string name="handoff_fail_other_key_desc">Tá an feidhmchlár atá suiteáilte sínithe le heochair dhifriúil. Athshéil é, nó sínigh leis an stór eochracha céanna. Má rinne Morphe Manager pátcháil air, eascraigh an eochair ansin i Socruithe → Tátáil → Eochair sínithe, roghnaigh í sna socruithe sínithe anseo agus déan pátcháil arís</string>
+    <string name="handoff_fail_other_key_desc">Tá an aip atá suiteáilte sínithe le heochair dhifriúil. Athsholáthair í, nó sínigh leis an stór eochracha céanna. Má phaisteáil Morphe Manager í, easpórtáil an eochair ansin i Socruithe → Taisceáil → Eochair sínithe, roghnaigh í sna socruithe sínithe anseo agus déan paisteáil arís</string>
     <string name="handoff_fail_version_title">Mí-mheaitseáil leaganacha de %1$s</string>
     <string name="handoff_fail_version_desc">Teastaíonn an leagan céanna leis an APK seo le haghaidh gléasadh fréimhe. Déan an aip bhunaidh a nuashonrú ó Google Play ar dtús</string>
     <string name="handoff_fail_no_stock_title">Níl an stoc %1$s suiteáilte</string>
@@ -1496,7 +1515,7 @@
     <string name="handoff_copy_error">Earráid chóipeála</string>
     <string name="handoff_signing_settings">Socruithe sínithe</string>
     <string name="handoff_other_key_title">Úsáideann %2$s ar %1$s eochair dhifriúil</string>
-    <string name="handoff_other_key_desc">Ní féidir le Android feidhmchlár a nuashonrú má tá sé sínithe le heochair dhifriúil. Athshéil an feidhmchlár atá ann, nó sínigh leis an stór eochracha céanna. Má rinne Morphe Manager pátcháil air, eascraigh an eochair ansin i Socruithe → Tátáil → Eochair sínithe, roghnaigh í sna socruithe sínithe anseo agus déan pátcháil arís</string>
+    <string name="handoff_other_key_desc">Ní féidir le Android aip a nuashonrú má tá sí sínithe le heochair dhifriúil. Athsholáthair an aip atá ann, nó sínigh leis an stór eochracha céanna. Má phaisteáil Morphe Manager í, easpórtáil an eochair ansin i Socruithe → Taisceáil → Eochair sínithe, roghnaigh í sna socruithe sínithe anseo agus déan paisteáil arís</string>
     <string name="handoff_replace_and_install">Athchuir agus suiteáil</string>
     <string name="handoff_wipe_title">Díshuiteáil %1$s ó %2$s ar dtús</string>
     <string name="handoff_wipe_desc">Má dhéantar díshuiteáil, scriostar gach sonra a bhaineann leis an aip go buan. Tosóidh an aip phaisteáilte ón tús</string>
@@ -1587,10 +1606,10 @@
     <string name="download_helper_busy_desc">Tá íoslódáil eile in ullmhothú</string>
     <string name="download_helper_open_in_browser">Oscail sa bhrabhsálaí</string>
     <string name="download_helper_open_in_browser_desc">Oscail an leathanach íoslódála i do bhráusear</string>
-    <string name="download_helper_untrusted_note">D’aimhníodh %1$s ach níl muinín go henüz ann, mar sin ní thairgtear é anseo</string>
+    <string name="download_helper_untrusted_note">Fuarthas %1$s ach níl muinín go fóill ann, mar sin ní thairgtear é anseo</string>
     <string name="download_helper_review">Athbhreithniú ar %1$s</string>
     <string name="download_helper_trust_title">Muinín a bheith agat as an gcúntóir seo?</string>
-    <string name="download_helper_trust_subtitle">D’aimhníodh cabhrach íoslódála APK nua ar an ríomhaire seo</string>
+    <string name="download_helper_trust_subtitle">Fuarthas cúntóir íoslódála APK nua ar an ríomhaire seo</string>
     <string name="download_helper_version">v%1$s</string>
     <!-- Version and self-reported author of a download helper -->
     <string name="download_helper_version_by">v%1$s · ó %2$s</string>
@@ -1598,9 +1617,9 @@
     <string name="download_helper_trust_runs">Comhad</string>
     <string name="download_helper_trust_sends">Roinneadh le cabhrach</string>
     <string name="download_helper_trust_sends_app">Aip agus leagan roghnaithe</string>
-    <string name="download_helper_trust_sends_folder">Foladair íoslódála sealadach</string>
+    <string name="download_helper_trust_sends_folder">Fillteán íoslódála sealadach</string>
     <string name="download_helper_trust_never_sends">Ná roinn riamh</string>
-    <string name="download_helper_trust_never_sends_keys">Eochrí síniú agus páṡfhriúil</string>
+    <string name="download_helper_trust_never_sends_keys">Eochrí síniú agus pasfhocail</string>
     <string name="download_helper_trust_never_sends_settings">Socruithe app agus aipí phaisteáilte</string>
     <string name="download_helper_trust_warning">Ritheann aipí cabhrach go díreach ar do ríomhaire, mar sin ná cuir muinín ach in aipeanna a bhfuil aithne agat orthu. Seiceálann Morphe fós an pacáiste agus an leagan de gach comhad atá ar ais roimh phaisteáil</string>
     <string name="download_helper_run_file_title">An rith an comhad seo?</string>
@@ -1610,27 +1629,27 @@
     <string name="download_helper_not_now">Ní anois</string>
     <string name="download_helper_getting_with">Ag íoslódáil le %1$s</string>
     <string name="download_helper_failed_title">Éirigh %1$s go teip ag íoslódáil</string>
-    <string name="download_helper_cancelled_title"> 取áilte i %1$s</string>
-    <string name="download_helper_wrong_file_title">Níl an APK ag coincided le %1$s %2$s</string>
+    <string name="download_helper_cancelled_title">Curtha ar ceal i %1$s</string>
+    <string name="download_helper_wrong_file_title">Níl an APK ag teacht le %1$s %2$s</string>
     <!-- Field label above target ABI and device form factor, e.g. arm64-v8a · Phone -->
-    <string name="download_helper_for_label">Spresize</string>
+    <string name="download_helper_for_label">Sprioc</string>
     <string name="download_helper_step_started">Tús curtha i %1$s</string>
     <string name="download_helper_step_downloading">Ag íoslódáil le %1$s</string>
     <string name="download_helper_step_downloaded">Íoslódáilte</string>
     <string name="download_helper_step_checking">Ag fíorú APK</string>
     <string name="download_helper_step_cancelled">Curtha ar ceal</string>
     <string name="download_helper_keep_using">Is féidir leat leanúint ag baint úsáide as Morphe agus APK ag íoslódáil</string>
-    <string name="download_helper_said">Teacht ó %1$s</string>
-    <string name="download_helper_failed_no_reason">Thóg an aip chúnta slán gan toradh a thabhairt ar ais</string>
+    <string name="download_helper_said">Teachtaireacht ó %1$s</string>
+    <string name="download_helper_failed_no_reason">Chuaigh an aip chúnta as gan toradh a thabhairt ar ais</string>
     <string name="download_helper_could_not_start">Ní raibh féidir leis an aip chúnta a thosú. Seiceáil an bhfuil an comhad ann fós agus an féidir é a rith ar an ríomhaire seo</string>
-    <string name="download_helper_no_file">Ní shártaigh an app cúnaí comhad .apk, .apkm, .xapk, nó .apks bailí amháin</string>
-    <string name="download_helper_split_not_allowed">Dhángair an app cúnaí taifead APK scaipthe, ach tá APK iomlán riachtnúla</string>
-    <string name="download_helper_cancelled_body">Stopadh an íoslódáil san app cúnaí sula cuireadh sí i cranks</string>
+    <string name="download_helper_no_file">Níor thug an aip chúnta comhad .apk, .apkm, .xapk, nó .apks bailí amháin ar ais</string>
+    <string name="download_helper_split_not_allowed">Thug an aip chúnta comhad APK scoilte ar ais, ach is gá APK iomlán</string>
+    <string name="download_helper_cancelled_body">Stopadh an íoslódáil san aip chúnta sula raibh sí críochnaithe</string>
     <string name="download_helper_checked_file">Theip ar fhíorú</string>
-    <string name="download_helper_wrong_file_body">Dhángair an app cúnaí %1$s in ionad %2$s. Baineadh an comhad</string>
+    <string name="download_helper_wrong_file_body">Thug an aip chúnta %1$s in ionad %2$s. Baineadh an comhad</string>
     <string name="download_helper_not_saved_title">Níorbh fhéidir %1$s %2$s a shábháil</string>
-    <string name="download_helper_not_saved_body">Níorbh fhéidir an APK a íoslódála a shábháil. Seiceáil an bhfuil go leor spás sa dics</string>
-    <string name="download_helper_unreadable_file">Ní raith an APK a sholáthraigh an app cúnaigh. Díbáilthe an comhad</string>
+    <string name="download_helper_not_saved_body">Níorbh fhéidir an APK íoslódáilte a shábháil. Seiceáil an bhfuil go leor spás saor sa diosca</string>
+    <string name="download_helper_unreadable_file">Níorbh fhéidir an APK a sholáthair an aip chúnta a léamh. Baineadh an comhad</string>
     <string name="download_helper_try_version">Déan iarracht %1$s</string>
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Íoslódáilte ag</string>

@@ -276,12 +276,24 @@
     <string name="home_greeting_evening_3">Out na? Mag-patch muna ng kahit ano</string>
     <string name="home_greeting_late_night_1">Gising pa? Gising din ang mga app na kailangang i-patch</string>
     <string name="home_greeting_late_night_2">Late night patch session? Respect</string>
-    <string name="home_greeting_late_night_3">Night owl mode: activated</string>
-    <string name="home_greeting_super_late_1">Peak patching hours… allegedly</string>
+    <string name="home_greeting_late_night_3">Night owl mode: naka-on na</string>
+    <string name="home_greeting_super_late_1">Peak patching hours… daw</string>
     <string name="home_greeting_super_late_2">Hindi makatulog? Mag-patch muna</string>
     <string name="home_greeting_super_late_3">Sa puntong ito, magpuyat na lang at mag-patch</string>
     <string name="home_greeting_super_late_4">Ikaw at ang mga server, parehong gising</string>
     <string name="home_greeting_super_late_5">Nocturnal at produktibo</string>
+    <string name="home_greeting_halloween_1">Trick o patch?</string>
+    <string name="home_greeting_halloween_2">Walang multo sa mga APK na ito, na-check namin</string>
+    <string name="home_greeting_halloween_3">Panahon ng katatakutan, mga sariwang patch</string>
+    <string name="home_greeting_halloween_4">May masamang paparating dito, nagpapa-patch na</string>
+    <string name="home_greeting_winter_1">Maligayang Kapaskuhan, mga sariwang patch</string>
+    <string name="home_greeting_winter_2">Hayaang umulan ng niyebe, hayaang mag-patch</string>
+    <string name="home_greeting_winter_3">Bagong Taon, mga bagong patch</string>
+    <string name="home_greeting_winter_4">Nagpapa-patch sa niyebe</string>
+    <string name="home_greeting_new_year_1">Maligayang Bagong Taon!</string>
+    <string name="home_greeting_new_year_2">Nagbibilang pababa sa mga bagong patch</string>
+    <string name="home_greeting_new_year_3">Bagong taon, pareho pa ring walang ad ang mga app</string>
+    <string name="home_greeting_new_year_4">Wala na ang mga lumang bersyon, narito na ang mga bago</string>
     <string name="home_action_reinstall_to_device">I-reinstall (ADB)</string>
     <string name="home_drag_overlay_title">I-drop ang APK(s) kahit saan para i-patch</string>
     <string name="home_drag_overlay_subtitle">Mag-drop ng 1 file para i-stage &amp; i-inspect · Mag-drop ng 2+ files para buksan ang Batch Patcher</string>
@@ -367,11 +379,12 @@
     <string name="patch_selection_cmd_preview">Preview ng command</string>
     <string name="patch_selection_root_mode_description">Mode ng root mount</string>
     <string name="patch_selection_lock_unavailable">Hindi available para sa root mount</string>
+    <string name="patch_selection_lock_required">Kinakailangan</string>
     <string name="patch_selection_continue_on_error_tooltip">Magpatuloy sa pag-patch kahit mabigo ang isang patch</string>
     <string name="patch_selection_continue_on_error_description">Magpatuloy kahit may error</string>
     <string name="patch_selection_no_patches_found">Walang nakita na patch</string>
     <string name="patch_selection_no_source_patches_for_app">Wala sa iyong mga naka-enable na source ang may patch para sa app na ito</string>
-    <string name="patch_selection_no_search_matches">Walang patch na tumutugma sa iyong paghahanap</string>
+    <string name="patch_selection_search_no_matches">Walang mga patch na tumutugma sa "%1$s"</string>
     <string name="patch_selection_action_patch">I-patch (%1$d)</string>
     <string name="patch_selection_filter_selected">Napili</string>
     <string name="patch_selection_configure_options_description">I-configure ang mga option</string>
@@ -402,7 +415,7 @@
     <string name="patch_selection_arch_keep">panatilihin</string>
     <string name="patch_selection_arch_strip">alisin</string>
     <string name="patch_selection_arch_not_in_apk">wala sa apk</string>
-    <string name="patch_selection_no_matches_in_bundle">Walang tugma sa bundle na ito</string>
+    <string name="patch_selection_bundle_search_no_matches">Walang mga patch sa bundle na ito na tumutugma sa "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Nawawala ang patch file at hindi ito ma-download: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Nabigo ang paglista ng mga patch: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">I-preview ang katumbas na CLI command</string>
@@ -697,6 +710,22 @@
     <string name="sources_page_summary">%1$d sa %2$d ang naka-enable, %3$d patch sa %4$d app</string>
     <string name="sources_page_priority_hint">I-drag ang mga mapagkukunan para itakda ang priyoridad. Mas may priyoridad ang mga mas mababang numero kapag ang dalawang mapagkukunan ay may parehong patch</string>
     <string name="sources_page_reloading">Iniloload muli ang mga mapagkukunan…</string>
+    <string name="sources_page_reorder_disabled_hint">Lumipat sa Manual sort at linisin ang mga filter upang i-drag ang mga source sa priority order</string>
+    <string name="sources_sort_manual">Manu-mano</string>
+    <string name="sources_sort_enabled_first">Naka-enable muna</string>
+    <string name="sources_sort_last_updated">Huling na-update</string>
+    <string name="sources_sort_name_asc">Pangalan (A hanggang Z)</string>
+    <string name="sources_sort_name_desc">Pangalan (Z hanggang A)</string>
+    <string name="sources_filter_all">Lahat</string>
+    <string name="sources_filter_enabled">Pinagana</string>
+    <string name="sources_filter_disabled">Nakapatay</string>
+    <string name="sources_filter_needs_attention">Kailangan ng atensyon</string>
+    <string name="sources_search_hint">Maghanap ng mga source o app</string>
+    <string name="sources_search_no_matches">Walang mga source na tumutugma sa "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Walang mga naka-enable na source</string>
+    <string name="sources_filter_empty_disabled">Walang mga naka-disable na source</string>
+    <string name="sources_filter_empty_issues">Walang mga source na kailangan ng atensyon</string>
+    <string name="sources_clear_filters">Ipakita ang lahat ng mga source</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Mag-import mula sa Manager</string>
     <string name="sources_import_step_export">Sa Morphe Manager, buksan ang Settings → Backup → Morphe settings at i-tap ang Export</string>
@@ -749,6 +778,7 @@
     <string name="source_card_priority">Priyoridad %1$d</string>
     <string name="source_card_enable_description">Paganahin ang %1$s</string>
     <string name="versions_search_hint">Maghanap ng mga bersyon</string>
+    <string name="versions_rail_search_no_matches">Walang mga bersyon na tumutugma sa "%1$s"</string>
     <string name="versions_in_use">Ginagamit</string>
     <string name="versions_downloaded">Na-download na</string>
     <string name="versions_following_stable">Sumusunod sa stable</string>
@@ -771,6 +801,7 @@
     <string name="versions_universal_scope">Kahit anong app</string>
     <string name="versions_new_app">Bagong app</string>
     <string name="versions_search_apps_and_patches">Maghanap ng mga app at patch</string>
+    <string name="versions_search_no_matches">Walang mga app o patch na tumutugma sa "%1$s"</string>
     <string name="versions_patch_removed">Inalis</string>
     <string name="versions_patch_off">Naka-off sa default</string>
     <string name="versions_patch_off_tip">Naka-disable sa default maliban kung i-enable nang manu-mano</string>
@@ -892,8 +923,8 @@
     <string name="home_multi_source_hint_title">Maramihang mga mapagkukunang patch ang naka-enable</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Mga Open Source na lisensya</string>
-    <string name="licenses_dialog_empty_failed">// nabigo ang pag-load ng mga lisensya</string>
-    <string name="licenses_dialog_empty_no_matches">// walang tugma</string>
+    <string name="licenses_dialog_empty_failed">Nabigong i-load ang mga lisensya</string>
+    <string name="licenses_search_no_matches">Walang mga library na tumutugma sa "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d ang tumugma</string>
     <string name="licenses_search_placeholder">Maghanap ng mga library, SPDX id, uniqueId…</string>
     <string name="licenses_row_authors_label">Mga may-akda</string>
@@ -902,7 +933,7 @@
     <string name="licenses_notice_button">Paunawa</string>
     <string name="licenses_notice_title">Paunawa ng Morphe</string>
     <string name="licenses_notice_subtitle">Kinakailangang attribution &amp; warranty statement (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// hindi kasama ang buong teksto ng lisensya</string>
+    <string name="licenses_text_not_bundled">Ang buong teksto ng lisensya ay hindi naka-bundle</string>
     <string name="licenses_text_open_canonical">Buksan ang canonical na teksto ng lisensya:</string>
     <string name="licenses_text_open_license_button">Buksan ang lisensya</string>
     <!-- Settings -->
@@ -943,7 +974,7 @@
     <string name="settings_language_display_title">Wika ng display</string>
     <string name="settings_language_display_desc">Isinalin ng komunidad sa Crowdin</string>
     <string name="settings_reset_appearance">I-reset ang hitsura</string>
-    <string name="settings_search_no_results_for">Walang tumutugma sa "%1$s"</string>
+    <string name="settings_search_no_results_for">Walang mga setting na tumutugma sa "%1$s"</string>
     <string name="settings_lock_title">Nagpa-patch ng %1$s</string>
     <string name="settings_lock_title_unknown">Nagpa-patch</string>
     <string name="settings_lock_description">Naka-lock ang mga setting na nakakaapekto sa patching output habang nagpapatuloy ang patching. Mananatiling available ang mga setting ng hitsura</string>
@@ -969,7 +1000,7 @@
     <string name="settings_output_folder_per_app_title">Folder bawat app</string>
     <string name="settings_output_folder_per_app_desc">I-save ang mga patched APK ng bawat app sa sarili nitong subfolder</string>
     <string name="settings_file_name_title">Pangalan ng file</string>
-    <string name="settings_file_name_desc">I-click ang token para i-insert ito. Ang plain text ay mananatili kung paano ito itiniype</string>
+    <string name="settings_file_name_desc">I-click ang token para i-insert ito. Ang plain text ay mananatili kung paano ito itinype</string>
     <string name="settings_file_name_example">→ %1$s</string>
     <string name="settings_file_name_unknown_token">Hindi kilalang token: %1$s</string>
     <string name="settings_file_name_token_app">Pangalan ng aplikasyon</string>
@@ -1002,11 +1033,11 @@
     <string name="settings_delete_apk_desc_success">Burahin ang patched APK pagkatapos ng matagumpay na pag-install. Pananatilihin ito kung nabigo ang installation</string>
     <string name="settings_delete_apk_desc_always">Burahin ang patched APK pagkatapos ng bawat pagtatangka sa pag-install, kahit nabigo ang installation</string>
     <string name="settings_foreign_key_title">Sa conflict ng signature</string>
-    <string name="settings_foreign_key_ask">Magtanong tuwing oras</string>
+    <string name="settings_foreign_key_ask">Magtanong sa bawat pagkakataon</string>
     <string name="settings_foreign_key_replace">Palitan</string>
     <string name="settings_foreign_key_desc_ask">Magtanong bago palitan ang app na naka-sign gamit ang ibang key. Ang pag-uninstall ay bubura sa lahat ng data ng app</string>
     <string name="settings_foreign_key_desc_replace">I-uninstall ang kasalukuyang app at i-install ang patched APK. Permanente nitong buburahin ang lahat ng data ng app</string>
-    <string name="settings_foreign_key_signing_link">O i-sign gamit ang parehong keystore: Signing $\rightarrow$</string>
+    <string name="settings_foreign_key_signing_link">O lagdaan gamit ang parehong keystore: Signing →</string>
     <string name="settings_notifications_subtitle">Ipinapakita lamang habang ang Morphe ay nasa background</string>
     <string name="settings_notifications_title">Mga abiso ng system</string>
     <string name="settings_notifications_desc">Magpakita ng abiso kapag natapos ang pag-patch o pag-install sa background</string>
@@ -1082,7 +1113,7 @@
     <string name="settings_section_language">Wika</string>
     <string name="settings_language_dialog_title">Wika ng aplikasyon</string>
     <string name="settings_language_translate_title">Tulungang isalin ang Morphe</string>
-    <string name="settings_language_search_no_results">Walang mahanap na mga resulta</string>
+    <string name="settings_language_search_no_matches">Walang mga wika na tumutugma sa "%1$s"</string>
     <string name="settings_appearance_translation_language">Isalin ang nilalaman sa</string>
     <string name="settings_appearance_translation_language_automatic_description">Wika ng app, o ang wika ng system habang ang app ay nasa Ingles</string>
     <string name="settings_section_theme">Tema</string>
@@ -1124,6 +1155,8 @@
     <string name="settings_background_particles">Mga particle</string>
     <string name="settings_background_lava">Lava lamp</string>
     <string name="settings_background_matrix">Matrix</string>
+    <string name="settings_background_halloween">Halloween</string>
+    <string name="settings_background_fireworks">Paputok</string>
     <string name="settings_background_random">Random</string>
     <string name="settings_background_random_active">Kasalukuyang pinapatugtog ang %1$s</string>
     <string name="settings_background_random_interval_title">Baguhin ang background</string>
@@ -1135,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">Nagbabago tuwing ikatlong lokal na araw ng kalendaryo</string>
     <string name="settings_toggle_parallax_label">Epekto ng parallax</string>
     <string name="settings_toggle_parallax_desc">Gumagalaw ang background kasabay ng mouse</string>
+    <string name="settings_appearance_seasonal_themes">Mga temang pana-panahon</string>
+    <string name="settings_appearance_seasonal_themes_description">Mga pampistang background at mga pagbati sa mga pista opisyal</string>
+    <string name="settings_appearance_seasonal_background_notice">Ang background na %1$s ay naka-on hanggang %2$s habang naka-on ang mga temang pana-panahon</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Expert mode</string>
     <string name="settings_toggle_expert_mode_desc">Buong kontrol sa pagpili at configuration ng patch</string>
@@ -1417,7 +1453,7 @@
     <string name="handoff_phone_description">%1$s, device</string>
     <string name="handoff_check_checking">Sinusuri ang device…</string>
     <string name="handoff_check_fresh">Hindi naka-install ang %1$s · bagong install</string>
-    <string name="handoff_check_update">Naka-install ang %1$s (Morphe) · ang mga update ay nakalatag at pinapanatili ang data ng app</string>
+    <string name="handoff_check_update">Naka-install ang %1$s (Morphe) · ang mga update ay ginagawa nang direkta at pinapanatili ang data ng app</string>
     <string name="handoff_check_installed">Naka-install ang %1$s · papalitan ito</string>
     <string name="handoff_check_next_to_stock">Naka-install ang Stock %1$s · i-i-install kasama ng stock app</string>
     <string name="handoff_check_other_key">Ang %1$s ay nilagdaan ng ibang key · mabibigo ang standard install</string>
@@ -1465,7 +1501,7 @@
     <string name="handoff_unmount">I-unmount</string>
     <string name="handoff_another_phone">Ibang device</string>
     <string name="handoff_fail_other_key_title">Ang %1$s sa %2$s ay gumagamit ng ibang key</string>
-    <string name="handoff_fail_other_key_desc">Ang nakainstall na app ay nilagdaan gamit ang ibang key. Palitan ito, o lagdaan gamit ang parehong keystore. Kung pinatsh ito ng Morphe Manager, i-export ang key doon sa Settings → Backup → Signing key, piliin ito sa signing settings dito at i-patch muli</string>
+    <string name="handoff_fail_other_key_desc">Ang nakainstall na app ay nilagdaan gamit ang ibang key. Palitan ito, o lagdaan gamit ang parehong keystore. Kung na-patch ito ng Morphe Manager, i-export ang key doon sa Settings → Backup → Signing key, piliin ito sa signing settings dito at i-patch muli</string>
     <string name="handoff_fail_version_title">Hindi tugma ang bersyon ng stock %1$s</string>
     <string name="handoff_fail_version_desc">Ang root mount ay nangangailangan ng parehong bersyon gaya ng APK na ito. I-update muna ang stock app mula sa Google Play</string>
     <string name="handoff_fail_no_stock_title">Hindi nakainstall ang stock %1$s</string>
@@ -1479,7 +1515,7 @@
     <string name="handoff_copy_error">Error sa pagkopya</string>
     <string name="handoff_signing_settings">Mga pagpipilian sa pag-sign</string>
     <string name="handoff_other_key_title">Ang %2$s sa %1$s ay gumagamit ng ibang key</string>
-    <string name="handoff_other_key_desc">Hindi ma-update ng Android ang app na nilagdaan gamit ang ibang key. Palitan ang kasalukuyang app, o lagdaan gamit ang parehong keystore. Kung pinatsh ito ng Morphe Manager, i-export ang key doon sa Settings → Backup → Signing key, piliin ito sa signing settings dito at i-patch muli</string>
+    <string name="handoff_other_key_desc">Hindi ma-update ng Android ang app na nilagdaan gamit ang ibang key. Palitan ang kasalukuyang app, o lagdaan gamit ang parehong keystore. Kung na-patch ito ng Morphe Manager, i-export ang key doon sa Settings → Backup → Signing key, piliin ito sa signing settings dito at i-patch muli</string>
     <string name="handoff_replace_and_install">Palitan at i-install</string>
     <string name="handoff_wipe_title">I-uninstall muna ang %1$s mula sa %2$s</string>
     <string name="handoff_wipe_desc">Ang pag-uninstall ay permanenteng bubura sa lahat ng data ng app. Magsisimula muli ang patched app</string>

@@ -124,7 +124,7 @@
     <string name="adb_error_storage">Nie genoeg stoorspasie op toestel nie</string>
     <string name="adb_error_invalid_apk">Ongeldige APK-lêer</string>
     <string name="adb_error_no_certificates">APK is nie behoorlik geteken nie</string>
-    <string name="adb_error_update_incompatible">Onverenigbare opdatering, handtekeninge stem nie ooreen nie. Deïnstalleer eers die bestaande toepassing vanaf elke gebruiker en profiel (bv. werkpofiel, Privaat Ruimte, Veilige Folder)</string>
+    <string name="adb_error_update_incompatible">Onverenigbare opdatering, handtekeninge stem nie ooreen nie. Deïnstalleer eers die bestaande toepassing vanaf elke gebruiker en profiel (bv. werkprofiel, Privaat Ruimte, Veilige Folder)</string>
     <string name="adb_error_user_restricted">Installasie beperk deur gebruiker se instellings</string>
     <string name="adb_error_verification_failure">Pakketverifikasie het misluk</string>
     <string name="adb_error_generic">Installasie het misluk: %1$s</string>
@@ -199,7 +199,7 @@
     <string name="home_dialog_uninstall_also_forget">Verwyder ook uit jou programme</string>
     <string name="home_dialog_hide_title">Steek %1$s weg?</string>
     <string name="home_dialog_hide_message">%1$s sal uit die programlys versteek word. Jy kan dit enige tyd vanaf die Versteek-tab herstel of dit via soektog vind</string>
-    <string name="home_dialog_unhide_all_title">Ontsteek alle programme?</string>
+    <string name="home_dialog_unhide_all_title">Wys alle programme weer?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Bestuur bronne</string>
     <string name="home_header_multi_source_hint">Veranderings van elke geaktiveerde bron word saamgevoeg. Bestuur vanaf die bronne-knoppie hierbo</string>
@@ -241,10 +241,10 @@
     <string name="home_group_other">Ander</string>
     <string name="home_card_recommended_version">Aanbevole · %1$s</string>
     <string name="home_card_any_version">Enige weergawe</string>
-    <string name="home_card_patched_version">Gepleister · %1$s</string>
+    <string name="home_card_patched_version">Gepatch · %1$s</string>
     <string name="home_card_update_to_version">Opdatering beskikbaar · %1$s</string>
     <string name="home_inspector_staged_apk">Gefaseerde APK</string>
-    <string name="home_inspector_last_patched">Laas gepleister</string>
+    <string name="home_inspector_last_patched">Laaste gepatch</string>
     <string name="home_inspector_open_folder">Maak uitvoer-vouer oop</string>
     <string name="home_inspector_full_options">Volle opsies…</string>
     <string name="home_inspector_download_apk">Laai versoenbare APK af</string>
@@ -282,6 +282,18 @@
     <string name="home_greeting_super_late_3">Op hierdie stadium, bly net wakker en pleister iets</string>
     <string name="home_greeting_super_late_4">Jy en die bedieners is albei wakker</string>
     <string name="home_greeting_super_late_5">Nokturnaal en produktief</string>
+    <string name="home_greeting_halloween_1">Streek of pleister?</string>
+    <string name="home_greeting_halloween_2">Geen spoke in hierdie APK's nie, ons het gekyk</string>
+    <string name="home_greeting_halloween_3">Spookseisoen, vars pleisters</string>
+    <string name="home_greeting_halloween_4">Iets kwaads pleister hierdie kant toe</string>
+    <string name="home_greeting_winter_1">Geseënde feestyd, vars pleisters</string>
+    <string name="home_greeting_winter_2">Laat dit sneeu, laat dit pleister</string>
+    <string name="home_greeting_winter_3">Nuwe jaar, nuwe pleisters</string>
+    <string name="home_greeting_winter_4">Pleister deur die sneeu</string>
+    <string name="home_greeting_new_year_1">Gelukkige Nuwe Jaar!</string>
+    <string name="home_greeting_new_year_2">Tel af na vars pleisters</string>
+    <string name="home_greeting_new_year_3">Nuwe jaar, steeds advertensievrye apps</string>
+    <string name="home_greeting_new_year_4">Uit met die ou weergawes, in met die nuwe</string>
     <string name="home_action_reinstall_to_device">Herinstalleer (ADB)</string>
     <string name="home_drag_overlay_title">Laai APK(s) enige plek neer om te patch</string>
     <string name="home_drag_overlay_subtitle">Laai 1 lêer neer om voor te berei &amp; te inspekteer · Laai 2+ lêers neer om Batch Patcher oop te maak</string>
@@ -297,7 +309,7 @@
     <string name="home_action_repatch">Herpatch</string>
     <string name="home_action_uninstalling">Deïnstalleer…</string>
     <string name="home_action_hide_app">Steek program weg</string>
-    <string name="home_action_unhide_app">Ontsteek program</string>
+    <string name="home_action_unhide_app">Wys program weer</string>
     <string name="home_action_unhide_all">Wys alles weer</string>
     <string name="home_detail_source_apk_label">Bron-APK</string>
     <string name="home_detail_patch_bundle_label">Patch-bundel</string>
@@ -367,11 +379,12 @@
     <string name="patch_selection_cmd_preview">Bevel-voorbeskouing</string>
     <string name="patch_selection_root_mode_description">Wortel-monteermodus</string>
     <string name="patch_selection_lock_unavailable">Nie beskikbaar vir wortel-montering nie</string>
+    <string name="patch_selection_lock_required">Vereis</string>
     <string name="patch_selection_continue_on_error_tooltip">Gaan voort met patching selfs as 'n patch misluk</string>
     <string name="patch_selection_continue_on_error_description">Gaan voort by fout</string>
     <string name="patch_selection_no_patches_found">Geen patches gevind nie</string>
     <string name="patch_selection_no_source_patches_for_app">Geen van jou geaktiveerde bronne het veranderings vir hierdie program nie</string>
-    <string name="patch_selection_no_search_matches">Geen patches pas by jou soektog nie</string>
+    <string name="patch_selection_search_no_matches">Geen kolle pas by "%1$s" nie</string>
     <string name="patch_selection_action_patch">Patch (%1$d)</string>
     <string name="patch_selection_filter_selected">Gekies</string>
     <string name="patch_selection_configure_options_description">Konfigureer opsies</string>
@@ -402,7 +415,7 @@
     <string name="patch_selection_arch_keep">hou</string>
     <string name="patch_selection_arch_strip">strip</string>
     <string name="patch_selection_arch_not_in_apk">nie in apk nie</string>
-    <string name="patch_selection_no_matches_in_bundle">Geen treffers in hierdie bundel nie</string>
+    <string name="patch_selection_bundle_search_no_matches">Geen kolle in hierdie bondel pas by "%1$s" nie</string>
     <string name="patch_selection_error_patches_file_missing">Patch-lêer ontbreek en kon nie afgelaai word nie: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Misluk om veranderings te lys: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Voorbeskou die ekwivalente CLI-bevel</string>
@@ -527,7 +540,7 @@
     <string name="result_adb_not_found_hint">ADB nie gevind nie. Installeer Android SDK Platform Tools om direkte installasie te aktiveer</string>
     <!-- Batch Patching -->
     <string name="batch_patch_title">Groepspleistering</string>
-    <string name="batch_patch_preparing">Berei groepwagtue voor…</string>
+    <string name="batch_patch_preparing">Berei groepwachtry voor…</string>
     <string name="batch_patch_inspecting_apks">Inspekteer APK's (%1$d van %2$d)…</string>
     <string name="batch_patch_preparing_next">Berei volgende toepassing voor…</string>
     <string name="batch_patch_subtitle_running">Patch tans %1$d van %2$d · %3$s</string>
@@ -562,8 +575,8 @@
     <string name="batch_patch_action_view_error">Bekyk fout</string>
     <string name="batch_patch_action_save_selection">Stoor seleksie (%1$d)</string>
     <string name="batch_patch_state_needs_apk">APK benodig</string>
-    <string name="batch_patch_state_no_patches">Geen kolke</string>
-    <string name="batch_patch_state_no_selection">Geen veeanderinge gekies nie</string>
+    <string name="batch_patch_state_no_patches">Geen patches</string>
+    <string name="batch_patch_state_no_selection">Geen patches gekies nie</string>
     <string name="batch_patch_state_excluded">Uitgesluit</string>
     <string name="batch_patch_state_running">Patch word...</string>
     <string name="batch_patch_state_cancelled">Gekanselleer</string>
@@ -697,14 +710,30 @@
     <string name="sources_page_summary">%1$d van %2$d geaktiveer, %3$d regstellings oor %4$d toepassings</string>
     <string name="sources_page_priority_hint">Sleep oorspronge om prioriteit te stel. Laer nommers kry prioriteit wanneer twee oorspronge dieselfde regstelling insluit</string>
     <string name="sources_page_reloading">Herlaai oorspronge…</string>
+    <string name="sources_page_reorder_disabled_hint">Skakel oor na Handmatige sortering en maak filters skoon om bronne in prioriteitsvolgorde te sleep</string>
+    <string name="sources_sort_manual">Handmatig</string>
+    <string name="sources_sort_enabled_first">Aktiveer eerste</string>
+    <string name="sources_sort_last_updated">Laas opgedateer</string>
+    <string name="sources_sort_name_asc">Naam (A tot Z)</string>
+    <string name="sources_sort_name_desc">Naam (Z tot A)</string>
+    <string name="sources_filter_all">Alles</string>
+    <string name="sources_filter_enabled">Geaktiveer</string>
+    <string name="sources_filter_disabled">Uitgeskakel</string>
+    <string name="sources_filter_needs_attention">Benodig aandag</string>
+    <string name="sources_search_hint">Soek bronne of programme</string>
+    <string name="sources_search_no_matches">Geen bronne pas by "%1$s" nie</string>
+    <string name="sources_filter_empty_enabled">Geen aktiveerde bronne nie</string>
+    <string name="sources_filter_empty_disabled">Geen gedeaktiveerde bronne nie</string>
+    <string name="sources_filter_empty_issues">Geen bronne benodig aandag nie</string>
+    <string name="sources_clear_filters">Wys alle bronne</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Invoer vanaf Bestuurder</string>
     <string name="sources_import_step_export">Maak in Morphe Bestuurder Instellings → Rugsteun → Morphe-instellings oop en tik op Uitvoer</string>
     <string name="sources_import_step_save">Hou Bronne geselekteer en stoor die lêer</string>
     <string name="sources_import_step_choose">Skuif die lêer na hierdie rekenaar en kies dit hieronder</string>
-    <string name="sources_import_local_note">Plaaslike .mpp-lãers word nie ingevoer nie. Voeg hulle weer by met Voeg bron by</string>
+    <string name="sources_import_local_note">Plaaslike .mpp-lêers word nie ingevoer nie. Voeg hulle weer by met Voeg bron by</string>
     <string name="sources_import_choose_file">Kies lêer</string>
-    <string name="sources_import_error_invalid">Hierdie is nie 'n instellingslãer wat vanaf Morphe Bestuurder uitgevoer is nie</string>
+    <string name="sources_import_error_invalid">Hierdie is nie 'n instellingslêer wat vanaf Morphe Manager uitgevoer is nie</string>
     <string name="sources_import_error_empty">Hierdie lãer het geen bronne om in te voer nie. Selekteer Bronne wanneer jy dit vanaf Bestuurder uitvoer</string>
     <string name="sources_import_added_and_skipped">%1$d bygevoeg, %2$d oorgeslaan</string>
     <string name="sources_export">Voer uit vir Bestuurder</string>
@@ -719,7 +748,7 @@
     <string name="source_card_cached">Gebuffer</string>
     <string name="source_card_cached_tip">Kon nie hierdie oorsprong bereik nie. Gebruik die afgelaaide kopie</string>
     <string name="source_card_patches">Veranderinge</string>
-    <string name="source_card_browse_patches_tip">Blaai deur alle kolwe</string>
+    <string name="source_card_browse_patches_tip">Blaai deur alle patches</string>
     <string name="source_card_browse_versions_tip">Blaai deur alle weergawes</string>
     <string name="source_card_browse_apps_tip">Blaai deur alle toepassings</string>
     <string name="source_card_size">Grootte</string>
@@ -731,7 +760,7 @@
     <string name="source_card_loads_pr">Kry outomatiese opdaterings vanaf die nuutste PR-bou</string>
     <string name="source_card_loads_json">Opdateer vanaf die JSON-manifest</string>
     <string name="source_card_loads_channel">Kry outomatiese opdaterings vanaf die geselekteerde kanaal</string>
-    <string name="source_card_disabled">Hierdie bron is gedeaktiveer. Aktiveer dit om kolle te laai</string>
+    <string name="source_card_disabled">Hierdie bron is gedeaktiveer. Aktiveer dit om patches te laai</string>
     <string name="source_card_disabled_tag">Uitgeskakel</string>
     <string name="source_card_blocked_tag">Geblokkeer</string>
     <string name="source_card_last_enabled">Ten minste een bron moet geaktiveer bly</string>
@@ -749,6 +778,7 @@
     <string name="source_card_priority">Prioriteit %1$d</string>
     <string name="source_card_enable_description">Aktiveer %1$s</string>
     <string name="versions_search_hint">Soek weergawes</string>
+    <string name="versions_rail_search_no_matches">Geen weergawes pas by "%1$s" nie</string>
     <string name="versions_in_use">In gebruik</string>
     <string name="versions_downloaded">Afgelaai</string>
     <string name="versions_following_stable">Volg stabiel</string>
@@ -771,6 +801,7 @@
     <string name="versions_universal_scope">Enige toepassing</string>
     <string name="versions_new_app">Nuwe toepassing</string>
     <string name="versions_search_apps_and_patches">Soek toepassings en veranderinge</string>
+    <string name="versions_search_no_matches">Geen programme of regstellings pas by "%1$s" nie</string>
     <string name="versions_patch_removed">Verwyder</string>
     <string name="versions_patch_off">Standaard af</string>
     <string name="versions_patch_off_tip">Standaard gedeaktiveer tensy dit handmatig geaktiveer word</string>
@@ -827,7 +858,7 @@
     <string name="patch_source_dialog_move_to">Skuif na #%1$d, voor %2$s</string>
     <string name="patch_source_dialog_move_after">Skuif na #%1$d, na %2$s</string>
     <string name="patch_source_dialog_new_tag">Nuwe</string>
-    <string name="patch_source_dialog_prerelease_warning">Voorafgaande vrystellingsboue kan onstabil be wees of regstellings breek</string>
+    <string name="patch_source_dialog_prerelease_warning">Voorvrystellingsboue kan onstabiel wees of patching breek</string>
     <string name="patch_source_dialog_no_mpp">Geen .mpp gevind nie</string>
     <string name="patch_source_dialog_no_releases">Nog geen vrystellings nie</string>
     <string name="patch_source_dialog_unreachable">Kon dit nie bereik nie</string>
@@ -838,7 +869,7 @@
     <string name="patch_source_dialog_duplicate_channel">Dieselfde depot, tans op %1$s. Jy kan eerder die kanaal daarvan verander</string>
     <string name="patch_source_dialog_show">Wys #%1$d</string>
     <string name="patch_source_dialog_switch">Skakel #%1$d na %2$s</string>
-    <string name="patch_source_dialog_pr_of">'n Trekversoek van %1$s (#%2$d). Waar beide dieselfde kolleksie het, wen die een wat hoër in die lys is</string>
+    <string name="patch_source_dialog_pr_of">'n Trekversoek van %1$s (#%2$d). Waar beide dieselfde patch het, wen die een wat hoër in die lys is</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB af</string>
     <string name="device_indicator_checking">Besig om na te gaan…</string>
@@ -892,8 +923,8 @@
     <string name="home_multi_source_hint_title">Meerdere patch-bronne geaktiveer</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Oopbron-lisensies</string>
-    <string name="licenses_dialog_empty_failed">// kon nie lisensies laai nie</string>
-    <string name="licenses_dialog_empty_no_matches">// geen treffers</string>
+    <string name="licenses_dialog_empty_failed">Kon nie lisensies laai nie</string>
+    <string name="licenses_search_no_matches">Geen biblioteke pas by "%1$s" nie</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d ooreenstemmend</string>
     <string name="licenses_search_placeholder">Soek biblioteke, SPDX-id, uniqueId…</string>
     <string name="licenses_row_authors_label">Skrywers</string>
@@ -902,7 +933,7 @@
     <string name="licenses_notice_button">Kennisgewing</string>
     <string name="licenses_notice_title">Morphe Kennisgewing</string>
     <string name="licenses_notice_subtitle">Vereiste erkenning &amp; waarborgverklaring (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// volle lisensieteks is nie gebundel nie</string>
+    <string name="licenses_text_not_bundled">Volledige lisensieteks is nie gebundel nie</string>
     <string name="licenses_text_open_canonical">Maak die kanonieke lisensieteks oop:</string>
     <string name="licenses_text_open_license_button">Maak lisensie oop</string>
     <!-- Settings -->
@@ -918,7 +949,7 @@
     <string name="settings_reset_to_default">Stel terug na standaard</string>
     <string name="settings_locked_while_patching">Gesluit terwyl daar gepatch word</string>
     <string name="settings_section_motion">Beweging</string>
-    <string name="settings_section_patching">Pleistering</string>
+    <string name="settings_section_patching">Patching</string>
     <string name="settings_section_output_file">Uitvoerlêer</string>
     <string name="settings_section_after_install">Na installasie met ADB</string>
     <string name="settings_section_developer">Ontwikkelaar</string>
@@ -943,9 +974,9 @@
     <string name="settings_language_display_title">Vertoon taal</string>
     <string name="settings_language_display_desc">Vertaal deur die gemeenskap op Crowdin</string>
     <string name="settings_reset_appearance">Stel voorkoms terug</string>
-    <string name="settings_search_no_results_for">Niks pas by "%1$s" nie</string>
+    <string name="settings_search_no_results_for">Geen instellings pas by "%1$s" nie</string>
     <string name="settings_lock_title">Patch tans %1$s</string>
-    <string name="settings_lock_title_unknown">Pleistering</string>
+    <string name="settings_lock_title_unknown">Patching</string>
     <string name="settings_lock_description">Instellings wat die patch-uitset beïnvloed, is gesluit terwyl die patch-proses aan die gang is. Voorkomsinstellings bly beskikbaar</string>
     <string name="settings_lock_view_progress">Bekyk vordering</string>
     <string name="settings_footer_app">App</string>
@@ -967,7 +998,7 @@
     <string name="settings_output_save_to_custom">Pasgemaak…</string>
     <string name="settings_output_choose_another">Kies 'n ander gids</string>
     <string name="settings_output_folder_per_app_title">Gids per toepassing</string>
-    <string name="settings_output_folder_per_app_desc">Stoor elke toepassing se gepatchte APK's in sy eie subhouer</string>
+    <string name="settings_output_folder_per_app_desc">Stoor elke toepassing se gepatchte APK's in sy eie subgids</string>
     <string name="settings_file_name_title">Lêernaam</string>
     <string name="settings_file_name_desc">Klik op 'n token om dit in te voeg. Plain teks word behou soos getik</string>
     <string name="settings_file_name_example">→ %1$s</string>
@@ -979,11 +1010,11 @@
     <string name="settings_file_name_token_arch">Behoue argitekture</string>
     <string name="settings_file_name_token_version_code">Weergawekode</string>
     <string name="settings_file_name_token_date">Patch-datum</string>
-    <string name="settings_file_name_token_time">Korreksie-tyd</string>
+    <string name="settings_file_name_token_time">Patch-tyd</string>
     <string name="settings_after_install_subtitle">Benodig 'n gekoppelde toestel</string>
     <string name="settings_signing_subtitle">Keystore wat gebruik word om gepatchte APK's te onderteken</string>
     <string name="settings_signing_keystore_title">Sleutelbewaar</string>
-    <string name="settings_signing_same_key_note">Android dateer slegs 'n toepassing op wat met dieselfde sleutel onderteken is. As die geïnstalleerde toepassing 'n ander sleutel gebruik, kies daardie sleutelstoor hier. Morphe Manager voer sy sleutel uit in Instellings $\rightarrow$ Rugsteun $\rightarrow$ Ondertekeningsleutel</string>
+    <string name="settings_signing_same_key_note">Android dateer slegs 'n toepassing op wat met dieselfde sleutel onderteken is. As die geïnstalleerde toepassing 'n ander sleutel gebruik, kies daardie sleutelstoor hier. Morphe Manager voer sy sleutel uit in Instellings → Rugsteun → Ondertekeningsleutel</string>
     <string name="settings_strip_libs_subtitle">Slegs geselekteerde argitekture word in die gepatchte APK behou</string>
     <string name="settings_developer_subtitle">Vir patch-ontwikkelaars</string>
     <string name="settings_about_up_to_date">Op datum</string>
@@ -1004,15 +1035,15 @@
     <string name="settings_foreign_key_title">By handtekening-konflik</string>
     <string name="settings_foreign_key_ask">Vra elke keer</string>
     <string name="settings_foreign_key_replace">Vervang</string>
-    <string name="settings_foreign_key_desc_ask">Vra voordat 'n toepassing wat met 'n ander sleutel geteken is, vervang word. De-installasie vee alle toepassingdata uit</string>
-    <string name="settings_foreign_key_desc_replace">De-installeer die bestaande toepassing en installeer die gepatchte APK. Dit vee alle toepassingdata permanent uit</string>
-    <string name="settings_foreign_key_signing_link">Of teken met dieselfde sleutelstore: Ondertekening $\rightarrow$</string>
+    <string name="settings_foreign_key_desc_ask">Vra voordat 'n toepassing wat met 'n ander sleutel geteken is, vervang word. Deïnstallering vee alle app-data uit</string>
+    <string name="settings_foreign_key_desc_replace">Deïnstalleer die bestaande toepassing en installeer die gepatchte APK. Dit vee alle app-data permanent uit</string>
+    <string name="settings_foreign_key_signing_link">Of teken met dieselfde sleutelstore: Ondertekening →</string>
     <string name="settings_notifications_subtitle">Word slegs vertoon terwyl Morphe in die agtergrond is</string>
     <string name="settings_notifications_title">Stelselkennisgewings</string>
-    <string name="settings_notifications_desc">Wys 'n kennisgewing wanneer pleistering of installasie in die agtergrond klaarkry</string>
+    <string name="settings_notifications_desc">Wys 'n kennisgewing wanneer patching of installasie in die agtergrond voltooi word</string>
     <string name="settings_notifications_test">Stuur toets</string>
     <string name="settings_notifications_patching_title">Pleistering voltooi</string>
-    <string name="settings_notifications_patching_desc">Kennisgewing wanneer enkelvoudige of groepstpleistering slaag of misluk</string>
+    <string name="settings_notifications_patching_desc">Wys 'n kennisgewing wanneer enkelvoudige of groeppatching slaag of misluk</string>
     <string name="settings_notifications_install_title">Installasie voltooi of misluk</string>
     <string name="settings_notifications_install_desc">Kennisgewing wanneer installasie op 'n toestel klaarkry of misluk</string>
     <string name="settings_notifications_sound_title">Speel 'n klank</string>
@@ -1027,8 +1058,8 @@
     <string name="settings_storage_clear_all_button">Maak alles skoon</string>
     <string name="settings_storage_clear_all_desc">Maak elke kasser skoon wat hierbo gelys is. Patches, ikone en avatars word herlaai wanneer nodig</string>
     <string name="settings_storage_empty">Leeg</string>
-    <string name="settings_cache_desc_patches">Afgelaide lappie-lêers. Word herlaai wanneer nodig</string>
-    <string name="settings_cache_desc_temp">Tydelike skrap- en werkruimelêers vanaf lappie-prosesse</string>
+    <string name="settings_cache_desc_patches">Afgelaaide patch-lêers. Word herlaai wanneer nodig</string>
+    <string name="settings_cache_desc_temp">Tydelike skrap- en werkruimelêers vanaf patch-prosesse</string>
     <string name="settings_cache_desc_logs">Toepassingslogboeklêers en toestel-logcat-stortings</string>
     <string name="settings_cache_desc_app_icons">Ikone vanaf APK's, toestelle en die Play Store</string>
     <string name="settings_cache_desc_avatars">Gekasste bydraers en ondersteuners se avatars</string>
@@ -1037,7 +1068,7 @@
     <string name="settings_preview_title">Regstreekse voorskou</string>
     <string name="settings_preview_subtitle">Veranderings word onmiddellik toegepas</string>
     <string name="settings_preview_footnote">Geskaalde voorskou van die tuisskerm volgens tema, aksent, hoeke, buitelyne, agtergrondanimasie en toepassingskaarte</string>
-    <string name="settings_next_patch_title">Jou volgende lappie</string>
+    <string name="settings_next_patch_title">Jou volgende patch</string>
     <string name="settings_next_patch_example">Voorbeeld</string>
     <string name="settings_next_patch_step_decode">Dekodeer</string>
     <string name="settings_next_patch_step_apply">Veranderinge toepas</string>
@@ -1046,20 +1077,20 @@
     <string name="settings_next_patch_step_sign">Teken</string>
     <string name="settings_next_patch_step_verify">SDK-verifikasie</string>
     <string name="settings_next_patch_step_install">Installeer op toestel</string>
-    <string name="settings_next_patch_skipped">geignoreer</string>
+    <string name="settings_next_patch_skipped">oorgeslaan</string>
     <string name="settings_next_patch_patches">Veranderinge</string>
     <string name="settings_next_patch_libs">Libs behou</string>
     <string name="settings_next_patch_signed">Geteken</string>
     <string name="settings_next_patch_links">Webskakels</string>
     <string name="settings_next_patch_links_unchanged">Onveranderd</string>
-    <string name="settings_next_patch_links_patched">Maak oop in gepleisterde program</string>
-    <string name="settings_next_patch_links_patched_only">Slegs gepleisterde program (standaard gedeaktiveer)</string>
+    <string name="settings_next_patch_links_patched">Maak oop in gepatchte program</string>
+    <string name="settings_next_patch_links_patched_only">Slegs gepatchte program (oorspronklike gedeaktiveer)</string>
     <string name="settings_next_patch_saved">Gestoor in</string>
     <string name="settings_next_patch_footnote">Opdaterings is regstreeks terwyl jy die instellings links verander</string>
     <string name="settings_storage_preview_manage">Bestuur kasse</string>
     <string name="settings_storage_preview_healthy">Geen probleme gevind nie</string>
     <string name="settings_storage_preview_footnote">Inspekteer en maak kasse skoon sonder om gepleisterde APK's te beïnvloed</string>
-    <string name="settings_problem_output_folder">Uitvoer-vouer nie gevind nie of rywalontkoppeling. Patching sal misluk wanneer die APK gestoor word</string>
+    <string name="settings_problem_output_folder">Uitvoer-vouer nie gevind nie of skyf ontkoppel. Patching sal misluk wanneer die APK gestoor word</string>
     <string name="settings_problem_keystore">Kon nie sleutelbewaar met die gestoorde wagwoord ontsluit nie. Patching sal misluk tydens die ondertekeningstap</string>
     <string name="settings_problem_github_token">GitHub het hierdie token verwerp. Pull-versoekbronne kan nie afgelaai word voordat dit opgedateer is nie</string>
     <string name="settings_problem_adb">ADB nie gevind nie. Installering op 'n toestel is nie beskikbaar nie</string>
@@ -1070,8 +1101,8 @@
     <string name="notification_installed_title">%1$s is geïnstalleer</string>
     <string name="notification_installed_body">Geïnstalleer op %1$s</string>
     <string name="notification_install_failed_title">Kon nie %1$s installeer nie</string>
-    <string name="notification_batch_patch_partial_title">Groepspleistering voltooi</string>
-    <string name="notification_batch_patch_partial_body">%1$d gepleister, %2$d misluk</string>
+    <string name="notification_batch_patch_partial_title">Groeppatching voltooi</string>
+    <string name="notification_batch_patch_partial_body">%1$d gepatch, %2$d misluk</string>
     <string name="notification_batch_install_partial_body">%1$d het misluk op %2$s</string>
     <string name="notification_mounted_title">%1$s is gemonteer</string>
     <string name="notification_mounted_body">Gemonteer op %1$s</string>
@@ -1082,7 +1113,7 @@
     <string name="settings_section_language">Taal</string>
     <string name="settings_language_dialog_title">App-taal</string>
     <string name="settings_language_translate_title">Help vertaal Morphe</string>
-    <string name="settings_language_search_no_results">Geen resultate gevind nie</string>
+    <string name="settings_language_search_no_matches">Geen tale pas by "%1$s" nie</string>
     <string name="settings_appearance_translation_language">Vertaal inhoud in</string>
     <string name="settings_appearance_translation_language_automatic_description">Toepassing-taal, of die stelseltaal terwyl die toepassing in Engels is</string>
     <string name="settings_section_theme">Tema</string>
@@ -1124,6 +1155,8 @@
     <string name="settings_background_particles">Deeltjies</string>
     <string name="settings_background_lava">Lava-lamp</string>
     <string name="settings_background_matrix">Matriks</string>
+    <string name="settings_background_halloween">Halloween</string>
+    <string name="settings_background_fireworks">Vuurwerke</string>
     <string name="settings_background_random">Lukraak</string>
     <string name="settings_background_random_active">Speel tans %1$s</string>
     <string name="settings_background_random_interval_title">Verander agtergrond</string>
@@ -1135,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">Verander elke drie plaaslike kalenderdae</string>
     <string name="settings_toggle_parallax_label">Parallaks-effek</string>
     <string name="settings_toggle_parallax_desc">Agtergrond skuif saam met die muis</string>
+    <string name="settings_appearance_seasonal_themes">Seisoenale temas</string>
+    <string name="settings_appearance_seasonal_themes_description">Feestelike agtergronde en groete tydens vakansies</string>
+    <string name="settings_appearance_seasonal_background_notice">Die %1$s-agtergrond is aan tot %2$s terwyl seisoenale temas aan is</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Kenner-modus</string>
     <string name="settings_toggle_expert_mode_desc">Volle beheer oor patch-seleksie en -konfigurasie</string>
@@ -1185,8 +1221,8 @@
     <string name="settings_cache_category_temp">Tydelike lêers</string>
     <string name="settings_cache_category_avatars">Avatar-kas</string>
     <string name="settings_cache_category_app_icons">Program-ikoon-kas</string>
-    <string name="settings_cache_confirm_patches_title">Vee kolleksies uit?</string>
-    <string name="settings_cache_confirm_patches_message">Dit sal afgelaaide kolleksie-lêers skrap. Kolleksies sal weer afgelaai word wanneer nodig</string>
+    <string name="settings_cache_confirm_patches_title">Vee patches uit?</string>
+    <string name="settings_cache_confirm_patches_message">Dit sal afgelaaide patch-lêers skrap. Patches sal weer afgelaai word wanneer nodig</string>
     <string name="settings_cache_confirm_logs_title">Vee logboeke uit?</string>
     <string name="settings_cache_confirm_logs_message">Dit sal alle toepassing-logboeklêers en toestel-logcat-stortings skrap</string>
     <string name="settings_cache_confirm_temp_title">Vee tydelike lêers uit?</string>
@@ -1200,11 +1236,11 @@
     <string name="settings_cache_confirm_downloaded_apks_title">Vee afgelaaide APK's uit?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Dit sal oorspronklike APK's wat deur helper-toepassings afgelaai is, uitvee. Behoude oorspronklikes en gepatchte toepassings word nie geraak nie</string>
     <string name="settings_cache_confirm_translations_title">Vee vertalings uit?</string>
-    <string name="settings_cache_confirm_translations_message">Dit skrap gekaste veranderingslogboek- en kolkwyzigingsbeskrywings-vertalings. Hulle sal weer gehaal word wanneer nodig</string>
+    <string name="settings_cache_confirm_translations_message">Dit skrap gestoorde veranderingslogboek- en patchbeskrywings-vertalings. Hulle sal weer gehaal word wanneer nodig</string>
     <string name="settings_cache_category_cleared">%1$s is skoongemaak</string>
     <string name="settings_cache_category_clear_failed">Kon nie %1$s uitvee nie</string>
     <string name="settings_cache_confirm_title">Maak kas skoon?</string>
-    <string name="settings_cache_confirm_message">Dit skrap afgelaaide kolkwyzigings, afgelaaide APK's, logs, tydelike lêers, toepassing-ikone, avatars en vertalings. Kolkwyzigings, ikone, avatars en vertalings word weer afgelaai wanneer nodig</string>
+    <string name="settings_cache_confirm_message">Dit skrap afgelaaide patches, afgelaaide APK's, logboeke, tydelike lêers, toepassing-ikone, avatars en vertalings. Patches, ikone, avatars en vertalings word weer afgelaai wanneer nodig</string>
     <string name="settings_storage_open_app_data_button">Maak app-data oop</string>
     <string name="settings_storage_open_logs_button">Maak logs oop</string>
     <string name="settings_section_about">Oor</string>
@@ -1429,7 +1465,7 @@
     <string name="handoff_device_offline">Vanlyn</string>
     <string name="handoff_device_unauthorized_hint">Ontsluit die toestel en aanvaar die USB-foutopsporing-opdrag</string>
     <string name="handoff_install_on">Installeer op %1$s</string>
-    <string name="handoff_update_on">Dateer op op %1$s</string>
+    <string name="handoff_update_on">Dateer op %1$s</string>
     <string name="handoff_mount_on">Koppel op %1$s</string>
     <string name="handoff_mount_caption">Vereis worteltoegang en die ooreenstemmende voorraad-toepassingsweergawe</string>
     <string name="handoff_many_caption">Installeer op alle geselekteerde toestelle</string>
@@ -1465,7 +1501,7 @@
     <string name="handoff_unmount">Ontmonteer</string>
     <string name="handoff_another_phone">Nog 'n toestel</string>
     <string name="handoff_fail_other_key_title">%1$s op %2$s gebruik 'n ander sleutel</string>
-    <string name="handoff_fail_other_key_desc">Die geïnstalleerde toepassing is met 'n ander sleutel onderteken. Vervang dit, of teken met dieselfde sleutelstoor. As Morphe Manager dit gepatch het, voer die sleutel daar uit in Instellings $\rightarrow$ Rugsteun $\rightarrow$ Ondertekeningsleutel, kies dit in die ondertekeningsinstellings hier en patch weer</string>
+    <string name="handoff_fail_other_key_desc">Die geïnstalleerde toepassing is met 'n ander sleutel onderteken. Vervang dit, of teken met dieselfde sleutelstoor. As Morphe Manager dit gepatch het, voer die sleutel daar uit in Instellings → Rugsteun → Ondertekeningsleutel, kies dit in die ondertekeningsinstellings hier en patch weer</string>
     <string name="handoff_fail_version_title">Standaard %1$s weergawe-mismatch</string>
     <string name="handoff_fail_version_desc">Root-montering vereis dieselfde weergawe as hierdie APK. Dateer eers die standaardtoepassing op vanaf Google Play</string>
     <string name="handoff_fail_no_stock_title">Standaard %1$s is nie geïnstalleer nie</string>
@@ -1479,7 +1515,7 @@
     <string name="handoff_copy_error">Kopieerfout</string>
     <string name="handoff_signing_settings">Tekeninstellings</string>
     <string name="handoff_other_key_title">%2$s op %1$s gebruik 'n ander sleutel</string>
-    <string name="handoff_other_key_desc">Android kan nie 'n toepassing opdateer wat met 'n ander sleutel onderteken is nie. Vervang die bestaande toepassing, of teken met dieselfde sleutelstoor. As Morphe Manager dit gepatch het, voer die sleutel daar uit in Instellings $\rightarrow$ Rugsteun $\rightarrow$ Ondertekeningsleutel, kies dit in die ondertekeningsinstellings hier en patch weer</string>
+    <string name="handoff_other_key_desc">Android kan nie 'n toepassing opdateer wat met 'n ander sleutel onderteken is nie. Vervang die bestaande toepassing, of teken met dieselfde sleutelstoor. As Morphe Manager dit gepatch het, voer die sleutel daar uit in Instellings → Rugsteun → Ondertekeningsleutel, kies dit in die ondertekeningsinstellings hier en patch weer</string>
     <string name="handoff_replace_and_install">Vervang en installeer</string>
     <string name="handoff_wipe_title">Deïnstalleer eers %1$s vanaf %2$s</string>
     <string name="handoff_wipe_desc">De-installering vee alle app-data permanent uit. Die gepatchte app sal van voor af begin</string>
@@ -1500,10 +1536,10 @@
     <string name="handoff_links_later_hint">Loop sodra dit via ADB geïnstalleer is</string>
     <string name="handoff_links_browser">Webskakels sal in die blaaier oopmaak</string>
     <string name="handoff_links_off_hint">Roete-skakels is gedeaktiveer</string>
-    <string name="handoff_links_will">Skakels sal in die gepleisterde program oopmaak</string>
+    <string name="handoff_links_will">Skakels sal in die gepatchte program oopmaak</string>
     <string name="handoff_links_will_hint">Hardloop outomaties na installasie</string>
     <string name="handoff_links_will_stock_hint">Hardloop outomaties na installasie en deaktiveer standaard programskakels</string>
-    <string name="handoff_links_routed">Skakels maak oop in die gepleisterde program</string>
+    <string name="handoff_links_routed">Skakels maak oop in die gepatchte program</string>
     <string name="handoff_links_routed_stock_hint">Standaard programskakels gedeaktiveer</string>
     <string name="handoff_links_still_browser">Webskakels maak steeds in die blaaier oop</string>
     <string name="handoff_links_restored_hint">Standaard skakelhantering herstel</string>
@@ -1553,7 +1589,7 @@
     <string name="handoff_log_waiting_you">Wag vir aksie</string>
     <string name="handoff_log_adb_off">ADB is af · installasie nie beskikbaar nie</string>
     <string name="handoff_log_original_kept">Oorspronklike APK behou vir her-patching</string>
-    <string name="handoff_log_uninstall_text">pm uninstall %1$s · data gewys</string>
+    <string name="handoff_log_uninstall_text">pm uninstall %1$s · data uitgevee</string>
     <string name="handoff_log_install_text">pm install %1$s</string>
     <string name="handoff_log_mount_text">Koppel oor voorraad %1$s</string>
     <string name="handoff_log_links_text">Lei web-skakels na %1$s</string>
@@ -1561,7 +1597,7 @@
     <string name="handoff_toast_copied_error">Fout na knipbord gekopieer</string>
     <string name="handoff_toast_opened">Geopen op %1$s</string>
     <string name="handoff_toast_unmounted">Ontkoppel van %1$s</string>
-    <string name="handoff_toast_deleted">%1$s geskrop</string>
+    <string name="handoff_toast_deleted">%1$s geskrap</string>
     <string name="handoff_toast_links_restored">Standaard skakelhantering herstel</string>
     <string name="handoff_toast_pick_one">Kies ten minste een toestel</string>
     <!-- APK Download Helpers -->
@@ -1597,7 +1633,7 @@
     <string name="download_helper_wrong_file_title">APK stem nie ooreen met %1$s %2$s nie</string>
     <!-- Field label above target ABI and device form factor, e.g. arm64-v8a · Phone -->
     <string name="download_helper_for_label">Teiken</string>
-    <string name="download_helper_step_started">Beginn %1$s</string>
+    <string name="download_helper_step_started">Begin %1$s</string>
     <string name="download_helper_step_downloading">Laai af met %1$s</string>
     <string name="download_helper_step_downloaded">Afgelaai</string>
     <string name="download_helper_step_checking">Verifieer APK</string>

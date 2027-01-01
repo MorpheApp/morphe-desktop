@@ -6,9 +6,9 @@
         <item quantity="other">%1$d извора закрпа није успело да се учита. Користим оне који су се успешно учитали</item>
     </plurals>
     <plurals name="home_inspector_device_patched_count">
-        <item quantity="one">%1$d patched aplikacija je instalirano</item>
-        <item quantity="few">%1$d patched aplikacije su instalirane</item>
-        <item quantity="other">%1$d patched aplikacija je instalirano</item>
+        <item quantity="one">%1$d закрпљена апликација је инсталирана</item>
+        <item quantity="few">%1$d закрпљене апликације су инсталиране</item>
+        <item quantity="other">%1$d закрпљених апликација је инсталирано</item>
     </plurals>
     <plurals name="home_blocked_source_subtitle">
         <item quantity="one">%1$d блокиран извор за закрпе је онемогућен. Прегледајте га и уклоните у Изворима</item>
@@ -22,8 +22,8 @@
     </plurals>
     <plurals name="count_sources">
         <item quantity="one">%1$d извор</item>
-        <item quantity="few">%1$d извор</item>
-        <item quantity="other">%1$d извор</item>
+        <item quantity="few">%1$d извора</item>
+        <item quantity="other">%1$d извора</item>
     </plurals>
     <plurals name="sources_import_added">
         <item quantity="one">%1$d извор додат</item>
@@ -42,18 +42,18 @@
     </plurals>
     <plurals name="patch_selection_group_patch_count">
         <item quantity="one">%1$d закрпа</item>
-        <item quantity="few">%1$d исправка</item>
-        <item quantity="other">%1$d исправка</item>
+        <item quantity="few">%1$d закрпе</item>
+        <item quantity="other">%1$d закрпа</item>
     </plurals>
     <plurals name="settings_problems_count">
         <item quantity="one">%1$d проблем захтева пажњу</item>
-        <item quantity="few">%1$d проблема захтева пажњу</item>
+        <item quantity="few">%1$d проблема захтевају пажњу</item>
         <item quantity="other">%1$d проблема захтева пажњу</item>
     </plurals>
     <plurals name="settings_search_results">
-        <item quantity="one">%1$d подешавање одговара задражену вредност "%2$s"</item>
-        <item quantity="few">%1$d подешавања одговарају задражену вредност "%2$s"</item>
-        <item quantity="other">%1$d подешавања одговарају задражену вредност "%2$s"</item>
+        <item quantity="one">%1$d подешавање се поклапа са "%2$s"</item>
+        <item quantity="few">%1$d подешавања се поклапају са "%2$s"</item>
+        <item quantity="other">%1$d подешавања се поклапају са "%2$s"</item>
     </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d картица има предност над овим</item>
@@ -92,11 +92,11 @@
     </plurals>
     <plurals name="home_hours_ago">
         <item quantity="one">пре %1$d сат</item>
-        <item quantity="few">пре %1$d сат</item>
+        <item quantity="few">пре %1$d сата</item>
         <item quantity="other">пре %1$d сат</item>
     </plurals>
     <plurals name="changelog_days_ago">
-        <item quantity="one">пре %1$d дана</item>
+        <item quantity="one">пре %1$d дан</item>
         <item quantity="few">пре %1$d дана</item>
         <item quantity="other">пре %1$d дана</item>
     </plurals>
@@ -132,8 +132,8 @@
     </plurals>
     <plurals name="versions_patch_count">
         <item quantity="one">%1$d исправка</item>
-        <item quantity="few">%1$d исправка</item>
-        <item quantity="other">%1$d исправка</item>
+        <item quantity="few">%1$d закрпе</item>
+        <item quantity="other">%1$d закрпа</item>
     </plurals>
     <plurals name="versions_app_count">
         <item quantity="one">%1$d апликација</item>
@@ -152,7 +152,7 @@
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%1$d апликација је у реду</item>
-        <item quantity="few">%1$d апликација је у реду</item>
+        <item quantity="few">%1$d апликације су у реду</item>
         <item quantity="other">%1$d апликација је у реду</item>
     </plurals>
     <plurals name="batch_selected_count">
@@ -190,7 +190,7 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s комит</item>
         <item quantity="few">+%1$s комита</item>
-        <item quantity="other">+%1$s комитовања</item>
+        <item quantity="other">+%1$s комита</item>
     </plurals>
     <plurals name="home_show_hidden_apps_count">
         <item quantity="one">Прикажи %1$d скривену апликацију</item>
@@ -200,12 +200,12 @@
     <plurals name="home_apps_hidden_toast">
         <item quantity="one">%1$d апликација је скривена</item>
         <item quantity="few">%1$d апликације су скривене</item>
-        <item quantity="other">%1$d апликација је скривено</item>
+        <item quantity="other">%1$d апликација је скривена</item>
     </plurals>
     <plurals name="home_apps_unhidden_toast">
         <item quantity="one">%1$d апликација је приказана</item>
         <item quantity="few">%1$d апликације су приказане</item>
-        <item quantity="other">%1$d апликација је приказано</item>
+        <item quantity="other">%1$d апликација је приказана</item>
     </plurals>
     <plurals name="home_dialog_unhide_all_message">
         <item quantity="one">%1$d сакривена апликација ће се вратити на вашу листу апликација</item>
@@ -224,7 +224,7 @@
     </plurals>
     <plurals name="notification_batch_installed_title">
         <item quantity="one">%1$d апликација је инсталирана</item>
-        <item quantity="few">%1$d апликација је инсталирано</item>
+        <item quantity="few">%1$d апликације су инсталиране</item>
         <item quantity="other">%1$d апликација је инсталирано</item>
     </plurals>
     <plurals name="notification_batch_install_failed_title">

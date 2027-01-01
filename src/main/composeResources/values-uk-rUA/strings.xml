@@ -384,7 +384,7 @@
     <string name="patch_selection_continue_on_error_description">Продовжувати при помилці</string>
     <string name="patch_selection_no_patches_found">Патчі не знайдено</string>
     <string name="patch_selection_no_source_patches_for_app">Жодне з ваших увімкнених джерел не має патчів для цього застосунку</string>
-    <string name="patch_selection_no_search_matches">Жоден патч не відповідає вашому пошуку</string>
+    <string name="patch_selection_search_no_matches">Немає патчів, які відповідають "%1$s"</string>
     <string name="patch_selection_action_patch">Патчити (%1$d)</string>
     <string name="patch_selection_filter_selected">Вибрано</string>
     <string name="patch_selection_configure_options_description">Налаштувати параметри</string>
@@ -415,7 +415,7 @@
     <string name="patch_selection_arch_keep">залишити</string>
     <string name="patch_selection_arch_strip">видалити</string>
     <string name="patch_selection_arch_not_in_apk">не в apk</string>
-    <string name="patch_selection_no_matches_in_bundle">Немає збігів у цьому пакеті</string>
+    <string name="patch_selection_bundle_search_no_matches">У цьому пакеті немає патчів, які відповідають "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Файл патчів відсутній, і його не вдалося завантажити: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Не вдалося отримати список патчів: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Переглянути еквівалентну команду CLI</string>
@@ -710,6 +710,22 @@
     <string name="sources_page_summary">Увімкнено %1$d з %2$d, %3$d патчів у %4$d застосунках</string>
     <string name="sources_page_priority_hint">Перетягуйте джерела, щоб задати пріоритет. Менші числа мають вищий пріоритет, коли два джерела містять той самий патч</string>
     <string name="sources_page_reloading">Перезавантаження джерел…</string>
+    <string name="sources_page_reorder_disabled_hint">Перемкніться на ручне сортування та очистьте фільтри, щоб перетягнути джерела у порядку пріоритетності</string>
+    <string name="sources_sort_manual">Вручну</string>
+    <string name="sources_sort_enabled_first">Спочатку увімкнені</string>
+    <string name="sources_sort_last_updated">Останнє оновлення</string>
+    <string name="sources_sort_name_asc">Назва (від A до Z)</string>
+    <string name="sources_sort_name_desc">Назва (від Z до A)</string>
+    <string name="sources_filter_all">Усі</string>
+    <string name="sources_filter_enabled">Увімкнено</string>
+    <string name="sources_filter_disabled">Вимкнена</string>
+    <string name="sources_filter_needs_attention">Потребує уваги</string>
+    <string name="sources_search_hint">Пошук джерел або застосунків</string>
+    <string name="sources_search_no_matches">Не знайдено джерел за запитом "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Немає увімкнених джерел</string>
+    <string name="sources_filter_empty_disabled">Немає вимкнених джерел</string>
+    <string name="sources_filter_empty_issues">Жодні джерела не потребують уваги</string>
+    <string name="sources_clear_filters">Показати всі джерела</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Імпорт із Manager</string>
     <string name="sources_import_step_export">У Morphe Manager відкрийте Налаштування → Резервне копіювання → Налаштування Morphe та натисніть Експорт</string>
@@ -762,6 +778,7 @@
     <string name="source_card_priority">Пріоритет %1$d</string>
     <string name="source_card_enable_description">Увімкнути %1$s</string>
     <string name="versions_search_hint">Пошук версій</string>
+    <string name="versions_rail_search_no_matches">Не знайдено версій за запитом "%1$s"</string>
     <string name="versions_in_use">Використовується</string>
     <string name="versions_downloaded">Завантажено</string>
     <string name="versions_following_stable">Стежити за стабільними</string>
@@ -784,6 +801,7 @@
     <string name="versions_universal_scope">Будь-який застосунок</string>
     <string name="versions_new_app">Новий застосунок</string>
     <string name="versions_search_apps_and_patches">Пошук застосунків і патчів</string>
+    <string name="versions_search_no_matches">Не знайдено застосунків або патчів за запитом "%1$s"</string>
     <string name="versions_patch_removed">Видалено</string>
     <string name="versions_patch_off">Типово вимкнено</string>
     <string name="versions_patch_off_tip">Типово вимкнено, доки не ввімкнено вручну</string>
@@ -905,8 +923,8 @@
     <string name="home_multi_source_hint_title">Увімкнено кілька джерел патчів</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Ліцензії з відкритим кодом</string>
-    <string name="licenses_dialog_empty_failed">// не вдалося завантажити ліцензії</string>
-    <string name="licenses_dialog_empty_no_matches">// збігів немає</string>
+    <string name="licenses_dialog_empty_failed">Не вдалося завантажити ліцензії</string>
+    <string name="licenses_search_no_matches">Не знайдено бібліотек за запитом "%1$s"</string>
     <string name="licenses_dialog_footer_matched">Збіглося: %1$d / %2$d</string>
     <string name="licenses_search_placeholder">Пошук бібліотек, SPDX id, uniqueId…</string>
     <string name="licenses_row_authors_label">Автори</string>
@@ -915,7 +933,7 @@
     <string name="licenses_notice_button">Повідомлення</string>
     <string name="licenses_notice_title">Повідомлення Morphe</string>
     <string name="licenses_notice_subtitle">Обов'язкове зазначення авторства та гарантій (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// повний текст ліцензії не додано</string>
+    <string name="licenses_text_not_bundled">Повний текст ліцензії не додано</string>
     <string name="licenses_text_open_canonical">Відкрити канонічний текст ліцензії:</string>
     <string name="licenses_text_open_license_button">Відкрити ліцензію</string>
     <!-- Settings -->
@@ -956,7 +974,7 @@
     <string name="settings_language_display_title">Мова інтерфейсу</string>
     <string name="settings_language_display_desc">Перекладено спільнотою на Crowdin</string>
     <string name="settings_reset_appearance">Скинути зовнішній вигляд</string>
-    <string name="settings_search_no_results_for">Нічого не відповідає "%1$s"</string>
+    <string name="settings_search_no_results_for">Не знайдено налаштувань за запитом "%1$s"</string>
     <string name="settings_lock_title">Патчинг %1$s</string>
     <string name="settings_lock_title_unknown">Патчинг</string>
     <string name="settings_lock_description">Налаштування, що впливають на результат патчингу, заблоковані під час процесу. Налаштування зовнішнього вигляду залишаються доступними</string>
@@ -996,7 +1014,7 @@
     <string name="settings_after_install_subtitle">Потрібен підключений пристрій</string>
     <string name="settings_signing_subtitle">Сховище ключів для підпису пропатчених APK</string>
     <string name="settings_signing_keystore_title">Сховище ключів</string>
-    <string name="settings_signing_same_key_note">Android оновлює лише той застосунок, який підписаний тим самим ключем. Якщо встановлений застосунок використовує інший ключ, виберіть відповідне сховище ключів тут. Morphe Manager експортує свій ключ у Налаштування $\rightarrow$ Резервне копіювання $\rightarrow$ Ключ підпису</string>
+    <string name="settings_signing_same_key_note">Android оновлює лише той застосунок, який підписаний тим самим ключем. Якщо встановлений застосунок використовує інший ключ, виберіть відповідне сховище ключів тут. Morphe Manager експортує свій ключ у Налаштування → Резервне копіювання → Ключ підпису</string>
     <string name="settings_strip_libs_subtitle">У пропатченому APK зберігаються лише вибрані архітектури</string>
     <string name="settings_developer_subtitle">Для розробників патчів</string>
     <string name="settings_about_up_to_date">Актуальна версія</string>
@@ -1025,7 +1043,7 @@
     <string name="settings_notifications_desc">Показувати сповіщення, коли патчинг або встановлення завершується у фоновому режимі</string>
     <string name="settings_notifications_test">Надіслати тестове сповіщення</string>
     <string name="settings_notifications_patching_title">Патчинг завершено</string>
-    <string name="settings_notifications_patching_desc">Повідомляти про успіх або помилку індивідуального чи пакетного патчингу</string>
+    <string name="settings_notifications_patching_desc">Сповіщати про успішне завершення або помилку одиночного чи пакетного патчингу</string>
     <string name="settings_notifications_install_title">Встановлення завершено або не вдалося</string>
     <string name="settings_notifications_install_desc">Повідомляти, коли встановлення на пристрої завершується або завершується помилкою</string>
     <string name="settings_notifications_sound_title">Відтворювати звук</string>
@@ -1084,8 +1102,8 @@
     <string name="notification_installed_body">Встановлено на %1$s</string>
     <string name="notification_install_failed_title">Не вдалося встановити %1$s</string>
     <string name="notification_batch_patch_partial_title">Пакетний патчинг завершено</string>
-    <string name="notification_batch_patch_partial_body">%1$d пропатчено, %2$d невдало</string>
-    <string name="notification_batch_install_partial_body">%1$d не вдалося на %2$s</string>
+    <string name="notification_batch_patch_partial_body">Пропатчено: %1$d, не вдалося: %2$d</string>
+    <string name="notification_batch_install_partial_body">Не вдалося встановити на %2$s: %1$d</string>
     <string name="notification_mounted_title">%1$s змонтовано</string>
     <string name="notification_mounted_body">Змонтовано на %1$s</string>
     <string name="notification_mount_failed_title">Не вдалося змонтувати %1$s</string>
@@ -1095,7 +1113,7 @@
     <string name="settings_section_language">Мова</string>
     <string name="settings_language_dialog_title">Мова застосунку</string>
     <string name="settings_language_translate_title">Допоможіть перекласти Morphe</string>
-    <string name="settings_language_search_no_results">Не знайдено результатів</string>
+    <string name="settings_language_search_no_matches">Не знайдено мов за запитом "%1$s"</string>
     <string name="settings_appearance_translation_language">Перекладати вміст на</string>
     <string name="settings_appearance_translation_language_automatic_description">Мова застосунку або мова системи, якщо застосунок використовує англійську</string>
     <string name="settings_section_theme">Тема</string>
@@ -1483,7 +1501,7 @@
     <string name="handoff_unmount">Розмонтувати</string>
     <string name="handoff_another_phone">Інший пристрій</string>
     <string name="handoff_fail_other_key_title">%1$s на %2$s використовує інший ключ</string>
-    <string name="handoff_fail_other_key_desc">Встановлений застосунок підписаний іншим ключем. Замініть його або підпишіть тим самим сховищем ключів. Якщо Morphe Manager застосував патч, експортуйте ключ там у Налаштування $\rightarrow$ Резервне копіювання $\rightarrow$ Ключ підпису, виберіть його в налаштуваннях підпису тут і застосуйте патч знову</string>
+    <string name="handoff_fail_other_key_desc">Встановлений застосунок підписаний іншим ключем. Замініть його або підпишіть тим самим сховищем ключів. Якщо його пропатчив Morphe Manager, експортуйте ключ там у Налаштування → Резервне копіювання → Ключ підпису, виберіть його в налаштуваннях підпису тут і перепатчіть</string>
     <string name="handoff_fail_version_title">Невідповідність версії оригінального %1$s</string>
     <string name="handoff_fail_version_desc">Для root-монтування потрібна та сама версія, що й у цього APK. Спочатку оновіть оригінальний застосунок із Google Play</string>
     <string name="handoff_fail_no_stock_title">Оригінальний %1$s не встановлено</string>
@@ -1497,7 +1515,7 @@
     <string name="handoff_copy_error">Скопіювати помилку</string>
     <string name="handoff_signing_settings">Налаштування підпису</string>
     <string name="handoff_other_key_title">%2$s на %1$s використовує інший ключ</string>
-    <string name="handoff_other_key_desc">Android не може оновити застосунок, підписаний іншим ключем. Замініть існуючий застосунок або підпишіть тим самим сховищем ключів. Якщо Morphe Manager застосував патч, експортуйте ключ там у Налаштування $\rightarrow$ Резервне копіювання $\rightarrow$ Ключ підпису, виберіть його в налаштуваннях підпису тут і застосуйте патч знову</string>
+    <string name="handoff_other_key_desc">Android не може оновити застосунок, підписаний іншим ключем. Замініть наявний застосунок або підпишіть тим самим сховищем ключів. Якщо його пропатчив Morphe Manager, експортуйте ключ там у Налаштування → Резервне копіювання → Ключ підпису, виберіть його в налаштуваннях підпису тут і перепатчіть</string>
     <string name="handoff_replace_and_install">Замінити та встановити</string>
     <string name="handoff_wipe_title">Спочатку видаліть %1$s з %2$s</string>
     <string name="handoff_wipe_desc">Видалення назавжди стирає всі дані застосунку. Пропатчений застосунок запуститься з нуля</string>

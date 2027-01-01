@@ -282,10 +282,18 @@
     <string name="home_greeting_super_late_3">Bu saatten sonra, uyanık kal ve yamala</string>
     <string name="home_greeting_super_late_4">Siz ve sunucular, ikiniz de uyanıksınız</string>
     <string name="home_greeting_super_late_5">Gece kuşu ve üretken</string>
+    <string name="home_greeting_halloween_1">Şaka mı, yama mı?</string>
     <string name="home_greeting_halloween_2">Bu APK'lerde hayalet yok, kontrol ettik</string>
+    <string name="home_greeting_halloween_3">Korku sezonu, taze yamalar</string>
     <string name="home_greeting_halloween_4">Bu tarafa uğursuz bir yama geliyor</string>
+    <string name="home_greeting_winter_1">İyi tatiller, taze yamalar</string>
     <string name="home_greeting_winter_2">Bırak kar yağsın, bırak yamalansın</string>
+    <string name="home_greeting_winter_3">Yeni yıl, yeni yamalar</string>
     <string name="home_greeting_winter_4">Karların arasında yama yaparken</string>
+    <string name="home_greeting_new_year_1">Mutlu yıllar!</string>
+    <string name="home_greeting_new_year_2">Taze yamalara geri sayım</string>
+    <string name="home_greeting_new_year_3">Yeni yıl, yine reklamsız uygulamalar</string>
+    <string name="home_greeting_new_year_4">Eski sürümler gitsin, yeniler gelsin</string>
     <string name="home_action_reinstall_to_device">Yeniden yükle (ADB)</string>
     <string name="home_drag_overlay_title">Yamalamak için APK(ler)'i herhangi bir yere bırakın</string>
     <string name="home_drag_overlay_subtitle">Hazırlamak ve incelemek için 1 dosya bırakın · Toplu Yamalayıcıyı açmak için 2+ dosya bırakın</string>
@@ -371,11 +379,12 @@
     <string name="patch_selection_cmd_preview">Komut önizlemesi</string>
     <string name="patch_selection_root_mode_description">Root bağlama modu</string>
     <string name="patch_selection_lock_unavailable">Root bağlaması için kullanılamıyor</string>
+    <string name="patch_selection_lock_required">Zorunlu</string>
     <string name="patch_selection_continue_on_error_tooltip">Bir yama başarısız olsa bile yamalamaya devam et</string>
     <string name="patch_selection_continue_on_error_description">Hatada devam et</string>
     <string name="patch_selection_no_patches_found">Yama bulunamadı</string>
     <string name="patch_selection_no_source_patches_for_app">Etkin kaynaklarınızın hiçbirinde bu uygulama için yama yok</string>
-    <string name="patch_selection_no_search_matches">Aramanızla eşleşen yama yok</string>
+    <string name="patch_selection_search_no_matches">"%1$s" ile eşleşen yama yok</string>
     <string name="patch_selection_action_patch">Yamala (%1$d)</string>
     <string name="patch_selection_filter_selected">Seçili</string>
     <string name="patch_selection_configure_options_description">Seçenekleri yapılandır</string>
@@ -406,7 +415,7 @@
     <string name="patch_selection_arch_keep">koru</string>
     <string name="patch_selection_arch_strip">kırp</string>
     <string name="patch_selection_arch_not_in_apk">apk içinde değil</string>
-    <string name="patch_selection_no_matches_in_bundle">Bu pakette eşleşme yok</string>
+    <string name="patch_selection_bundle_search_no_matches">Bu pakette "%1$s" ile eşleşen yama yok</string>
     <string name="patch_selection_error_patches_file_missing">Yama dosyası eksik ve indirilemedi: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Yamalar listelenemedi: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Eşdeğer CLI komutunu önizle</string>
@@ -701,6 +710,22 @@
     <string name="sources_page_summary">%2$d kaynaktan %1$d tanesi etkin, %4$d uygulama genelinde %3$d yama</string>
     <string name="sources_page_priority_hint">Öncelik belirlemek için kaynakları sürükleyin. İki kaynak aynı yamayı içerdiğinde düşük numaralar öncelik kazanır</string>
     <string name="sources_page_reloading">Kaynaklar yeniden yükleniyor…</string>
+    <string name="sources_page_reorder_disabled_hint">Kaynakları öncelik sırasına göre sürüklemek için Manuel sıralamaya geçin ve filtreleri temizleyin</string>
+    <string name="sources_sort_manual">Manuel</string>
+    <string name="sources_sort_enabled_first">Önce etkin olanlar</string>
+    <string name="sources_sort_last_updated">Son güncelleme</string>
+    <string name="sources_sort_name_asc">İsim (A'dan Z'ye)</string>
+    <string name="sources_sort_name_desc">İsim (Z'den A'ya)</string>
+    <string name="sources_filter_all">Hepsi</string>
+    <string name="sources_filter_enabled">Etkin</string>
+    <string name="sources_filter_disabled">Devre dışı</string>
+    <string name="sources_filter_needs_attention">Dikkat gerektiriyor</string>
+    <string name="sources_search_hint">Kaynaklarda veya uygulamalarda ara</string>
+    <string name="sources_search_no_matches">"%1$s" ile eşleşen kaynak yok</string>
+    <string name="sources_filter_empty_enabled">Etkinleştirilmiş kaynak yok</string>
+    <string name="sources_filter_empty_disabled">Devre dışı bırakılmış kaynak yok</string>
+    <string name="sources_filter_empty_issues">Dikkat gerektiren kaynak yok</string>
+    <string name="sources_clear_filters">Tüm kaynakları göster</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Manager'dan içe aktar</string>
     <string name="sources_import_step_export">Morphe Manager'da Ayarlar → Yedekleme → Morphe ayarları kısmını açın ve Dışa Aktar'a dokunun</string>
@@ -753,6 +778,7 @@
     <string name="source_card_priority">Öncelik %1$d</string>
     <string name="source_card_enable_description">%1$s'i etkinleştir</string>
     <string name="versions_search_hint">Sürümleri ara</string>
+    <string name="versions_rail_search_no_matches">"%1$s" ile eşleşen sürüm yok</string>
     <string name="versions_in_use">Kullanımda</string>
     <string name="versions_downloaded">İndirildi</string>
     <string name="versions_following_stable">Kararlı sürüm takip ediliyor</string>
@@ -775,6 +801,7 @@
     <string name="versions_universal_scope">Herhangi bir uygulama</string>
     <string name="versions_new_app">Yeni uygulama</string>
     <string name="versions_search_apps_and_patches">Uygulamaları ve yamaları ara</string>
+    <string name="versions_search_no_matches">"%1$s" ile eşleşen uygulama veya yama yok</string>
     <string name="versions_patch_removed">Kaldırıldı</string>
     <string name="versions_patch_off">Varsayılan olarak kapalı</string>
     <string name="versions_patch_off_tip">Manuel olarak etkinleştirilmediği sürece varsayılan olarak devre dışıdır</string>
@@ -896,8 +923,8 @@
     <string name="home_multi_source_hint_title">Birden fazla yama kaynağı etkin</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Açık Kaynak lisansları</string>
-    <string name="licenses_dialog_empty_failed">// lisanslar yüklenemedi</string>
-    <string name="licenses_dialog_empty_no_matches">// eşleşme yok</string>
+    <string name="licenses_dialog_empty_failed">Lisanslar yüklenemedi</string>
+    <string name="licenses_search_no_matches">"%1$s" ile eşleşen kitaplık yok</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d eşleşti</string>
     <string name="licenses_search_placeholder">Kitaplıkları, SPDX kimliğini, uniqueId değerini ara…</string>
     <string name="licenses_row_authors_label">Yazarlar</string>
@@ -906,7 +933,7 @@
     <string name="licenses_notice_button">Bildirim</string>
     <string name="licenses_notice_title">Morphe Bildirimi</string>
     <string name="licenses_notice_subtitle">Gerekli atıf &amp; garanti bildirimi (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// tam lisans metni pakete dahil edilmedi</string>
+    <string name="licenses_text_not_bundled">Tam lisans metni paketlenmemiş</string>
     <string name="licenses_text_open_canonical">Resmî lisans metnini aç:</string>
     <string name="licenses_text_open_license_button">Lisansı aç</string>
     <!-- Settings -->
@@ -947,7 +974,7 @@
     <string name="settings_language_display_title">Görüntüleme dili</string>
     <string name="settings_language_display_desc">Crowdin üzerinden topluluk tarafından çevrildi</string>
     <string name="settings_reset_appearance">Görünümü sıfırla</string>
-    <string name="settings_search_no_results_for">"%1$s" ile eşleşen hiçbir şey bulunamadı</string>
+    <string name="settings_search_no_results_for">"%1$s" ile eşleşen ayar yok</string>
     <string name="settings_lock_title">%1$s yamalanıyor</string>
     <string name="settings_lock_title_unknown">Yamalama</string>
     <string name="settings_lock_description">Yamalama işlemi devam ederken, yamalama çıktısını etkileyen ayarlar kilitlenir. Görünüm ayarları erişilebilir kalır</string>
@@ -1086,7 +1113,7 @@
     <string name="settings_section_language">Dil</string>
     <string name="settings_language_dialog_title">Uygulama dili</string>
     <string name="settings_language_translate_title">Morphe'yi çevirmeye yardım et</string>
-    <string name="settings_language_search_no_results">Sonuç bulunamadı</string>
+    <string name="settings_language_search_no_matches">"%1$s" ile eşleşen dil yok</string>
     <string name="settings_appearance_translation_language">İçeriği şuna çevir</string>
     <string name="settings_appearance_translation_language_automatic_description">Uygulama dili veya uygulama İngilizce iken sistem dili</string>
     <string name="settings_section_theme">Tema</string>
@@ -1128,6 +1155,8 @@
     <string name="settings_background_particles">Parçacıklar</string>
     <string name="settings_background_lava">Lav lambası</string>
     <string name="settings_background_matrix">Matrix</string>
+    <string name="settings_background_halloween">Cadılar Bayramı</string>
+    <string name="settings_background_fireworks">Havai fişekler</string>
     <string name="settings_background_random">Rastgele</string>
     <string name="settings_background_random_active">Şu an çalıyor: %1$s</string>
     <string name="settings_background_random_interval_title">Arka planı değiştir</string>
@@ -1139,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">Her üç yerel takvim gününde bir değişir</string>
     <string name="settings_toggle_parallax_label">Paralaks etkisi</string>
     <string name="settings_toggle_parallax_desc">Arka plan fare ile birlikte kayar</string>
+    <string name="settings_appearance_seasonal_themes">Mevsimsel temalar</string>
+    <string name="settings_appearance_seasonal_themes_description">Tatillerde şenlikli arka planlar ve karşılama mesajları</string>
+    <string name="settings_appearance_seasonal_background_notice">Mevsimsel temalar açıkken %1$s arka planı %2$s tarihine kadar açık kalır</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Uzman modu</string>
     <string name="settings_toggle_expert_mode_desc">Yama seçimi ve yapılandırması üzerinde tam kontrol</string>
@@ -1291,7 +1323,7 @@
     <string name="settings_download_helpers_subtitle">Yardımcı uygulamalar sizin için orijinal APK'ları indirebilir</string>
     <string name="settings_download_helpers_apps_title">Yardımcı uygulamalar</string>
     <string name="settings_download_helpers_apps_desc">Yardımcı uygulamalar ilk çalıştıklarında kendilerini kaydederler. Yalnızca güvenilir yardımcılar kullanılır ve Morphe, yamalamadan önce her dosyayı kontrol eder</string>
-    <string name="settings_download_helpers_trusted_count">Güvenilir: %2$d üzerinden %1$d</string>
+    <string name="settings_download_helpers_trusted_count">Güvenilir: %1$d / %2$d</string>
     <string name="settings_download_helpers_rescan">Yeniden tara</string>
     <string name="settings_download_helpers_add">Yardımcı ekle…</string>
     <string name="settings_download_helpers_add_title">Yardımcı uygulama seçin</string>

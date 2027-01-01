@@ -384,7 +384,7 @@
     <string name="patch_selection_continue_on_error_description">Continuar em caso de erro</string>
     <string name="patch_selection_no_patches_found">Nenhuma modificação encontrada</string>
     <string name="patch_selection_no_source_patches_for_app">Nenhuma das suas fontes ativadas têm modificações para este aplicativo</string>
-    <string name="patch_selection_no_search_matches">Nenhuma modificação corresponde à sua pesquisa</string>
+    <string name="patch_selection_search_no_matches">Nenhum patch corresponde a "%1$s"</string>
     <string name="patch_selection_action_patch">Modificar (%1$d)</string>
     <string name="patch_selection_filter_selected">Selecionado</string>
     <string name="patch_selection_configure_options_description">Configurar opções</string>
@@ -415,7 +415,7 @@
     <string name="patch_selection_arch_keep">manter</string>
     <string name="patch_selection_arch_strip">remover</string>
     <string name="patch_selection_arch_not_in_apk">não presente no apk</string>
-    <string name="patch_selection_no_matches_in_bundle">Nenhuma correspondência neste pacote</string>
+    <string name="patch_selection_bundle_search_no_matches">Nenhum patch neste pacote corresponde a "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Arquivo de modificações ausente e não foi possível baixar: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Falha ao listar modificações: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Ver a prévia do comando CLI equivalente</string>
@@ -710,6 +710,22 @@
     <string name="sources_page_summary">%1$d de %2$d ativado, %3$d modificações em %4$d aplicativos</string>
     <string name="sources_page_priority_hint">Arraste as fontes para definir a prioridade. Números menores têm prioridade quando duas fontes incluem a mesma modificação</string>
     <string name="sources_page_reloading">Recarregando fontes…</string>
+    <string name="sources_page_reorder_disabled_hint">Mude para a classificação Manual e limpe os filtros para arrastar as fontes para a ordem de prioridade</string>
+    <string name="sources_sort_manual">Manual</string>
+    <string name="sources_sort_enabled_first">Habilitados primeiro</string>
+    <string name="sources_sort_last_updated">Última atualização</string>
+    <string name="sources_sort_name_asc">Nome (A a Z)</string>
+    <string name="sources_sort_name_desc">Nome (Z a A)</string>
+    <string name="sources_filter_all">Todos</string>
+    <string name="sources_filter_enabled">Ativado</string>
+    <string name="sources_filter_disabled">Desativado</string>
+    <string name="sources_filter_needs_attention">Precisam de atenção</string>
+    <string name="sources_search_hint">Pesquisar fontes ou apps</string>
+    <string name="sources_search_no_matches">Nenhuma fonte corresponde a "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Nenhuma fonte habilitada</string>
+    <string name="sources_filter_empty_disabled">Nenhuma fonte desabilitada</string>
+    <string name="sources_filter_empty_issues">Nenhuma fonte precisa de atenção</string>
+    <string name="sources_clear_filters">Mostrar todas as fontes</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Importar do Manager</string>
     <string name="sources_import_step_export">No Morphe Manager, abra Configurações → Backup → Configurações do Morphe e toque em Exportar</string>
@@ -762,6 +778,7 @@
     <string name="source_card_priority">Prioridade %1$d</string>
     <string name="source_card_enable_description">Habilitar %1$s</string>
     <string name="versions_search_hint">Pesquisar versões</string>
+    <string name="versions_rail_search_no_matches">Nenhuma versão corresponde a "%1$s"</string>
     <string name="versions_in_use">Em uso</string>
     <string name="versions_downloaded">Baixado</string>
     <string name="versions_following_stable">Seguindo a estável</string>
@@ -784,6 +801,7 @@
     <string name="versions_universal_scope">Qualquer aplicativo</string>
     <string name="versions_new_app">Novo app</string>
     <string name="versions_search_apps_and_patches">Pesquisar aplicativos e modificações</string>
+    <string name="versions_search_no_matches">Nenhum app ou patch corresponde a "%1$s"</string>
     <string name="versions_patch_removed">Removido</string>
     <string name="versions_patch_off">Desativado por padrão</string>
     <string name="versions_patch_off_tip">Desativado por padrão, a menos que seja ativado manualmente</string>
@@ -905,8 +923,8 @@
     <string name="home_multi_source_hint_title">Várias fontes de modificações ativadas</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Licenças de código aberto</string>
-    <string name="licenses_dialog_empty_failed">// falha ao carregar as licenças</string>
-    <string name="licenses_dialog_empty_no_matches">// nenhuma correspondência</string>
+    <string name="licenses_dialog_empty_failed">Falha ao carregar licenças</string>
+    <string name="licenses_search_no_matches">Nenhuma biblioteca corresponde a "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d correspondências</string>
     <string name="licenses_search_placeholder">Pesquisar bibliotecas, ID SPDX, uniqueId…</string>
     <string name="licenses_row_authors_label">Autores</string>
@@ -915,7 +933,7 @@
     <string name="licenses_notice_button">Aviso</string>
     <string name="licenses_notice_title">Aviso do Morphe</string>
     <string name="licenses_notice_subtitle">Atribuição &amp; declaração de garantia exigidas (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// texto completo da licença não incluído</string>
+    <string name="licenses_text_not_bundled">O texto completo da licença não está incluído</string>
     <string name="licenses_text_open_canonical">Abrir o texto canônico da licença:</string>
     <string name="licenses_text_open_license_button">Abrir licença</string>
     <!-- Settings -->
@@ -956,7 +974,7 @@
     <string name="settings_language_display_title">Idioma de exibição</string>
     <string name="settings_language_display_desc">Traduzido pela comunidade no Crowdin</string>
     <string name="settings_reset_appearance">Redefinir aparência</string>
-    <string name="settings_search_no_results_for">Nenhum resultado para "%1$s"</string>
+    <string name="settings_search_no_results_for">Nenhuma configuração corresponde a "%1$s"</string>
     <string name="settings_lock_title">Modificando %1$s</string>
     <string name="settings_lock_title_unknown">Modificando</string>
     <string name="settings_lock_description">As configurações que afetam o resultado da modificação ficam bloqueadas enquanto a modificação está em andamento. As configurações de aparência permanecem disponíveis</string>
@@ -1095,7 +1113,7 @@
     <string name="settings_section_language">Idioma</string>
     <string name="settings_language_dialog_title">Idioma do aplicativo</string>
     <string name="settings_language_translate_title">Ajude a traduzir o Morphe</string>
-    <string name="settings_language_search_no_results">Nenhum resultado encontrado</string>
+    <string name="settings_language_search_no_matches">Nenhum idioma corresponde a "%1$s"</string>
     <string name="settings_appearance_translation_language">Traduzir conteúdo para</string>
     <string name="settings_appearance_translation_language_automatic_description">Idioma do app, ou o idioma do sistema enquanto o app estiver em inglês</string>
     <string name="settings_section_theme">Tema</string>
@@ -1325,7 +1343,7 @@
     <string name="settings_download_helpers_open_right_away_desc">Pula o menu de download e abre o assistente confiável diretamente quando apenas um é confiável</string>
     <string name="settings_download_helpers_batch">Baixar APKs automaticamente em lote</string>
     <string name="settings_download_helpers_batch_desc">Faz o download de APKs ausentes para apps na fila usando o primeiro assistente confiável</string>
-    <string name="settings_download_helpers_docs">Construindo um helper?</string>
+    <string name="settings_download_helpers_docs">Construindo um auxiliar?</string>
     <string name="settings_download_helpers_docs_desc">Documentação para criar um assistente JAR ou executável compatível com o Morphe</string>
     <!-- App Info Dialog -->
     <string name="about_component">Desktop</string>

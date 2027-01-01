@@ -282,6 +282,18 @@
     <string name="home_greeting_super_late_3">Раз уж такое дело, не ложитесь и патчите</string>
     <string name="home_greeting_super_late_4">Вы и серверы - никто не спит</string>
     <string name="home_greeting_super_late_5">По-ночному продуктивны</string>
+    <string name="home_greeting_halloween_1">Сладость или патч?</string>
+    <string name="home_greeting_halloween_2">В этих APK нет призраков, мы проверили</string>
+    <string name="home_greeting_halloween_3">Сезон жути, свежие патчи</string>
+    <string name="home_greeting_halloween_4">Что-то зловещее патчит</string>
+    <string name="home_greeting_winter_1">С праздниками, свежие патчи</string>
+    <string name="home_greeting_winter_2">Пусть снежит, пусть патчит</string>
+    <string name="home_greeting_winter_3">Новый год, новые патчи</string>
+    <string name="home_greeting_winter_4">Патчим по снегу</string>
+    <string name="home_greeting_new_year_1">С Новым годом!</string>
+    <string name="home_greeting_new_year_2">Обратный отсчёт до свежих патчей</string>
+    <string name="home_greeting_new_year_3">Новый год, приложения по-прежнему без рекламы</string>
+    <string name="home_greeting_new_year_4">Долой старые версии, да здравствуют новые</string>
     <string name="home_action_reinstall_to_device">Переустановить (ADB)</string>
     <string name="home_drag_overlay_title">Перетащите APK(и) в любое место для патча</string>
     <string name="home_drag_overlay_subtitle">Перетащите 1 файл для подготовки &amp; осмотра · Перетащите 2+ файла, чтобы открыть пакетный патчер</string>
@@ -341,6 +353,9 @@
     <string name="home_detail_choose_source">Выберите источник патчей</string>
     <string name="home_advice_unsupported_by_patches">вер. %1$s больше не поддерживается последними патчами</string>
     <string name="home_date_yesterday">вчера</string>
+    <string name="home_date_seconds_ago">%1$d с назад</string>
+    <string name="home_date_minutes_ago">%1$d мин назад</string>
+    <string name="home_date_hours_ago">%1$d ч назад</string>
     <string name="home_date_days_ago">%1$d дн. назад</string>
     <string name="home_your_apps_empty_title">Пока нет пропатченных приложений</string>
     <string name="home_your_apps_empty_subtitle">Пропатчите приложение, и оно появится здесь</string>
@@ -364,11 +379,12 @@
     <string name="patch_selection_cmd_preview">Предпросмотр команды</string>
     <string name="patch_selection_root_mode_description">Режим root-монтирования</string>
     <string name="patch_selection_lock_unavailable">Недоступно при root-монтировании</string>
+    <string name="patch_selection_lock_required">Обязательно</string>
     <string name="patch_selection_continue_on_error_tooltip">Продолжить патчинг, даже если патч не применится</string>
     <string name="patch_selection_continue_on_error_description">Продолжить при ошибке</string>
     <string name="patch_selection_no_patches_found">Патчи не найдены</string>
     <string name="patch_selection_no_source_patches_for_app">Ни в одном из включённых источников нет патчей для этого приложения</string>
-    <string name="patch_selection_no_search_matches">Нет патчей, соответствующих вашему запросу</string>
+    <string name="patch_selection_search_no_matches">Нет патчей по запросу "%1$s"</string>
     <string name="patch_selection_action_patch">Пропатчить (%1$d)</string>
     <string name="patch_selection_filter_selected">Выбрано</string>
     <string name="patch_selection_configure_options_description">Настроить параметры</string>
@@ -399,7 +415,7 @@
     <string name="patch_selection_arch_keep">оставить</string>
     <string name="patch_selection_arch_strip">удалить</string>
     <string name="patch_selection_arch_not_in_apk">не в apk</string>
-    <string name="patch_selection_no_matches_in_bundle">Нет совпадений в этом пакете</string>
+    <string name="patch_selection_bundle_search_no_matches">В этом наборе нет патчей по запросу "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Файл патчей отсутствует и не может быть загружен: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Не удалось получить список патчей: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Предпросмотр эквивалентной команды CLI</string>
@@ -694,6 +710,22 @@
     <string name="sources_page_summary">Включено %1$d из %2$d, патчей: %3$d, приложений: %4$d</string>
     <string name="sources_page_priority_hint">Перетаскивайте источники, чтобы задать приоритет. Если два источника содержат один и тот же патч, приоритет у источника с меньшим номером</string>
     <string name="sources_page_reloading">Перезагрузка источников…</string>
+    <string name="sources_page_reorder_disabled_hint">Переключитесь на ручную сортировку и очистите фильтры, чтобы перетащить источники в порядке приоритета</string>
+    <string name="sources_sort_manual">Вручную</string>
+    <string name="sources_sort_enabled_first">Сначала включённые</string>
+    <string name="sources_sort_last_updated">Последнее обновление</string>
+    <string name="sources_sort_name_asc">Название (А-Я)</string>
+    <string name="sources_sort_name_desc">Название (Я-А)</string>
+    <string name="sources_filter_all">Все</string>
+    <string name="sources_filter_enabled">Включено</string>
+    <string name="sources_filter_disabled">Выключено</string>
+    <string name="sources_filter_needs_attention">Требуют внимания</string>
+    <string name="sources_search_hint">Поиск источников или приложений</string>
+    <string name="sources_search_no_matches">Нет источников по запросу "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Нет включенных источников</string>
+    <string name="sources_filter_empty_disabled">Нет отключенных источников</string>
+    <string name="sources_filter_empty_issues">Нет источников, требующих внимания</string>
+    <string name="sources_clear_filters">Показать все источники</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Импорт из Manager</string>
     <string name="sources_import_step_export">В Morphe Manager откройте Настройки → Резервное копирование → Настройки Morphe и нажмите Экспорт</string>
@@ -703,6 +735,7 @@
     <string name="sources_import_choose_file">Выбрать файл</string>
     <string name="sources_import_error_invalid">Это не файл настроек, экспортированный из Morphe Manager</string>
     <string name="sources_import_error_empty">В этом файле нет источников для импорта. Выберите Источники при экспорте из Manager</string>
+    <string name="sources_import_added_and_skipped">%1$d добавлено, %2$d пропущено</string>
     <string name="sources_export">Экспорт для Менеджера</string>
     <string name="sources_export_local_note">Локальные файлы .mpp не включены</string>
     <string name="sources_export_success">Источники экспортированы. В Менеджере импортируйте файл с опцией "Объединить с существующими"</string>
@@ -745,6 +778,7 @@
     <string name="source_card_priority">Приоритет %1$d</string>
     <string name="source_card_enable_description">Включить %1$s</string>
     <string name="versions_search_hint">Поиск версий</string>
+    <string name="versions_rail_search_no_matches">Нет версий по запросу "%1$s"</string>
     <string name="versions_in_use">Используется</string>
     <string name="versions_downloaded">Загружено</string>
     <string name="versions_following_stable">Следует за стабильной</string>
@@ -767,6 +801,7 @@
     <string name="versions_universal_scope">Любое приложение</string>
     <string name="versions_new_app">Новое приложение</string>
     <string name="versions_search_apps_and_patches">Поиск приложений и патчей</string>
+    <string name="versions_search_no_matches">Нет приложений или патчей по запросу "%1$s"</string>
     <string name="versions_patch_removed">Удалён</string>
     <string name="versions_patch_off">Выключено по умолчанию</string>
     <string name="versions_patch_off_tip">Отключено по умолчанию, если не включено вручную</string>
@@ -812,7 +847,7 @@
     <string name="patch_source_dialog_via_deep_link">По ссылке Morphe</string>
     <string name="patch_source_dialog_via_bare">владелец/репозиторий, считывается как GitHub</string>
     <string name="patch_source_dialog_via_dev_branch">ветка dev, начинается с Pre-release</string>
-    <string name="patch_source_dialog_via_main_branch">основная ветка, начинается со Stable</string>
+    <string name="patch_source_dialog_via_main_branch">основная ветка, начинается со стабильного канала</string>
     <string name="patch_source_dialog_via_release">Ссылка на релиз %1$s, добавляет весь репозиторий и отслеживает его последний релиз</string>
     <string name="patch_source_dialog_via_dev_bundle">Bundle-файл в dev, начинается с Pre-release</string>
     <string name="patch_source_dialog_via_main_bundle">Bundle-файл в main</string>
@@ -888,8 +923,8 @@
     <string name="home_multi_source_hint_title">Включено несколько источников патчей</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Лицензии с открытым исходным кодом</string>
-    <string name="licenses_dialog_empty_failed">// не удалось загрузить лицензии</string>
-    <string name="licenses_dialog_empty_no_matches">// нет совпадений</string>
+    <string name="licenses_dialog_empty_failed">Не удалось загрузить лицензии</string>
+    <string name="licenses_search_no_matches">Нет библиотек по запросу "%1$s"</string>
     <string name="licenses_dialog_footer_matched">Совпадений: %1$d из %2$d</string>
     <string name="licenses_search_placeholder">Поиск библиотек, SPDX id, uniqueId…</string>
     <string name="licenses_row_authors_label">Авторы</string>
@@ -898,7 +933,7 @@
     <string name="licenses_notice_button">Уведомление</string>
     <string name="licenses_notice_title">Уведомление Morphe</string>
     <string name="licenses_notice_subtitle">Обязательное указание авторства и заявление о гарантии (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// полный текст лицензии не включён</string>
+    <string name="licenses_text_not_bundled">Полный текст лицензии не прилагается</string>
     <string name="licenses_text_open_canonical">Открыть канонический текст лицензии:</string>
     <string name="licenses_text_open_license_button">Открыть лицензию</string>
     <!-- Settings -->
@@ -939,7 +974,7 @@
     <string name="settings_language_display_title">Язык интерфейса</string>
     <string name="settings_language_display_desc">Переведено сообществом на Crowdin</string>
     <string name="settings_reset_appearance">Сбросить внешний вид</string>
-    <string name="settings_search_no_results_for">Нет совпадений с "%1$s"</string>
+    <string name="settings_search_no_results_for">Нет настроек по запросу "%1$s"</string>
     <string name="settings_lock_title">Патчинг %1$s</string>
     <string name="settings_lock_title_unknown">Патчинг</string>
     <string name="settings_lock_description">Настройки, влияющие на результат патчинга, заблокированы, пока процесс патчинга запущен. Настройки внешнего вида остаются доступными</string>
@@ -970,7 +1005,7 @@
     <string name="settings_file_name_unknown_token">Неизвестный токен: %1$s</string>
     <string name="settings_file_name_token_app">Название приложения</string>
     <string name="settings_file_name_token_version">Версия приложения</string>
-    <string name="settings_file_name_token_patches">Версия обновления</string>
+    <string name="settings_file_name_token_patches">Версия патчей</string>
     <string name="settings_file_name_token_package">Имя пакета</string>
     <string name="settings_file_name_token_arch">Сохраненные архитектуры</string>
     <string name="settings_file_name_token_version_code">Код версии</string>
@@ -1067,6 +1102,8 @@
     <string name="notification_installed_body">Установлено %1$s</string>
     <string name="notification_install_failed_title">Не удалось установить %1$s</string>
     <string name="notification_batch_patch_partial_title">Массовый патчинг завершён</string>
+    <string name="notification_batch_patch_partial_body">%1$d пропатчено, %2$d с ошибкой</string>
+    <string name="notification_batch_install_partial_body">%1$d с ошибкой на %2$s</string>
     <string name="notification_mounted_title">%1$s смонтировано</string>
     <string name="notification_mounted_body">Смонтировано на %1$s</string>
     <string name="notification_mount_failed_title">Не удалось смонтировать %1$s</string>
@@ -1076,7 +1113,7 @@
     <string name="settings_section_language">Язык</string>
     <string name="settings_language_dialog_title">Язык приложения</string>
     <string name="settings_language_translate_title">Помогите перевести Morphe</string>
-    <string name="settings_language_search_no_results">Результаты не найдены</string>
+    <string name="settings_language_search_no_matches">Нет языков по запросу "%1$s"</string>
     <string name="settings_appearance_translation_language">Переводить контент на</string>
     <string name="settings_appearance_translation_language_automatic_description">Язык приложения или системный язык, если приложение на английском</string>
     <string name="settings_section_theme">Тема</string>
@@ -1118,6 +1155,8 @@
     <string name="settings_background_particles">Частицы</string>
     <string name="settings_background_lava">Лавовая лампа</string>
     <string name="settings_background_matrix">Матрица</string>
+    <string name="settings_background_halloween">Хэллоуин</string>
+    <string name="settings_background_fireworks">Фейерверки</string>
     <string name="settings_background_random">Случайный</string>
     <string name="settings_background_random_active">Сейчас воспроизводится %1$s</string>
     <string name="settings_background_random_interval_title">Изменить фон</string>
@@ -1129,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">Меняется каждые три местных календарных дня</string>
     <string name="settings_toggle_parallax_label">Эффект параллакса</string>
     <string name="settings_toggle_parallax_desc">Фон смещается при движении мыши</string>
+    <string name="settings_appearance_seasonal_themes">Сезонные темы</string>
+    <string name="settings_appearance_seasonal_themes_description">Праздничные фоны и приветствия во время праздников</string>
+    <string name="settings_appearance_seasonal_background_notice">Фон «%1$s» активен до %2$s, пока включены сезонные темы</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Режим эксперта</string>
     <string name="settings_toggle_expert_mode_desc">Полный контроль над выбором и настройкой патчей</string>
@@ -1376,7 +1418,7 @@
     <string name="handoff_headline_mounted">%1$s **смонтирован.**</string>
     <string name="handoff_headline_not_installed">%1$s **пропатчен, но не установлен.**</string>
     <string name="handoff_headline_not_mounted">%1$s **пропатчен, но не смонтирован.**</string>
-    <string name="handoff_headline_failed">Ошибка на этапе %1$s.**</string>
+    <string name="handoff_headline_failed">%1$s **завершилось с ошибкой.**</string>
     <string name="handoff_headline_cancelled">%1$s был **отменен.**</string>
     <string name="handoff_lede_installed">Установлено на %1$s и готово к открытию</string>
     <string name="handoff_lede_mounted">Смонтировано на %1$s поверх стокового приложения до перезагрузки</string>
@@ -1504,7 +1546,7 @@
     <string name="handoff_links_failed">Не удалось перенаправить ссылки</string>
     <string name="handoff_links_routing">Перенаправление ссылок…</string>
     <string name="handoff_undo">Отменить</string>
-    <string name="handoff_route_now">Построить маршрут сейчас</string>
+    <string name="handoff_route_now">Перенаправить ссылки сейчас</string>
     <string name="handoff_old_replaced">Предыдущий %1$s заменен</string>
     <string name="handoff_old_replaced_hint">Существующее приложение с другой подписью было удалено вместе с его данными</string>
     <string name="handoff_apk_stays">APK сохраняется до установки</string>

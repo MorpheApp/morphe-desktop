@@ -247,11 +247,11 @@
     <string name="home_inspector_last_patched">Апошня патч-версія</string>
     <string name="home_inspector_open_folder">Адкрыць папку з вынікам</string>
     <string name="home_inspector_full_options">Поўныя параметры…</string>
-    <string name="home_inspector_download_apk">Спампаваць сумесны APK</string>
+    <string name="home_inspector_download_apk">Спампаваць сумяшчальны APK</string>
     <string name="home_inspector_stable_hint">Рэкамендуецца для найлепшай стабільнасці</string>
-    <string name="home_inspector_experimental_hint">Можа ўзгарэць неправераныя змены</string>
+    <string name="home_inspector_experimental_hint">Можа ўтрымліваць неправераныя змены</string>
     <string name="home_inspector_all_stable_versions">Усе падтрыманыя стабільныя версіі</string>
-    <string name="home_inspector_all_experimental_versions">Усе падтрыманыя eksperыментальныя версіі</string>
+    <string name="home_inspector_all_experimental_versions">Усе падтрыманыя эксперыментальныя версіі</string>
     <string name="home_inspector_mini_drop_hint">Спампавалі APK? Перацягніце яго сюды або націсніце, каб знайсці</string>
     <string name="home_inspector_updates_title">Даступна абнаўленне (%1$d)</string>
     <string name="home_inspector_idle_hint">Выберыце любую праграму, каб праверыць версіі, крыніцы &amp; спасылкі для спампоўкі</string>
@@ -283,6 +283,17 @@
     <string name="home_greeting_super_late_4">Ты і серверы: абое не спіце</string>
     <string name="home_greeting_super_late_5">Начны і прадуктыўны</string>
     <string name="home_greeting_halloween_1">Жарт ці патч?</string>
+    <string name="home_greeting_halloween_2">У гэтых APK няма прывідаў, мы праверылі</string>
+    <string name="home_greeting_halloween_3">Жахлівы сезон, свежыя патчы</string>
+    <string name="home_greeting_halloween_4">Штосьці злавеснае патчыць гэтым шляхам</string>
+    <string name="home_greeting_winter_1">Шчаслівых святаў, свежыя патчы</string>
+    <string name="home_greeting_winter_2">Хай ідзе снег, хай ідуць патчы</string>
+    <string name="home_greeting_winter_3">Новы год, новыя патчы</string>
+    <string name="home_greeting_winter_4">Патчым праз снегі</string>
+    <string name="home_greeting_new_year_1">З Новым годам!</string>
+    <string name="home_greeting_new_year_2">Адлічэнне да свежых патчаў</string>
+    <string name="home_greeting_new_year_3">Новы год, тыя ж праграмы без рэкламы</string>
+    <string name="home_greeting_new_year_4">Старыя версіі — прэч, новыя — сюды</string>
     <string name="home_action_reinstall_to_device">Пераусталяваць (ADB)</string>
     <string name="home_drag_overlay_title">Перацягніце APK(і) у любым месцы для патча</string>
     <string name="home_drag_overlay_subtitle">Перацягніце 1 файл для падрыхтоўкі &amp; праверкі · Перацягніце 2+ файлаў для адкрыцця пакетнага патчера</string>
@@ -368,11 +379,12 @@
     <string name="patch_selection_cmd_preview">Прагляд каманды</string>
     <string name="patch_selection_root_mode_description">Рэжым root-мантавання</string>
     <string name="patch_selection_lock_unavailable">Недаступна для root-мантавання</string>
+    <string name="patch_selection_lock_required">Патрабуецца</string>
     <string name="patch_selection_continue_on_error_tooltip">Працягваць патчаванне, нават калі патч не спрацуе</string>
     <string name="patch_selection_continue_on_error_description">Працягваць пры памылцы</string>
     <string name="patch_selection_no_patches_found">Патчы не знойдзены</string>
     <string name="patch_selection_no_source_patches_for_app">Ні ў адной з уключаных крыніц няма патчаў для гэтай праграмы</string>
-    <string name="patch_selection_no_search_matches">Патчы па вашым запыце не знойдзены</string>
+    <string name="patch_selection_search_no_matches">Ніводны патч не адпавядае "%1$s"</string>
     <string name="patch_selection_action_patch">Патч (%1$d)</string>
     <string name="patch_selection_filter_selected">Выбраныя</string>
     <string name="patch_selection_configure_options_description">Настроіць параметры</string>
@@ -403,7 +415,7 @@
     <string name="patch_selection_arch_keep">захаваць</string>
     <string name="patch_selection_arch_strip">ачысціць</string>
     <string name="patch_selection_arch_not_in_apk">няма ў apk</string>
-    <string name="patch_selection_no_matches_in_bundle">У гэтым пакеце няма адпаведнасцей</string>
+    <string name="patch_selection_bundle_search_no_matches">У гэтым пакеце няма патчаў, якія адпавядаюць "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Файл патчаў адсутнічае, і яго не ўдалося спампаваць: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Не ўдалося атрымаць спіс патчаў: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Прагляд адпаведнай каманды CLI</string>
@@ -481,8 +493,8 @@
     <string name="patcher_message_1">Ператвараем вашу праграму ў нешта цудоўнае… 🏆</string>
     <string name="patcher_message_2">Вучым старыя праграмы новым штучкам… 🎩</string>
     <string name="patcher_message_3">Праводзім лічбавую наладку вашай праграмы… 🔧</string>
-    <string name="patcher_message_4">Варым лігавіцёную магію… ☕</string>
-    <string name="patcher_message_5">Рэкамендуем перапышацца на каву… ☕</string>
+    <string name="patcher_message_4">Варым лічбавую магію… ☕</string>
+    <string name="patcher_message_5">Рэкамендуем перапыніцца на каву… ☕</string>
     <string name="patcher_message_6">Паглядзіце ў акно, там прыгожа… 🌤️</string>
     <string name="patcher_message_7">Наладаю 1 і 0… 🤖</string>
     <string name="patcher_message_8">Расплетаю лічбавыя макароны… 🍝</string>
@@ -505,10 +517,10 @@
     <string name="patcher_message_20">Прыбіраем глупства. Калі ласка, пачакайце… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Патчыць іншае</string>
-    <string name="patcher_report_title">Справаздач па патчаванні</string>
+    <string name="patcher_report_title">Справаздача па патчаванні</string>
     <string name="patcher_report_warnings">Папярэджанні</string>
     <string name="patcher_report_logs">Логі</string>
-    <string name="patcher_report_copied">Справаздач па патчаванні скопіраваны</string>
+    <string name="patcher_report_copied">Справаздача па патчаванні скапіявана</string>
     <string name="patcher_failed_to_apply">Не ўдалося прымяніць %1$s</string>
     <string name="patcher_error_details">Падрабязнасці памылкі</string>
     <string name="patcher_error_dialog_diagnostics">Дыягностыка</string>
@@ -524,14 +536,14 @@
     <string name="result_adb_root_not_detected">Root-доступ на %1$s не выяўлены. Пераканайцеся, што Magisk/KernelSU/APatch усталяваны і дазвол su наданы</string>
     <string name="result_adb_stock_app_not_installed">Стандартная праграма %1$s не ўсталявана на %2$s. Спачатку ўсталюйце афіцыйную праграму перад мантаваннем</string>
     <string name="result_adb_mount_version_mismatch">Стандартная праграма на %3$s версіі v%1$s, але патчаны APK версіі v%2$s. Для Root-мантавання патрабуюцца ідэнтычныя версіі</string>
-    <string name="result_adb_mount_abi_mismatch">Прылада %3$s мае архітэктуру %1$s, але APK змяшчае толькі [%2$s]. Натыўныя біблітэкі не змогуць загрузіцца</string>
+    <string name="result_adb_mount_abi_mismatch">Прылада %3$s мае архітэктуру %1$s, але APK змяшчае толькі [%2$s]. Натыўныя бібліятэкі не змогуць загрузіцца</string>
     <string name="result_adb_not_found_hint">ADB не знойдзены. Усталюйце Android SDK Platform Tools для ўключэння прамой усталёўкі</string>
     <!-- Batch Patching -->
     <string name="batch_patch_title">Пакетны патчынг</string>
     <string name="batch_patch_preparing">Падрыхтоўка чаргі...</string>
     <string name="batch_patch_inspecting_apks">Інспекцыя APK (%1$d з %2$d)...</string>
     <string name="batch_patch_preparing_next">Падрыхтоўка наступнай праграмы...</string>
-    <string name="batch_patch_subtitle_running">Патчына %1$d з %2$d · %3$s</string>
+    <string name="batch_patch_subtitle_running">Патчаванне %1$d з %2$d · %3$s</string>
     <string name="batch_patch_subtitle_finished">%1$d патчана · %2$d памылак · %3$d прапушчана</string>
     <string name="batch_patch_subtitle_stopped">Спынена · %1$d патчана · %2$d памылак</string>
     <string name="batch_patch_policy_install_title">Усталяваць па завяршэнні</string>
@@ -580,7 +592,7 @@
     <string name="batch_patch_detail_no_selection">Для гэтай праграмы патчы не выбраны.</string>
     <string name="batch_patch_detail_failed_patch">Памылка пры патчынгу: %1$s</string>
     <string name="batch_patch_dialog_stop_title">Спыніць пакетны патчынг?</string>
-    <string name="batch_patch_dialog_stop_message">Патчынг праграмы, якая выконваецца ў дадзены момант, будзе скасаваны, а наступныя праграмы ў чарзе будуць прапушчаны. Праграмы, якія ўжо былі патчаны, застануцься</string>
+    <string name="batch_patch_dialog_stop_message">Патчаванне праграмы, якая зараз апрацоўваецца, будзе скасавана, а наступныя праграмы ў чарзе будуць прапушчаны. Праграмы, якія ўжо былі патчаны, застануцца</string>
     <string name="batch_patch_dialog_stop_confirm">Спыніць пакет</string>
     <string name="batch_patch_dialog_leave_title">Захаваць пакетную чаргу на пазней?</string>
     <string name="batch_patch_dialog_leave_message">Вы можаце захаваць гэтую чаргу, каб дадаць больш праграм і запусціць яе пазней, або ачысціць яе зараз</string>
@@ -602,7 +614,7 @@
     <string name="batch_home_multiselect_deselect_all">Адмянаваць выбар усёга</string>
     <string name="batch_home_multiselect_patch">Патчыць выбраныя (%1$d)</string>
     <string name="batch_home_multiselect_add">Дадаць у чаргу (%1$d)</string>
-    <string name="batch_helper_waiting">Очакаванне дапаможніка па спампоўванні</string>
+    <string name="batch_helper_waiting">Чаканне дапаможніка па спампоўванні</string>
     <string name="batch_helper_downloading">Спампоўванне з дапаможнай праграмай…</string>
     <string name="batch_helper_downloading_percent">Спампоўванне з дапаможнай праграмай · %1$s</string>
     <string name="batch_helper_cancelled">Адменена ў дапаможнай праграме</string>
@@ -682,7 +694,7 @@
     <string name="source_error_github_pat_required">Для загрузкі крыніц pull-запыту патрабуецца GitHub PAT</string>
     <string name="source_error_pr_no_artifact">Для pull-запыту артэфакты не знойдзены</string>
     <string name="source_error_patcher_incompatible">Гэтая крыніца створана для патчара %1$s, але Morphe %2$s уключае патчар %3$s. Абнавіце Morphe, каб выкарыстоўваць яе</string>
-    <string name="source_error_bundle_linkage">Гэты крыніца не працуе з Morphe %1$s: не удалось завантажыць %2$s. Магчыма, аўтару трэба яе абнавіць</string>
+    <string name="source_error_bundle_linkage">Гэтая крыніца не працуе з Morphe %1$s: не ўдалося загрузіць %2$s. Магчыма, аўтару трэба яе абнавіць</string>
     <string name="version_label_local">Лакальны</string>
     <string name="add_source">Дадаць крыніцу</string>
     <string name="source_sheet_title">Крыніцы патчаў</string>
@@ -698,9 +710,25 @@
     <string name="sources_page_summary">%1$d з %2$d уключана, %3$d патчаў у %4$d праграмах</string>
     <string name="sources_page_priority_hint">Перацягвайце крыніцы, каб усталяваць прыярытэт. Меншыя лікі маюць прыярытэт, калі дзве крыніцы ўключаюць адзін і той жа патч</string>
     <string name="sources_page_reloading">Перазагрузка крыніц…</string>
+    <string name="sources_page_reorder_disabled_hint">Пераключыцеся на ручную сартавачку і ачысціце фільтры, каб перацягнуць крыніцы ў парадку прыярытэтнасці</string>
+    <string name="sources_sort_manual">Уручную</string>
+    <string name="sources_sort_enabled_first">Спачатку уключаныя</string>
+    <string name="sources_sort_last_updated">Апошняе абнаўленне</string>
+    <string name="sources_sort_name_asc">Назва (ад А да Я)</string>
+    <string name="sources_sort_name_desc">Назва (ад Я да А)</string>
+    <string name="sources_filter_all">Усе</string>
+    <string name="sources_filter_enabled">Уключана</string>
+    <string name="sources_filter_disabled">Адключана</string>
+    <string name="sources_filter_needs_attention">Патрэбна ўвага</string>
+    <string name="sources_search_hint">Пошук крыніц або праграм</string>
+    <string name="sources_search_no_matches">Ніводная крыніца не адпавядае "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Ніводная ўключаная крыніца не знайдзена</string>
+    <string name="sources_filter_empty_disabled">Ніводная выключаная крыніца не знайдзена</string>
+    <string name="sources_filter_empty_issues">Крыніцы, якія патрабуюць увагі, адсутнічаюць</string>
+    <string name="sources_clear_filters">Паказаць усе крыніцы</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Імпартаваць з Менеджэра</string>
-    <string name="sources_import_step_export">У Morphe Manager адкрыйце Налады $\to$ Рэзервовае капіяванне $\to$ Налады Morphe і націсніце Экспартаваць</string>
+    <string name="sources_import_step_export">У Morphe Manager адкрыйце Налады → Рэзервовае капіяванне → Налады Morphe і націсніце Экспартаваць</string>
     <string name="sources_import_step_save">Застаўце пункт «Крыніцы» выбраным і захавайце файл</string>
     <string name="sources_import_step_choose">Перамясціце файл на гэты камп'ютар і выберыце яго ніжэй</string>
     <string name="sources_import_local_note">Локальныя файлы .mpp не імпартуюцца. Дадайце іх зноў праз «Дадаць крыніцу»</string>
@@ -750,6 +778,7 @@
     <string name="source_card_priority">Прыярытэт %1$d</string>
     <string name="source_card_enable_description">Уключаць %1$s</string>
     <string name="versions_search_hint">Пошук версій</string>
+    <string name="versions_rail_search_no_matches">Ніводная версія не адпавядае "%1$s"</string>
     <string name="versions_in_use">У выкарыстанні</string>
     <string name="versions_downloaded">Загружана</string>
     <string name="versions_following_stable">Следжванне за стабільнай версіяй</string>
@@ -772,6 +801,7 @@
     <string name="versions_universal_scope">Любая праграма</string>
     <string name="versions_new_app">Новая праграма</string>
     <string name="versions_search_apps_and_patches">Пошук праграм і патчаў</string>
+    <string name="versions_search_no_matches">Ніводныя праграмы або патчы не адпавядаюць "%1$s"</string>
     <string name="versions_patch_removed">Выдалены</string>
     <string name="versions_patch_off">Выключаны па змаўчанні</string>
     <string name="versions_patch_off_tip">Выключаны па змаўчанні, калі не ўключаны ўручную</string>
@@ -780,7 +810,7 @@
     <string name="versions_version_new_tip">Не падтрымліваецца ў %1$s (выкарыстоўваецца)</string>
     <string name="versions_version_dropped_tip">Падтрымліваецца ў %1$s (выкарыстоўваецца), выдалена ў гэтым рэлізе</string>
     <string name="versions_locked">Спампусціце гэты рэліз, каб пабачыць яго праграмы і патчы</string>
-    <string name="versions_locked_use">Спампусціце гэты пакет, каб выкарыстаць гэтую версію</string>
+    <string name="versions_locked_use">Спампуйце гэты пакет, каб выкарыстаць гэтую версію</string>
     <string name="versions_reading">Чытанне патчаў…</string>
     <string name="versions_whats_new">Што новага</string>
     <string name="versions_column_released">Выпушчана</string>
@@ -818,7 +848,7 @@
     <string name="patch_source_dialog_via_bare">ўласнік/рэпазіторый, чытаецца як GitHub</string>
     <string name="patch_source_dialog_via_dev_branch">галіна dev, пачынаецца з Pre-release</string>
     <string name="patch_source_dialog_via_main_branch">галіна main, пачынаецца зі Stable</string>
-    <string name="patch_source_dialog_via_release">Спасылка на рэліз %1$s, дадае ўвесь рэпазіторый і сачыць за яго апошнім рэлізум</string>
+    <string name="patch_source_dialog_via_release">Спасылка на рэліз %1$s, дадае ўвесь рэпазіторый і сачыць за яго апошнім рэлізам</string>
     <string name="patch_source_dialog_via_dev_bundle">Bundle-файл у dev, пачынае з Pre-release</string>
     <string name="patch_source_dialog_via_main_bundle">Bundle-файл у main</string>
     <string name="patch_source_dialog_via_other_bundle">Bundle-файл у %1$s, заўсёды загружае гэтую галку</string>
@@ -831,7 +861,7 @@
     <string name="patch_source_dialog_prerelease_warning">Pre-release зборкі могуць быць нестабільнымі або парушаць працэс патчынга</string>
     <string name="patch_source_dialog_no_mpp">.mpp не знойдзены</string>
     <string name="patch_source_dialog_no_releases">Рэлізуў пакуль няма</string>
-    <string name="patch_source_dialog_unreachable">Не удалося падключыцца</string>
+    <string name="patch_source_dialog_unreachable">Не ўдалося падключыцца</string>
     <string name="patch_source_dialog_ghost_hint">Устаўце спасылку або перацягніце .mpp</string>
     <string name="patch_source_dialog_already_added">Ужо ёсць у вашых крыніцах</string>
     <string name="patch_source_dialog_position_of">#%1$d з %2$d</string>
@@ -877,7 +907,7 @@
     <string name="update_banner_verifying_subtitle">Праверка загружанага пакета…</string>
     <string name="update_banner_ready">Абнаўленне гатова · v%1$s</string>
     <string name="update_banner_ready_subtitle">Перазапусціце Morphe Desktop, каб завершыць абнаўленне</string>
-    <string name="update_banner_ready_patching_subtitle">Завяршыце ўстаноўку патчаў перад перазапускам</string>
+    <string name="update_banner_ready_patching_subtitle">Завяршыце патчаванне перад перазапускам</string>
     <string name="update_banner_applying">Усталёўка абнаўлення · v%1$s</string>
     <string name="update_banner_applying_subtitle">Перазапуск Morphe Desktop…</string>
     <string name="update_banner_failed">Абнаўленне не ўдалося</string>
@@ -893,8 +923,8 @@
     <string name="home_multi_source_hint_title">Уключана некалькі крыніц патчаў</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Ліцэнзіі адкрытага кода</string>
-    <string name="licenses_dialog_empty_failed">// не ўдалася загрузіць ліцэнзіі</string>
-    <string name="licenses_dialog_empty_no_matches">// няма супадзенняў</string>
+    <string name="licenses_dialog_empty_failed">Не ўдалося загрузіць ліцэнзіі</string>
+    <string name="licenses_search_no_matches">Ніводныя бібліятэкі не адпавядаюць "%1$s"</string>
     <string name="licenses_dialog_footer_matched">Знойдзена %1$d / %2$d</string>
     <string name="licenses_search_placeholder">Пошук бібліятэк, ідэнтыфікатара SPDX, uniqueId…</string>
     <string name="licenses_row_authors_label">Аўтары</string>
@@ -903,7 +933,7 @@
     <string name="licenses_notice_button">Заўвага</string>
     <string name="licenses_notice_title">Заўвага Morphe</string>
     <string name="licenses_notice_subtitle">Абавязковая заява аб аўтарстве &amp; гарантыях (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// поўны тэкст ліцэнзіі не ўключаны</string>
+    <string name="licenses_text_not_bundled">Поўны тэкст ліцэнзіі не ўключаны ў пакет</string>
     <string name="licenses_text_open_canonical">Адкрыць канонічны тэкст ліцэнзіі:</string>
     <string name="licenses_text_open_license_button">Адкрыць ліцэнзію</string>
     <!-- Settings -->
@@ -928,7 +958,7 @@
     <string name="settings_section_files">Файлы</string>
     <string name="settings_section_notifications">Апавяшчэнні</string>
     <string name="settings_section_network">Сеці</string>
-    <string name="settings_theme_subtitle">Застоўваецца імгненна</string>
+    <string name="settings_theme_subtitle">Прымяняецца імгненна</string>
     <string name="settings_accent_subtitle_default">%1$s · па змаўчанні</string>
     <string name="settings_accent_subtitle_custom">%1$s · індывідуальны</string>
     <string name="settings_effects_subtitle">Выключайце гэта на павольных прыладах</string>
@@ -939,15 +969,15 @@
     <string name="settings_motion_reduced">Зменшана</string>
     <string name="settings_motion_desc_system_full">Адпавядае наладанням сістэмы (на дадзены момант — поўны рух)</string>
     <string name="settings_motion_desc_system_reduced">Адпавядае наладанням сістэмы (на дадзены момант — зніжаны рух)</string>
-    <string name="settings_motion_desc_full">Праўтваляць усе анімацыі незалежна ад настроек сістэмы</string>
+    <string name="settings_motion_desc_full">Прайграваць усе анімацыі незалежна ад настроек сістэмы</string>
     <string name="settings_motion_desc_reduced">Замяніць эфекты руху простым зацірваннем</string>
     <string name="settings_language_display_title">Мова інтэрфейсу</string>
     <string name="settings_language_display_desc">Перакладзена супольнасцю на Crowdin</string>
-    <string name="settings_reset_appearance">Скінуць вобраз</string>
-    <string name="settings_search_no_results_for">Нічога не знойдзена па запыце "%1$s"</string>
+    <string name="settings_reset_appearance">Скінуць выгляд</string>
+    <string name="settings_search_no_results_for">Ніводныя налады не адпавядаюць "%1$s"</string>
     <string name="settings_lock_title">Патчынг %1$s</string>
     <string name="settings_lock_title_unknown">Патчынг</string>
-    <string name="settings_lock_description">Налады, якія ўплываюць на вынік патчынга, заблакаваны, пакуль ідзе працэс патчынга. Налады знешнего выгляду застаюцца даступнымі</string>
+    <string name="settings_lock_description">Налады, якія ўплываюць на вынік патчавання, заблакаваныя, пакуль ідзе патчаванне. Налады знешняга выгляду застаюцца даступнымі</string>
     <string name="settings_lock_view_progress">Прагледзіць прагрэс</string>
     <string name="settings_footer_app">Праграма</string>
     <string name="settings_footer_device">Прылада</string>
@@ -962,7 +992,7 @@
     <string name="settings_footer_key_custom">Карыстальніцкае</string>
     <string name="settings_output_file_subtitle">Дзе захаваны патчаныя APK і як яны называюцца</string>
     <string name="settings_output_save_to_title">Захаваць у</string>
-    <string name="settings_output_save_to_desc">Захаваць побач з выходным APK або ў адной папцы</string>
+    <string name="settings_output_save_to_desc">Захаваць побач з зыходным APK або ў адной папцы</string>
     <string name="settings_output_save_to_apk_folder">Папка APK</string>
     <string name="settings_output_save_to_apk_folder_path">Папка APK (па змаўчанні)</string>
     <string name="settings_output_save_to_custom">Карыстальніцкае…</string>
@@ -1000,7 +1030,7 @@
     <string name="settings_delete_apk_success">Пасля поспеху</string>
     <string name="settings_delete_apk_always">Заўсёды</string>
     <string name="settings_delete_apk_desc_keep">Захаваць патчаны APK на гэтым камп'ютары пасля ўсталёўкі</string>
-    <string name="settings_delete_apk_desc_success">Выдаліць патчаны APK пасля паспяховай усталёўкі. Захраняецца, калі ўсталёўка завяршылася памылкай</string>
+    <string name="settings_delete_apk_desc_success">Выдаліць патчаны APK пасля паспяховай усталёўкі. Захоўваецца, калі ўсталёўка не ўдалася</string>
     <string name="settings_delete_apk_desc_always">Выдаляць патчаны APK пасля кожнай спробы ўсталявання, нават калі ўсталяванне завяршылася памылкай</string>
     <string name="settings_foreign_key_title">Пры канфлікце подпісаў</string>
     <string name="settings_foreign_key_ask">Пытаць кожны раз</string>
@@ -1017,7 +1047,7 @@
     <string name="settings_notifications_install_title">Усталёўка завершана або не ўдалася</string>
     <string name="settings_notifications_install_desc">Паведамляць, калі ўсталёўка на прыладнасці завершыцца або не ўдалася</string>
     <string name="settings_notifications_sound_title">Відтвараць гук</string>
-    <string name="settings_notifications_sound_desc">ВыкарыстоўваеццаK сістэмны гук паведамленняў</string>
+    <string name="settings_notifications_sound_desc">Выкарыстоўваецца сістэмны гук паведамленняў</string>
     <string name="settings_storage_summary">Выкарыстана %1$s · Свабодна %2$s</string>
     <string name="settings_storage_used">выкарыстоўваецца Morphe</string>
     <string name="settings_storage_used_free">выкарыстоўваецца Morphe · %1$s вольна</string>
@@ -1060,7 +1090,7 @@
     <string name="settings_storage_preview_manage">Кіраваць кэшамі</string>
     <string name="settings_storage_preview_healthy">Праблем не знойдзена</string>
     <string name="settings_storage_preview_footnote">Праверыць і ачысціць кэшы, не закранаючы патчаныя APK</string>
-    <string name="settings_problem_output_folder">Выхадная папка не знойдзена або дыск адключаны. Патчаванне памылкі пры захаванні APK</string>
+    <string name="settings_problem_output_folder">Выхадная папка не знойдзена або дыск адключаны. Патчаванне завершыцца памылкай пры захаванні APK</string>
     <string name="settings_problem_keystore">Не ўдалося разблакаваць сховішча ключоў з захаваным паролем. Патчаванне не ўдалося на этапе падпісання</string>
     <string name="settings_problem_github_token">GitHub адхіліў гэты токен. Крыніцы Pull request не могуць быць спампуканы да іх абнаўлення</string>
     <string name="settings_problem_adb">ADB не знойдзены. Усталёўка на прыладу недаступная</string>
@@ -1083,7 +1113,7 @@
     <string name="settings_section_language">Мова</string>
     <string name="settings_language_dialog_title">Мова праграмы</string>
     <string name="settings_language_translate_title">Дапамажці ў перакладзе Morphe</string>
-    <string name="settings_language_search_no_results">Вынікаў не знойдзена</string>
+    <string name="settings_language_search_no_matches">Ніводныя мовы не адпавядаюць "%1$s"</string>
     <string name="settings_appearance_translation_language">Перакладаць кантэнт на</string>
     <string name="settings_appearance_translation_language_automatic_description">Мова праграмы або мова сістэмы, калі праграма на англійскай мове</string>
     <string name="settings_section_theme">Тэма</string>
@@ -1092,7 +1122,7 @@
     <string name="settings_theme_dark">Цёмны</string>
     <string name="settings_theme_amoled">Чыста чорны</string>
     <string name="settings_appearance_color_style">Стыль колера</string>
-    <string name="settings_appearance_color_style_description">Таўнутая палітра Morphe або шэрая манахромная схема</string>
+    <string name="settings_appearance_color_style_description">Танаваная палітра Morphe або шэрая манахромная схема</string>
     <string name="settings_appearance_style_morphe">Morphe</string>
     <string name="settings_appearance_monochrome">Манахромны</string>
     <string name="settings_toggle_sharp_corners_label">Вострыя куты</string>
@@ -1107,14 +1137,14 @@
     <string name="settings_app_cards_color_all">Колер для кожнай карткі</string>
     <string name="settings_app_cards_reset_overrides">Скінуць перакрыцці</string>
     <string name="settings_toggle_app_icons_label">Спампаваць адсутныя іконкі праграм</string>
-    <string name="settings_toggle_app_icons_desc">Загружае іконкі Play Store з publicmetadata.co.uk для праграм, якіх няма лакальна або на падключанай прыладнасці, кэшуе іх на 30 дзён. Адпраўляе назву пакета праграмы. Калі выключана, праграмы паказваюць свае першапачатковыя</string>
+    <string name="settings_toggle_app_icons_desc">Загружае іконкі Play Store з publicmetadata.co.uk для праграм, якіх няма лакальна або на падключанай прыладнасці, кэшуе іх на 30 дзён. Адпраўляе назву пакета праграмы. Калі выключана, праграмы паказваюць свае першапачатковыя літары</string>
     <string name="settings_appearance_more_apps_card">Больш картак праграм</string>
     <string name="settings_appearance_more_apps_card_description">Карта пад вашымі праграмамі, якая вядзе да патчаў супольнасці</string>
     <string name="settings_appearance_greeting_phrases">Прывітальныя фразы</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Паказвае прывітальнае паведамленне</string>
     <string name="settings_section_effects">Эфекты</string>
     <string name="settings_appearance_background_animation">Фонавая анімацыя</string>
-    <string name="settings_appearance_background_animation_description">Праграваецца на фоне экранаў праграмы</string>
+    <string name="settings_appearance_background_animation_description">Прайграецца на фоне экранаў праграмы</string>
     <string name="settings_background_circles">Кругі</string>
     <string name="settings_background_rings">Кольцы</string>
     <string name="settings_background_mesh">Рашотка</string>
@@ -1140,6 +1170,7 @@
     <string name="settings_toggle_parallax_desc">Фон зсуўваецца разам з мышкай</string>
     <string name="settings_appearance_seasonal_themes">Сезонныя тэмы</string>
     <string name="settings_appearance_seasonal_themes_description">Святочныя фоны і віншаванні падчас святаў</string>
+    <string name="settings_appearance_seasonal_background_notice">Фон %1$s застанецца да %2$s, пакуль уключаны сезонныя тэмы</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Рэжым эксперта</string>
     <string name="settings_toggle_expert_mode_desc">Поўны кантроль над выбарам і канфігурацыяй патчаў</string>
@@ -1245,12 +1276,12 @@
     <string name="settings_signing_failed_to_generate">Не ўдалося стварыць: %1$s</string>
     <string name="settings_signing_generated_button">Сховішча ключоў створана</string>
     <string name="settings_signing_generate_button">Стварыць сховішча ключоў</string>
-    <string name="settings_signing_generate_dialog_title">Новы сховішча ключоў</string>
+    <string name="settings_signing_generate_dialog_title">Новае сховішча ключоў</string>
     <string name="settings_signing_generate_dialog_message">Захаваць гэтыя ўваходныя даныя. Для абнаўлення праграмы, падпісанай гэтым сховішчам ключоў, патрабуюцца тыя ж ключы і ўваходныя даныя</string>
     <string name="settings_signing_generate_dialog_optional">Неабавязкова</string>
     <string name="settings_signing_generate_dialog_choose">Выбраць месца захавання…</string>
     <string name="settings_signing_generate_dialog_required">Аліяс і пароль ключа не могуць быць пустымі</string>
-    <string name="settings_signing_generate_new_hint">Уставіце пароль і псеўнім, каб стわりць новы сховішча ключоў і падпісаць ім патчаныя APK</string>
+    <string name="settings_signing_generate_new_hint">Уставіце пароль і псеўданім, каб стварыць новае сховішча ключоў і падпісаць ім патчаныя APK</string>
     <string name="settings_signing_certificate_button">Сертыфікат</string>
     <string name="settings_signing_export_button">Экспартаваць</string>
     <string name="settings_signing_picker_export_title">Экспарт сховішча ключоў</string>
@@ -1269,7 +1300,7 @@
     <string name="settings_runtime_logs_title">Логі працы патчанай праграмы</string>
     <string name="settings_runtime_logs_desc">Запісвайце логі з вашага тэлефона пасля збою або няправільнай працы патчанай праграмы. Ачысціце іх перад адтварэннем памылкі, затым захавайце адфільтраваны вынік, каб дадаць яго да справаздачы аб памылцы</string>
     <string name="settings_runtime_logs_device_info">Прылада: %1$s</string>
-    <string name="settings_runtime_logs_no_device">Прылада не падключана. Падключыце ваш тэлефон, увіўчыўшы адладку па USB або Wi-Fi</string>
+    <string name="settings_runtime_logs_no_device">Прылада не падключана. Падключыце ваш тэлефон, уключыўшы адладку па USB або Wi-Fi</string>
     <string name="settings_runtime_logs_clearing">Ачыстка…</string>
     <string name="settings_runtime_logs_clear_button">Ачысціць лагі прылады</string>
     <string name="settings_runtime_logs_failed_to_clear">Не ўдалося ачысціць лагі</string>
@@ -1285,7 +1316,7 @@
     <string name="settings_access_token_create_description">Адкрывае %1$s з ужо выбранай вобласцю %2$s</string>
     <string name="settings_access_token_checking">Праверка з %1$s…</string>
     <string name="settings_access_token_account">Увайшли ў %1$s як %2$s</string>
-    <string name="settings_access_token_rejected">%1$s адхіліў гэты токен. Магчыма, ён скончаўся або быў адклінены</string>
+    <string name="settings_access_token_rejected">%1$s адхіліў гэты токен. Магчыма, ён скончаўся або быў адкліканы</string>
     <string name="settings_access_token_unreachable">Не удалось звязацца з %1$s для праверкі гэтага токена</string>
     <!-- Settings - APK Download Helpers -->
     <string name="settings_section_download_helpers">Дапаможнікі па спампоўванні APK</string>
@@ -1296,7 +1327,7 @@
     <string name="settings_download_helpers_rescan">Перасканаваць</string>
     <string name="settings_download_helpers_add">Дадаць дапаможніка…</string>
     <string name="settings_download_helpers_add_title">Выбраць дапаможную праграму</string>
-    <string name="settings_download_helpers_add_no_answer">Выбраны файл не адрэчыўся як дапаможнік па спампоўванніを</string>
+    <string name="settings_download_helpers_add_no_answer">Выбраны файл не адказаў як дапаможнік па спампоўванні</string>
     <string name="settings_download_helpers_add_invalid">Выбраны файл вернуў няправільныя метаданыя дапаможніка</string>
     <string name="settings_download_helpers_add_not_saved">Не ўдалося захаваць дапаможніка ў папку дапаможнікаў</string>
     <string name="settings_download_helpers_empty_title">Дапаможных праграм пакуль няма</string>
@@ -1396,14 +1427,14 @@
     <string name="handoff_lede_patch_failed">Патэчыванне было спынена да таго, як APK быў пабудаваны</string>
     <string name="handoff_lede_patch_failed_patch">Патэчыванне было спынена падчас прымянення %1$s</string>
     <string name="handoff_lede_patch_cancelled">Патэчыванне было скасавана да завяршэння</string>
-    <string name="handoff_lede_partial">Усталявана на %1$s. Усталёўка памылкова на %2$s</string>
+    <string name="handoff_lede_partial">Усталявана на %1$s. Усталёўка на %2$s не ўдалася</string>
     <string name="handoff_lede_no_device">Падключыце прыладу праз USB або Wi-Fi для ўсталёўкі</string>
     <string name="handoff_lede_no_device_auto">Падключыце прыладу для аўтаматычнай усталёўкі пры выяўленні</string>
     <string name="handoff_lede_adb_off">Скопіруйце APK на прыладу ўручную або ўключыце ADB для прамой усталёўкі</string>
     <string name="handoff_lede_adb_missing">Скопіруйце APK на прыладу ўручную або ўсталюйце Android SDK Platform Tools для прамой усталёўкі</string>
-    <string name="handoff_lede_other_key">На %1$s ужо ёсць %2$s, падкампіляваны іншым ключом</string>
-    <string name="handoff_lede_other_key_auto">На %1$s ужо ёсць %2$s, падкампіляваны іншым ключом. Аўтаматычная ўсталёўка прыпынена для пацверджання</string>
-    <string name="handoff_lede_apk_gone">Выпраўлены APK больш няма на гэтым камп'ютары. Прапатчыце праграму паўторна для ўсталёўкі</string>
+    <string name="handoff_lede_other_key">На %1$s ужо ёсць %2$s, падпісаны іншым ключом</string>
+    <string name="handoff_lede_other_key_auto">На %1$s ужо ёсць %2$s, падпісаны іншым ключом. Аўтаматычная ўсталёўка прыпынена для пацверджання</string>
+    <string name="handoff_lede_apk_gone">Патчаны APK больш няма на гэтым камп'ютары. Прапатчыце праграму паўторна для ўсталёўкі</string>
     <string name="handoff_on_this_computer">На гэтым камп'ютары</string>
     <string name="handoff_fact_package">Пакет</string>
     <string name="handoff_fact_patches">Патчы</string>
@@ -1436,7 +1467,7 @@
     <string name="handoff_install_on">Усталяваць на %1$s</string>
     <string name="handoff_update_on">Абнавіць на %1$s</string>
     <string name="handoff_mount_on">Прымацаваць на %1$s</string>
-    <string name="handoff_mount_caption">Патрабуецца доступ root і адпаведываючая версія штатной праграмы</string>
+    <string name="handoff_mount_caption">Патрабуецца доступ root і адпавядаючая версія штатнай праграмы</string>
     <string name="handoff_many_caption">Усталёўка на ўсе выбраныя прылады</string>
     <string name="handoff_after_links">Потым накіраваць спасылкі</string>
     <string name="handoff_after_delete">Потым выдаліць APK</string>
@@ -1462,9 +1493,9 @@
     <string name="handoff_done">гатова</string>
     <string name="handoff_installed_on">Усталявана на %1$s</string>
     <string name="handoff_mounted_on">Замацавана на %1$s</string>
-    <string name="handoff_installed_caption_links">Падастатныя вэб-спасылкі %1$s цяпер адкрываюцца ў патчанай праграме</string>
+    <string name="handoff_installed_caption_links">Падтрыманыя вэб-спасылкі %1$s цяпер адкрываюцца ў патчанай праграме</string>
     <string name="handoff_installed_caption">Гатова да адкрыцця на вашай прыладнасці</string>
-    <string name="handoff_mounted_caption">Адмацуйце ў любы час, каб аднавіць стандартную праграму</string>
+    <string name="handoff_mounted_caption">Адмантуйце ў любы час, каб аднавіць стандартную праграму</string>
     <string name="handoff_open_on_phone">Адкрыць на прыладзе</string>
     <string name="handoff_open_on_all">Адкрыць на ўсіх</string>
     <string name="handoff_unmount">Размантаваць</string>
@@ -1476,7 +1507,7 @@
     <string name="handoff_fail_no_stock_title">Стандартны %1$s не ўсталяваны</string>
     <string name="handoff_fail_no_stock_desc">Root-мантаванне замяняе стандартную праграму. Спачатку ўсталюйце яе з Google Play</string>
     <string name="handoff_fail_space_title">Недастаткова месца на %1$s</string>
-    <string name="handoff_fail_space_desc">Звытні месца ў памяці прылады і паспрабуйце зноў</string>
+    <string name="handoff_fail_space_desc">Вызваліце месца ў памяці прылады і паспрабуйце зноў</string>
     <string name="handoff_fail_title">Усталёўка на %1$s не ўдалася</string>
     <string name="handoff_try_again">Паспрабаваць зноў</string>
     <string name="handoff_try_again_on">Паспрабаваць зноў на %1$s</string>
@@ -1500,7 +1531,7 @@
     <string name="handoff_original_kept">Арыгінальны APK захаваны</string>
     <string name="handoff_original_kept_hint">Паўторнае патчынне пазней без паўторнага выбару APK</string>
     <string name="handoff_original_not_kept">Арыгінальны APK не захаваны</string>
-    <string name="handoff_original_not_kept_hint">Для паўторнага патчынна нашарыгальны APK павінен застацца па бягучым шляху</string>
+    <string name="handoff_original_not_kept_hint">Для паўторнага патчавання арыгінальны APK павінен застацца па бягучым шляху</string>
     <string name="handoff_links_later">Спасылкі будуць маршрутызаваны пасля ўсталёўкі</string>
     <string name="handoff_links_later_hint">Працуе пасля ўсталёўкі праз ADB</string>
     <string name="handoff_links_browser">Веб-спасылкі будуць адкрывацца ў браўзеры</string>
@@ -1511,7 +1542,7 @@
     <string name="handoff_links_routed">Спасылкі накіроўваюцца ў патчаную праграму</string>
     <string name="handoff_links_routed_stock_hint">Спасылкі стандартнай праграмы адключаны</string>
     <string name="handoff_links_still_browser">Вэб-спасылкі ўсё яшчэ адкрываюцца ў браўзеры</string>
-    <string name="handoff_links_restored_hint">Адначалена стандартная апрацоўка спасылак</string>
+    <string name="handoff_links_restored_hint">Адноўлена стандартная апрацоўка спасылак</string>
     <string name="handoff_links_failed">Не ўдалося накіраваць спасылкі</string>
     <string name="handoff_links_routing">Маршрутызацыя спасылак…</string>
     <string name="handoff_undo">Адмяніць</string>
@@ -1567,11 +1598,11 @@
     <string name="handoff_toast_opened">Адкрыта на %1$s</string>
     <string name="handoff_toast_unmounted">Адключана ад %1$s</string>
     <string name="handoff_toast_deleted">Выдалена %1$s</string>
-    <string name="handoff_toast_links_restored">Апсадавана асноўная апрацоўка спасылак</string>
+    <string name="handoff_toast_links_restored">Адноўлена стандартная апрацоўка спасылак</string>
     <string name="handoff_toast_pick_one">Выберыце прынаймені адну прыладу</string>
     <!-- APK Download Helpers -->
     <string name="download_helper_get_with">Спампаваць праз %1$s</string>
-    <string name="download_helper_get_with_desc">Спампушвае арыгінальны APK і загружае яго аўтаматычна</string>
+    <string name="download_helper_get_with_desc">Спампоўвае арыгінальны APK і загружае яго аўтаматычна</string>
     <string name="download_helper_busy_desc">Іншае спампоўванне ў працэсе</string>
     <string name="download_helper_open_in_browser">Адкрыць у браўзеры</string>
     <string name="download_helper_open_in_browser_desc">Адкрыць старонку спампоўвання ў браўзеры</string>
@@ -1618,7 +1649,7 @@
     <string name="download_helper_wrong_file_body">Дапаможная праграма вярнула %1$s замест %2$s. Файл быў адхілены</string>
     <string name="download_helper_not_saved_title">Не ўдалося захаваць %1$s %2$s</string>
     <string name="download_helper_not_saved_body">Не ўдалося захаваць спампаваць APK. Праверце, ці дастаткова вольнага месца на дыску</string>
-    <string name="download_helper_unreadable_file">Не ўдалося прачытаць APK, які вярнуў дапаможны праграма. Файла было адхілена</string>
+    <string name="download_helper_unreadable_file">Не ўдалося прачытаць APK, які вярнула дапаможная праграма. Файл быў адхілены</string>
     <string name="download_helper_try_version">Паспрабуйце %1$s</string>
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Спампушчана праз</string>

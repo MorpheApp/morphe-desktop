@@ -282,6 +282,18 @@
     <string name="home_greeting_super_late_3">På dette tidspunkt kan du lige så godt blive vågen og patche</string>
     <string name="home_greeting_super_late_4">Dig og serverne, begge vågne</string>
     <string name="home_greeting_super_late_5">Nataktiv og produktiv</string>
+    <string name="home_greeting_halloween_1">Trick eller patch?</string>
+    <string name="home_greeting_halloween_2">Der er ingen spøgelser i disse APK'er, vi har tjekket</string>
+    <string name="home_greeting_halloween_3">Uhyggelig sæson, friske patches</string>
+    <string name="home_greeting_halloween_4">Noget ondt kommer denne vej med patches</string>
+    <string name="home_greeting_winter_1">Glædelige højtider, friske patches</string>
+    <string name="home_greeting_winter_2">Lad det sne, lad det patche</string>
+    <string name="home_greeting_winter_3">Nyt år, nye patches</string>
+    <string name="home_greeting_winter_4">Vi patcher gennem sneen</string>
+    <string name="home_greeting_new_year_1">Godt nytår!</string>
+    <string name="home_greeting_new_year_2">Nedtælling til friske patches</string>
+    <string name="home_greeting_new_year_3">Nyt år, de samme reklamefrie apps</string>
+    <string name="home_greeting_new_year_4">Ud med de gamle versioner, ind med de nye</string>
     <string name="home_action_reinstall_to_device">Geninstaller (ADB)</string>
     <string name="home_drag_overlay_title">Sæt APK(er) her for at patche</string>
     <string name="home_drag_overlay_subtitle">Sæt 1 fil til at klargøre &amp; inspicere · Sæt 2+ filer til at åbne Batch Patcher</string>
@@ -367,11 +379,12 @@
     <string name="patch_selection_cmd_preview">Kommandoforhåndsvisning</string>
     <string name="patch_selection_root_mode_description">Root-monteringstilstand</string>
     <string name="patch_selection_lock_unavailable">Utilgængelig for root-mount</string>
+    <string name="patch_selection_lock_required">Påkrævet</string>
     <string name="patch_selection_continue_on_error_tooltip">Fortsæt patchning, selv hvis en patch mislykkes</string>
     <string name="patch_selection_continue_on_error_description">Fortsæt ved fejl</string>
     <string name="patch_selection_no_patches_found">Ingen patches fundet</string>
     <string name="patch_selection_no_source_patches_for_app">Ingen af dine aktiverede kilder har patches til denne app</string>
-    <string name="patch_selection_no_search_matches">Ingen patches matcher din søgning</string>
+    <string name="patch_selection_search_no_matches">Ingen patches matcher "%1$s"</string>
     <string name="patch_selection_action_patch">Patch (%1$d)</string>
     <string name="patch_selection_filter_selected">Valgte</string>
     <string name="patch_selection_configure_options_description">Konfigurér indstillinger</string>
@@ -402,7 +415,7 @@
     <string name="patch_selection_arch_keep">behold</string>
     <string name="patch_selection_arch_strip">strip</string>
     <string name="patch_selection_arch_not_in_apk">ikke i apk</string>
-    <string name="patch_selection_no_matches_in_bundle">Ingen matches i dette bundt</string>
+    <string name="patch_selection_bundle_search_no_matches">Ingen patches i denne pakke matcher "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Patch-fil mangler og kunne ikke downloades: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Kunne ikke vise patches: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Forhåndsvis den tilsvarende CLI-kommando</string>
@@ -697,9 +710,25 @@
     <string name="sources_page_summary">%1$d ud af %2$d aktiveret, %3$d patches på tværs af %4$d apps</string>
     <string name="sources_page_priority_hint">Træk i kilder for at angive prioritet. Lavere numre har prioritet, når to kilder indeholder den samme patch</string>
     <string name="sources_page_reloading">Genindlæser kilder…</string>
+    <string name="sources_page_reorder_disabled_hint">Skift til Manuel sortering og ryd filtre for at trække kilder ind i prioriteret rækkefølge</string>
+    <string name="sources_sort_manual">Manuel</string>
+    <string name="sources_sort_enabled_first">Aktiverede først</string>
+    <string name="sources_sort_last_updated">Sidst opdateret</string>
+    <string name="sources_sort_name_asc">Navn (A til Å)</string>
+    <string name="sources_sort_name_desc">Navn (Å til A)</string>
+    <string name="sources_filter_all">Alle</string>
+    <string name="sources_filter_enabled">Aktiverede</string>
+    <string name="sources_filter_disabled">Deaktiveret</string>
+    <string name="sources_filter_needs_attention">Kræver opmærksomhed</string>
+    <string name="sources_search_hint">Søg efter kilder eller apps</string>
+    <string name="sources_search_no_matches">Ingen kilder matcher "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Ingen aktiverede kilder</string>
+    <string name="sources_filter_empty_disabled">Ingen deaktiverede kilder</string>
+    <string name="sources_filter_empty_issues">Ingen kilder kræver opmærksomhed</string>
+    <string name="sources_clear_filters">Vis alle kilder</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Importer fra Manager</string>
-    <string name="sources_import_step_export">Åbn Indstillinger $\rightarrow$ Backup $\rightarrow$ Morphe-indstillinger i Morphe Manager og tryk på Eksport</string>
+    <string name="sources_import_step_export">Åbn Indstillinger → Backup → Morphe-indstillinger i Morphe Manager og tryk på Eksport</string>
     <string name="sources_import_step_save">Hold Kilder valgt og gem filen</string>
     <string name="sources_import_step_choose">Flyt filen til denne computer og vælg den nedenfor</string>
     <string name="sources_import_local_note">Lokale .mpp-filer importeres ikke. Tilføj dem igen med Tilføj kilde</string>
@@ -749,6 +778,7 @@
     <string name="source_card_priority">Prioritet %1$d</string>
     <string name="source_card_enable_description">Aktiver %1$s</string>
     <string name="versions_search_hint">Søg efter versioner</string>
+    <string name="versions_rail_search_no_matches">Ingen versioner matcher "%1$s"</string>
     <string name="versions_in_use">I brug</string>
     <string name="versions_downloaded">Downloadet</string>
     <string name="versions_following_stable">Følger stabil</string>
@@ -771,6 +801,7 @@
     <string name="versions_universal_scope">Enhver app</string>
     <string name="versions_new_app">Ny app</string>
     <string name="versions_search_apps_and_patches">Søg efter apps og patches</string>
+    <string name="versions_search_no_matches">Ingen apps eller patches matcher "%1$s"</string>
     <string name="versions_patch_removed">Fjernet</string>
     <string name="versions_patch_off">Slået fra som standard</string>
     <string name="versions_patch_off_tip">Deaktiveret som standard, medmindre det aktiveres manuelt</string>
@@ -892,8 +923,8 @@
     <string name="home_multi_source_hint_title">Flere patchkilder aktiveret</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Open Source-licenser</string>
-    <string name="licenses_dialog_empty_failed">// kunne ikke indlæse licenser</string>
-    <string name="licenses_dialog_empty_no_matches">// ingen træf</string>
+    <string name="licenses_dialog_empty_failed">Kunne ikke indlæse licenser</string>
+    <string name="licenses_search_no_matches">Ingen biblioteker matcher "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d fundet</string>
     <string name="licenses_search_placeholder">Søg efter biblioteker, SPDX-id, uniqueId…</string>
     <string name="licenses_row_authors_label">Forfattere</string>
@@ -902,7 +933,7 @@
     <string name="licenses_notice_button">Bemærkning</string>
     <string name="licenses_notice_title">Morphe Meddelelse</string>
     <string name="licenses_notice_subtitle">Påkrævet kildeangivelse &amp; garantierklæring (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// fuld licenstekst er ikke inkluderet</string>
+    <string name="licenses_text_not_bundled">Fuld licenstekst er ikke inkluderet</string>
     <string name="licenses_text_open_canonical">Åbn den kanoniske licenstekst:</string>
     <string name="licenses_text_open_license_button">Åbn licens</string>
     <!-- Settings -->
@@ -943,7 +974,7 @@
     <string name="settings_language_display_title">Visningssprog</string>
     <string name="settings_language_display_desc">Oversat af fællesskabet på Crowdin</string>
     <string name="settings_reset_appearance">Nulstil udseende</string>
-    <string name="settings_search_no_results_for">Intet matcher "%1$s"</string>
+    <string name="settings_search_no_results_for">Ingen indstillinger matcher "%1$s"</string>
     <string name="settings_lock_title">Patcher %1$s</string>
     <string name="settings_lock_title_unknown">Patcher</string>
     <string name="settings_lock_description">Indstillinger, der påvirker patching-output, er låst, mens patching er i gang. Udseendelsesindstillinger er stadig tilgængelige</string>
@@ -983,7 +1014,7 @@
     <string name="settings_after_install_subtitle">Kræver en tilsluttet enhed</string>
     <string name="settings_signing_subtitle">Keystore brugt til at signere patchede APK'er</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android opdaterer kun en app, der er signeret med den samme nøgle. Hvis den installerede app bruger en anden nøgle, skal du vælge den keystore her. Morphe Manager eksporterer sin nøgle under Indstillinger $\to$ Backup $\to$ Signeringsnøgle</string>
+    <string name="settings_signing_same_key_note">Android opdaterer kun en app, der er signeret med den samme nøgle. Hvis den installerede app bruger en anden nøgle, skal du vælge den keystore her. Morphe Manager eksporterer sin nøgle under Indstillinger → Backup → Signeringsnøgle</string>
     <string name="settings_strip_libs_subtitle">Kun valgte arkitekturer bevares i den patchede APK</string>
     <string name="settings_developer_subtitle">For patch-udviklere</string>
     <string name="settings_about_up_to_date">Opdateret</string>
@@ -998,9 +1029,9 @@
     <string name="settings_delete_apk_keep">Behold</string>
     <string name="settings_delete_apk_success">Efter succes</string>
     <string name="settings_delete_apk_always">Altid</string>
-    <string name="settings_delete_apk_desc_keep">Behold den patched APK på denne computer efter installation</string>
-    <string name="settings_delete_apk_desc_success">Slet den patched APK efter en succesfuld installation. Beholdes hvis installationen mislykkes</string>
-    <string name="settings_delete_apk_desc_always">Slet den patched APK efter hvert installationsforsøg, selvom installationen mislykkes</string>
+    <string name="settings_delete_apk_desc_keep">Behold den patchede APK på denne computer efter installation</string>
+    <string name="settings_delete_apk_desc_success">Slet den patchede APK efter en succesfuld installation. Beholdes hvis installationen mislykkes</string>
+    <string name="settings_delete_apk_desc_always">Slet den patchede APK efter hvert installationsforsøg, selvom installationen mislykkes</string>
     <string name="settings_foreign_key_title">Ved signaturkonflikt</string>
     <string name="settings_foreign_key_ask">Spørg hver gang</string>
     <string name="settings_foreign_key_replace">Erstat</string>
@@ -1082,7 +1113,7 @@
     <string name="settings_section_language">Sprog</string>
     <string name="settings_language_dialog_title">App-sprog</string>
     <string name="settings_language_translate_title">Hjælp med at oversætte Morphe</string>
-    <string name="settings_language_search_no_results">Fandt ingen resultater</string>
+    <string name="settings_language_search_no_matches">Ingen sprog matcher "%1$s"</string>
     <string name="settings_appearance_translation_language">Oversæt indhold til</string>
     <string name="settings_appearance_translation_language_automatic_description">App-sprog, eller systemsprog mens appen er på engelsk</string>
     <string name="settings_section_theme">Tema</string>
@@ -1124,6 +1155,8 @@
     <string name="settings_background_particles">Partikler</string>
     <string name="settings_background_lava">Lavalampe</string>
     <string name="settings_background_matrix">Matrix</string>
+    <string name="settings_background_halloween">Halloween</string>
+    <string name="settings_background_fireworks">Fyrværkeri</string>
     <string name="settings_background_random">Tilfældig</string>
     <string name="settings_background_random_active">Spiller i øjeblikket %1$s</string>
     <string name="settings_background_random_interval_title">Skift baggrund</string>
@@ -1135,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">Skifter hver tredje lokale kalenderdag</string>
     <string name="settings_toggle_parallax_label">Parallakse-effekt</string>
     <string name="settings_toggle_parallax_desc">Baggrunden flytter sig med musen</string>
+    <string name="settings_appearance_seasonal_themes">Sæsonbestemte temaer</string>
+    <string name="settings_appearance_seasonal_themes_description">Festlige baggrunde og hilsner under helligdage</string>
+    <string name="settings_appearance_seasonal_background_notice">Baggrunden %1$s er aktiv indtil %2$s, mens sæsonbestemte temaer er slået til</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Experttilstand</string>
     <string name="settings_toggle_expert_mode_desc">Fuld kontrol over patch-valg og -konfiguration</string>
@@ -1177,7 +1213,7 @@
     <string name="settings_toggle_auto_start_adb_label">Autostart ADB</string>
     <string name="settings_toggle_auto_start_adb_desc">Start ADB-serveren ved opstart, så tilsluttede enheder registreres. Når den er slået fra, starter Morphe den aldrig, og installation er utilgængelig</string>
     <string name="settings_toggle_auto_install_label">Auto-installer efter patching</string>
-    <string name="settings_toggle_auto_install_desc">Installer eller mount hver patched app på den valgte enhed, så snart den er færdig</string>
+    <string name="settings_toggle_auto_install_desc">Installer eller monter hver patchet app på den valgte enhed, så snart den er færdig</string>
     <string name="settings_section_storage">Lagring &amp; cache</string>
     <string name="settings_cache_clear_all_title">Ryd hele cachen</string>
     <string name="settings_cache_category_patches">Patches</string>
@@ -1281,7 +1317,7 @@
     <string name="settings_access_token_checking">Kontrollerer med %1$s…</string>
     <string name="settings_access_token_account">Logget ind på %1$s som %2$s</string>
     <string name="settings_access_token_rejected">%1$s afviste denne token. Den kan være udløbet eller blevet tilbagekaldt</string>
-    <string name="settings_access_token_unreachable">Kunne ikke række %1$s for at kontrollere denne token</string>
+    <string name="settings_access_token_unreachable">Kunne ikke nå %1$s for at kontrollere denne token</string>
     <!-- Settings - APK Download Helpers -->
     <string name="settings_section_download_helpers">APK-downloadhjælpere</string>
     <string name="settings_download_helpers_subtitle">Hjælper-apps kan downloade originale APK'er for dig</string>
@@ -1398,7 +1434,7 @@
     <string name="handoff_lede_adb_missing">Kopiér APK'en til din enhed manuelt, eller installer Android SDK Platform Tools for at installere direkte</string>
     <string name="handoff_lede_other_key">%1$s har allerede %2$s signeret med en anden nøgle</string>
     <string name="handoff_lede_other_key_auto">%1$s har allerede %2$s signeret med en anden nøgle. Auto-installation er sat på pause for bekræftelse</string>
-    <string name="handoff_lede_apk_gone">Den patched APK er ikke længere på denne computer. Patch appen igen for at installere</string>
+    <string name="handoff_lede_apk_gone">Den patchede APK er ikke længere på denne computer. Patch appen igen for at installere</string>
     <string name="handoff_on_this_computer">På denne computer</string>
     <string name="handoff_fact_package">Pakke</string>
     <string name="handoff_fact_patches">Patches</string>
@@ -1409,7 +1445,7 @@
     <string name="handoff_open_folder">Åbn mappe</string>
     <string name="handoff_copy_path">Kopier sti</string>
     <string name="handoff_deleted_after_install">Slettet fra denne computer efter installation</string>
-    <string name="handoff_deleted_after_failure">Slettet fra denne computer efter mislykkedes installation</string>
+    <string name="handoff_deleted_after_failure">Slettet fra denne computer efter en mislykket installation</string>
     <string name="handoff_deleted_by_you">Slettet fra denne computer</string>
     <string name="handoff_on_phone">På %1$s</string>
     <string name="handoff_on_phone_root">På %1$s · root</string>
@@ -1465,7 +1501,7 @@
     <string name="handoff_unmount">Afmonter</string>
     <string name="handoff_another_phone">En anden enhed</string>
     <string name="handoff_fail_other_key_title">%1$s på %2$s bruger en anden nøgle</string>
-    <string name="handoff_fail_other_key_desc">Den installerede app er signeret med en anden nøgle. Erstat den, eller signer med den samme keystore. Hvis Morphe Manager patchede den, skal du eksportere nøglen der under Indstillinger $\to$ Backup $\to$ Signeringsnøgle, vælge den i signeringsindstillingerne her og patche igen</string>
+    <string name="handoff_fail_other_key_desc">Den installerede app er signeret med en anden nøgle. Erstat den, eller signer med den samme keystore. Hvis Morphe Manager patchede den, skal du eksportere nøglen der under Indstillinger → Backup → Signeringsnøgle, vælge den i signeringsindstillingerne her og patche igen</string>
     <string name="handoff_fail_version_title">Versionskonflikt for standard %1$s</string>
     <string name="handoff_fail_version_desc">Root mount kræver samme version som denne APK. Opdater standardappen fra Google Play først</string>
     <string name="handoff_fail_no_stock_title">Standard %1$s er ikke installeret</string>
@@ -1479,7 +1515,7 @@
     <string name="handoff_copy_error">Kopieringsfejl</string>
     <string name="handoff_signing_settings">Signeringsindstillinger</string>
     <string name="handoff_other_key_title">%2$s på %1$s bruger en anden nøgle</string>
-    <string name="handoff_other_key_desc">Android kan ikke opdatere en app, der er signeret med en anden nøgle. Erstat den eksisterende app, eller signer med den samme keystore. Hvis Morphe Manager patchede den, skal du eksportere nøglen der under Indstillinger $\to$ Backup $\to$ Signeringsnøgle, vælge den i signeringsindstillingerne her og patche igen</string>
+    <string name="handoff_other_key_desc">Android kan ikke opdatere en app, der er signeret med en anden nøgle. Erstat den eksisterende app, eller signer med den samme keystore. Hvis Morphe Manager patchede den, skal du eksportere nøglen der under Indstillinger → Backup → Signeringsnøgle, vælge den i signeringsindstillingerne her og patche igen</string>
     <string name="handoff_replace_and_install">Erstat og installer</string>
     <string name="handoff_wipe_title">Afinstaller %1$s fra %2$s først</string>
     <string name="handoff_wipe_desc">Afinstallation sletter permanent alle app-data. Den patchede app vil starte forfra</string>
@@ -1517,9 +1553,9 @@
     <string name="handoff_apk_stays_hint">Slet APK efter installation kører kun efter en ADB-installation</string>
     <string name="handoff_apk_deleted">APK slettet fra denne computer</string>
     <string name="handoff_apk_deleted_hint">%1$s frigjort</string>
-    <string name="handoff_apk_deleted_failed">APK slettet efter mislykkedes installation</string>
+    <string name="handoff_apk_deleted_failed">APK slettet efter en mislykket installation</string>
     <string name="handoff_apk_deleted_failed_hint">"Altid" fjerner APK'en, selvom installationen mislykkes</string>
-    <string name="handoff_apk_kept_failed">APK bevaret efter mislykkedes installation</string>
+    <string name="handoff_apk_kept_failed">APK bevaret efter en mislykket installation</string>
     <string name="handoff_apk_kept_failed_hint">"Efter succes" bevarer APK'en, så du kan prøve igen</string>
     <string name="handoff_delete_now">Slet nu</string>
     <string name="handoff_apk_will_delete">APK slettes efter installation</string>
@@ -1555,7 +1591,7 @@
     <string name="handoff_log_original_kept">Original APK bevaret til genpatchning</string>
     <string name="handoff_log_uninstall_text">pm uninstall %1$s · data slettet</string>
     <string name="handoff_log_install_text">pm install %1$s</string>
-    <string name="handoff_log_mount_text">Mount over stock %1$s</string>
+    <string name="handoff_log_mount_text">Monter over stock %1$s</string>
     <string name="handoff_log_links_text">Diriger weblinks til %1$s</string>
     <string name="handoff_toast_copied_path">Sti kopieret</string>
     <string name="handoff_toast_copied_error">Fejl kopieret til udklipsholder</string>

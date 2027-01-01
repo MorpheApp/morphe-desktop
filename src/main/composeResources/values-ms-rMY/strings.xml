@@ -196,7 +196,7 @@
     <string name="home_dialog_also_delete_original">Padam juga APK asal yang disimpan</string>
     <string name="home_dialog_uninstall_title">Nyahpasang %1$s?</string>
     <string name="home_dialog_uninstall_message">Ini akan mengalih keluar %1$s daripada peranti yang disambungkan. APK yang ditampal dalam cakera dan sejarah anda akan disimpan kecuali jika anda memilih sebaliknya di bawah</string>
-    <string name="home_dialog_uninstall_also_forget">Alihkan juga daripada Apl Anda</string>
+    <string name="home_dialog_uninstall_also_forget">Keluarkan juga daripada Apl Anda</string>
     <string name="home_dialog_hide_title">Sembunyikan %1$s?</string>
     <string name="home_dialog_hide_message">%1$s akan disembunyikan daripada senarai aplikasi. Anda boleh memulihkannya pada bila-bila masa daripada tab Disembunyikan atau mencarinya melalui carian</string>
     <string name="home_dialog_unhide_all_title">Tampilkan semua aplikasi?</string>
@@ -252,7 +252,7 @@
     <string name="home_inspector_experimental_hint">Mungkin mengandungi perubahan yang tidak diuji</string>
     <string name="home_inspector_all_stable_versions">Semua versi stabil yang disokong</string>
     <string name="home_inspector_all_experimental_versions">Semua versi eksperimen yang disokong</string>
-    <string name="home_inspector_mini_drop_hint">Sudah muat turun APK? Lepaskan di sini atau klik untuk semak</string>
+    <string name="home_inspector_mini_drop_hint">Sudah muat turun APK? Lepaskan di sini atau klik untuk layari</string>
     <string name="home_inspector_updates_title">Kemas kini tersedia (%1$d)</string>
     <string name="home_inspector_idle_hint">Pilih mana-mana apl untuk memeriksa versi, sumber &amp; pautan muat turun</string>
     <!-- Home Screen - Time-of-day greetings -->
@@ -282,6 +282,18 @@
     <string name="home_greeting_super_late_3">Pada ketika ini, teruskan sahaja bangun dan buat tampalan</string>
     <string name="home_greeting_super_late_4">Anda dan pelayan, kedua-duanya berjaga</string>
     <string name="home_greeting_super_late_5">Malaman dan produktif</string>
+    <string name="home_greeting_halloween_1">Trick atau tampal?</string>
+    <string name="home_greeting_halloween_2">Tiada hantu dalam APK ini, kami sudah semak</string>
+    <string name="home_greeting_halloween_3">Musim seram, tampalan segar</string>
+    <string name="home_greeting_halloween_4">Sesuatu yang jahat datang menampal</string>
+    <string name="home_greeting_winter_1">Selamat bercuti, tampalan segar</string>
+    <string name="home_greeting_winter_2">Biar salji turun, biar tampal</string>
+    <string name="home_greeting_winter_3">Tahun baharu, tampalan baharu</string>
+    <string name="home_greeting_winter_4">Menampal menerusi salji</string>
+    <string name="home_greeting_new_year_1">Selamat Tahun Baharu!</string>
+    <string name="home_greeting_new_year_2">Mengira detik ke tampalan segar</string>
+    <string name="home_greeting_new_year_3">Tahun baharu, aplikasi bebas iklan yang sama</string>
+    <string name="home_greeting_new_year_4">Keluar dengan versi lama, masuk dengan yang baharu</string>
     <string name="home_action_reinstall_to_device">Pasang semula (ADB)</string>
     <string name="home_drag_overlay_title">Lepaskan APK(s) di mana-mana sahaja untuk tampal</string>
     <string name="home_drag_overlay_subtitle">Lepaskan 1 fail untuk menyediakan &amp; memeriksa · Lepaskan 2+ fail untuk membuka Batch Patcher</string>
@@ -300,7 +312,7 @@
     <string name="home_action_unhide_app">Tampilkan aplikasi</string>
     <string name="home_action_unhide_all">Paparkan semua</string>
     <string name="home_detail_source_apk_label">APK sumber</string>
-    <string name="home_detail_patch_bundle_label">Tampal Pekej</string>
+    <string name="home_detail_patch_bundle_label">Pakej tampalan</string>
     <string name="home_detail_no_sources_enabled">Tiada sumber didayakan</string>
     <string name="home_detail_enable_or_add_source">dayakan atau tambah satu di bawah</string>
     <string name="home_detail_the_loaded_bundle">bundel yang dimuatkan</string>
@@ -367,11 +379,12 @@
     <string name="patch_selection_cmd_preview">Pratonton arahan</string>
     <string name="patch_selection_root_mode_description">Mod pemasangan Root</string>
     <string name="patch_selection_lock_unavailable">Tidak tersedia untuk mount root</string>
+    <string name="patch_selection_lock_required">Diperlukan</string>
     <string name="patch_selection_continue_on_error_tooltip">Teruskan menampal walaupun tampalan gagal</string>
     <string name="patch_selection_continue_on_error_description">Teruskan jika ada ralat</string>
     <string name="patch_selection_no_patches_found">Tiada tampalan tersedia</string>
     <string name="patch_selection_no_source_patches_for_app">Tiada satu pun sumber anda yang didayakan mempunyai tampalan untuk aplikasi ini</string>
-    <string name="patch_selection_no_search_matches">Tiada tampalan yang sepadan dengan carian anda</string>
+    <string name="patch_selection_search_no_matches">Tiada tampalan bersesuaian "%1$s"</string>
     <string name="patch_selection_action_patch">Tampalan (%1$d)</string>
     <string name="patch_selection_filter_selected">Dipilih</string>
     <string name="patch_selection_configure_options_description">Konfigurasi pilihan</string>
@@ -402,7 +415,7 @@
     <string name="patch_selection_arch_keep">kekalkan</string>
     <string name="patch_selection_arch_strip">buang</string>
     <string name="patch_selection_arch_not_in_apk">tiada dalam apk</string>
-    <string name="patch_selection_no_matches_in_bundle">Tiada padanan dalam bundle ini</string>
+    <string name="patch_selection_bundle_search_no_matches">Tiada tampalan dalam bundle ini bersesuaian "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Fail tampalan hilang dan tidak dapat dimuat turun: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Gagal untuk menyenaraikan tampalan: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Pratonton arahan CLI yang setara</string>
@@ -655,7 +668,7 @@
     <string name="icon_studio_replace_icon_button">Gantikan ikon</string>
     <string name="icon_studio_text_label">Teks</string>
     <string name="icon_studio_toggle_bold">Tebal</string>
-    <string name="icon_studio_toggle_italic">Kondong</string>
+    <string name="icon_studio_toggle_italic">Condong</string>
     <string name="icon_studio_toggle_underline">Garis bawah</string>
     <string name="icon_studio_toggle_strike">Garis potong</string>
     <string name="icon_studio_adjust_spacing">Jarak</string>
@@ -697,9 +710,25 @@
     <string name="sources_page_summary">%1$d daripada %2$d didayakan, %3$d tampalan merentasi %4$d apl</string>
     <string name="sources_page_priority_hint">Seret sumber untuk menetapkan keutamaan. Nombor yang lebih rendah diberi keutamaan apabila dua sumber menyertakan tampalan yang sama</string>
     <string name="sources_page_reloading">Memuat semula sumber…</string>
+    <string name="sources_page_reorder_disabled_hint">Tukar ke isihan Manual dan kosongkan penapis untuk menyeret sumber ke dalam urutan keutamaan</string>
+    <string name="sources_sort_manual">Manual</string>
+    <string name="sources_sort_enabled_first">Didayakan dahulu</string>
+    <string name="sources_sort_last_updated">Kemas kini terakhir</string>
+    <string name="sources_sort_name_asc">Nama (A ke Z)</string>
+    <string name="sources_sort_name_desc">Nama (Z ke A)</string>
+    <string name="sources_filter_all">Semua</string>
+    <string name="sources_filter_enabled">Didayakan</string>
+    <string name="sources_filter_disabled">Dilumpuhkan</string>
+    <string name="sources_filter_needs_attention">Perlukan perhatian</string>
+    <string name="sources_search_hint">Cari sumber atau aplikasi</string>
+    <string name="sources_search_no_matches">Tiada sumber bersesuaian "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Tiada sumber didayakan</string>
+    <string name="sources_filter_empty_disabled">Tiada sumber dinyahdayakan</string>
+    <string name="sources_filter_empty_issues">Tiada sumber yang perlukan perhatian</string>
+    <string name="sources_clear_filters">Tunjukkan semua sumber</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Import daripada Pengurus</string>
-    <string name="sources_import_step_export">Dalam Morphe Manager, buka Tetapan $\rightarrow$ Sandaran $\rightarrow$ tetapan Morphe dan ketik Eksport</string>
+    <string name="sources_import_step_export">Dalam Morphe Manager, buka Tetapan → Sandaran → tetapan Morphe dan ketik Eksport</string>
     <string name="sources_import_step_save">Kekalkan pilihan Sumber dan simpan fail</string>
     <string name="sources_import_step_choose">Pindahkan fail ke komputer ini dan pilih fail tersebut di bawah</string>
     <string name="sources_import_local_note">Fail .mpp tempatan tidak diimport. Tambah semula fail tersebut dengan Tambah sumber</string>
@@ -749,6 +778,7 @@
     <string name="source_card_priority">Keutamaan %1$d</string>
     <string name="source_card_enable_description">Dayakan %1$s</string>
     <string name="versions_search_hint">Cari versi</string>
+    <string name="versions_rail_search_no_matches">Tiada versi bersesuaian "%1$s"</string>
     <string name="versions_in_use">Sedang digunakan</string>
     <string name="versions_downloaded">Dimuat turun</string>
     <string name="versions_following_stable">Mengikuti stabil</string>
@@ -771,6 +801,7 @@
     <string name="versions_universal_scope">Mana-mana aplikasi</string>
     <string name="versions_new_app">Aplikasi baharu</string>
     <string name="versions_search_apps_and_patches">Cari aplikasi dan tampalan</string>
+    <string name="versions_search_no_matches">Tiada aplikasi atau tampalan bersesuaian "%1$s"</string>
     <string name="versions_patch_removed">Dikeluarkan</string>
     <string name="versions_patch_off">Mati secara lalai</string>
     <string name="versions_patch_off_tip">Dilumpuhkan secara lalai kecuali jika didayakan secara manual</string>
@@ -886,14 +917,14 @@
     <string name="update_banner_progress_size">%1$s / %2$s</string>
     <string name="home_updating_sources">Kemas kini sumber-sumber… </string>
     <string name="home_update_success">Kemas kini sumber selesai</string>
-    <string name="home_update_success_subtitle">Sumber-sumbee anda adalah yang terkini</string>
+    <string name="home_update_success_subtitle">Sumber-sumber anda adalah yang terkini</string>
     <string name="home_sources_failed_title">Beberapa sumber tampalan tidak tersedia</string>
     <string name="home_blocked_source_title">Sumber tampalan yang disekat dikesan</string>
     <string name="home_multi_source_hint_title">Pelbagai sumber tampalan didayakan</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Lesen sumber terbuka</string>
-    <string name="licenses_dialog_empty_failed">// gagal memuatkan lesen</string>
-    <string name="licenses_dialog_empty_no_matches">// tiada padanan</string>
+    <string name="licenses_dialog_empty_failed">Gagal memuatkan lesen</string>
+    <string name="licenses_search_no_matches">Tiada pustaka bersesuaian "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d sepadan</string>
     <string name="licenses_search_placeholder">Cari pustaka, id SPDX, uniqueId…</string>
     <string name="licenses_row_authors_label">Pengarang</string>
@@ -902,7 +933,7 @@
     <string name="licenses_notice_button">Notis</string>
     <string name="licenses_notice_title">Notis Morphe</string>
     <string name="licenses_notice_subtitle">Kenyataan atribusi &amp; jaminan yang diperlukan (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// teks lesen penuh tidak disertakan</string>
+    <string name="licenses_text_not_bundled">Teks lesen penuh tidak disertakan</string>
     <string name="licenses_text_open_canonical">Buka teks lesen kanonikal:</string>
     <string name="licenses_text_open_license_button">Buka lesen</string>
     <!-- Settings -->
@@ -943,7 +974,7 @@
     <string name="settings_language_display_title">Bahasa paparan</string>
     <string name="settings_language_display_desc">Diterjemah oleh komuniti di Crowdin</string>
     <string name="settings_reset_appearance">Set semula rupa</string>
-    <string name="settings_search_no_results_for">Tiada yang sepadan dengan "%1$s"</string>
+    <string name="settings_search_no_results_for">Tiada tetapan bersesuaian "%1$s"</string>
     <string name="settings_lock_title">Menampal %1$s</string>
     <string name="settings_lock_title_unknown">Menampal</string>
     <string name="settings_lock_description">Tetapan yang mempengaruhi output tampalan dikunci semasa penampalan sedang berjalan. Tetapan rupa tetap tersedia</string>
@@ -983,7 +1014,7 @@
     <string name="settings_after_install_subtitle">Memerlukan peranti yang disambungkan</string>
     <string name="settings_signing_subtitle">Keystore yang digunakan untuk menandatangani APK yang dipatch</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android hanya mengemas kini aplikasi yang ditandatangani dengan kunci yang sama. Jika aplikasi yang dipasang menggunakan kunci yang berbeza, pilih keystore tersebut di sini. Morphe Manager mengeksport kuncinya dalam Tetapan $\rightarrow$ Sandaran $\rightarrow$ Kunci menandatangani</string>
+    <string name="settings_signing_same_key_note">Android hanya mengemas kini aplikasi yang ditandatangani dengan kunci yang sama. Jika aplikasi yang dipasang menggunakan kunci yang berbeza, pilih keystore tersebut di sini. Morphe Manager mengeksport kuncinya dalam Tetapan → Sandaran → Kunci menandatangani</string>
     <string name="settings_strip_libs_subtitle">Hanya seni bina yang dipilih dikekalkan dalam APK yang dipatch</string>
     <string name="settings_developer_subtitle">Untuk pembangun patch</string>
     <string name="settings_about_up_to_date">Terkini</string>
@@ -1006,7 +1037,7 @@
     <string name="settings_foreign_key_replace">Ganti</string>
     <string name="settings_foreign_key_desc_ask">Tanya sebelum mengganti aplikasi yang ditandatangani dengan kunci berbeza. Menyahpasang akan memadam semua data aplikasi</string>
     <string name="settings_foreign_key_desc_replace">Nyahpasang aplikasi sedia ada dan pasang APK yang ditampal. Ini akan memadam semua data aplikasi secara kekal</string>
-    <string name="settings_foreign_key_signing_link">Atau tandatangani dengan keystore yang sama: Tandatangan $\rightarrow$</string>
+    <string name="settings_foreign_key_signing_link">Atau tandatangani dengan keystore yang sama: Tandatangan →</string>
     <string name="settings_notifications_subtitle">Hanya ditunjukkan semasa Morphe berada di latar belakang</string>
     <string name="settings_notifications_title">Notifikasi sistem</string>
     <string name="settings_notifications_desc">Tunjukkan notifikasi apabila penampalan atau pemasangan selesai di latar belakang</string>
@@ -1082,7 +1113,7 @@
     <string name="settings_section_language">Bahasa</string>
     <string name="settings_language_dialog_title">Bahasa aplikasi</string>
     <string name="settings_language_translate_title">Bantu terjemahkan Morphe</string>
-    <string name="settings_language_search_no_results">Tiada hasil dijumpai</string>
+    <string name="settings_language_search_no_matches">Tiada bahasa bersesuaian "%1$s"</string>
     <string name="settings_appearance_translation_language">Terjemah kandungan ke dalam</string>
     <string name="settings_appearance_translation_language_automatic_description">Bahasa aplikasi, atau bahasa sistem semasa aplikasi dalam bahasa Inggeris</string>
     <string name="settings_section_theme">Tema</string>
@@ -1104,7 +1135,7 @@
     <string name="settings_accent_remove_color_description">Buang warna yang disimpan</string>
     <string name="settings_section_app_cards">Kad aplikasi</string>
     <string name="settings_app_cards_color_all">Warna untuk setiap kad</string>
-    <string name="settings_app_cards_reset_overrides">Tetap semula penggantian</string>
+    <string name="settings_app_cards_reset_overrides">Set semula penggantian</string>
     <string name="settings_toggle_app_icons_label">Muat turun ikon aplikasi yang hilang</string>
     <string name="settings_toggle_app_icons_desc">Mengambil ikon Play Store daripada publicmetadata.co.uk untuk aplikasi yang tidak dijumpai secara tempatan atau pada peranti yang disambungkan, disimpan dalam cache selama 30 hari. Menghantar nama pakej aplikasi. Apabila dimatikan, aplikasi akan menunjukkan ikon asal</string>
     <string name="settings_appearance_more_apps_card">Kad lebih banyak aplikasi</string>
@@ -1124,6 +1155,8 @@
     <string name="settings_background_particles">Zarah</string>
     <string name="settings_background_lava">Lampu lava</string>
     <string name="settings_background_matrix">Matriks</string>
+    <string name="settings_background_halloween">Halloween</string>
+    <string name="settings_background_fireworks">Bunga api</string>
     <string name="settings_background_random">Rawak</string>
     <string name="settings_background_random_active">Sedang memainkan %1$s</string>
     <string name="settings_background_random_interval_title">Tukar latar belakang</string>
@@ -1135,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">Berubah setiap tiga hari kalendar tempatan</string>
     <string name="settings_toggle_parallax_label">Kesan paralaks</string>
     <string name="settings_toggle_parallax_desc">Latar belakang beralih mengikut tetikus</string>
+    <string name="settings_appearance_seasonal_themes">Tema bermusim</string>
+    <string name="settings_appearance_seasonal_themes_description">Latar belakang dan ucapan perayaan semasa cuti</string>
+    <string name="settings_appearance_seasonal_background_notice">Latar belakang %1$s diaktifkan sehingga %2$s semasa tema bermusim dihidupkan</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Mod mahir</string>
     <string name="settings_toggle_expert_mode_desc">Kawalan penuh ke atas pemilihan dan konfigurasi patch</string>
@@ -1417,7 +1453,7 @@
     <string name="handoff_phone_description">%1$s, peranti</string>
     <string name="handoff_check_checking">Menyemak peranti…</string>
     <string name="handoff_check_fresh">%1$s tidak dipasang · pemasangan baharu</string>
-    <string name="handoff_check_update">%1$s dipasang (Morphe) · kemas kini tersedia dan mengekalkan data aplikasi</string>
+    <string name="handoff_check_update">%1$s dipasang (Morphe) · dikemas kini di tempat dan mengekalkan data aplikasi</string>
     <string name="handoff_check_installed">%1$s dipasang · akan digantikan</string>
     <string name="handoff_check_next_to_stock">%1$s Stok dipasang · dipasang bersama aplikasi stok</string>
     <string name="handoff_check_other_key">%1$s ditandatangani dengan kunci yang berbeza · pemasangan standard akan gagal</string>
@@ -1430,7 +1466,7 @@
     <string name="handoff_device_unauthorized_hint">Buka kunci peranti dan terima gesaan penyahpepijatan USB</string>
     <string name="handoff_install_on">Pasang pada %1$s</string>
     <string name="handoff_update_on">Kemas kini pada %1$s</string>
-    <string name="handoff_mount_on">Pasang pada %1$s</string>
+    <string name="handoff_mount_on">Lekapkan pada %1$s</string>
     <string name="handoff_mount_caption">Memerlukan akses root dan versi aplikasi stok yang sepadan</string>
     <string name="handoff_many_caption">Pasang pada semua peranti yang dipilih</string>
     <string name="handoff_after_links">Kemudian hala pautan</string>
@@ -1465,7 +1501,7 @@
     <string name="handoff_unmount">Nyahlekat</string>
     <string name="handoff_another_phone">Peranti lain</string>
     <string name="handoff_fail_other_key_title">%1$s pada %2$s menggunakan kunci yang berbeza</string>
-    <string name="handoff_fail_other_key_desc">Aplikasi yang dipasang ditandatangani dengan kunci yang berbeza. Gantikannya, atau tandatangani dengan keystore yang sama. Jika Morphe Manager telah menampalnya, eksport kunci di sana dalam Tetapan $\rightarrow$ Sandaran $\rightarrow$ Kunci menandatangani, pilih dalam tetapan menandatangani di sini dan tampal semula</string>
+    <string name="handoff_fail_other_key_desc">Aplikasi yang dipasang ditandatangani dengan kunci yang berbeza. Gantikannya, atau tandatangani dengan keystore yang sama. Jika Morphe Manager telah menampalnya, eksport kunci di sana dalam Tetapan → Sandaran → Kunci menandatangani, pilih dalam tetapan menandatangani di sini dan tampal semula</string>
     <string name="handoff_fail_version_title">Ketidakpadanan versi %1$s stok</string>
     <string name="handoff_fail_version_desc">Lekatan root memerlukan versi yang sama dengan APK ini. Kemas kini aplikasi stok daripada Google Play terlebih dahulu</string>
     <string name="handoff_fail_no_stock_title">%1$s stok tidak dipasang</string>
@@ -1479,7 +1515,7 @@
     <string name="handoff_copy_error"> Salin ralat</string>
     <string name="handoff_signing_settings">Tetapan menandatangani</string>
     <string name="handoff_other_key_title">%2$s pada %1$s menggunakan kunci yang berbeza</string>
-    <string name="handoff_other_key_desc">Android tidak dapat mengemas kini aplikasi yang ditandatangani dengan kunci yang berbeza. Gantikan aplikasi sedia ada, atau tandatangani dengan keystore yang sama. Jika Morphe Manager telah menampalnya, eksport kunci di sana dalam Tetapan $\rightarrow$ Sandaran $\rightarrow$ Kunci menandatangani, pilih dalam tetapan menandatangani di sini dan tampal semula</string>
+    <string name="handoff_other_key_desc">Android tidak dapat mengemas kini aplikasi yang ditandatangani dengan kunci yang berbeza. Gantikan aplikasi sedia ada, atau tandatangani dengan keystore yang sama. Jika Morphe Manager telah menampalnya, eksport kunci di sana dalam Tetapan → Sandaran → Kunci menandatangani, pilih dalam tetapan menandatangani di sini dan tampal semula</string>
     <string name="handoff_replace_and_install">Ganti dan pasang</string>
     <string name="handoff_wipe_title">Nyahpasang %1$s daripada %2$s terlebih dahulu</string>
     <string name="handoff_wipe_desc">Nyahpasang akan memadamkan semua data apl secara kekal. Apl yang telah ditampal akan bermula dari awal</string>
@@ -1488,7 +1524,7 @@
     <string name="handoff_also">Juga</string>
     <string name="handoff_temp_cleaned">Fail sementara telah dibersihkan</string>
     <string name="handoff_temp_cleaned_auto_hint">%1$s dikosongkan sejurus selepas penampalan</string>
-    <string name="handoff_temp_cleaned_hint">Dikongoskan %1$s</string>
+    <string name="handoff_temp_cleaned_hint">Dikosongkan %1$s</string>
     <string name="handoff_temp_left">%1$s fail sementara masih ada</string>
     <string name="handoff_temp_left_hint">Pembersihan automatik dimatikan. Fail akan kekal sehingga dibersihkan</string>
     <string name="handoff_clean_up">Bersihkan</string>
@@ -1537,7 +1573,7 @@
     <string name="handoff_log_uninstall">nyahpasang</string>
     <string name="handoff_log_install">pasang</string>
     <string name="handoff_log_update">kemas kini</string>
-    <string name="handoff_log_mount">pasang</string>
+    <string name="handoff_log_mount">lekap</string>
     <string name="handoff_log_links">pautan</string>
     <string name="handoff_log_delete">padam</string>
     <string name="handoff_log_wait">tunggu</string>

@@ -195,7 +195,7 @@
         <item quantity="other">%1$s %3$d құрылғының %2$d-іне орнатылды</item>
     </plurals>
     <plurals name="notification_mount_partial_title">
-        <item quantity="one">%1$s %3$d құрылғының %2$d-іне орнатылды</item>
-        <item quantity="other">%1$s %3$d құрылғының %2$d-іне орнатылды</item>
+        <item quantity="one">%1$s %3$d құрылғының %2$d-іне бекітілді</item>
+        <item quantity="other">%1$s %3$d құрылғының %2$d-іне бекітілді</item>
     </plurals>
 </resources>

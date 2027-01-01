@@ -7,14 +7,14 @@
         <item quantity="other">%1$d virov popravkov se ni naložilo. Uporabljeni so tisti, ki so se uspešno naložili</item>
     </plurals>
     <plurals name="home_inspector_device_patched_count">
-        <item quantity="one">Namščena %1$d popravljena aplikacija</item>
+        <item quantity="one">Nameščena %1$d popravljena aplikacija</item>
         <item quantity="two">Namščeni %1$d popravljene aplikacije</item>
         <item quantity="few">Namščeni %1$d popravljene aplikacije</item>
-        <item quantity="other">Namščenih %1$d popravljenih aplikacij</item>
+        <item quantity="other">Nameščenih %1$d popravljenih aplikacij</item>
     </plurals>
     <plurals name="home_blocked_source_subtitle">
         <item quantity="one">%1$d blokiran vir popravkov je bil onemogočen. Preglejte ga in odstranite v Virih</item>
-        <item quantity="two">%1$d blokiran virja popravkov je bilo onemogočeno. Preglejte ju in odstranite v Virih</item>
+        <item quantity="two">%1$d blokirana vira popravkov sta bila onemogočena. Preglejte ju in odstranite v Virih</item>
         <item quantity="few">%1$d blokiranih virov popravkov je bilo onemogočeno. Preglejte jih in odstranite v Virih</item>
         <item quantity="other">%1$d blokiranih virov popravkov je bilo onemogočeno. Preglejte jih in odstranite v Virih</item>
     </plurals>
@@ -62,8 +62,8 @@
     </plurals>
     <plurals name="settings_search_results">
         <item quantity="one">%1$d nastavitev ustreza "%2$s"</item>
-        <item quantity="two">%1$d nastavitev ustreza "%2$s"</item>
-        <item quantity="few">%1$d nastavitev ustreza "%2$s"</item>
+        <item quantity="two">%1$d nastavitvi ustrezata "%2$s"</item>
+        <item quantity="few">%1$d nastavitve ustrezajo "%2$s"</item>
         <item quantity="other">%1$d nastavitev ustreza "%2$s"</item>
     </plurals>
     <plurals name="settings_app_cards_override_count">
@@ -87,13 +87,13 @@
     <plurals name="patcher_warning_count">
         <item quantity="one">%1$d opozorilo</item>
         <item quantity="two">%1$d opozorili</item>
-        <item quantity="few">%1$d opozoril</item>
+        <item quantity="few">%1$d opozorila</item>
         <item quantity="other">%1$d opozoril</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d sprememba</item>
-        <item quantity="two">%1$d sprememb</item>
-        <item quantity="few">%1$d sprememb</item>
+        <item quantity="two">%1$d spremembi</item>
+        <item quantity="few">%1$d spremembe</item>
         <item quantity="other">%1$d sprememb</item>
     </plurals>
     <plurals name="home_seconds_ago">
@@ -116,44 +116,44 @@
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">pred %1$d dnem</item>
-        <item quantity="two">pred %1$d dnevi</item>
+        <item quantity="two">pred %1$d dnevoma</item>
         <item quantity="few">pred %1$d dnevi</item>
         <item quantity="other">pred %1$d dnevi</item>
     </plurals>
     <plurals name="changelog_feature_count">
         <item quantity="one">%1$d funkcija</item>
-        <item quantity="two">%1$d funkcij</item>
-        <item quantity="few">%1$d funkcij</item>
+        <item quantity="two">%1$d funkciji</item>
+        <item quantity="few">%1$d funkcije</item>
         <item quantity="other">%1$d funkcij</item>
     </plurals>
     <plurals name="changelog_fix_count">
         <item quantity="one">%1$d popravek</item>
-        <item quantity="two">%1$d popravkov</item>
-        <item quantity="few">%1$d popravkov</item>
+        <item quantity="two">%1$d popravka</item>
+        <item quantity="few">%1$d popravki</item>
         <item quantity="other">%1$d popravkov</item>
     </plurals>
     <plurals name="changelog_performance_count">
         <item quantity="one">%1$d optimizacija</item>
-        <item quantity="two">%1$d optimizacij</item>
-        <item quantity="few">%1$d optimizacij</item>
+        <item quantity="two">%1$d optimizaciji</item>
+        <item quantity="few">%1$d optimizacije</item>
         <item quantity="other">%1$d optimizacij</item>
     </plurals>
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d datoteka)</item>
-        <item quantity="two">%1$s (%2$d datotek)</item>
-        <item quantity="few">%1$s (%2$d datotek)</item>
+        <item quantity="two">%1$s (%2$d datoteki)</item>
+        <item quantity="few">%1$s (%2$d datoteke)</item>
         <item quantity="other">%1$s (%2$d datotek)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d izdaja novejša od</item>
-        <item quantity="two">%1$d izdaj novejših od</item>
-        <item quantity="few">%1$d izdaj novejših od</item>
+        <item quantity="two">%1$d izdaji novejši od</item>
+        <item quantity="few">%1$d izdaje novejše od</item>
         <item quantity="other">%1$d izdaj novejših od</item>
     </plurals>
     <plurals name="versions_older_than">
         <item quantity="one">%1$d izdaja starejša od</item>
-        <item quantity="two">%1$d izdaj starejših od</item>
-        <item quantity="few">%1$d izdaj starejših od</item>
+        <item quantity="two">%1$d izdaji starejši od</item>
+        <item quantity="few">%1$d izdaje starejše od</item>
         <item quantity="other">%1$d izdaj starejših od</item>
     </plurals>
     <plurals name="versions_patch_count">
@@ -164,9 +164,9 @@
     </plurals>
     <plurals name="versions_app_count">
         <item quantity="one">%1$d aplikacija</item>
-        <item quantity="two">%1$d aplikacije</item>
+        <item quantity="two">%1$d aplikaciji</item>
         <item quantity="few">%1$d aplikacije</item>
-        <item quantity="other">%1$d aplikacije</item>
+        <item quantity="other">%1$d aplikacij</item>
     </plurals>
     <plurals name="versions_option_count">
         <item quantity="one">%1$d možnost</item>
@@ -182,8 +182,8 @@
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%1$d aplikacija je v vrsti</item>
-        <item quantity="two">%1$d aplikacij je v vrsti</item>
-        <item quantity="few">%1$d aplikacij je v vrsti</item>
+        <item quantity="two">%1$d aplikaciji sta v vrsti</item>
+        <item quantity="few">%1$d aplikacije so v vrsti</item>
         <item quantity="other">%1$d aplikacij je v vrsti</item>
     </plurals>
     <plurals name="batch_selected_count">
@@ -194,8 +194,8 @@
     </plurals>
     <plurals name="handoff_phones">
         <item quantity="one">%1$d naprava</item>
-        <item quantity="two">%1$d naprav</item>
-        <item quantity="few">%1$d naprav</item>
+        <item quantity="two">%1$d napravi</item>
+        <item quantity="few">%1$d naprave</item>
         <item quantity="other">%1$d naprav</item>
     </plurals>
     <!-- Wrap the neon-highlighted status phrase in **...** -->
@@ -220,37 +220,37 @@
     <plurals name="handoff_lede_installing">
         <item quantity="one">Namestitev na %1$s. Naj bo naprava povezana</item>
         <item quantity="two">Namestitev na %1$s. Naj bodo naprave povezane</item>
-        <item quantity="few">Namestavitev na %1$s. Naj bodo naprave povezane</item>
-        <item quantity="other">Namestavitev na %1$s. Naj bodo naprave povezane</item>
+        <item quantity="few">Namestitev na %1$s. Naj bodo naprave povezane</item>
+        <item quantity="other">Namestitev na %1$s. Naj bodo naprave povezane</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
-        <item quantity="two">+%1$s commitov</item>
-        <item quantity="few">+%1$s commitov</item>
+        <item quantity="two">+%1$s commita</item>
+        <item quantity="few">+%1$s commiti</item>
         <item quantity="other">+%1$s commitov</item>
     </plurals>
     <plurals name="home_show_hidden_apps_count">
         <item quantity="one">Pokaži %1$d skrito aplikacijo</item>
-        <item quantity="two">Pokaži %1$d skritih aplikacij</item>
-        <item quantity="few">Pokaži %1$d skritih aplikacij</item>
+        <item quantity="two">Pokaži %1$d skriti aplikaciji</item>
+        <item quantity="few">Pokaži %1$d skrite aplikacije</item>
         <item quantity="other">Pokaži %1$d skritih aplikacij</item>
     </plurals>
     <plurals name="home_apps_hidden_toast">
         <item quantity="one">%1$d aplikacija je skrita</item>
-        <item quantity="two">%1$d aplikacij je skritih</item>
-        <item quantity="few">%1$d aplikacij je skritih</item>
+        <item quantity="two">%1$d aplikaciji sta skriti</item>
+        <item quantity="few">%1$d aplikacije so skrite</item>
         <item quantity="other">%1$d aplikacij skritih</item>
     </plurals>
     <plurals name="home_apps_unhidden_toast">
         <item quantity="one">%1$d aplikacija razkrita</item>
-        <item quantity="two">%1$d aplikacij razkritih</item>
-        <item quantity="few">%1$d aplikacij razkritih</item>
+        <item quantity="two">%1$d aplikaciji sta razkriti</item>
+        <item quantity="few">%1$d aplikacije razkrite</item>
         <item quantity="other">%1$d aplikacij razkritih</item>
     </plurals>
     <plurals name="home_dialog_unhide_all_message">
         <item quantity="one">%1$d skrita aplikacija se bo vrnila na seznam aplikacij</item>
-        <item quantity="two">Vseх %1$d skritih aplikacij se bo vrnilo na seznam aplikacij</item>
+        <item quantity="two">Vseh %1$d skritih aplikacij se bo vrnilo na seznam aplikacij</item>
         <item quantity="few">Vseh %1$d skritih aplikacij se bo vrnilo na seznam aplikacij</item>
         <item quantity="other">Vse %1$d skritih aplikacij se bodo vrnile na seznam aplikacij</item>
     </plurals>
@@ -261,9 +261,9 @@
         <item quantity="other">%1$d aplikacij popravljenih</item>
     </plurals>
     <plurals name="notification_batch_patch_failed_title">
-        <item quantity="one">Popravek %1$d aplikacije je spodbil</item>
-        <item quantity="two">Popravek %1$d aplikacij je spodbil</item>
-        <item quantity="few">Popravek %1$d aplikacij je spodbil</item>
+        <item quantity="one">Popravljanje %1$d aplikacije ni uspelo</item>
+        <item quantity="two">Popravljanje %1$d aplikacij ni uspelo</item>
+        <item quantity="few">Popravljanje %1$d aplikacij ni uspelo</item>
         <item quantity="other">Popravek %1$d aplikacij ni uspel</item>
     </plurals>
     <plurals name="notification_batch_installed_title">
@@ -274,9 +274,9 @@
     </plurals>
     <plurals name="notification_batch_install_failed_title">
         <item quantity="one">Namestitev %1$d aplikacije ni uspela</item>
-        <item quantity="two">Namestavitev %1$d aplikacij ni uspela</item>
-        <item quantity="few">Namestavitev %1$d aplikacij ni uspela</item>
-        <item quantity="other">Namestavitev %1$d aplikacij ni uspela</item>
+        <item quantity="two">Namestitev %1$d aplikacij ni uspela</item>
+        <item quantity="few">Namestitev %1$d aplikacij ni uspela</item>
+        <item quantity="other">Namestitev %1$d aplikacij ni uspela</item>
     </plurals>
     <plurals name="notification_batch_install_partial_title">
         <item quantity="one">Namestavljena je %1$d od %2$d aplikacij</item>

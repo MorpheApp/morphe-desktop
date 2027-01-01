@@ -9,8 +9,8 @@
         <item quantity="other">%1$d korjattua sovellusta asennettu</item>
     </plurals>
     <plurals name="home_blocked_source_subtitle">
-        <item quantity="one">%1$d estetty päivityslähde poistettiin käytöstä. Tarkista ja poista se Lähdät-osiosta</item>
-        <item quantity="other">%1$d estettyä päivityslähdettä poistettiin käytöstä. Tarkista ja poista ne Lähdät-osiosta</item>
+        <item quantity="one">%1$d estetty päivityslähde poistettiin käytöstä. Tarkista ja poista se Lähteet-osiosta</item>
+        <item quantity="other">%1$d estettyä päivityslähdettä poistettiin käytöstä. Tarkista ja poista ne Lähteet-osiosta</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Tallennettu %1$d rivi kohteeseen %2$s</item>
@@ -65,16 +65,16 @@
         <item quantity="other">%1$d muutosta</item>
     </plurals>
     <plurals name="home_seconds_ago">
-        <item quantity="one">%1$d sek ago</item>
-        <item quantity="other">%1$d sek ago</item>
+        <item quantity="one">%1$d sek sitten</item>
+        <item quantity="other">%1$d sek sitten</item>
     </plurals>
     <plurals name="home_minutes_ago">
         <item quantity="one">%1$d min sitten</item>
         <item quantity="other">%1$d min sitten</item>
     </plurals>
     <plurals name="home_hours_ago">
-        <item quantity="one">%1$d t ago</item>
-        <item quantity="other">%1$d t ago</item>
+        <item quantity="one">%1$d t sitten</item>
+        <item quantity="other">%1$d t sitten</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d päivä sitten</item>

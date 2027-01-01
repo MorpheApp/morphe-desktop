@@ -253,6 +253,7 @@
     <string name="home_inspector_all_stable_versions">Toate versiunile stabile suportate</string>
     <string name="home_inspector_all_experimental_versions">Toate versiunile experimentale suportate</string>
     <string name="home_inspector_mini_drop_hint">Ați descărcat APK-ul? Lăsați-l aici sau faceți clic pentru a naviga</string>
+    <string name="home_inspector_updates_title">Actualizări disponibile (%1$d)</string>
     <string name="home_inspector_idle_hint">Selectați orice aplicație pentru a inspecta versiunile, sursele &amp; linkurile de descărcare</string>
     <!-- Home Screen - Time-of-day greetings -->
     <string name="home_greeting_1">Ce aplicație dorești să patch-uiești?</string>
@@ -274,13 +275,25 @@
     <string name="home_greeting_evening_2">Te relaxezi? Patch-uiește o aplicație mai întâi</string>
     <string name="home_greeting_evening_3">Pontezi ieșirea? Patch-uiește ceva mai întâi</string>
     <string name="home_greeting_late_night_1">Încă trezit? Și aplicațiile care trebuie patch-uite sunt</string>
-    <string name="home_greeting_late_night_2">Sesiune de patch în oraș? Respect</string>
+    <string name="home_greeting_late_night_2">Sesiune de patch târziu în noapte? Respect</string>
     <string name="home_greeting_late_night_3">Modul bufniță: activat</string>
     <string name="home_greeting_super_late_1">Orele de vârf pentru patch-uri… teoretic</string>
     <string name="home_greeting_super_late_2">Nu poți dormi? Patch-uiește ceva</string>
     <string name="home_greeting_super_late_3">Până în acest punct, doar rămâi treaz și patch-uiește</string>
     <string name="home_greeting_super_late_4">Tu și serverele, amândoi trezi</string>
     <string name="home_greeting_super_late_5">Nocturn și productiv</string>
+    <string name="home_greeting_halloween_1">Păcăleală sau patch?</string>
+    <string name="home_greeting_halloween_2">Nicio fantomă în aceste APK-uri, am verificat</string>
+    <string name="home_greeting_halloween_3">Sezon înfricoșător, patch-uri noi</string>
+    <string name="home_greeting_halloween_4">Ceva necurat se apropie cu patch-uri</string>
+    <string name="home_greeting_winter_1">Sărbători fericite, patch-uri noi</string>
+    <string name="home_greeting_winter_2">Lasă să ningă, lasă să patcheze</string>
+    <string name="home_greeting_winter_3">An nou, patch-uri noi</string>
+    <string name="home_greeting_winter_4">Patchând prin zăpadă</string>
+    <string name="home_greeting_new_year_1">La mulți ani!</string>
+    <string name="home_greeting_new_year_2">Numărătoarea inversă până la patch-uri noi</string>
+    <string name="home_greeting_new_year_3">An nou, aceleași aplicații fără reclame</string>
+    <string name="home_greeting_new_year_4">Afară cu versiunile vechi, înăuntru cu cele noi</string>
     <string name="home_action_reinstall_to_device">Reinstalează (ADB)</string>
     <string name="home_drag_overlay_title">Puneți APK(uri) oriunde pentru a le patch-ui</string>
     <string name="home_drag_overlay_subtitle">Trage 1 fișier pentru a-l pregăti &amp; inspecta · Trage 2+ fișiere pentru a deschide Batch Patcher</string>
@@ -366,11 +379,12 @@
     <string name="patch_selection_cmd_preview">Previzualizare comandă</string>
     <string name="patch_selection_root_mode_description">Modul de montare Root</string>
     <string name="patch_selection_lock_unavailable">Indisponibil pentru montare root</string>
+    <string name="patch_selection_lock_required">Obligatoriu</string>
     <string name="patch_selection_continue_on_error_tooltip">Continuă patch-area chiar dacă un patch eșuează</string>
     <string name="patch_selection_continue_on_error_description">Continuă la eroare</string>
     <string name="patch_selection_no_patches_found">Niciun patch găsit</string>
     <string name="patch_selection_no_source_patches_for_app">Nicio sursă activată nu are patch-uri pentru această aplicație</string>
-    <string name="patch_selection_no_search_matches">Niciun patch nu se potrivește căutării tale</string>
+    <string name="patch_selection_search_no_matches">Niciun patch nu corespunde căutării "%1$s"</string>
     <string name="patch_selection_action_patch">Patch (%1$d)</string>
     <string name="patch_selection_filter_selected">Selectat</string>
     <string name="patch_selection_configure_options_description">Configurează opțiunile</string>
@@ -401,7 +415,7 @@
     <string name="patch_selection_arch_keep">păstrează</string>
     <string name="patch_selection_arch_strip">strip</string>
     <string name="patch_selection_arch_not_in_apk">nu este în APK</string>
-    <string name="patch_selection_no_matches_in_bundle">Nicio potrivire în acest pachet</string>
+    <string name="patch_selection_bundle_search_no_matches">Niciun patch din acest bundle nu corespunde căutării "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Fișierul de patch lipsește și nu a putut fi descărcat: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Eroare la listarea patch-urilor: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Previzualizează comanda CLI echivalentă</string>
@@ -696,15 +710,32 @@
     <string name="sources_page_summary">%1$d din %2$d activate, %3$d patch-uri în %4$d aplicații</string>
     <string name="sources_page_priority_hint">Trageți sursele pentru a seta prioritatea. Numerele mai mici au prioritate atunci când două surse includ același patch</string>
     <string name="sources_page_reloading">Se reîncarcă sursele…</string>
+    <string name="sources_page_reorder_disabled_hint">Treci la sortare Manuală și șterge filtrele pentru a trage sursele în ordinea priorității</string>
+    <string name="sources_sort_manual">Manual</string>
+    <string name="sources_sort_enabled_first">Activatele primele</string>
+    <string name="sources_sort_last_updated">Actualizat recent</string>
+    <string name="sources_sort_name_asc">Nume (A - Z)</string>
+    <string name="sources_sort_name_desc">Nume (Z - A)</string>
+    <string name="sources_filter_all">Toate</string>
+    <string name="sources_filter_enabled">Activat</string>
+    <string name="sources_filter_disabled">Dezactivat</string>
+    <string name="sources_filter_needs_attention">Necesită atenție</string>
+    <string name="sources_search_hint">Caută surse sau aplicații</string>
+    <string name="sources_search_no_matches">Nicio sursă nu corespunde căutării "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Nu există surse activate</string>
+    <string name="sources_filter_empty_disabled">Nu există surse dezactivate</string>
+    <string name="sources_filter_empty_issues">Nicio sursă nu necesită atenție</string>
+    <string name="sources_clear_filters">Afișează toate sursele</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Importă din Manager</string>
-    <string name="sources_import_step_export">În Morphe Manager, deschide Setări $\rightarrow$ Backup $\rightarrow$ Setări Morphe și apasă pe Export</string>
+    <string name="sources_import_step_export">În Morphe Manager, deschideți Setări → Backup → Setări Morphe și apăsați pe Export</string>
     <string name="sources_import_step_save">Menține Surse selectat și salvează fișierul</string>
     <string name="sources_import_step_choose">Mută fișierul pe acest computer și selectează-l mai jos</string>
     <string name="sources_import_local_note">Fișierele .mpp locale nu sunt importate. Adaugă-le din nou folosind Adaugă sursă</string>
     <string name="sources_import_choose_file">Alege fișierul</string>
     <string name="sources_import_error_invalid">Acesta nu este un fișier de setări exportat din Morphe Manager</string>
     <string name="sources_import_error_empty">Acest fișier nu are surse de importat. Selectați Surse atunci când îl exportați din Manager</string>
+    <string name="sources_import_added_and_skipped">%1$d adăugate, %2$d omise</string>
     <string name="sources_export">Export pentru Manager</string>
     <string name="sources_export_local_note">Fișierele .mpp locale nu sunt incluse</string>
     <string name="sources_export_success">Sursele au fost exportate. În Manager, importați fișierul folosind "Merge with existing"</string>
@@ -747,6 +778,7 @@
     <string name="source_card_priority">Prioritate %1$d</string>
     <string name="source_card_enable_description">Activează %1$s</string>
     <string name="versions_search_hint">Caută versiuni</string>
+    <string name="versions_rail_search_no_matches">Nicio versiune nu corespunde căutării "%1$s"</string>
     <string name="versions_in_use">În utilizare</string>
     <string name="versions_downloaded">Descărcat</string>
     <string name="versions_following_stable">Urmărește versiunea stabilă</string>
@@ -769,6 +801,7 @@
     <string name="versions_universal_scope">Orice aplicație</string>
     <string name="versions_new_app">Aplicație nouă</string>
     <string name="versions_search_apps_and_patches">Caută aplicații și patch-uri</string>
+    <string name="versions_search_no_matches">Nicio aplicație sau patch nu corespunde căutării "%1$s"</string>
     <string name="versions_patch_removed">Eliminat</string>
     <string name="versions_patch_off">Dezactivat implicit</string>
     <string name="versions_patch_off_tip">Dezactivat implicit, cu excepția cazului în care este activat manual</string>
@@ -872,7 +905,7 @@
     <string name="update_banner_downloading">Se descarcă actualizarea · v%1$s</string>
     <string name="update_banner_verifying">Se verifică actualizarea · v%1$s</string>
     <string name="update_banner_verifying_subtitle">Se verifică pachetul descărcat…</string>
-    <string name="update_banner_ready">Actualizare disponibilă · v%1$s</string>
+    <string name="update_banner_ready">Actualizare gata · v%1$s</string>
     <string name="update_banner_ready_subtitle">Reporniți Morphe Desktop pentru a finaliza actualizarea</string>
     <string name="update_banner_ready_patching_subtitle">Finalizați aplicarea patch-ului înainte de repornire</string>
     <string name="update_banner_applying">Se instalează actualizarea · v%1$s</string>
@@ -890,8 +923,8 @@
     <string name="home_multi_source_hint_title">Mai multe surse de patch-uri activate</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Licențe Open Source</string>
-    <string name="licenses_dialog_empty_failed">// eroare la încărcarea licențelor</string>
-    <string name="licenses_dialog_empty_no_matches">// nicio potrivire</string>
+    <string name="licenses_dialog_empty_failed">Nu s-au putut încărca licențele</string>
+    <string name="licenses_search_no_matches">Nicio bibliotecă nu corespunde căutării "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d potrivite</string>
     <string name="licenses_search_placeholder">Căutați biblioteci, id SPDX, uniqueId…</string>
     <string name="licenses_row_authors_label">Autori</string>
@@ -900,7 +933,7 @@
     <string name="licenses_notice_button">Notă</string>
     <string name="licenses_notice_title">Notificare Morphe</string>
     <string name="licenses_notice_subtitle">Declarație de atribuire și garanție obligatorie (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// textul complet al licenței nu este inclus</string>
+    <string name="licenses_text_not_bundled">Textul complet al licenței nu este inclus</string>
     <string name="licenses_text_open_canonical">Deschideți textul canonic al licenței:</string>
     <string name="licenses_text_open_license_button">Deschide licența</string>
     <!-- Settings -->
@@ -941,7 +974,7 @@
     <string name="settings_language_display_title">Limba de afișare</string>
     <string name="settings_language_display_desc">Tradus de comunitate pe Crowdin</string>
     <string name="settings_reset_appearance">Resetează aspectul</string>
-    <string name="settings_search_no_results_for">Nimic nu corespunde căutării „%1$s”</string>
+    <string name="settings_search_no_results_for">Nicio setare nu corespunde căutării "%1$s"</string>
     <string name="settings_lock_title">Se patch-uiește %1$s</string>
     <string name="settings_lock_title_unknown">Patch-are</string>
     <string name="settings_lock_description">Setările care afectează rezultatul patch-uirii sunt blocate în timp ce patch-uirea este în curs. Setările de aspect rămân disponibile</string>
@@ -1004,7 +1037,7 @@
     <string name="settings_foreign_key_replace">Înlocuiește</string>
     <string name="settings_foreign_key_desc_ask">Întreabă înainte de a înlocui o aplicație semnată cu o cheie diferită. Dezinstalarea șterge toate datele aplicației</string>
     <string name="settings_foreign_key_desc_replace">Dezinstalează aplicația existentă și instalează APK-ul patch-uit. Această acțiune șterge permanent toate datele aplicației</string>
-    <string name="settings_foreign_key_signing_link">Sau semnează cu același keystore: Semnare $\rightarrow$</string>
+    <string name="settings_foreign_key_signing_link">Sau semnați cu același keystore: Semnare →</string>
     <string name="settings_notifications_subtitle">Se afișează doar atunci când Morphe este în fundal</string>
     <string name="settings_notifications_title">Notificări de sistem</string>
     <string name="settings_notifications_desc">Afișează o notificare atunci când patch-area sau instalarea se finalizează în fundal</string>
@@ -1030,7 +1063,7 @@
     <string name="settings_cache_desc_logs">Fișiere de log ale aplicației și dump-uri logcat ale dispozitivului</string>
     <string name="settings_cache_desc_app_icons">Pictograme din APK-uri, dispozitive și Play Store</string>
     <string name="settings_cache_desc_avatars">Avatare de contributori și susținători stocate în cache</string>
-    <string name="settings_cache_desc_translations">Traduceri cache ale jurnalerelor de modificări și descrierilor patch-urilor</string>
+    <string name="settings_cache_desc_translations">Traduceri cache ale jurnalelor de modificări și descrierilor patch-urilor</string>
     <string name="settings_cache_desc_downloaded_apks">APK-uri originale descărcate de aplicațiile helper</string>
     <string name="settings_preview_title">Previzualizare în timp real</string>
     <string name="settings_preview_subtitle">Modificările se aplică instantaneu</string>
@@ -1080,7 +1113,7 @@
     <string name="settings_section_language">Limbă</string>
     <string name="settings_language_dialog_title">Limbă aplicație</string>
     <string name="settings_language_translate_title">Ajută la traducerea Morphe</string>
-    <string name="settings_language_search_no_results">Nu s-au găsit rezultate</string>
+    <string name="settings_language_search_no_matches">Nicio limbă nu corespunde căutării "%1$s"</string>
     <string name="settings_appearance_translation_language">Traduceți conținutul în</string>
     <string name="settings_appearance_translation_language_automatic_description">Limba aplicației, sau limba sistemului în timp ce aplicația este în limba engleză</string>
     <string name="settings_section_theme">Temă</string>
@@ -1089,7 +1122,7 @@
     <string name="settings_theme_dark">Întunecată</string>
     <string name="settings_theme_amoled">Negru pur</string>
     <string name="settings_appearance_color_style">Stil culoare</string>
-    <string name="settings_appearance_color_style_description">Paletă Morphe colorată sau monocrom grayscale</string>
+    <string name="settings_appearance_color_style_description">Paletă Morphe colorată sau monocrom în tonuri de gri</string>
     <string name="settings_appearance_style_morphe">Morphe</string>
     <string name="settings_appearance_monochrome">Monocrom</string>
     <string name="settings_toggle_sharp_corners_label">Colțuri ascuțite</string>
@@ -1122,8 +1155,10 @@
     <string name="settings_background_particles">Particule</string>
     <string name="settings_background_lava">Lampă lava</string>
     <string name="settings_background_matrix">Matrix</string>
+    <string name="settings_background_halloween">Halloween</string>
+    <string name="settings_background_fireworks">Artificii</string>
     <string name="settings_background_random">Aleatoriu</string>
-    <string name="settings_background_random_active">Se redă currently %1$s</string>
+    <string name="settings_background_random_active">Se redă acum %1$s</string>
     <string name="settings_background_random_interval_title">Schimbă fundalul</string>
     <string name="settings_background_random_interval_launch">La lansare</string>
     <string name="settings_background_random_interval_daily">Zilnic</string>
@@ -1133,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">Se schimbă la fiecare trei zile, conform calendarului local</string>
     <string name="settings_toggle_parallax_label">Efect de paralaxă</string>
     <string name="settings_toggle_parallax_desc">Fundalul se deplasează odată cu mouse-ul</string>
+    <string name="settings_appearance_seasonal_themes">Teme sezoniere</string>
+    <string name="settings_appearance_seasonal_themes_description">Fundaluri și salutări festive în timpul sărbătorilor</string>
+    <string name="settings_appearance_seasonal_background_notice">Fundalul %1$s este activ până pe %2$s cât timp temele sezoniere sunt pornite</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Mod expert</string>
     <string name="settings_toggle_expert_mode_desc">Control total asupra selecției și configurației patch-urilor</string>
@@ -1289,22 +1327,22 @@
     <string name="settings_download_helpers_rescan">Rescanare</string>
     <string name="settings_download_helpers_add">Adaugă helper…</string>
     <string name="settings_download_helpers_add_title">Selectează aplicația helper</string>
-    <string name="settings_download_helpers_add_no_answer">Fișierul selectat nu a răspuns ca ajutorar de descărcăre</string>
-    <string name="settings_download_helpers_add_invalid">Fișierul selectat a returnat metadate de ajutorar invalide</string>
-    <string name="settings_download_helpers_add_not_saved">Nu s-a putut salva ajutorarul în folderul de ajutorari</string>
+    <string name="settings_download_helpers_add_no_answer">Fișierul selectat nu a răspuns ca helper de descărcare</string>
+    <string name="settings_download_helpers_add_invalid">Fișierul selectat a returnat metadate de helper invalide</string>
+    <string name="settings_download_helpers_add_not_saved">Nu s-a putut salva helper-ul în folderul helperilor</string>
     <string name="settings_download_helpers_empty_title">Nu există aplicații helper încă</string>
-    <string name="settings_download_helpers_empty_desc">Execută o aplicașie ajutorar o singură dată pentru a o înregistra aici sau adaug-o manual. Morphe te va șiăntăbă dacă să a creadă înainte de a o folosi</string>
+    <string name="settings_download_helpers_empty_desc">Rulați o aplicație helper o singură dată pentru a o înregistra aici sau adăugați-o manual. Morphe vă va întreba dacă să o considerați de încredere înainte de a o folosi</string>
     <string name="settings_download_helpers_untrust">Elimină încrederea</string>
     <string name="settings_download_helpers_tag_trusted">De încredere</string>
     <string name="settings_download_helpers_tag_not_trusted">Nu este de încredere</string>
     <string name="settings_download_helpers_tag_missing">Lipsind</string>
     <string name="settings_download_helpers_tag_updated">Actualizat de la %1$s</string>
-    <string name="settings_download_helpers_untrusted_desc">Nu este utilizat pănă când este creat</string>
-    <string name="settings_download_helpers_missing_desc">Fișierul ajutorar nu a fost găsit. Execută-l din nou din noua sa locașie sau uită-l</string>
+    <string name="settings_download_helpers_untrusted_desc">Nu este utilizat până când este de încredere</string>
+    <string name="settings_download_helpers_missing_desc">Fișierul helper nu a fost găsit. Rulați-l din nou din noua locație sau uitați-l</string>
     <string name="settings_download_helpers_open_right_away">Deschide helperul imediat</string>
-    <string name="settings_download_helpers_open_right_away_desc">Omite meniul de descărcăre și deschide direct ajutorarul de încredere atunci cănd doar unul este creat</string>
+    <string name="settings_download_helpers_open_right_away_desc">Omite meniul de descărcare și deschide direct helper-ul de încredere atunci când doar unul este de încredere</string>
     <string name="settings_download_helpers_batch">Descarcă APK-uri automat în lot</string>
-    <string name="settings_download_helpers_batch_desc">Descarcă APK-urile lipsă pentru aplicașiile din coadă folosind primul ajutorar de încredere</string>
+    <string name="settings_download_helpers_batch_desc">Descarcă APK-urile lipsă pentru aplicațiile din coadă folosind primul helper de încredere</string>
     <string name="settings_download_helpers_docs">Construiești un helper?</string>
     <string name="settings_download_helpers_docs_desc">Documentație pentru construirea unui JAR sau a unui helper executabil compatibil cu Morphe</string>
     <!-- App Info Dialog -->
@@ -1415,7 +1453,7 @@
     <string name="handoff_phone_description">%1$s, dispozitiv</string>
     <string name="handoff_check_checking">Se verifică dispozitivul…</string>
     <string name="handoff_check_fresh">%1$s nu este instalat · instalare nouă</string>
-    <string name="handoff_check_update">%1$s instalat (Morphe) · actualizări disponibile și păstrează datele aplicației</string>
+    <string name="handoff_check_update">%1$s instalat (Morphe) · se actualizează direct și păstrează datele aplicației</string>
     <string name="handoff_check_installed">%1$s instalat · va fi înlocuit</string>
     <string name="handoff_check_next_to_stock">%1$s stock instalat · se instalează alături de aplicația stock</string>
     <string name="handoff_check_other_key">%1$s este semnat cu o cheie diferită · instalarea standard va eșua</string>

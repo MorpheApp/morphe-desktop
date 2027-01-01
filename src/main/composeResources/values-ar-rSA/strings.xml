@@ -73,7 +73,7 @@
     <string name="app_info_extensions_label">.apk  ·  .apkm  ·  .xapk  ·  .apks</string>
     <string name="form_factor_phone">الهاتف</string>
     <string name="form_factor_tv">TV</string>
-    <string name="form_factor_automotive">Automotive</string>
+    <string name="form_factor_automotive">السيارات</string>
     <string name="patches_search_hint">البحث عن التعديلات...</string>
     <string name="status_patching_completed">اكتمل التعديل</string>
     <string name="status_patching_failed">فشل التعديل</string>
@@ -292,6 +292,8 @@
     <string name="home_greeting_winter_4">نعدّل طريقنا عبر الثلج</string>
     <string name="home_greeting_new_year_1">سنة جديدة سعيدة!</string>
     <string name="home_greeting_new_year_2">العد التنازلي لتعديلات جديدة</string>
+    <string name="home_greeting_new_year_3">سنة جديدة، نفس التطبيقات الخالية من الإعلانات</string>
+    <string name="home_greeting_new_year_4">وداعًا للإصدارات القديمة، ومرحبًا بالإصدارات الجديدة</string>
     <string name="home_action_reinstall_to_device">إعادة التثبيت (ADB)</string>
     <string name="home_drag_overlay_title">قم بإسقاط ملف (ملفات) APK في أي مكان لإجراء التعديل</string>
     <string name="home_drag_overlay_subtitle">قم بإسقاط ملف واحد للتجهيز &amp; الفحص · قم بإسقاط ملفين أو أكثر لفتح Batch Patcher</string>
@@ -382,7 +384,7 @@
     <string name="patch_selection_continue_on_error_description">المتابعة عند الخطأ</string>
     <string name="patch_selection_no_patches_found">لم يتم العثور على تعديلات</string>
     <string name="patch_selection_no_source_patches_for_app">لا تحتوي أي من مصادرك المفعلة على تعديلات لهذا التطبيق</string>
-    <string name="patch_selection_no_search_matches">لا توجد تعديلات تطابق بحثك</string>
+    <string name="patch_selection_search_no_matches">لا توجد تصحيحات تطابق "%1$s"</string>
     <string name="patch_selection_action_patch">تعديل (%1$d)</string>
     <string name="patch_selection_filter_selected">محدد</string>
     <string name="patch_selection_configure_options_description">تكوين الخيارات</string>
@@ -413,7 +415,7 @@
     <string name="patch_selection_arch_keep">احتفاظ</string>
     <string name="patch_selection_arch_strip">إزالة</string>
     <string name="patch_selection_arch_not_in_apk">غير موجود في apk</string>
-    <string name="patch_selection_no_matches_in_bundle">لا توجد تطابقات في هذه الحزمة</string>
+    <string name="patch_selection_bundle_search_no_matches">لا توجد تصحيحات في هذه الحزمة تطابق "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">ملف التعديلات مفقود ولا يمكن تنزيله: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">فشل سرد التعديلات: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">معاينة أمر CLI المكافئ</string>
@@ -595,7 +597,7 @@
     <string name="batch_patch_dialog_leave_title">هل تريد الاحتفاظ بقائمة انتظار الدفعة لوقت لاحق؟</string>
     <string name="batch_patch_dialog_leave_message">يمكنك الاحتفاظ بقائمة الانتظار هذه حتى تتمكن من إضافة المزيد من التطبيقات وبدئها لاحقًا، أو مسحها الآن</string>
     <string name="batch_patch_dialog_leave_keep">الاحتفاظ بقائمة الانتظار</string>
-    <string name="batch_patch_dialog_leave_clear">مسح قائمة المحتوى التالي</string>
+    <string name="batch_patch_dialog_leave_clear">مسح قائمة الانتظار</string>
     <string name="batch_patch_dialog_clear_title">مسح قائمة انتظار الدفعة؟</string>
     <string name="batch_patch_dialog_clear_message">إزالة جميع التطبيقات من قائمة انتظار الدفعة الحالية؟</string>
     <string name="batch_patch_dialog_source_title">اختر مصدر التعديل · %1$s</string>
@@ -605,7 +607,7 @@
     <string name="batch_home_banner_finished_title">اكتمل التعديل على دفعات</string>
     <string name="batch_home_banner_stopped_title">توقف التعديل على دفعات</string>
     <string name="batch_home_banner_queued_title">تم حفظ قائمة الانتظار</string>
-    <string name="batch_home_banner_open_queue">فتح قائمة المحتوى التالي</string>
+    <string name="batch_home_banner_open_queue">فتح قائمة الانتظار</string>
     <string name="batch_home_updates_patch_all">تعديل الكل</string>
     <string name="batch_home_multiselect_toggle">تحديد</string>
     <string name="batch_home_multiselect_select_all">تحديد الكل</string>
@@ -708,6 +710,22 @@
     <string name="sources_page_summary">تم تفعيل %1$d من %2$d، %3$d تعديل عبر %4$d تطبيق</string>
     <string name="sources_page_priority_hint">اسحب المصادر لتعيين الأولوية. تأخذ الأرقام الأقل الأولوية عندما يتضمن مصدران نفس التعديل</string>
     <string name="sources_page_reloading">جارٍ إعادة تحميل المصادر…</string>
+    <string name="sources_page_reorder_disabled_hint">حول إلى الفرز اليدوي وقم بإلغاء تصفية الفلاتر لسحب المصادر إلى ترتيب الأولويات</string>
+    <string name="sources_sort_manual">يدوي</string>
+    <string name="sources_sort_enabled_first">المفعّلة أولًا</string>
+    <string name="sources_sort_last_updated">آخر تحديث</string>
+    <string name="sources_sort_name_asc">الاسم (A إلى Z)</string>
+    <string name="sources_sort_name_desc">الاسم (Z إلى A)</string>
+    <string name="sources_filter_all">الكل</string>
+    <string name="sources_filter_enabled">تفعيل </string>
+    <string name="sources_filter_disabled">معطّل</string>
+    <string name="sources_filter_needs_attention">يتطلّب إجراءًا</string>
+    <string name="sources_search_hint">البحث عن المصادر أو التطبيقات</string>
+    <string name="sources_search_no_matches">لا توجد مصادر تطابق "%1$s"</string>
+    <string name="sources_filter_empty_enabled">لا توجد مصادر مُمكّنة</string>
+    <string name="sources_filter_empty_disabled">لا توجد مصادر مُعطّلة</string>
+    <string name="sources_filter_empty_issues">لا توجد مصادر تحتاج إلى اهتمام</string>
+    <string name="sources_clear_filters">عرض كل المصادر</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">استيراد من Manager</string>
     <string name="sources_import_step_export">في Morphe Manager، افتح الإعدادات ← النسخ الاحتياطي ← إعدادات Morphe ثم اضغط على تصدير</string>
@@ -717,6 +735,7 @@
     <string name="sources_import_choose_file">اختر الملف</string>
     <string name="sources_import_error_invalid">هذا ليس ملف إعدادات تم تصديره من Morphe Manager</string>
     <string name="sources_import_error_empty">لا يحتوي هذا الملف على مصادر لاستيرادها. حدد المصادر عند تصديره من Manager</string>
+    <string name="sources_import_added_and_skipped">تمت إضافة %1$d، وتم تخطي %2$d</string>
     <string name="sources_export">تصدير من أجل المدير</string>
     <string name="sources_export_local_note">ملفات .mpp المحلية غير مدرجة</string>
     <string name="sources_export_success">تم تصدير المصادر. في المدير، قم باستيراد الملف باستخدام "دمج مع الموجود"</string>
@@ -759,6 +778,7 @@
     <string name="source_card_priority">الأولوية %1$d</string>
     <string name="source_card_enable_description">تفعيل %1$s</string>
     <string name="versions_search_hint">البحث في الإصدارات</string>
+    <string name="versions_rail_search_no_matches">لا توجد إصدارات تطابق "%1$s"</string>
     <string name="versions_in_use">قيد الاستخدام</string>
     <string name="versions_downloaded">تم التنزيل</string>
     <string name="versions_following_stable">متابعة الإصدارات المستقرة</string>
@@ -781,6 +801,7 @@
     <string name="versions_universal_scope">أي تطبيق</string>
     <string name="versions_new_app">تطبيق جديد</string>
     <string name="versions_search_apps_and_patches">البحث في التطبيقات والتعديلات</string>
+    <string name="versions_search_no_matches">لا توجد تطبيقات أو تصحيحات تطابق "%1$s"</string>
     <string name="versions_patch_removed">تم إزالته</string>
     <string name="versions_patch_off">متوقف افتراضيًا</string>
     <string name="versions_patch_off_tip">معطل افتراضيًا ما لم يتم تفعيله يدويًا</string>
@@ -902,8 +923,8 @@
     <string name="home_multi_source_hint_title">تم تفعيل مصادر تعديل متعددة</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">تراخيص المصدر المفتوح</string>
-    <string name="licenses_dialog_empty_failed">// تعذّر تحميل التراخيص</string>
-    <string name="licenses_dialog_empty_no_matches">// لا توجد نتائج</string>
+    <string name="licenses_dialog_empty_failed">فشل تحميل التراخيص</string>
+    <string name="licenses_search_no_matches">لا توجد مكتبات تطابق "%1$s"</string>
     <string name="licenses_dialog_footer_matched">تمت مطابقة %1$d من %2$d</string>
     <string name="licenses_search_placeholder">ابحث في المكتبات ومعرف SPDX والمعرف الفريد…</string>
     <string name="licenses_row_authors_label">المؤلفون</string>
@@ -912,7 +933,7 @@
     <string name="licenses_notice_button">إشعار</string>
     <string name="licenses_notice_title">إشعار Morphe</string>
     <string name="licenses_notice_subtitle">بيان الإسناد &amp; الضمان المطلوب (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// نص الترخيص الكامل غير مرفق</string>
+    <string name="licenses_text_not_bundled">نص الترخيص الكامل غير مرفق</string>
     <string name="licenses_text_open_canonical">افتح نص الترخيص الرسمي:</string>
     <string name="licenses_text_open_license_button">فتح الترخيص</string>
     <!-- Settings -->
@@ -953,7 +974,7 @@
     <string name="settings_language_display_title">لغة العرض</string>
     <string name="settings_language_display_desc">تمت الترجمة بواسطة المجتمع على Crowdin</string>
     <string name="settings_reset_appearance">إعادة تعيين المظهر</string>
-    <string name="settings_search_no_results_for">لا يوجد شيء يطابق "%1$s"</string>
+    <string name="settings_search_no_results_for">لا توجد إعدادات تطابق "%1$s"</string>
     <string name="settings_lock_title">تعديل %1$s</string>
     <string name="settings_lock_title_unknown">جارٍ التعديل</string>
     <string name="settings_lock_description">الإعدادات التي تؤثر على مخرجات التعديل تكون مقفلة أثناء عملية التعديل. تظل إعدادات المظهر متاحة</string>
@@ -1042,7 +1063,7 @@
     <string name="settings_cache_desc_logs">ملفات سجل التطبيق وعينات logcat للجهاز</string>
     <string name="settings_cache_desc_app_icons">الأيقونات من ملفات APK والأجهزة ومتجر Play</string>
     <string name="settings_cache_desc_avatars">الصور الرمزية المخزنة مؤقتًا للمساهمين والداعمين</string>
-    <string name="settings_cache_desc_translations">الترجمات المخزنة مؤقتاً لسجلات التغييرات وأوصاف التصحيحات</string>
+    <string name="settings_cache_desc_translations">الترجمات المخزنة مؤقتاً لسجلات التغييرات وأوصاف التعديلات</string>
     <string name="settings_cache_desc_downloaded_apks">ملفات APK الأصلية التي تم تنزيلها بواسطة التطبيقات المساعدة</string>
     <string name="settings_preview_title">معاينة مباشرة</string>
     <string name="settings_preview_subtitle">تُطبق التغييرات فورًا</string>
@@ -1092,7 +1113,7 @@
     <string name="settings_section_language">اللغة</string>
     <string name="settings_language_dialog_title">لغة التطبيق</string>
     <string name="settings_language_translate_title">ساعد في ترجمة Morphe</string>
-    <string name="settings_language_search_no_results">لم يتم العثور على نتائج</string>
+    <string name="settings_language_search_no_matches">لا توجد لغات تطابق "%1$s"</string>
     <string name="settings_appearance_translation_language">ترجمة المحتوى إلى</string>
     <string name="settings_appearance_translation_language_automatic_description">لغة التطبيق، أو لغة النظام عندما يكون التطبيق باللغة الإنجليزية</string>
     <string name="settings_section_theme">المظهر</string>
@@ -1135,6 +1156,7 @@
     <string name="settings_background_lava">مصباح الحمم</string>
     <string name="settings_background_matrix">Matrix</string>
     <string name="settings_background_halloween">الهالوين</string>
+    <string name="settings_background_fireworks">ألعاب نارية</string>
     <string name="settings_background_random">عشوائي</string>
     <string name="settings_background_random_active">يتم تشغيل %1$s حاليًا</string>
     <string name="settings_background_random_interval_title">تغيير الخلفية</string>
@@ -1146,6 +1168,8 @@
     <string name="settings_background_random_interval_desc_3days">تتغير كل ثلاثة أيام حسب التقويم المحلي</string>
     <string name="settings_toggle_parallax_label">تأثير المنظر البانورامي</string>
     <string name="settings_toggle_parallax_desc">تتحرك الخلفية مع الماوس</string>
+    <string name="settings_appearance_seasonal_themes">السمات الموسمية</string>
+    <string name="settings_appearance_seasonal_themes_description">خلفيات وتهاني احتفالية أثناء الأعياد</string>
     <string name="settings_appearance_seasonal_background_notice">خلفية %1$s تكون مفعّلة حتى %2$s طالما كانت السمات الموسمية مفعّلة</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">وضع الخبير</string>
@@ -1212,7 +1236,7 @@
     <string name="settings_cache_confirm_downloaded_apks_title">هل تريد حذف ملفات APK التي تم تنزيلها؟</string>
     <string name="settings_cache_confirm_downloaded_apks_message">سيؤدي هذا إلى حذف ملفات APK الأصلية التي تم تنزيلها بواسطة التطبيقات المساعدة. لن تتأثر الملفات الأصلية المحفوظة والتطبيقات المعدلة</string>
     <string name="settings_cache_confirm_translations_title">مسح الترجمات؟</string>
-    <string name="settings_cache_confirm_translations_message">سيؤدي هذا إلى حذف ترجمات سجل التغييرات ووصف التحديثات المخزنة مؤقتاً. سيتم جلبها مرة أخرى عند الحاجة إليها</string>
+    <string name="settings_cache_confirm_translations_message">سيؤدي هذا إلى حذف ترجمات سجل التغييرات ووصف التعديلات المخزنة مؤقتاً. سيتم جلبها مرة أخرى عند الحاجة إليها</string>
     <string name="settings_cache_category_cleared">تم مسح %1$s</string>
     <string name="settings_cache_category_clear_failed">فشل مسح %1$s</string>
     <string name="settings_cache_confirm_title">مسح ذاكرة التخزين المؤقت؟</string>
@@ -1501,6 +1525,7 @@
     <string name="handoff_temp_cleaned">تم تنظيف الملفات المؤقتة</string>
     <string name="handoff_temp_cleaned_auto_hint">تم تحرير %1$s فور الانتهاء من التعديل</string>
     <string name="handoff_temp_cleaned_hint">تم تحرير %1$s</string>
+    <string name="handoff_temp_left">%1$s من الملفات المؤقتة المتبقية</string>
     <string name="handoff_temp_left_hint">التنظيف التلقائي متوقف. تبقى الملفات حتى يتم مسحها</string>
     <string name="handoff_clean_up">تنظيف</string>
     <string name="handoff_original_kept">تم الاحتفاظ بملف APK الأصلي</string>

@@ -142,8 +142,8 @@
         <item quantity="other">Preparat per instal·lar als teus dispositius</item>
     </plurals>
     <plurals name="handoff_lede_ready_update">
-        <item quantity="one">Ready per instal·lar al vostre dispositiu. %1$s a %2$s s'actualitzarà on és i es mantindran les dades de l'app</item>
-        <item quantity="other">Ready per instal·lar als vostres dispositius. %1$s a %2$s s'actualitzarà on és i es mantindran les dades de l'app</item>
+        <item quantity="one">Llest per instal·lar al vostre dispositiu. %1$s a %2$s s'actualitzarà al lloc i es mantindran les dades de l'app</item>
+        <item quantity="other">Llest per instal·lar als vostres dispositius. %1$s a %2$s s'actualitzarà al lloc i es mantindran les dades de l'app</item>
     </plurals>
     <plurals name="handoff_lede_installing">
         <item quantity="one">Instal·lant a %1$s. Mantingueu el dispositiu connectat</item>

@@ -384,7 +384,7 @@
     <string name="patch_selection_continue_on_error_description">Lanjutkan saat terjadi kesalahan</string>
     <string name="patch_selection_no_patches_found">Tambalan tidak ditemukan</string>
     <string name="patch_selection_no_source_patches_for_app">Tidak ada sumber yang Anda aktifkan memiliki tambalan untuk aplikasi ini</string>
-    <string name="patch_selection_no_search_matches">Tidak ada tambalan yang cocok dengan pencarian Anda</string>
+    <string name="patch_selection_search_no_matches">Tidak ada patch yang cocok "%1$s"</string>
     <string name="patch_selection_action_patch">Tambal (%1$d)</string>
     <string name="patch_selection_filter_selected">Dipilih</string>
     <string name="patch_selection_configure_options_description">Konfigurasi opsi</string>
@@ -415,7 +415,7 @@
     <string name="patch_selection_arch_keep">simpan</string>
     <string name="patch_selection_arch_strip">strip</string>
     <string name="patch_selection_arch_not_in_apk">tidak ada di apk</string>
-    <string name="patch_selection_no_matches_in_bundle">Tidak ada kecocokan dalam paket ini</string>
+    <string name="patch_selection_bundle_search_no_matches">Tidak ada patch dalam paket ini yang cocok "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Berkas tambalan hilang dan tidak dapat diunduh: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Gagal membuat daftar tambalan: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Pratinjau perintah CLI yang setara</string>
@@ -710,6 +710,22 @@
     <string name="sources_page_summary">%1$d dari %2$d diaktifkan, %3$d tambalan di %4$d aplikasi</string>
     <string name="sources_page_priority_hint">Seret sumber untuk mengatur prioritas. Angka yang lebih rendah diprioritaskan jika dua sumber menyertakan tambalan yang sama</string>
     <string name="sources_page_reloading">Memuat ulang sumber…</string>
+    <string name="sources_page_reorder_disabled_hint">Beralih ke urutan Manual dan hapus filter untuk menyeret sumber ke urutan prioritas</string>
+    <string name="sources_sort_manual">Manual</string>
+    <string name="sources_sort_enabled_first">Aktifkan terlebih dahulu</string>
+    <string name="sources_sort_last_updated">Terakhir diperbarui</string>
+    <string name="sources_sort_name_asc">Nama (A sampai Z)</string>
+    <string name="sources_sort_name_desc">Nama (Z sampai A)</string>
+    <string name="sources_filter_all">Semua</string>
+    <string name="sources_filter_enabled">Aktif</string>
+    <string name="sources_filter_disabled">Tidak aktif</string>
+    <string name="sources_filter_needs_attention">Perlu perhatian</string>
+    <string name="sources_search_hint">Cari sumber atau aplikasi</string>
+    <string name="sources_search_no_matches">Tidak ada sumber yang cocok "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Tidak ada sumber yang aktif</string>
+    <string name="sources_filter_empty_disabled">Tidak ada sumber yang dinonaktifkan</string>
+    <string name="sources_filter_empty_issues">Tidak ada sumber yang memerlukan perhatian</string>
+    <string name="sources_clear_filters">Tampilkan semua sumber</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Impor dari Manager</string>
     <string name="sources_import_step_export">Di Morphe Manager, buka Pengaturan → Cadangan → Pengaturan Morphe dan ketuk Ekspor</string>
@@ -762,6 +778,7 @@
     <string name="source_card_priority">Prioritas %1$d</string>
     <string name="source_card_enable_description">Aktifkan %1$s</string>
     <string name="versions_search_hint">Cari versi</string>
+    <string name="versions_rail_search_no_matches">Tidak ada versi yang cocok "%1$s"</string>
     <string name="versions_in_use">Sedang digunakan</string>
     <string name="versions_downloaded">Diunduh</string>
     <string name="versions_following_stable">Mengikuti versi stabil</string>
@@ -784,6 +801,7 @@
     <string name="versions_universal_scope">Aplikasi apa pun</string>
     <string name="versions_new_app">Aplikasi baru</string>
     <string name="versions_search_apps_and_patches">Cari aplikasi dan tambalan</string>
+    <string name="versions_search_no_matches">Tidak ada aplikasi atau tambalan yang cocok "%1$s"</string>
     <string name="versions_patch_removed">Dihapus</string>
     <string name="versions_patch_off">Nonaktif secara default</string>
     <string name="versions_patch_off_tip">Dinonaktifkan secara default kecuali diaktifkan secara manual</string>
@@ -905,8 +923,8 @@
     <string name="home_multi_source_hint_title">Beberapa sumber tambalan diaktifkan</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Lisensi Sumber Terbuka</string>
-    <string name="licenses_dialog_empty_failed">// gagal memuat lisensi</string>
-    <string name="licenses_dialog_empty_no_matches">// tidak ada yang cocok</string>
+    <string name="licenses_dialog_empty_failed">Gagal memuat lisensi</string>
+    <string name="licenses_search_no_matches">Tidak ada pustaka yang cocok "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d cocok</string>
     <string name="licenses_search_placeholder">Cari pustaka, id SPDX, uniqueId…</string>
     <string name="licenses_row_authors_label">Penulis</string>
@@ -915,7 +933,7 @@
     <string name="licenses_notice_button">Pemberitahuan</string>
     <string name="licenses_notice_title">Pemberitahuan Morphe</string>
     <string name="licenses_notice_subtitle">Atribusi &amp; pernyataan garansi yang diperlukan (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// teks lisensi lengkap tidak disertakan</string>
+    <string name="licenses_text_not_bundled">Teks lisensi lengkap tidak disertakan</string>
     <string name="licenses_text_open_canonical">Buka teks lisensi kanonis:</string>
     <string name="licenses_text_open_license_button">Buka lisensi</string>
     <!-- Settings -->
@@ -956,7 +974,7 @@
     <string name="settings_language_display_title">Bahasa tampilan</string>
     <string name="settings_language_display_desc">Diterjemahkan oleh komunitas di Crowdin</string>
     <string name="settings_reset_appearance">Atur ulang tampilan</string>
-    <string name="settings_search_no_results_for">Tidak ada yang cocok dengan "%1$s"</string>
+    <string name="settings_search_no_results_for">Tidak ada setelan yang cocok "%1$s"</string>
     <string name="settings_lock_title">Menambal %1$s</string>
     <string name="settings_lock_title_unknown">Penambalan</string>
     <string name="settings_lock_description">Pengaturan yang memengaruhi hasil penambalan dikunci saat penambalan sedang berlangsung. Pengaturan tampilan tetap tersedia</string>
@@ -996,7 +1014,7 @@
     <string name="settings_after_install_subtitle">Membutuhkan perangkat yang terhubung</string>
     <string name="settings_signing_subtitle">Keystore yang digunakan untuk menandatangani APK yang telah dipatch</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android hanya memperbarui aplikasi yang ditandatangani dengan kunci yang sama. Jika aplikasi yang terinstal menggunakan kunci yang berbeda, pilih keystore tersebut di sini. Morphe Manager mengekspor kuncinya di Pengaturan $\rightarrow$ Cadangan $\rightarrow$ Kunci penandatanganan</string>
+    <string name="settings_signing_same_key_note">Android hanya memperbarui aplikasi yang ditandatangani dengan kunci yang sama. Jika aplikasi yang terinstal menggunakan kunci yang berbeda, pilih keystore tersebut di sini. Morphe Manager mengekspor kuncinya di Pengaturan → Cadangan → Kunci penandatanganan</string>
     <string name="settings_strip_libs_subtitle">Hanya arsitektur yang dipilih yang dipertahankan dalam APK yang telah dipatch</string>
     <string name="settings_developer_subtitle">Untuk pengembang patch</string>
     <string name="settings_about_up_to_date">Terbaru</string>
@@ -1095,7 +1113,7 @@
     <string name="settings_section_language">Bahasa</string>
     <string name="settings_language_dialog_title">Bahasa aplikasi</string>
     <string name="settings_language_translate_title">Bantu terjemahkan Morphe</string>
-    <string name="settings_language_search_no_results">Tidak ada hasil yang ditemukan</string>
+    <string name="settings_language_search_no_matches">Tidak ada bahasa yang cocok "%1$s"</string>
     <string name="settings_appearance_translation_language">Terjemahkan konten ke dalam</string>
     <string name="settings_appearance_translation_language_automatic_description">Bahasa aplikasi, atau bahasa sistem saat aplikasi dalam bahasa Inggris</string>
     <string name="settings_section_theme">Tema</string>
@@ -1117,7 +1135,7 @@
     <string name="settings_accent_remove_color_description">Hapus warna tersimpan</string>
     <string name="settings_section_app_cards">Kartu aplikasi</string>
     <string name="settings_app_cards_color_all">Warna untuk setiap kartu</string>
-    <string name="settings_app_cards_reset_overrides">Atur ulang pengabaian</string>
+    <string name="settings_app_cards_reset_overrides">Atur ulang penimpaan</string>
     <string name="settings_toggle_app_icons_label">Unduh ikon aplikasi yang hilang</string>
     <string name="settings_toggle_app_icons_desc">Mengambil ikon Play Store dari publicmetadata.co.uk untuk aplikasi yang tidak ditemukan secara lokal atau pada perangkat yang terhubung, disimpan dalam cache selama 30 hari. Mengirim nama paket aplikasi. Saat dimatikan, aplikasi menampilkan huruf awal mereka</string>
     <string name="settings_appearance_more_apps_card">Kartu aplikasi lainnya</string>
@@ -1435,7 +1453,7 @@
     <string name="handoff_phone_description">%1$s, perangkat</string>
     <string name="handoff_check_checking">Memeriksa perangkat…</string>
     <string name="handoff_check_fresh">%1$s tidak terinstal · instalasi baru</string>
-    <string name="handoff_check_update">%1$s terinstal (Morphe) · pembaruan tersedia dan data aplikasi tetap tersimpan</string>
+    <string name="handoff_check_update">%1$s terinstal (Morphe) · pembaruan dilakukan langsung dan data aplikasi tetap tersimpan</string>
     <string name="handoff_check_installed">%1$s terinstal · akan diganti</string>
     <string name="handoff_check_next_to_stock">%1$s stok terinstal · instal berdampingan dengan aplikasi stok</string>
     <string name="handoff_check_other_key">%1$s ditandatangani dengan kunci yang berbeda · instalasi standar akan gagal</string>
@@ -1483,7 +1501,7 @@
     <string name="handoff_unmount">Lepas pemasangan</string>
     <string name="handoff_another_phone">Perangkat lain</string>
     <string name="handoff_fail_other_key_title">%1$s di %2$s menggunakan kunci yang berbeda</string>
-    <string name="handoff_fail_other_key_desc">Aplikasi yang terinstal ditandatangani dengan kunci yang berbeda. Ganti aplikasi tersebut, atau tandatangani dengan keystore yang sama. Jika Morphe Manager telah menambalnya, ekspor kuncinya di sana dalam Pengaturan $\rightarrow$ Cadangan $\rightarrow$ Kunci penandatanganan, pilih kunci tersebut di pengaturan penandatanganan di sini dan tambal kembali</string>
+    <string name="handoff_fail_other_key_desc">Aplikasi yang terinstal ditandatangani dengan kunci yang berbeda. Ganti aplikasi tersebut, atau tandatangani dengan keystore yang sama. Jika Morphe Manager telah menambalnya, ekspor kuncinya di sana dalam Pengaturan → Cadangan → Kunci penandatanganan, pilih kunci tersebut di pengaturan penandatanganan di sini dan tambal kembali</string>
     <string name="handoff_fail_version_title">Ketidakcocokan versi %1$s stok</string>
     <string name="handoff_fail_version_desc">Root mount memerlukan versi yang sama dengan APK ini. Perbarui aplikasi stok dari Google Play terlebih dahulu</string>
     <string name="handoff_fail_no_stock_title">%1$s stok tidak terinstal</string>
@@ -1497,7 +1515,7 @@
     <string name="handoff_copy_error">Kesalahan penyalinan</string>
     <string name="handoff_signing_settings">Setelan penandatanganan</string>
     <string name="handoff_other_key_title">%2$s di %1$s menggunakan kunci yang berbeda</string>
-    <string name="handoff_other_key_desc">Android tidak dapat memperbarui aplikasi yang ditandatangani dengan kunci yang berbeda. Ganti aplikasi yang ada, atau tandatangani dengan keystore yang sama. Jika Morphe Manager telah menambalnya, ekspor kuncinya di sana dalam Pengaturan $\rightarrow$ Cadangan $\rightarrow$ Kunci penandatanganan, pilih kunci tersebut di pengaturan penandatanganan di sini dan tambal kembali</string>
+    <string name="handoff_other_key_desc">Android tidak dapat memperbarui aplikasi yang ditandatangani dengan kunci yang berbeda. Ganti aplikasi yang ada, atau tandatangani dengan keystore yang sama. Jika Morphe Manager telah menambalnya, ekspor kuncinya di sana dalam Pengaturan → Cadangan → Kunci penandatanganan, pilih kunci tersebut di pengaturan penandatanganan di sini dan tambal kembali</string>
     <string name="handoff_replace_and_install">Ganti dan pasang</string>
     <string name="handoff_wipe_title">Copot pemasangan %1$s dari %2$s terlebih dahulu</string>
     <string name="handoff_wipe_desc">Pencopotan pemasangan menghapus semua data aplikasi secara permanen. Aplikasi yang ditambal akan dimulai dari awal</string>
@@ -1579,7 +1597,7 @@
     <string name="handoff_toast_copied_error">Kesalahan disalin ke papan klip</string>
     <string name="handoff_toast_opened">Dibuka di %1$s</string>
     <string name="handoff_toast_unmounted">Lepas mount dari %1$s</string>
-    <string name="handoff_toast_deleted">Menghapus %1$s</string>
+    <string name="handoff_toast_deleted">Dihapus %1$s</string>
     <string name="handoff_toast_links_restored">Penanganan tautan default dipulihkan</string>
     <string name="handoff_toast_pick_one">Pilih setidaknya satu perangkat</string>
     <!-- APK Download Helpers -->

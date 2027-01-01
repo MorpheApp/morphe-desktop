@@ -256,21 +256,20 @@
     <string name="home_inspector_experimental_hint">Може да съдържа нетествани промени</string>
     <string name="home_inspector_all_stable_versions">Всички поддържани стабилни версии</string>
     <string name="home_inspector_all_experimental_versions">Всички поддържани експериментални версии</string>
-    <string name="home_inspector_mini_drop_hint">Изтеглихте ли APK файла? Пулсирайте го тук или кликнете, за да разгледате</string>
+    <string name="home_inspector_mini_drop_hint">Изтеглихте ли APK файла? Пуснете го тук или кликнете, за да разгледате</string>
     <string name="home_inspector_updates_title">Достъпни обновления (%1$d)</string>
     <string name="home_inspector_idle_hint">Изберете всяко приложение, за да проверите версиите, източниците &amp; връзките за изтегляне</string>
     <!-- Home Screen - Time-of-day greetings -->
     <string name="home_greeting_1">Кое приложение искате да пачнете?</string>
     <string name="home_greeting_2">Готови ли сте да направите приложенията легендарни отново?</string>
-    <string name="home_greeting_3">Затегнете коланите, време е за закърпване</string>
+    <string name="home_greeting_3">Затегнете коланите, време е за пачване</string>
     <string name="home_greeting_4">Още един ден, още един шедьовър с блокирани реклами</string>
     <string name="home_greeting_5">Искаш ли да гледаш реклами? И аз не искам.</string>
     <string name="home_greeting_6">Нека накараме приложенията ви да се държат добре</string>
     <string name="home_greeting_7">Днешната прогноза: 100% шанс за пачване</string>
     <string name="home_greeting_8">Готови ли сте да превърнете разочароващото в страхотно?</string>
     <string name="home_greeting_9">Запазваме приложения за самите себе от днес</string>
-    <string name="home_greeting_10">Захранва се от кофеин и добри кръпки
-</string>
+    <string name="home_greeting_10">Захранва се от кофеин и добри пачове</string>
     <string name="home_greeting_morning_1">Ставане и пачване</string>
     <string name="home_greeting_morning_2">Добро утро! Приложенията няма да се пачнат сами</string>
     <string name="home_greeting_afternoon_1">Следобеден спад? Пачнете нещо</string>
@@ -287,6 +286,18 @@
     <string name="home_greeting_super_late_3">В този момент просто останете будни и пачнете</string>
     <string name="home_greeting_super_late_4">Вие и сървърите, и двамата сте будни</string>
     <string name="home_greeting_super_late_5">Нощен и продуктивен</string>
+    <string name="home_greeting_halloween_1">Пакост или кръпка?</string>
+    <string name="home_greeting_halloween_2">В тези APK файлове няма призраци, проверихме</string>
+    <string name="home_greeting_halloween_3">Страшен сезон, пресни кръпки</string>
+    <string name="home_greeting_halloween_4">Нещо зло идва насам с кръпки</string>
+    <string name="home_greeting_winter_1">Весели празници, пресни кръпки</string>
+    <string name="home_greeting_winter_2">Нека вали сняг, нека пачваме</string>
+    <string name="home_greeting_winter_3">Нова година, нови кръпки</string>
+    <string name="home_greeting_winter_4">Пачване през снега</string>
+    <string name="home_greeting_new_year_1">Честита Нова година!</string>
+    <string name="home_greeting_new_year_2">Отброяваме до свежи кръпки</string>
+    <string name="home_greeting_new_year_3">Нова година, същите приложения без реклами</string>
+    <string name="home_greeting_new_year_4">Долу старите версии, да живеят новите</string>
     <string name="home_action_reinstall_to_device">Преинсталиране (ADB)</string>
     <string name="home_drag_overlay_title">Пуснете APK файл(ове) навсякъде, за да ги пачнете</string>
     <string name="home_drag_overlay_subtitle">Пуснете 1 файл за подготовка &amp; проверка · Пуснете 2+ файла за отваряне на Batch Patcher</string>
@@ -348,7 +359,7 @@
     <string name="home_date_yesterday">вчера</string>
     <string name="home_date_seconds_ago">преди %1$ds</string>
     <string name="home_date_minutes_ago">преди %1$dm</string>
-    <string name="home_date_hours_ago">Преди %1$dh часа</string>
+    <string name="home_date_hours_ago">преди %1$dч</string>
     <string name="home_date_days_ago">преди %1$d дни</string>
     <string name="home_your_apps_empty_title">Все още няма пачвани приложения</string>
     <string name="home_your_apps_empty_subtitle">Пачвайте приложение и то ще се появи тук</string>
@@ -372,11 +383,12 @@
     <string name="patch_selection_cmd_preview">Преглед на командата</string>
     <string name="patch_selection_root_mode_description">Режим на монтиране на Root</string>
     <string name="patch_selection_lock_unavailable">Недостъпно за root монтиране</string>
+    <string name="patch_selection_lock_required">Задължително</string>
     <string name="patch_selection_continue_on_error_tooltip">Продължете пачването дори ако дадена кръпка се провали</string>
     <string name="patch_selection_continue_on_error_description">Продължи при грешка</string>
     <string name="patch_selection_no_patches_found">Не са намерени кръпки</string>
     <string name="patch_selection_no_source_patches_for_app">Никой от вашите активирани източници няма кръпки за това приложение</string>
-    <string name="patch_selection_no_search_matches">Няма кръпки, съвпадащи с вашето търсене</string>
+    <string name="patch_selection_search_no_matches">Няма пачове, които съответстват на "%1$s"</string>
     <string name="patch_selection_action_patch">Пачване (%1$d)</string>
     <string name="patch_selection_filter_selected">Избрани</string>
     <string name="patch_selection_configure_options_description">Конфигуриране на опции</string>
@@ -407,7 +419,7 @@
     <string name="patch_selection_arch_keep">запази</string>
     <string name="patch_selection_arch_strip">премахни</string>
     <string name="patch_selection_arch_not_in_apk">не е в apk</string>
-    <string name="patch_selection_no_matches_in_bundle">Няма съвпадения в този пакет</string>
+    <string name="patch_selection_bundle_search_no_matches">Няма пачове в този пакет, които съответстват на "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Файлът с кръпки липсва и не можа да бъде изтеглен: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Неуспешно изброяване на кръпки: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Преглед на еквивалентната команда в CLI</string>
@@ -571,7 +583,7 @@
     <string name="batch_patch_state_no_selection">Няма избрани пачове</string>
     <string name="batch_patch_state_excluded">Изключено</string>
     <string name="batch_patch_state_running">Пачване…</string>
-    <string name="batch_patch_state_cancelled">Отказано</string>
+    <string name="batch_patch_state_cancelled">Отменено</string>
     <string name="batch_patch_badge_forced">Принудително</string>
     <string name="batch_patch_badge_newer_version">v%1$s е налична</string>
     <string name="batch_patch_badge_install_failed">Инсталацията се провали</string>
@@ -702,15 +714,32 @@
     <string name="sources_page_summary">%1$d от %2$d са активирани, %3$d пачове в %4$d приложения</string>
     <string name="sources_page_priority_hint">Плъзгайте източниците, за да зададете приоритет. По-ниските числа имат приоритет, когато два източника включват един и същ пач</string>
     <string name="sources_page_reloading">Презареждане на източниците…</string>
+    <string name="sources_page_reorder_disabled_hint">Превключете към ръчно сортиране и изчистете филтрите, за да подредите източниците по приоритет</string>
+    <string name="sources_sort_manual">Ръчно</string>
+    <string name="sources_sort_enabled_first">Първо активираните</string>
+    <string name="sources_sort_last_updated">Последно актуализирани</string>
+    <string name="sources_sort_name_asc">Име (А до Я)</string>
+    <string name="sources_sort_name_desc">Име (Я до А)</string>
+    <string name="sources_filter_all">Всички</string>
+    <string name="sources_filter_enabled">Активирани</string>
+    <string name="sources_filter_disabled">Изключено</string>
+    <string name="sources_filter_needs_attention">Изискват внимание</string>
+    <string name="sources_search_hint">Търсене на източници или приложения</string>
+    <string name="sources_search_no_matches">Няма източници, съответстващи на "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Няма активирани източници</string>
+    <string name="sources_filter_empty_disabled">Няма деактивирани източници</string>
+    <string name="sources_filter_empty_issues">Няма източници, които изискват внимание</string>
+    <string name="sources_clear_filters">Покажи всички източници</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Импортиране от Manager</string>
-    <string name="sources_import_step_export">В Morphe Manager отворете Настройки $→$ Архивиране $→$ Настройки на Morphe и докоснете Експортиране</string>
+    <string name="sources_import_step_export">В Morphe Manager отворете Настройки → Архивиране → Настройки на Morphe и докоснете Експортиране</string>
     <string name="sources_import_step_save">Оставете „Източници“ избрано и запишете файла</string>
     <string name="sources_import_step_choose">Преместете файла на този компютър и го изберете по-долу</string>
     <string name="sources_import_local_note">Локалните .mpp файлове не се импортират. Добавете ги отново чрез „Добавяне на източник“</string>
     <string name="sources_import_choose_file">Избор на файл</string>
     <string name="sources_import_error_invalid">Това не е файл с настройки, експортиран от Morphe Manager</string>
     <string name="sources_import_error_empty">Този файл няма източници за импортиране. Изберете „Източници“, когато го експортирате от Manager</string>
+    <string name="sources_import_added_and_skipped">%1$d добавени, %2$d пропуснати</string>
     <string name="sources_export">Експортиране за Manager</string>
     <string name="sources_export_local_note">Локалните .mpp файлове не са включени</string>
     <string name="sources_export_success">Източниците бяха експортирани. В Manager импортирайте файла с "Обединяване със съществуващи"</string>
@@ -753,6 +782,7 @@
     <string name="source_card_priority">Приоритет %1$d</string>
     <string name="source_card_enable_description">Разрешаване на %1$s</string>
     <string name="versions_search_hint">Търсене на версии</string>
+    <string name="versions_rail_search_no_matches">Няма версии, съответстващи на "%1$s"</string>
     <string name="versions_in_use">В употреба</string>
     <string name="versions_downloaded">Изтеглено</string>
     <string name="versions_following_stable">Следи стабилна версия</string>
@@ -775,6 +805,7 @@
     <string name="versions_universal_scope">Всяко приложение</string>
     <string name="versions_new_app">Ново приложение</string>
     <string name="versions_search_apps_and_patches">Търсене на приложения и пачове</string>
+    <string name="versions_search_no_matches">Няма приложения или пачове, съответстващи на "%1$s"</string>
     <string name="versions_patch_removed">Премахнат</string>
     <string name="versions_patch_off">Изключено по подразбиране</string>
     <string name="versions_patch_off_tip">Деактивирано по подразбиране, освен ако не бъде активирано ръчно</string>
@@ -809,7 +840,7 @@
     <string name="patch_source_dialog_error_blocked_with_reason">Този източник на пачове е блокиран: %1$s</string>
     <string name="patch_source_dialog_edit_title">Редактиране на източник</string>
     <string name="patch_source_dialog_picker_select_folder">Изберете папка (използва се най-новият .mpp)</string>
-    <string name="patch_source_dialog_field_placeholder">Поставете връзка или собственик/репозиториум</string>
+    <string name="patch_source_dialog_field_placeholder">Поставете връзка или собственик/репо</string>
     <string name="patch_source_dialog_paste">Поставяне</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
     <string name="patch_source_dialog_kind_gitlab">GitLab</string>
@@ -880,7 +911,7 @@
     <string name="update_banner_verifying_subtitle">Проверка на изтегления пакет…</string>
     <string name="update_banner_ready">Актуализацията е готова · v%1$s</string>
     <string name="update_banner_ready_subtitle">Рестартирайте Morphe Desktop, за да завършите актуализирането</string>
-    <string name="update_banner_ready_patching_subtitle">Завършете applying на пачовете преди рестартиране</string>
+    <string name="update_banner_ready_patching_subtitle">Завършете пачването преди рестартиране</string>
     <string name="update_banner_applying">Инсталиране на актуализацията · v%1$s</string>
     <string name="update_banner_applying_subtitle">Рестартиране на Morphe Desktop…</string>
     <string name="update_banner_failed">Неуспешно актуализиране</string>
@@ -896,8 +927,8 @@
     <string name="home_multi_source_hint_title">Активирани са множество източници на пачове</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Лицензи с отворен код</string>
-    <string name="licenses_dialog_empty_failed">// неуспешно зареждане на лицензи</string>
-    <string name="licenses_dialog_empty_no_matches">// няма съвпадения</string>
+    <string name="licenses_dialog_empty_failed">Неуспешно зареждане на лицензите</string>
+    <string name="licenses_search_no_matches">Няма библиотеки, съответстващи на "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d съвпадат</string>
     <string name="licenses_search_placeholder">Търсене на библиотеки, SPDX id, uniqueId…</string>
     <string name="licenses_row_authors_label">Автори</string>
@@ -906,7 +937,7 @@
     <string name="licenses_notice_button">Известие</string>
     <string name="licenses_notice_title">Уведомление Morphe</string>
     <string name="licenses_notice_subtitle">Задължително признание и изявление за гаранция (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// пълният текст на лиценза не е включен</string>
+    <string name="licenses_text_not_bundled">Пълният текст на лиценза не е включен</string>
     <string name="licenses_text_open_canonical">Отворете каноничния текст на лиценза:</string>
     <string name="licenses_text_open_license_button">Отвори лиценза</string>
     <!-- Settings -->
@@ -947,7 +978,7 @@
     <string name="settings_language_display_title">Език на интерфейса</string>
     <string name="settings_language_display_desc">Преведено от общността в Crowdin</string>
     <string name="settings_reset_appearance">Нулиране на външния вид</string>
-    <string name="settings_search_no_results_for">Няма съвпадения за "%1$s"</string>
+    <string name="settings_search_no_results_for">Няма настройки, съответстващи на "%1$s"</string>
     <string name="settings_lock_title">Пачване на %1$s</string>
     <string name="settings_lock_title_unknown">Пачване</string>
     <string name="settings_lock_description">Настройките, които влияят на резултата от пачването, са заключени, докато пачването е в ход. Настройките за външния вид остават налични</string>
@@ -987,7 +1018,7 @@
     <string name="settings_after_install_subtitle">Изисква свързано устройство</string>
     <string name="settings_signing_subtitle">Keystore, използван за подписване на пачваните APK</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android актуализира приложение само ако е подписано със същия ключ. Ако инсталираното приложение използва различен ключ, изберете съответното хранилище на ключове тук. Morphe Manager експортира ключа си в Настройки $\rightarrow$ Резервно копие $\rightarrow$ Ключ за подписване</string>
+    <string name="settings_signing_same_key_note">Android актуализира приложение само ако е подписано със същия ключ. Ако инсталираното приложение използва различен ключ, изберете съответното хранилище на ключове тук. Morphe Manager експортира ключа си в Настройки → Архивиране → Ключ за подписване</string>
     <string name="settings_strip_libs_subtitle">В пачнатия APK се запазват само избраните архитектури</string>
     <string name="settings_developer_subtitle">За разработчици на пачове</string>
     <string name="settings_about_up_to_date">Актуален</string>
@@ -1086,16 +1117,16 @@
     <string name="settings_section_language">Език</string>
     <string name="settings_language_dialog_title">Език на приложението</string>
     <string name="settings_language_translate_title">Помогнете за превода на Morphe</string>
-    <string name="settings_language_search_no_results">Няма намерени резултати</string>
+    <string name="settings_language_search_no_matches">Няма езици, съответстващи на "%1$s"</string>
     <string name="settings_appearance_translation_language">Преведи съдържанието на</string>
     <string name="settings_appearance_translation_language_automatic_description">Език на приложението или системният език, докато приложението е на английски</string>
     <string name="settings_section_theme">Тема</string>
     <string name="settings_appearance_theme_mode">Режим на темата</string>
     <string name="settings_theme_light">Светла</string>
     <string name="settings_theme_dark">Тъмна</string>
-    <string name="settings_theme_amoled">Натурално черно</string>
+    <string name="settings_theme_amoled">Чисто черно</string>
     <string name="settings_appearance_color_style">Цветов стил</string>
-    <string name="settings_appearance_color_style_description">Цветова палитра на Morphe или сивомаслено монохромно</string>
+    <string name="settings_appearance_color_style_description">Цветова палитра на Morphe или монохромна сива гама</string>
     <string name="settings_appearance_style_morphe">Morphe</string>
     <string name="settings_appearance_monochrome">Монохром</string>
     <string name="settings_toggle_sharp_corners_label">Остри ъгли</string>
@@ -1128,6 +1159,8 @@
     <string name="settings_background_particles">Частици</string>
     <string name="settings_background_lava">Лава лампа</string>
     <string name="settings_background_matrix">Матрица</string>
+    <string name="settings_background_halloween">Хелоуин</string>
+    <string name="settings_background_fireworks">Фойерверки</string>
     <string name="settings_background_random">Случайно</string>
     <string name="settings_background_random_active">В момента се възпроизвежда %1$s</string>
     <string name="settings_background_random_interval_title">Промяна на фона</string>
@@ -1139,6 +1172,9 @@
     <string name="settings_background_random_interval_desc_3days">Променя се на всеки три местни календарни дни</string>
     <string name="settings_toggle_parallax_label">Паралакс ефект</string>
     <string name="settings_toggle_parallax_desc">Фонът се измества с мишката</string>
+    <string name="settings_appearance_seasonal_themes">Сезонни теми</string>
+    <string name="settings_appearance_seasonal_themes_description">Празнични фонове и поздравления през празниците</string>
+    <string name="settings_appearance_seasonal_background_notice">Фонът %1$s е активен до %2$s, докато сезонните теми са включени</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Режим Експерт</string>
     <string name="settings_toggle_expert_mode_desc">Пълен контрол върху избора и конфигурацията на кръпки</string>
@@ -1170,7 +1206,7 @@
     <string name="settings_original_apks_mode_label">Запазване на оригиналните APK</string>
     <string name="settings_original_apks_mode_copy">Копиране</string>
     <string name="settings_original_apks_mode_move">Преместване</string>
-    <string name="settings_original_apks_mode_desc_copy">Копира оригиналния APK на всяко приложение след патчване, така че да може да бъде патчното отново по-късно. Запазва се само последната версия на всяко приложение</string>
+    <string name="settings_original_apks_mode_desc_copy">Копира оригиналния APK на всяко приложение след пачване, така че да може да бъде пачнато отново по-късно. Запазва се само последната версия на всяко приложение</string>
     <string name="settings_original_apks_mode_desc_move">Премества оригиналния APK на всяко приложение след патчване, премахвайки го от мястото, откъдето е избран. Запазва се само последната версия на всяко приложение</string>
     <string name="settings_original_apks_mode_desc_off">Оригиналните APK не се пазят. За повторно патчване е необходимо избраният APK все още да бъде там</string>
     <string name="settings_original_apks_kept_title">Запазени оригинални APK</string>
@@ -1283,7 +1319,7 @@
     <string name="settings_access_token_create">Създайте токен в %1$s</string>
     <string name="settings_access_token_create_description">Отваря %1$s с вече избрана област на действие %2$s</string>
     <string name="settings_access_token_checking">Проверка с %1$s…</string>
-    <string name="settings_access_token_account">Вхождате в %1$s като %2$s</string>
+    <string name="settings_access_token_account">Влезли сте в %1$s като %2$s</string>
     <string name="settings_access_token_rejected">%1$s отхвърли този токен. Може да е изтекъл или да е бил отменен</string>
     <string name="settings_access_token_unreachable">Не беше възможно свързване с %1$s за проверка на този токен</string>
     <!-- Settings - APK Download Helpers -->
@@ -1316,7 +1352,7 @@
     <!-- App Info Dialog -->
     <string name="about_component">Настолно</string>
     <string name="about_version_patcher">Пачер v%1$s</string>
-    <string name="about_update_available">Достигна достъпно обновление: %1$s</string>
+    <string name="about_update_available">Налично е обновление: %1$s</string>
     <string name="about_up_to_date">Актуален</string>
     <string name="about_links">Официални линкове</string>
     <string name="about_link_donate">Дарение</string>
@@ -1394,7 +1430,7 @@
     <string name="handoff_lede_failed_deleted">Инсталацията се провали и APK файлът беше изтрит. Пачнете приложението отново, за да опитате пак</string>
     <string name="handoff_lede_patch_failed">Пачването е спряно, преди APK файлът да бъде създаден</string>
     <string name="handoff_lede_patch_failed_patch">Пачването е спряно по време на прилагането на %1$s</string>
-    <string name="handoff_lede_patch_cancelled">Пакетът беше отменен преди завършване</string>
+    <string name="handoff_lede_patch_cancelled">Пачването беше отменено преди завършване</string>
     <string name="handoff_lede_partial">Инсталирано на %1$s. Инсталацията се провали на %2$s</string>
     <string name="handoff_lede_no_device">Свържете устройство чрез USB или Wi-Fi, за да инсталирате</string>
     <string name="handoff_lede_no_device_auto">Свържете устройство, за да се инсталира автоматично при откриване</string>
@@ -1449,7 +1485,7 @@
     <string name="handoff_adb_off_title">ADB е изключен</string>
     <string name="handoff_adb_off_caption">Morphe не наблюдава свързани устройства</string>
     <string name="handoff_adb_missing_title">ADB не е намерен</string>
-    <string name="handoff_turn_on_adb">Разрелете ADB</string>
+    <string name="handoff_turn_on_adb">Разрешете ADB</string>
     <string name="handoff_started_by_auto">Стартирано чрез автоматично инсталиране</string>
     <string name="handoff_step_replace">Деинсталиране на съществуващ %1$s…</string>
     <string name="handoff_step_install">Инсталиране…</string>
@@ -1469,7 +1505,7 @@
     <string name="handoff_unmount">Демонтиране</string>
     <string name="handoff_another_phone">Друго устройство</string>
     <string name="handoff_fail_other_key_title">%1$s на %2$s използва различен ключ</string>
-    <string name="handoff_fail_other_key_desc">Инсталираното приложение е подписано с различен ключ. Заменете го или го подпишете със същото хранилище на ключове. Ако Morphe Manager го е пачвало, експортирайте ключа от там в Настройки $\rightarrow$ Резервно копие $\rightarrow$ Ключ за подписване, изберете го в настройките за подписване тук и пачвайте отново</string>
+    <string name="handoff_fail_other_key_desc">Инсталираното приложение е подписано с различен ключ. Заменете го или го подпишете със същото хранилище на ключове. Ако Morphe Manager го е пачвало, експортирайте ключа от там в Настройки → Архивиране → Ключ за подписване, изберете го в настройките за подписване тук и пачвайте отново</string>
     <string name="handoff_fail_version_title">Несъответствие във версията на оригиналния %1$s</string>
     <string name="handoff_fail_version_desc">Root монтирането изисква същата версия като този APK. Първо актуализирайте оригиналното приложение от Google Play</string>
     <string name="handoff_fail_no_stock_title">Оригиналният %1$s не е инсталиран</string>
@@ -1483,7 +1519,7 @@
     <string name="handoff_copy_error">Грешка при копиране</string>
     <string name="handoff_signing_settings">Настройки за подписване</string>
     <string name="handoff_other_key_title">%2$s на %1$s използва различен ключ</string>
-    <string name="handoff_other_key_desc">Android не може да актуализира приложение, подписано с различен ключ. Заменете съществуващото приложение или го подпишете със същото хранилище на ключове. Ако Morphe Manager го е пачвало, експортирайте ключа от там в Настройки $\rightarrow$ Резервно копие $\rightarrow$ Ключ за подписване, изберете го в настройките за подписване тук и пачвайте отново</string>
+    <string name="handoff_other_key_desc">Android не може да актуализира приложение, подписано с различен ключ. Заменете съществуващото приложение или го подпишете със същото хранилище на ключове. Ако Morphe Manager го е пачвало, експортирайте ключа от там в Настройки → Архивиране → Ключ за подписване, изберете го в настройките за подписване тук и пачвайте отново</string>
     <string name="handoff_replace_and_install">Замяна и инсталиране</string>
     <string name="handoff_wipe_title">Първо деинсталирайте %1$s от %2$s</string>
     <string name="handoff_wipe_desc">Деинсталирането изтрива трайно всички данни на приложението. Пачнатото приложение ще започне на чисто</string>
@@ -1499,15 +1535,15 @@
     <string name="handoff_original_kept">Оригиналният APK е запазен</string>
     <string name="handoff_original_kept_hint">Пачвайте отново по-късно, без да избирате APK файла пак</string>
     <string name="handoff_original_not_kept">Оригиналният APK не е запазен</string>
-    <string name="handoff_original_not_kept_hint">Повторното पॅчване изисква оригиналният APK да остане в текущия си път</string>
+    <string name="handoff_original_not_kept_hint">Повторното пачване изисква оригиналният APK да остане в текущия си път</string>
     <string name="handoff_links_later">Връзките ще бъдат пренасочени след инсталацията</string>
     <string name="handoff_links_later_hint">Изпълнява се веднъж след инсталиране чрез ADB</string>
     <string name="handoff_links_browser">Уеб връзките ще се отварят в браузъра</string>
     <string name="handoff_links_off_hint">Пренасочването на връзките е изключено</string>
-    <string name="handoff_links_will">Връзките ще се отварят в पॅчнатото приложение</string>
+    <string name="handoff_links_will">Връзките ще се отварят в пачнатото приложение</string>
     <string name="handoff_links_will_hint">Изпълнява се автоматично след инсталацията</string>
     <string name="handoff_links_will_stock_hint">Изпълнява се автоматично след инсталацията и изключва връзките на оригиналното приложение</string>
-    <string name="handoff_links_routed">Връзките се отварят в पॅчнатото приложение</string>
+    <string name="handoff_links_routed">Връзките се отварят в пачнатото приложение</string>
     <string name="handoff_links_routed_stock_hint">Връзките към системните приложения са изключени</string>
     <string name="handoff_links_still_browser">Уеб връзките все още се отварят в браузъра</string>
     <string name="handoff_links_restored_hint">Възстановено е стандартното управление на връзките</string>
@@ -1589,7 +1625,7 @@
     <string name="download_helper_trust_never_sends">Никога не е споделяно</string>
     <string name="download_helper_trust_never_sends_keys">Ключове за подписване и пароли</string>
     <string name="download_helper_trust_never_sends_settings">Настройки на приложението и пачнати приложения</string>
-    <string name="download_helper_trust_warning">Помощните приложения се изпълняват директно на вашия компютър, така че се доверявайте само на такива, които познавате. Morphe все още проверява пакета и версията на всеки върнат файл преди Apply</string>
+    <string name="download_helper_trust_warning">Помощните приложения се изпълняват директно на вашия компютър, така че се доверявайте само на такива, които познавате. Morphe все още проверява пакета и версията на всеки върнат файл преди пачване</string>
     <string name="download_helper_run_file_title">Стартиране на този файл?</string>
     <string name="download_helper_run_file_subtitle">Morphe изпълнява този файл веднъж, за да прочете неговите помощни метаданни</string>
     <string name="download_helper_run_file_warning">Това изпълнява файла, преди да се доверите на него, с пълен достъп до вашия компютър. Изпълнявайте само файлове, които познавате. Morphe ще попита дали да се доверите на него след това</string>

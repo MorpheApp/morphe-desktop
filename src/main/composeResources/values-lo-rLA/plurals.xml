@@ -10,7 +10,7 @@
         <item quantity="other">ແຫຼ່ງ patch ທີ່ຖືກບລັອກ %1$d ແຫ່ງ ຖືກປິດໃຊ້ງານແລ້ວ. ກະລຸນາກວດສອບ ແລະ ລຶບພວກມັນອອກໃນ Sources</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
-        <item quantity="other">ບັນທຶກ %1$d ແຖວ ໄປยัง %2$s ແລ້ວ</item>
+        <item quantity="other">ບັນທຶກ %1$d ແຖວ ໄປຍັງ %2$s ແລ້ວ</item>
     </plurals>
     <plurals name="count_sources">
         <item quantity="other">%1$d ແຫຼ່ງ</item>
@@ -34,13 +34,13 @@
         <item quantity="other">%1$d ການຕັ້ງຄ່າທີ່ກົງກັບ "%2$s"</item>
     </plurals>
     <plurals name="settings_app_cards_override_count">
-        <item quantity="other">ມີ %1$d ການັດທີ່ຂ້າມການຕັ້ງຄ່ານີ້</item>
+        <item quantity="other">ມີ %1$d ບັດທີ່ຂ້າມການຕັ້ງຄ່ານີ້</item>
     </plurals>
     <plurals name="home_detail_download_bundles">
         <item quantity="other">ດາວໂຫຼດ %1$d ບັນເດິລ</item>
     </plurals>
     <plurals name="patching_graph_cpu_cores_detail">
-        <item quantity="other">%1$d ຄໍ</item>
+        <item quantity="other">%1$d ແກນ</item>
     </plurals>
     <plurals name="patcher_warning_count">
         <item quantity="other">%1$d ຄຳເຕືອນ</item>
@@ -147,6 +147,6 @@
         <item quantity="other">%1$s ຖືກຕິດຕັ້ງໃນ %2$d ຈາກ %3$d ອຸປະກອນ</item>
     </plurals>
     <plurals name="notification_mount_partial_title">
-        <item quantity="other">%1$s ຖືກມោນຕ໌ໃນ %2$d ຈາກ %3$d ອຸປະກອນ</item>
+        <item quantity="other">%1$s ຖືກ Mount ໃນ %2$d ຈາກ %3$d ອຸປະກອນ</item>
     </plurals>
 </resources>

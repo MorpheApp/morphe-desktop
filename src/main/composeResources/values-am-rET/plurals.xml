@@ -97,16 +97,16 @@
         <item quantity="other">%1$s (%2$d ፋይሎች)</item>
     </plurals>
     <plurals name="versions_newer_than">
-        <item quantity="one">ከ%1$d የተሻለ ስሪት</item>
-        <item quantity="other">ከ%1$d የተሻሉ ስሪቶች</item>
+        <item quantity="one">ከዚህ አዲስ የሆነ %1$d ስሪት</item>
+        <item quantity="other">ከዚህ አዲስ የሆኑ %1$d ስሪቶች</item>
     </plurals>
     <plurals name="versions_older_than">
         <item quantity="one">ከ%1$d የቀደመ ስሪት</item>
         <item quantity="other">ከ%1$d የቀደሙ ስሪቶች</item>
     </plurals>
     <plurals name="versions_patch_count">
-        <item quantity="one">%1$d ጥገና</item>
-        <item quantity="other">%1$d ጥገናዎች</item>
+        <item quantity="one">%1$d ፓች</item>
+        <item quantity="other">%1$d ፓቾች</item>
     </plurals>
     <plurals name="versions_app_count">
         <item quantity="one">%1$d መተግበሪያ</item>
@@ -142,8 +142,8 @@
         <item quantity="other">በመሣሪያዎችዎ ላይ ለመጫን ዝግጁ ነው</item>
     </plurals>
     <plurals name="handoff_lede_ready_update">
-        <item quantity="one">በመሣሪያዎ ላይ ለመጫን ዝግጁ ነው፡፡ በ%2$s ላይ ያለ %1$s በቦታው ላይ ይዘመናል እንዲሁም የሥርዓተ-መተግበሪያ ዳታውን ይጠብቃል</item>
-        <item quantity="other">በመሣሪያዎችዎ ላይ ለመጫን ዝግጁ ነው፡፡ በ%2$s ላይ ያለ %1$s በቦታው ላይ ይዘመናል እንዲሁም የሥርዓተ-መተግበሪያ ዳታውን ይጠብቃል</item>
+        <item quantity="one">በመሣሪያዎ ላይ ለመጫን ዝግጁ ነው። በ%2$s ላይ ያለ %1$s በቦታው ላይ ይዘመናል እንዲሁም የመተግበሪያ ዳታውን ይጠብቃል</item>
+        <item quantity="other">በመሣሪያዎችዎ ላይ ለመጫን ዝግጁ ነው። በ%2$s ላይ ያለ %1$s በቦታው ላይ ይዘመናል እንዲሁም የመተግበሪያ ዳታውን ይጠብቃል</item>
     </plurals>
     <plurals name="handoff_lede_installing">
         <item quantity="one">በ%1$s ላይ እየተጫነ ነው። መሳሪያው የተገናኘ እንዲሆን ያድርጉ</item>
@@ -163,8 +163,8 @@
         <item quantity="other">%1$d መተግበሪያዎች ተደብቀዋል</item>
     </plurals>
     <plurals name="home_apps_unhidden_toast">
-        <item quantity="one">%1$d መተግበሪያ ከሽкрытие ወጥቷል</item>
-        <item quantity="other">%1$d መተግበሪያዎች ከሽкрытие ወጥተዋል</item>
+        <item quantity="one">%1$d መተግበሪያ ተገለጠ</item>
+        <item quantity="other">%1$d መተግበሪያዎች ተገለጡ</item>
     </plurals>
     <plurals name="home_dialog_unhide_all_message">
         <item quantity="one">%1$d የተደበቀ መተግበሪያ ወደ መተግበሪያዎች ዝርዝርዎ ይመለሳል</item>

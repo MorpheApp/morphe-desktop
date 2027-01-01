@@ -45,8 +45,8 @@
         <item quantity="other">%1$d тохиргоо "%2$s"-тэй таарлаа</item>
     </plurals>
     <plurals name="settings_app_cards_override_count">
-        <item quantity="one">%1$d карт үүнийг дагаварлана</item>
-        <item quantity="other">%1$d карт үүнийг дагаварлана</item>
+        <item quantity="one">%1$d карт үүнийг дарж бичнэ</item>
+        <item quantity="other">%1$d карт үүнийг дарж бичнэ</item>
     </plurals>
     <plurals name="home_detail_download_bundles">
         <item quantity="one">%1$d багцыг татаж авах</item>
@@ -155,8 +155,8 @@
         <item quantity="other">+%1$s коммит</item>
     </plurals>
     <plurals name="home_show_hidden_apps_count">
-        <item quantity="one">%1$d нууцлах апп-ыг харуулах</item>
-        <item quantity="other">%1$d нууцлах апп-уудыг харуулах</item>
+        <item quantity="one">%1$d нуугдсан апп-ыг харуулах</item>
+        <item quantity="other">%1$d нуугдсан апп-уудыг харуулах</item>
     </plurals>
     <plurals name="home_apps_hidden_toast">
         <item quantity="one">%1$d апп нууцлагдсан</item>
@@ -167,8 +167,8 @@
         <item quantity="other">%1$d апп-ыг ил гаргасан</item>
     </plurals>
     <plurals name="home_dialog_unhide_all_message">
-        <item quantity="one">%1$d нууцлах апп апп-ын жагсаалтад буцна</item>
-        <item quantity="other">Бүх %1$d нууцлах апп апп-ын жагсаалтад буцна</item>
+        <item quantity="one">%1$d нуугдсан апп таны апп-уудын жагсаалтад буцна</item>
+        <item quantity="other">Бүх %1$d нуугдсан апп таны апп-уудын жагсаалтад буцна</item>
     </plurals>
     <plurals name="notification_batch_patched_title">
         <item quantity="one">%1$d аппликейшн патчлагдсан</item>

@@ -282,6 +282,18 @@
     <string name="home_greeting_super_late_3">Endi shunchaki uyg'oq qolib patch qiling</string>
     <string name="home_greeting_super_late_4">Siz va serverlar, ikkalangiz ham uyg'oqsiz</string>
     <string name="home_greeting_super_late_5">Tungi va samarali</string>
+    <string name="home_greeting_halloween_1">Hiyla yoki yamoq?</string>
+    <string name="home_greeting_halloween_2">Bu APK’larda sharpalar yo‘q, biz tekshirdik</string>
+    <string name="home_greeting_halloween_3">Qo‘rqinchli mavsum, yangi yamoqlar</string>
+    <string name="home_greeting_halloween_4">Bu yo‘ldan yovuz narsa yamoq keltiradi</string>
+    <string name="home_greeting_winter_1">Bayram muborak, yangi yamoqlar</string>
+    <string name="home_greeting_winter_2">Qor yog‘sin, yamash davom etsin</string>
+    <string name="home_greeting_winter_3">Yangi yil, yangi yamoqlar</string>
+    <string name="home_greeting_winter_4">Qor bo‘ylab yamash</string>
+    <string name="home_greeting_new_year_1">Yangi yilingiz bilan!</string>
+    <string name="home_greeting_new_year_2">Yangi yamoqlargacha orqaga hisob</string>
+    <string name="home_greeting_new_year_3">Yangi yil, baribir reklamasiz ilovalar</string>
+    <string name="home_greeting_new_year_4">Eski versiyalar ketdi, yangilari keldi</string>
     <string name="home_action_reinstall_to_device">Qayta o'rnatish (ADB)</string>
     <string name="home_drag_overlay_title">Patch qilish uchun APK(lar)ni istalgan joyga tashlang</string>
     <string name="home_drag_overlay_subtitle">Tayyorlash &amp; tekshirish uchun 1 ta faylni tashlang · Batch Patcher'ni ochish uchun 2+ ta faylni tashlang</string>
@@ -367,11 +379,12 @@
     <string name="patch_selection_cmd_preview">Buyruq ko'rinishi</string>
     <string name="patch_selection_root_mode_description">Root mount rejimi</string>
     <string name="patch_selection_lock_unavailable">Root mount uchun mavjud emas</string>
+    <string name="patch_selection_lock_required">Majburiy</string>
     <string name="patch_selection_continue_on_error_tooltip">Hatto patch xatosi yuz bersa ham patch qilishni davom ettirish</string>
     <string name="patch_selection_continue_on_error_description">Xatolik bo'lsa ham davom ettirish</string>
     <string name="patch_selection_no_patches_found">Patchlar topilmadi</string>
     <string name="patch_selection_no_source_patches_for_app">Yoqilgan manbalaringizning hech birida ushbu ilova uchun patchlar yo'q</string>
-    <string name="patch_selection_no_search_matches">Qidiruv bo'yicha patchlar topilmadi</string>
+    <string name="patch_selection_search_no_matches">"%1$s" ga mos keladigan patchlar topilmadi</string>
     <string name="patch_selection_action_patch">Patch (%1$d)</string>
     <string name="patch_selection_filter_selected">Tanlangan</string>
     <string name="patch_selection_configure_options_description">Opsiyalarni sozlash</string>
@@ -402,7 +415,7 @@
     <string name="patch_selection_arch_keep">saqlash</string>
     <string name="patch_selection_arch_strip">olib tashlash</string>
     <string name="patch_selection_arch_not_in_apk">apkda mavjud emas</string>
-    <string name="patch_selection_no_matches_in_bundle">Ushbu paketda mos keladigan natijalar yo'q</string>
+    <string name="patch_selection_bundle_search_no_matches">Ushbu paketdagi hech bir patch "%1$s" ga mos kelmaydi</string>
     <string name="patch_selection_error_patches_file_missing">Patchlar fayli topilmadi va uni yuklab olib bo'lmadi: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Patchlar ro'yxatini chiqarishda xatolik yuz berdi: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Ekvivalent CLI buyrug'i ko'rinishini ko'rish</string>
@@ -522,8 +535,8 @@
     <string name="patcher_field_source">Manba</string>
     <string name="result_adb_root_not_detected">%1$s qurilmasida root kirish aniqlanmadi. Magisk/KernelSU/APatch o'rnatilganiga va su ruxsati berilganiga ishonch hosil qiling</string>
     <string name="result_adb_stock_app_not_installed">%2$s qurilmasida %1$s standart ilovasi o'rnatilmagan. Mount qilishdan oldin rasmiy ilovani o'rnating</string>
-    <string name="result_adb_mount_version_mismatch">%3$s dagi standart ilova versiyasi v%1$s, ammo patch qilingan APK versiyasi v%2$s. Root mount uchun versiyalar bir xil bo"lishi kerak</string>
-    <string name="result_adb_mount_abi_mismatch">%3$s qurilmasi %1$s, ammo APK faqat [%2$s] ni o"z ichiga olgan. Native kutubxonalar yuklanmaydi</string>
+    <string name="result_adb_mount_version_mismatch">%3$s dagi standart ilova versiyasi v%1$s, ammo patch qilingan APK versiyasi v%2$s. Root mount uchun versiyalar bir xil bo'lishi kerak</string>
+    <string name="result_adb_mount_abi_mismatch">%3$s qurilmasi %1$s, ammo APK faqat [%2$s] ni o'z ichiga olgan. Native kutubxonalar yuklanmaydi</string>
     <string name="result_adb_not_found_hint">ADB topilmadi. To'g'ridan-to'g'ri o'rnatishni yoqish uchun Android SDK Platform Tools'ni o'rnating</string>
     <!-- Batch Patching -->
     <string name="batch_patch_title">Ommaviy patchlash</string>
@@ -540,7 +553,7 @@
     <string name="batch_patch_policy_mixed_title">Tugagach o'rnatish &amp; montaj qilish</string>
     <string name="batch_patch_policy_mixed_desc">Tuzatish tugagach, tanlangan ADB qurilmasiga tuzatilgan ilovalarni avtomatik ravishda o'rnatish yoki root-mount qilish</string>
     <string name="batch_patch_policy_target_device">Maqsadli qurilma: %1$s</string>
-    <string name="batch_patch_multi_source_warning_title">Birkamta tuzatish manbalari birlashtirildi</string>
+    <string name="batch_patch_multi_source_warning_title">Bir nechta patch manbalari birlashtirildi</string>
     <string name="batch_patch_multi_source_warning">Ba'zi navbatdagi ilovalar bir nechta yoqilgan manbalardan patchlarni birlashtiradi. Kutilmagan nizolar yuzaga kelsa, har bir ilovaning tanlovini ko'rib chiqing</string>
     <string name="batch_patch_summary_saved_hint">Patch qilingan APKlar chiqish papkasiga saqlandi va o'rnatishga tayyor</string>
     <string name="batch_patch_action_start">Batchni boshlash (%1$d)</string>
@@ -646,7 +659,7 @@
     <string name="icon_studio_effect_stroke">Kontur</string>
     <string name="icon_studio_adjust_width">Kenglik</string>
     <string name="icon_studio_save_icon_button">Belgini saqlash</string>
-    <string name="icon_studio_foreground_label">Old plan</string>
+    <string name="icon_studio_foreground_label">Oldingi plan</string>
     <string name="icon_studio_add_image_button">Rasm</string>
     <string name="icon_studio_add_text_button">Matn</string>
     <string name="icon_studio_add_shape_button">Shakl</string>
@@ -697,16 +710,32 @@
     <string name="sources_page_summary">%2$d tadan %1$d tasi yoqilgan, %4$d ta ilovada %3$d ta patch</string>
     <string name="sources_page_priority_hint">Prioritetni belgilash uchun manbalarni suring. Agar ikkita manba bir xil patchga ega bo'lsa, kichik raqamli manba ustunlikka ega bo'ladi</string>
     <string name="sources_page_reloading">Manbalar qayta yuklanmoqda…</string>
+    <string name="sources_page_reorder_disabled_hint">Manbalarni ustuvorlik tartibida joylashtirish uchun Qo'lda saralash rejimiga o'ting va filtrlarni tozalang</string>
+    <string name="sources_sort_manual">Qo'lda</string>
+    <string name="sources_sort_enabled_first">Avval yoqilganlar</string>
+    <string name="sources_sort_last_updated">Oxirgi yangilangan</string>
+    <string name="sources_sort_name_asc">Nom (A dan Z gacha)</string>
+    <string name="sources_sort_name_desc">Nom (Z dan A gacha)</string>
+    <string name="sources_filter_all">Hammasi</string>
+    <string name="sources_filter_enabled">Yoqilgan</string>
+    <string name="sources_filter_disabled">O'chirilgan</string>
+    <string name="sources_filter_needs_attention">E'tibor talab etadi</string>
+    <string name="sources_search_hint">Manbalarni yoki ilovalarni qidiring</string>
+    <string name="sources_search_no_matches">"%1$s" ga mos manbalar topilmadi</string>
+    <string name="sources_filter_empty_enabled">Yoqilgan manbalar yo'q</string>
+    <string name="sources_filter_empty_disabled">O'chirilgan manbalar yo'q</string>
+    <string name="sources_filter_empty_issues">E'tibor talab etadigan manbalar yo'q</string>
+    <string name="sources_clear_filters">Barcha manbalarni ko'rsatish</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Manager­dan import qilish</string>
-    <string name="sources_import_step_export">Morphe Manager­da Sozlamalar → Zaxira nusxa → Morphe sozlamalari bo¶limini oching va Eksport tugmasini bosing</string>
+    <string name="sources_import_step_export">Morphe Manager’da Sozlamalar → Zaxira nusxalash → Morphe sozlamalari bo‘limini oching va Eksport tugmasini bosing</string>
     <string name="sources_import_step_save">Manbalar bandini belgilangan holda qoldiring va faylni saqlang</string>
-    <string name="sources_import_step_choose">Faylni ushbu kompyuterga ko¶chiring va quyida uni tanlang</string>
-    <string name="sources_import_local_note">Mahalliy .mpp fayllari import qilinmaydi. Ularni Manbani qo¶shish orqali qayta qo¶shing</string>
+    <string name="sources_import_step_choose">Faylni ushbu kompyuterga ko‘chiring va quyida uni tanlang</string>
+    <string name="sources_import_local_note">Mahalliy .mpp fayllari import qilinmaydi. Ularni Manbani qo‘shish orqali qayta qo‘shing</string>
     <string name="sources_import_choose_file">Faylni tanlang</string>
     <string name="sources_import_error_invalid">Bu Morphe Manager­dan eksport qilingan sozlamalar fayli emas</string>
     <string name="sources_import_error_empty">Ushbu faylda import qilinadigan manbalar yo'q. Uni Managerdan eksport qilayotganda Manbalar bandini tanlang</string>
-    <string name="sources_import_added_and_skipped">%1$d ta qo¶shildi, %2$d ta tashlab ketildi</string>
+    <string name="sources_import_added_and_skipped">%1$d ta qo‘shildi, %2$d ta tashlab ketildi</string>
     <string name="sources_export">Manager uchun eksport</string>
     <string name="sources_export_local_note">Mahalliy .mpp fayllari kiritilmagan</string>
     <string name="sources_export_success">Manbalar eksport qilindi. Managerda faylni "Mavjudlar bilan birlashtirish" yordamida import qiling</string>
@@ -715,7 +744,7 @@
     <string name="source_card_refresh_tooltip">Qayta tekshirish</string>
     <string name="source_card_refresh_description">%1$s ni qayta tekshirish</string>
     <string name="source_card_pull_request">Pull request</string>
-    <string name="source_card_pinned">Qadalgand</string>
+    <string name="source_card_pinned">Qadallangan</string>
     <string name="source_card_cached">Keshda</string>
     <string name="source_card_cached_tip">Ushbu manba bilan aloqa o'rnatib bo'lmadi. Yuklab olingan nusxadan foydalanilmoqda</string>
     <string name="source_card_patches">Patchlar</string>
@@ -749,6 +778,7 @@
     <string name="source_card_priority">Prioritet %1$d</string>
     <string name="source_card_enable_description">%1$s ni yoqish</string>
     <string name="versions_search_hint">Versiyalarni qidirish</string>
+    <string name="versions_rail_search_no_matches">"%1$s" ga mos versiyalar topilmadi</string>
     <string name="versions_in_use">Ishlatilmoqda</string>
     <string name="versions_downloaded">Yuklab olindi</string>
     <string name="versions_following_stable">Barqaror versiyani kuzatish</string>
@@ -771,6 +801,7 @@
     <string name="versions_universal_scope">Har qanday ilova</string>
     <string name="versions_new_app">Yangi ilova</string>
     <string name="versions_search_apps_and_patches">Ilovalar va patchlarni qidirish</string>
+    <string name="versions_search_no_matches">"%1$s" ga mos ilovalar yoki patchlar topilmadi</string>
     <string name="versions_patch_removed">Olib tashlangan</string>
     <string name="versions_patch_off">Standart holatda ochiq emas</string>
     <string name="versions_patch_off_tip">Qo'lda yoqilmaguncha, standart holatda o'chirilgan</string>
@@ -788,7 +819,7 @@
     <string name="source_remove_title">%1$s o'chirilsinmi?</string>
     <string name="source_remove_body">Uning patchlari endi mavjud bo'lmaydi. Ushbu manbani keyinroq qayta qo'shishingiz mumkin</string>
     <string name="source_prerelease_title">Pre-reliz patchlarini yoqish?</string>
-    <string name="source_prerelease_body">Pre-reliz versiyalar hali ishlab chiqilmoqda. Patchlar ishlamasligi yoki ilovani buzishi mumkin, shuningdek, funksiyalar ogohlantirissiz o'zgarishi mumkin</string>
+    <string name="source_prerelease_body">Pre-reliz versiyalar hali ishlab chiqilmoqda. Patchlar ishlamasligi yoki ilovani buzishi mumkin, shuningdek, funksiyalar ogohlantirishsiz o'zgarishi mumkin</string>
     <string name="source_prerelease_confirm">Yoqish</string>
     <string name="patch_source_dialog_kind_local">Lokal</string>
     <string name="patch_source_dialog_builtin_note">Bu ichki patch manbai. Uning nomi va joylashuvini o'zgartirib bo'lmaydi. Uning kartasida barqaror va pre-release versiyalari o'rtasida almashing</string>
@@ -887,13 +918,13 @@
     <string name="home_updating_sources">Manbalar yangilanmoqda…</string>
     <string name="home_update_success">Manbalar yangilanishi yakunlandi</string>
     <string name="home_update_success_subtitle">Manbalaringiz yangilandi</string>
-    <string name="home_sources_failed_title"> patch manbalari mavjud emas</string>
+    <string name="home_sources_failed_title">Ba'zi patch manbalari mavjud emas</string>
     <string name="home_blocked_source_title">Bloklangan patch manbasi aniqlandi</string>
-    <string name="home_multi_source_hint_title">Birkatorli patch manbalari yoqilgan</string>
+    <string name="home_multi_source_hint_title">Bir nechta patch manbalari yoqilgan</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Ochiq kodli litsenziyalar</string>
-    <string name="licenses_dialog_empty_failed">// litsenziyalarni yuklab bo'lmadi</string>
-    <string name="licenses_dialog_empty_no_matches">// mos keladiganlar topilmadi</string>
+    <string name="licenses_dialog_empty_failed">Litsenziyalarni yuklashda xatolik yuz berdi</string>
+    <string name="licenses_search_no_matches">"%1$s" ga mos kutubxonalar topilmadi</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d ta mos keldi</string>
     <string name="licenses_search_placeholder">Kutubxonalar, SPDX id yoki uniqueId bo'yicha qidiring…</string>
     <string name="licenses_row_authors_label">Mualliflar</string>
@@ -902,7 +933,7 @@
     <string name="licenses_notice_button">Eslatma</string>
     <string name="licenses_notice_title">Morphe bildirishnomasi</string>
     <string name="licenses_notice_subtitle">Talab qilingan atributsiya &amp; kafolat bayonoti (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// litsenziyaning to'liq matni kiritilmagan</string>
+    <string name="licenses_text_not_bundled">Litsenziyaning to'liq matni kiritilmagan</string>
     <string name="licenses_text_open_canonical">Kanonik litsenziya matnini ochish:</string>
     <string name="licenses_text_open_license_button">Litsenziyani ochish</string>
     <!-- Settings -->
@@ -943,11 +974,11 @@
     <string name="settings_language_display_title">Ko‘rinadigan til</string>
     <string name="settings_language_display_desc">Crowdin-da hamjamiyat tomonidan tarjima qilingan</string>
     <string name="settings_reset_appearance">Tashqi ko‘rinishni tiklash</string>
-    <string name="settings_search_no_results_for">"%1$s" ga mos keladigan natijalar topilmadi</string>
+    <string name="settings_search_no_results_for">"%1$s" ga mos sozlamalar topilmadi</string>
     <string name="settings_lock_title">%1$s patch qilinmoqda</string>
     <string name="settings_lock_title_unknown">Patchlash</string>
     <string name="settings_lock_description">Patch jarayoni davom etayotgan vaqtda patch natijasiga ta'sir qiluvchi sozlamalar bloklanadi. Tashqi ko‘rinish sozlamalari mavjud bo‘lib qoladi</string>
-    <string name="settings_lock_view_progress">Kavshatishni ko‘rish</string>
+    <string name="settings_lock_view_progress">Jarayonni ko‘rish</string>
     <string name="settings_footer_app">Ilova</string>
     <string name="settings_footer_device">Qurilma</string>
     <string name="settings_footer_disk">Disk</string>
@@ -983,7 +1014,7 @@
     <string name="settings_after_install_subtitle">Ulangan qurilma kerak</string>
     <string name="settings_signing_subtitle">Patch qilingan APK-larni imzolash uchun foydalaniladigan Keystore</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android faqat bir xil kalit bilan imzolangan ilovani yangilaydi. Agar o'rnatilgan ilova boshqa kalitdan foydalansa, shu yerdan o'sha kalit omborini tanlang. Morphe Manager o'z kalitini Sozlamalar $\rightarrow$ Zaxira nusxalash $\rightarrow$ Imzo kaliti bo'limida eksport qiladi</string>
+    <string name="settings_signing_same_key_note">Android faqat bir xil kalit bilan imzolangan ilovani yangilaydi. Agar o'rnatilgan ilova boshqa kalitdan foydalansa, shu yerdan o'sha kalit omborini tanlang. Morphe Manager o'z kalitini Sozlamalar → Zaxira nusxalash → Imzo kaliti bo'limida eksport qiladi</string>
     <string name="settings_strip_libs_subtitle">Patch qilingan APKda faqat tanlangan architekturalar saqlanadi</string>
     <string name="settings_developer_subtitle">Patch ishlab chiquvchilari uchun</string>
     <string name="settings_about_up_to_date">Oxirgi versiyasi</string>
@@ -992,14 +1023,14 @@
     <string name="settings_network_subtitle">Patch manbalaringizdan tashqaridagi tashqi so'rovlar</string>
     <string name="settings_adb_subtitle">ADB va ulangan qurilma talab qilinadi</string>
     <string name="settings_adb_running">Ishlamoqda</string>
-    <string name="settings_adb_get_platform_tools">Platform Toolsíni yuklab oling</string>
+    <string name="settings_adb_get_platform_tools">Platform Toolsni yuklab oling</string>
     <string name="settings_adb_needs_auto_start">Bundan foydalanish uchun ADB avtomatik ishga tushishini yoqing</string>
-    <string name="settings_delete_apk_title">Oørnatilgandan soøng APKíni oøchirish</string>
+    <string name="settings_delete_apk_title">O'rnatilgandan so'ng APKni o'chirish</string>
     <string name="settings_delete_apk_keep">Saqlash</string>
     <string name="settings_delete_apk_success">Muvaffaqiyatli yakunlangach</string>
     <string name="settings_delete_apk_always">Doimo</string>
-    <string name="settings_delete_apk_desc_keep">Oørnatilgandan soøng modifikatsiya qilingan APKíni ushbu kompyuterda saqlash</string>
-    <string name="settings_delete_apk_desc_success">Muvaffaqiyatli oørnatilgandan soøng modifikatsiya qilingan APKíni oøchiradi. Agar oørnatish muvaffaqiyatsiz tugasa, saqlab qolinadi</string>
+    <string name="settings_delete_apk_desc_keep">O'rnatilgandan so'ng patch qilingan APKni ushbu kompyuterda saqlash</string>
+    <string name="settings_delete_apk_desc_success">Muvaffaqiyatli o'rnatilgandan so'ng patch qilingan APKni o'chiradi. Agar o'rnatish muvaffaqiyatsiz tugasa, saqlab qolinadi</string>
     <string name="settings_delete_apk_desc_always">Har bir o'rnatish urinchoqidan keyin, hatto o'rnatish muvaffaqiyatsiz tugasa ham, patch qilingan APK faylini o'chirish</string>
     <string name="settings_foreign_key_title">Imzo ziddiyati yuz berganda</string>
     <string name="settings_foreign_key_ask">Har safar so'rash</string>
@@ -1082,7 +1113,7 @@
     <string name="settings_section_language">Til</string>
     <string name="settings_language_dialog_title">Ilova tili</string>
     <string name="settings_language_translate_title">Morphe tarjimasiga yordam bering</string>
-    <string name="settings_language_search_no_results">Natijalar topilmadi</string>
+    <string name="settings_language_search_no_matches">"%1$s" ga mos tillar topilmadi</string>
     <string name="settings_appearance_translation_language">Kontentni quyidagi tilga tarjima qilish</string>
     <string name="settings_appearance_translation_language_automatic_description">Ilova tili yoki ilova ingliz tilida bo'lganda tizim tili</string>
     <string name="settings_section_theme">Mavzu</string>
@@ -1124,6 +1155,8 @@
     <string name="settings_background_particles">Zarrachalar</string>
     <string name="settings_background_lava">Lava lampasi</string>
     <string name="settings_background_matrix">Matritsa</string>
+    <string name="settings_background_halloween">Xellouin</string>
+    <string name="settings_background_fireworks">Salyut</string>
     <string name="settings_background_random">Tasodifiy</string>
     <string name="settings_background_random_active">Hozirda ijro etilmoqda %1$s</string>
     <string name="settings_background_random_interval_title">Fonni o'zgartirish</string>
@@ -1135,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">Har uch mahalliy kalendar kunda o'zgaradi</string>
     <string name="settings_toggle_parallax_label">Parallaks effekti</string>
     <string name="settings_toggle_parallax_desc">Fon sichqoncha bilan birga siljiydi</string>
+    <string name="settings_appearance_seasonal_themes">Mavsumiy mavzular</string>
+    <string name="settings_appearance_seasonal_themes_description">Bayramlarda tantanali fonlar va tabriklar</string>
+    <string name="settings_appearance_seasonal_background_notice">Mavsumiy mavzular yoqilgan bo‘lsa, %1$s foni %2$s gacha yoqilgan bo‘ladi</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Ekspert rejimi</string>
     <string name="settings_toggle_expert_mode_desc">Patchlarni tanlash va konfiguratsiyasi ustidan to'liq nazorat</string>
@@ -1241,11 +1277,11 @@
     <string name="settings_signing_generated_button">Kalitlar ombori yaratildi</string>
     <string name="settings_signing_generate_button">Keystore yaratish</string>
     <string name="settings_signing_generate_dialog_title">Yangi keystore</string>
-    <string name="settings_signing_generate_dialog_message">Ushbu maàlumotlarni saqlang. Ushbu keystore bilan imzolangan ilovani yangilash uchun xuddi shu keystore va maàlumotlar talab qilinadi</string>
+    <string name="settings_signing_generate_dialog_message">Ushbu ma'lumotlarni saqlang. Ushbu keystore bilan imzolangan ilovani yangilash uchun xuddi shu keystore va ma'lumotlar talab qilinadi</string>
     <string name="settings_signing_generate_dialog_optional">Ixtiyoriy</string>
     <string name="settings_signing_generate_dialog_choose">Saqlash joyini tanlang…</string>
-    <string name="settings_signing_generate_dialog_required">Alias va kalit paroli boèsh boèlmasligi kerak</string>
-    <string name="settings_signing_generate_new_hint">Yangi keystore yaratish va u bilan patch qilingan APK larga imzo qoèyish uchun parol va aliasni belgilang</string>
+    <string name="settings_signing_generate_dialog_required">Alias va kalit paroli bo'sh bo'lmasligi kerak</string>
+    <string name="settings_signing_generate_new_hint">Yangi keystore yaratish va u bilan patch qilingan APKlarga imzo qo'yish uchun parol va aliasni belgilang</string>
     <string name="settings_signing_certificate_button">Sertifikat</string>
     <string name="settings_signing_export_button">Eksport qilish</string>
     <string name="settings_signing_picker_export_title">Keystoreni eksport qilish</string>
@@ -1318,7 +1354,7 @@
     <string name="about_link_donate">Donatsiya</string>
     <string name="about_link_translations">Tarjimalar</string>
     <string name="contributors">Hissa qo'shganlar</string>
-    <string name="contributors_ranking">Hissalar bo"yicha reyting</string>
+    <string name="contributors_ranking">Hissalar bo'yicha reyting</string>
     <string name="contributors_all_time">Barcha vaqtlar uchun</string>
     <string name="contributors_6_months">Oxirgi 6 oy</string>
     <string name="contributors_3_months">Oxirgi 3 oy</string>
@@ -1395,7 +1431,7 @@
     <string name="handoff_lede_no_device">O"rnatish uchun qurilmani USB yoki Wi-Fi orqali ulang</string>
     <string name="handoff_lede_no_device_auto">Aniqlanganda avtomatik o"rnatish uchun qurilmani ulang</string>
     <string name="handoff_lede_adb_off">APK ni qurilmangizga qo"lda nusxalang yoki to"g"ridan-to"g"ri o"rnatish uchun ADB ni yoqing</string>
-    <string name="handoff_lede_adb_missing">APK faylini qurilmangizga qo"lda nushalang yoki to"g"ridan-to"g"ri o"rnatish uchun Android SDK Platform Tools dasturini o"rnating</string>
+    <string name="handoff_lede_adb_missing">APK faylini qurilmangizga qo'lda nusxalang yoki to'g'ridan-to'g'ri o'rnatish uchun Android SDK Platform Tools dasturini o'rnating</string>
     <string name="handoff_lede_other_key">%1$s da allaqachon boshqa kalit bilan imzolangan %2$s mavjud</string>
     <string name="handoff_lede_other_key_auto">%1$s da allaqachon boshqa kalit bilan imzolangan %2$s mavjud. Tasdiqlash uchun avtomatik o"rnatish to"xtatildi</string>
     <string name="handoff_lede_apk_gone">Patch qilingan APK endi ushbu kompyuterda yo"q. O"rnatish uchun ilovani qayta patch qiling</string>
@@ -1465,7 +1501,7 @@
     <string name="handoff_unmount">Ulanishni uzish</string>
     <string name="handoff_another_phone">Boshqa qurilma</string>
     <string name="handoff_fail_other_key_title">%2$s dagi %1$s boshqa kalitdan foydalanadi</string>
-    <string name="handoff_fail_other_key_desc">O'rnatilgan ilova boshqa kalit bilan imzolangan. Uni almashtiring yoki bir xil kalit ombori bilan imzolang. Agar Morphe Manager uni patch qilgan bo'lsa, kalitni Sozlamalar $\rightarrow$ Zaxira nusxalash $\rightarrow$ Imzo kaliti bo'limida eksport qiling, bu yerdagi imzo sozlamalaridan uni tanlang va qaytadan patch qiling</string>
+    <string name="handoff_fail_other_key_desc">O'rnatilgan ilova boshqa kalit bilan imzolangan. Uni almashtiring yoki bir xil kalit ombori bilan imzolang. Agar Morphe Manager uni patch qilgan bo'lsa, kalitni Sozlamalar → Zaxira nusxalash → Imzo kaliti bo'limida eksport qiling, bu yerdagi imzo sozlamalaridan uni tanlang va qaytadan patch qiling</string>
     <string name="handoff_fail_version_title">Tizim %1$s versiyasi mos kelmadi</string>
     <string name="handoff_fail_version_desc">Root mount ushbu APK bilan bir xil versiyani talab qiladi. Avval Google Play'dan tizim ilovasini yangilang</string>
     <string name="handoff_fail_no_stock_title">Tizim %1$s o'rnatilmagan</string>
@@ -1479,9 +1515,9 @@
     <string name="handoff_copy_error">Nusxalashda xatolik</string>
     <string name="handoff_signing_settings">Imzolash sozlamalari</string>
     <string name="handoff_other_key_title">%1$s dagi %2$s boshqa kalitdan foydalanadi</string>
-    <string name="handoff_other_key_desc">Android boshqa kalit bilan imzolangan ilovani yangilay olmaydi. Mavjud ilovani almashtiring yoki bir xil kalit ombori bilan imzolang. Agar Morphe Manager uni patch qilgan bo'lsa, kalitni Sozlamalar $\rightarrow$ Zaxira nusxalash $\rightarrow$ Imzo kaliti bo'limida eksport qiling, bu yerdagi imzo sozlamalaridan uni tanlang va qaytadan patch qiling</string>
+    <string name="handoff_other_key_desc">Android boshqa kalit bilan imzolangan ilovani yangilay olmaydi. Mavjud ilovani almashtiring yoki bir xil kalit ombori bilan imzolang. Agar Morphe Manager uni patch qilgan bo'lsa, kalitni Sozlamalar → Zaxira nusxalash → Imzo kaliti bo'limida eksport qiling, bu yerdagi imzo sozlamalaridan uni tanlang va qaytadan patch qiling</string>
     <string name="handoff_replace_and_install">Almashtirish va o"rnatish</string>
-    <string name="handoff_wipe_title">Avval %2$sdan %1$snı o‘chirib tashlang</string>
+    <string name="handoff_wipe_title">Avval %2$sdan %1$sni o‘chirib tashlang</string>
     <string name="handoff_wipe_desc">O‘chirib tashlash barcha ilova ma’lumotlarini butunlay o‘chiradi. Patch qilingan ilova yangidan ishga tushadi</string>
     <string name="handoff_uninstall_and_install">O‘chirib tashlash va o‘rnatish</string>
     <string name="handoff_install_anyway">Baribir o‘rnatish</string>
@@ -1490,7 +1526,7 @@
     <string name="handoff_temp_cleaned_auto_hint">Patch qilishdan so‘ng darhol %1$s bo‘shatildi</string>
     <string name="handoff_temp_cleaned_hint">%1$s bo'shatildi</string>
     <string name="handoff_temp_left">%1$s vaqtinchalik fayllar qoldi</string>
-    <string name="handoff_temp_left_hint">Avtomatik tozalash o‘chirolgan. Fayllar tozalanmaguncha saqlanadi</string>
+    <string name="handoff_temp_left_hint">Avtomatik tozalash o‘chirilgan. Fayllar tozalanmaguncha saqlanadi</string>
     <string name="handoff_clean_up">Tozalash</string>
     <string name="handoff_original_kept">Asl APK saqlandi</string>
     <string name="handoff_original_kept_hint">APKni qayta tanlamasdan keyinroq patch qilish mumkin</string>

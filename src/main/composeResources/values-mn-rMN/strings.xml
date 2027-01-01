@@ -256,19 +256,19 @@
     <string name="home_inspector_updates_title">Шинэчлэлтүүд бэлэн (%1$d)</string>
     <string name="home_inspector_idle_hint">Хувилбар, эх сурвалж &amp; татаж авах холбоосыг шалгахын тулд апп сонгоно уу</string>
     <!-- Home Screen - Time-of-day greetings -->
-    <string name="home_greeting_1">Аль ямар апп-ыг патлахыг хүсэж байна вэ?</string>
+    <string name="home_greeting_1">Ямар апп-ыг патчлахыг хүсэж байна вэ?</string>
     <string name="home_greeting_2">Апп-уудыг дахин домог болгоход бэлэн үү?</string>
-    <string name="home_greeting_3">Бэлтгэж аваарай, патлах цаг боллоо</string>
+    <string name="home_greeting_3">Бэлтгэж аваарай, патчлах цаг боллоо</string>
     <string name="home_greeting_4">Өөр нэг өдөр, зар сурталчилгаагүй шинэ бүтээл</string>
     <string name="home_greeting_5">Зар сурталчилгаа үзэхийг хүсэж байна уу? Би ч бас үгүй</string>
-    <string name="home_greeting_6">Апп-уудыг тааруу болгоцгооё</string>
-    <string name="home_greeting_7">Өнөөдрийн урьдчилсан таамаглал: Патлах магадлал 100%</string>
+    <string name="home_greeting_6">Апп-уудыг зөв ажиллуулцгаая</string>
+    <string name="home_greeting_7">Өнөөдрийн урьдчилсан таамаглал: патчлах магадлал 100%</string>
     <string name="home_greeting_8">Дутмаг зүйлийг гайхалтай болгоход бэлэн үү?</string>
     <string name="home_greeting_9">Апп-уудыг өөрсдөөс нь өнөөдрөөс эхлэн аварч байна</string>
     <string name="home_greeting_10">Кофе болон сайн патчаар тэжээгдсэн</string>
-    <string name="home_greeting_morning_1">Сэрээд патлаарай</string>
-    <string name="home_greeting_morning_2">Өглөөний мэнд! Апп-ууд өөрсдөө патлагдахгүй шүү дээ</string>
-    <string name="home_greeting_afternoon_1">Өдөрвөөх залгуулах уу? Юм нэг патчлаарай</string>
+    <string name="home_greeting_morning_1">Сэрээд патчлаарай</string>
+    <string name="home_greeting_morning_2">Өглөөний мэнд! Апп-ууд өөрсдөө патчлагдахгүй шүү дээ</string>
+    <string name="home_greeting_afternoon_1">Үдээс хойш ядарч байна уу? Юм нэг патчлаарай</string>
     <string name="home_greeting_afternoon_2">Өдрийн хоолны дараах патчинг гэвэл өөр мэдрэмж төрүүлдэг</string>
     <string name="home_greeting_afternoon_3">Өдрийн ээлж: патчинг хувилбар</string>
     <string name="home_greeting_evening_1">Сайн орой! Оройн патч өөр мэдрэмж төрүүлдэг</string>
@@ -278,11 +278,22 @@
     <string name="home_greeting_late_night_2">Шөнийн патчинг сесс үү? Хүндэтгэл үзүүлье</string>
     <string name="home_greeting_late_night_3">Шөнийн шувуу горим: идэвхжлээ</string>
     <string name="home_greeting_super_late_1">Патчинг хийх оргил цаг... гэж хэлдэг</string>
-    <string name="home_greeting_super_late_2">Унтаж чадкахгүй байна уу? Юм нэг патчлаарай</string>
+    <string name="home_greeting_super_late_2">Унтаж чадахгүй байна уу? Юм нэг патчлаарай</string>
     <string name="home_greeting_super_late_3">Одоо бол унтахгүй байгаад патчлаарай</string>
-    <string name="home_greeting_super_late_4">Та болон серверүүд, хоёулаа сэрглэж байна</string>
+    <string name="home_greeting_super_late_4">Та болон серверүүд, хоёулаа сэрүүн байна</string>
     <string name="home_greeting_super_late_5">Шөнийн амгалан, бүтээлч</string>
+    <string name="home_greeting_halloween_1">Шидэм үү, патч уу?</string>
+    <string name="home_greeting_halloween_2">Эдгээр APK-д чөтгөр байхгүй, бид шалгасан</string>
+    <string name="home_greeting_halloween_3">Аймшигт улирал, шинэ патчууд</string>
+    <string name="home_greeting_halloween_4">Аймшигт зүйл патч руу ирж байна</string>
+    <string name="home_greeting_winter_1">Баярын мэнд, шинэ патчууд</string>
     <string name="home_greeting_winter_2">Цас орж, патч ч ирлээ</string>
+    <string name="home_greeting_winter_3">Шинэ жил, шинэ патчууд</string>
+    <string name="home_greeting_winter_4">Цасан дундуур патчлах</string>
+    <string name="home_greeting_new_year_1">Шинэ жилийн мэнд!</string>
+    <string name="home_greeting_new_year_2">Шинэ патчуудыг хүлээж байна</string>
+    <string name="home_greeting_new_year_3">Шинэ жил, хэвээрээ зар сурталчилгаагүй апп-ууд</string>
+    <string name="home_greeting_new_year_4">Хуучин хувилбаруудыг хаяж, шинийг угтъя</string>
     <string name="home_action_reinstall_to_device">Дахин суулгах (ADB)</string>
     <string name="home_drag_overlay_title">Засварлахын тулд APK(ууд)-ыг хаана ч тавина уу</string>
     <string name="home_drag_overlay_subtitle">Бэлдэж шалгахын тулд 1 файл тавь &amp; Batch Patcher-ийг нээхийн тулд 2+ файл тавь</string>
@@ -342,7 +353,7 @@
     <string name="home_detail_choose_source">Патчийн сурвалж сонгох</string>
     <string name="home_advice_unsupported_by_patches">v%1$s-ыг хамгийн сүүлийн патчууд дэмжихгүй боллоо</string>
     <string name="home_date_yesterday">өчигдөр</string>
-    <string name="home_date_seconds_ago">%1$d секүүн geleden</string>
+    <string name="home_date_seconds_ago">%1$d секундын өмнө</string>
     <string name="home_date_minutes_ago">%1$d минутын өмнө</string>
     <string name="home_date_hours_ago">%1$d цагийн өмнө</string>
     <string name="home_date_days_ago">%1$d хоногийн өмнө</string>
@@ -368,11 +379,12 @@
     <string name="patch_selection_cmd_preview">Тушаалын урьдчилан харах</string>
     <string name="patch_selection_root_mode_description">Root mount-ын горим</string>
     <string name="patch_selection_lock_unavailable">Root mount-д боломжгүй</string>
+    <string name="patch_selection_lock_required">Шаардлагатай</string>
     <string name="patch_selection_continue_on_error_tooltip">Патч алдаа гарсан ч патчлах үйлдлийг үргэлжлүүлэх</string>
     <string name="patch_selection_continue_on_error_description">Алдаа гарсан ч үргэлжлүүлэх</string>
     <string name="patch_selection_no_patches_found">Патч олдсонгүй</string>
     <string name="patch_selection_no_source_patches_for_app">Таны идэвхжүүлсэн эх сурвалжуудын аль нь ч энэ апп-д зориулсан патч байхгүй байна</string>
-    <string name="patch_selection_no_search_matches">Хайлттай тохирох патч олдсонгүй</string>
+    <string name="patch_selection_search_no_matches">"%1$s" утгатай тохирох патч олдсонгүй</string>
     <string name="patch_selection_action_patch">Патчлах (%1$d)</string>
     <string name="patch_selection_filter_selected">Сонгосон</string>
     <string name="patch_selection_configure_options_description">Сонголтыг тохируулах</string>
@@ -403,7 +415,7 @@
     <string name="patch_selection_arch_keep">хадгалах</string>
     <string name="patch_selection_arch_strip">цэвэрлэх</string>
     <string name="patch_selection_arch_not_in_apk">apk-д байхгүй</string>
-    <string name="patch_selection_no_matches_in_bundle">Энэ багцад тохирох зүйл алга</string>
+    <string name="patch_selection_bundle_search_no_matches">Энэхүү багцад "%1$s" утгатай тохирох патч олдсонгүй</string>
     <string name="patch_selection_error_patches_file_missing">Патчийн файл олдсонгүй, татаж авч чадсангүй: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Нөхөх файлуудын жагсаалтыг гаргаж чадсангүй: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Тухайн CLI командыг урьдчилан харах</string>
@@ -420,7 +432,7 @@
     <string name="patch_selection_option_hint_text">текст</string>
     <string name="patch_option_recommended_size">Зөвлөмж: %1$dx%2$d</string>
     <string name="patch_option_list_empty">Утга хоосон байж болохгүй</string>
-    <string name="patch_option_list_duplicate">Элэнх хэдийн жагсаалтад байна</string>
+    <string name="patch_option_list_duplicate">Зүйл аль хэдийн жагсаалтад байна</string>
     <string name="patch_option_list_empty_state">Одоогоор нэмсэн зүйл алга</string>
     <string name="patch_option_enter_value">Утга оруулна уу…</string>
     <string name="patch_option_add_item">Зүйл нэмэх</string>
@@ -456,7 +468,7 @@
     <string name="patching_graph_cpu_usage">CPU-ийн ашиглалт</string>
     <string name="patching_banner_started_title">Патчлах ажил эхэллээ</string>
     <string name="patching_banner_apk_size">APK хэмжээ</string>
-    <string name="patching_banner_patches">Нөхцөлүүд</string>
+    <string name="patching_banner_patches">Патчууд</string>
     <string name="patching_banner_split_apk">Хуваагдсан APK</string>
     <string name="patching_banner_yes">Тийм</string>
     <string name="patching_banner_no">Үгүй</string>
@@ -481,7 +493,7 @@
     <string name="patcher_message_1">Таны апп-ыг гайхалтай зүйл болгон хувиргаж байна… 🏆</string>
     <string name="patcher_message_2">Хуучин апп-уудыг шинээр сургаж байна... 🎩</string>
     <string name="patcher_message_3">Апп-ыгаа дижитал засвар хийж байна... 🔧</string>
-    <string name="patcher_message_4">Дижитал шид шивнэж байна... ☕</string>
+    <string name="patcher_message_4">Дижитал шид чанаж байна... ☕</string>
     <string name="patcher_message_5">Кофены завсарлалт хийхийг зөвлөе... ☕</string>
     <string name="patcher_message_6">Гадаа хар, сайхан цаг агаар байна... 🌤️</string>
     <string name="patcher_message_7">1 ба 0-уудыг тохируулж байна... 🤖</string>
@@ -600,7 +612,7 @@
     <string name="batch_home_multiselect_toggle">Сонгох</string>
     <string name="batch_home_multiselect_select_all">Бүгдийг сонгох</string>
     <string name="batch_home_multiselect_deselect_all">Бүгдийг цуцлах</string>
-    <string name="batch_home_multiselect_patch">Сонгосныг патлах (%1$d)</string>
+    <string name="batch_home_multiselect_patch">Сонгосныг патчлах (%1$d)</string>
     <string name="batch_home_multiselect_add">Дарааллд нэмэх (%1$d)</string>
     <string name="batch_helper_waiting">Татах туслахыг хүлээж байна</string>
     <string name="batch_helper_downloading">Туслах ашиглан татаж байна…</string>
@@ -646,7 +658,7 @@
     <string name="icon_studio_effect_glow">Гэрэлтэл</string>
     <string name="icon_studio_effect_stroke">Хүрээ</string>
     <string name="icon_studio_adjust_width">Өргөн</string>
-    <string name="icon_studio_save_icon_button">Хадгалах дүрс</string>
+    <string name="icon_studio_save_icon_button">Дүрсийг хадгалах</string>
     <string name="icon_studio_foreground_label">Урд тал</string>
     <string name="icon_studio_add_image_button">Зураг</string>
     <string name="icon_studio_add_text_button">Текст</string>
@@ -698,6 +710,22 @@
     <string name="sources_page_summary">%2$d-аас %1$d идэвхтэй, %4$d апп-д %3$d патч байна</string>
     <string name="sources_page_priority_hint">Дарааллыг тохируулахын тулд эх сурвалжийг чирж зөөгөөрэй. Хоёр эх сурвалж ижил патч агуулсан тохиолдолд бага дугаартай нь давуу эрхтэй байна</string>
     <string name="sources_page_reloading">Эх сурвалжуудыг дахин ачаалж байна…</string>
+    <string name="sources_page_reorder_disabled_hint">Эх сурвалжуудыг дарааллын дагуу чирэхын тулд Гар аргаар эрэмбэлэх горим руу шилжүүлж, шүүлтүүрийг цэвэрлэнэ үү</string>
+    <string name="sources_sort_manual">Гар аргаар</string>
+    <string name="sources_sort_enabled_first">Идэвхжүүлсэнものを эхлээд</string>
+    <string name="sources_sort_last_updated">Хамгийн сүүлд шинэчилсэн</string>
+    <string name="sources_sort_name_asc">Нэр (А-ээ)</string>
+    <string name="sources_sort_name_desc">Нэр (Я-а)</string>
+    <string name="sources_filter_all">Бүгд</string>
+    <string name="sources_filter_enabled">Идэвхжүүлсэн</string>
+    <string name="sources_filter_disabled">Идэвхгүй болгосон</string>
+    <string name="sources_filter_needs_attention">Анхаарал шаардлагатай</string>
+    <string name="sources_search_hint">Эх сурвалж эсвэл аппликейшн хайх</string>
+    <string name="sources_search_no_matches">"%1$s" гэсэн утгатай эх сурвалж олдсонгүй</string>
+    <string name="sources_filter_empty_enabled">Идэвхжүүлсэн эх сурвалж байхгүй</string>
+    <string name="sources_filter_empty_disabled">Идэвхгүй болгосон эх сурвалж байхгүй</string>
+    <string name="sources_filter_empty_issues">Анхаарал шаардлагатай эх сурвалж байхгүй</string>
+    <string name="sources_clear_filters">Бүх эх сурвалжийг харуулах</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Менежерээс импортлох</string>
     <string name="sources_import_step_export">Morphe Менежерт Settings → Backup → Morphe settings гэж орж Export товчийг дарна уу</string>
@@ -750,6 +778,7 @@
     <string name="source_card_priority">Чухалшил %1$d</string>
     <string name="source_card_enable_description">%1$s-ийг идэвхжүүлэх</string>
     <string name="versions_search_hint">Хувилбаруудыг хайх</string>
+    <string name="versions_rail_search_no_matches">"%1$s"-тэй тохирох хувилбар олдсонгүй</string>
     <string name="versions_in_use">Ашиглагдаж буй</string>
     <string name="versions_downloaded">Татаж авсан</string>
     <string name="versions_following_stable">Тогтвортой хувилбаруудыг дагах</string>
@@ -772,6 +801,7 @@
     <string name="versions_universal_scope">Ямар ч апп</string>
     <string name="versions_new_app">Шинэ апп</string>
     <string name="versions_search_apps_and_patches">Апп болон патч хайх</string>
+    <string name="versions_search_no_matches">"%1$s"-тэй тохирох апп эсвэл патч олдсонгүй</string>
     <string name="versions_patch_removed">Устгагдсан</string>
     <string name="versions_patch_off">Анхнаасаа унтраагдсан</string>
     <string name="versions_patch_off_tip">Гар аргаар идэвхжүүлээгүй тохиолдолд анхнаасаа идэвхгүй байна</string>
@@ -893,8 +923,8 @@
     <string name="home_multi_source_hint_title">Олон нөхөх эх сурвалж идэвхжсэн байна</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Нээлттэй эх сурвалжийн лицензүүд</string>
-    <string name="licenses_dialog_empty_failed">// лицензүүдийг ачаалахад алдаа гарлаа</string>
-    <string name="licenses_dialog_empty_no_matches">// тохирох илэрц олдсонгүй</string>
+    <string name="licenses_dialog_empty_failed">Лицензүүдийг ачаалахад алдаа гарлаа</string>
+    <string name="licenses_search_no_matches">"%1$s"-тэй тохирох сан олдсонгүй</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d тохирсон</string>
     <string name="licenses_search_placeholder">Санг, SPDX id, uniqueId-аар хайх…</string>
     <string name="licenses_row_authors_label">Зохиогчид</string>
@@ -903,7 +933,7 @@
     <string name="licenses_notice_button">Мэдэгдэл</string>
     <string name="licenses_notice_title">Morphe-ийн мэдэгдэл</string>
     <string name="licenses_notice_subtitle">Шаардлагатай эшлэл &amp; баталгааны мэдэгдэл (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// лицензийн бүрэн эх бичвэр багтаагаагүй</string>
+    <string name="licenses_text_not_bundled">Лицензийн бүрэн эх бичвэр багтаагүй байна</string>
     <string name="licenses_text_open_canonical">Лицензийн албан ёсны эх бичвэрийг нээх:</string>
     <string name="licenses_text_open_license_button">Лицензийг нээх</string>
     <!-- Settings -->
@@ -930,7 +960,7 @@
     <string name="settings_section_network">Сүлжээ</string>
     <string name="settings_theme_subtitle">Шууд хэрэгжинэ</string>
     <string name="settings_accent_subtitle_default">%1$s · үндсэн</string>
-    <string name="settings_accent_subtitle_custom">%1$s · tùy chỉnh</string>
+    <string name="settings_accent_subtitle_custom">%1$s · захиалгат</string>
     <string name="settings_effects_subtitle">Удааш төхөөрөмж дээр эдгээрийг унтраагаарай</string>
     <string name="settings_motion_subtitle">Үр дүнгийн дэлгэц дээрх хөдөлгөөнийг удирдана</string>
     <string name="settings_motion_title">Анимаци</string>
@@ -944,7 +974,7 @@
     <string name="settings_language_display_title">Харуулах хэл</string>
     <string name="settings_language_display_desc">Crowdin дээрх хамт олон орчуулсан</string>
     <string name="settings_reset_appearance">Гадажлалтыг сэргээх</string>
-    <string name="settings_search_no_results_for">"%1$s"-тай тохирох зүйл алга</string>
+    <string name="settings_search_no_results_for">"%1$s"-тэй тохирох тохиргоо олдсонгүй</string>
     <string name="settings_lock_title">%1$s патчлах</string>
     <string name="settings_lock_title_unknown">Патчлах</string>
     <string name="settings_lock_description">Патч хийж байх үед патчийн гаралтад нөлөөлөх тохиргоонууд түгжигдэнэ. Харин харагдац тохиргоонууд хэвээрээ байна</string>
@@ -983,7 +1013,7 @@
     <string name="settings_file_name_token_time">Патчлах хугацаа</string>
     <string name="settings_after_install_subtitle">Холбогдсон төхөөрөмж шаардлагатай</string>
     <string name="settings_signing_subtitle">Засварласан APK-г гарын үсэг зурах Keystore</string>
-    <string name="settings_signing_keystore_title">Кэystore</string>
+    <string name="settings_signing_keystore_title">Keystore</string>
     <string name="settings_signing_same_key_note">Android нь зөвхөн ижил түлхүүрээр гарын үсэг зурсан аппликейшныг шинэчилдэг. Хэрэв суурилуулсан аппликейшн өөр түлхүүр ашиглаж байгаа бол энд тухайн keystore-ыг сонгоно уу. Morphe Manager нь түлхүүрээ Settings → Backup → Signing key хэсэгт экспортлодог</string>
     <string name="settings_strip_libs_subtitle">Зөвхөн сонгосон архитектуруудыг патчлагдсан APK-д үлдээх болно</string>
     <string name="settings_developer_subtitle">Патч хөгжүүлэгчдэд зориулсан</string>
@@ -1001,7 +1031,7 @@
     <string name="settings_delete_apk_always">Үргэлж</string>
     <string name="settings_delete_apk_desc_keep">Суулгасны дараа зассан APK-г энэ компьютер дээр хадгалах</string>
     <string name="settings_delete_apk_desc_success">Амжилттай суулгасны дараа зассан APK-г устгах. Суулгах явцад алдаа гарвал хадгална</string>
-    <string name="settings_delete_apk_desc_always">Суулгах оролдлого бүрийн дараа, бүдаа алдаа гарсан ч зассан APK-г устгах</string>
+    <string name="settings_delete_apk_desc_always">Суулгах оролдлого бүрийн дараа, алдаа гарсан ч патчлагдсан APK-г устгах</string>
     <string name="settings_foreign_key_title">Гарын үсгийн зөрчилдөөнтэй үед</string>
     <string name="settings_foreign_key_ask">Патчлах бүрд асуух</string>
     <string name="settings_foreign_key_replace">Солих</string>
@@ -1065,15 +1095,15 @@
     <string name="settings_problem_github_token">GitHub энэ токенг цуцалсан байна. Шинэчлэх хүртэл Pull request эх сурвалжуудыг татаж авч болохгүй</string>
     <string name="settings_problem_adb">ADB олдсонгүй. Төхөөрөмж рүү суулгах боломжгүй</string>
     <string name="notification_patched_title">%1$s патчлагдлаа</string>
-    <string name="notification_patched_body">Суулгахын тулд Morphe-ийг нээхнүү</string>
+    <string name="notification_patched_body">Суулгахын тулд Morphe-ийг нээнэ үү</string>
     <string name="notification_patch_failed_title">%1$s-ийг патчлахад алдаа гарлаа</string>
-    <string name="notification_open_morphe_body">Дэлгэрэнгүйг харахын тулд Morphe-ийг нээхнүү</string>
+    <string name="notification_open_morphe_body">Дэлгэрэнгүйг харахын тулд Morphe-ийг нээнэ үү</string>
     <string name="notification_installed_title">%1$s суурилагдлаа</string>
     <string name="notification_installed_body">%1$s дээр суурилуулагдсан</string>
     <string name="notification_install_failed_title">%1$s-ийг суулгаж чадсангүй</string>
     <string name="notification_batch_patch_partial_title">Багц патч хийх үйл явц дууслаа</string>
-    <string name="notification_batch_patch_partial_body">%1$d засагдсан, %2$d бүтэлгүйтвэл болсон</string>
-    <string name="notification_batch_install_partial_body">%2$s дээр %1$d бүтэлгүйтвэл болсон</string>
+    <string name="notification_batch_patch_partial_body">%1$d патчлагдсан, %2$d бүтэлгүй болсон</string>
+    <string name="notification_batch_install_partial_body">%2$s дээр %1$d бүтэлгүй болсон</string>
     <string name="notification_mounted_title">%1$s холбогдсон</string>
     <string name="notification_mounted_body">%1$s дээр холбогдсон</string>
     <string name="notification_mount_failed_title">%1$s-ийг холбож чадсангүй</string>
@@ -1083,7 +1113,7 @@
     <string name="settings_section_language">Хэл</string>
     <string name="settings_language_dialog_title">Апп-ны хэл</string>
     <string name="settings_language_translate_title">Morphe-г орчуулахад туслах</string>
-    <string name="settings_language_search_no_results">Илэрц олдсонгүй</string>
+    <string name="settings_language_search_no_matches">"%1$s"-тэй тохирох хэл олдсонгүй</string>
     <string name="settings_appearance_translation_language">Агуулгыг орчуулах хэл</string>
     <string name="settings_appearance_translation_language_automatic_description">Аппликейшны хэл, эсвэл аппликейшн англи хэл дээр байх үед системийн хэл</string>
     <string name="settings_section_theme">Сэдэв</string>
@@ -1125,17 +1155,22 @@
     <string name="settings_background_particles">Бүтцүүд</string>
     <string name="settings_background_lava">Лава ламп</string>
     <string name="settings_background_matrix">Матриц</string>
+    <string name="settings_background_halloween">Хэллоуин</string>
+    <string name="settings_background_fireworks">Галт тэсрэлт</string>
     <string name="settings_background_random">Санамсаргүй</string>
     <string name="settings_background_random_active">Одоогоор %1$s тоглож байна</string>
     <string name="settings_background_random_interval_title">Арын дэвсгэрийг өөрчлөх</string>
     <string name="settings_background_random_interval_launch">Эхлүүлэх бүрд</string>
     <string name="settings_background_random_interval_daily">Өдөр бүр</string>
-    <string name="settings_background_random_interval_3days">3 өごと</string>
+    <string name="settings_background_random_interval_3days">3 өдөр тутам</string>
     <string name="settings_background_random_interval_desc_launch">Morphe-ийг нээх бүрт өөр арын дэвсгэр сонгоно</string>
     <string name="settings_background_random_interval_desc_daily">Орон нутгийн хуанлийн өдрөөр нэг удаа солигдоно</string>
     <string name="settings_background_random_interval_desc_3days">Орон нутгийн хуанлийн гурван өдөр тутамд солигдоно</string>
     <string name="settings_toggle_parallax_label">Параллакс эффект</string>
     <string name="settings_toggle_parallax_desc">Хулгананы хөдөлгөөний дагуу арын дэвсгэр шилжинэ</string>
+    <string name="settings_appearance_seasonal_themes">Улирлын сэдэв</string>
+    <string name="settings_appearance_seasonal_themes_description">Баярын өдрүүдэд баярын дэвсгэр болон мэндчилгээ</string>
+    <string name="settings_appearance_seasonal_background_notice">Улирлын сэдвүүд идэвхтэй байх үед %1$s дэвсгэр %2$s хүртэл харагдана</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Мэргэжилтний горим</string>
     <string name="settings_toggle_expert_mode_desc">Патч сонголт болон тохиргооны бүрэн хяналт</string>
@@ -1177,7 +1212,7 @@
     <string name="settings_section_adb_install">ADB &amp; суурилуулалт</string>
     <string name="settings_toggle_auto_start_adb_label">ADB-г автоматаар эхлүүлэх</string>
     <string name="settings_toggle_auto_start_adb_desc">Холбогдсон төхөөрөмжүүдийг шууд танихын тулд ADB серверийг эхлүүлэхэд автоматаар асаана. Унтраасан тохиолдолд Morphe үүнийг хэзээ ч эхлүүлдэггүй бөгөөд суурилуулалт боломжгүй болно</string>
-    <string name="settings_toggle_auto_install_label">Патлаပြီး автоматаар суурилуулах</string>
+    <string name="settings_toggle_auto_install_label">Патчлагдсаны дараа автоматаар суурилуулах</string>
     <string name="settings_toggle_auto_install_desc">Патч хийсэн аппликейшн бүрийг дууссан даруйд сонгосон төхөөрөмж дээр суурилуулах эсвэл mount хийнэ</string>
     <string name="settings_section_storage">Хадгалах &amp; кэш</string>
     <string name="settings_cache_clear_all_title">Бүх кэшийг устгах</string>
@@ -1284,9 +1319,9 @@
     <string name="settings_access_token_rejected">%1$s энэхүү токенийг татгалзлаа. Хугацаа нь дууссан эсвэл цуцлагдсан байж болзошгүй</string>
     <string name="settings_access_token_unreachable">Энэхүү токенийг шалгахын тулд %1$s-тэй холбогдож чадсангүй</string>
     <!-- Settings - APK Download Helpers -->
-    <string name="settings_section_download_helpers">APK татаж авах туслах programuуд</string>
-    <string name="settings_download_helpers_subtitle">Туслах programuуд таныг орчин үеийн APK-г татаж авахад тусална</string>
-    <string name="settings_download_helpers_apps_title">Туслах programuуд</string>
+    <string name="settings_section_download_helpers">APK татаж авах туслах апп-ууд</string>
+    <string name="settings_download_helpers_subtitle">Туслах апп-ууд таныг анхны APK-г татаж авахад тусална</string>
+    <string name="settings_download_helpers_apps_title">Туслах апп-ууд</string>
     <string name="settings_download_helpers_apps_desc">Туслах програмууд анх удаа ажиллахдаа өөрсдийгөө бүртгүүлдэг. Зөвхөн итгэмжлэгдсэн туслахуудыг ашигладаг бөгөөд Morphe патч хийхээс өмнө файл бүрийг шалгадаг</string>
     <string name="settings_download_helpers_trusted_count">Итгэмжлэгдсэн: %2$d-аас %1$d</string>
     <string name="settings_download_helpers_rescan">Дахин шинэчлэх</string>
@@ -1311,14 +1346,14 @@
     <string name="settings_download_helpers_docs">Туслах програм бүтээж байна уу?</string>
     <string name="settings_download_helpers_docs_desc">Morphe-той нийцэх JAR эсвэл ажиллуулах туслах программ үүсгэх заавар</string>
     <!-- App Info Dialog -->
-    <string name="about_component">Ширээ</string>
+    <string name="about_component">Десктоп</string>
     <string name="about_version_patcher">Патчер v%1$s</string>
     <string name="about_update_available">Шинэчлэл боломжтой: %1$s</string>
     <string name="about_up_to_date">Хамгийн сүүлийн хувилбар</string>
     <string name="about_links">Албан ёсны холбоосууд</string>
     <string name="about_link_donate">Хандивлах</string>
     <string name="about_link_translations">Орчуулга</string>
-    <string name="contributors">Зу অবদানулагчид</string>
+    <string name="contributors">Хувь нэмэр оруулагчид</string>
     <string name="contributors_ranking">Хувь нэмэрээр эрэмбэлэх</string>
     <string name="contributors_all_time">Бүх цаг хугацааны</string>
     <string name="contributors_6_months">Сүүлийн 6 сар</string>
@@ -1377,12 +1412,12 @@
     <string name="handoff_tag_one_thing">Алхам 2 · Гарын signing зөрчил</string>
     <string name="handoff_meta_took">%1$s хугацаа зарцуулсан</string>
     <!-- Wrap the neon-highlighted status phrase in **...** -->
-    <string name="handoff_headline_patched">%1$s **патлагдсан.**</string>
+    <string name="handoff_headline_patched">%1$s **патчлагдсан.**</string>
     <string name="handoff_headline_installing">%1$s **суулгагдаж байна.**</string>
     <string name="handoff_headline_installed">%1$s **суулгагдсан.**</string>
     <string name="handoff_headline_mounted">%1$s **холбогдсон.**</string>
-    <string name="handoff_headline_not_installed">%1$s **патлагдсан боловч суулгагдаагүй.**</string>
-    <string name="handoff_headline_not_mounted">%1$s **патлагдсан боловч холбогдоогүй.**</string>
+    <string name="handoff_headline_not_installed">%1$s **патчлагдсан боловч суулгагдаагүй.**</string>
+    <string name="handoff_headline_not_mounted">%1$s **патчлагдсан боловч холбогдоогүй.**</string>
     <string name="handoff_headline_failed">%1$s **амжилтгүй боллоо.**</string>
     <string name="handoff_headline_cancelled">%1$s-ийг **цуцлав.**</string>
     <string name="handoff_lede_installed">%1$s дээр суурилуулагдсан бөгөөд нээхэд бэлэн байна</string>
@@ -1407,7 +1442,7 @@
     <string name="handoff_fact_file">Файл</string>
     <string name="handoff_key_default">Үндсэн түлхүүр</string>
     <string name="handoff_key_custom">Захиалгат түлхүүр</string>
-    <string name="handoff_open_folder">Хавтсан нээх</string>
+    <string name="handoff_open_folder">Хавтсыг нээх</string>
     <string name="handoff_copy_path">Замыг хуулах</string>
     <string name="handoff_deleted_after_install">Суурилуулсны дараа энэ компьютерээс устгагдсан</string>
     <string name="handoff_deleted_after_failure">Суурилуулалт амжилтгүй болсны дараа энэ компьютерээс устгагдсан</string>
@@ -1428,7 +1463,7 @@
     <string name="handoff_device_ready">Бэлэн</string>
     <string name="handoff_device_unauthorized">Зөвшөөрөөгүй</string>
     <string name="handoff_device_offline">Офлайн</string>
-    <string name="handoff_device_unauthorized_hint">Төхөөрөмжөө түлхүүрээр нээж, USB debugging-ийн хүсэлтийг зөвшөөрнө үү</string>
+    <string name="handoff_device_unauthorized_hint">Төхөөрөмжөө түгжээг тайлж, USB debugging-ийн хүсэлтийг зөвшөөрнө үү</string>
     <string name="handoff_install_on">%1$s дээр суулгах</string>
     <string name="handoff_update_on">%1$s дээр шинэчлэх</string>
     <string name="handoff_mount_on">%1$s дээр холбох</string>
@@ -1477,7 +1512,7 @@
     <string name="handoff_try_again">Дахин оролдох</string>
     <string name="handoff_try_again_on">%1$s дээр дахин оролдох</string>
     <string name="handoff_patch_again">Дахин патчлах</string>
-    <string name="handoff_copy_error">Хууллагын алдаа</string>
+    <string name="handoff_copy_error">Хуулбарын алдаа</string>
     <string name="handoff_signing_settings">Гарын үсгийн тохиргоо</string>
     <string name="handoff_other_key_title">%1$s дээрх %2$s нь өөр түлхүүр ашиглаж байна</string>
     <string name="handoff_other_key_desc">Android нь өөр түлхүүрээр гарын үсэг зурсан аппликейшныг шинэчлэх боломжгүй. Одоо байгаа аппликейшнийг сольж эсвэл ижил keystore-оор гарын үсэг зурна уу. Хэрэв Morphe Manager үүнийг патчласан бол түлхүүрээ Settings → Backup → Signing key хэсгээс экспортлож, энд байгаа гарын үсэг зурах тохиргоонд сонгоод дахин патчлана уу</string>
@@ -1485,7 +1520,7 @@
     <string name="handoff_wipe_title">Эхлээд %2$s-ээс %1$s-ийг устга</string>
     <string name="handoff_wipe_desc">Устгаснаар апп-ын бүх өгөгдөл бүрмөсөн устана. Патчлагдсан апп шинээр эхэлнэ</string>
     <string name="handoff_uninstall_and_install">Устгаж суулгах</string>
-    <string name="handoff_install_anyway">Сайжруулан суулгах</string>
+    <string name="handoff_install_anyway">Ямар ч байсан суулгах</string>
     <string name="handoff_also">Мөн</string>
     <string name="handoff_temp_cleaned">Түр зуурын файлуудыг цэвэрлэлээ</string>
     <string name="handoff_temp_cleaned_auto_hint">Патчлагдсаны дараа %1$s шууд чөлөөлөгдсөн</string>
@@ -1497,16 +1532,16 @@
     <string name="handoff_original_kept_hint">APK-г дахин сонгохгүйгээр дараа нь дахин патчлах</string>
     <string name="handoff_original_not_kept">Эх APK хадгалагдаагүй</string>
     <string name="handoff_original_not_kept_hint">Дахин патчлахын тулд эх APK нь одоогийн замаараа хадгалагдах шаардлагатай</string>
-    <string name="handoff_links_later">Холбоосууд суулгасны дараа чиглendirэгдэнэ</string>
+    <string name="handoff_links_later">Холбоосууд суулгасны дараа чиглүүлэгдэнэ</string>
     <string name="handoff_links_later_hint">ADB-ээр суулгасны дараа ажиллана</string>
     <string name="handoff_links_browser">Вэб холбоосууд хөтөч дээр нээгдэнэ</string>
     <string name="handoff_links_off_hint">Холбоосыг чиглүүлэх боломжгүй болсон</string>
-    <string name="handoff_links_will">Холбооснууд засварлагдсан аппликейшн дээр нээгдэнэ</string>
+    <string name="handoff_links_will">Холбоосууд патчлагдсан аппликейшн дээр нээгдэнэ</string>
     <string name="handoff_links_will_hint">Суурилуулсны дараа автоматаар ажиллана</string>
     <string name="handoff_links_will_stock_hint">Суурилуулсны дараа автоматаар ажиллаж, үндсэн апп-ын холбоосыг идэвхгүй болгоно</string>
-    <string name="handoff_links_routed">Холбооснууд засварлагдсан аппликейшн дээр нээгдэнэ</string>
-    <string name="handoff_links_routed_stock_hint">Үндсэн апп-ын холбооснууд идэвхгүй болсон</string>
-    <string name="handoff_links_still_browser">Веб холбооснууд хөтөч дээр нээгдэхээ хэвээр байна</string>
+    <string name="handoff_links_routed">Холбоосууд патчлагдсан аппликейшн дээр нээгдэнэ</string>
+    <string name="handoff_links_routed_stock_hint">Үндсэн апп-ын холбоосууд идэвхгүй болсон</string>
+    <string name="handoff_links_still_browser">Веб холбоосууд хөтөч дээр нээгдэхээ хэвээр байна</string>
     <string name="handoff_links_restored_hint">Линк зохицуулалтын анхны тохиргоог сэргээлээ</string>
     <string name="handoff_links_failed">Холбоосыг чиглүүлэхэд алдаа гарлаа</string>
     <string name="handoff_links_routing">Холбоосыг чиглүүлж байна…</string>
@@ -1539,12 +1574,12 @@
     <string name="handoff_log_install">суулгах</string>
     <string name="handoff_log_update">шинэчлэх</string>
     <string name="handoff_log_mount">холбох</string>
-    <string name="handoff_log_links">холбооснууд</string>
+    <string name="handoff_log_links">холбоосууд</string>
     <string name="handoff_log_delete">устгах</string>
     <string name="handoff_log_wait">хүлээх</string>
     <string name="handoff_log_adb">adb</string>
     <string name="handoff_log_ok">✓ зөв</string>
-    <string name="handoff_log_failed">✗ бүтэлгүйтвэл</string>
+    <string name="handoff_log_failed">✗ бүтэлгүй</string>
     <string name="handoff_log_skipped">алгассан</string>
     <string name="handoff_log_running">ажиллаж байна</string>
     <string name="handoff_log_warn">! анхааруулга</string>
@@ -1582,7 +1617,7 @@
     <string name="download_helper_trust_runs">Файл</string>
     <string name="download_helper_trust_sends">Туслахад хуваалцсан</string>
     <string name="download_helper_trust_sends_app">Сонгосон апп болон хувилбар</string>
-    <string name="download_helper_trust_sends_folder">Түр таг татаж авах хавтас</string>
+    <string name="download_helper_trust_sends_folder">Түр зуурын татаж авах хавтас</string>
     <string name="download_helper_trust_never_sends">Хэзээ ч хуваалцаагүй</string>
     <string name="download_helper_trust_never_sends_keys">Гарын үсгийн түлхүүрүүд болон нууц үг</string>
     <string name="download_helper_trust_never_sends_settings">Апп-ын тохиргоо болон патч хийсэн апп-ууд</string>

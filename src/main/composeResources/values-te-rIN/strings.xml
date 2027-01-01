@@ -34,9 +34,10 @@
     <!-- Batch Patching -->
     <!-- Icon Studio -->
     <!-- Source Management Sheet -->
+    <string name="sources_filter_disabled">నిలిపివేయబడింది</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="source_card_apps">యాప్లు</string>
-    <string name="source_card_disabled_tag">నిలిపివే</string>
+    <string name="source_card_disabled_tag">నిలిపివేయబడింది</string>
     <!-- Signing Key Trust Dialog -->
     <!-- Patch Source Dialogs -->
     <!-- Device Indicator -->

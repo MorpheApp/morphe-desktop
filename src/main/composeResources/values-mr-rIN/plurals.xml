@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <plurals name="home_header_sources_failed">
-        <item quantity="one">%1$d पॅच स्रोत लोड होऊ Didnी. यशस्वीरित्या लोड झालेल्या स्रोतांचा वापर करत आहे</item>
-        <item quantity="other">%1$d पॅच स्रोत लोड होऊ Didnी. यशस्वीरित्या लोड झालेल्या स्रोतांचा वापर करत आहे</item>
+        <item quantity="one">%1$d पॅच स्रोत लोड होऊ शकला नाही. यशस्वीरित्या लोड झालेल्या स्रोतांचा वापर करत आहे</item>
+        <item quantity="other">%1$d पॅच स्रोत लोड होऊ शकले नाहीत. यशस्वीरित्या लोड झालेल्या स्रोतांचा वापर करत आहे</item>
     </plurals>
     <plurals name="home_inspector_device_patched_count">
         <item quantity="one">%1$d पॅच केलेले ॲप स्थापित आहे</item>
@@ -17,8 +17,8 @@
         <item quantity="other">%1$d ओळी %2$s मध्ये जतन केल्या</item>
     </plurals>
     <plurals name="count_sources">
-        <item quantity="one">%1$d मूळ</item>
-        <item quantity="other">%1$d मुळे</item>
+        <item quantity="one">%1$d स्रोत</item>
+        <item quantity="other">%1$d स्रोत</item>
     </plurals>
     <plurals name="sources_import_added">
         <item quantity="one">%1$d स्रोत जोडला गेला</item>

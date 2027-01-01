@@ -18,7 +18,7 @@
     <string name="hide">Sakrij</string>
     <string name="hidden">Skriveno</string>
     <string name="unhide">Otkrij</string>
-    <string name="disabled_while_patching">Onemogući tijekomnpatchanja</string>
+    <string name="disabled_while_patching">Onemogućeno tijekom patchanja</string>
     <string name="drop_apk_here">Ovdje spustite APK(ove)</string>
     <string name="release_to_drop">Otpusti za ispuštanje</string>
     <string name="click_to_browse">ili klikni za pregled</string>
@@ -274,7 +274,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="home_greeting_10">Pokretano kavom i dobrim patchevima</string>
     <string name="home_greeting_morning_1">Ustani i patchaj</string>
     <string name="home_greeting_morning_2">Dobro jutro! Aplikacije se neće same patchati</string>
-    <string name="home_greeting_afternoon_1">Poslijednji pad energije? Patchajte nešto</string>
+    <string name="home_greeting_afternoon_1">Popodnevni pad energije? Patchajte nešto</string>
     <string name="home_greeting_afternoon_2">Patchanje nakon ručka pogađa drugačije</string>
     <string name="home_greeting_afternoon_3">Popodnevna smjena: izdanje patcha</string>
     <string name="home_greeting_evening_1">Dobra večer! Večernje patchanje pogađa drugačije</string>
@@ -289,12 +289,17 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="home_greeting_super_late_4">Vi i poslužitelji, oboje budni</string>
     <string name="home_greeting_super_late_5">Noćna i produktivna</string>
     <string name="home_greeting_halloween_1">Slatkiš ili patch?</string>
+    <string name="home_greeting_halloween_2">Nema duhova u ovim APK-ovima, provjerili smo</string>
     <string name="home_greeting_halloween_3">Jeziva sezona, svježi patchevi</string>
     <string name="home_greeting_halloween_4">Nešto opako patcha ovdje</string>
     <string name="home_greeting_winter_1">Sretni blagdani, svježi patchevi</string>
     <string name="home_greeting_winter_2">Neka sniježi, nek se patcha</string>
     <string name="home_greeting_winter_3">Nova godina, novi patchevi</string>
+    <string name="home_greeting_winter_4">Patchanje kroz snijeg</string>
+    <string name="home_greeting_new_year_1">Sretna Nova godina!</string>
     <string name="home_greeting_new_year_2">Odbrojavanje do novih patcheva</string>
+    <string name="home_greeting_new_year_3">Nova godina, iste aplikacije bez oglasa</string>
+    <string name="home_greeting_new_year_4">Stare verzije van, nove unutra</string>
     <string name="home_action_reinstall_to_device">Ponovno instaliraj (ADB)</string>
     <string name="home_drag_overlay_title">Povucite APK(ove) bilo gdje za zakrpljivanje</string>
     <string name="home_drag_overlay_subtitle">Povucite 1 datoteku za pripremu &amp; pregled · Povucite 2+ datoteke za otvaranje Batch Patchera</string>
@@ -385,7 +390,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="patch_selection_continue_on_error_description">Nastavi unatoč pogrešci</string>
     <string name="patch_selection_no_patches_found">Nema pronađenih patcheva</string>
     <string name="patch_selection_no_source_patches_for_app">Nijedan od tvojih omogućenih izvora nema zakrpe za ovu aplikaciju</string>
-    <string name="patch_selection_no_search_matches">Nijedna zakrpa ne odgovara tvojoj pretrazi</string>
+    <string name="patch_selection_search_no_matches">Nijedna zakrpa ne odgovara "%1$s"</string>
     <string name="patch_selection_action_patch">Zakrpi (%1$d)</string>
     <string name="patch_selection_filter_selected">Odabrano</string>
     <string name="patch_selection_configure_options_description">Konfiguriraj opcije</string>
@@ -416,7 +421,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="patch_selection_arch_keep">zadrži</string>
     <string name="patch_selection_arch_strip">ukloni</string>
     <string name="patch_selection_arch_not_in_apk">nije u APK-u</string>
-    <string name="patch_selection_no_matches_in_bundle">Nema podudaranja u ovom paketu</string>
+    <string name="patch_selection_bundle_search_no_matches">Nijedna zakrpa u ovom paketu ne odgovara "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Datoteka zakrpa nedostaje i nije se mogla preuzeti: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Dohvaćanje popisa zakrpa nije uspjelo: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Pregledaj ekvivalentnu CLI naredbu</string>
@@ -503,7 +508,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="patcher_message_9">Ispravljanje grešaka u nepatchanoj aplikaciji… 🪲</string>
     <string name="patcher_message_10">Odlični patchevi su vrijedni čekanja… ⏳</string>
     <string name="patcher_message_11">Poliranje piksela dok ne zasjaju… 💎</string>
-    <string name="patcher_message_12">Molimo vas da ostanete na svojim mjestima dok kapetan ne ugasi znak "Patchanje u tijeku"."… 💺✈️</string>
+    <string name="patcher_message_12">Molimo vas da ostanete na svojim mjestima dok kapetan ne ugasi znak "Patchanje u tijeku"… 💺✈️</string>
     <string name="patcher_message_13">Priprema vaše patchane aplikacije, vruće i svježe… 🍳</string>
     <!-- "bytecode" can be translated from "the app code" -->
     <string name="patcher_message_14">Uljudno pregovaranje s bajtkodom… 🤝</string>
@@ -535,8 +540,8 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="patcher_field_failed_patch">Patchanje nije uspjelo</string>
     <string name="patcher_field_source">Izvor</string>
     <string name="result_adb_root_not_detected">Root pristup nije detektiran na %1$s. Provjerite je li Magisk/KernelSU/APatch instaliran i je li dopuštenje za su odobreno</string>
-    <string name="result_adb_stock_app_not_installed">Zatična aplikacija %1$s nije instalirana na %2$s. Prvo instalirajte službenu aplikaciju prije mountanja</string>
-    <string name="result_adb_mount_version_mismatch">Zatvrsna aplikacija na %3$s je v%1$s, ali zakrpljeni APK je v%2$s. Root mount zahtijeva podudarne verzije</string>
+    <string name="result_adb_stock_app_not_installed">Originalna aplikacija %1$s nije instalirana na %2$s. Prvo instalirajte službenu aplikaciju prije montiranja</string>
+    <string name="result_adb_mount_version_mismatch">Originalna aplikacija na %3$s je v%1$s, ali patchani APK je v%2$s. Root montiranje zahtijeva podudarne verzije</string>
     <string name="result_adb_mount_abi_mismatch">Uređaj %3$s je %1$s, ali APK sadrži samo [%2$s]. Native knjižnice se neće moći učitati</string>
     <string name="result_adb_not_found_hint">ADB nije pronađen. Instaliraj Android SDK Platform Tools za omogućavanje izravne instalacije.</string>
     <!-- Batch Patching -->
@@ -554,7 +559,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="batch_patch_policy_mixed_title">Instaliraj &amp; montiraj kada je gotovo</string>
     <string name="batch_patch_policy_mixed_desc">Automatski instaliraj ili root-mountaj patchane aplikacije na odabrani ADB uređaj nakon završetka patchanja</string>
     <string name="batch_patch_policy_target_device">Ciljni uređaj: %1$s</string>
-    <string name="batch_patch_multi_source_warning_title">Kombinirani više izvora patcheva</string>
+    <string name="batch_patch_multi_source_warning_title">Kombinirano više izvora patcheva</string>
     <string name="batch_patch_multi_source_warning">Neke aplikacije u redu kombiniraju patcheve iz više omogućenih izvora. Pregledajte odabir za svaku aplikaciju ako dođe do neočekivanih konflikata</string>
     <string name="batch_patch_summary_saved_hint">Patchani APK-ovi su spremljeni u vaš izlazni folder i spremni za instalaciju</string>
     <string name="batch_patch_action_start">Pokreni batch (%1$d)</string>
@@ -572,7 +577,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="batch_patch_action_exclude">Izostavi</string>
     <string name="batch_patch_action_include">Uključi</string>
     <string name="batch_patch_action_install">Instaliraj</string>
-    <string name="batch_patch_action_mount">Učitaj</string>
+    <string name="batch_patch_action_mount">Montiraj</string>
     <string name="batch_patch_action_view_error">Prikaži pogrešku</string>
     <string name="batch_patch_action_save_selection">Spremi odabir (%1$d)</string>
     <string name="batch_patch_state_needs_apk">Potreban je APK</string>
@@ -602,7 +607,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="batch_patch_dialog_clear_title">Obrisati red čekanja?</string>
     <string name="batch_patch_dialog_clear_message">Ukloniti sve aplikacije iz trenutnog reda čekanja?</string>
     <string name="batch_patch_dialog_source_title">Odaberite izvor zakrpe · %1$s</string>
-    <string name="batch_patch_drop_hint">Prevucite APK-ove za privrzivanje ili dodavanje u red čekanja</string>
+    <string name="batch_patch_drop_hint">Prevucite APK-ove za prilaganje ili dodavanje u red čekanja</string>
     <string name="batch_patch_already_running">Masovno zakrpivanje je trenutno u tijeku. Otvorite zaslon za masovnu obradu kako biste provjerili napredak</string>
     <string name="batch_home_banner_running_title">Grupno patchanje u tijeku</string>
     <string name="batch_home_banner_finished_title">Grupno patchanje završeno</string>
@@ -711,9 +716,25 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="sources_page_summary">%1$d od %2$d omogućeno, %3$d patcheva u %4$d aplikacijama</string>
     <string name="sources_page_priority_hint">Povucite izvore za postavljanje prioriteta. Manji brojevi imaju prednost kada dva izvora sadrže isti patch</string>
     <string name="sources_page_reloading">Ponovno učitavanje izvora…</string>
+    <string name="sources_page_reorder_disabled_hint">Prebacite na ručno sortiranje i očistite filtre kako biste izvore prevukli prema redoslijedu prioriteta</string>
+    <string name="sources_sort_manual">Ručno</string>
+    <string name="sources_sort_enabled_first">Prvo omogućeno</string>
+    <string name="sources_sort_last_updated">Zadnje ažurirano</string>
+    <string name="sources_sort_name_asc">Naziv (A-Z)</string>
+    <string name="sources_sort_name_desc">Naziv (Z-A)</string>
+    <string name="sources_filter_all">Svi</string>
+    <string name="sources_filter_enabled">Omogućeno</string>
+    <string name="sources_filter_disabled">Onemogućeno</string>
+    <string name="sources_filter_needs_attention">Potrebna je pažnja</string>
+    <string name="sources_search_hint">Pretraži izvore ili aplikacije</string>
+    <string name="sources_search_no_matches">Nijedan izvor ne odgovara "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Nema omogućenih izvora</string>
+    <string name="sources_filter_empty_disabled">Nema onemogućenih izvora</string>
+    <string name="sources_filter_empty_issues">Nijedan izvor ne zahtijeva pažnju</string>
+    <string name="sources_clear_filters">Prikaži sve izvore</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Uvezi iz Upravitelja</string>
-    <string name="sources_import_step_export">U Morphe Upravitelju otvorite Postavke $\rightarrow$ Sigurnosna kopija $\rightarrow$ Postavke Morphe i dodirnite Izvezi</string>
+    <string name="sources_import_step_export">U Morphe Manageru otvorite Postavke → Sigurnosna kopija → Postavke Morphe i dodirnite Izvezi</string>
     <string name="sources_import_step_save">Ostavite označene Izvore i spremite datoteku</string>
     <string name="sources_import_step_choose">Premjestite datoteku na ovo računalo i odaberite je u nastavku</string>
     <string name="sources_import_local_note">Lokalne .mpp datoteke se ne uvoze. Ponovno ih dodajte pomoću opcije Dodaj izvor</string>
@@ -763,6 +784,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="source_card_priority">Prioritet %1$d</string>
     <string name="source_card_enable_description">Omogući %1$s</string>
     <string name="versions_search_hint">Pretraži verzije</string>
+    <string name="versions_rail_search_no_matches">Nijedna verzija ne odgovara "%1$s"</string>
     <string name="versions_in_use">U upotrebi</string>
     <string name="versions_downloaded">Preuzeto</string>
     <string name="versions_following_stable">Prati stabilne</string>
@@ -785,6 +807,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="versions_universal_scope">Bilo koja aplikacija</string>
     <string name="versions_new_app">Nova aplikacija</string>
     <string name="versions_search_apps_and_patches">Pretraži aplikacije i patcheve</string>
+    <string name="versions_search_no_matches">Nijedna aplikacija ili patch ne odgovara "%1$s"</string>
     <string name="versions_patch_removed">Uklonjeno</string>
     <string name="versions_patch_off">Zadano isključeno</string>
     <string name="versions_patch_off_tip">Zadano onemogućeno osim ako nije ručno omogućeno</string>
@@ -890,7 +913,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="update_banner_verifying_subtitle">Provjera preuzetnog paketa…</string>
     <string name="update_banner_ready">Ažuriranje je spremno · v%1$s</string>
     <string name="update_banner_ready_subtitle">Ponovno pokrenite Morphe Desktop kako biste završili ažuriranje</string>
-    <string name="update_banner_ready_patching_subtitle">Završite instalaciju zakrpa prije ponovnog pokretanja</string>
+    <string name="update_banner_ready_patching_subtitle">Završite patchanje prije ponovnog pokretanja</string>
     <string name="update_banner_applying">Instaliranje ažuriranja · v%1$s</string>
     <string name="update_banner_applying_subtitle">Ponovno pokretanje Morphe Desktopa…</string>
     <string name="update_banner_failed">Ažuriranje nije uspjelo</string>
@@ -906,8 +929,8 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="home_multi_source_hint_title">Omogućeno više izvora patcheva</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Licence otvorenog koda</string>
-    <string name="licenses_dialog_empty_failed">// učitavanje licenci nije uspjelo</string>
-    <string name="licenses_dialog_empty_no_matches">// nema podudaranja</string>
+    <string name="licenses_dialog_empty_failed">Učitavanje licenci nije uspjelo</string>
+    <string name="licenses_search_no_matches">Nijedna knjižnica ne odgovara "%1$s"</string>
     <string name="licenses_dialog_footer_matched">Podudaranja: %1$d / %2$d</string>
     <string name="licenses_search_placeholder">Pretraži biblioteke, SPDX ID, uniqueId…</string>
     <string name="licenses_row_authors_label">Autori</string>
@@ -916,7 +939,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="licenses_notice_button">Obavijest</string>
     <string name="licenses_notice_title">Obavijest Morphea</string>
     <string name="licenses_notice_subtitle">Obvezna atribucija &amp; izjava o jamstvu (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// puni tekst licence nije uključen</string>
+    <string name="licenses_text_not_bundled">Potpuni tekst licence nije uključen</string>
     <string name="licenses_text_open_canonical">Otvori kanonski tekst licence:</string>
     <string name="licenses_text_open_license_button">Otvori licencu</string>
     <!-- Settings -->
@@ -956,8 +979,8 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="settings_motion_desc_reduced">Zamijeni efekte pokreta jednostavnim utapanjem</string>
     <string name="settings_language_display_title">Jezik prikaza</string>
     <string name="settings_language_display_desc">Preveo zajednica na Crowdin-u</string>
-    <string name="settings_reset_appearance">Ponovni izbornik izgleda</string>
-    <string name="settings_search_no_results_for">Ništa se ne podudara s "%1$s"</string>
+    <string name="settings_reset_appearance">Vrati izgled na zadano</string>
+    <string name="settings_search_no_results_for">Nijedna postavka ne odgovara pojmu "%1$s"</string>
     <string name="settings_lock_title">Patchanje %1$s</string>
     <string name="settings_lock_title_unknown">Patchanje</string>
     <string name="settings_lock_description">Postavke koje utječu na izlaz patchiranja su zaključane dok je patchiranje u tijeku. Postavke izgleda ostaju dostupne</string>
@@ -997,7 +1020,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="settings_after_install_subtitle">Potreban je povezan uređaj</string>
     <string name="settings_signing_subtitle">Keystore koji se koristi za potpisivanje patchanih APK-ova</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android ažurira samo aplikaciju potpisanu istim ključem. Ako instalirana aplikacija koristi drugi ključ, ovdje odaberite taj spremište ključeva. Morphe Manager izvozi svoj ključ u Postavke $\rightarrow$ Sigurnosna kopija $\rightarrow$ Potpisni ključ</string>
+    <string name="settings_signing_same_key_note">Android ažurira samo aplikaciju potpisanu istim ključem. Ako instalirana aplikacija koristi drugi ključ, ovdje odaberite to spremište ključeva. Morphe Manager izvozi svoj ključ u Postavke → Sigurnosna kopija → Potpisni ključ</string>
     <string name="settings_strip_libs_subtitle">U zakrpljenom APK-u zadržavaju se samo odabrane arhitekture</string>
     <string name="settings_developer_subtitle">Za developere zakrpa</string>
     <string name="settings_about_up_to_date">Ažurno</string>
@@ -1026,7 +1049,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="settings_notifications_desc">Prikaži obavijest kada patchanje ili instalacija završe u pozadini</string>
     <string name="settings_notifications_test">Pošalji test</string>
     <string name="settings_notifications_patching_title">Patchanje završeno</string>
-    <string name="settings_notifications_patching_desc">Obavijesti kada pojedinačno ili grupno patchnje uspije ili ne uspije</string>
+    <string name="settings_notifications_patching_desc">Obavijesti kada pojedinačno ili grupno patchanje uspije ili ne uspije</string>
     <string name="settings_notifications_install_title">Instalacija završena ili ne uspjela</string>
     <string name="settings_notifications_install_desc">Obavijesti kada instalacija završi ili ne uspije na uređaju</string>
     <string name="settings_notifications_sound_title">Reproduciraj zvuk</string>
@@ -1036,7 +1059,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="settings_storage_used_free">iskoristio Morphe · %1$s slobodno</string>
     <string name="settings_storage_back">Povratak na sustav</string>
     <string name="settings_storage_caches">Predmemorije</string>
-    <string name="settings_storage_caches_subtitle">Korigirani APK-ovi nisu pogođeni</string>
+    <string name="settings_storage_caches_subtitle">Patchani APK-ovi nisu pogođeni</string>
     <string name="settings_storage_chart_description">Skladište iskorišteno, prema predmemoriji</string>
     <string name="settings_storage_clear_all_button">Izbriši sve</string>
     <string name="settings_storage_clear_all_desc">Čisti svaki predmemorijski zapis naveden iznad. Zakrpe, ikone i avatari ponovno se preuzimaju po potrebi</string>
@@ -1084,7 +1107,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="notification_installed_title">%1$s je instaliran</string>
     <string name="notification_installed_body">Instalirano na %1$s</string>
     <string name="notification_install_failed_title">Nije moguće instalirati %1$s</string>
-    <string name="notification_batch_patch_partial_title">Grupno patchnje završeno</string>
+    <string name="notification_batch_patch_partial_title">Grupno patchanje završeno</string>
     <string name="notification_batch_patch_partial_body">%1$d patchano, %2$d nije uspjelo</string>
     <string name="notification_batch_install_partial_body">%1$d nije uspjelo na %2$s</string>
     <string name="notification_mounted_title">%1$s je montirano</string>
@@ -1096,7 +1119,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="settings_section_language">Jezik</string>
     <string name="settings_language_dialog_title">Jezik aplikacije</string>
     <string name="settings_language_translate_title">Pomozite u prijevodu aplikacije Morphe</string>
-    <string name="settings_language_search_no_results">Nema pronađenih rezultata</string>
+    <string name="settings_language_search_no_matches">Nijedan jezik ne odgovara pojmu "%1$s"</string>
     <string name="settings_appearance_translation_language">Prevedi sadržaj na</string>
     <string name="settings_appearance_translation_language_automatic_description">Jezik aplikacije ili sustavni jezik dok je aplikacija na engleskom jeziku</string>
     <string name="settings_section_theme">Tema</string>
@@ -1138,6 +1161,8 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="settings_background_particles">Čestice</string>
     <string name="settings_background_lava">Lampa s lavom</string>
     <string name="settings_background_matrix">Matrix</string>
+    <string name="settings_background_halloween">Noć vještica</string>
+    <string name="settings_background_fireworks">Vatromet</string>
     <string name="settings_background_random">Nasumično</string>
     <string name="settings_background_random_active">Trenutačno se reproducira %1$s</string>
     <string name="settings_background_random_interval_title">Promijeni pozadinu</string>
@@ -1149,6 +1174,9 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="settings_background_random_interval_desc_3days">Promijena svakih tri lokalna kalendarska dana</string>
     <string name="settings_toggle_parallax_label">Efekt paralakse</string>
     <string name="settings_toggle_parallax_desc">Pozadina se pomiče s mišem</string>
+    <string name="settings_appearance_seasonal_themes">Sezonske teme</string>
+    <string name="settings_appearance_seasonal_themes_description">Svečane pozadine i čestitke tijekom blagdana</string>
+    <string name="settings_appearance_seasonal_background_notice">Pozadina %1$s aktivna je do %2$s dok su sezonske teme uključene</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Napredni način</string>
     <string name="settings_toggle_expert_mode_desc">Potpuna kontrola nad odabirom i konfiguracijom zakrpa</string>
@@ -1290,7 +1318,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="settings_section_access_tokens">Kredencijali za pristup</string>
     <string name="settings_access_tokens_github_description">Za izvore pull zahtjeva, privatne repozitorije i veći GitHub limit brzine</string>
     <string name="settings_access_tokens_gitlab_description">Za izvore u privatnim GitLab repozitorijima</string>
-    <string name="settings_access_token_create">Kreiraite token na %1$s</string>
+    <string name="settings_access_token_create">Kreirajte token na %1$s</string>
     <string name="settings_access_token_create_description">Otvara %1$s s već odabranim opsegom %2$s</string>
     <string name="settings_access_token_checking">Provjera s %1$s…</string>
     <string name="settings_access_token_account">Prijavljeni ste na %1$s kao %2$s</string>
@@ -1367,13 +1395,13 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="nav_settings">Postavke</string>
     <!-- Settings - Search & Inline Views -->
     <string name="settings_search_placeholder">Postavke pretraživanja</string>
-    <string name="settings_back_to_about">Povratak na Prema više</string>
+    <string name="settings_back_to_about">Povratak na O aplikaciji</string>
     <string name="licenses_back_to_list">Povratak na licence</string>
     <!-- More apps card & community patches -->
     <string name="home_more_apps_title">Više aplikacija</string>
     <string name="home_more_apps_subtitle">Patchevi zajednice</string>
     <string name="community_patches_notice_title">Izvori patcheva trećih strana</string>
-    <string name="community_patches_notice_message">Izvorne kodove patcheva zajednice izrađuju i održavaju njihovi vlastiti autori. Morphe ne pregledava niti provjerava patcheve trećih strana te nije odgovoran za njihov sadržaj ili za ono što rade na vašem uređaju.</string>
+    <string name="community_patches_notice_message">Izvori patcheva zajednice izrađuju i održavaju njihovi vlastiti autori. Morphe ne pregledava niti provjerava patcheve trećih strana te nije odgovoran za njihov sadržaj ili za ono što rade na vašem uređaju.</string>
     <!-- Result screen: handoff -->
     <string name="handoff_step_patched">Korak 1 · Modificirano</string>
     <string name="handoff_step_failed">Korak 1 · Neuspjelo</string>
@@ -1431,12 +1459,12 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="handoff_phone_description">%1$s, uređaj</string>
     <string name="handoff_check_checking">Provjera uređaja…</string>
     <string name="handoff_check_fresh">%1$s nije instaliran · svježa instalacija</string>
-    <string name="handoff_check_update">%1$s instaliran (Morphe) · ažuriranja su dostupna i zadržavaju podatke aplikacije</string>
+    <string name="handoff_check_update">%1$s instaliran (Morphe) · ažurira se na mjestu i zadržava podatke aplikacije</string>
     <string name="handoff_check_installed">%1$s instaliran · bit će zamijenjen</string>
-    <string name="handoff_check_next_to_stock">Zavodni %1$s instaliran · instalira se uzavratno s zavodnom aplikacijom</string>
-    <string name="handoff_check_other_key">%1$s je potpisan s drugim ključem · standardna instalacija će ne uspjeti</string>
-    <string name="handoff_check_mount_ready">Zatična verzija %1$s je instalirana · spremno za montiranje</string>
-    <string name="handoff_check_mount_missing">Zatična verzija %1$s nije instalirana. Prvo je instalirajte s Google Play trgovine</string>
+    <string name="handoff_check_next_to_stock">Originalna verzija %1$s je instalirana · instalira se uz originalnu aplikaciju</string>
+    <string name="handoff_check_other_key">%1$s je potpisan s drugim ključem · standardna instalacija neće uspjeti</string>
+    <string name="handoff_check_mount_ready">Originalna verzija %1$s je instalirana · spremno za montiranje</string>
+    <string name="handoff_check_mount_missing">Originalna verzija %1$s nije instalirana. Prvo ju instalirajte iz Google Play trgovine</string>
     <string name="handoff_check_mount_mismatch">Zatična verzija %1$s je %2$s, ali ovaj APK je %3$s. Root montiranje zahtijeva podudarajuće verzije</string>
     <string name="handoff_device_ready">Spreman</string>
     <string name="handoff_device_unauthorized">Neovlašteno</string>
@@ -1454,7 +1482,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="handoff_after_links_and_delete_always">Zatim usmjeri poveznice i izbriši APK (uvijek)</string>
     <string name="handoff_change">Promijeni</string>
     <string name="handoff_waiting">Čekanje uređaja…</string>
-    <string name="handoff_waiting_caption">Spojite uređaj s omogućenim USB-om ili Wi-Fi ispravljanjem</string>
+    <string name="handoff_waiting_caption">Spojite uređaj s omogućenim USB-om ili Wi-Fi debugiranjem</string>
     <string name="handoff_waiting_auto">Automatska instalacija započinje automatski kada se uređaj poveže</string>
     <string name="handoff_adb_off_title">ADB je isključen</string>
     <string name="handoff_adb_off_caption">Morphe ne prati povezane uređaje</string>
@@ -1479,7 +1507,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="handoff_unmount">Isključi</string>
     <string name="handoff_another_phone">Drugi uređaj</string>
     <string name="handoff_fail_other_key_title">%1$s na %2$s koristi drugačiji ključ</string>
-    <string name="handoff_fail_other_key_desc">Instalirana aplikacija je potpisana drugim ključem. Zamijenite je ili potpišite istim spremištem ključeva. Ako ju je Morphe Manager zakrpio, izvezite ključ tamo u Postavke $\rightarrow$ Sigurnosna kopija $\rightarrow$ Potpisni ključ, odaberite ga ovdje u postavkama potpisivanja i ponovno zakrpite</string>
+    <string name="handoff_fail_other_key_desc">Instalirana aplikacija je potpisana drugim ključem. Zamijenite je ili potpišite istim spremištem ključeva. Ako ju je patchao Morphe Manager, izvezite ključ tamo u Postavke → Sigurnosna kopija → Potpisni ključ, odaberite ga ovdje u postavkama potpisivanja i ponovno patchajte</string>
     <string name="handoff_fail_version_title">Neslaganje verzije originalnog %1$s</string>
     <string name="handoff_fail_version_desc">Root mount zahtijeva istu verziju kao i ovaj APK. Prvo ažurirajte originalnu aplikaciju putem Google Play trgovine</string>
     <string name="handoff_fail_no_stock_title">Originalni %1$s nije instaliran</string>
@@ -1493,7 +1521,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="handoff_copy_error">Kopirajte grešku</string>
     <string name="handoff_signing_settings">Postavke potpisivanja</string>
     <string name="handoff_other_key_title">%2$s na %1$s koristi različit ključ</string>
-    <string name="handoff_other_key_desc">Android ne može ažurirati aplikaciju potpisanu drugim ključem. Zamijenite postojeću aplikaciju ili potpišite istim spremištem ključeva. Ako ju je Morphe Manager zakrpio, izvezite ključ tamo u Postavke $\rightarrow$ Sigurnosna kopija $\rightarrow$ Potpisni ključ, odaberite ga ovdje u postavkama potpisivanja i ponovno zakrpite</string>
+    <string name="handoff_other_key_desc">Android ne može ažurirati aplikaciju potpisanu drugim ključem. Zamijenite postojeću aplikaciju ili potpišite istim spremištem ključeva. Ako ju je patchao Morphe Manager, izvezite ključ tamo u Postavke → Sigurnosna kopija → Potpisni ključ, odaberite ga ovdje u postavkama potpisivanja i ponovno patchajte</string>
     <string name="handoff_replace_and_install">Zamijeni i instaliraj</string>
     <string name="handoff_wipe_title">Prvo deinstalirajte %1$s s %2$s</string>
     <string name="handoff_wipe_desc">Deinstalacijom se trajno brišu svi podaci aplikacije. Zakrpljena aplikacija će započeti ispočetka</string>
@@ -1595,7 +1623,7 @@ Ovo nije službeno podržana verzija. Zakrpe će najvjerojatnije propasti</strin
     <string name="download_helper_trust_runs">Datoteka</string>
     <string name="download_helper_trust_sends">Podijeljeno s pomoćnim programom</string>
     <string name="download_helper_trust_sends_app">Odabrana aplikacija i verzija</string>
-    <string name="download_helper_trust_sends_folder">Privremeni mapir za preuzimanje</string>
+    <string name="download_helper_trust_sends_folder">Privremena mapa za preuzimanje</string>
     <string name="download_helper_trust_never_sends">Nikada nije podijeljeno</string>
     <string name="download_helper_trust_never_sends_keys">Potpisni ključevi i lozinke</string>
     <string name="download_helper_trust_never_sends_settings">Postavke aplikacije i zakrpljene aplikacije</string>

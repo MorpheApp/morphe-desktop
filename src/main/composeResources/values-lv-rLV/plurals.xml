@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <plurals name="home_header_sources_failed">
-        <item quantity="zero">%1$d patch avotiem neizdevās ielādēt. Tiek izmantoti tie, kuri tika veikli ielādēti</item>
-        <item quantity="one">%1$d patch avotam neizdevās ielādēt. Tiek izmantoti tie, kuri tika veikli ielādēti</item>
-        <item quantity="other">%1$d patch avotiem neizdevās ielādēt. Tiek izmantoti tie, kuri tika veikli ielādēti</item>
+        <item quantity="zero">%1$d patchu avotu neizdevās ielādēt. Tiek izmantoti tie, kuri tika veiksmīgi ielādēti</item>
+        <item quantity="one">%1$d patchu avotu neizdevās ielādēt. Tiek izmantoti tie, kuri tika veiksmīgi ielādēti</item>
+        <item quantity="other">%1$d patchu avotus neizdevās ielādēt. Tiek izmantoti tie, kuri tika veiksmīgi ielādēti</item>
     </plurals>
     <plurals name="home_inspector_device_patched_count">
-        <item quantity="zero">%1$d patched apps installed</item>
-        <item quantity="one">%1$d patched app instalēta</item>
-        <item quantity="other">%1$d patched apps installed</item>
+        <item quantity="zero">%1$d patchētas lietotnes instalētas</item>
+        <item quantity="one">%1$d patchēta lietotne instalēta</item>
+        <item quantity="other">%1$d patchētas lietotnes instalētas</item>
     </plurals>
     <plurals name="home_blocked_source_subtitle">
         <item quantity="zero">%1$d bloķēti lāpīšanas avoti tika deaktivēti. Pārskatiet un dzēsiet tos sadaļā Avoti</item>
@@ -41,9 +41,9 @@
         <item quantity="other">atlasīti %1$d no %2$d</item>
     </plurals>
     <plurals name="patch_selection_group_patch_count">
-        <item quantity="zero">%1$d pielāgojumi</item>
-        <item quantity="one">%1$d plāsturs</item>
-        <item quantity="other">%1$d plāsturi</item>
+        <item quantity="zero">%1$d patchu</item>
+        <item quantity="one">%1$d patchs</item>
+        <item quantity="other">%1$d patchi</item>
     </plurals>
     <plurals name="settings_problems_count">
         <item quantity="zero">%1$d problēmām nepieciešama uzmanība</item>

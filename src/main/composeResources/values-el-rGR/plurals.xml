@@ -126,7 +126,7 @@
     </plurals>
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d επιλεγμένη</item>
-        <item quantity="other">%1$d επιλεγμένη</item>
+        <item quantity="other">%1$d επιλεγμένες</item>
     </plurals>
     <plurals name="handoff_phones">
         <item quantity="one">%1$d συσκευή</item>

@@ -21,7 +21,7 @@
     <string name="home_greeting_5">જાહેરાતો જોવા માંગો છો? હું પણ નહિ</string>
     <string name="home_greeting_6">ચાલો તમારી એપને જીવંત બનાવીએ</string>
     <string name="home_greeting_7">આજની આગાહી: પેચિંગની 100% તક</string>
-    <string name="home_greeting_8">શું તમે અશાંતતાને અદ્ભુતતામાં બદલવા માટે તૈયાર છો?</string>
+    <string name="home_greeting_8">શું તમે સામાન્યને અદ્ભુતમાં બદલવા માટે તૈયાર છો?</string>
     <string name="home_greeting_9">આજથી એપ્સને પોતાની પાસેથી સેવ કરી રહ્યા છીએ</string>
     <string name="home_greeting_10">કેફીન અને સારા પેચો દ્વારા સંચાલિત</string>
     <!-- Patches Screen -->
@@ -52,7 +52,7 @@
     <string name="patcher_message_18">એપની સુપરપોઝિશન ‘અનપેચડ’ માંથી ‘પેચડ’ તરફ બદલી રહ્યા છીએ… 📦⚛️</string>
     <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
     <string name="patcher_message_19">તમારી ઍપને થોડો તાવ આવ્યો છે, અને એની એક જ દવા છે, ઢગલાબંધ પેચિસ... 🩺🔔</string>
-    <string name="patcher_message_20">થોડો કચરો સાફ કરું છું... બસ બે મિનિટ હો! 🗑️</string>
+    <string name="patcher_message_20">નકામી વસ્તુઓ દૂર કરી રહ્યા છીએ... કૃપા કરીને રાહ જુઓ. 🗑️</string>
     <!-- Result Screen -->
     <!-- Batch Patching -->
     <!-- Icon Studio -->

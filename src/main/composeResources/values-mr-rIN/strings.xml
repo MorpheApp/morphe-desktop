@@ -282,6 +282,18 @@
     <string name="home_greeting_super_late_3">आता तर फक्त जागे राहा आणि पॅच करा</string>
     <string name="home_greeting_super_late_4">तुम्ही आणि सर्व्हर्स, दोन्ही जागे आहात</string>
     <string name="home_greeting_super_late_5">रात्रीचे आणि उत्पादनक्षम</string>
+    <string name="home_greeting_halloween_1">युक्ती की पॅच?</string>
+    <string name="home_greeting_halloween_2">या APK मध्ये भूते नाहीत, आम्ही तपासले आहे</string>
+    <string name="home_greeting_halloween_3">भुताटकीचा हंगाम, ताजे पॅच</string>
+    <string name="home_greeting_halloween_4">काहीतरी दुष्ट या मार्गे पॅच करत आहे</string>
+    <string name="home_greeting_winter_1">शुभ सुट्ट्या, ताजे पॅच</string>
+    <string name="home_greeting_winter_2">बर्फ पडू द्या, पॅच होऊ द्या</string>
+    <string name="home_greeting_winter_3">नवीन वर्ष, नवीन पॅच</string>
+    <string name="home_greeting_winter_4">बर्फातून पॅचिंग सुरू आहे</string>
+    <string name="home_greeting_new_year_1">नवीन वर्षाच्या शुभेच्छा!</string>
+    <string name="home_greeting_new_year_2">ताज्या पॅचसाठी उलटी गणना सुरू आहे</string>
+    <string name="home_greeting_new_year_3">नवीन वर्ष, तेच जाहिरात-मुक्त ॲप्स</string>
+    <string name="home_greeting_new_year_4">जुन्या आवृत्त्या बाहेर, नवीन आत</string>
     <string name="home_action_reinstall_to_device">पुन्हा इंस्टॉल करा (ADB)</string>
     <string name="home_drag_overlay_title">पॅच करण्यासाठी APK(s) कुठेही ड्रॉप करा</string>
     <string name="home_drag_overlay_subtitle">स्टेज &amp; तपासणीसाठी १ फाईल ड्रॉप करा · बॅच पॅचर उघडण्यासाठी २+ फाईल्स ड्रॉप करा</string>
@@ -367,11 +379,12 @@
     <string name="patch_selection_cmd_preview">कमांड प्रिव्ह्यू</string>
     <string name="patch_selection_root_mode_description">रूट माउंट मोड</string>
     <string name="patch_selection_lock_unavailable">रूट माउंटसाठी अनुपलब्ध</string>
+    <string name="patch_selection_lock_required">आवश्यक</string>
     <string name="patch_selection_continue_on_error_tooltip">एखादा पॅच अयशस्वी झाला तरी पॅचिंग सुरू ठेवा</string>
     <string name="patch_selection_continue_on_error_description">त्रुटी असताना सुरू ठेवा</string>
     <string name="patch_selection_no_patches_found">कोणतेही पॅचेस आढळले नाहीत</string>
     <string name="patch_selection_no_source_patches_for_app">तुमच्या कोणत्याही सक्षम स्रोतांकडे या अॅपसाठी पॅचेस नाहीत</string>
-    <string name="patch_selection_no_search_matches">तुमच्या शोधाशी जुळणारे कोणतेही पॅचेस नाहीत</string>
+    <string name="patch_selection_search_no_matches">"%1$s" शी संबंधित कोणतेही पॅचेस आढळले नाहीत</string>
     <string name="patch_selection_action_patch">पॅच (%1$d)</string>
     <string name="patch_selection_filter_selected">निवडलेले</string>
     <string name="patch_selection_configure_options_description">पर्याय कॉन्फिगर करा</string>
@@ -402,7 +415,7 @@
     <string name="patch_selection_arch_keep">ठेवा</string>
     <string name="patch_selection_arch_strip">स्ट्रिप करा</string>
     <string name="patch_selection_arch_not_in_apk">apk मध्ये नाही</string>
-    <string name="patch_selection_no_matches_in_bundle">या बंडलमध्ये कोणतेही मॅचेस नाहीत</string>
+    <string name="patch_selection_bundle_search_no_matches">या बंडलमधील कोणतेही पॅचेस "%1$s" शी जुळत नाहीत</string>
     <string name="patch_selection_error_patches_file_missing">पॅचेस फाईल गहाळ आहे आणि डाउनलोड करता आली नाही: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">पॅचेसची यादी मिळवण्यात अयशस्वी: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">तुल्य CLI कमांडचे प्रिव्ह्यू पहा</string>
@@ -517,7 +530,7 @@
     <string name="patcher_cancelled_card_desc_expert">तुमची मूळ APK तशीच ठेवली आहे. तुमची पॅच निवड बदला किंवा होमवरून पुन्हा सुरुवात करा</string>
     <string name="patcher_cancelled_card_desc_simple">तुमची मूळ APK तशीच ठेवली आहे. पुन्हा पॅच करण्यासाठी होमवरून सुरुवात करा</string>
     <string name="patcher_field_app">ॲप</string>
-    <string name="patcher_field_package">संच</string>
+    <string name="patcher_field_package">पॅकेज</string>
     <string name="patcher_field_failed_patch">विफल पॅच</string>
     <string name="patcher_field_source">स्रोत</string>
     <string name="result_adb_root_not_detected">%1$s वर रूट ॲक्सेस आढळला नाही. Magisk/KernelSU/APatch इंस्टॉल केले आहे आणि su परवानगी दिली आहे याची खात्री करा</string>
@@ -697,6 +710,22 @@
     <string name="sources_page_summary">%2$d पैकी %1$d सक्षम, %4$d ॲप्समध्ये %3$d पॅचेस</string>
     <string name="sources_page_priority_hint">प्राधान्य सेट करण्यासाठी स्रोत ड्रॅग करा. जेव्हा दोन स्रोतांमध्ये एकच पॅच असतो तेव्हा कमी नंबरला प्राधान्य दिले जाते</string>
     <string name="sources_page_reloading">स्रोत पुन्हा लोड होत आहेत…</string>
+    <string name="sources_page_reorder_disabled_hint">सोर्सेसला प्राधान्य क्रमाने लावण्यासाठी मॅन्युअल सॉर्टवर स्विच करा आणि फिल्टर्स काढा</string>
+    <string name="sources_sort_manual">मॅन्युअल</string>
+    <string name="sources_sort_enabled_first">सक्षम प्रथम</string>
+    <string name="sources_sort_last_updated">शेवटचे अपडेट</string>
+    <string name="sources_sort_name_asc">नाव (A ते Z)</string>
+    <string name="sources_sort_name_desc">नाव (Z ते A)</string>
+    <string name="sources_filter_all">सर्व</string>
+    <string name="sources_filter_enabled">सक्षम</string>
+    <string name="sources_filter_disabled">अक्षम</string>
+    <string name="sources_filter_needs_attention">लक्ष देण्याची गरज आहे</string>
+    <string name="sources_search_hint">स्त्रोत किंवा ॲप्स शोधा</string>
+    <string name="sources_search_no_matches">"%1$s" शी जुळणारे कोणतेही स्त्रोत नाहीत</string>
+    <string name="sources_filter_empty_enabled">कोणतेही सक्षम स्त्रोत नाहीत</string>
+    <string name="sources_filter_empty_disabled">कोणतेही अक्षम स्त्रोत नाहीत</string>
+    <string name="sources_filter_empty_issues">कोणत्याही स्रोतांसाठी लक्ष देण्याची आवश्यकता नाही</string>
+    <string name="sources_clear_filters">सर्व स्रोत दाखवा</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">मॅनेजरमधून आयात करा</string>
     <string name="sources_import_step_export">Morphe मॅनेजरमध्ये, Settings → Backup → Morphe settings उघडा आणि Export वर टॅप करा</string>
@@ -727,7 +756,7 @@
     <string name="source_card_search_apps">%1$d अ‍ॅप्स शोधा</string>
     <string name="source_card_channel">चॅनेल</string>
     <string name="source_card_updates_manual">अपडेट करण्यासाठी फाईल मॅन्युअली बदला</string>
-    <string name="source_card_loads_newest">या फोल्डरमधील नवीनतपास .mpp वापरते</string>
+    <string name="source_card_loads_newest">या फोल्डरमधील नवीनतम .mpp वापरते</string>
     <string name="source_card_loads_pr">नवीनतम PR बिल्डवरून ऑटो-अपडेट होते</string>
     <string name="source_card_loads_json">JSON मॅनिफेस्टवरून अपडेट होते</string>
     <string name="source_card_loads_channel">निवडलेल्या चॅनेलवरून ऑटो-अपडेट होते</string>
@@ -749,6 +778,7 @@
     <string name="source_card_priority">प्राधान्य %1$d</string>
     <string name="source_card_enable_description">%1$s सक्षम करा</string>
     <string name="versions_search_hint">आवृत्त्या शोधा</string>
+    <string name="versions_rail_search_no_matches">कोणतीही आवृत्ती "%1$s" शी जुळत नाही</string>
     <string name="versions_in_use">वापरात आहे</string>
     <string name="versions_downloaded">डाउनलोड केले आहे</string>
     <string name="versions_following_stable">स्थिर आवृत्तीचे अनुसरण करत आहे</string>
@@ -771,6 +801,7 @@
     <string name="versions_universal_scope">कोणतेही ॲप</string>
     <string name="versions_new_app">नवीन ॲप</string>
     <string name="versions_search_apps_and_patches">ॲप्स आणि पॅचेस शोधा</string>
+    <string name="versions_search_no_matches">कोणतेही ॲप्स किंवा पॅचेस "%1$s" शी जुळत नाहीत</string>
     <string name="versions_patch_removed">रिमूव्ह केले</string>
     <string name="versions_patch_off">बाय डिफॉल्ट बंद</string>
     <string name="versions_patch_off_tip">मॅन्युअली सक्षम केल्याशिवाय बाय डिफॉल्ट अक्षम</string>
@@ -892,8 +923,8 @@
     <string name="home_multi_source_hint_title">एकापेक्षा जास्त पॅच स्रोत सक्षम आहेत</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">ओपन सोर्स परवाने</string>
-    <string name="licenses_dialog_empty_failed">// परवाने लोड करण्यात अयशस्वी</string>
-    <string name="licenses_dialog_empty_no_matches">// कोणतेही जुळणारे आढळले नाहीत</string>
+    <string name="licenses_dialog_empty_failed">परवाने लोड करण्यात अयशस्वी</string>
+    <string name="licenses_search_no_matches">कोणतीही लायब्ररी "%1$s" शी जुळत नाही</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d जुळले</string>
     <string name="licenses_search_placeholder">लायब्ररीज, SPDX id, uniqueId शोधा…</string>
     <string name="licenses_row_authors_label">लेखक</string>
@@ -902,7 +933,7 @@
     <string name="licenses_notice_button">सूचना</string>
     <string name="licenses_notice_title">Morphe सूचना</string>
     <string name="licenses_notice_subtitle">आवश्यक श्रेय &amp; वॉरंटी विधान (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// पूर्ण परवाना मजकूर समाविष्ट नाही</string>
+    <string name="licenses_text_not_bundled">परवान्याचा संपूर्ण मजकूर बंडल केलेला नाही</string>
     <string name="licenses_text_open_canonical">अधिकृत परवाना मजकूर उघडा:</string>
     <string name="licenses_text_open_license_button">परवाना उघडा</string>
     <!-- Settings -->
@@ -943,7 +974,7 @@
     <string name="settings_language_display_title">प्रदर्शन भाषा</string>
     <string name="settings_language_display_desc">Crowdin वर समुदायाद्वारे अनुवादित</string>
     <string name="settings_reset_appearance">दिसणे रिसेट करा</string>
-    <string name="settings_search_no_results_for">"%1$s" शी जुळणारे काहीही आढळले नाही</string>
+    <string name="settings_search_no_results_for">कोणतीही सेटिंग "%1$s" शी जुळत नाही</string>
     <string name="settings_lock_title">%1$s पॅच होत आहे</string>
     <string name="settings_lock_title_unknown">पॅचिंग</string>
     <string name="settings_lock_description">पॅचिंग सुरू असताना पॅचिंग आउटपुटवर परिणाम करणाऱ्या सेटिंग्ज लॉक केल्या जातात. अपिअरन्स सेटिंग्ज उपलब्ध राहतात</string>
@@ -983,7 +1014,7 @@
     <string name="settings_after_install_subtitle">कनेक्ट केलेल्या डिव्हाइसची आवश्यकता आहे</string>
     <string name="settings_signing_subtitle">पॅच केलेल्या APKs साइन करण्यासाठी वापरलेली कीस्टोर</string>
     <string name="settings_signing_keystore_title">कीस्टोअर</string>
-    <string name="settings_signing_same_key_note">Android फक्त एकाच की ने साईन केलेल्या ॲपला अपडेट करते. जर इंस्टॉल केलेले ॲप वेगळी की वापरत असेल, तर येथे ते कीस्टोअर निवडा. Morphe Manager त्याची की Settings $\rightarrow$ Backup $\rightarrow$ Signing key मध्ये एक्सपोर्ट करते</string>
+    <string name="settings_signing_same_key_note">Android फक्त एकाच की ने साईन केलेल्या ॲपला अपडेट करते. जर इंस्टॉल केलेले ॲप वेगळी की वापरत असेल, तर येथे ते कीस्टोअर निवडा. Morphe Manager त्याची की Settings → Backup → Signing key मध्ये एक्सपोर्ट करते</string>
     <string name="settings_strip_libs_subtitle">पॅच केलेल्या APK मध्ये फक्त निवडलेली आर्किटेक्चर जतन केली जातात</string>
     <string name="settings_developer_subtitle">पॅच डेव्हलपर्ससाठी</string>
     <string name="settings_about_up_to_date">अप-टू-डेट</string>
@@ -1082,7 +1113,7 @@
     <string name="settings_section_language">भाषा</string>
     <string name="settings_language_dialog_title">अॅपची भाषा</string>
     <string name="settings_language_translate_title">Morphe चे भाषांतर करण्यास मदत करा</string>
-    <string name="settings_language_search_no_results">कोणतेही निकाल आढळले नाहीत</string>
+    <string name="settings_language_search_no_matches">कोणतीही भाषा "%1$s" शी जुळत नाही</string>
     <string name="settings_appearance_translation_language">सामग्रीचे भाषांतर करा</string>
     <string name="settings_appearance_translation_language_automatic_description">ॲपची भाषा, किंवा ॲप इंग्रजीत असताना सिस्टिमची भाषा</string>
     <string name="settings_section_theme">थीम</string>
@@ -1124,17 +1155,22 @@
     <string name="settings_background_particles">कण</string>
     <string name="settings_background_lava">लावा लॅम्प</string>
     <string name="settings_background_matrix">मॅट्रिक्स</string>
+    <string name="settings_background_halloween">हॅलोविन</string>
+    <string name="settings_background_fireworks">फटाके</string>
     <string name="settings_background_random">यादृच्छिक</string>
     <string name="settings_background_random_active">सध्या %1$s प्ले होत आहे</string>
     <string name="settings_background_random_interval_title">बॅकग्राउंड बदला</string>
     <string name="settings_background_random_interval_launch">सुरू केल्यावर</string>
     <string name="settings_background_random_interval_daily">दररोज</string>
     <string name="settings_background_random_interval_3days">दर ३ दिवसांनी</string>
-    <string name="settings_background_random_interval_desc_launch">Morphe उघडेल 때마다 वेगळे बॅकग्राउंड निवडते</string>
+    <string name="settings_background_random_interval_desc_launch">Morphe उघडेल तेव्हा प्रत्येक वेळी वेगळे बॅकग्राउंड निवडते</string>
     <string name="settings_background_random_interval_desc_daily">स्थानिक कॅलेंडर दिवसाला एकदा बदलते</string>
     <string name="settings_background_random_interval_desc_3days">स्थानिक कॅलेंडरच्या दर तीन दिवसांनी बदलते</string>
     <string name="settings_toggle_parallax_label">पॅरलॅक्स इफेक्ट</string>
     <string name="settings_toggle_parallax_desc">माऊससोबत बॅकग्राउंड शिफ्ट होते</string>
+    <string name="settings_appearance_seasonal_themes">हंगामी थीम</string>
+    <string name="settings_appearance_seasonal_themes_description">सुट्टीच्या काळात सणासुदीची पार्श्वभूमी आणि शुभेच्छा</string>
+    <string name="settings_appearance_seasonal_background_notice">हंगामी थीम चालू असताना %1$s पार्श्वभूमी %2$s पर्यंत चालू असते</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">एक्सपर्ट मोड</string>
     <string name="settings_toggle_expert_mode_desc">पॅच निवड आणि कॉन्फिगरेशनवर पूर्ण नियंत्रण</string>
@@ -1359,7 +1395,7 @@
     <string name="home_more_apps_title">अधिक ॲप्स</string>
     <string name="home_more_apps_subtitle">कम्युनिटी पॅचेज</string>
     <string name="community_patches_notice_title">तृतीय-पक्ष पॅच स्रोत</string>
-    <string name="community_patches_notice_message">कम्युनिटी पॅच स्रोत त्यांच्या स्वतःच्या लेखकांकडून तयार आणितःरित केले जातात. Morphe तृतीय-पक्ष पॅचेसचे पुनरावलोकन किंवा पडताळणी करत नाही आणि त्यांच्या मजकुरासाठी किंवा ते तुमच्या डिव्हाइसवर काय करतात यासाठी जबाबदार नाही.</string>
+    <string name="community_patches_notice_message">कम्युनिटी पॅच स्रोत त्यांच्या स्वतःच्या लेखकांकडून तयार आणि देखभाल केले जातात. Morphe तृतीय-पक्ष पॅचेसचे पुनरावलोकन किंवा पडताळणी करत नाही आणि त्यांच्या मजकुरासाठी किंवा ते तुमच्या डिव्हाइसवर काय करतात यासाठी जबाबदार नाही.</string>
     <!-- Result screen: handoff -->
     <string name="handoff_step_patched">पायरी १ · पॅच झाले</string>
     <string name="handoff_step_failed">पायरी १ · अयशस्वी</string>
@@ -1400,7 +1436,7 @@
     <string name="handoff_lede_other_key_auto">%1$s कडे आधीच दुसऱ्या की ने साईन केलेली %2$s आहे. पुष्टीकरणासाठी ऑटो-इन्स्टॉल थांबवले आहे</string>
     <string name="handoff_lede_apk_gone">पॅच केलेला APK आता या कॉम्प्युटरवर नाही. इन्स्टॉल करण्यासाठी पुन्हा ॲप पॅच करा</string>
     <string name="handoff_on_this_computer">या कॉम्प्युटरवर</string>
-    <string name="handoff_fact_package">संच</string>
+    <string name="handoff_fact_package">पॅकेज</string>
     <string name="handoff_fact_patches">पॅचेस</string>
     <string name="handoff_fact_signed">स्वाक्षरी केलेले</string>
     <string name="handoff_fact_file">फाईल</string>
@@ -1417,7 +1453,7 @@
     <string name="handoff_phone_description">%1$s, डिव्हाइस</string>
     <string name="handoff_check_checking">डिव्हाइस तपासत आहे…</string>
     <string name="handoff_check_fresh">%1$s इंस्टॉल केलेले नाही · फ्रेश इंस्टॉल</string>
-    <string name="handoff_check_update">%1$s इंस्टॉल केले आहे (Morphe) · अपडेट्स उपलब्ध आहेत आणि ॲप डेटा सुरक्षित राहील</string>
+    <string name="handoff_check_update">%1$s इंस्टॉल केले आहे (Morphe) · जागेवरच अपडेट होते आणि ॲप डेटा सुरक्षित राहील</string>
     <string name="handoff_check_installed">%1$s इंस्टॉल केले आहे · रिप्लेस केले जाईल</string>
     <string name="handoff_check_next_to_stock">स्टॉक %1$s इंस्टॉल केले आहे · स्टॉक ॲपसोबत इंस्टॉल होईल</string>
     <string name="handoff_check_other_key">%1$s वेगळ्या की ने साईन केलेले आहे · स्टँडर्ड इंस्टॉल अयशस्वी होईल</string>
@@ -1465,7 +1501,7 @@
     <string name="handoff_unmount">अनमाउंट</string>
     <string name="handoff_another_phone">दुसरे डिव्हाइस</string>
     <string name="handoff_fail_other_key_title">%2$s वरील %1$s भिन्न की वापरते</string>
-    <string name="handoff_fail_other_key_desc">इंस्टॉल केलेले ॲप वेगळ्या की ने साईन केलेले आहे. ते बदला, किंवा त्याच कीस्टोअरने साईन करा. जर Morphe Manager ने ते पॅच केले असेल, तर तिथून Settings $\rightarrow$ Backup $\rightarrow$ Signing key मध्ये की एक्सपोर्ट करा, येथे साईन सेटिंग्जमध्ये ती निवडा आणि पुन्हा पॅच करा</string>
+    <string name="handoff_fail_other_key_desc">इंस्टॉल केलेले ॲप वेगळ्या की ने साईन केलेले आहे. ते बदला, किंवा त्याच कीस्टोअरने साईन करा. जर Morphe Manager ने ते पॅच केले असेल, तर तिथून Settings → Backup → Signing key मध्ये की एक्सपोर्ट करा, येथे साईन सेटिंग्जमध्ये ती निवडा आणि पुन्हा पॅच करा</string>
     <string name="handoff_fail_version_title">स्टॉक %1$s व्हर्जन जुळत नाही</string>
     <string name="handoff_fail_version_desc">रूट माउंटसाठी या APK प्रमाणेच आवृत्तीची आवश्यकता आहे. प्रथम Google Play वरून स्टॉक ॲप अपडेट करा</string>
     <string name="handoff_fail_no_stock_title">स्टॉक %1$s इंस्टॉल केलेले नाही</string>
@@ -1479,7 +1515,7 @@
     <string name="handoff_copy_error">कॉपी एरर</string>
     <string name="handoff_signing_settings">साइनिंग सेटिंग्ज</string>
     <string name="handoff_other_key_title">%1$s वरील %2$s वेगळी की वापरते</string>
-    <string name="handoff_other_key_desc">Android वेगळ्या की ने साईन केलेले ॲप अपडेट करू शकत नाही. सध्याचे ॲप बदला, किंवा त्याच कीस्टोअरने साईन करा. जर Morphe Manager ने ते पॅच केले असेल, तर तिथून Settings $\rightarrow$ Backup $\rightarrow$ Signing key मध्ये की एक्सपोर्ट करा, येथे साईन सेटिंग्जमध्ये ती निवडा आणि पुन्हा पॅच करा</string>
+    <string name="handoff_other_key_desc">Android वेगळ्या की ने साईन केलेले ॲप अपडेट करू शकत नाही. सध्याचे ॲप बदला, किंवा त्याच कीस्टोअरने साईन करा. जर Morphe Manager ने ते पॅच केले असेल, तर तिथून Settings → Backup → Signing key मध्ये की एक्सपोर्ट करा, येथे साईन सेटिंग्जमध्ये ती निवडा आणि पुन्हा पॅच करा</string>
     <string name="handoff_replace_and_install">बदला आणि स्थापित करा</string>
     <string name="handoff_wipe_title">प्रथम %2$s वरून %1$s अनइन्स्टॉल करा</string>
     <string name="handoff_wipe_desc">अनइन्स्टॉल केल्याने सर्व ॲप डेटा कायमचा पुसला जातो. पॅच केलेले ॲप नव्याने सुरू होईल</string>
@@ -1509,7 +1545,7 @@
     <string name="handoff_links_restored_hint">डिफॉल्ट लिंक हाताळणी पुनर्संचयित केली</string>
     <string name="handoff_links_failed">लिंक्स रूट करण्यात अपयश आले</string>
     <string name="handoff_links_routing">लिंक्स रूट करत आहे…</string>
-    <string name="handoff_undo">पुर्नस्थापित करा</string>
+    <string name="handoff_undo">पूर्ववत करा</string>
     <string name="handoff_route_now">आता रूट करा</string>
     <string name="handoff_old_replaced">मागील %1$s बदलले</string>
     <string name="handoff_old_replaced_hint">वेगळ्या स्वाक्षरीसह असलेले विद्यमान ॲप त्याच्या डेटासह अनइन्स्टॉल केले गेले</string>
@@ -1552,7 +1588,7 @@
     <string name="handoff_log_waiting_device">डिव्हाइसची प्रतीक्षा करत आहे</string>
     <string name="handoff_log_waiting_you">कृतीची प्रतीक्षा करत आहे</string>
     <string name="handoff_log_adb_off">ADB बंद आहे · इंस्टॉलेशन उपलब्ध नाही</string>
-    <string name="handoff_log_original_kept">पुनরায় पॅचिंगसाठी मूळ APK ठेवला आहे</string>
+    <string name="handoff_log_original_kept">पुन्हा पॅचिंगसाठी मूळ APK ठेवला आहे</string>
     <string name="handoff_log_uninstall_text">pm uninstall %1$s · डेटा पुसला आहे</string>
     <string name="handoff_log_install_text">pm install %1$s</string>
     <string name="handoff_log_mount_text">स्टॉक %1$s वर माउंट करा</string>
@@ -1568,10 +1604,10 @@
     <string name="download_helper_get_with">%1$s सह डाउनलोड करा</string>
     <string name="download_helper_get_with_desc">मूळ APK डाउनलोड करते आणि ते आपोआप लोड करते</string>
     <string name="download_helper_busy_desc">दुसरे डाउनलोड प्रगतीत आहे</string>
-    <string name="download_helper_open_in_browser">लिंक बाहेर नेटवर उघडा</string>
+    <string name="download_helper_open_in_browser">ब्राउझरमध्ये उघडा</string>
     <string name="download_helper_open_in_browser_desc">तुमच्या ब्राउझरमध्ये डाउनलोड पेज उघडा</string>
     <string name="download_helper_untrusted_note">%1$s सापडले आहे पण अद्याप विश्वासार्ह नाही, त्यामुळे ते येथे उपलब्ध करून दिले नाही</string>
-    <string name="download_helper_review">%1$s ची पुनरावलोकन करा</string>
+    <string name="download_helper_review">%1$s चे पुनरावलोकन करा</string>
     <string name="download_helper_trust_title">या हेल्परवर विश्वास ठेवावा?</string>
     <string name="download_helper_trust_subtitle">या कॉम्प्युटरवर एक नवीन APK डाउनलोड हेल्पर सापडला आहे</string>
     <string name="download_helper_version">v%1$s</string>
@@ -1588,7 +1624,7 @@
     <string name="download_helper_trust_warning">हेल्पर अॅप्स थेट तुमच्या कॉम्प्युटरवर चालतात, त्यामुळे फक्त तुम्हाला माहित असलेल्या अॅप्सवरच विश्वास ठेवा. पॅच करण्यापूर्वी Morphe तरीही प्रत्येक परत आलेल्या फाईलचे पॅकेज आणि आवृत्ती तपासते</string>
     <string name="download_helper_run_file_title">ही फाईल चालवायची का?</string>
     <string name="download_helper_run_file_subtitle">Morphe त्याच्या हेल्पर मेटाडेटा वाचण्यासाठी ही फाईल एकदा चालवते</string>
-    <string name="download_helper_run_file_warning">हे फाईल तुम्ही विश्वासार्ह ठरवण्यापूर्वी, तुमच्या कॉम्प्युटरच्या पूर्ण प्रवेशासह चालवते. फक्त तुम्हाला माहित असलेल्या फाईल्सच चालवा. त्यानंतर Morphe ती विश्वासार्ह करायची आहे का ते विचारेल</string>
+    <string name="download_helper_run_file_warning">ही फाईल तुम्ही विश्वासार्ह ठरवण्यापूर्वी, तुमच्या कॉम्प्युटरच्या पूर्ण प्रवेशासह चालवते. फक्त तुम्हाला माहित असलेल्या फाईल्सच चालवा. त्यानंतर Morphe ती विश्वासार्ह करायची आहे का ते विचारेल</string>
     <string name="download_helper_run_file_confirm">चालवा</string>
     <string name="download_helper_not_now">आता नको</string>
     <string name="download_helper_getting_with">%1$s सह डाउनलोड होत आहे</string>

@@ -16,7 +16,7 @@
         <item quantity="one">%1$d blokovaný zdroj záplaty bol deaktivovaný. Skontrolujte ho a odstráňte v časti Zdroje</item>
         <item quantity="few">%1$d blokované zdroje záplaty boli deaktivované. Skontrolujte ich a odstráňte v časti Zdroje</item>
         <item quantity="many">%1$d blokovaných zdrojov záplat bolo deaktivovaných. Skontrolujte ich a odstráňte v časti Zdroje</item>
-        <item quantity="other">%1$d blokovaných zdrojov záplaty bolo deaktivovaných. Skontrolujte ich a odstráňte v časti Zdroje</item>
+        <item quantity="other">%1$d blokovaných zdrojov záplat bolo deaktivovaných. Skontrolujte ich a odstráňte v časti Zdroje</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Uložený %1$d riadok do %2$s</item>
@@ -28,7 +28,7 @@
         <item quantity="one">%1$d zdroj</item>
         <item quantity="few">%1$d zdroje</item>
         <item quantity="many">%1$d zdroje</item>
-        <item quantity="other">%1$d zdroje</item>
+        <item quantity="other">%1$d zdrojov</item>
     </plurals>
     <plurals name="sources_import_added">
         <item quantity="one">%1$d zdroj pridaný</item>
@@ -182,7 +182,7 @@
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%1$d aplikácia v poradí</item>
-        <item quantity="few">%1$d aplikácií v poradí</item>
+        <item quantity="few">%1$d aplikácie vo fronte</item>
         <item quantity="many">%1$d aplikácií v poradí</item>
         <item quantity="other">%1$d aplikácií v poradí</item>
     </plurals>
@@ -247,6 +247,12 @@
         <item quantity="few">%1$d aplikácie boli zobrazené</item>
         <item quantity="many">%1$d aplikácií bolo zobrazených</item>
         <item quantity="other">%1$d aplikácií bolo zobrazených</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d skrytá aplikácia sa vráti do zoznamu aplikácií</item>
+        <item quantity="few">Všetky %1$d skryté aplikácie sa vrátia do zoznamu aplikácií</item>
+        <item quantity="many">Všetkých %1$d skrytých aplikácií sa vráti do zoznamu aplikácií</item>
+        <item quantity="other">Všetkých %1$d skrytých aplikácií sa vráti do zoznamu aplikácií</item>
     </plurals>
     <plurals name="notification_batch_patched_title">
         <item quantity="one">%1$d aplikácia upravená</item>

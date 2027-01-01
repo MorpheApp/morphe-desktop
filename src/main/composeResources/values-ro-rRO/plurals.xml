@@ -11,7 +11,7 @@
         <item quantity="other">%1$d aplicații patchuite instalate</item>
     </plurals>
     <plurals name="home_blocked_source_subtitle">
-        <item quantity="one">%1$d sursă de patch blocată a fost dezactivată. Revizuiește-o și elimin-o din Surse</item>
+        <item quantity="one">%1$d sursă de patch blocată a fost dezactivată. Revizuiți-o și eliminați-o din Surse</item>
         <item quantity="few">%1$d surse de patch blocate au fost dezactivate. Revizuiește-le și elimină-le din Surse</item>
         <item quantity="other">%1$d surse de patch blocate au fost dezactivate. Revizuiește-le și elimină-le din Surse</item>
     </plurals>
@@ -96,9 +96,9 @@
         <item quantity="other">acum %1$d ore</item>
     </plurals>
     <plurals name="changelog_days_ago">
-        <item quantity="one">acuza %1$d zi</item>
-        <item quantity="few">acuza %1$d zile</item>
-        <item quantity="other">acuza %1$d zile</item>
+        <item quantity="one">acum %1$d zi</item>
+        <item quantity="few">acum %1$d zile</item>
+        <item quantity="other">acum %1$d zile</item>
     </plurals>
     <plurals name="changelog_feature_count">
         <item quantity="one">%1$d funcționalitate</item>
@@ -168,8 +168,8 @@
     <!-- Wrap the neon-highlighted status phrase in **...** -->
     <plurals name="handoff_headline_partial">
         <item quantity="one">%1$s este **pe dispozitivul %2$d din %3$d.**</item>
-        <item quantity="few">%1$s este **pe dispozitivul %2$d din %3$d dispozitive.**</item>
-        <item quantity="other">%1$s este **pe dispozitivul %2$d din %3$d dispozitive.**</item>
+        <item quantity="few">%1$s este **pe %2$d din %3$d dispozitive.**</item>
+        <item quantity="other">%1$s este **pe %2$d din %3$d dispozitive.**</item>
     </plurals>
     <plurals name="handoff_lede_ready">
         <item quantity="one">Gata pentru instalare pe dispozitivul tău</item>

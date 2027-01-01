@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <plurals name="home_header_sources_failed">
-        <item quantity="one">%1$d patch-iturri kargatu nahi da. Arrakastaz kargatutakoak erabiliko dira</item>
-        <item quantity="other">%1$d patch-iturri kargatu nahi dira. Arrakastaz kargatutakoak erabiliko dira</item>
+        <item quantity="one">%1$d patch-iturri ez da kargatu. Arrakastaz kargatutakoak erabiliko dira</item>
+        <item quantity="other">%1$d patch-iturri ez dira kargatu. Arrakastaz kargatutakoak erabiliko dira</item>
     </plurals>
     <plurals name="home_inspector_device_patched_count">
         <item quantity="one">%1$d aplikazio patched instalatuta</item>
         <item quantity="other">%1$d aplikazio patched instalatuta</item>
     </plurals>
     <plurals name="home_blocked_source_subtitle">
-        <item quantity="one">%1$d patch-iturri blokeatuta desaktibatu da. Bertsatu eta kendu Iturrietan</item>
-        <item quantity="other">%1$d patch-iturri blokeatuta desaktibatu dira. Bertsatu eta kendu Iturrietan</item>
+        <item quantity="one">%1$d patch-iturri blokeatuta desaktibatu da. Berrikusi eta kendu Iturrietan</item>
+        <item quantity="other">%1$d patch-iturri blokeatuta desaktibatu dira. Berrikusi eta kendu Iturrietan</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d lerrua %2$s-ean gorde da</item>
@@ -37,16 +37,16 @@
         <item quantity="other">%1$d patch</item>
     </plurals>
     <plurals name="settings_problems_count">
-        <item quantity="one">%1$d arau behar du arreta</item>
-        <item quantity="other">%1$d arau behar dute arreta</item>
+        <item quantity="one">%1$d arazo behar du arreta</item>
+        <item quantity="other">%1$d arazo behar dute arreta</item>
     </plurals>
     <plurals name="settings_search_results">
         <item quantity="one">%1$d konfigurazioak "%2$s" bat egiten du</item>
         <item quantity="other">%1$d konfigurazioak "%2$s" bat egiten dute</item>
     </plurals>
     <plurals name="settings_app_cards_override_count">
-        <item quantity="one">%1$d txak overriding egiten dio honi</item>
-        <item quantity="other">%1$d txak overriding egiten die honi</item>
+        <item quantity="one">%1$d txartelak hau gainidazten du</item>
+        <item quantity="other">%1$d txartelak hau gainidazten dute</item>
     </plurals>
     <plurals name="home_detail_download_bundles">
         <item quantity="one">Deskargatu %1$d bundle</item>
@@ -57,8 +57,8 @@
         <item quantity="other">%1$d nukleo</item>
     </plurals>
     <plurals name="patcher_warning_count">
-        <item quantity="one">%1$d ohartupen</item>
-        <item quantity="other">%1$d ohartupen</item>
+        <item quantity="one">%1$d ohartarazpen</item>
+        <item quantity="other">%1$d ohartarazpen</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d aldaketa</item>
@@ -77,8 +77,8 @@
         <item quantity="other">duela %1$d ora</item>
     </plurals>
     <plurals name="changelog_days_ago">
-        <item quantity="one">%1$d egun przedu</item>
-        <item quantity="other">%1$d egun przedu</item>
+        <item quantity="one">duela %1$d egun</item>
+        <item quantity="other">duela %1$d egun</item>
     </plurals>
     <plurals name="changelog_feature_count">
         <item quantity="one">%1$d ezaugarri</item>
@@ -121,7 +121,7 @@
         <item quantity="other">%2$d aplikaziotik %1$d prest</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%1$d aplikazioa herrenean</item>
+        <item quantity="one">%1$d aplikazioa ilaran</item>
         <item quantity="other">%1$d aplikazioa herrenean</item>
     </plurals>
     <plurals name="batch_selected_count">

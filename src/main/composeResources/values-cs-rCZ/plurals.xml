@@ -231,7 +231,7 @@
         <item quantity="other">+%1$s commitů</item>
     </plurals>
     <plurals name="home_show_hidden_apps_count">
-        <item quantity="one">Zobrazit %1$d skrytý aplikaci</item>
+        <item quantity="one">Zobrazit %1$d skrytou aplikaci</item>
         <item quantity="few">Zobrazit %1$d skrytých aplikací</item>
         <item quantity="many">Zobrazit %1$d skrytých aplikací</item>
         <item quantity="other">Zobrazit %1$d skrytých aplikací</item>
@@ -263,19 +263,19 @@
     <plurals name="notification_batch_patch_failed_title">
         <item quantity="one">Oprava se nezdařila pro %1$d aplikaci</item>
         <item quantity="few">Oprava se nezdařila pro %1$d aplikace</item>
-        <item quantity="many">Patchování %1$d aplik se nezdařilo</item>
-        <item quantity="other">Patchování %1$d aplik se nezdařilo</item>
+        <item quantity="many">Záplatování %1$d aplikací se nezdařilo</item>
+        <item quantity="other">Záplatování %1$d aplikací se nezdařilo</item>
     </plurals>
     <plurals name="notification_batch_installed_title">
         <item quantity="one">%1$d aplikace byla instalována</item>
         <item quantity="few">%1$d aplik bylo instalováno</item>
-        <item quantity="many">%1$d aplik bylo instalováno</item>
-        <item quantity="other">%1$d aplik bylo instalováno</item>
+        <item quantity="many">%1$d aplikací bylo instalováno</item>
+        <item quantity="other">%1$d aplikací bylo instalováno</item>
     </plurals>
     <plurals name="notification_batch_install_failed_title">
         <item quantity="one">Nepodařilo se instalovat %1$d aplikaci</item>
         <item quantity="few">Nepodařilo se instalovat %1$d aplik</item>
-        <item quantity="many">Nepodařilo se instalovat %1$d aplik</item>
+        <item quantity="many">Nepodařilo se instalovat %1$d aplikací</item>
         <item quantity="other">Nepodařilo se nainstalovat %1$d aplikací</item>
     </plurals>
     <plurals name="notification_batch_install_partial_title">

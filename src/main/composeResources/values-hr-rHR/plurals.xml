@@ -52,7 +52,7 @@
     </plurals>
     <plurals name="settings_search_results">
         <item quantity="one">%1$d postavka odgovara pojmu "%2$s"</item>
-        <item quantity="few">%1$d postavki odgovara pojmu "%2$s"</item>
+        <item quantity="few">%1$d postavke odgovaraju pojmu "%2$s"</item>
         <item quantity="other">%1$d postavki odgovara pojmu "%2$s"</item>
     </plurals>
     <plurals name="settings_app_cards_override_count">
@@ -112,7 +112,7 @@
     </plurals>
     <plurals name="changelog_performance_count">
         <item quantity="one">%1$d optimizacija</item>
-        <item quantity="few">%1$d optimizacija</item>
+        <item quantity="few">%1$d optimizacije</item>
         <item quantity="other">%1$d optimizacija</item>
     </plurals>
     <plurals name="settings_cache_category_summary">
@@ -156,9 +156,9 @@
         <item quantity="other">%1$d aplikacija u redu</item>
     </plurals>
     <plurals name="batch_selected_count">
-        <item quantity="one">%1$d odabrane</item>
+        <item quantity="one">%1$d odabrana</item>
         <item quantity="few">%1$d odabrane</item>
-        <item quantity="other">%1$d odabrane</item>
+        <item quantity="other">%1$d odabranih</item>
     </plurals>
     <plurals name="handoff_phones">
         <item quantity="one">%1$d uređaj</item>
@@ -204,13 +204,13 @@
     </plurals>
     <plurals name="home_apps_unhidden_toast">
         <item quantity="one">%1$d aplikacija je otkrivena</item>
-        <item quantity="few">%1$d aplikacija je ponovno prikazano</item>
+        <item quantity="few">%1$d aplikacije su ponovno prikazane</item>
         <item quantity="other">%1$d aplikacija je ponovno prikazano</item>
     </plurals>
     <plurals name="home_dialog_unhide_all_message">
         <item quantity="one">%1$d skrivena aplikacija će se vratiti na popis aplikacija</item>
         <item quantity="few">Sve %1$d skrivene aplikacije će se vratiti na popis aplikacija</item>
-        <item quantity="other">Sve %1$d skrivene aplikacije će se vratiti na popis aplikacija</item>
+        <item quantity="other">Sve %1$d skrivenih aplikacija će se vratiti na popis aplikacija</item>
     </plurals>
     <plurals name="notification_batch_patched_title">
         <item quantity="one">%1$d aplikacija je zakrpljena</item>
@@ -224,12 +224,12 @@
     </plurals>
     <plurals name="notification_batch_installed_title">
         <item quantity="one">%1$d aplikacija je instalirana</item>
-        <item quantity="few">%1$d aplikacija je instalirano</item>
+        <item quantity="few">%1$d aplikacije su instalirane</item>
         <item quantity="other">%1$d aplikacija je instalirano</item>
     </plurals>
     <plurals name="notification_batch_install_failed_title">
         <item quantity="one">Nije uspjelo instaliranje %1$d aplikacije</item>
-        <item quantity="few">Nije uspjelo instaliranje %1$d aplikacija</item>
+        <item quantity="few">Nije uspjelo instaliranje %1$d aplikacije</item>
         <item quantity="other">Nije uspjelo instaliranje %1$d aplikacija</item>
     </plurals>
     <plurals name="notification_batch_install_partial_title">

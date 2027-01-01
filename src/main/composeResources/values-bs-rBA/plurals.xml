@@ -17,7 +17,7 @@
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Sačuvana %1$d linija u %2$s</item>
-        <item quantity="few">Sačuvano %1$d linija u %2$s</item>
+        <item quantity="few">Sačuvano je %1$d linije u %2$s</item>
         <item quantity="other">Sačuvano %1$d linija u %2$s</item>
     </plurals>
     <plurals name="count_sources">
@@ -32,7 +32,7 @@
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d biblioteka</item>
-        <item quantity="few">%1$d biblioteka</item>
+        <item quantity="few">%1$d biblioteke</item>
         <item quantity="other">%1$d biblioteka</item>
     </plurals>
     <plurals name="patch_selection_selected_count">
@@ -43,7 +43,7 @@
     <plurals name="patch_selection_group_patch_count">
         <item quantity="one">%1$d zakrpa</item>
         <item quantity="few">%1$d zakrpe</item>
-        <item quantity="other">%1$d zakrpi</item>
+        <item quantity="other">%1$d zakrpa</item>
     </plurals>
     <plurals name="settings_problems_count">
         <item quantity="one">%1$d problem zahtijeva pažnju</item>
@@ -52,7 +52,7 @@
     </plurals>
     <plurals name="settings_search_results">
         <item quantity="one">%1$d postavka odgovara pojmu "%2$s"</item>
-        <item quantity="few">%1$d postavki odgovara pojmu "%2$s"</item>
+        <item quantity="few">%1$d postavke odgovaraju pojmu "%2$s"</item>
         <item quantity="other">%1$d postavki odgovara pojmu "%2$s"</item>
     </plurals>
     <plurals name="settings_app_cards_override_count">
@@ -96,7 +96,7 @@
         <item quantity="other">prije %1$d h</item>
     </plurals>
     <plurals name="changelog_days_ago">
-        <item quantity="one">prije %1$d dana</item>
+        <item quantity="one">prije %1$d dan</item>
         <item quantity="few">prije %1$d dana</item>
         <item quantity="other">prije %1$d dana</item>
     </plurals>
@@ -107,12 +107,12 @@
     </plurals>
     <plurals name="changelog_fix_count">
         <item quantity="one">%1$d ispravka</item>
-        <item quantity="few">%1$d ispravaka</item>
+        <item quantity="few">%1$d ispravke</item>
         <item quantity="other">%1$d ispravaka</item>
     </plurals>
     <plurals name="changelog_performance_count">
         <item quantity="one">%1$d optimizacija</item>
-        <item quantity="few">%1$d optimizacija</item>
+        <item quantity="few">%1$d optimizacije</item>
         <item quantity="other">%1$d optimizacija</item>
     </plurals>
     <plurals name="settings_cache_category_summary">
@@ -152,7 +152,7 @@
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%1$d aplikacija je u redu</item>
-        <item quantity="few">%1$d aplikacija je u redu</item>
+        <item quantity="few">%1$d aplikacije su u redu čekanja</item>
         <item quantity="other">%1$d aplikacija je u redu</item>
     </plurals>
     <plurals name="batch_selected_count">

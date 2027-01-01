@@ -148,7 +148,7 @@
     <string name="version_status_checksum_failed">Xác minh tổng kiểm tra thất bại</string>
     <string name="version_status_checksum_matches">Tổng kiểm tra khớp với APKMirror</string>
     <string name="version_status_newer_stable_available">Có bản ổn định mới hơn v%1$s</string>
-    <string name="version_status_newer_stable_available_fallback">Có phiên bản ổn định mớ i hơn</string>
+    <string name="version_status_newer_stable_available_fallback">Có phiên bản ổn định mới hơn</string>
     <string name="version_status_experimental_detail">Được hỗ trợ, nhưng có thể không hoạt động đúng</string>
     <string name="version_status_unsupported_detail">Không được hỗ trợ chính thức, các bản vá rất có thể sẽ thất bại</string>
     <string name="version_status_unsupported">Phiên bản không được hỗ trợ</string>
@@ -263,7 +263,7 @@
     <string name="home_greeting_5">Bạn thích xem quảng cáo không? Tôi thì không</string>
     <string name="home_greeting_6">"Độ" ứng dụng theo ý của bạn</string>
     <string name="home_greeting_7">Dự báo hôm nay: 100% "độ" thành công</string>
-    <string name="home_greeting_8">Sẵng sàng đổi từ Zero thành Hero chưa?</string>
+    <string name="home_greeting_8">Sẵn sàng biến điều nhạt nhẽo thành tuyệt vời chưa?</string>
     <string name="home_greeting_9">Cứu những ứng dụng khỏi chính chúng ngay từ hôm nay</string>
     <string name="home_greeting_10">Hoạt động nhờ caffeine và bản vá xịn</string>
     <string name="home_greeting_morning_1">Dậy đi, vá thôi</string>
@@ -353,7 +353,7 @@
     <string name="home_detail_choose_source">Chọn nguồn vá</string>
     <string name="home_advice_unsupported_by_patches">v%1$s không còn được hỗ trợ bởi các bản vá mới nhất</string>
     <string name="home_date_yesterday">hôm qua</string>
-    <string name="home_date_seconds_ago">%1$d ngày trước</string>
+    <string name="home_date_seconds_ago">%1$d giây trước</string>
     <string name="home_date_minutes_ago">%1$d phút trước</string>
     <string name="home_date_hours_ago">%1$d giờ trước</string>
     <string name="home_date_days_ago">%1$d ngày trước</string>
@@ -384,7 +384,7 @@
     <string name="patch_selection_continue_on_error_description">Tiếp tục khi gặp lỗi</string>
     <string name="patch_selection_no_patches_found">Không tìm thấy bản vá nào</string>
     <string name="patch_selection_no_source_patches_for_app">Không có nguồn nào bạn đã bật có bản vá cho ứng dụng này</string>
-    <string name="patch_selection_no_search_matches">Không có bản vá nào khớp với tìm kiếm của bạn</string>
+    <string name="patch_selection_search_no_matches">Không có bản vá nào khớp với "%1$s"</string>
     <string name="patch_selection_action_patch">Vá (%1$d)</string>
     <string name="patch_selection_filter_selected">Đã chọn</string>
     <string name="patch_selection_configure_options_description">Cấu hình tùy chọn</string>
@@ -415,7 +415,7 @@
     <string name="patch_selection_arch_keep">giữ</string>
     <string name="patch_selection_arch_strip">tách bỏ</string>
     <string name="patch_selection_arch_not_in_apk">không có trong apk</string>
-    <string name="patch_selection_no_matches_in_bundle">Không có kết quả khớp trong gói này</string>
+    <string name="patch_selection_bundle_search_no_matches">Không có bản vá nào trong gói này khớp với "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Tệp bản vá bị thiếu và không thể tải xuống: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Không thể liệt kê các bản vá: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Xem trước lệnh CLI tương đương</string>
@@ -505,7 +505,7 @@
     <string name="patcher_message_12">Ngồi yên, đang vá, chưa hạ cánh đâu… 💺✈️</string>
     <string name="patcher_message_13">Đang nấu ứng dụng đã vá, nóng hổi vừa thổi vừa ăn… 🍳</string>
     <!-- "bytecode" can be translated from "the app code" -->
-    <string name="patcher_message_14">Đang thương lượng với mã nguồn… 🤝</string>
+    <string name="patcher_message_14">Đang thương lượng với mã bytecode… 🤝</string>
     <!-- Space flight communications callout. -->
     <string name="patcher_message_15">Mọi hệ thống hoạt động tốt… quỹ đạo vá ổn định… 🚀</string>
     <string name="patcher_message_16">Vắt năng lượng, như vắt khô quả chanh kỹ thuật số… 🍋</string>
@@ -577,7 +577,7 @@
     <string name="batch_patch_state_needs_apk">Cần APK</string>
     <string name="batch_patch_state_no_patches">Không có bản vá</string>
     <string name="batch_patch_state_no_selection">Không có bản vá nào được chọn</string>
-    <string name="batch_patch_state_excluded">Đã tối ưu</string>
+    <string name="batch_patch_state_excluded">Đã loại trừ</string>
     <string name="batch_patch_state_running">Đang vá…</string>
     <string name="batch_patch_state_cancelled">Đã hủy</string>
     <string name="batch_patch_badge_forced">Bắt buộc</string>
@@ -708,8 +708,24 @@
     <string name="source_sheet_remove_pattern_description">Xóa mẫu</string>
     <string name="sources_management_signing_key_changed_hint">Khóa ký đã thay đổi. Nhấn để xem lại</string>
     <string name="sources_page_summary">%1$d trên %2$d đã bật, %3$d bản vá trên %4$d ứng dụng</string>
-    <string name="sources_page_priority_hint">Kéo các mã nguồn để thiết lập ưu tiên. Số nhỏ hơn sẽ được ưu tiên khi hai mã nguồn có cùng một bản vá</string>
+    <string name="sources_page_priority_hint">Kéo các nguồn để thiết lập ưu tiên. Số nhỏ hơn sẽ được ưu tiên khi hai nguồn có cùng một bản vá</string>
     <string name="sources_page_reloading">Đang tải lại mã nguồn…</string>
+    <string name="sources_page_reorder_disabled_hint">Chuyển sang sắp xếp Thủ công và xóa bộ lọc để kéo các nguồn theo thứ tự ưu tiên</string>
+    <string name="sources_sort_manual">Thủ công</string>
+    <string name="sources_sort_enabled_first">Ưu tiên đã kích hoạt trước</string>
+    <string name="sources_sort_last_updated">Cập nhật lần cuối</string>
+    <string name="sources_sort_name_asc">Tên (A đến Z)</string>
+    <string name="sources_sort_name_desc">Tên (Z đến A)</string>
+    <string name="sources_filter_all">Tất cả</string>
+    <string name="sources_filter_enabled">Đang bật</string>
+    <string name="sources_filter_disabled">Đang tắt</string>
+    <string name="sources_filter_needs_attention">Cần xử lý</string>
+    <string name="sources_search_hint">Tìm kiếm nguồn hoặc ứng dụng</string>
+    <string name="sources_search_no_matches">Không có nguồn nào khớp với "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Không có nguồn nào được kích hoạt</string>
+    <string name="sources_filter_empty_disabled">Không có nguồn nào bị vô hiệu hóa</string>
+    <string name="sources_filter_empty_issues">Không có nguồn nào cần xử lý</string>
+    <string name="sources_clear_filters">Hiển thị tất cả nguồn</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Nhập từ Manager</string>
     <string name="sources_import_step_export">Trong Morphe Manager, hãy mở Cài đặt → Sao lưu → Cài đặt Morphe và nhấn Xuất</string>
@@ -730,7 +746,7 @@
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Đã ghim</string>
     <string name="source_card_cached">Đã lưu bộ nhớ đệm</string>
-    <string name="source_card_cached_tip">Không thể kết nối với mã nguồn này. Đang sử dụng bản sao đã tải xuống</string>
+    <string name="source_card_cached_tip">Không thể kết nối với nguồn này. Đang sử dụng bản sao đã tải xuống</string>
     <string name="source_card_patches">Bản vá</string>
     <string name="source_card_browse_patches_tip">Xem tất cả bản vá</string>
     <string name="source_card_browse_versions_tip">Xem tất cả phiên bản</string>
@@ -762,6 +778,7 @@
     <string name="source_card_priority">Độ ưu tiên %1$d</string>
     <string name="source_card_enable_description">Bật %1$s</string>
     <string name="versions_search_hint">Tìm kiếm phiên bản</string>
+    <string name="versions_rail_search_no_matches">Không có phiên bản nào khớp với "%1$s"</string>
     <string name="versions_in_use">Đang sử dụng</string>
     <string name="versions_downloaded">Đã tải về</string>
     <string name="versions_following_stable">Theo dõi bản ổn định</string>
@@ -784,6 +801,7 @@
     <string name="versions_universal_scope">Phổ quát</string>
     <string name="versions_new_app">Ứng dụng mới</string>
     <string name="versions_search_apps_and_patches">Tìm kiếm ứng dụng và bản vá</string>
+    <string name="versions_search_no_matches">Không có ứng dụng hoặc bản vá nào khớp với "%1$s"</string>
     <string name="versions_patch_removed">Đã xóa</string>
     <string name="versions_patch_off">Tắt theo mặc định</string>
     <string name="versions_patch_off_tip">Được tắt theo mặc định trừ khi được bật thủ công</string>
@@ -825,7 +843,7 @@
     <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
     <string name="patch_source_dialog_kind_pr">Yêu cầu kéo (Pull request)</string>
     <string name="patch_source_dialog_kind_json">Gói JSON</string>
-    <string name="patch_source_dialog_kind_file">.tệp mpp</string>
+    <string name="patch_source_dialog_kind_file">Tệp .mpp</string>
     <string name="patch_source_dialog_via_deep_link">Từ một liên kết Morphe</string>
     <string name="patch_source_dialog_via_bare">chủ sở hữu/kho lưu trữ, đọc là GitHub</string>
     <string name="patch_source_dialog_via_dev_branch">nhánh dev, bắt đầu từ Pre-release</string>
@@ -897,16 +915,16 @@
     <string name="update_banner_open_releases">Mở các bản phát hành</string>
     <string name="update_banner_homebrew_hint">Được quản lý bởi Homebrew · chạy brew upgrade morphe</string>
     <string name="update_banner_progress_size">%1$s / %2$s</string>
-    <string name="home_updating_sources">Đang cập nhật mã nguồn…</string>
-    <string name="home_update_success">Cập nhật mã nguồn hoàn tất</string>
+    <string name="home_updating_sources">Đang cập nhật nguồn…</string>
+    <string name="home_update_success">Cập nhật nguồn hoàn tất</string>
     <string name="home_update_success_subtitle">Đã cập nhật tất cả nguồn lên mới nhất</string>
     <string name="home_sources_failed_title">Một số nguồn vá không khả dụng</string>
     <string name="home_blocked_source_title">Phát hiện nguồn vá bị chặn</string>
     <string name="home_multi_source_hint_title">Đã bật nhiều nguồn vá</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Giấy phép Mã nguồn Mở</string>
-    <string name="licenses_dialog_empty_failed">// không thể tải giấy phép</string>
-    <string name="licenses_dialog_empty_no_matches">// không có kết quả khớp</string>
+    <string name="licenses_dialog_empty_failed">Không thể tải giấy phép</string>
+    <string name="licenses_search_no_matches">Không có thư viện nào khớp với "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d khớp</string>
     <string name="licenses_search_placeholder">Tìm kiếm thư viện, SPDX id, uniqueId…</string>
     <string name="licenses_row_authors_label">Tác giả</string>
@@ -915,7 +933,7 @@
     <string name="licenses_notice_button">Thông báo</string>
     <string name="licenses_notice_title">Thông báo Morphe</string>
     <string name="licenses_notice_subtitle">Tuyên bố ghi công &amp; bảo hành bắt buộc (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// văn bản giấy phép đầy đủ không được đóng kèm</string>
+    <string name="licenses_text_not_bundled">Văn bản giấy phép đầy đủ không được đính kèm</string>
     <string name="licenses_text_open_canonical">Mở văn bản giấy phép chuẩn:</string>
     <string name="licenses_text_open_license_button">Mở giấy phép</string>
     <!-- Settings -->
@@ -956,7 +974,7 @@
     <string name="settings_language_display_title">Ngôn ngữ hiển thị</string>
     <string name="settings_language_display_desc">Được dịch bởi cộng đồng trên Crowdin</string>
     <string name="settings_reset_appearance">Đặt lại giao diện</string>
-    <string name="settings_search_no_results_for">Không có kết quả nào phù hợp với "%1$s"</string>
+    <string name="settings_search_no_results_for">Không có cài đặt nào khớp với "%1$s"</string>
     <string name="settings_lock_title">Đang vá %1$s</string>
     <string name="settings_lock_title_unknown">Đang vá</string>
     <string name="settings_lock_description">Các cài đặt ảnh hưởng đến kết quả vá sẽ bị khóa khi quá trình vá đang diễn ra. Các cài đặt giao diện vẫn khả dụng</string>
@@ -1095,7 +1113,7 @@
     <string name="settings_section_language">Ngôn ngữ</string>
     <string name="settings_language_dialog_title">Ngôn ngữ</string>
     <string name="settings_language_translate_title">Hãy giúp dịch Morphe</string>
-    <string name="settings_language_search_no_results">Không tìm thấy kết quả nào</string>
+    <string name="settings_language_search_no_matches">Không có ngôn ngữ nào khớp với "%1$s"</string>
     <string name="settings_appearance_translation_language">Dịch nội dung sang</string>
     <string name="settings_appearance_translation_language_automatic_description">Ngôn ngữ ứng dụng, hoặc ngôn ngữ hệ thống khi ứng dụng đang ở tiếng Anh</string>
     <string name="settings_section_theme">Chủ đề</string>
@@ -1363,7 +1381,7 @@
     <string name="changelog_section_other">Thay đổi</string>
     <string name="changelog_section_performance">Hiệu năng</string>
     <string name="changelog_show_all">Hiển thị tất cả (%1$d)</string>
-    <string name="changelog_show_less">Thu</string>
+    <string name="changelog_show_less">Thu gọn</string>
     <string name="changelog_view_on_github_button">Xem trên GitHub</string>
     <!-- Navigation Pill -->
     <string name="nav_sources">Nguồn</string>
@@ -1506,7 +1524,7 @@
     <string name="handoff_also">Ngoài ra</string>
     <string name="handoff_temp_cleaned">Đã dọn dẹp các tệp tạm thời</string>
     <string name="handoff_temp_cleaned_auto_hint">%1$s được giải phóng ngay sau khi vá</string>
-    <string name="handoff_temp_cleaned_hint">Đã xóa %1$s</string>
+    <string name="handoff_temp_cleaned_hint">Đã giải phóng %1$s</string>
     <string name="handoff_temp_left">Còn lại %1$s tệp tạm thời</string>
     <string name="handoff_temp_left_hint">Tự động dọn dẹp đang tắt. Các tệp sẽ ở lại cho đến khi được xóa</string>
     <string name="handoff_clean_up">Dọn dẹp</string>

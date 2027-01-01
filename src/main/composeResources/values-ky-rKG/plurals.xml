@@ -146,8 +146,8 @@
         <item quantity="other">Түзүлүштөрүңүзгө орнотууга даяр. %2$s түзүлүшүндөгү %1$s жаңыланып, тиркеменин маалыматтары сакталат</item>
     </plurals>
     <plurals name="handoff_lede_installing">
-        <item quantity="one">%1$s器га орнатылууда. Түзмөктү туташтырылган абалда кармаңыз</item>
-        <item quantity="other">%1$s器га орнатылууда. Түзмөктөрдү туташтырылган абалда кармаңыз</item>
+        <item quantity="one">%1$s түзүлүшүнө орнотулууда. Түзмөктү туташтырылган абалда кармаңыз</item>
+        <item quantity="other">%1$s түзүлүшүнө орнотулууда. Түзмөктөрдү туташтырылган абалда кармаңыз</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
@@ -195,7 +195,7 @@
         <item quantity="other">%1$s %3$d түзүлүштүн %2$d-сине орнотулду</item>
     </plurals>
     <plurals name="notification_mount_partial_title">
-        <item quantity="one">%1$s %3$d түзүлүштүн %2$d-сине туташтырылды</item>
-        <item quantity="other">%1$s %3$d түзүлүштүн %2$d-сине туташтырылды</item>
+        <item quantity="one">%1$s %3$d түзүлүштүн %2$d-синде монтирленди</item>
+        <item quantity="other">%1$s %3$d түзүлүштүн %2$d-синде монтирленди</item>
     </plurals>
 </resources>

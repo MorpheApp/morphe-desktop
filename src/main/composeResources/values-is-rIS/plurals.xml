@@ -9,8 +9,8 @@
         <item quantity="other">%1$d lögð forrit uppsett</item>
     </plurals>
     <plurals name="home_blocked_source_subtitle">
-        <item quantity="one">%1$d blokkuð upprunaforrit fyrir púðga var slökkuð. Endurskoðaðu og fjarlægðu það undir Uppruna</item>
-        <item quantity="other">%1$d blokkuð upprunaforrit fyrir púðga voru slökkuð. Endurskoðaðu og fjarlægðu þau undir Uppruna</item>
+        <item quantity="one">%1$d lokuð plásturuppspretta var óvirkjuð. Endurskoðaðu og fjarlægðu hana undir Uppruna</item>
+        <item quantity="other">%1$d lokaðar plásturuppsprettur voru óvirkjaðar. Endurskoðaðu og fjarlægðu þær undir Uppruna</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Vistaði %1$d línu í %2$s</item>
@@ -65,16 +65,16 @@
         <item quantity="other">%1$d breytingar</item>
     </plurals>
     <plurals name="home_seconds_ago">
-        <item quantity="one">fyir %1$d sekúndu</item>
-        <item quantity="other">fyir %1$d sekúndur</item>
+        <item quantity="one">fyrir %1$d sekúndu</item>
+        <item quantity="other">fyrir %1$d sekúndur</item>
     </plurals>
     <plurals name="home_minutes_ago">
-        <item quantity="one">fyir %1$d mínutu</item>
-        <item quantity="other">fyir %1$d mínútur</item>
+        <item quantity="one">fyrir %1$d mínutu</item>
+        <item quantity="other">fyrir %1$d mínútur</item>
     </plurals>
     <plurals name="home_hours_ago">
-        <item quantity="one">fyir %1$d klúkku</item>
-        <item quantity="other">fyir %1$d klúkkur</item>
+        <item quantity="one">fyrir %1$d klukkustund</item>
+        <item quantity="other">fyrir %1$d klukkustundum</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">fyrir %1$d degi</item>
@@ -156,7 +156,7 @@
     </plurals>
     <plurals name="home_show_hidden_apps_count">
         <item quantity="one">Sýna %1$d falið app</item>
-        <item quantity="other">Sýna %1$d fölin öpp</item>
+        <item quantity="other">Sýna %1$d falin forrit</item>
     </plurals>
     <plurals name="home_apps_hidden_toast">
         <item quantity="one">%1$d app falið</item>
@@ -168,15 +168,15 @@
     </plurals>
     <plurals name="home_dialog_unhide_all_message">
         <item quantity="one">%1$d falið app mun skila sér í applistann þinn</item>
-        <item quantity="other">Öll %1$d faldar forrit munu snúa aftur í forritalistann þinn</item>
+        <item quantity="other">Öll %1$d földu forrit munu snúa aftur í forritalistann þinn</item>
     </plurals>
     <plurals name="notification_batch_patched_title">
         <item quantity="one">%1$d forrit lagað</item>
         <item quantity="other">%1$d forrit lögð</item>
     </plurals>
     <plurals name="notification_batch_patch_failed_title">
-        <item quantity="one">Lögun mistókst fyrir %1$d forriti</item>
-        <item quantity="other">Lögun mistókst fyrir %1$d forritum</item>
+        <item quantity="one">Plástrun mistókst fyrir %1$d forrit</item>
+        <item quantity="other">Plástrun mistókst fyrir %1$d forrit</item>
     </plurals>
     <plurals name="notification_batch_installed_title">
         <item quantity="one">%1$d forrit uppsett</item>

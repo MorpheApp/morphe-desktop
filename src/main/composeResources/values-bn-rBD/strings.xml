@@ -282,6 +282,18 @@
     <string name="home_greeting_super_late_3">এখন আর ঘুমিয়ে কী হবে, বরং জেগেই থাকুন আর একটা কিছু প্যাচ করে ফেলুন</string>
     <string name="home_greeting_super_late_4">আপনি এবং সার্ভার, দুজনেই কিন্তু এখনো জেগে আছেন</string>
     <string name="home_greeting_super_late_5">রাতও জাগছেন, আবার কাজের কাজও করে ফেলছেন</string>
+    <string name="home_greeting_halloween_1">ট্রিক নাকি প্যাচ?</string>
+    <string name="home_greeting_halloween_2">এই APK-গুলিতে কোনো ভূত নেই, আমরা পরীক্ষা করে দেখেছি</string>
+    <string name="home_greeting_halloween_3">ভুতুড়ে মৌসুম, নতুন প্যাচ</string>
+    <string name="home_greeting_halloween_4">অশুভ কিছু এই পথে প্যাচ নিয়ে আসে</string>
+    <string name="home_greeting_winter_1">শুভ ছুটির দিন, নতুন প্যাচ</string>
+    <string name="home_greeting_winter_2">তুষার পড়ুক, প্যাচ আসুক</string>
+    <string name="home_greeting_winter_3">নতুন বছর, নতুন প্যাচ</string>
+    <string name="home_greeting_winter_4">তুষার ভেদ করে প্যাচ করা</string>
+    <string name="home_greeting_new_year_1">শুভ নববর্ষ!</string>
+    <string name="home_greeting_new_year_2">নতুন প্যাচের কাউন্টডাউন চলছে</string>
+    <string name="home_greeting_new_year_3">নতুন বছর, একই বিজ্ঞাপন-মুক্ত অ্যাপস</string>
+    <string name="home_greeting_new_year_4">পুরোনো সংস্করণকে বিদায়, নতুনকে স্বাগতম</string>
     <string name="home_action_reinstall_to_device">পুনরায় ইনস্টল করুন (ADB)</string>
     <string name="home_drag_overlay_title">প্যাচ করার জন্য যেকোনো জায়গায় APK(স) ড্রপ করুন</string>
     <string name="home_drag_overlay_subtitle">স্টেজ এবং পরীক্ষা করতে ১টি ফাইল ড্রপ করুন · ব্যাচ প্যাচার খুলতে ২+ ফাইল ড্রপ করুন</string>
@@ -367,11 +379,12 @@
     <string name="patch_selection_cmd_preview">কমান্ড প্রিভিউ</string>
     <string name="patch_selection_root_mode_description">রুট মাউন্ট মোড</string>
     <string name="patch_selection_lock_unavailable">রুট মাউন্ট-এর জন্য অনুপলব্ধ</string>
+    <string name="patch_selection_lock_required">আবশ্যক</string>
     <string name="patch_selection_continue_on_error_tooltip">একটি প্যাচ ব্যর্থ হলেও প্যাচিং চালিয়ে যান</string>
     <string name="patch_selection_continue_on_error_description">ত্রুটিতে চালিয়ে যান</string>
     <string name="patch_selection_no_patches_found">কোনো প্যাচ পাওয়া যায়নি</string>
     <string name="patch_selection_no_source_patches_for_app">আপনার সক্রিয় সোর্সগুলোর কোনোটিতেই এই অ্যাপের জন্য প্যাচ নেই</string>
-    <string name="patch_selection_no_search_matches">আপনার অনুসন্ধানের সাথে মেলে এমন কোনো প্যাচ নেই</string>
+    <string name="patch_selection_search_no_matches">"%1$s" এর সাথে মেলে এমন কোনো প্যাচ নেই</string>
     <string name="patch_selection_action_patch">প্যাচ (%1$d)</string>
     <string name="patch_selection_filter_selected">নির্বাচিত</string>
     <string name="patch_selection_configure_options_description">বিকল্প কনফিগার করুন</string>
@@ -402,7 +415,7 @@
     <string name="patch_selection_arch_keep">রাখুন</string>
     <string name="patch_selection_arch_strip">স্ট্রিপ</string>
     <string name="patch_selection_arch_not_in_apk">APK-তে নেই</string>
-    <string name="patch_selection_no_matches_in_bundle">এই বান্ডেলে কোনো মিল নেই</string>
+    <string name="patch_selection_bundle_search_no_matches">এই বান্ডেলের কোনো প্যাচ "%1$s" এর সাথে মেলে না</string>
     <string name="patch_selection_error_patches_file_missing">প্যাচ ফাইল অনুপস্থিত এবং ডাউনলোড করা যায়নি: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">প্যাচ তালিকাভুক্ত করতে ব্যর্থ হয়েছে: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">সমতুল্য CLI কমান্ড প্রিভিউ করুন</string>
@@ -697,6 +710,22 @@
     <string name="sources_page_summary">%2$dটির মধ্যে %1$dটি সক্রিয়, %4$dটি অ্যাপে %3$dটি প্যাচ</string>
     <string name="sources_page_priority_hint">অগ্রাধিকার সেট করতে সোর্সগুলো ড্র্যাগ করুন। দুটি সোর্সে একই প্যাচ থাকলে কম সংখ্যার সোর্সটি অগ্রাধিকার পায়</string>
     <string name="sources_page_reloading">সোর্স রিলোড হচ্ছে…</string>
+    <string name="sources_page_reorder_disabled_hint">সোর্সগুলোকে অগ্রাধিকার ক্রমে সাজাতে Manual সর্টে সুইচ করুন এবং ফিল্টারগুলো ক্লিয়ার করুন</string>
+    <string name="sources_sort_manual">ম্যানুয়াল</string>
+    <string name="sources_sort_enabled_first">সক্রিয়গুলি আগে</string>
+    <string name="sources_sort_last_updated">সর্বশেষ আপডেট করা হয়েছে</string>
+    <string name="sources_sort_name_asc">নাম (A থেকে Z)</string>
+    <string name="sources_sort_name_desc">নাম (Z থেকে A)</string>
+    <string name="sources_filter_all">সব</string>
+    <string name="sources_filter_enabled">সক্রিয় করা হয়েছে</string>
+    <string name="sources_filter_disabled">বন্ধ রাখুন</string>
+    <string name="sources_filter_needs_attention">মনোযোগ প্রয়োজন</string>
+    <string name="sources_search_hint">সোর্স বা অ্যাপ খুঁজুন</string>
+    <string name="sources_search_no_matches">"%1$s" এর সাথে মেলে এমন কোনো সোর্স নেই</string>
+    <string name="sources_filter_empty_enabled">কোনো সক্রিয় সোর্স নেই</string>
+    <string name="sources_filter_empty_disabled">কোনো নিষ্ক্রিয় সোর্স নেই</string>
+    <string name="sources_filter_empty_issues">কোনো সোর্সের জন্য মনোযোগ প্রয়োজন নেই</string>
+    <string name="sources_clear_filters">সব সোর্স দেখান</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">ম্যানেজার থেকে ইম্পোর্ট করুন</string>
     <string name="sources_import_step_export">Morphe ম্যানেজার-এ, Settings → Backup → Morphe settings-এ যান এবং Export ট্যাপ করুন</string>
@@ -749,6 +778,7 @@
     <string name="source_card_priority">অগ্রাধিকার %1$d</string>
     <string name="source_card_enable_description">%1$s সক্রিয় করুন</string>
     <string name="versions_search_hint">ভার্সন অনুসন্ধান করুন</string>
+    <string name="versions_rail_search_no_matches">"%1$s" এর সাথে মেলে এমন কোনো সংস্করণ নেই</string>
     <string name="versions_in_use">ব্যবহার করা হচ্ছে</string>
     <string name="versions_downloaded">ডাউনলোড করা হয়েছে</string>
     <string name="versions_following_stable">স্টেবল অনুসরণ করছে</string>
@@ -771,6 +801,7 @@
     <string name="versions_universal_scope">যেকোনো অ্যাপ</string>
     <string name="versions_new_app">নতুন অ্যাপ</string>
     <string name="versions_search_apps_and_patches">অ্যাপ এবং প্যাচ খুঁজুন</string>
+    <string name="versions_search_no_matches">"%1$s" এর সাথে মেলে এমন কোনো অ্যাপ বা প্যাচ নেই</string>
     <string name="versions_patch_removed">সরানো হয়েছে</string>
     <string name="versions_patch_off">ডিফল্টভাবে বন্ধ</string>
     <string name="versions_patch_off_tip">ম্যানুয়ালি চালু না করা পর্যন্ত ডিফল্টভাবে নিষ্ক্রিয় থাকে</string>
@@ -892,8 +923,8 @@
     <string name="home_multi_source_hint_title">একাধিক প্যাচ সোর্স সক্রিয়</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">ওপেন সোর্স লাইসেন্স</string>
-    <string name="licenses_dialog_empty_failed">// লাইসেন্স লোড করতে ব্যর্থ হয়েছে</string>
-    <string name="licenses_dialog_empty_no_matches">// কোনো মিল নেই</string>
+    <string name="licenses_dialog_empty_failed">লাইসেন্স লোড করতে ব্যর্থ হয়েছে</string>
+    <string name="licenses_search_no_matches">"%1$s" এর সাথে মেলে এমন কোনো লাইব্রেরি নেই</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d মিলেছে</string>
     <string name="licenses_search_placeholder">লাইব্রেরি, SPDX আইডি, uniqueId অনুসন্ধান করুন…</string>
     <string name="licenses_row_authors_label">লেখক</string>
@@ -902,7 +933,7 @@
     <string name="licenses_notice_button">বিজ্ঞপ্তি</string>
     <string name="licenses_notice_title">Morphe নোটিশ</string>
     <string name="licenses_notice_subtitle">প্রয়োজনীয় অ্যাট্রিবিউশন &amp; ওয়ারেন্টি বিবৃতি (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// সম্পূর্ণ লাইসেন্স টেক্সট বান্ডেল করা নেই</string>
+    <string name="licenses_text_not_bundled">সম্পূর্ণ লাইসেন্স টেক্সটটি বান্ডেল করা নেই</string>
     <string name="licenses_text_open_canonical">প্রামাণিক লাইসেন্স টেক্সট খুলুন:</string>
     <string name="licenses_text_open_license_button">লাইসেন্স খুলুন</string>
     <!-- Settings -->
@@ -943,7 +974,7 @@
     <string name="settings_language_display_title">প্রদর্শিত ভাষা</string>
     <string name="settings_language_display_desc">Crowdin-এ কমিউনিটির দ্বারা অনুবাদ করা হয়েছে</string>
     <string name="settings_reset_appearance">অ্যাপিয়ারেন্স রিসেট করুন</string>
-    <string name="settings_search_no_results_for">"%1$s" এর সাথে মিল পাওয়া যায়নি</string>
+    <string name="settings_search_no_results_for">"%1$s" এর সাথে মেলে এমন কোনো সেটিংস নেই</string>
     <string name="settings_lock_title">%1$s প্যাচ করা হচ্ছে</string>
     <string name="settings_lock_title_unknown">প্যাচিং</string>
     <string name="settings_lock_description">প্যাচিং চলাকালীন প্যাচিং আউটপুট প্রভাবিত করে এমন সেটিংসগুলি লক করা থাকে। অ্যাপিয়ারেন্স সেটিংসগুলি উপলব্ধ থাকে</string>
@@ -976,7 +1007,7 @@
     <string name="settings_file_name_token_version">অ্যাপ সংস্করণ</string>
     <string name="settings_file_name_token_patches">প্যাচ সংস্করণ</string>
     <string name="settings_file_name_token_package">প্যাকেজের নাম</string>
-    <string name="settings_file_name_token_arch">រក្សា করা আর্কিটেকচার</string>
+    <string name="settings_file_name_token_arch">সংরক্ষিত করা আর্কিটেকচার</string>
     <string name="settings_file_name_token_version_code">ভার্সন কোড</string>
     <string name="settings_file_name_token_date">প্যাচ তারিখ</string>
     <string name="settings_file_name_token_time">প্যাচ সময়</string>
@@ -1006,7 +1037,7 @@
     <string name="settings_foreign_key_replace">প্রতিস্থাপন করুন</string>
     <string name="settings_foreign_key_desc_ask">ভিন্ন কী দিয়ে সাইন করা অ্যাপ প্রতিস্থাপন করার আগে জিজ্ঞাসা করুন। আনইনস্টল করলে সমস্ত অ্যাপ ডেটা মুছে যাবে</string>
     <string name="settings_foreign_key_desc_replace">বিদ্যমান অ্যাপটি আনইনস্টল করুন এবং প্যাচ করা APK ইনস্টল করুন। এটি স্থায়ীভাবে সমস্ত অ্যাপ ডেটা মুছে ফেলে</string>
-    <string name="settings_foreign_key_signing_link">অথবা একই কি-স্টোর দিয়ে সাইন করুন: Signing $\rightarrow$</string>
+    <string name="settings_foreign_key_signing_link">অথবা একই কি-স্টোর দিয়ে সাইন করুন: Signing →</string>
     <string name="settings_notifications_subtitle">শুধুমাত্র Morphe ব্যাকগ্রাউন্ডে থাকাকালীন প্রদর্শিত হয়</string>
     <string name="settings_notifications_title">সিস্টেম বিজ্ঞপ্তি</string>
     <string name="settings_notifications_desc">ব্যাকগ্রাউন্ডে প্যাচিং বা ইনস্টলেশন শেষ হলে একটি বিজ্ঞপ্তি দেখান</string>
@@ -1082,7 +1113,7 @@
     <string name="settings_section_language">ভাষা</string>
     <string name="settings_language_dialog_title">অ্যাপ্লিকেশনের ভাষা</string>
     <string name="settings_language_translate_title">Morphe অনুবাদ করতে সাহায্য করুন</string>
-    <string name="settings_language_search_no_results">কোনো ফলাফল পাওয়া যায়নি</string>
+    <string name="settings_language_search_no_matches">"%1$s" এর সাথে মেলে এমন কোনো ভাষা নেই</string>
     <string name="settings_appearance_translation_language">কন্টেন্ট অনুবাদ করুন</string>
     <string name="settings_appearance_translation_language_automatic_description">অ্যাপের ভাষা, অথবা অ্যাপটি ইংরেজিতে থাকা অবস্থায় সিস্টেমের ভাষা</string>
     <string name="settings_section_theme">থিম</string>
@@ -1124,6 +1155,8 @@
     <string name="settings_background_particles">কণা</string>
     <string name="settings_background_lava">লাভা ল্যাম্প</string>
     <string name="settings_background_matrix">ম্যাট্রিক্স</string>
+    <string name="settings_background_halloween">হ্যালোইন</string>
+    <string name="settings_background_fireworks">আতশবাজি</string>
     <string name="settings_background_random">এলোমেলো</string>
     <string name="settings_background_random_active">বর্তমানে %1$s বাজছে</string>
     <string name="settings_background_random_interval_title">ব্যাকগ্রাউন্ড পরিবর্তন করুন</string>
@@ -1135,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">স্থানীয় ক্যালেন্ডার দিনের প্রতি তিন দিন অন্তর পরিবর্তিত হয়</string>
     <string name="settings_toggle_parallax_label">প্যারালাক্স ইফেক্ট</string>
     <string name="settings_toggle_parallax_desc">মাউসের সাথে ব্যাকগ্রাউন্ড পরিবর্তিত হয়</string>
+    <string name="settings_appearance_seasonal_themes">মৌসুমি থিম</string>
+    <string name="settings_appearance_seasonal_themes_description">ছুটির দিনগুলোতে উৎসবমুখর ব্যাকগ্রাউন্ড ও শুভেচ্ছা বার্তা</string>
+    <string name="settings_appearance_seasonal_background_notice">মৌসুমি থিম চালু থাকলে %1$s ব্যাকগ্রাউন্ড %2$s পর্যন্ত চালু থাকবে</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">এক্সপার্ট মোড</string>
     <string name="settings_toggle_expert_mode_desc">প্যাচ নির্বাচন এবং কনফিগারেশনের উপর সম্পূর্ণ নিয়ন্ত্রণ</string>
@@ -1175,12 +1211,12 @@
     <string name="settings_original_apks_confirm_message">এটি Morphe দ্বারা সংরক্ষিত প্রতিটি মূল APK মুছে ফেলবে। অ্যাপটি পুনরায় প্যাচ করতে এর APK-টি আবার প্রয়োজন হবে</string>
     <string name="settings_section_adb_install">ADB &amp; ইনস্টলেশন</string>
     <string name="settings_toggle_auto_start_adb_label">ADB স্বয়ংক্রিয়-শুরু</string>
-    <string name="settings_toggle_auto_start_adb_desc">লঞ্চ করার সময় ADB সার্ভার শুরু করুন যাতে সংযুক্ত ডিভাইসগুলো শনাক্ত করা যায়। এটি বন্ধ থাকলে, Morphe কখনোই এটি শুরু করবে না এবং ইনস্টলেশন unavailable থাকবে</string>
+    <string name="settings_toggle_auto_start_adb_desc">লঞ্চ করার সময় ADB সার্ভার শুরু করুন যাতে সংযুক্ত ডিভাইসগুলো শনাক্ত করা যায়। এটি বন্ধ থাকলে, Morphe কখনোই এটি শুরু করবে না এবং ইনস্টলেশন অনুপলব্ধ থাকবে</string>
     <string name="settings_toggle_auto_install_label">প্যাচ করার পর অটো-ইনস্টল করুন</string>
     <string name="settings_toggle_auto_install_desc">প্রতিটি প্যাচ করা অ্যাপ শেষ হওয়ার সাথে সাথে নির্বাচিত ডিভাইসে ইনস্টল বা মাউন্ট করুন</string>
     <string name="settings_section_storage">স্টোরেজ এবং ক্যাশ</string>
     <string name="settings_cache_clear_all_title">সব ক্যাশ পরিষ্কার করুন</string>
-    <string name="settings_cache_category_patches">টি প্যাচ</string>
+    <string name="settings_cache_category_patches">প্যাচ</string>
     <string name="settings_cache_category_logs">লগস</string>
     <string name="settings_cache_category_temp">অস্থায়ী ফাইল</string>
     <string name="settings_cache_category_avatars">অ্যাভাতার ক্যাশে</string>
@@ -1479,7 +1515,7 @@
     <string name="handoff_copy_error">কপি করার ত্রুটি</string>
     <string name="handoff_signing_settings">সাইনিং সেটিংস</string>
     <string name="handoff_other_key_title">%1$s-এ %2$s একটি ভিন্ন কী ব্যবহার করে</string>
-    <string name="handoff_other_key_desc">Android ভিন্ন কী দ্বারা সাইন করা অ্যাপ আপডেট করতে পারে না। বিদ্যমান অ্যাপটি প্রতিস্থাপন করুন, অথবা একই কীস্টোর দিয়ে সাইন করুন। যদি Morphe Manager এটি প্যাচ করে থাকে, তবে Settings $&#13;ightarrow$ Backup $&#13;ightarrow$ Signing key-তে গিয়ে কী-টি এক্সপোর্ট করুন, এখানে সাইনিং সেটিংসে সেটি নির্বাচন করুন এবং পুনরায় প্যাচ করুন</string>
+    <string name="handoff_other_key_desc">Android ভিন্ন কী দ্বারা সাইন করা অ্যাপ আপডেট করতে পারে না। বিদ্যমান অ্যাপটি প্রতিস্থাপন করুন, অথবা একই কীস্টোর দিয়ে সাইন করুন। যদি Morphe Manager এটি প্যাচ করে থাকে, তবে Settings → Backup → Signing key-তে গিয়ে কী-টি এক্সপোর্ট করুন, এখানে সাইনিং সেটিংসে সেটি নির্বাচন করুন এবং পুনরায় প্যাচ করুন</string>
     <string name="handoff_replace_and_install">প্রতিস্থাপন এবং ইনস্টল করুন</string>
     <string name="handoff_wipe_title">প্রথমে %2$s থেকে %1$s আনইনস্টল করুন</string>
     <string name="handoff_wipe_desc">আনইনস্টল করলে সমস্ত অ্যাপ ডেটা স্থায়ীভাবে মুছে যায়। প্যাচ করা অ্যাপটি নতুন করে শুরু হবে</string>
@@ -1547,13 +1583,13 @@
     <string name="handoff_log_skipped">বাদ দেওয়া হয়েছে</string>
     <string name="handoff_log_running">চলছে</string>
     <string name="handoff_log_warn">! সতর্কবার্তা</string>
-    <string name="handoff_log_kept">រក្សា করা হয়েছে</string>
+    <string name="handoff_log_kept">সংরক্ষিত করা হয়েছে</string>
     <string name="handoff_log_patches">%1$dটি প্যাচ · %2$s</string>
     <string name="handoff_log_waiting_device">ডিভাইসের জন্য অপেক্ষা করা হচ্ছে</string>
     <string name="handoff_log_waiting_you">অ্যাকশনের জন্য অপেক্ষা করা হচ্ছে</string>
     <string name="handoff_log_adb_off">ADB বন্ধ · ইনস্টলেশন অনুপলব্ধ</string>
     <string name="handoff_log_original_kept">পুনরায় প্যাচ করার জন্য অরিজিনাল APK রাখা হয়েছে</string>
-    <string name="handoff_log_uninstall_text">pm uninstall %1$s · data মুছে ফেলা হয়েছে</string>
+    <string name="handoff_log_uninstall_text">pm uninstall %1$s · ডেটা মুছে ফেলা হয়েছে</string>
     <string name="handoff_log_install_text">pm install %1$s</string>
     <string name="handoff_log_mount_text">স্টক %1$s এর উপর মাউন্ট করুন</string>
     <string name="handoff_log_links_text">ওয়েব লিঙ্কগুলো %1$s-এ রাউট করুন</string>

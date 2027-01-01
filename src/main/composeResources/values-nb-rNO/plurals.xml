@@ -135,7 +135,7 @@
     <!-- Wrap the neon-highlighted status phrase in **...** -->
     <plurals name="handoff_headline_partial">
         <item quantity="one">%1$s er **på enhet %2$d av %3$d.**</item>
-        <item quantity="other">%1$s er **på enhet %2$d av %3$d.**</item>
+        <item quantity="other">%1$s er **på %2$d av %3$d enheter.**</item>
     </plurals>
     <plurals name="handoff_lede_ready">
         <item quantity="one">Klar til å installere på enheten din</item>

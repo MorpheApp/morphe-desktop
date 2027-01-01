@@ -385,7 +385,7 @@
     <string name="patch_selection_continue_on_error_description">Continuer en cas d'erreur</string>
     <string name="patch_selection_no_patches_found">Aucun patch trouvé</string>
     <string name="patch_selection_no_source_patches_for_app">Aucune de vos sources activées ne contient de patchs pour cette application</string>
-    <string name="patch_selection_no_search_matches">Aucun patch ne correspond à votre recherche</string>
+    <string name="patch_selection_search_no_matches">Aucun patch ne correspond à "%1$s"</string>
     <string name="patch_selection_action_patch">Patcher (%1$d)</string>
     <string name="patch_selection_filter_selected">Sélectionné</string>
     <string name="patch_selection_configure_options_description">Configurer les options</string>
@@ -416,7 +416,7 @@
     <string name="patch_selection_arch_keep">conserver</string>
     <string name="patch_selection_arch_strip">supprimer</string>
     <string name="patch_selection_arch_not_in_apk">pas dans l'apk</string>
-    <string name="patch_selection_no_matches_in_bundle">Aucune correspondance dans ce bundle</string>
+    <string name="patch_selection_bundle_search_no_matches">Aucun patch de ce bundle ne correspond à "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Fichier de patchs manquant et impossible à télécharger : %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Échec de la liste de patchs : %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Aperçu de la commande CLI équivalente</string>
@@ -712,6 +712,22 @@
     <string name="sources_page_summary">%1$d sur %2$d activés, %3$d patchs pour %4$d applications</string>
     <string name="sources_page_priority_hint">Faites glisser les sources pour définir leur priorité. Les numéros les plus bas sont prioritaires lorsque deux sources incluent le même patch</string>
     <string name="sources_page_reloading">Rechargement des sources…</string>
+    <string name="sources_page_reorder_disabled_hint">Passez au tri manuel et effacez les filtres pour faire glisser les sources dans l'ordre de priorité</string>
+    <string name="sources_sort_manual">Manuel</string>
+    <string name="sources_sort_enabled_first">Activées en premier</string>
+    <string name="sources_sort_last_updated">Dernière mise à jour</string>
+    <string name="sources_sort_name_asc">Nom (A à Z)</string>
+    <string name="sources_sort_name_desc">Nom (Z à A)</string>
+    <string name="sources_filter_all">Toutes</string>
+    <string name="sources_filter_enabled">Activée</string>
+    <string name="sources_filter_disabled">Désactivée</string>
+    <string name="sources_filter_needs_attention">Nécessite une attention</string>
+    <string name="sources_search_hint">Rechercher des sources ou des applications</string>
+    <string name="sources_search_no_matches">Aucune source ne correspond à "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Aucune source activée</string>
+    <string name="sources_filter_empty_disabled">Aucune source désactivée</string>
+    <string name="sources_filter_empty_issues">Aucune source ne nécessite d'attention</string>
+    <string name="sources_clear_filters">Afficher toutes les sources</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Importer depuis Manager</string>
     <string name="sources_import_step_export">Dans Morphe Manager, ouvrez Paramètres → Sauvegarde → Paramètres de Morphe, puis appuyez sur 'Exporter'</string>
@@ -764,6 +780,7 @@
     <string name="source_card_priority">Priorité %1$d</string>
     <string name="source_card_enable_description">Activer %1$s</string>
     <string name="versions_search_hint">Rechercher des versions</string>
+    <string name="versions_rail_search_no_matches">Aucune version ne correspond à "%1$s"</string>
     <string name="versions_in_use">En cours d'utilisation</string>
     <string name="versions_downloaded">Téléchargée</string>
     <string name="versions_following_stable">Suivre la version stable</string>
@@ -786,6 +803,7 @@
     <string name="versions_universal_scope">N'importe quelle application</string>
     <string name="versions_new_app">Nouvelle application</string>
     <string name="versions_search_apps_and_patches">Rechercher des applications et des patchs</string>
+    <string name="versions_search_no_matches">Aucune application ni aucun patch ne correspond à "%1$s"</string>
     <string name="versions_patch_removed">Retiré</string>
     <string name="versions_patch_off">Désactivé par défaut</string>
     <string name="versions_patch_off_tip">Désactivé par défaut, sauf activation manuelle</string>
@@ -907,8 +925,8 @@
     <string name="home_multi_source_hint_title">Plusieurs sources de patchs sont activées</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Licences open source</string>
-    <string name="licenses_dialog_empty_failed">// échec du chargement des licences</string>
-    <string name="licenses_dialog_empty_no_matches">// aucune correspondance</string>
+    <string name="licenses_dialog_empty_failed">Échec du chargement des licences</string>
+    <string name="licenses_search_no_matches">Aucune bibliothèque ne correspond à "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d correspondants</string>
     <string name="licenses_search_placeholder">Rechercher des bibliothèques, identifiant SPDX, identifiant unique…</string>
     <string name="licenses_row_authors_label">Auteurs</string>
@@ -917,7 +935,7 @@
     <string name="licenses_notice_button">Avis</string>
     <string name="licenses_notice_title">Avis Morphe</string>
     <string name="licenses_notice_subtitle">Attribution nécessaire &amp; déclaration de garantie (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// texte de licence complet non inclus</string>
+    <string name="licenses_text_not_bundled">Le texte intégral de la licence n'est pas inclus</string>
     <string name="licenses_text_open_canonical">Ouvrir le texte de licence canonique :</string>
     <string name="licenses_text_open_license_button">Ouvrir la licence</string>
     <!-- Settings -->
@@ -958,7 +976,7 @@
     <string name="settings_language_display_title">Langue d'affichage</string>
     <string name="settings_language_display_desc">Traduit par la communauté sur Crowdin</string>
     <string name="settings_reset_appearance">Réinitialiser l'apparence</string>
-    <string name="settings_search_no_results_for">Rien ne correspond à "%1$s"</string>
+    <string name="settings_search_no_results_for">Aucun paramètre ne correspond à "%1$s"</string>
     <string name="settings_lock_title">Patchage de %1$s</string>
     <string name="settings_lock_title_unknown">Patching</string>
     <string name="settings_lock_description">Les paramètres qui affectent le résultat du patching sont verrouillés pendant le patching. Les paramètres d'apparence restent accessibles</string>
@@ -1097,7 +1115,7 @@
     <string name="settings_section_language">Langue</string>
     <string name="settings_language_dialog_title">Langue de l'application</string>
     <string name="settings_language_translate_title">Aider à traduire Morphe</string>
-    <string name="settings_language_search_no_results">Aucun résultat trouvé</string>
+    <string name="settings_language_search_no_matches">Aucune langue ne correspond à "%1$s"</string>
     <string name="settings_appearance_translation_language">Traduire le contenu en</string>
     <string name="settings_appearance_translation_language_automatic_description">Langue de l'application, ou langue du système lorsque l'application est en Anglais</string>
     <string name="settings_section_theme">Thème</string>

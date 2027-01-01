@@ -282,6 +282,18 @@
     <string name="home_greeting_super_late_3">ມາຮອດຈຸດນີ້, ພຽງແຕ່ຕື່ນຢູ່ ແລະ patch ເທົ່ານັ້ນ</string>
     <string name="home_greeting_super_late_4">ທັງເຈົ້າ ແລະ ເຊີບເວີ, ຕື່ນຢູ່ທັງຄູ່</string>
     <string name="home_greeting_super_late_5">ເປັນຄົນຕື່ນກາງຄືນ ແລະ ມີປະສິດທິພາບ</string>
+    <string name="home_greeting_halloween_1">ຫຼອກ ຫຼື patch?</string>
+    <string name="home_greeting_halloween_2">ບໍ່ມີຜີໃນ APK ເຫຼົ່ານີ້, ພວກເຮົາກວດສອບແລ້ວ</string>
+    <string name="home_greeting_halloween_3">ລະດູການນ່າຂົນລຸກ, patch ໃໝ່ໆ</string>
+    <string name="home_greeting_halloween_4">ມີບາງຢ່າງຊົ່ວຮ້າຍກຳລັງ patch ມາທາງນີ້</string>
+    <string name="home_greeting_winter_1">ສຸກສັນວັນພັກຜ່ອນ, patch ໃໝ່ໆ</string>
+    <string name="home_greeting_winter_2">ໃຫ້ຫິມະຕົກ, ໃຫ້ patch ໄປ</string>
+    <string name="home_greeting_winter_3">ປີໃໝ່, patch ໃໝ່</string>
+    <string name="home_greeting_winter_4">ກຳລັງ patch ຜ່ານຫິມະ</string>
+    <string name="home_greeting_new_year_1">ສຸກສັນວັນປີໃໝ່!</string>
+    <string name="home_greeting_new_year_2">ນັບຖອຍຫຼັງສູ່ patch ໃໝ່ໆ</string>
+    <string name="home_greeting_new_year_3">ປີໃໝ່, ແອັບບໍ່ມີໂຄສະນາເໝືອນເກົ່າ</string>
+    <string name="home_greeting_new_year_4">ລາຈາກເວີຊັນເກົ່າ, ຕ້ອນຮັບເວີຊັນໃໝ່</string>
     <string name="home_action_reinstall_to_device">ຕິດຕັ້ງຄືນ (ADB)</string>
     <string name="home_drag_overlay_title">ວາງ APK(s) ໃສ່ບ່ອນໃດກໍ່ໄດ້ເພື່ອ patch</string>
     <string name="home_drag_overlay_subtitle">ວາງ 1 ໄຟລ໌ ເພື່ອຈັດລໍາດັບ &amp; ກວດສອບ · ວາງ 2 ໄຟລ໌ຂຶ້ນໄປ ເພື່ອເປີດ Batch Patcher</string>
@@ -367,11 +379,12 @@
     <string name="patch_selection_cmd_preview">ຕົວຢ່າງຄຳສັ່ງ</string>
     <string name="patch_selection_root_mode_description">ໂໝດ Root mount</string>
     <string name="patch_selection_lock_unavailable">ບໍ່ສາມາດໃຊ້ງານໄດ້ສຳລັບ root mount</string>
+    <string name="patch_selection_lock_required">ຈຳເປັນ</string>
     <string name="patch_selection_continue_on_error_tooltip">ດຳເນີນການ patch ຕໍ່ໄປ ເຖິງແມ່ນວ່າ patch ບາງອັນຈະຜິດພາດ</string>
     <string name="patch_selection_continue_on_error_description">ດຳເນີນການຕໍ່ເມື່ອມີຂໍ້ຜິດພາດ</string>
     <string name="patch_selection_no_patches_found">ບໍ່ພົບ patches</string>
     <string name="patch_selection_no_source_patches_for_app">ບໍ່ມີແຫຼ່ງຂໍ້ມູນທີ່ເປີດໃຊ້ງານຂອງທ່ານມີ patches ສຳລັບແອັບນີ້</string>
-    <string name="patch_selection_no_search_matches">ບໍ່ພົບ patches ທີ່ກົງກັບການຄົ້ນຫາຂອງທ່ານ</string>
+    <string name="patch_selection_search_no_matches">ບໍ່ມີ patch ທີ່ກົງກັບ "%1$s"</string>
     <string name="patch_selection_action_patch">ແພັດ (%1$d)</string>
     <string name="patch_selection_filter_selected">ເລືອກແລ້ວ</string>
     <string name="patch_selection_configure_options_description">ກຳນົດຄ່າຕົວເລືອກ</string>
@@ -402,7 +415,7 @@
     <string name="patch_selection_arch_keep">ເກັບໄວ້</string>
     <string name="patch_selection_arch_strip">ຕັດອອກ</string>
     <string name="patch_selection_arch_not_in_apk">ບໍ່ມີໃນ apk</string>
-    <string name="patch_selection_no_matches_in_bundle">ບໍ່ມີຂໍ້ມູນທີ່ກົງກັນໃນຊຸດນີ້</string>
+    <string name="patch_selection_bundle_search_no_matches">ບໍ່ມີ patch ໃນ bundle ນີ້ທີ່ກົງກັບ "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">ໄຟລ໌ Patches ຫາຍໄປ ແລະ ບໍ່ສາມາດດາວໂຫຼດໄດ້: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">ລາຍການ patches ຜິດພາດ: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">ເບິ່ງຕົວຢ່າງຄຳສັ່ງ CLI ທີ່ທຽບເທົ່າກັນ</string>
@@ -550,7 +563,7 @@
     <string name="batch_patch_action_retry_unfinished">ລອງໃໝ່ສຳລັບສ່ວນທີ່ຍັງບໍ່ສຳເລັດ</string>
     <string name="batch_patch_action_install_all">ຕິດຕັ້ງທັງໝົດ (%1$d)</string>
     <string name="batch_patch_action_installing_progress">ກຳລັງຕິດຕັ້ງ %1$d ຈາກ %2$d…</string>
-    <string name="batch_patch_action_attach_apk">ភ្ជាប់ APK</string>
+    <string name="batch_patch_action_attach_apk">ແນບ APK</string>
     <string name="batch_patch_action_download_apk">ດາວໂຫຼດ APK</string>
     <string name="batch_patch_action_edit_patches">ແກ້ໄຂ patch</string>
     <string name="batch_patch_action_choose_source">ແຫຼ່ງທີ່ມາ</string>
@@ -697,6 +710,22 @@
     <string name="sources_page_summary">ເປີດໃຊ້ງານ %1$d ຈາກ %2$d, ມີ %3$d ບົດປັບປຸງ ໃນ %4$d ແອັບ</string>
     <string name="sources_page_priority_hint">ລາກແຫຼ່ງທີ່ມາເພື່ອຕັ້ງລໍາດັບຄວາມສໍາຄັນ. ຕົວເລກທີ່ນ້ອຍກວ່າຈະໄດ້ຮັບຄວາມສໍາຄັນກ່ອນ ເມື່ອມີສອງແຫຼ່ງທີ່ມາທີ່ມີບົດປັບປຸງດຽວກັນ</string>
     <string name="sources_page_reloading">ກຳລັງໂຫຼດແຫຼ່ງທີ່ມາຄືນໃໝ່…</string>
+    <string name="sources_page_reorder_disabled_hint">ປ່ຽນເປັນການຈັດລຽງດ້ວຍຕົນເອງ ແລະ ລຶບຕົວຕອງອອກ ເພື່ອລາກແຫຼ່ງຂໍ້ມູນໄປໃສ່ລຳດັບຄວາມສຳຄັນ</string>
+    <string name="sources_sort_manual">ດ້ວຍຕົນເອງ</string>
+    <string name="sources_sort_enabled_first">ເປີດໃຊ້ງານກ່ອນ</string>
+    <string name="sources_sort_last_updated">ອັບເດດຫຼ້າສຸດ</string>
+    <string name="sources_sort_name_asc">ຊື່ (A ຫາ Z)</string>
+    <string name="sources_sort_name_desc">ຊື່ (Z ຫາ A)</string>
+    <string name="sources_filter_all">ທັງໝົດ</string>
+    <string name="sources_filter_enabled">ເປີດໃຊ້ງານ</string>
+    <string name="sources_filter_disabled">ປິດໃຊ້ງານ</string>
+    <string name="sources_filter_needs_attention">ຕ້ອງການການເອົາໃຈໃສ່</string>
+    <string name="sources_search_hint">ຄົ້ນຫາແຫຼ່ງທີ່ມາ ຫຼື ແອັບ</string>
+    <string name="sources_search_no_matches">ບໍ່ມີແຫຼ່ງທີ່ມາໃດທີ່ກົງກັບ "%1$s"</string>
+    <string name="sources_filter_empty_enabled">ບໍ່ມີແຫຼ່ງທີ່ມາທີ່ເປີດໃຊ້ງານ</string>
+    <string name="sources_filter_empty_disabled">ບໍ່ມີແຫຼ່ງທີ່ມາທີ່ປິດໃຊ້ງານ</string>
+    <string name="sources_filter_empty_issues">ບໍ່ມີແຫຼ່ງທີ່ມາໃດທີ່ຕ້ອງການການເອົາໃຈໃສ່</string>
+    <string name="sources_clear_filters">ສະແດງແຫຼ່ງທີ່ມາທັງໝົດ</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">ນຳເຂົ້າຈາກ Manager</string>
     <string name="sources_import_step_export">ໃນ Morphe Manager, ເປີດ ການຕັ້ງຄ່າ → ສຳຮອງຂໍ້ມູນ → ການຕັ້ງຄ່າ Morphe ແລະ ແຕະ ສົ່ງອອກ</string>
@@ -749,6 +778,7 @@
     <string name="source_card_priority">ລຳດັບຄວາມສຳຄັນ %1$d</string>
     <string name="source_card_enable_description">ເປີດໃຊ້ %1$s</string>
     <string name="versions_search_hint">ຄົ້ນຫາເວີຊັນ</string>
+    <string name="versions_rail_search_no_matches">ບໍ່ມີເວີຊັນທີ່ກົງກັບ "%1$s"</string>
     <string name="versions_in_use">ກຳລັງໃຊ້ງານ</string>
     <string name="versions_downloaded">ດາວໂຫຼດແລ້ວ</string>
     <string name="versions_following_stable">ຕິດຕາມເວີຊັນ stable</string>
@@ -767,10 +797,11 @@
     <string name="versions_column_app">ແອັບ</string>
     <string name="versions_column_supported">ເວີຊັນທີ່ຮອງຮັບ</string>
     <string name="versions_any_version">ໃຊ້ໄດ້ກັບທຸກເວີຊັນ</string>
-    <string name="versions_universal">ແພັດທຊ໌ສາກົນ</string>
+    <string name="versions_universal">ແພັດຊ໌ສາກົນ</string>
     <string name="versions_universal_scope">ທຸກແອັບ</string>
     <string name="versions_new_app">ແອັບໃໝ່</string>
-    <string name="versions_search_apps_and_patches">ຄົ້ນຫາແອັບ ແລະ ແພັດທຊ໌</string>
+    <string name="versions_search_apps_and_patches">ຄົ້ນຫາແອັບ ແລະ ແພັດຊ໌</string>
+    <string name="versions_search_no_matches">ບໍ່ມີແອັບ ຫຼື ແພັດຊ໌ທີ່ກົງກັບ "%1$s"</string>
     <string name="versions_patch_removed">ຖືກລຶບອອກ</string>
     <string name="versions_patch_off">ປິດໄວ້ເປັນຄ່າເລີ່ມຕົ້ນ</string>
     <string name="versions_patch_off_tip">ຖືກປິດໄວ້ເປັນຄ່າເລີ່ມຕົ້ນ ນອກຈາກຈະເປີດໃຊ້ງານດ້ວຍຕົນເອງ</string>
@@ -805,7 +836,40 @@
     <string name="patch_source_dialog_error_blocked_with_reason">ແຫຼ່ງ patch ນີ້ຖືກບລັອກ: %1$s</string>
     <string name="patch_source_dialog_edit_title">ແກ້ໄຂແຫຼ່ງທີ່ມາ</string>
     <string name="patch_source_dialog_picker_select_folder">ເລືອກໂຟນເດີ (ຈະໃຊ້ .mpp ທີ່ໃໝ່ທີ່ສຸດ)</string>
+    <string name="patch_source_dialog_field_placeholder">ວາງລິ້ງ ຫຼື owner/repo</string>
+    <string name="patch_source_dialog_paste">ວາງ</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">ຄຳຮ້ອງຂໍດຶງຂໍ້ມູນ (Pull request)</string>
+    <string name="patch_source_dialog_kind_json">ຊຸດ JSON</string>
+    <string name="patch_source_dialog_kind_file">ໄຟລ໌ .mpp</string>
+    <string name="patch_source_dialog_via_deep_link">ຈາກລິ້ງ Morphe</string>
+    <string name="patch_source_dialog_via_bare">owner/repo, ອ່ານເປັນ GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">ສາຂາ dev, ເລີ່ມຕົ້ນທີ່ Pre-release</string>
+    <string name="patch_source_dialog_via_main_branch">ສາຂາ main, ເລີ່ມຕົ້ນທີ່ Stable</string>
+    <string name="patch_source_dialog_via_release">ລິ້ງ Release %1$s, ເພີ່ມທັງ repo ແລະ ຕິດຕາມ release ຫຼ້າສຸດ</string>
+    <string name="patch_source_dialog_via_dev_bundle">ໄຟລ໌ bundle ໃນ dev, ເລີ່ມຕົ້ນທີ່ Pre-release</string>
+    <string name="patch_source_dialog_via_main_bundle">ໄຟລ໌ bundle ໃນ main</string>
+    <string name="patch_source_dialog_via_other_bundle">ໄຟລ໌ bundle ໃນ %1$s, ໂຫຼດສາຂານີ້ສະເໝີ</string>
+    <string name="patch_source_dialog_priority_tooltip">ລຳດັບຄວາມສຳຄັນ. ພິມຕົວເລກ ຫຼື ໃຊ້ ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">ຍ້າຍຂຶ້ນ</string>
+    <string name="patch_source_dialog_priority_down">ຍ້າຍລົງ</string>
+    <string name="patch_source_dialog_move_to">ຍ້າຍໄປ #%1$d, ກ່ອນ %2$s</string>
     <string name="patch_source_dialog_move_after">ຍ້າຍໄປທີ່ #%1$d, ຫຼັງຈາກ %2$s</string>
+    <string name="patch_source_dialog_new_tag">ໃໝ່</string>
+    <string name="patch_source_dialog_prerelease_warning">ເວີຊັນ Pre-release ອາດບໍ່ໝັ້ນຄົງ ຫຼື ເຮັດໃຫ້ການ patch ຜິດພາດໄດ້</string>
+    <string name="patch_source_dialog_no_mpp">ບໍ່ພົບໄຟລ໌ .mpp</string>
+    <string name="patch_source_dialog_no_releases">ຍັງບໍ່ມີ release</string>
+    <string name="patch_source_dialog_unreachable">ບໍ່ສາມາດເຂົ້າເຖິງໄດ້</string>
+    <string name="patch_source_dialog_ghost_hint">ວາງລິ້ງ ຫຼື ລາກໄຟລ໌ .mpp ມາວາງ</string>
+    <string name="patch_source_dialog_already_added">ມີຢູ່ໃນແຫຼ່ງຂໍ້ມູນຂອງທ່ານແລ້ວ</string>
+    <string name="patch_source_dialog_position_of">#%1$d ຈາກ %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">ແຫຼ່ງເກັບຂໍ້ມູນດຽວກັນກັບແຫຼ່ງນີ້, ສະນັ້ນການເພີ່ມອີກຄັ້ງຈະບໍ່ມີຜົນຫຍັງ</string>
+    <string name="patch_source_dialog_duplicate_channel">ແຫຼ່ງເກັບຂໍ້ມູນດຽວກັນ, ປັດຈຸບັນຢູ່ %1$s. ທ່ານສາມາດປ່ຽນຊ່ອງທາງຂອງມັນແທນໄດ້</string>
+    <string name="patch_source_dialog_show">ສະແດງ #%1$d</string>
+    <string name="patch_source_dialog_switch">ປ່ຽນ #%1$d ເປັນ %2$s</string>
+    <string name="patch_source_dialog_pr_of">ຄຳຮ້ອງຂໍດຶງຂໍ້ມູນຂອງ %1$s (#%2$d). ເມື່ອທັງສອງມີ patch ດຽວກັນ, ອັນທີ່ຢູ່ເທິງສຸດໃນລາຍການຈະຖືກໃຊ້</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB ປິດ</string>
     <string name="device_indicator_checking">ກຳລັງກວດສອບ…</string>
@@ -859,8 +923,8 @@
     <string name="home_multi_source_hint_title">ເປີດໃຊ້ງານແຫຼ່ງຂໍ້ມູນແພັດຊ໌ຫຼາຍແຫຼ່ງ</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">ໃບອະນຸຍາດ Open Source</string>
-    <string name="licenses_dialog_empty_failed">// ໂຫຼດອະນຸຍາດບໍ່ສຳເລັດ</string>
-    <string name="licenses_dialog_empty_no_matches">// ບໍ່ມີຂໍ້ມູນທີ່ກົງກັນ</string>
+    <string name="licenses_dialog_empty_failed">ໂຫຼດໃບອະນຸຍາດບໍ່ສຳເລັດ</string>
+    <string name="licenses_search_no_matches">ບໍ່ມີໄລບຣາຣີທີ່ກົງກັບ "%1$s"</string>
     <string name="licenses_dialog_footer_matched">ກົງກັນ %1$d / %2$d</string>
     <string name="licenses_search_placeholder">ຄົ້ນຫາ library, SPDX id, uniqueId…</string>
     <string name="licenses_row_authors_label">ຜູ້ຂຽນ</string>
@@ -869,7 +933,7 @@
     <string name="licenses_notice_button">ແຈ້ງການ</string>
     <string name="licenses_notice_title">ແຈ້ງການ Morphe</string>
     <string name="licenses_notice_subtitle">ຂໍ້ຄວາມການໃຫ້ສິດ &amp; ການຮັບປະກັນທີ່ຈຳເປັນ (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// ຂໍ້ຄວາມອະນຸຍາດແບບເຕັມບໍ່ໄດ້ຖືກລວມເຂົ້າໄວ້</string>
+    <string name="licenses_text_not_bundled">ຂໍ້ຄວາມໃບອະນຸຍາດແບບເຕັມບໍ່ໄດ້ຖືກລວມເຂົ້າໄວ້</string>
     <string name="licenses_text_open_canonical">ເປີດຂໍ້ຄວາມອະນຸຍາດຫຼັກ:</string>
     <string name="licenses_text_open_license_button">ເປີດໃບອະນຸຍາດ</string>
     <!-- Settings -->
@@ -910,7 +974,7 @@
     <string name="settings_language_display_title">ພາສາທີ່ສະແດງ</string>
     <string name="settings_language_display_desc">ແປໂດຍຊຸມຊົນໃນ Crowdin</string>
     <string name="settings_reset_appearance">ຣີເຊັດຮູບລັກສະນະ</string>
-    <string name="settings_search_no_results_for">ບໍ່ມີສິ່ງໃດທີ່ກົງກັບ "%1$s"</string>
+    <string name="settings_search_no_results_for">ບໍ່ມີການຕັ້ງຄ່າທີ່ກົງກັບ "%1$s"</string>
     <string name="settings_lock_title">ກຳລັງປັບປຸງ %1$s</string>
     <string name="settings_lock_title_unknown">ກຳລັງ Patch</string>
     <string name="settings_lock_description">ການຕັ້ງຄ່າທີ່ມີຜົນຕໍ່ຜົນລັດຂອງການປັບປຸງຈະຖືກລັອກໃນຂະນະທີ່ການປັບປຸງກຳລັງດຳເນີນການ. ການຕັ້ງຄ່າຮູບລັກສະນະຍັງຄົງໃຊ້ງານໄດ້</string>
@@ -1049,7 +1113,7 @@
     <string name="settings_section_language">ພາສາ</string>
     <string name="settings_language_dialog_title">ພາສາຂອງແອັບ</string>
     <string name="settings_language_translate_title">ຊ່ວຍແປ Morphe</string>
-    <string name="settings_language_search_no_results">ບໍ່ພົບຜົນລັດ</string>
+    <string name="settings_language_search_no_matches">ບໍ່ມີພາສາທີ່ກົງກັບ "%1$s"</string>
     <string name="settings_appearance_translation_language">ແປເນື້ອຫາເປັນ</string>
     <string name="settings_appearance_translation_language_automatic_description">ພາສາຂອງແອັບ, ຫຼື ພາສາຂອງລະບົບ ໃນຂະນະທີ່ແອັບເປັນພາສາອັງກິດ</string>
     <string name="settings_section_theme">ຮູບແບບ</string>
@@ -1058,7 +1122,7 @@
     <string name="settings_theme_dark">ສີເຂັ້ມ</string>
     <string name="settings_theme_amoled">ສີດຳສົນິດ</string>
     <string name="settings_appearance_color_style">ຮູບແບບສີ</string>
-    <string name="settings_appearance_color_style_description">ຈานສີ Morphe ແບບໂທນສີ, ຫຼື ສີຂາວດຳ</string>
+    <string name="settings_appearance_color_style_description">ຊຸດສີ Morphe ແບບໂທນສີ, ຫຼື ສີຂາວດຳ</string>
     <string name="settings_appearance_style_morphe">Morphe</string>
     <string name="settings_appearance_monochrome">ສີຂາວດຳ</string>
     <string name="settings_toggle_sharp_corners_label">ມຸມແຫຼມ</string>
@@ -1091,6 +1155,8 @@
     <string name="settings_background_particles">ອະນຸພາກ</string>
     <string name="settings_background_lava">ໂຄມໄຟ Lava lamp</string>
     <string name="settings_background_matrix">ເມທຣິກຊ໌</string>
+    <string name="settings_background_halloween">ຮາໂລວີນ</string>
+    <string name="settings_background_fireworks">ດອກໄຟ</string>
     <string name="settings_background_random">ແບບສຸ່ມ</string>
     <string name="settings_background_random_active">ກຳລັງຫຼິ້ນ %1$s</string>
     <string name="settings_background_random_interval_title">ປ່ຽນພື້ນຫຼັງ</string>
@@ -1098,10 +1164,13 @@
     <string name="settings_background_random_interval_daily">ປະຈຳວັນ</string>
     <string name="settings_background_random_interval_3days">ທຸກໆ 3 ວັນ</string>
     <string name="settings_background_random_interval_desc_launch">ເລືອກພື້ນຫຼັງທີ່ແຕກຕ່າງກັນທຸກຄັ້ງທີ່ເປີດ Morphe</string>
-    <string name="settings_background_random_interval_desc_daily">ປ່ຽນတစ်ຄັ້ງຕໍ່ມື້ຕາມປະຕິທິນທ້ອງຖິ່ນ</string>
+    <string name="settings_background_random_interval_desc_daily">ປ່ຽນຄັ້ງໜຶ່ງຕໍ່ມື້ຕາມປະຕິທິນທ້ອງຖິ່ນ</string>
     <string name="settings_background_random_interval_desc_3days">ປ່ຽນທຸກໆສາມມື້ຕາມປະຕິທິນທ້ອງຖິ່ນ</string>
     <string name="settings_toggle_parallax_label">ເອັບເຟັກ Parallax</string>
     <string name="settings_toggle_parallax_desc">ພື້ນຫຼັງເຄື່ອນໄຫວຕາມເມົ້າ</string>
+    <string name="settings_appearance_seasonal_themes">ຮູບແບບຕາມລະດູການ</string>
+    <string name="settings_appearance_seasonal_themes_description">ພື້ນຫຼັງ ແລະ ຄຳທັກທາຍໃນຊ່ວງເທດສະການວັນພັກ</string>
+    <string name="settings_appearance_seasonal_background_notice">ພື້ນຫຼັງ %1$s ຈະຖືກເປີດໃຊ້ຈົນເຖິງ %2$s ໃນຂະນະທີ່ຮູບແບບຕາມລະດູການຖືກເປີດໃຊ້</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">ໂໝດຊ່ຽວຊານ</string>
     <string name="settings_toggle_expert_mode_desc">ຄວບຄຸມການເລືອກ ແລະ ການກຳນົດຄ່າ patch ໄດ້ຢ່າງເຕັມທີ່</string>
@@ -1343,7 +1412,7 @@
     <string name="handoff_tag_one_thing">ຂັ້ນຕອນທີ 2 · ຄວາມຂັດແຍ່ງຂອງລາຍເຊັນ</string>
     <string name="handoff_meta_took">ໃຊ້ເວລາ %1$s</string>
     <!-- Wrap the neon-highlighted status phrase in **...** -->
-    <string name="handoff_headline_patched">%1$s ຖືກ **ແປ patches ແລ້ວ.**</string>
+    <string name="handoff_headline_patched">%1$s ຖືກ **Patch ແລ້ວ.**</string>
     <string name="handoff_headline_installing">%1$s ກຳລັງ **ຕິດຕັ້ງ.**</string>
     <string name="handoff_headline_installed">%1$s **ຕິດຕັ້ງແລ້ວ.**</string>
     <string name="handoff_headline_mounted">%1$s **ຖືກ Mount ແລ້ວ.**</string>
@@ -1431,7 +1500,7 @@
     <string name="handoff_open_on_all">ເປີດໃນທັງໝົດ</string>
     <string name="handoff_unmount">ຖອດການຕິດຕັ້ງ</string>
     <string name="handoff_another_phone">ອຸປະກອນອື່ນ</string>
-    <string name="handoff_fail_other_key_title">%1$s ໃນ %2$s ໃຊ້ກຸນທີ່ແຕກຕ່າງກັນ</string>
+    <string name="handoff_fail_other_key_title">%1$s ໃນ %2$s ໃຊ້ຄີທີ່ແຕກຕ່າງກັນ</string>
     <string name="handoff_fail_other_key_desc">ແອັບທີ່ຕິດຕັ້ງຖືກເຊັນດ້ວຍຄີທີ່ແຕກຕ່າງ. ປ່ຽນແທນມັນ, ຫຼື ເຊັນດ້ວຍ keystore ດຽວກັນ. ຖ້າ Morphe Manager ໄດ້ປັບແກ້ມັນ, ໃຫ້ສົ່ງອອກຄີຢູ່ທີ່ນັ້ນໃນ ການຕັ້ງຄ່າ → ສຳຮອງຂໍ້ມູນ → Signing key, ເລືອກມັນໃນການຕັ້ງຄ່າການເຊັນຢູ່ທີ່ນີ້ ແລະ ປັບແກ້ຄືນໃໝ່</string>
     <string name="handoff_fail_version_title">ເວີຊັນຂອງ Stock %1$s ບໍ່ກົງກັນ</string>
     <string name="handoff_fail_version_desc">Root mount ຕ້ອງການເວີຊັນດຽວກັນກັບ APK ນີ້. ອັບເດດແອັບ stock ຈາກ Google Play ກ່ອນ</string>
@@ -1553,9 +1622,9 @@
     <string name="download_helper_trust_never_sends_keys">ຄີການເຊັນ ແລະ ລະຫັດຜ່ານ</string>
     <string name="download_helper_trust_never_sends_settings">ການຕັ້ງຄ່າແອັບ ແລະ ແອັບທີ່ຖືກປັບແກ້</string>
     <string name="download_helper_trust_warning">ແອັບຕົວຊ່ວຍຈະເຮັດວຽກໂດຍກົງໃນຄອມພິວເຕີຂອງທ່ານ, ດັ່ງນັ້ນຈົ່ງເຊື່ອໝັ້ນສະເພາະແອັບທີ່ທ່ານຮູ້ຈັກເທົ່ານັ້ນ. Morphe ຍັງກວດສອບແພັກເກດ ແລະ ເວີຊັນຂອງທຸກໆໄຟລ໌ທີ່ສົ່ງກັບມາກ່ອນການປັບແກ້</string>
-    <string name="download_helper_run_file_title"> uruchຶ້ນໄຟລ໌ນີ້ບໍ?</string>
+    <string name="download_helper_run_file_title">ແລ່ນໄຟລ໌ນີ້ບໍ?</string>
     <string name="download_helper_run_file_subtitle">Morphe ຈະລັນໄຟລ໌ນີ້ຄັ້ງໜຶ່ງເພື່ອອ່ານຂໍ້ມູນເມຕາຂອງຕົວຊ່ວຍ</string>
-    <string name="download_helper_run_file_warning">ນີ້ຈະ uruchັດໄຟລ໌ກ່ອນທີ່ທ່ານຈະເຊື່ອໝັ້ນມັນ, ໂດຍມີການເຂົ້າເຖິງຄອມພິວເຕີຂອງທ່ານຢ່າງເຕັມທີ່. ໃຫ້ uruchັດສະເພາະໄຟລ໌ທີ່ທ່ານຮູ້ຈັກເທົ່ານັ້ນ. Morphe ຈະຖາມວ່າຈະເຊື່ອໝັ້ນມັນຫຼືບໍ່ໃນພາຍຫຼັງ</string>
+    <string name="download_helper_run_file_warning">ນີ້ຈະແລ່ນໄຟລ໌ກ່ອນທີ່ທ່ານຈະເຊື່ອໝັ້ນມັນ, ໂດຍມີການເຂົ້າເຖິງຄອມພິວເຕີຂອງທ່ານຢ່າງເຕັມທີ່. ໃຫ້ແລ່ນສະເພາະໄຟລ໌ທີ່ທ່ານຮູ້ຈັກເທົ່ານັ້ນ. Morphe ຈະຖາມວ່າຈະເຊື່ອໝັ້ນມັນຫຼືບໍ່ໃນພາຍຫຼັງ</string>
     <string name="download_helper_run_file_confirm">ລັນ</string>
     <string name="download_helper_not_now">ຍັງບໍ່ແມ່ນຕອນນີ້</string>
     <string name="download_helper_getting_with">ກຳລັງດາວໂຫຼດດ້ວຍ %1$s</string>

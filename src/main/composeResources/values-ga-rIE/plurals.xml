@@ -15,11 +15,11 @@
         <item quantity="other">%1$d aip phaisteáilte suiteáilte</item>
     </plurals>
     <plurals name="home_blocked_source_subtitle">
-        <item quantity="one">Dínáiteodh %1$d anrainne patch blóciúil. Athbhreithní agus bain é as an gToiscithe</item>
-        <item quantity="two">Dínáiteodh %1$d anrainne patch blóciúla. Athbhreithní agus bain iad as an gToiscithe</item>
-        <item quantity="few">Dínáiteodh %1$d anrainne patch blóciúla. Athbhreithní agus bain iad as an gToiscithe</item>
-        <item quantity="many">Dínáiteodh %1$d anrainne patch blóciúla. Athbhreithní agus bain iad as an gToiscithe</item>
-        <item quantity="other">Dínáiteodh %1$d anrainne patch blóciúla. Athbhreithní agus bain iad as an gToiscithe</item>
+        <item quantity="one">Díchumasaíodh %1$d fhoinse phaiste bhlocáilte. Athbhreithnigh agus bain as Foinsí é</item>
+        <item quantity="two">Díchumasaíodh %1$d fhoinse phaiste bhlocáilte. Athbhreithnigh agus bain iad as Foinsí</item>
+        <item quantity="few">Díchumasaíodh %1$d fhoinse phaiste bhlocáilte. Athbhreithnigh agus bain iad as Foinsí</item>
+        <item quantity="many">Díchumasaíodh %1$d fhoinse phaiste bhlocáilte. Athbhreithnigh agus bain iad as Foinsí</item>
+        <item quantity="other">Díchumasaíodh %1$d fhoinse phaiste bhlocáilte. Athbhreithnigh agus bain iad as Foinsí</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Sábháladh %1$d líne chuig %2$s</item>
@@ -283,15 +283,15 @@
         <item quantity="other">%1$d aip i bhfolach</item>
     </plurals>
     <plurals name="home_apps_unhidden_toast">
-        <item quantity="one">%1$d aip i bhfolach</item>
-        <item quantity="two">%1$d app faithleachta</item>
-        <item quantity="few">%1$d app faithleachta</item>
-        <item quantity="many">%1$d app faithleachta</item>
-        <item quantity="other">%1$d app faithleachta</item>
+        <item quantity="one">%1$d aip nochtaithe</item>
+        <item quantity="two">%1$d aip nochtaithe</item>
+        <item quantity="few">%1$d aip nochtaithe</item>
+        <item quantity="many">%1$d aip nochtaithe</item>
+        <item quantity="other">%1$d aip nochtaithe</item>
     </plurals>
     <plurals name="home_dialog_unhide_all_message">
-        <item quantity="one">Fiúil %1$d app faithleachta isteach i do liosta apps</item>
-        <item quantity="two">Fiúil na %1$d app faithleachta go léir isteach i do liosta apps</item>
+        <item quantity="one">Fillfidh %1$d aip fholaithe ar ais go dtí do liosta aipeanna</item>
+        <item quantity="two">Fillfidh na %1$d aip fholaithe go léir ar ais go dtí do liosta aipeanna</item>
         <item quantity="few">Fillfhaí %1$d apps ceilte ar ais go dtí do liosta apps</item>
         <item quantity="many">Fillfhaí %1$d apps ceilte ar ais go dtí do liosta apps</item>
         <item quantity="other">Fillfhaí %1$d apps ceilte ar ais go dtí do liosta apps</item>
@@ -336,12 +336,12 @@
         <item quantity="two">%1$s suite ar %2$d as %3$d gléas</item>
         <item quantity="few">%1$s suite ar %2$d as %3$d gléas</item>
         <item quantity="many">%1$s suite ar %2$d as %3$d gléas</item>
-        <item quantity="other">%1$s suite ar %2$d as %3$d gléasに着</item>
+        <item quantity="other">%1$s suite ar %2$d as %3$d gléas</item>
     </plurals>
     <plurals name="notification_mount_partial_title">
-        <item quantity="one">%1$s suite ar %2$d as %3$d gléasに着</item>
-        <item quantity="two">%1$s suite ar %2$d as %3$d gléasに着</item>
-        <item quantity="few">%1$s suite ar %2$d as %3$d gléasに着</item>
+        <item quantity="one">%1$s ceangailte ar %2$d as %3$d gléas</item>
+        <item quantity="two">%1$s ceangailte ar %2$d as %3$d gléas</item>
+        <item quantity="few">%1$s ceangailte ar %2$d as %3$d gléas</item>
         <item quantity="many">%1$s suite ar %2$d as %3$d gléas</item>
         <item quantity="other">%1$s suite ar %2$d as %3$d gléas</item>
     </plurals>

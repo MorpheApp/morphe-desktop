@@ -252,7 +252,7 @@
     <string name="home_inspector_experimental_hint">შეიძლება შეიცავდეს გამოუცდელ ცვლილებებს</string>
     <string name="home_inspector_all_stable_versions">ყველა მხარდაჭერილი სტაბილური ვერსია</string>
     <string name="home_inspector_all_experimental_versions">ყველა მხარდაჭერილი ექსპერიმენტული ვერსია</string>
-    <string name="home_inspector_mini_drop_hint">ჩამოტვირთეთ APK? ჩააგდეთ აქ ან დააჭირეთ სამნახავად</string>
+    <string name="home_inspector_mini_drop_hint">ჩამოტვირთეთ APK? ჩააგდეთ აქ ან დააჭირეთ დასათვალიერებლად</string>
     <string name="home_inspector_updates_title">ხელმისაწვდომია განახლებები (%1$d)</string>
     <string name="home_inspector_idle_hint">აირჩიეთ ნებისმიერი აპლიკაცია ვერსიების, წყაროებისა &amp; ჩამოტვირთვის ბმულების შესამოწმებლად</string>
     <!-- Home Screen - Time-of-day greetings -->
@@ -283,7 +283,17 @@
     <string name="home_greeting_super_late_4">თქვენ და სერვერები, ორივე ფხიზლად ხართ</string>
     <string name="home_greeting_super_late_5">ღამისფხიზელი და პროდუქტიული</string>
     <string name="home_greeting_halloween_1">ტრიუკი თუ პატჩი?</string>
+    <string name="home_greeting_halloween_2">ამ APK-ებში მოჩვენებები არ გვხვდება, შევამოწმეთ</string>
+    <string name="home_greeting_halloween_3">საშინელებათა სეზონი, ახალი პატჩები</string>
+    <string name="home_greeting_halloween_4">რაღაც ბოროტი პატჩების სახით მოდის</string>
+    <string name="home_greeting_winter_1">გისურვებთ ბედნიერ დღესასწაულებს, ახალი პატჩები</string>
+    <string name="home_greeting_winter_2">მოდის თოვლი, მოდის პატჩი</string>
+    <string name="home_greeting_winter_3">ახალი წელი, ახალი პატჩები</string>
+    <string name="home_greeting_winter_4">პატჩინგი თოვლში</string>
+    <string name="home_greeting_new_year_1">გილოცავთ ახალ წელს!</string>
+    <string name="home_greeting_new_year_2">ახალი პატჩებამდე დათვლა</string>
     <string name="home_greeting_new_year_3">ახალი წელი, ისევ ურეკლამო აპლიკაციები</string>
+    <string name="home_greeting_new_year_4">ძველი ვერსიები წარსულს ჩაბარდა, ახლები კი მოდის</string>
     <string name="home_action_reinstall_to_device">გადაინსტალირება (ADB)</string>
     <string name="home_drag_overlay_title">გადმოიტანეთ APK-ფაილ(ები) ნებისმიერ ადგილას პატჩინგისთვის</string>
     <string name="home_drag_overlay_subtitle">ჩააგდეთ 1 ფაილი მოსამზადებლად &amp; შესამოწმებლად · ჩააგდეთ 2+ ფაილი Batch Patcher-ის გასახსნელად</string>
@@ -369,11 +379,12 @@
     <string name="patch_selection_cmd_preview">ბრძანების წინასწარი ნახვა</string>
     <string name="patch_selection_root_mode_description">Root-ის დამონტაჟების რეჟიმი</string>
     <string name="patch_selection_lock_unavailable">არ არის ხელმისაწვდომი root mount-ისთვის</string>
+    <string name="patch_selection_lock_required">სავალდებულო</string>
     <string name="patch_selection_continue_on_error_tooltip">გააგრძელეთ პატჩირება იმ შემთხვევაშიც, თუ პატჩი ჩაიშალა</string>
     <string name="patch_selection_continue_on_error_description">გაგრძელება შეცდომის შემთხვევაში</string>
     <string name="patch_selection_no_patches_found">პატჩები ვერ მოიძებნა</string>
     <string name="patch_selection_no_source_patches_for_app">თქვენს ჩართულ წყაროებში არცერთს არ აქვს პატჩები ამ აპლიკაციისთვის</string>
-    <string name="patch_selection_no_search_matches">თქვენს ძებნას არანაირი პატჩი არ შეესაბამება</string>
+    <string name="patch_selection_search_no_matches">პატჩები, რომლებიც შეესაბამება "%1$s"-ს, ვერ მოიძებნა</string>
     <string name="patch_selection_action_patch">პატჩი (%1$d)</string>
     <string name="patch_selection_filter_selected">შერჩეული</string>
     <string name="patch_selection_configure_options_description">პარამეტრების კონფიგურაცია</string>
@@ -404,7 +415,7 @@
     <string name="patch_selection_arch_keep">შენარჩუნება</string>
     <string name="patch_selection_arch_strip">გასუფთავება</string>
     <string name="patch_selection_arch_not_in_apk">არ არის apk-ში</string>
-    <string name="patch_selection_no_matches_in_bundle">ამ ბანდელში შესაბამისი ჩანაწერები არ მოიძებნა</string>
+    <string name="patch_selection_bundle_search_no_matches">ამ პაკეტში პატჩები, რომლებიც შეესაბამება "%1$s"-ს, ვერ მოიძებნა</string>
     <string name="patch_selection_error_patches_file_missing">პატჩების ფაილი არ მოიძებნა და ჩამოტვირთვა ვერ მოხერხდა: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">პატჩების ჩამოთვლისას მოხდა შეცდომა: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">ეკვივალენტური CLI ბრძანების წინასწარი ნახვა</string>
@@ -479,8 +490,8 @@
     <string name="patching_banner_native_libs_stripped">ამოჭრილი</string>
     <string name="patching_error_failed_patches">ჩავარდნილი პატჩები: %1$s</string>
     <!-- Patching Screen - Rotating Messages -->
-    <string name="patcher_message_1">გንახევებთ თქვენს აპლიკაციას რაღაც საოცროდ... 🏆</string>
-    <string name="patcher_message_2">ძველ აპლიკაციებს ახალ ხრიკებს ვასწავლივართ... 🎩</string>
+    <string name="patcher_message_1">ვაქცევთ თქვენს აპლიკაციას რაღაც საოცრად... 🏆</string>
+    <string name="patcher_message_2">ძველ აპლიკაციებს ახალ ხრიკებს ვასწავლით... 🎩</string>
     <string name="patcher_message_3">თქვენი აპლიკაციის ციფრული რეგულირება... 🔧</string>
     <string name="patcher_message_4">ციფრული მაგიის მომზადება... ☕</string>
     <string name="patcher_message_5">ყავის შესვენება რეკომენდებულია… ☕</string>
@@ -494,7 +505,7 @@
     <string name="patcher_message_12">გთხოვთ, დარჩეთ ადგილზე, სანამ კაპიტანი გამორთავს ნიშანს "პატჩირება მიმდინარეობს"... 💺✈️</string>
     <string name="patcher_message_13">თქვენი პატჩირებული აპლიკაციის მომზადება, ცხელი და ახალი... 🍳</string>
     <!-- "bytecode" can be translated from "the app code" -->
-    <string name="patcher_message_14">თავაზიანად ვმفاوობ ბაიტკოდს… 🤝</string>
+    <string name="patcher_message_14">თავაზიანად ვმოლაპარაკობ ბაიტკოდს… 🤝</string>
     <!-- Space flight communications callout. -->
     <string name="patcher_message_15">ყველა სისტემა ნორმაზეა… პატჩინგის ტრაექტორია სტაბილურია… 🚀</string>
     <string name="patcher_message_16">დამატებითი სიმძლავრის გამოწურვა, როგორც წვენის ციფრული ლიმონიდან… 🍋</string>
@@ -503,7 +514,7 @@
     <string name="patcher_message_18">აპლიკაციის მდგომარეობის შეცვლა დაუპატჩავიდან პატჩირებულზე… 📦⚛️</string>
     <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
     <string name="patcher_message_19">თქვენს აპლიკაციას სიცხე აქვს და ერთადერთი წამალი მეტი პატჩია… 🩺🔔</string>
-    <string name="patcher_message_20">აფსკვნა სისულელის. გთხოვთ, დაელოდოთ… 🗑️</string>
+    <string name="patcher_message_20">ვშლით სისულელეს. გთხოვთ, დაელოდოთ… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">სხვაზე პატჩის გაკეთება</string>
     <string name="patcher_report_title">პატჩინგის ანგარიში</string>
@@ -523,7 +534,7 @@
     <string name="patcher_field_failed_patch">ჩავარდნილი პატჩი</string>
     <string name="patcher_field_source">წყარო</string>
     <string name="result_adb_root_not_detected">Root წვდომა არ აღმოჩნდა %1$s-ზე. დარწმუნდით, რომ Magisk/KernelSU/APatch დაინსტალირებულია და su უფლება მინიჭებულია</string>
-    <string name="result_adb_stock_app_not_installed">სტანდარტული აპლიკაცია %1$s არ არის დაინსტალირებული %2$s-ზე. მოაწყვეტინებამდე ჯერ დააინსტალირეთ ოფიციალური აპლიკაცია</string>
+    <string name="result_adb_stock_app_not_installed">სტანდარტული აპლიკაცია %1$s არ არის დაინსტალირებული %2$s-ზე. მონტაჟამდე ჯერ დააინსტალირეთ ოფიციალური აპლიკაცია</string>
     <string name="result_adb_mount_version_mismatch">აპლიკაცია %3$s-ზე არის ვერსია v%1$s, მაგრამ პატჩირებული APK არის ვერსია v%2$s. Root mount-ისთვის საჭიროა ვერსიების დამთხვევა</string>
     <string name="result_adb_mount_abi_mismatch">მოწყობილობა %3$s არის %1$s, მაგრამ APK შეიცავს მხოლოდ [%2$s]. Native ბიბლიოთეკების ჩატვირთვა ვერ მოხერხდება</string>
     <string name="result_adb_not_found_hint">ADB ვერ მოიძებნა. დააინსტალირეთ Android SDK Platform Tools პირდაპირი ინსტალაციისთვის</string>
@@ -556,7 +567,7 @@
     <string name="batch_patch_action_download_apk">APK-ს ჩამოტვირთვა</string>
     <string name="batch_patch_action_edit_patches">პატჩების რედაქტირება</string>
     <string name="batch_patch_action_choose_source">წყარო</string>
-    <string name="batch_patch_action_force_version">ვერსიის 강제ება</string>
+    <string name="batch_patch_action_force_version">ვერსიის იძულება</string>
     <string name="batch_patch_action_exclude">გამორიცხვა</string>
     <string name="batch_patch_action_include">ჩართვა</string>
     <string name="batch_patch_action_install">ინსტალაცია</string>
@@ -574,10 +585,10 @@
     <string name="batch_patch_badge_install_failed">ინსტალაცია ვერ მოხერხდა</string>
     <string name="batch_patch_source_saved">ორიგინალი შენახულია</string>
     <string name="batch_patch_source_attached">მიბმული ფაილი</string>
-    <string name="batch_patch_detail_wrong_package">przyკრული APK განკუთვნილია %1$s-ისთვის და არა %2$s-ისთვის</string>
+    <string name="batch_patch_detail_wrong_package">დართული APK განკუთვნილია %1$s-ისთვის და არა %2$s-ისთვის</string>
     <string name="batch_patch_detail_needs_apk">ლოკალური APK ვერ მოიძებნა. დაურთეთ ან ჩამოტვირთეთ მხარდაჭერილი APK</string>
     <string name="batch_patch_detail_version_mismatch">ვერსია %1$s ოფიციალურად არ არის მხარდაჭერილი ჩართული პატჩების მიერ</string>
-    <string name="batch_patch_detail_no_patches">ჩართული პატჩის არცერთი წყარო არ destek起来 ამ აპლიკაციას.</string>
+    <string name="batch_patch_detail_no_patches">ჩართული პატჩის არცერთი წყარო არ უჭერს მხარს ამ აპლიკაციას.</string>
     <string name="batch_patch_detail_no_selection">ამ აპლიკაციისთვის პატჩები არ არის არჩეული.</string>
     <string name="batch_patch_detail_failed_patch">ჩავარდა პატჩზე: %1$s</string>
     <string name="batch_patch_dialog_stop_title">გააჩეროთ მასიური პატჩინგი?</string>
@@ -595,7 +606,7 @@
     <string name="batch_home_banner_running_title">ჯგუფური პატჩინგი მიმდინარეობს</string>
     <string name="batch_home_banner_finished_title">ჯგუფური პატჩინგი დასრულდა</string>
     <string name="batch_home_banner_stopped_title">ჯგუფური პატჩინგი შეჩერდა</string>
-    <string name="batch_home_banner_queued_title">მაგალითების რიგი შენახულია</string>
+    <string name="batch_home_banner_queued_title">ჯგუფური რიგი შენახულია</string>
     <string name="batch_home_banner_open_queue">რიგის გახსნა</string>
     <string name="batch_home_updates_patch_all">ყველას პატჩირება</string>
     <string name="batch_home_multiselect_toggle">მონიშვნა</string>
@@ -683,7 +694,7 @@
     <string name="source_error_github_pat_required">Pull request-ის წყაროების ჩამოსატვირთად საჭიროა GitHub PAT</string>
     <string name="source_error_pr_no_artifact">Pull request-ისთვის არტიფაქტები ვერ მოიძებნა</string>
     <string name="source_error_patcher_incompatible">ეს წყარო შექმნილია პატჩერის %1$s-ისთვის, მაგრამ Morphe %2$s მოიცავს პატჩერს %3$s. განაახლეთ Morphe მისი გამოსაყენებლად</string>
-    <string name="source_error_bundle_linkage">ეს წყარო არ მუშაობს Morphe %1$s-თან: ვერ მოხერხდა %2$s-ის ჩატვირთვა. შესაძლოა, ავტორმა მისი განახლება მოი სურვეს</string>
+    <string name="source_error_bundle_linkage">ეს წყარო არ მუშაობს Morphe %1$s-თან: ვერ მოხერხდა %2$s-ის ჩატვირთვა. შესაძლოა, ავტორს მისი განახლება დასჭირდება</string>
     <string name="version_label_local">ლოკალური</string>
     <string name="add_source">წყაროს დამატება</string>
     <string name="source_sheet_title">პატჩების წყაროები</string>
@@ -699,15 +710,31 @@
     <string name="sources_page_summary">%1$d %2$d-დან ჩართულია, %3$d პატჩი %4$d აპლიკაციაში</string>
     <string name="sources_page_priority_hint">გადაიტანეთ წყაროები პრიორიტეტის განსასაზღვრად. როდესაც ორი წყარო შეიცავს ერთსა და იმავე პატჩს, პრიორიტეტი ენიჭება მცირე ნომერს</string>
     <string name="sources_page_reloading">წყაროების განახლება…</string>
+    <string name="sources_page_reorder_disabled_hint">გადართეთ სორტირების მექანიკურ რეჟიმზე და გაასუფთავეთ ფილტრები, რათა წყაროები პრიორიტეტულობის მიხედვით განალაგოთ</string>
+    <string name="sources_sort_manual">ხელით</string>
+    <string name="sources_sort_enabled_first">ჩართული პირველ რიგში</string>
+    <string name="sources_sort_last_updated">ბოლოს განახლებული</string>
+    <string name="sources_sort_name_asc">სახელი (A-დან Z-მდე)</string>
+    <string name="sources_sort_name_desc">სახელი (Z-დან A-მდე)</string>
+    <string name="sources_filter_all">ყველა</string>
+    <string name="sources_filter_enabled">ჩართული</string>
+    <string name="sources_filter_disabled">გამორთული</string>
+    <string name="sources_filter_needs_attention">საჭიროა ყურადღება</string>
+    <string name="sources_search_hint">სOURCE-ების ან აპლიკაციების ძებნა</string>
+    <string name="sources_search_no_matches">არცერთი source არ შეესაბამება "%1$s"-ს</string>
+    <string name="sources_filter_empty_enabled">არ არის ჩართული source-ები</string>
+    <string name="sources_filter_empty_disabled">არ არის გამორთული source-ები</string>
+    <string name="sources_filter_empty_issues">არცერთ source-ს არ სჭირდება ყურადღება</string>
+    <string name="sources_clear_filters">ყველა source-ის ჩვენება</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
-    <string name="sources_import">იმპორტი მენეჯერიდან一项</string>
+    <string name="sources_import">იმპორტი მენეჯერიდან</string>
     <string name="sources_import_step_export">Morphe Manager-ში გახსენით პარამეტრები → სარეზერვო ასლი → Morphe პარამეტრები და დააჭირეთ ექსპორტს</string>
     <string name="sources_import_step_save">დატოვეთ მონიშნული წყაროები და შეინახეთ ფაილი</string>
     <string name="sources_import_step_choose">გადაიტანეთ ფაილი ამ კომპიუტერზე და აირჩიეთ ის ქვემოთ</string>
     <string name="sources_import_local_note">ლოკალური .mpp ფაილები არ იმპორტირდება. დაამატეთ ისინი თავიდან წყაროს დამატებით</string>
     <string name="sources_import_choose_file">ფაილის არჩევა</string>
     <string name="sources_import_error_invalid">ეს არ არის Morphe Manager-იდან ექსპორტირებული პარამეტრების ფაილი</string>
-    <string name="sources_import_error_empty">ამ ფაილს არ აქვს იმპორტს የሚ ആവശ werdება წყაროები. მენეჯერიდან ექსპორტისას მონიშნეთ წყაროები</string>
+    <string name="sources_import_error_empty">ამ ფაილს არ აქვს იმპორტირებადი წყაროები. მენეჯერიდან ექსპორტისას მონიშნეთ წყაროები</string>
     <string name="sources_import_added_and_skipped">%1$d დაემატა, %2$d გამოტოვდა</string>
     <string name="sources_export">ექსპორტი მენეჯერისთვის</string>
     <string name="sources_export_local_note">ლოკალური .mpp ფაილები არ არის ჩართული</string>
@@ -751,6 +778,7 @@
     <string name="source_card_priority">პრიორიტეტი %1$d</string>
     <string name="source_card_enable_description">ჩართეთ %1$s</string>
     <string name="versions_search_hint">ვერსიების ძებნა</string>
+    <string name="versions_rail_search_no_matches">ვერსიები, რომლებიც შეესაბამება "%1$s"-ს, ვერ მოიძებნა</string>
     <string name="versions_in_use">გამოიყენება</string>
     <string name="versions_downloaded">ჩამოტვირთულია</string>
     <string name="versions_following_stable">სტაბილური ვერსიის მიდევნება</string>
@@ -773,6 +801,7 @@
     <string name="versions_universal_scope">ნებისმიერი აპლიკაცია</string>
     <string name="versions_new_app">ახალი აპლიკაცია</string>
     <string name="versions_search_apps_and_patches">აპლიკაციებისა და პატჩების ძებნა</string>
+    <string name="versions_search_no_matches">აპლიკაციები ან პატჩები, რომლებიც შეესაბამება "%1$s"-ს, ვერ მოიძებნა</string>
     <string name="versions_patch_removed">წაშლილია</string>
     <string name="versions_patch_off">გამორთულია ნაგულისხმევად</string>
     <string name="versions_patch_off_tip">ნაგულისხმევად გათიშულია, თუ არაა ჩართული ხელით</string>
@@ -838,7 +867,7 @@
     <string name="patch_source_dialog_position_of">#%1$d %2$d-დან</string>
     <string name="patch_source_dialog_duplicate_body">იგივე რეპოზიტორია, რაც ამ წყაროს, ამიტომ მისი ხელახლა დამატება არაფერს შეცვლის</string>
     <string name="patch_source_dialog_duplicate_channel">იგივე რეპოზიტორია, ამჟამად არის %1$s-ზე. შეგიძლიათ შეცვალოთ მისი არხი</string>
-    <string name="patch_source_dialog_show">ციკლურად გამოჩინება #%1$d</string>
+    <string name="patch_source_dialog_show">გამოჩენა #%1$d</string>
     <string name="patch_source_dialog_switch">გადართეთ #%1$d %2$s-ზე</string>
     <string name="patch_source_dialog_pr_of">Pull request %1$s-ის (#%2$d). როდესაც ორივეს აქვს ერთი და იგივე პატჩი, სიაში უფრო მაღლა მდებარე ამარცხებს</string>
     <!-- Device Indicator -->
@@ -894,8 +923,8 @@
     <string name="home_multi_source_hint_title">ჩართულია პატჩების რამდენიმე წყარო</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">ღია კოდის ლიცენზიები</string>
-    <string name="licenses_dialog_empty_failed">// ლიცენზიების ჩატვირთვა ვერ მოხერხდა</string>
-    <string name="licenses_dialog_empty_no_matches">// შესაბამისი ვერ მოიძებნა</string>
+    <string name="licenses_dialog_empty_failed">ლიცენზიების ჩატვირთვა ვერ მოხერხდა</string>
+    <string name="licenses_search_no_matches">ბიბლიოთეკები, რომლებიც შეესაბამება "%1$s"-ს, ვერ მოიძებნა</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d შესაბამისი</string>
     <string name="licenses_search_placeholder">მოძებნეთ ბიბლიოთეკები, SPDX id, uniqueId…</string>
     <string name="licenses_row_authors_label">ავტორები</string>
@@ -904,7 +933,7 @@
     <string name="licenses_notice_button">შეტყობინება</string>
     <string name="licenses_notice_title">Morphe-ის შეტყობინება</string>
     <string name="licenses_notice_subtitle">სავალდებულო ატრიბუცია &amp; გარანტიის განაცხადი (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// ლიცენზიის სრული ტექსტი არ არის ჩადებული</string>
+    <string name="licenses_text_not_bundled">ლიცენზიის სრული ტექსტი არ არის ჩანაკვეთილი</string>
     <string name="licenses_text_open_canonical">გახსენით ლიცენზიის კანონიკური ტექსტი:</string>
     <string name="licenses_text_open_license_button">ლიცენზიის გახსნა</string>
     <!-- Settings -->
@@ -944,8 +973,8 @@
     <string name="settings_motion_desc_reduced">შეცვალეთ მოძრაობის ეფექტები მარტივი გადასვლებებით</string>
     <string name="settings_language_display_title">ინტერფეისის ენა</string>
     <string name="settings_language_display_desc">თარგმნილია საზოგადოების მიერ Crowdin-ზე</string>
-    <string name="settings_reset_appearance">გარეგულაცია გარეგნულობის</string>
-    <string name="settings_search_no_results_for">არაფერი შეესაბამება "%1$s"-ს</string>
+    <string name="settings_reset_appearance">გარეგნობის გადაყენება</string>
+    <string name="settings_search_no_results_for">პარამეტრები, რომლებიც შეესაბამება "%1$s"-ს, ვერ მოიძებნა</string>
     <string name="settings_lock_title">პატჩინგი: %1$s</string>
     <string name="settings_lock_title_unknown">პატჩირება</string>
     <string name="settings_lock_description">პატჩინგის შედეგზე მოქმედი პარამეტრები დაბლოკილია პატჩინგის პროცესში. გარეგნობის პარამეტრები ხელმისაწვდომი რჩება</string>
@@ -983,9 +1012,9 @@
     <string name="settings_file_name_token_date">პატჩის თარიღი</string>
     <string name="settings_file_name_token_time">პატჩის დრო</string>
     <string name="settings_after_install_subtitle">საჭიროა დაკავშირებული მოწყობილობა</string>
-    <string name="settings_signing_subtitle">Keystore მოდიფიცირებული APK-ების დასადასტურებლად</string>
+    <string name="settings_signing_subtitle">Keystore პატჩირებული APK-ების ხელმოსაწერად</string>
     <string name="settings_signing_keystore_title">საკვანძო საცავი</string>
-    <string name="settings_signing_same_key_note">Android ანახლებს მხოლოდ იმ აპლიკაციას, რომელიც ხელმოწერილია ერთი და იმავე გასაღებით. თუ დაინსტალირებული აპლიკაცია იყენებს სხვა გასაღებს, აქ აირჩიეთ შესაბამისი keystore. Morphe Manager ახდენს გასაღების ექსპორტს: პარამეტრები $\rightarrow$ სარეზერვო ასლი $\rightarrow$ ხელმოწერის გასაღები</string>
+    <string name="settings_signing_same_key_note">Android ანახლებს მხოლოდ იმ აპლიკაციას, რომელიც ხელმოწერილია ერთი და იმავე გასაღებით. თუ დაინსტალირებული აპლიკაცია იყენებს სხვა გასაღებს, აქ აირჩიეთ შესაბამისი keystore. Morphe Manager ახდენს გასაღების ექსპორტს: პარამეტრები → სარეზერვო ასლი → ხელმოწერის გასაღები</string>
     <string name="settings_strip_libs_subtitle">პატჩირებულ APK-ში მხოლოდ არჩეული არქიტექტურები რჩება</string>
     <string name="settings_developer_subtitle">პატჩის დეველოპერებისთვის</string>
     <string name="settings_about_up_to_date">განახლებულია</string>
@@ -1008,7 +1037,7 @@
     <string name="settings_foreign_key_replace">ჩანაცვლება</string>
     <string name="settings_foreign_key_desc_ask">გკითხოთ სხვა გასაღებით ხელმოწერილი აპლიკაციის ჩანაცვლებამდე. დეინსტალაცია შლის აპლიკაციის ყველა მონაცემს</string>
     <string name="settings_foreign_key_desc_replace">წაშალეთ არსებული აპლიკაცია და დააინსტალირეთ პატჩირებული APK. ეს სამუდამოდ წაშლის აპლიკაციის ყველა მონაცემს</string>
-    <string name="settings_foreign_key_signing_link">ან მოაწერეთ ხელი იმავე keystore-ით: Signing $→</string>
+    <string name="settings_foreign_key_signing_link">ან მოაწერეთ ხელი იმავე keystore-ით: Signing →</string>
     <string name="settings_notifications_subtitle">ჩნდება მხოლოდ მაშინ, როდესაც Morphe ფონურ რეჟიმშია</string>
     <string name="settings_notifications_title">სისტემური შეტყობინებები</string>
     <string name="settings_notifications_desc">აჩვენეთ შეტყობინება, როდესაც პატჩირება ან ინსტალაცია დასრულდება ფონურ რეჟიმში</string>
@@ -1024,7 +1053,7 @@
     <string name="settings_storage_used_free">გამოიყენება Morphe-ის მიერ · თავისუფალია %1$s</string>
     <string name="settings_storage_back">დაბრუნება სისტემაში</string>
     <string name="settings_storage_caches">ქეშები</string>
-    <string name="settings_storage_caches_subtitle">მოკែლილი APK-ები არ დაზარალდება</string>
+    <string name="settings_storage_caches_subtitle">პატჩირებული APK-ები არ დაზარალდება</string>
     <string name="settings_storage_chart_description">გამოყენებული მეხსიერება, ქეშით</string>
     <string name="settings_storage_clear_all_button">ყველას გასუფთავება</string>
     <string name="settings_storage_clear_all_desc">შლის ყველა ზემოთ ჩამოთვლილ ქეშს. პატჩები, აიქონები და ავატარები თავიდან ჩამოიტვირთება საჭიროების შემთხვევაში</string>
@@ -1055,14 +1084,14 @@
     <string name="settings_next_patch_links">ვებ ბმულები</string>
     <string name="settings_next_patch_links_unchanged">უცვლელი</string>
     <string name="settings_next_patch_links_patched">გახსენით პატჩირებულ აპლიკაციაში</string>
-    <string name="settings_next_patch_links_patched_only">მხოლოდ პატჩირებული აპლიკაცია (სਟოკის გათიშვა)</string>
+    <string name="settings_next_patch_links_patched_only">მხოლოდ პატჩირებული აპლიკაცია (სტოკის გათიშვა)</string>
     <string name="settings_next_patch_saved">შენახულია</string>
     <string name="settings_next_patch_footnote">განახლებები ხდება რეალურ დროში, როდესაც ცვლით პარამეტრებს მარცხნივ</string>
     <string name="settings_storage_preview_manage">ქეშების მართვა</string>
     <string name="settings_storage_preview_healthy">პრობლემები არ გამოვლენილა</string>
     <string name="settings_storage_preview_footnote">შეამოწმეთ და გაასუფთავეთ ქეშები პატჩირებული APK-ების გარეშე</string>
     <string name="settings_problem_output_folder">გამოსავალი საქაღალდე ვერ მოიძებნა ან დისკი გათიშულია. APK-ის შენახვისას პატჩინგი ჩაიშლება</string>
-    <string name="settings_problem_keystore">keystore-ის განблокиკვა შენახული პაროლით ვერ მოხერხდა. პატჩინგი ჩაიშლება ხელმოწერის ეტაპზე</string>
+    <string name="settings_problem_keystore">keystore-ის განბლოკვა შენახული პაროლით ვერ მოხერხდა. პატჩინგი ჩაიშლება ხელმოწერის ეტაპზე</string>
     <string name="settings_problem_github_token">GitHub-მა უარყო ეს ტოკენი. Pull request-ის წყაროების ჩამოტვირთვა ვერ მოხერხდება განახლებამდე</string>
     <string name="settings_problem_adb">ADB ვერ მოიძებნა. მოწყობილობაზე ინსტალაცია მიუწვდომელია</string>
     <string name="notification_patched_title">%1$s დაპატჩებულია</string>
@@ -1084,7 +1113,7 @@
     <string name="settings_section_language">ენა</string>
     <string name="settings_language_dialog_title">აპლიკაციის ენა</string>
     <string name="settings_language_translate_title">დავეხმაროთ Morphe-ის თარგმნას</string>
-    <string name="settings_language_search_no_results">შედეგები ვერ მოიძებნა</string>
+    <string name="settings_language_search_no_matches">ენები, რომლებიც შეესაბამება "%1$s"-ს, ვერ მოიძებნა</string>
     <string name="settings_appearance_translation_language">თარგმნეთ კონტენტი ენაზე</string>
     <string name="settings_appearance_translation_language_automatic_description">აპლიკაციის ენა, ან სისტემის ენა, როდესაც აპლიკაცია ინგლისურზეა</string>
     <string name="settings_section_theme">თემა</string>
@@ -1108,14 +1137,14 @@
     <string name="settings_app_cards_color_all">ფერი ყველა ბარათისთვის</string>
     <string name="settings_app_cards_reset_overrides">გადაფარვების გადაყენება</string>
     <string name="settings_toggle_app_icons_label">აპლიკაციების აკლებული აიქონების ჩამოტვირთვა</string>
-    <string name="settings_toggle_app_icons_desc">ამოიღებს Play Store-ის აიქონებს publicmetadata.co.uk-დან იმ აპლიკაციებისთვის, რომლებიც ვერ მოიძებნა локаლურად ან დაკავშირებულ მოწყობილობაზე, ქეშირდება 30 დღით. აგზავნის აპლიკაციის პაკეტის სახელს. გამორთვრის შემთხვევაში, აპლიკაციები აჩვენებენ თავიანთ საწყისს</string>
+    <string name="settings_toggle_app_icons_desc">ამოიღებს Play Store-ის ხატულებს publicmetadata.co.uk-დან იმ აპლიკაციებისთვის, რომლებიც ვერ მოიძებნა ლოკალურად ან დაკავშირებულ მოწყობილობაზე, ქეშირდება 30 დღით. აგზავნის აპლიკაციის პაკეტის სახელს. გამორთვის შემთხვევაში, აპლიკაციები აჩვენებენ თავიანთ საწყისს</string>
     <string name="settings_appearance_more_apps_card">მეტი აპლიკაციის ბარათი</string>
     <string name="settings_appearance_more_apps_card_description">ბარათი თქვენი აპლიკაციების ქვემოთ, რომელიც მიგიყვანთ საზოგადოებრივი პატჩებისკენ</string>
     <string name="settings_appearance_greeting_phrases">მისალმების ფრაზები</string>
     <string name="settings_appearance_greeting_phrases_subtitle">აჩვენებს მისალმების შეტყობინებას</string>
     <string name="settings_section_effects">ეფექტები</string>
     <string name="settings_appearance_background_animation">ფონის ანიმაცია</string>
-    <string name="settings_appearance_background_animation_description">ნახავენ აპლიკაციის ეკრანების უკან</string>
+    <string name="settings_appearance_background_animation_description">გაეშვება აპლიკაციის ეკრანების უკან</string>
     <string name="settings_background_circles">წრეები</string>
     <string name="settings_background_rings">რგოლები</string>
     <string name="settings_background_mesh">ბადე</string>
@@ -1126,6 +1155,8 @@
     <string name="settings_background_particles">ნაწილაკები</string>
     <string name="settings_background_lava">ლავის ლამპა</string>
     <string name="settings_background_matrix">მატრიცა</string>
+    <string name="settings_background_halloween">ჰალოუინი</string>
+    <string name="settings_background_fireworks">ფეიერვერკები</string>
     <string name="settings_background_random">შემთხვევითი</string>
     <string name="settings_background_random_active">ამჟამად დაკვრილია %1$s</string>
     <string name="settings_background_random_interval_title">ფონის შეცვლა</string>
@@ -1137,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">იცვლება ყოველ სამ ადგილობრივ კალენდარულ დღეში</string>
     <string name="settings_toggle_parallax_label">პარალაქსის ეფექტი</string>
     <string name="settings_toggle_parallax_desc">ფონი მოძრაობს მაუსის მიხედვით</string>
+    <string name="settings_appearance_seasonal_themes">სეზონური თემები</string>
+    <string name="settings_appearance_seasonal_themes_description">სადღესასწაულო ფონები და მისალმებები დღესასწაულების დროს</string>
+    <string name="settings_appearance_seasonal_background_notice">სეზონური თემების ჩართვისას, %1$s ფონი აქტიური იქნება %2$s-მდე</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">ექსპერტის რეჟიმი</string>
     <string name="settings_toggle_expert_mode_desc">სრული კონტროლი პატჩების შერჩევასა და კონფიგურაციაზე</string>
@@ -1150,7 +1184,7 @@
     <string name="settings_toggle_developer_options_label">დეველოპერის პარამეტრები</string>
     <string name="settings_toggle_developer_options_desc">სამუშაო პროცესის პარამეტრები პატჩების ასაწყობად და გამოსაცდელად</string>
     <string name="settings_dev_validate_label">თითის ანაბეჭდის ვალიდაცია</string>
-    <string name="settings_dev_validate_desc">შეამოწმეთ, რომ თითოეული match() ზუსტად ერთ მეთოდს ემთხვე orthogonality. უფრო ნელი პროცესია</string>
+    <string name="settings_dev_validate_desc">შეამოწმეთ, რომ თითოეული match() ზუსტად ერთ მეთოდს ემთხვევა. უფრო ნელი პროცესია</string>
     <string name="settings_dev_verify_sdk_label">Android SDK-ის ვერიფიკაცია</string>
     <string name="settings_dev_verify_sdk_desc">გაუშვით d8 და zipalign შედეგზე. ორიგინალ აპლიკაციაში უკვე არსებული DEX პრობლემები იგნორირებულია</string>
     <string name="settings_dev_sdk_path_label">Android SDK-ის დირექტორია</string>
@@ -1167,7 +1201,7 @@
     <string name="settings_output_folder_picker_title">აირჩიეთ გამოსავალი საქაღალდე</string>
     <string name="settings_original_apks_mode_label">ორიგინალი APK-ების შენარჩუნება</string>
     <string name="settings_original_apks_mode_copy">კოპირება</string>
-    <string name="settings_original_apks_mode_move">გადინადგურება</string>
+    <string name="settings_original_apks_mode_move">გადატანა</string>
     <string name="settings_original_apks_mode_desc_copy">პატჩინგის შემდეგ აკოპირებს თითოეული აპლიკაციის ორიგინალ APK-ს, რათა მოგვიანებით შესაძლებელი იყოს მისი ხელახალი პატჩინგი. ინახება მხოლოდ თითოეული აპლიკაციის უახლესი ვერსია</string>
     <string name="settings_original_apks_mode_desc_move">პატჩინგის შემდეგ გადაიტანს თითოეული აპლიკაციის ორიგინალ APK-ს და წაშლის მას იქიდან, საიდანაც აირჩიეთ. ინახება მხოლოდ თითოეული აპლიკაციის უახლესი ვერსია</string>
     <string name="settings_original_apks_mode_desc_off">ორიგინალი APK-ები არ ინახება. ხელახალი პატჩინგისთვის საჭიროა, რომ თქვენ მიერ არჩეული APK კვლავ იმავე ადგილას იყოს</string>
@@ -1177,7 +1211,7 @@
     <string name="settings_original_apks_confirm_message">ეს წაშლის ყველა ორიგინალ APK-ს, რომელიც Morphe-მა შეინახა. აპლიკაციის ხელახალი პატჩინგისთვის კვლავ დასჭირდება მისი APK</string>
     <string name="settings_section_adb_install">ADB &amp; ინსტალაცია</string>
     <string name="settings_toggle_auto_start_adb_label">ADB-ის ავტომატური გაშვება</string>
-    <string name="settings_toggle_auto_start_adb_desc">ჩართეთ ADB სერვერი გაშვებისას, რათა დაკავშირებული მოწყობილობები აღიქმა. გამორთვ absence-ის დროს, Morphe მას არასოდეს რთავს და ინსტალაცია მიუწვდომელია</string>
+    <string name="settings_toggle_auto_start_adb_desc">ჩართეთ ADB სერვერი გაშვებისას, რათა დაკავშირებული მოწყობილობები აღიქვას. გამორთვის დროს, Morphe მას არასოდეს რთავს და ინსტალაცია მიუწვდომელია</string>
     <string name="settings_toggle_auto_install_label">ავტომატური ინსტალაცია პატჩინგის შემდეგ</string>
     <string name="settings_toggle_auto_install_desc">დააინსტალირეთ ან დაამაუნტეთ თითოეული პატჩირებული აპლიკაცია არჩეულ მოწყობილობაზე დასრულებისთანავე</string>
     <string name="settings_section_storage">მეხსიერება და ქეში</string>
@@ -1192,11 +1226,11 @@
     <string name="settings_cache_confirm_logs_title">წაშალოთ ლოგები?</string>
     <string name="settings_cache_confirm_logs_message">ეს წაშლის აპლიკაციის ყველა ლოგ-ფაილს და მოწყობილობის logcat-ის ამონაწერებს</string>
     <string name="settings_cache_confirm_temp_title">წაშალოთ დროებითი ფაილები?</string>
-    <string name="settings_cache_confirm_temp_message">ეს წაშლის დროებით სემინარისა და სამუშაო სივრცის ფაილებს</string>
+    <string name="settings_cache_confirm_temp_message">ეს წაშლის დროებით სამუშაო და სამუშაო სივრცის ფაილებს</string>
     <string name="settings_cache_confirm_avatars_title">წაშალოთ ავატარების ქეში?</string>
     <string name="settings_cache_confirm_avatars_message">ეს წაშლის ყველა ქეშირებულ დისტანციურ ავატარის სურათს</string>
     <string name="settings_cache_confirm_app_icons_title">წაშალოთ აპლიკაციების ხატულების ქეში?</string>
-    <string name="settings_cache_confirm_app_icons_message">ეს წაშლის ყველა აპლიკაციისა आइकनს, მათ შორის Play Store-დან ჩამოტვირთულებს. ისინი კვლავ გამოჩნდება, როდესაც აპლიკაციები ხელახლა გამოჩნდება</string>
+    <string name="settings_cache_confirm_app_icons_message">ეს წაშლის ყველა აპლიკაციისა ხატულებს, მათ შორის Play Store-დან ჩამოტვირთულებს. ისინი კვლავ გამოჩნდება, როდესაც აპლიკაციები ხელახლა გამოჩნდება</string>
     <string name="settings_cache_category_downloaded_apks">ჩამოტვირთული APK-ები</string>
     <string name="settings_cache_category_translations">თარგმანები</string>
     <string name="settings_cache_confirm_downloaded_apks_title">წაიშალოს ჩამოტვირთული APK-ები?</string>
@@ -1223,10 +1257,10 @@
     <string name="settings_strip_libs_x86_64">x86_64 · ემულატორები, Chromebook-ები</string>
     <string name="settings_strip_libs_x86">x86 · ძველი ემულატორები</string>
     <!-- Settings - Signing -->
-    <string name="settings_signing_desc">Keystore, რომელიც გამოიყენება პატჩირებული APK-ების დასადასტურებლად</string>
+    <string name="settings_signing_desc">Keystore, რომელიც გამოიყენება პატჩირებული APK-ების ხელმოსაწერად</string>
     <string name="settings_signing_default_keystore">ნაგულისხმევი (ავტომატურად გენერირებული)</string>
     <string name="settings_signing_picker_title">აირჩიეთ გასაღებების საცავი</string>
-    <string name="settings_signing_not_found">Keystore ვერ მოიძებნა, პატჩინგი ჩაიშლება სანამ არ აღადგენთ მას, აირჩევთ სხვა ან განაახლებთ</string>
+    <string name="settings_signing_not_found">Keystore ვერ მოიძებნა, პატჩინგი ჩაიშლება სანამ არ აღადგენთ მას, აირჩევთ სხვა ან გადააყენებთ</string>
     <string name="settings_signing_invalid_file_type">ფაილის არასწორი ტიპი. მოსალოდნელი იყო: %1$s</string>
     <string name="settings_signing_using_default">გამოიყენება Morphe-ის ნაგულისხმევი გასაღებების საცავი %1$s მისამართზე</string>
     <string name="settings_signing_will_create_default">შექმნილ იქნება Morphe-ის ნაგულისხმევი გასაღებების საცავი %1$s მისამართზე</string>
@@ -1247,7 +1281,7 @@
     <string name="settings_signing_generate_dialog_optional">სურვილისამებრ</string>
     <string name="settings_signing_generate_dialog_choose">აირჩიეთ შენახვის ადგილი…</string>
     <string name="settings_signing_generate_dialog_required">ალიასი და გასაღების პაროლი არ შეიძლება იყოს ცარიელი</string>
-    <string name="settings_signing_generate_new_hint">მიუთითეთ პაროლი და ალიასი ახალი keystore-ის შესაქმნელად და მისი გამოყენებით პატჩირებული APK-ების დასასაინირებლად</string>
+    <string name="settings_signing_generate_new_hint">მიუთითეთ პაროლი და ალიასი ახალი keystore-ის შესაქმნელად და მისი გამოყენებით პატჩირებული APK-ების ხელმოსაწერად</string>
     <string name="settings_signing_certificate_button">სერტიფიკატი</string>
     <string name="settings_signing_export_button">ექსპორტი</string>
     <string name="settings_signing_picker_export_title">გასაღებების საცავის ექსპორტი</string>
@@ -1347,7 +1381,7 @@
     <string name="changelog_section_other">ცვლილებები</string>
     <string name="changelog_section_performance">წარმადობა</string>
     <string name="changelog_show_all">ყველას ჩვენება (%1$d)</string>
-    <string name="changelog_show_less">ნაკლევის ჩვენება</string>
+    <string name="changelog_show_less">ნაკლების ჩვენება</string>
     <string name="changelog_view_on_github_button">ნახვა GitHub-ზე</string>
     <!-- Navigation Pill -->
     <string name="nav_sources">წყაროები</string>
@@ -1365,7 +1399,7 @@
     <!-- Result screen: handoff -->
     <string name="handoff_step_patched">ნაბიჯი 1 · პატჩირებულია</string>
     <string name="handoff_step_failed">ნაბიჯი 1 · ჩაიშალა</string>
-    <string name="handoff_step_cancelled">ნაბიჯი 1 · გატქმულია</string>
+    <string name="handoff_step_cancelled">ნაბიჯი 1 · გაუქმებულია</string>
     <string name="handoff_tag_install">ნაბიჯი 2 · ინსტალაცია</string>
     <string name="handoff_tag_installing">ნაბიჯი 2 · ინსტალირება</string>
     <string name="handoff_tag_replacing">ნაბიჯი 2 · ჩანაცვლება</string>
@@ -1376,7 +1410,7 @@
     <string name="handoff_tag_waiting">ნაბიჯი 2 · მოწყობილობის მოლოდინი</string>
     <string name="handoff_tag_adb_off">ნაბიჯი 2 · ADB გამორთულია</string>
     <string name="handoff_tag_one_thing">ნაბიჯი 2 · ხელმოწერების კონფლიქტი</string>
-    <string name="handoff_meta_took">დაკვდა %1$s</string>
+    <string name="handoff_meta_took">დასჭირდა %1$s</string>
     <!-- Wrap the neon-highlighted status phrase in **...** -->
     <string name="handoff_headline_patched">%1$s არის **პატჩირებული.**</string>
     <string name="handoff_headline_installing">%1$s **ინსტალირდება.**</string>
@@ -1385,19 +1419,19 @@
     <string name="handoff_headline_not_installed">%1$s არის **დაპატჩული, მაგრამ არაინსტალირებული.**</string>
     <string name="handoff_headline_not_mounted">%1$s არის **დაპატჩული, მაგრამ არამონტაჟებული.**</string>
     <string name="handoff_headline_failed">%1$s **ვერ განხორციელდა.**</string>
-    <string name="handoff_headline_cancelled">%1$s **გაიবাতალა.**</string>
+    <string name="handoff_headline_cancelled">%1$s **გაუქმდა.**</string>
     <string name="handoff_lede_installed">დაინსტალირებულია %1$s-ზე და მზადაა გასახსნელად</string>
-    <string name="handoff_lede_mounted">მონტაჟებულია %1$s-ზე სტანდარტული აპლიკაციის ნაცვლად გადატვირთვის moment-ამდე</string>
+    <string name="handoff_lede_mounted">მონტაჟებულია %1$s-ზე სტანდარტული აპლიკაციის ნაცვლად გადატვირთვამდე</string>
     <string name="handoff_lede_failed">დაპატჩული APK მზადაა, მაგრამ მოწყობილობაზე ინსტალაცია ვერ განხორციელდა</string>
     <string name="handoff_lede_failed_deleted">ინსტალაცია ვერ განხორციელდა და APK წაიშალა. ხელახლა დაპატჩეთ აპლიკაცია სცადისთვის</string>
-    <string name="handoff_lede_patch_failed">პატჩिंगი შეწყდა APK-ის აწყობამდე</string>
-    <string name="handoff_lede_patch_failed_patch">პატჩिंगი შეწყდა %1$s-ის გამოყენებისას</string>
+    <string name="handoff_lede_patch_failed">პატჩინგი შეწყდა APK-ის აწყობამდე</string>
+    <string name="handoff_lede_patch_failed_patch">პატჩინგი შეწყდა %1$s-ის გამოყენებისას</string>
     <string name="handoff_lede_patch_cancelled">პატჩინგი გააუქმა დასრულებამდე</string>
     <string name="handoff_lede_partial">ინსტალირებულია %1$s-ზე. ინსტალაცია ჩაიშალა %2$s-ზე</string>
     <string name="handoff_lede_no_device">ინსტალაციისთვის დაუკავშირეთ მოწყობილობა USB-ის ან Wi-Fi-ის მეშვეობით</string>
-    <string name="handoff_lede_no_device_auto">დაუკავშირეთ მოწყობილობა, რათა მოგვესალმოთ და ავტომატურად მოხდეს ინსტალაცია</string>
-    <string name="handoff_lede_adb_off">გადააკოპირეთ APK თქვენს მოწყობილობაზე მექანიკურად, ან ჩართეთ ADB პირდაპირი ინსტალაციისთვის</string>
-    <string name="handoff_lede_adb_missing">გადააკოპირეთ APK თქვენს მოწყობილობაზე მექანიკურად, ან დააინსტალირეთ Android SDK Platform Tools პირდაპირი ინსტალაციისთვის</string>
+    <string name="handoff_lede_no_device_auto">დაუკავშირეთ მოწყობილობა, რათა ავტომატურად მოხდეს ინსტალაცია, როდესაც აღმოჩნდება</string>
+    <string name="handoff_lede_adb_off">გადააკოპირეთ APK თქვენს მოწყობილობაზე ხელით, ან ჩართეთ ADB პირდაპირი ინსტალაციისთვის</string>
+    <string name="handoff_lede_adb_missing">გადააკოპირეთ APK თქვენს მოწყობილობაზე ხელით, ან დააინსტალირეთ Android SDK Platform Tools პირდაპირი ინსტალაციისთვის</string>
     <string name="handoff_lede_other_key">%1$s-ს უკვე აქვს %2$s, რომელიც ხელმოწერილია სხვა გასაღებით</string>
     <string name="handoff_lede_other_key_auto">%1$s-ს უკვე აქვს %2$s, რომელიც ხელმოწერილია სხვა გასაღებით. ავტო-ინსტალაცია შეჩერებულია დასადასტურებლად</string>
     <string name="handoff_lede_apk_gone">გამართული APK აღარ არის ამ კომპიუტერზე. ინსტალაციისთვის ხელახლა გამართეთ აპლიკაცია</string>
@@ -1420,7 +1454,7 @@
     <string name="handoff_check_checking">მოწყობილობის შემოწმება…</string>
     <string name="handoff_check_fresh">%1$s არ არის დაინსტალირებული · სუფთა ინსტალაცია</string>
     <string name="handoff_check_update">%1$s დაინსტალირებულია (Morphe) · განახლებები ადგილზეა და ინარჩუნებს აპლიკაციის მონაცემებს</string>
-    <string name="handoff_check_installed">%1$s დაინსტალირებულია ·将被 ჩანაცვლებული</string>
+    <string name="handoff_check_installed">%1$s დაინსტალირებულია · ჩანაცვლდება</string>
     <string name="handoff_check_next_to_stock">სტანდარტული %1$s დაინსტალირებულია · დაინსტალირდება სტანდარტული აპლიკაციის გვერდით</string>
     <string name="handoff_check_other_key">%1$s სხვა გასაღებითაა ხელმოწერილი · სტანდარტული ინსტალაცია ჩაიშლება</string>
     <string name="handoff_check_mount_ready">სტანდარტული %1$s დაინსტალირებულია · მზადაა დასამაუნტებლად</string>
@@ -1467,7 +1501,7 @@
     <string name="handoff_unmount">გამოიყვანეთ მონტაჟიდან</string>
     <string name="handoff_another_phone">სხვა მოწყობილობა</string>
     <string name="handoff_fail_other_key_title">%1$s %2$s-ზე იყენებს განსხვავებულ გასაღებს</string>
-    <string name="handoff_fail_other_key_desc">დაინსტალირებული აპლიკაცია ხელმოწერილია სხვა გასაღებით. შეცვალეთ იგი ან მოაწერეთ ხელი ერთი და იმავე keystore-ით. თუ Morphe Manager-მა მოახდინა მისი პატჩინგი, მოახდინეთ გასაღების ექსპორტი იქ: პარამეტრები $\rightarrow$ სარეზერვო ასლი $\rightarrow$ ხელმოწერის გასაღები, აირჩიეთ იგი აქ ხელმოწერის პარამეტრებში და თავიდან მოახდინეთ პატჩინგი</string>
+    <string name="handoff_fail_other_key_desc">დაინსტალირებული აპლიკაცია ხელმოწერილია სხვა გასაღებით. შეცვალეთ იგი ან მოაწერეთ ხელი ერთი და იმავე keystore-ით. თუ Morphe Manager-მა მოახდინა მისი პატჩინგი, მოახდინეთ გასაღების ექსპორტი იქ: პარამეტრები → სარეზერვო ასლი → ხელმოწერის გასაღები, აირჩიეთ იგი აქ ხელმოწერის პარამეტრებში და თავიდან მოახდინეთ პატჩინგი</string>
     <string name="handoff_fail_version_title">საწყისი %1$s ვერსიის შეუსაბამობა</string>
     <string name="handoff_fail_version_desc">Root mount-ისთვის საჭიროა იგივე ვერსია, რაც ამ APK-ს აქვს. ჯერ განაახლეთ საწყისი აპლიკაცია Google Play-დან</string>
     <string name="handoff_fail_no_stock_title">საწყისი %1$s არ არის დაინსტალირებული</string>
@@ -1481,10 +1515,10 @@
     <string name="handoff_copy_error">კოპირების შეცდომა</string>
     <string name="handoff_signing_settings">ხელმოწერის პარამეტრები</string>
     <string name="handoff_other_key_title">%2$s-ს %1$s-ზე განსხვავებული გასაღები აქვს</string>
-    <string name="handoff_other_key_desc">Android-ს არ შეუძლია განაახლოს სხვა გასაღებით ხელმოწერილი აპლიკაცია. შეცვალეთ არსებული აპლიკაცია ან მოაწერეთ ხელი ერთი და იმავე keystore-ით. თუ Morphe Manager-მა მოახდინა მისი პატჩინგი, მოახდინეთ გასაღების ექსპორტი იქ: პარამეტრები $\rightarrow$ სარეზერვო ასლი $\rightarrow$ ხელმოწერის გასაღები, აირჩიეთ იგი აქ ხელმოწერის პარამეტრებში და თავიდან მოახდინეთ პატჩინგი</string>
+    <string name="handoff_other_key_desc">Android-ს არ შეუძლია განაახლოს სხვა გასაღებით ხელმოწერილი აპლიკაცია. შეცვალეთ არსებული აპლიკაცია ან მოაწერეთ ხელი ერთი და იმავე keystore-ით. თუ Morphe Manager-მა მოახდინა მისი პატჩინგი, მოახდინეთ გასაღების ექსპორტი იქ: პარამეტრები → სარეზერვო ასლი → ხელმოწერის გასაღები, აირჩიეთ იგი აქ ხელმოწერის პარამეტრებში და თავიდან მოახდინეთ პატჩინგი</string>
     <string name="handoff_replace_and_install">შეცვლა და ინსტალაცია</string>
     <string name="handoff_wipe_title">ჯერ წაშალეთ %1$s %2$s-დან</string>
-    <string name="handoff_wipe_desc">წაშლა სამუდამოდ სვლის ყველა აპლიკაციის მონაცემს. პატჩირებული აპლიკაცია თავიდან დაიწყებს მუშაობას</string>
+    <string name="handoff_wipe_desc">წაშლა სამუდამოდ შლის აპლიკაციის ყველა მონაცემს. პატჩირებული აპლიკაცია თავიდან დაიწყებს მუშაობას</string>
     <string name="handoff_uninstall_and_install">წაშლა და ინსტალაცია</string>
     <string name="handoff_install_anyway">ინსტალაცია მაინც</string>
     <string name="handoff_also">ასევე</string>
@@ -1502,7 +1536,7 @@
     <string name="handoff_links_later_hint">მუშაობს ADB-ის საშუალებით ინსტალაციის შემდეგ</string>
     <string name="handoff_links_browser">ვებ-ბმულები გაიხსნება ბრაუზერში</string>
     <string name="handoff_links_off_hint">ბმულების გადამისამართება გამორთულია</string>
-    <string name="handoff_links_will">ბმულები გაიხსნება მოყვეს მოპატჩებულ აპლიკაციაში</string>
+    <string name="handoff_links_will">ბმულები გაიხსნება პატჩირებულ აპლიკაციაში</string>
     <string name="handoff_links_will_hint">მუშაობს ავტომატურად ინსტალაციის შემდეგ</string>
     <string name="handoff_links_will_stock_hint">მუშაობს ავტომატურად ინსტალაციის შემდეგ და თიშავს სტანდარტული აპლიკაციის ბმულებს</string>
     <string name="handoff_links_routed">ბმულები იხსნება მოპატჩებულ აპლიკაციაში</string>
@@ -1526,8 +1560,8 @@
     <string name="handoff_delete_now">წაშალეთ ახლავე</string>
     <string name="handoff_apk_will_delete">APK წაიშლება ინსტალაციის შემდეგ</string>
     <string name="handoff_apk_will_delete_hint">მხოლოდ ინსტალაციის წარმატებით დასრულების შემთხვევაში</string>
-    <string name="handoff_apk_will_delete_always">APK将被删除，在安装尝试之后</string>
-    <string name="handoff_apk_will_delete_always_hint">即使安装失败</string>
+    <string name="handoff_apk_will_delete_always">APK წაიშლება ინსტალაციის მცდელობის შემდეგ</string>
+    <string name="handoff_apk_will_delete_always_hint">თუნდაც ინსტალაცია ჩაიშალოს</string>
     <string name="handoff_run_log">გაშვების ჟურნალი</string>
     <string name="handoff_run_log_title">გაშვების ჟურნალი · %1$s</string>
     <string name="handoff_log_patch">პატჩი</string>
@@ -1588,7 +1622,7 @@
     <string name="download_helper_trust_never_sends_keys">ხელმოწერის გასაღებები და პაროლები</string>
     <string name="download_helper_trust_never_sends_settings">აპლიკაციის პარამეტრები და პატჩირებული აპლიკაციები</string>
     <string name="download_helper_trust_warning">დამხმარე აპლიკაციები პირდაპირ თქვენს კომპიუტერზე ეშვება, ამიტომ მხოლოდ მათ ენდეთ, რომლებიც იცნობთ. Morphe მაინც ამოწმებს ყოველი დაბრუნებული ფაილის პაკეტსა და ვერსიას პატჩირებამდე</string>
-    <string name="download_helper_run_file_title">გ speculated this ფაილის გაშვება?</string>
+    <string name="download_helper_run_file_title">ამ ფაილის გაშვება?</string>
     <string name="download_helper_run_file_subtitle">Morphe ამ ფაილს ერთხელ უშვებს დამხმარე მეტამონაცემების წასაკითხად</string>
     <string name="download_helper_run_file_warning">ეს ფაილი გაშვებულია მანამ, სანამ მას ენდობით, თქვენი კომპიუტერის სრული წვდომით. გაუშვათ მხოლოდ ნაცნობი ფაილები. Morphe მოგვიანებით გკითხავთ, გსურთ თუ არა მისი დაჯერება</string>
     <string name="download_helper_run_file_confirm">გაშვება</string>

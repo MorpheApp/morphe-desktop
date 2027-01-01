@@ -204,8 +204,13 @@
     </plurals>
     <plurals name="home_apps_unhidden_toast">
         <item quantity="one">%1$d אפליקציה הוסרה מההסתרה</item>
-        <item quantity="two">%1$d אפליקציות הופנו חזרה</item>
-        <item quantity="other">%1$d אפליקציות הופנו חזרה</item>
+        <item quantity="two">%1$d אפליקציות הוסרו מההסתרה</item>
+        <item quantity="other">%1$d אפליקציות הוסרו מההסתרה</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d אפליקציה מוסתרת תחזור לרשימת האפליקציות שלך</item>
+        <item quantity="two">כל %1$d האפליקציות המוסתרות יחזרו לרשימת האפליקציות שלך</item>
+        <item quantity="other">כל %1$d האפליקציות המוסתרות יחזרו לרשימת האפליקציות שלך</item>
     </plurals>
     <plurals name="notification_batch_patched_title">
         <item quantity="one">%1$d אפליקציה תוקנה</item>

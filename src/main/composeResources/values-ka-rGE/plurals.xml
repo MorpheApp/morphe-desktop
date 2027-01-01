@@ -49,8 +49,8 @@
         <item quantity="other">%1$d ბარათი ამას ანაცვლებს</item>
     </plurals>
     <plurals name="home_detail_download_bundles">
-        <item quantity="one">ჩამოტვირთეთ %1$d ბანდელი</item>
-        <item quantity="other">ჩამოტვირთეთ %1$d ბანდელი</item>
+        <item quantity="one">ჩამოტვირთეთ %1$d ბანდლი</item>
+        <item quantity="other">ჩამოტვირთეთ %1$d ბანდლი</item>
     </plurals>
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="one">%1$d ბირთვი</item>

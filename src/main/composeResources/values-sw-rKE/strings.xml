@@ -86,7 +86,7 @@
     <string name="open_folder">Fungua folda</string>
     <string name="color_picker_saved">Imehifadhiwa</string>
     <string name="dropdown_search_placeholder">Tafuta…</string>
-    <string name="custom_color">Rangi ya kiasili</string>
+    <string name="custom_color">Rangi maalum</string>
     <string name="gradient_linear">Mistari</string>
     <string name="gradient_radial">Mduara</string>
     <string name="gradient_conic">Koniki</string>
@@ -130,7 +130,7 @@
     <string name="adb_error_generic">Ufungaji umeshindwa: %1$s</string>
     <string name="adb_error_not_found">ADB haijapatikana. Tafadhali weka Android SDK Platform Tools</string>
     <string name="adb_error_unauthorized">Kifaa kimeunganishwa lakini hakijaidhinishwa. Tafadhali kubali ombi la utatuzi wa USB kwenye kifaa chako</string>
-    <string name="adb_error_no_devices">Hakuna kifaa kilichounganishwa. Tafadhali unganisha kifaa chako cha Android ukiwa umeilinda USB au Wi-Fi debugging</string>
+    <string name="adb_error_no_devices">Hakuna kifaa kilichounganishwa. Tafadhali unganisha kifaa chako cha Android ukiwa umewasha USB au Wi-Fi debugging</string>
     <string name="adb_error_device_not_found">Kifaa %1$s hakijapatikana</string>
     <string name="adb_error_multiple_devices">Vifaa vingi vimeunganishwa. Tafadhali chagua kimoja</string>
     <string name="adb_error_apk_not_found">Faili ya APK haijapatikana: %1$s</string>
@@ -282,7 +282,18 @@
     <string name="home_greeting_super_late_3">Wakati huu, baki macho na upachie</string>
     <string name="home_greeting_super_late_4">Wewe na seva, nyote mko macho</string>
     <string name="home_greeting_super_late_5">Wa usiku na mwenye tija</string>
+    <string name="home_greeting_halloween_1">Ujanja au patch?</string>
+    <string name="home_greeting_halloween_2">Hakuna mizimu katika APK hizi, tumekagua</string>
+    <string name="home_greeting_halloween_3">Msimu wa kutisha, patch mpya</string>
+    <string name="home_greeting_halloween_4">Kitu kibaya kinakuja kwa njia ya patches</string>
+    <string name="home_greeting_winter_1">Siku njema za sikukuu, patches mpya</string>
     <string name="home_greeting_winter_2">Acha theluji inyeshe, acha patch zisonge mbele</string>
+    <string name="home_greeting_winter_3">Mwaka mpya, patches mpya</string>
+    <string name="home_greeting_winter_4">Kupatch kupitia theluji</string>
+    <string name="home_greeting_new_year_1">Heri ya Mwaka Mpya!</string>
+    <string name="home_greeting_new_year_2">Kuhesabu muda kuelekea patches mpya</string>
+    <string name="home_greeting_new_year_3">Mwaka mpya, apps zilezile zisizo na matangazo</string>
+    <string name="home_greeting_new_year_4">Ondoa matoleo ya zamani, karibisha mapya</string>
     <string name="home_action_reinstall_to_device">Sakinisha tena (ADB)</string>
     <string name="home_drag_overlay_title">Weka APK(s) popote ili kupachia</string>
     <string name="home_drag_overlay_subtitle">Weka faili 1 ili kuandaa &amp; kukagua · Weka faili 2+ ili kufungua Batch Patcher</string>
@@ -368,11 +379,12 @@
     <string name="patch_selection_cmd_preview">Onyesho la amri</string>
     <string name="patch_selection_root_mode_description">Hali ya kuunganisha mzizi</string>
     <string name="patch_selection_lock_unavailable">Haitapatikana kwa root mount</string>
+    <string name="patch_selection_lock_required">Inahitajika</string>
     <string name="patch_selection_continue_on_error_tooltip">Endelea kuweka viraka hata kama kiraka kimoja kitashindwa</string>
     <string name="patch_selection_continue_on_error_description">Endelea wakati wa hitilafu</string>
     <string name="patch_selection_no_patches_found">Hakuna viraka vilivyopatikana</string>
     <string name="patch_selection_no_source_patches_for_app">Hakuna vyanzo vyako vilivyo wezesha vyenye viraka vya programu hii</string>
-    <string name="patch_selection_no_search_matches">Hakuna viraka vinavyolingana na utafutaji wako</string>
+    <string name="patch_selection_search_no_matches">Hakuna viraka vinavyolingana na "%1$s"</string>
     <string name="patch_selection_action_patch">Kiraka (%1$d)</string>
     <string name="patch_selection_filter_selected">Imechaguliwa</string>
     <string name="patch_selection_configure_options_description">Sanidi chaguo</string>
@@ -403,7 +415,7 @@
     <string name="patch_selection_arch_keep">bakiza</string>
     <string name="patch_selection_arch_strip">ondoa</string>
     <string name="patch_selection_arch_not_in_apk">haipo kwenye apk</string>
-    <string name="patch_selection_no_matches_in_bundle">Hakuna inayofanana katika bundle hii</string>
+    <string name="patch_selection_bundle_search_no_matches">Hakuna viraka katika kifurushi hiki vinavyolingana na "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Faili la patches limepotea na haliwezi kupakuliwa: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Imeshindwa kuorodhesha patches: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Ona muonekano wa amri ya CLI inayolingana</string>
@@ -493,7 +505,7 @@
     <string name="patcher_message_12">Tafadhali baki kwenye kiti chako hadi nahodha azime alama ya "Marekebisho yanaendelea"… 💺✈️</string>
     <string name="patcher_message_13">Tunapika programu yako iliyorekebishwa, moto na mbichi… 🍳</string>
     <!-- "bytecode" can be translated from "the app code" -->
-    <string name="patcher_message_14">Tunajadili kwa adabu na kodi ya programu… 🤝</string>
+    <string name="patcher_message_14">Tunajadili kwa adabu na msimbo wa programu… 🤝</string>
     <!-- Space flight communications callout. -->
     <string name="patcher_message_15">Mifumo yote iko sawa… mkondo wa marekebisho uko thabiti… 🚀</string>
     <string name="patcher_message_16">Tunakamua nguvu za ziada, kama juisi kutoka kwa limao la kidijitali… 🍋</string>
@@ -542,7 +554,7 @@
     <string name="batch_patch_policy_mixed_desc">Sakinisha au root-mount programu zilizopatchiwa kiotomatiki kwenye kifaa cha ADB kilichochaguliwa pindi patching inapokamilika</string>
     <string name="batch_patch_policy_target_device">Kifaa lengo: %1$s</string>
     <string name="batch_patch_multi_source_warning_title">Vyanzo vingi vya patch vimeunganishwa</string>
-    <string name="batch_patch_multi_source_warning">Baadhi ya programu zilizowekwa kwenye folia huunganisha viraka kutoka kwa vyanzo vingi vilivyo enabled. Pitia uchaguzi wa kila programu ikiwa migongano isiyotarajiwa itatokea</string>
+    <string name="batch_patch_multi_source_warning">Baadhi ya programu zilizowekwa kwenye foleni huunganisha viraka kutoka kwa vyanzo vingi vilivyowezeshwa. Pitia uchaguzi wa kila programu ikiwa migongano isiyotarajiwa itatokea</string>
     <string name="batch_patch_summary_saved_hint">APK zilizorekebishwa zimehifadhiwa kwenye folda yako ya output na ziko tayari kusakinishwa</string>
     <string name="batch_patch_action_start">Anza batch (%1$d)</string>
     <string name="batch_patch_action_add_apks">Ongeza APK</string>
@@ -566,7 +578,7 @@
     <string name="batch_patch_state_no_patches">Hakuna viraka</string>
     <string name="batch_patch_state_no_selection">Hakuna viraka vilivyoteuliwa</string>
     <string name="batch_patch_state_excluded">Imetengwa</string>
-    <string name="batch_patch_state_running">Inapakia viraka…</string>
+    <string name="batch_patch_state_running">Inapatch…</string>
     <string name="batch_patch_state_cancelled">Imefutwa</string>
     <string name="batch_patch_badge_forced">Imelazimishwa</string>
     <string name="batch_patch_badge_newer_version">v%1$s inapatikana</string>
@@ -695,18 +707,34 @@
     <string name="source_sheet_add_pattern_description">Ongeza mfumo</string>
     <string name="source_sheet_remove_pattern_description">Ondoa mfumo</string>
     <string name="sources_management_signing_key_changed_hint">Ufunguo wa utiaji saini umebadilishwa. Bofya ili kuukagua</string>
-    <string name="sources_page_summary">%1$d kati ya %2$d vimeunganishwa, %3$d viraka katika programu %4$d</string>
+    <string name="sources_page_summary">%1$d kati ya %2$d vimewashwa, %3$d viraka katika programu %4$d</string>
     <string name="sources_page_priority_hint">Buruta vyanzo ili kuweka kipaumbele. Namba ndogo hupata kipaumbele wakati vyanzo viwili vinapojumuisha kiraka kilekile</string>
     <string name="sources_page_reloading">Inapakia upya vyanzo…</string>
+    <string name="sources_page_reorder_disabled_hint">Badili kwenda kwenye upangaji wa Mwongozo na ufute vichujio ili kuburuta vyanzo katika mpangilio wa kipaumbele</string>
+    <string name="sources_sort_manual">Mwongozo</string>
+    <string name="sources_sort_enabled_first">Washa kwanza</string>
+    <string name="sources_sort_last_updated">Imesasishwa hivi karibuni</string>
+    <string name="sources_sort_name_asc">Jina (A hadi Z)</string>
+    <string name="sources_sort_name_desc">Jina (Z hadi A)</string>
+    <string name="sources_filter_all">Zote</string>
+    <string name="sources_filter_enabled">Imewashwa</string>
+    <string name="sources_filter_disabled">Imezimwa</string>
+    <string name="sources_filter_needs_attention">Inahitaji uangalizi</string>
+    <string name="sources_search_hint">Tafuta vyanzo au programu</string>
+    <string name="sources_search_no_matches">Hakuna vyanzo vinavyofanana na "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Hakuna vyanzo vilivyowashwa</string>
+    <string name="sources_filter_empty_disabled">Hakuna vyanzo vilivyozimwa</string>
+    <string name="sources_filter_empty_issues">Hakuna vyanzo vinavyohitaji uangalizi</string>
+    <string name="sources_clear_filters">Onyesha vyanzo vyote</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Import kutoka kwa Meneja</string>
     <string name="sources_import_step_export">Kwenye Morphe Manager, fungua Mipangilio → Backup → Mipangilio ya Morphe na uguse Export</string>
     <string name="sources_import_step_save">Wacha Sources iwe imechaguliwa na uhifadhi faili</string>
     <string name="sources_import_step_choose">Hamisha faili kwenye kompyuta hii na uichague hapa chini</string>
-    <string name="sources_import_local_note">Faili za .mpp za ndani hazinaimporti. Ziongeze tena kwa kutumia Ongeza chanzo</string>
+    <string name="sources_import_local_note">Faili za .mpp za ndani hazitaingizwa. Ziongeze tena kwa kutumia Ongeza chanzo</string>
     <string name="sources_import_choose_file">Chagua faili</string>
     <string name="sources_import_error_invalid">Hii si faili ya mipangilio iliyoexportiwa kutoka kwa Morphe Manager</string>
-    <string name="sources_import_error_empty">Faili hii haina vyanzo vya kuimporti. Chagua Sources unapoi-export kutoka kwa Meneja</string>
+    <string name="sources_import_error_empty">Faili hii haina vyanzo vya kuingiza. Chagua Sources unapoihamisha kutoka kwa Meneja</string>
     <string name="sources_import_added_and_skipped">%1$d vimeongezwa, %2$d vimerukwa</string>
     <string name="sources_export">Exporti kwa ajili ya Meneja</string>
     <string name="sources_export_local_note">Faili za ndani za .mpp hazijajumuishwa</string>
@@ -750,6 +778,7 @@
     <string name="source_card_priority">Kipaumbele %1$d</string>
     <string name="source_card_enable_description">Washa %1$s</string>
     <string name="versions_search_hint">Tafuta matoleo</string>
+    <string name="versions_rail_search_no_matches">Hakuna matoleo yanayolingana na "%1$s"</string>
     <string name="versions_in_use">Inatumika</string>
     <string name="versions_downloaded">Imepakuliwa</string>
     <string name="versions_following_stable">Inafuata toleo thabiti</string>
@@ -772,6 +801,7 @@
     <string name="versions_universal_scope">Programu yoyote</string>
     <string name="versions_new_app">Programu mpya</string>
     <string name="versions_search_apps_and_patches">Tafuta programu na viraka</string>
+    <string name="versions_search_no_matches">Hakuna programu au viraka vinavyolingana na "%1$s"</string>
     <string name="versions_patch_removed">Imeondolewa</string>
     <string name="versions_patch_off">Zimwa kwa kawaida</string>
     <string name="versions_patch_off_tip">Imezimwa kwa kawaida isipokuwa iwashwe mwenyewe</string>
@@ -851,7 +881,7 @@
     <string name="device_indicator_adb_not_found_title">ADB haikupatikana</string>
     <string name="device_indicator_adb_not_found_subtitle">Sakinisha Android SDK Platform Tools</string>
     <string name="device_indicator_no_devices_title">Hakuna vifaa vilivyogunduliwa</string>
-    <string name="device_indicator_no_devices_subtitle">Unganisha kifaa ukiwa umeilinda USB au Wi-Fi debugging</string>
+    <string name="device_indicator_no_devices_subtitle">Unganisha kifaa ukiwa umewasha USB au Wi-Fi debugging</string>
     <string name="device_indicator_enable_debugging_title">Washa utatuzi wa USB</string>
     <string name="device_indicator_enable_debugging_subtitle">Mipangilio → Chaguzi za Msanidi Programu → Utatuzi wa USB</string>
     <string name="device_indicator_status_connected">Imeunganishwa</string>
@@ -864,7 +894,7 @@
     <string name="error_dialog_permission_denied">Ruhusa imekataliwa. Tafadhali hakikisha kuwa una ufikiaji wa faili au folda</string>
     <string name="error_dialog_not_found">Faili au rasilimali inayohitajika haikupatikana</string>
     <string name="error_dialog_disk_full">Nafasi ya diski haitoshi. Tafadhali weka nafasi na ujaribu tena</string>
-    <string name="error_dialog_exit_code">Mchakato wa kupatch imekutana na hitilafu. Angalia logi kwa maelezo zaidi</string>
+    <string name="error_dialog_exit_code">Mchakato wa kupatch umekutana na hitilafu. Angalia logi kwa maelezo zaidi</string>
     <!-- Banners -->
     <string name="offline_banner_text">Nje ya mtandao, inatumia vipachiko vilivyohifadhiwa</string>
     <string name="update_banner_available">Sasisho lipo · v%1$s</string>
@@ -890,11 +920,11 @@
     <string name="home_update_success_subtitle">Vyanzo vyako viko vya kisasa</string>
     <string name="home_sources_failed_title">Baadhi ya vyanzo vya patch havipatikani</string>
     <string name="home_blocked_source_title">Chanzo cha patch kilichozuiwa kimegunduliwa</string>
-    <string name="home_multi_source_hint_title">Vyanzo vingi vya patch vimeidhinishwa</string>
+    <string name="home_multi_source_hint_title">Vyanzo vingi vya viraka vimewashwa</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Leseni za Chanzo Huria</string>
-    <string name="licenses_dialog_empty_failed">// imeshindwa kupakia leseni</string>
-    <string name="licenses_dialog_empty_no_matches">// hakuna inayolingana</string>
+    <string name="licenses_dialog_empty_failed">Imeshindwa kupakia leseni</string>
+    <string name="licenses_search_no_matches">Hakuna maktaba zinazolingana na "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d zilingana</string>
     <string name="licenses_search_placeholder">Tafuta maktaba, id ya SPDX, uniqueId…</string>
     <string name="licenses_row_authors_label">Waandishi</string>
@@ -903,7 +933,7 @@
     <string name="licenses_notice_button">Ilani</string>
     <string name="licenses_notice_title">Ilani ya Morphe</string>
     <string name="licenses_notice_subtitle">Tamko la utambuzi &amp; dhamana linalohitajika (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// maandishi kamili ya leseni hayajajumuishwa</string>
+    <string name="licenses_text_not_bundled">Maandishi kamili ya leseni hayajaunganishwa</string>
     <string name="licenses_text_open_canonical">Fungua maandishi rasmi ya leseni:</string>
     <string name="licenses_text_open_license_button">Fungua leseni</string>
     <!-- Settings -->
@@ -919,7 +949,7 @@
     <string name="settings_reset_to_default">Rudi kwenye mipangilio ya awali</string>
     <string name="settings_locked_while_patching">Imefungwa wakati wa kupatch</string>
     <string name="settings_section_motion">Mwendo</string>
-    <string name="settings_section_patching">Kuziba</string>
+    <string name="settings_section_patching">Kupatch</string>
     <string name="settings_section_output_file">Faili la matokeo</string>
     <string name="settings_section_after_install">Baada ya kusakinisha kwa ADB</string>
     <string name="settings_section_developer">Msanidi programu</string>
@@ -940,13 +970,13 @@
     <string name="settings_motion_desc_system_full">Inafuata mipangilio ya mfumo wako (kwa sasa ni mwendo kamili)</string>
     <string name="settings_motion_desc_system_reduced">Inafuata mipangilio ya mfumo wako (kwa sasa ni mwendo uliopunguzwa)</string>
     <string name="settings_motion_desc_full">Cheza uhuishaji zote bila kujali mipangilio ya mfumo</string>
-    <string name="settings_motion_desc_reduced">Badilisha madáhibiti ya mwendo kwa kufifia rahisi</string>
+    <string name="settings_motion_desc_reduced">Badilisha athari za mwendo kwa kufifia rahisi</string>
     <string name="settings_language_display_title">Lugha ya kuonyesha</string>
     <string name="settings_language_display_desc">Imetafsiriwa na jumuiya kupitia Crowdin</string>
     <string name="settings_reset_appearance">Rudisha mwonekano</string>
-    <string name="settings_search_no_results_for">Hakuna kinacholingana na "%1$s"</string>
+    <string name="settings_search_no_results_for">Hakuna mipangilio inayolingana na "%1$s"</string>
     <string name="settings_lock_title">Inarekebisha %1$s</string>
-    <string name="settings_lock_title_unknown">Kuziba</string>
+    <string name="settings_lock_title_unknown">Kupatch</string>
     <string name="settings_lock_description">Mipangilio inayoathiri matokeo ya patching imefungwa wakati patching ikiendelea. Mipangilio ya mwonekano inabaki kupatikana</string>
     <string name="settings_lock_view_progress">Angalia maendeleo</string>
     <string name="settings_footer_app">Programu</string>
@@ -980,7 +1010,7 @@
     <string name="settings_file_name_token_arch">Usanifu uliowekwa</string>
     <string name="settings_file_name_token_version_code">Kodi ya toleo</string>
     <string name="settings_file_name_token_date">Tarehe ya kiraka</string>
-    <string name="settings_file_name_token_time">Wakati wa rambo</string>
+    <string name="settings_file_name_token_time">Wakati wa kiraka</string>
     <string name="settings_after_install_subtitle">Inahitaji kifaa kilichounganishwa</string>
     <string name="settings_signing_subtitle">Keystore inayotumika kusaini APK zilizorekebishwa</string>
     <string name="settings_signing_keystore_title">Hifadhi ya funguo</string>
@@ -990,7 +1020,7 @@
     <string name="settings_about_up_to_date">Imesasishwa</string>
     <string name="settings_about_update_available">Sasisho lipo</string>
     <string name="settings_channel_dev">Dev</string>
-    <string name="settings_network_subtitle">Maombi ya nje nje ya vyanzo vyako vya marekebisho</string>
+    <string name="settings_network_subtitle">Maombi ya nje ya vyanzo vyako vya viraka</string>
     <string name="settings_adb_subtitle">Inahitaji ADB na kifaa kilichounganishwa</string>
     <string name="settings_adb_running">Inafanya kazi</string>
     <string name="settings_adb_get_platform_tools">Pata Platform Tools</string>
@@ -1026,9 +1056,9 @@
     <string name="settings_storage_caches_subtitle">APK zilizorekebishwa haziaathiriki</string>
     <string name="settings_storage_chart_description">Hifadhi inayotumiwa, kwa kasha</string>
     <string name="settings_storage_clear_all_button">Futa zote</string>
-    <string name="settings_storage_clear_all_desc">Hufuta kila kasha lililoorodheshwa hapo juu. Marekebisho, ikoni na picha za wasifu hutapakuliwa tena zinapohitajika</string>
+    <string name="settings_storage_clear_all_desc">Hufuta kila kache iliyoorodheshwa hapo juu. Viraka, aikoni na picha za wasifu hupakuliwa tena zinapohitajika</string>
     <string name="settings_storage_empty">Tupu</string>
-    <string name="settings_cache_desc_patches">Faili za marekebisho zilizopakuliwa. Hutapakuliwa tena zinapohitajika</string>
+    <string name="settings_cache_desc_patches">Faili za viraka zilizopakuliwa. Hupakuliwa tena zinapohitajika</string>
     <string name="settings_cache_desc_temp">Faili za muda na za nafasi ya kazi kutoka kwenye urekebishaji</string>
     <string name="settings_cache_desc_logs">Faili za log za programu na nakala za logcat za kifaa</string>
     <string name="settings_cache_desc_app_icons">Aikoni kutoka APK, vifaa na Play Store</string>
@@ -1057,7 +1087,7 @@
     <string name="settings_next_patch_links_patched_only">Programu iliyorekebishwa pekee (ya asili imezimwa)</string>
     <string name="settings_next_patch_saved">Imehifadhiwa kwenye</string>
     <string name="settings_next_patch_footnote">Sasisho hufanyika moja kwa moja unapobadilisha mipangilio upande wa kushoto</string>
-    <string name="settings_storage_preview_manage">Dhibiti kash</string>
+    <string name="settings_storage_preview_manage">Dhibiti kache</string>
     <string name="settings_storage_preview_healthy">Hakuna matatizo yaliyopatikana</string>
     <string name="settings_storage_preview_footnote">Kagua na kufuta kash bila kuathiri APK zilizorekebishwa</string>
     <string name="settings_problem_output_folder">Folda ya toleo haijapatikana au diski imetengwa. Marekebisho yatashindwa wakati wa kuhifadhi APK</string>
@@ -1083,7 +1113,7 @@
     <string name="settings_section_language">Lugha</string>
     <string name="settings_language_dialog_title">Lugha ya programu</string>
     <string name="settings_language_translate_title">Saidia kutafsiri Morphe</string>
-    <string name="settings_language_search_no_results">Hakuna matokeo yaliyopatikana</string>
+    <string name="settings_language_search_no_matches">Hakuna lugha zinazolingana na "%1$s"</string>
     <string name="settings_appearance_translation_language">Tafsiri maudhui kwenda</string>
     <string name="settings_appearance_translation_language_automatic_description">Lugha ya programu, au lugha ya mfumo wakati programu ikiwa katika Kiingereza</string>
     <string name="settings_section_theme">Mandhari</string>
@@ -1125,6 +1155,7 @@
     <string name="settings_background_particles">Chembechembe</string>
     <string name="settings_background_lava">Taa ya Lava</string>
     <string name="settings_background_matrix">Matrix</string>
+    <string name="settings_background_halloween">Halloween</string>
     <string name="settings_background_fireworks">Fataki</string>
     <string name="settings_background_random">Nasibu</string>
     <string name="settings_background_random_active">Inacheza sasa %1$s</string>
@@ -1137,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">Hubadilika kila siku tatu za kalenda ya ndani</string>
     <string name="settings_toggle_parallax_label">Athari ya Parallax</string>
     <string name="settings_toggle_parallax_desc">Mandhari hubadilika kulingana na kipanya</string>
+    <string name="settings_appearance_seasonal_themes">Mada za msimu</string>
+    <string name="settings_appearance_seasonal_themes_description">Mandhari ya sherehe na salamu wakati wa likizo</string>
+    <string name="settings_appearance_seasonal_background_notice">Mandhari ya %1$s itabaki hadi %2$s wakati mada za msimu zikiwa zimewashwa</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Hali ya mtaalamu</string>
     <string name="settings_toggle_expert_mode_desc">Udhibiti kamili wa uteuzi na usanidi wa patch</string>
@@ -1168,13 +1202,13 @@
     <string name="settings_original_apks_mode_label">Hifadhi APK asilia</string>
     <string name="settings_original_apks_mode_copy">Nakala</string>
     <string name="settings_original_apks_mode_move">Hamisha</string>
-    <string name="settings_original_apks_mode_desc_copy">Hutengeneza nakala ya APK asilia ya kila programu baada ya kupatshi, ili iweze kupatshwa tena baadaye. Toleo la hivi karibuni la kila programu pekee ndilo huhifadhiwa</string>
-    <string name="settings_original_apks_mode_desc_move">Huhamisha APK asilia ya kila programu baada ya kupatshi, na kuiondoa pale ulipoichagua. Toleo la hivi karibuni la kila programu pekee ndilo huhifadhiwa</string>
-    <string name="settings_original_apks_mode_desc_off">APK asilia hazihifadhiwi. Kupatsha tena kunahitaji APK uliyochagua iwe bado ipo</string>
+    <string name="settings_original_apks_mode_desc_copy">Hutengeneza nakala ya APK asilia ya kila programu baada ya kupatch, ili iweze kupatchwa tena baadaye. Toleo la hivi karibuni la kila programu pekee ndilo huhifadhiwa</string>
+    <string name="settings_original_apks_mode_desc_move">Huhamisha APK asilia ya kila programu baada ya kupatch, na kuiondoa pale ulipoichagua. Toleo la hivi karibuni la kila programu pekee ndilo huhifadhiwa</string>
+    <string name="settings_original_apks_mode_desc_off">APK asilia hazihifadhiwi. Kupatch tena kunahitaji APK uliyochagua iwe bado ipo</string>
     <string name="settings_original_apks_kept_title">APK asilia zilizohifadhiwa</string>
     <string name="settings_original_apks_open_button">Fungua folda</string>
     <string name="settings_original_apks_confirm_title">Futa APK za asili zilizohifadhiwa?</string>
-    <string name="settings_original_apks_confirm_message">Hii itafuta kila APK ya asili ambayo Morphe imehifadhi. Kupatchi programu tena kutahitaji APK yake tena</string>
+    <string name="settings_original_apks_confirm_message">Hii itafuta kila APK asilia ambayo Morphe imehifadhi. Kupatch programu tena kutahitaji APK yake tena</string>
     <string name="settings_section_adb_install">ADB &amp; usakinishaji</string>
     <string name="settings_toggle_auto_start_adb_label">Anzisha ADB kiotomatiki</string>
     <string name="settings_toggle_auto_start_adb_desc">Anza seva ya ADB wakati wa kufungua ili vifaa vilivyounganishwa vitambuliwe. Ikiwa imezimwa, Morphe haitaianza kamwe na usakinishaji hautapatikana</string>
@@ -1266,7 +1300,7 @@
     <string name="settings_runtime_logs_title">Logi za wakati wa uendeshaji wa programu iliyorekebishwa</string>
     <string name="settings_runtime_logs_desc">Nasa logi kutoka kwenye simu yako baada ya programu iliyorekebishwa kufeli au kufanya kazi isivyo kawaida. Futa kabla ya kurudia hitilafu, kisha hifadhi matokeo yaliyochujwa ili yaambatanishwe kwenye ripoti ya hitilafu</string>
     <string name="settings_runtime_logs_device_info">Kifaa: %1$s</string>
-    <string name="settings_runtime_logs_no_device">Hakuna kifaa kilichounganishwa. Unganisha simu yako ukiwa umeidhinisha USB au Wi-Fi debugging</string>
+    <string name="settings_runtime_logs_no_device">Hakuna kifaa kilichounganishwa. Unganisha simu yako ukiwa umewasha USB au Wi-Fi debugging</string>
     <string name="settings_runtime_logs_clearing">Inafuta…</string>
     <string name="settings_runtime_logs_clear_button">Futa logi za kifaa</string>
     <string name="settings_runtime_logs_failed_to_clear">Imeshindwa kufuta logi</string>
@@ -1378,7 +1412,7 @@
     <string name="handoff_tag_one_thing">Hatua ya 2 · Mgongano wa saini</string>
     <string name="handoff_meta_took">Ilichukua %1$s</string>
     <!-- Wrap the neon-highlighted status phrase in **...** -->
-    <string name="handoff_headline_patched">%1$s **imepatwa.**</string>
+    <string name="handoff_headline_patched">%1$s **imepatchwa.**</string>
     <string name="handoff_headline_installing">%1$s **inasakinishwa.**</string>
     <string name="handoff_headline_installed">%1$s **imesakinishwa.**</string>
     <string name="handoff_headline_mounted">%1$s **imeunganishwa.**</string>
@@ -1397,10 +1431,10 @@
     <string name="handoff_lede_no_device">Unganisha kifaa kupitia USB au Wi-Fi ili kufunga</string>
     <string name="handoff_lede_no_device_auto">Unganisha kifaa ili kufunga kiotomatiki kitakapogundulika</string>
     <string name="handoff_lede_adb_off">Nakili APK kwenye kifaa chako mwenyewe, au wezesha ADB ili kufunga moja kwa moja</string>
-    <string name="handoff_lede_adb_missing">Nakili APK kwenye kifaa chako mwenyewe, au install Android SDK Platform Tools ili install moja kwa moja</string>
+    <string name="handoff_lede_adb_missing">Nakili APK kwenye kifaa chako mwenyewe, au sakinisha Android SDK Platform Tools ili usakinishe moja kwa moja</string>
     <string name="handoff_lede_other_key">%1$s tayari ina %2$s iliyotiwa saini kwa ufunguo tofauti</string>
     <string name="handoff_lede_other_key_auto">%1$s tayari ina %2$s iliyotiwa saini kwa ufunguo tofauti. Usakinishaji wa kiotomatiki umesitishwa kwa uthibitisho</string>
-    <string name="handoff_lede_apk_gone">APK iliyorekebishwa haipo tena kwenye kompyuta hii. Rekebisha programu tena ili install</string>
+    <string name="handoff_lede_apk_gone">APK iliyopatchwa haipo tena kwenye kompyuta hii. Patch programu tena ili usakinishe</string>
     <string name="handoff_on_this_computer">Kwenye kompyuta hii</string>
     <string name="handoff_fact_package">Kifurushi</string>
     <string name="handoff_fact_patches">Patch</string>
@@ -1428,7 +1462,7 @@
     <string name="handoff_check_mount_mismatch">%1$s ya asili ni %2$s, lakini APK hii ni %3$s. Root mount inahitaji matoleo yanayofanana</string>
     <string name="handoff_device_ready">Tayari</string>
     <string name="handoff_device_unauthorized">Haijaruhusiwa</string>
-    <string name="handoff_device_offline">Haikojiwa mtandaoni</string>
+    <string name="handoff_device_offline">Haiko mtandaoni</string>
     <string name="handoff_device_unauthorized_hint">Fungua kifaa na ukubali ombi la USB debugging</string>
     <string name="handoff_install_on">Sakinisha kwenye %1$s</string>
     <string name="handoff_update_on">Sasisha kwenye %1$s</string>
@@ -1459,7 +1493,7 @@
     <string name="handoff_done">tayari</string>
     <string name="handoff_installed_on">Imesakinishwa kwenye %1$s</string>
     <string name="handoff_mounted_on">Imeunganishwa kwenye %1$s</string>
-    <string name="handoff_installed_caption_links">Viungo vya wavuti vya %1$s vinavyohimiliwa sasa vinafunguliwa kwenye programu iliyorekebishwa</string>
+    <string name="handoff_installed_caption_links">Viungo vya wavuti vya %1$s vinavyoungwa mkono sasa vinafunguliwa kwenye programu iliyopatchwa</string>
     <string name="handoff_installed_caption">Tayari kufunguliwa kwenye kifaa chako</string>
     <string name="handoff_mounted_caption">Ondoa wakati wowote ili kurudisha programu ya awali</string>
     <string name="handoff_open_on_phone">Fungua kwenye kifaa</string>
@@ -1508,13 +1542,13 @@
     <string name="handoff_links_routed">Viungo vinafunguliwa katika programu iliyorekebishwa</string>
     <string name="handoff_links_routed_stock_hint">Viungo vya programu ya asili vimezimwa</string>
     <string name="handoff_links_still_browser">Viungo vya wavuti bado vinafunguliwa kwenye kivinjari</string>
-    <string name="handoff_links_restored_hint">Ushughulikiaji wa viungo ya chaguo-msingi imerejeshwa</string>
+    <string name="handoff_links_restored_hint">Ushughulikiaji wa viungo vya chaguo-msingi umerejeshwa</string>
     <string name="handoff_links_failed">Imeshindwa kuelekeza viunganishi</string>
     <string name="handoff_links_routing">Inaelekeza viunganishi…</string>
     <string name="handoff_undo">Rudisha</string>
     <string name="handoff_route_now">Elekeza sasa</string>
     <string name="handoff_old_replaced">%1$s ya awali imebadilishwa</string>
-    <string name="handoff_old_replaced_hint">Programu iliyokuwepo yenye saini tofauti ilafutwa pamoja na data zake</string>
+    <string name="handoff_old_replaced_hint">Programu iliyokuwepo yenye saini tofauti ilifutwa pamoja na data zake</string>
     <string name="handoff_apk_stays">APK imehifadhiwa hadi itakaposakinishwa</string>
     <string name="handoff_apk_stays_hint">Futa APK baada ya kusakinisha hufanya kazi tu baada ya usakinishaji wa ADB</string>
     <string name="handoff_apk_deleted">APK imefutwa kwenye kompyuta hii</string>
@@ -1576,7 +1610,7 @@
     <string name="download_helper_review">Kagua %1$s</string>
     <string name="download_helper_trust_title">Uaminike msaidizi huyu?</string>
     <string name="download_helper_trust_subtitle">Kisaidizi kipya cha kupakua APK kimepatikana kwenye kompyuta hii</string>
-    <string name="download_helper_version">t%1$s</string>
+    <string name="download_helper_version">v%1$s</string>
     <!-- Version and self-reported author of a download helper -->
     <string name="download_helper_version_by">v%1$s · na %2$s</string>
     <!-- Field label before the file path of the download helper -->
@@ -1599,7 +1633,7 @@
     <string name="download_helper_wrong_file_title">APK hailingani na %1$s %2$s</string>
     <!-- Field label above target ABI and device form factor, e.g. arm64-v8a · Phone -->
     <string name="download_helper_for_label">Lengo</string>
-    <string name="download_helper_step_started">Imekuanza %1$s</string>
+    <string name="download_helper_step_started">Imeanza %1$s</string>
     <string name="download_helper_step_downloading">Inapakua kwa kutumia %1$s</string>
     <string name="download_helper_step_downloaded">Imepakuliwa</string>
     <string name="download_helper_step_checking">Inathibitisha APK</string>

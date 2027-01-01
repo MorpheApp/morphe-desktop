@@ -22,8 +22,8 @@
     </plurals>
     <plurals name="count_sources">
         <item quantity="one">%1$d izvor</item>
-        <item quantity="few">%1$d zakrpe</item>
-        <item quantity="other">%1$d zakrpe</item>
+        <item quantity="few">%1$d izvora</item>
+        <item quantity="other">%1$d izvora</item>
     </plurals>
     <plurals name="sources_import_added">
         <item quantity="one">%1$d izvor dodat</item>
@@ -96,7 +96,7 @@
         <item quantity="other">Pre %1$d sati</item>
     </plurals>
     <plurals name="changelog_days_ago">
-        <item quantity="one">pre %1$d dana</item>
+        <item quantity="one">pre %1$d dan</item>
         <item quantity="few">pre %1$d dana</item>
         <item quantity="other">Pre %1$d dana</item>
     </plurals>
@@ -111,9 +111,9 @@
         <item quantity="other">%1$d ispravki</item>
     </plurals>
     <plurals name="changelog_performance_count">
-        <item quantity="one">Od:"Jedne"%1$d</item>
-        <item quantity="few">Od: %1$dX</item>
-        <item quantity="other">Od: %1$d"druge"</item>
+        <item quantity="one">%1$d optimizacija</item>
+        <item quantity="few">%1$d optimizacije</item>
+        <item quantity="other">%1$d optimizacija</item>
     </plurals>
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d datoteka)</item>
@@ -133,7 +133,7 @@
     <plurals name="versions_patch_count">
         <item quantity="one">%1$d zakrpa</item>
         <item quantity="few">%1$d zakrpe</item>
-        <item quantity="other">%1$d zakrpi</item>
+        <item quantity="other">%1$d zakrpa</item>
     </plurals>
     <plurals name="versions_app_count">
         <item quantity="one">%1$d aplikacija</item>

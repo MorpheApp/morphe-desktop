@@ -13,7 +13,7 @@
     <string name="expand">展开</string>
     <string name="cancel">取消</string>
     <string name="close">关闭</string>
-    <string name="trust">受信任</string>
+    <string name="trust">信任</string>
     <string name="delete">删除</string>
     <string name="hide">隐藏</string>
     <string name="hidden">已隐藏</string>
@@ -282,6 +282,17 @@
     <string name="home_greeting_super_late_3">到这个点，干脆起来修补应用吧</string>
     <string name="home_greeting_super_late_4">你和服务器，都还醒着</string>
     <string name="home_greeting_super_late_5">夜行且高效</string>
+    <string name="home_greeting_halloween_1">不给补丁就捣蛋？</string>
+    <string name="home_greeting_halloween_2">这些 APK 中没有鬼魂，我们检查过了</string>
+    <string name="home_greeting_halloween_3">万圣节季，新补丁</string>
+    <string name="home_greeting_halloween_4">有邪恶之物正打补丁而来</string>
+    <string name="home_greeting_winter_1">节日快乐，新补丁</string>
+    <string name="home_greeting_winter_2">下雪吧，打补丁吧</string>
+    <string name="home_greeting_winter_3">新年，新补丁</string>
+    <string name="home_greeting_winter_4">冒着风雪打补丁</string>
+    <string name="home_greeting_new_year_1">新年快乐！</string>
+    <string name="home_greeting_new_year_2">倒计时迎接全新补丁</string>
+    <string name="home_greeting_new_year_3">新的一年，一如既往的无广告应用</string>
     <string name="home_greeting_new_year_4">辞旧版，迎新版</string>
     <string name="home_action_reinstall_to_device">重新安装 (ADB)</string>
     <string name="home_drag_overlay_title">将 APK(s) 拖放到任意位置进行补丁处理</string>
@@ -368,11 +379,12 @@
     <string name="patch_selection_cmd_preview">命令预览</string>
     <string name="patch_selection_root_mode_description">Root 挂载模式</string>
     <string name="patch_selection_lock_unavailable">无法在 root 挂载模式下使用</string>
+    <string name="patch_selection_lock_required">必填</string>
     <string name="patch_selection_continue_on_error_tooltip">即使某个补丁失败也继续修补</string>
     <string name="patch_selection_continue_on_error_description">出错时继续</string>
     <string name="patch_selection_no_patches_found">未找到补丁</string>
     <string name="patch_selection_no_source_patches_for_app">您启用的来源中没有一个包含此应用的补丁</string>
-    <string name="patch_selection_no_search_matches">没有补丁匹配您的搜索</string>
+    <string name="patch_selection_search_no_matches">没有补丁匹配“%1$s”</string>
     <string name="patch_selection_action_patch">修补（%1$d）</string>
     <string name="patch_selection_filter_selected">已选择</string>
     <string name="patch_selection_configure_options_description">配置选项</string>
@@ -403,7 +415,7 @@
     <string name="patch_selection_arch_keep">保留</string>
     <string name="patch_selection_arch_strip">剥离</string>
     <string name="patch_selection_arch_not_in_apk">不在 APK 中</string>
-    <string name="patch_selection_no_matches_in_bundle">此补丁包中没有匹配项</string>
+    <string name="patch_selection_bundle_search_no_matches">此包中没有补丁匹配“%1$s”</string>
     <string name="patch_selection_error_patches_file_missing">补丁文件缺失且无法下载：%1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">列出补丁失败：%1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">预览等效的 CLI 命令</string>
@@ -698,6 +710,22 @@
     <string name="sources_page_summary">已启用 %1$d/%2$d，%4$d 个应用共 %3$d 个补丁</string>
     <string name="sources_page_priority_hint">拖动源以设置优先级。当两个源包含同一补丁时，数字越小优先级越高</string>
     <string name="sources_page_reloading">正在重新加载源……</string>
+    <string name="sources_page_reorder_disabled_hint">切换到手动排序并清除过滤器，即可通过拖拽将源按优先级排序</string>
+    <string name="sources_sort_manual">手动</string>
+    <string name="sources_sort_enabled_first">已启用优先</string>
+    <string name="sources_sort_last_updated">最后更新</string>
+    <string name="sources_sort_name_asc">名称 (A 到 Z)</string>
+    <string name="sources_sort_name_desc">名称 (Z 到 A)</string>
+    <string name="sources_filter_all">全部</string>
+    <string name="sources_filter_enabled">已启用</string>
+    <string name="sources_filter_disabled">已禁用</string>
+    <string name="sources_filter_needs_attention">需要注意</string>
+    <string name="sources_search_hint">搜索来源或应用</string>
+    <string name="sources_search_no_matches">没有来源匹配“%1$s”</string>
+    <string name="sources_filter_empty_enabled">没有已启用的来源</string>
+    <string name="sources_filter_empty_disabled">没有已禁用的来源</string>
+    <string name="sources_filter_empty_issues">没有需要注意的来源</string>
+    <string name="sources_clear_filters">显示所有来源</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">从 Manager 导入</string>
     <string name="sources_import_step_export">在 Morphe Manager 中，打开 设置 → 备份 → Morphe 设置并点击 导出</string>
@@ -750,6 +778,7 @@
     <string name="source_card_priority">优先级 %1$d</string>
     <string name="source_card_enable_description">启用 %1$s</string>
     <string name="versions_search_hint">搜索版本</string>
+    <string name="versions_rail_search_no_matches">没有版本匹配“%1$s”</string>
     <string name="versions_in_use">正在使用</string>
     <string name="versions_downloaded">已下载</string>
     <string name="versions_following_stable">追踪稳定版</string>
@@ -772,6 +801,7 @@
     <string name="versions_universal_scope">任意应用</string>
     <string name="versions_new_app">新应用</string>
     <string name="versions_search_apps_and_patches">搜索应用和补丁</string>
+    <string name="versions_search_no_matches">没有应用或补丁匹配“%1$s”</string>
     <string name="versions_patch_removed">已移除</string>
     <string name="versions_patch_off">默认关闭</string>
     <string name="versions_patch_off_tip">默认禁用，除非手动启用</string>
@@ -877,7 +907,7 @@
     <string name="update_banner_verifying_subtitle">正在检查下载的安装包……</string>
     <string name="update_banner_ready">更新就绪 · v%1$s</string>
     <string name="update_banner_ready_subtitle">重启 Morphe Desktop 以完成更新</string>
-    <string name="update_banner_ready_patching_subtitle">在重启前完成补丁修复</string>
+    <string name="update_banner_ready_patching_subtitle">在重启前完成修补</string>
     <string name="update_banner_applying">正在安装更新 · v%1$s</string>
     <string name="update_banner_applying_subtitle">正在重启 Morphe Desktop……</string>
     <string name="update_banner_failed">更新失败</string>
@@ -893,8 +923,8 @@
     <string name="home_multi_source_hint_title">已启用多个补丁源</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">开源许可证</string>
-    <string name="licenses_dialog_empty_failed">// 加载许可证失败</string>
-    <string name="licenses_dialog_empty_no_matches">// 无匹配项</string>
+    <string name="licenses_dialog_empty_failed">加载许可证失败</string>
+    <string name="licenses_search_no_matches">没有库匹配“%1$s”</string>
     <string name="licenses_dialog_footer_matched">已匹配 %1$d / %2$d</string>
     <string name="licenses_search_placeholder">搜索库、SPDX ID、uniqueId……</string>
     <string name="licenses_row_authors_label">作者</string>
@@ -903,7 +933,7 @@
     <string name="licenses_notice_button">声明</string>
     <string name="licenses_notice_title">Morphe 通知</string>
     <string name="licenses_notice_subtitle">必需的署名 &amp; 保修声明（GPLv3 第 7 条）</string>
-    <string name="licenses_text_not_bundled">// 未附带完整许可证文本</string>
+    <string name="licenses_text_not_bundled">未捆绑完整的许可证文本</string>
     <string name="licenses_text_open_canonical">打开规范许可证文本：</string>
     <string name="licenses_text_open_license_button">打开许可证</string>
     <!-- Settings -->
@@ -944,7 +974,7 @@
     <string name="settings_language_display_title">显示语言</string>
     <string name="settings_language_display_desc">由 Crowdin 社区翻译</string>
     <string name="settings_reset_appearance">重置外观</string>
-    <string name="settings_search_no_results_for">没有与 "%1$s" 匹配的内容</string>
+    <string name="settings_search_no_results_for">没有设置匹配“%1$s”</string>
     <string name="settings_lock_title">正在修补 %1$s</string>
     <string name="settings_lock_title_unknown">修补</string>
     <string name="settings_lock_description">在修补过程中，影响修补输出的设置将被锁定。外观设置仍然可用</string>
@@ -1007,7 +1037,7 @@
     <string name="settings_foreign_key_replace">替换</string>
     <string name="settings_foreign_key_desc_ask">在替换使用不同密钥签名的应用前询问。卸载将清除所有应用数据</string>
     <string name="settings_foreign_key_desc_replace">卸载现有应用并安装补丁后的 APK。这将永久清除所有应用数据</string>
-    <string name="settings_foreign_key_signing_link">或使用相同的密钥库签名：签名 $\rightarrow$</string>
+    <string name="settings_foreign_key_signing_link">或使用相同的密钥库签名：签名 →</string>
     <string name="settings_notifications_subtitle">仅在 Morphe 处于后台时显示</string>
     <string name="settings_notifications_title">系统通知</string>
     <string name="settings_notifications_desc">在后台补丁或安装完成时显示通知</string>
@@ -1083,7 +1113,7 @@
     <string name="settings_section_language">语言</string>
     <string name="settings_language_dialog_title">应用语言</string>
     <string name="settings_language_translate_title">帮助翻译 Morphe</string>
-    <string name="settings_language_search_no_results">未找到结果</string>
+    <string name="settings_language_search_no_matches">没有语言匹配“%1$s”</string>
     <string name="settings_appearance_translation_language">将内容翻译为</string>
     <string name="settings_appearance_translation_language_automatic_description">应用语言，或者当应用为英文时使用系统语言</string>
     <string name="settings_section_theme">主题</string>
@@ -1114,7 +1144,7 @@
     <string name="settings_appearance_greeting_phrases_subtitle">显示问候消息</string>
     <string name="settings_section_effects">效果</string>
     <string name="settings_appearance_background_animation">背景动画</string>
-    <string name="settings_appearance_background_animation_description">在应用界面背後播放</string>
+    <string name="settings_appearance_background_animation_description">在应用界面背后播放</string>
     <string name="settings_background_circles">圆形</string>
     <string name="settings_background_rings">圆环</string>
     <string name="settings_background_mesh">网状</string>
@@ -1125,6 +1155,8 @@
     <string name="settings_background_particles">粒子</string>
     <string name="settings_background_lava">熔岩灯</string>
     <string name="settings_background_matrix">矩阵</string>
+    <string name="settings_background_halloween">万圣节</string>
+    <string name="settings_background_fireworks">烟花</string>
     <string name="settings_background_random">随机</string>
     <string name="settings_background_random_active">当前播放 %1$s</string>
     <string name="settings_background_random_interval_title">更改背景</string>
@@ -1136,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">每三个当地日历日更改一次</string>
     <string name="settings_toggle_parallax_label">视差效果</string>
     <string name="settings_toggle_parallax_desc">背景随鼠标移动</string>
+    <string name="settings_appearance_seasonal_themes">节日主题</string>
+    <string name="settings_appearance_seasonal_themes_description">在节假日期间显示应景背景和问候</string>
+    <string name="settings_appearance_seasonal_background_notice">在节日主题开启期间，%1$s 背景将一直显示到 %2$s</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">专家模式</string>
     <string name="settings_toggle_expert_mode_desc">完全控制补丁选择和配置</string>
@@ -1479,7 +1514,7 @@
     <string name="handoff_patch_again">再次修补</string>
     <string name="handoff_copy_error">复制错误</string>
     <string name="handoff_signing_settings">签名设置</string>
-    <string name="handoff_other_key_title">%1$s 上的 %2$s 使用了不同的密钥</string>
+    <string name="handoff_other_key_title">%2$s 上的 %1$s 使用了不同的密钥</string>
     <string name="handoff_other_key_desc">Android 无法更新使用不同密钥签名的应用。请替换现有应用，或使用相同的密钥库进行签名。如果是由 Morphe Manager 修补的，请在“设置 → 备份 → 签名密钥”中导出密钥，在此签名设置中选择该密钥，然后重新修补</string>
     <string name="handoff_replace_and_install">替换并安装</string>
     <string name="handoff_wipe_title">请先从 %2$s 卸载 %1$s</string>

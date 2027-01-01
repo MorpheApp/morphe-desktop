@@ -130,7 +130,7 @@
     <string name="adb_error_generic">Diegimas nepavyko: %1$s</string>
     <string name="adb_error_not_found">Nepavyko rasti ADB. Įdiekite Android SDK Platform Tools</string>
     <string name="adb_error_unauthorized">Įrenginys prijungtas, bet neautorizuotas. Patvirtinkite USB derinimo užklausą savo įrenginyje</string>
-    <string name="adb_error_no_devices">Įrenginių neprijungta. Prašome prijungti savo „Android“ įrenginį, įjungus USB arba Wi-Fi atkūrimo režimą</string>
+    <string name="adb_error_no_devices">Įrenginių neprijungta. Prašome prijungti savo „Android“ įrenginį, įjungus USB arba Wi-Fi derinimą</string>
     <string name="adb_error_device_not_found">Įrenginys %1$s nerastas</string>
     <string name="adb_error_multiple_devices">Prijungti keli įrenginiai. Pasirinkite vieną</string>
     <string name="adb_error_apk_not_found">APK failas nerastas: %1$s</string>
@@ -198,7 +198,7 @@
     <string name="home_dialog_uninstall_message">Tai pašalina %1$s iš prijungto įrenginio. Pataisytas APK failas diske ir jūsų istorija išlieka, nebent toliau pasirinksite kitaip</string>
     <string name="home_dialog_uninstall_also_forget">Taip pat pašalinti iš „Jūsų programėlių“</string>
     <string name="home_dialog_hide_title">Paslėpti %1$s?</string>
-    <string name="home_dialog_hide_message">%1$s bus paslėpta programėlių sąraše. Galite ją bet kada grąžinti iš skiltyje „Paslėptos“ arba rasti ieškodami</string>
+    <string name="home_dialog_hide_message">%1$s bus paslėpta programėlių sąraše. Galite ją bet kada grąžinti iš skilties „Paslėptos“ arba rasti ieškodami</string>
     <string name="home_dialog_unhide_all_title">Rodyti visas programėles?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Tvarkyti šaltinius</string>
@@ -236,7 +236,7 @@
     <string name="home_filter_hidden">Paslėptos</string>
     <string name="home_all_apps_hidden_title">Visos programos paslėptos</string>
     <string name="home_all_apps_hidden_subtitle">Paslėpėte visas kataloge esančias programėles</string>
-    <string name="home_no_hidden_apps">Nėra slaptų programų</string>
+    <string name="home_no_hidden_apps">Nėra paslėptų programėlių</string>
     <string name="home_group_by_source">Pagal šaltinį</string>
     <string name="home_group_other">Kita</string>
     <string name="home_card_recommended_version">Rekomenduojama · %1$s</string>
@@ -252,7 +252,7 @@
     <string name="home_inspector_experimental_hint">Gali būti nepatikrintų pakeitimų</string>
     <string name="home_inspector_all_stable_versions">Visos palaikomos stabilios versijos</string>
     <string name="home_inspector_all_experimental_versions">Visos palaikomos eksperimentinės versijos</string>
-    <string name="home_inspector_mini_drop_hint">Atsisiuntėte APK?snuminkite jį čia arba spustelėkite, kad peržiūrėtumėte</string>
+    <string name="home_inspector_mini_drop_hint">Atsisiuntėte APK? Įmeskite jį čia arba spustelėkite, kad naršytumėte</string>
     <string name="home_inspector_updates_title">Yra atnaujinimai (%1$d)</string>
     <string name="home_inspector_idle_hint">Pasirinkite bet kurią programėlę, kad peržiūrėtumėte versijas, šaltinius &amp; atsisiuntimo nuorodas</string>
     <!-- Home Screen - Time-of-day greetings -->
@@ -264,7 +264,7 @@
     <string name="home_greeting_6">Priverskime programėles elgtis</string>
     <string name="home_greeting_7">Šiandienos prognozė: 100 % tikimybė pataisų</string>
     <string name="home_greeting_8">Ar esate pasiruošę nepribloškiančio paversti nuostabiu?</string>
-    <string name="home_greeting_9">Saugome programas nuo pačių saves nuo šiandien</string>
+    <string name="home_greeting_9">Saugome programėles nuo jų pačių nuo šiandienos</string>
     <string name="home_greeting_10">Veikia nuo kofeino ir gerų pataisų</string>
     <string name="home_greeting_morning_1">Kylame ir taisome</string>
     <string name="home_greeting_morning_2">Labas rytas! Programėlės pačios nepasitaisys</string>
@@ -276,18 +276,27 @@
     <string name="home_greeting_evening_3">Baigiatė darbus? Pirma pataisykite kažką</string>
     <string name="home_greeting_late_night_1">Vis dar atsibudę? Taip pat ir programėlės, kurias reikia pataisyti</string>
     <string name="home_greeting_late_night_2">Vėlyvos nakties taisymo sesija? Pagarba</string>
-    <string name="home_greeting_late_night_3">Naktinės pėlėdos režimas: aktyvuotas</string>
+    <string name="home_greeting_late_night_3">Naktinės pelėdos režimas: aktyvuotas</string>
     <string name="home_greeting_super_late_1">Auksinės taisymo valandos… galimai</string>
     <string name="home_greeting_super_late_2">Neužmiegate? Pataisykite kažką</string>
     <string name="home_greeting_super_late_3">Šiuo metu tiesiog likite pabudę ir taisykite</string>
     <string name="home_greeting_super_late_4">Jūs ir serveriai, abu atsibudę</string>
     <string name="home_greeting_super_late_5">Naktinis ir produktyvus</string>
+    <string name="home_greeting_halloween_1">Saldainis ar pataisa?</string>
+    <string name="home_greeting_halloween_2">Šiuose APK failuose vaiduoklių nėra, patikrinome</string>
     <string name="home_greeting_halloween_3">Baisusis sezonas, šviežios pataisos</string>
+    <string name="home_greeting_halloween_4">Kažkas pikta šiuo keliu pataiso</string>
+    <string name="home_greeting_winter_1">Linksmų švenčių, šviežios pataisos</string>
     <string name="home_greeting_winter_2">Tegul sninga, tegul pataiso</string>
     <string name="home_greeting_winter_3">Nauji metai, naujos pataisos</string>
-    <string name="home_action_reinstall_to_device">Peridengti (ADB)</string>
-    <string name="home_drag_overlay_title">Išlyginkite APK failą (-us) bet kur, kad pataisytumėte</string>
-    <string name="home_drag_overlay_subtitle">Išlyginkite 1 failą, kad paruoštumėte &amp; peržiūrėtumėte · Išlyginkite 2+ failus, kad atidarytumėte „Batch Patcher“</string>
+    <string name="home_greeting_winter_4">Pataisydami per sniegą</string>
+    <string name="home_greeting_new_year_1">Laimingų Naujųjų metų!</string>
+    <string name="home_greeting_new_year_2">Skaičiuojame sekundes iki šviežių pataisų</string>
+    <string name="home_greeting_new_year_3">Nauji metai, tos pačios programėlės be reklamos</string>
+    <string name="home_greeting_new_year_4">Senos versijos – lauk, naujos – į vidų</string>
+    <string name="home_action_reinstall_to_device">Įdiegti iš naujo (ADB)</string>
+    <string name="home_drag_overlay_title">Numeskite APK failą (-us) bet kur, kad pataisytumėte</string>
+    <string name="home_drag_overlay_subtitle">Numeskite 1 failą, kad paruoštumėte &amp; peržiūrėtumėte · Numeskite 2+ failus, kad atidarytumėte „Batch Patcher“</string>
     <string name="home_filter_pin_tooltip">Atidaryti „Pagrindinį“ šioje skirtyje</string>
     <string name="home_filter_pinned_tooltip">„Pagrindinis“ atidaromas šioje skirtyje</string>
     <string name="home_filter_pin_description">Atidaryti „Pagrindinį“ %1$s</string>
@@ -344,6 +353,8 @@
     <string name="home_detail_choose_source">Pasirinkite pataisos šaltinį</string>
     <string name="home_advice_unsupported_by_patches">v%1$s nebepalaikoma naujausiomis pataisomis</string>
     <string name="home_date_yesterday">vakar</string>
+    <string name="home_date_seconds_ago">prieš %1$d s</string>
+    <string name="home_date_minutes_ago">prieš %1$d min</string>
     <string name="home_date_hours_ago">prieš %1$d valandą</string>
     <string name="home_date_days_ago">prieš %1$d d</string>
     <string name="home_your_apps_empty_title">Pataisytų programėlių dar nėra</string>
@@ -368,11 +379,12 @@
     <string name="patch_selection_cmd_preview">Komandos peržiūra</string>
     <string name="patch_selection_root_mode_description">Root montavimo režimas</string>
     <string name="patch_selection_lock_unavailable">Neprieinamas root montavimui</string>
+    <string name="patch_selection_lock_required">Būtina</string>
     <string name="patch_selection_continue_on_error_tooltip">Tęsti pataisymą, net jei pataisa nepavyks</string>
     <string name="patch_selection_continue_on_error_description">Tęsti įvykus klaidai</string>
     <string name="patch_selection_no_patches_found">Pataisų nerasta</string>
     <string name="patch_selection_no_source_patches_for_app">Nė vienas iš jūsų įgalintų šaltinių neturi šios programėlės pataisų</string>
-    <string name="patch_selection_no_search_matches">Nėra pataisų, atitinkančių jūsų paiešką</string>
+    <string name="patch_selection_search_no_matches">Nėra pataikymų, atitinkančių "%1$s"</string>
     <string name="patch_selection_action_patch">Pataisyti (%1$d)</string>
     <string name="patch_selection_filter_selected">Pasirinktos</string>
     <string name="patch_selection_configure_options_description">Konfigūruoti parinktis</string>
@@ -403,7 +415,7 @@
     <string name="patch_selection_arch_keep">palikti</string>
     <string name="patch_selection_arch_strip">šalinti</string>
     <string name="patch_selection_arch_not_in_apk">nėra apk</string>
-    <string name="patch_selection_no_matches_in_bundle">Nėra atitikimų šiame rinkinyje</string>
+    <string name="patch_selection_bundle_search_no_matches">Šiame pakete nėra pataikymų, atitinkančių "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Pataisų failas nerastas ir jo nepavyko atsisiųsti: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Nepavyko gauti pataisų sąrašo: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Peržiūrėti atitinkamą CLI komandą</string>
@@ -437,6 +449,7 @@
     <string name="patch_selection_group_selected_count">Pasirinkta: %1$d</string>
     <!-- Patching Screen -->
     <string name="patching_start_over_button">Pradėti iš naujo</string>
+    <string name="patching_patches_count">%1$d / %2$d pataisų</string>
     <string name="patching_slow_warning">Tai užtrunka ilgiau nei įprastai. Palaukite…</string>
     <string name="patching_status_ready">Pasirengta pataisymui</string>
     <string name="patching_status_preparing">Ruošiamasi pataisymui</string>
@@ -527,14 +540,14 @@
     <string name="result_adb_not_found_hint">ADB nerastas. Įdiekite Android SDK Platform Tools, kad įgalintumėte tiesioginį diegimą</string>
     <!-- Batch Patching -->
     <string name="batch_patch_title">Grupinis taisymas</string>
-    <string name="batch_patch_preparing">Ruošiamas grupinių darbų eilės rudis…</string>
+    <string name="batch_patch_preparing">Ruošiama grupinių darbų eilė…</string>
     <string name="batch_patch_inspecting_apks">Tikrinami APK (%1$d iš %2$d)…</string>
-    <string name="batch_patch_preparing_next">Ruošiamas kitas programėlė…</string>
-    <string name="batch_patch_subtitle_running">Tinklimas %1$d iš %2$d · %3$s</string>
-    <string name="batch_patch_subtitle_finished">%1$d tinklimai · %2$d nepavyko · %3$d praleista</string>
-    <string name="batch_patch_subtitle_stopped">Sustabdytas · %1$d tinklimai · %2$d nepavyko</string>
+    <string name="batch_patch_preparing_next">Ruošiama kita programėlė…</string>
+    <string name="batch_patch_subtitle_running">Taisoma %1$d iš %2$d · %3$s</string>
+    <string name="batch_patch_subtitle_finished">%1$d pataisyta · %2$d nepavyko · %3$d praleista</string>
+    <string name="batch_patch_subtitle_stopped">Sustabdytas · %1$d pataisyta · %2$d nepavyko</string>
     <string name="batch_patch_policy_install_title">Įdiegti pabaigus</string>
-    <string name="batch_patch_policy_install_desc">Baigus tinklimą, pasirinktame ADB įrenginyje automatiškai įdiegti sutinklimas programėles</string>
+    <string name="batch_patch_policy_install_desc">Baigus pataisymą, automatiškai įdiegti pataisytas programėles pasirinktame ADB įrenginyje</string>
     <string name="batch_patch_policy_mount_title">Prijungti pabaigus</string>
     <string name="batch_patch_policy_mount_desc">Baigus taisymą, pasirinktame ADB įrenginyje automatiškai prijungti (root-mount) sutaisytas programėles</string>
     <string name="batch_patch_policy_mixed_title">Įdiegti &amp; prijungti pabaigus</string>
@@ -554,7 +567,7 @@
     <string name="batch_patch_action_download_apk">Atsisiųsti APK</string>
     <string name="batch_patch_action_edit_patches">Redaguoti pataisas</string>
     <string name="batch_patch_action_choose_source">Šaltinis</string>
-    <string name="batch_patch_action_force_version">Pristygstyti versiją</string>
+    <string name="batch_patch_action_force_version">Priversti naudoti versiją</string>
     <string name="batch_patch_action_exclude">Išimti</string>
     <string name="batch_patch_action_include">Įtraukti</string>
     <string name="batch_patch_action_install">Įdiegti</string>
@@ -567,7 +580,7 @@
     <string name="batch_patch_state_excluded">Išimta</string>
     <string name="batch_patch_state_running">Taisoma…</string>
     <string name="batch_patch_state_cancelled">Atšaukta</string>
-    <string name="batch_patch_badge_forced">Pristatoma</string>
+    <string name="batch_patch_badge_forced">Priverstinė</string>
     <string name="batch_patch_badge_newer_version">v%1$s pasiekiama</string>
     <string name="batch_patch_badge_install_failed">Įdiegimas nepavyko</string>
     <string name="batch_patch_source_saved">Originalas išsaugotas</string>
@@ -575,7 +588,7 @@
     <string name="batch_patch_detail_wrong_package">Prisegtas APK yra skirtas %1$s, o ne %2$s</string>
     <string name="batch_patch_detail_needs_apk">Vietinio APK nerasta. Prisegkite arba atsisiųskite palaikomą APK</string>
     <string name="batch_patch_detail_version_mismatch">Versija %1$s nėra oficialiai palaikoma įjungtų taisyklų</string>
-    <string name="batch_patch_detail_no_patches">Nėvi įjungti taisyklų šaltiniai nepalaiko šios programėlės.</string>
+    <string name="batch_patch_detail_no_patches">Nė vienas įjungtas pataisų šaltinis nepalaiko šios programėlės.</string>
     <string name="batch_patch_detail_no_selection">Šiai programėlei nėra pasirinktų taisyklų.</string>
     <string name="batch_patch_detail_failed_patch">Klaida taikant taisyklę: %1$s</string>
     <string name="batch_patch_dialog_stop_title">Sustabdyti grupinį taisymą?</string>
@@ -591,7 +604,7 @@
     <string name="batch_patch_drop_hint">Nuveskite APK failus, kad juos pridėtumėte prie grupinės apdoros eilės</string>
     <string name="batch_patch_already_running">Grupinis taisymas šiuo metu vyksta. Atidarykite grupinės apdoros ekraną, kad patikrintumėte eigą</string>
     <string name="batch_home_banner_running_title">Vyksta partinis taisymas</string>
-    <string name="batch_home_banner_finished_title">Partinis taisymas baigė</string>
+    <string name="batch_home_banner_finished_title">Grupinis pataisymas baigtas</string>
     <string name="batch_home_banner_stopped_title">Partinis taisymas sustabdytas</string>
     <string name="batch_home_banner_queued_title">Partinė eilė išsaugota</string>
     <string name="batch_home_banner_open_queue">Atidaryti eilę</string>
@@ -599,13 +612,14 @@
     <string name="batch_home_multiselect_toggle">Pasirinkti</string>
     <string name="batch_home_multiselect_select_all">Pasirinkti visus</string>
     <string name="batch_home_multiselect_deselect_all">Atšaukti visų pasirinkimą</string>
+    <string name="batch_home_multiselect_patch">Pataisyti pasirinktus (%1$d)</string>
     <string name="batch_home_multiselect_add">Pridėti į eilę (%1$d)</string>
     <string name="batch_helper_waiting">Laukiama atsisiuntimo pagalbininko</string>
     <string name="batch_helper_downloading">Atsiunčiama naudojant pagalbininką…</string>
     <string name="batch_helper_downloading_percent">Atsiunčiama naudojant pagalbininką · %1$s</string>
     <string name="batch_helper_cancelled">Pagalbininkas atšaukė</string>
     <string name="batch_helper_failed">Pagalbininkui nepavyko atsisiųsti APK</string>
-    <string name="batch_helper_wrong_file">Padėjimo programa grąžino netikėtą APK, todėl jis buvo atmestų</string>
+    <string name="batch_helper_wrong_file">Pagalbinė programėlė grąžino netikėtą APK, todėl jis buvo atmestas</string>
     <!-- Icon Studio -->
     <string name="icon_studio_title">Piktogramų studija</string>
     <string name="icon_studio_shape_circle">Apskritimas</string>
@@ -694,8 +708,24 @@
     <string name="source_sheet_remove_pattern_description">Pašalinti šabloną</string>
     <string name="sources_management_signing_key_changed_hint">Pasirašymo raktas pakeistas. Spustelėkite, kad peržiūrėtumėte</string>
     <string name="sources_page_summary">Įjungta %1$d iš %2$d, %3$d pataisų %4$d programėse</string>
-    <string name="sources_page_priority_hint">Vilkyti šaltinius, kad nustatytumėte prioritetą. Mažesni skaičiai turi prioritetą, kai du šaltiniai turi tą pačią pataisą</string>
+    <string name="sources_page_priority_hint">Vilkite šaltinius, kad nustatytumėte prioritetą. Mažesni skaičiai turi prioritetą, kai du šaltiniai turi tą pačią pataisą</string>
     <string name="sources_page_reloading">Šaltiniai perkraunami…</string>
+    <string name="sources_page_reorder_disabled_hint">Pereikite prie rankinio rūšiavimo ir išvalykite filtrus, kad galėtumėte pertraukti šaltinius pagal prioriteto tvarką</string>
+    <string name="sources_sort_manual">Rankinis</string>
+    <string name="sources_sort_enabled_first">Išjungti pirmiausia</string>
+    <string name="sources_sort_last_updated">Pagal atnaujinimo datą</string>
+    <string name="sources_sort_name_asc">Pavadinimas (A-Z)</string>
+    <string name="sources_sort_name_desc">Pavadinimas (Z-A)</string>
+    <string name="sources_filter_all">Visi</string>
+    <string name="sources_filter_enabled">Įjungtas</string>
+    <string name="sources_filter_disabled">Išjungta</string>
+    <string name="sources_filter_needs_attention">Reikia dėmesio</string>
+    <string name="sources_search_hint">Ieškoti šaltinių arba programų</string>
+    <string name="sources_search_no_matches">Nėra šaltinių, atitinkančių "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Nėra įjungtų šaltinių</string>
+    <string name="sources_filter_empty_disabled">Nėra išjungtų šaltinių</string>
+    <string name="sources_filter_empty_issues">Nėra šaltinių, kuriems reikėtų dėmesio</string>
+    <string name="sources_clear_filters">Rodyti visus šaltinius</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Importuoti iš Manager</string>
     <string name="sources_import_step_export">Morphe Manager atidarykite Nustatymai → Atsarginė kopija → Morphe nustatymai ir bakstelėkite Eksportuoti</string>
@@ -705,6 +735,7 @@
     <string name="sources_import_choose_file">Pasirinkti failą</string>
     <string name="sources_import_error_invalid">Tai nėra iš Morphe Manager eksportuotas nustatymų failas</string>
     <string name="sources_import_error_empty">Šiame faile nėra šaltinių importavimui. Eksportuodami iš Manager pasirinkite Šaltinius</string>
+    <string name="sources_import_added_and_skipped">Pridėta: %1$d, praleista: %2$d</string>
     <string name="sources_export">Eksportuoti į Valdytoją</string>
     <string name="sources_export_local_note">Vietiniai .mpp failai nėra įtraukti</string>
     <string name="sources_export_success">Šaltiniai eksportuoti. Valdytoje importuokite failą naudojant parinktį „Apjungti su esamais“</string>
@@ -713,8 +744,8 @@
     <string name="source_card_refresh_tooltip">Patikrinti dar kartą</string>
     <string name="source_card_refresh_description">Patikrinti %1$s dar kartą</string>
     <string name="source_card_pull_request">Pull užklausa</string>
-    <string name="source_card_pinned">Kylutais</string>
-    <string name="source_card_cached">Į keşą</string>
+    <string name="source_card_pinned">Prisegta</string>
+    <string name="source_card_cached">Talpykloje</string>
     <string name="source_card_cached_tip">Nepavyko pasiekti šio šaltinio. Naudojama atsisiųsta kopija</string>
     <string name="source_card_patches">Pataisos</string>
     <string name="source_card_browse_patches_tip">Peržiūrėti visus pataisymus</string>
@@ -727,7 +758,7 @@
     <string name="source_card_updates_manual">Norėdami atnaujinti, pakeiskite failą rankiniu būdu</string>
     <string name="source_card_loads_newest">Naudojamas naujausias šio aplanko .mpp failas</string>
     <string name="source_card_loads_pr">Automatiškai atnaujinama iš naujausio PR build</string>
-    <string name="source_card_loads_json">Atnaujinama iš JSON manifestacijos</string>
+    <string name="source_card_loads_json">Atnaujinama iš JSON manifesto</string>
     <string name="source_card_loads_channel">Automatiškai atnaujinama iš pasirinkto kanalo</string>
     <string name="source_card_disabled">Šis šaltinis yra išjungtas. Įjunkite jį, kad įkeltumėte pataisymus</string>
     <string name="source_card_disabled_tag">Išjungta</string>
@@ -739,7 +770,7 @@
     <string name="source_card_signed">Pasirašyta</string>
     <string name="source_card_signed_tip">Pasirašyta %1$s. Spauskite, kad nukopijuotumėte raktą</string>
     <string name="source_card_all_versions">Visos versijos</string>
-    <string name="source_card_open_repo">Atidaryti repozitorijų</string>
+    <string name="source_card_open_repo">Atidaryti repozitoriją</string>
     <string name="source_card_update_to">Atnaujinti iki %1$s</string>
     <string name="source_card_show_in_folder">Rodyti aplanke</string>
     <string name="source_card_more_description">Daugiau veiksmų</string>
@@ -747,6 +778,7 @@
     <string name="source_card_priority">Prioritetas %1$d</string>
     <string name="source_card_enable_description">Įjungti %1$s</string>
     <string name="versions_search_hint">Ieškoti versijų</string>
+    <string name="versions_rail_search_no_matches">Nėra versijų, atitinkančių "%1$s"</string>
     <string name="versions_in_use">Naudojama</string>
     <string name="versions_downloaded">Atsisiųsta</string>
     <string name="versions_following_stable">Sekti stabilią</string>
@@ -756,7 +788,7 @@
     <string name="versions_auto_update">Automatinis atnaujinimas</string>
     <string name="versions_auto_update_tip_stable">Automatiškai atnaujinama į naujausius stabilius išleidimus</string>
     <string name="versions_auto_update_tip_prerelease">Automatiškai atnaujinama į naujausius prieš-išleidimo derinius</string>
-    <string name="versions_pin_tip">Likte šioje versijoje, kol bus pakeista</string>
+    <string name="versions_pin_tip">Lieka šioje versijoje, kol bus pakeista</string>
     <string name="versions_use">Naudoti %1$s</string>
     <string name="versions_downloading_progress">Atsiunčiama… %1$d%</string>
     <string name="versions_download_only">Tik atsisiųsti</string>
@@ -765,13 +797,14 @@
     <string name="versions_column_app">Programa</string>
     <string name="versions_column_supported">Palaikomos versijos</string>
     <string name="versions_any_version">Veikia su bet kuria versija</string>
-    <string name="versions_universal">Univeralus pataisymai</string>
+    <string name="versions_universal">Universalūs pataisymai</string>
     <string name="versions_universal_scope">Bet kuri programa</string>
     <string name="versions_new_app">Nauja programa</string>
     <string name="versions_search_apps_and_patches">Ieškoti programėlių ir modifikacijų</string>
+    <string name="versions_search_no_matches">Nėra programų ar pataisymų, atitinkančių "%1$s"</string>
     <string name="versions_patch_removed">Pašalinta</string>
-    <string name="versions_patch_off">Palaikoma išjungta</string>
-    <string name="versions_patch_off_tip">Išjungta pagal nutrašą, nebent įjungta rankiniu būdu</string>
+    <string name="versions_patch_off">Išjungta pagal numatymą</string>
+    <string name="versions_patch_off_tip">Išjungta pagal nutylėjimą, nebent įjungta rankiniu būdu</string>
     <string name="versions_patch_new_tip">Nėra įtraukta į %1$s (naudojama)</string>
     <string name="versions_patch_removed_tip">Įtraukta į %1$s (naudojama), pašalinta šioje versijoje</string>
     <string name="versions_version_new_tip">Nesuportuota %1$s (naudojama)</string>
@@ -789,7 +822,7 @@
     <string name="source_prerelease_body">Prieš-išleidimo versijos vis dar yra kuriamos. Pataisymai gali neveikti arba sugadinti programėlę, o funkcijos gali pasikeisti be perspėjimo</string>
     <string name="source_prerelease_confirm">Įjungti</string>
     <string name="patch_source_dialog_kind_local">Vietinis</string>
-    <string name="patch_source_dialog_builtin_note">Tai integruotas pataymų šaltinis. Jo pavadadimo ir vietos pakeisti negalima. Jo kortelėje perjunkite tarp stabilios ir ankstyvos versijų</string>
+    <string name="patch_source_dialog_builtin_note">Tai integruotas pataisymų šaltinis. Jo pavadinimo ir vietos pakeisti negalima. Jo kortelėje perjunkite tarp stabilios ir ankstyvos versijų</string>
     <!-- Signing Key Trust Dialog -->
     <string name="sources_signing_key_changed_named">"%1$s" nebuvo atnaujinta, nes naujausia versija nėra pasirašyta raktu, kuris buvo naudojamas anksčiau</string>
     <string name="sources_signing_key_new">Naujas raktas</string>
@@ -799,12 +832,44 @@
     <string name="sources_signing_key_trusted">Patikimas raktas</string>
     <!-- Patch Source Dialogs -->
     <string name="patch_source_dialog_error_invalid_url">Įveskite galiojantį GitHub, GitLab, Codeberg arba .json URL</string>
-    <string name="patch_source_dialog_error_blocked">Šis pleido šaltinis yra blokuotas ir negali būti pridėtas</string>
-    <string name="patch_source_dialog_error_blocked_with_reason">Šis pleido šaltinis yra blokuotas: %1$s</string>
+    <string name="patch_source_dialog_error_blocked">Šis šaltinis yra blokuotas ir negali būti pridėtas</string>
+    <string name="patch_source_dialog_error_blocked_with_reason">Šis šaltinis yra blokuotas: %1$s</string>
     <string name="patch_source_dialog_edit_title">Redaguoti šaltinį</string>
     <string name="patch_source_dialog_picker_select_folder">Pasirinkite aplanką (naudojamas naujausias .mpp failas)</string>
+    <string name="patch_source_dialog_field_placeholder">Įklijuokite nuorodą arba owner/repo</string>
+    <string name="patch_source_dialog_paste">Įklijuoti</string>
+    <string name="patch_source_dialog_kind_github">GitHub</string>
+    <string name="patch_source_dialog_kind_gitlab">GitLab</string>
+    <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
+    <string name="patch_source_dialog_kind_pr">Pull užklausa</string>
+    <string name="patch_source_dialog_kind_json">JSON rinkinys</string>
+    <string name="patch_source_dialog_kind_file">.mpp failas</string>
+    <string name="patch_source_dialog_via_deep_link">Iš Morphe nuorodos</string>
+    <string name="patch_source_dialog_via_bare">owner/repo, skaitoma kaip GitHub</string>
+    <string name="patch_source_dialog_via_dev_branch">dev šaka, pradedama nuo išankstinės versijos</string>
+    <string name="patch_source_dialog_via_main_branch">main šaka, pradedama nuo stabilios versijos</string>
+    <string name="patch_source_dialog_via_release">Leidimo %1$s nuoroda, įtraukia visą saugyklą ir seka naujausią leidimą</string>
+    <string name="patch_source_dialog_via_dev_bundle">Rinkinio failas dev šakoje, pradedama nuo išankstinės versijos</string>
+    <string name="patch_source_dialog_via_main_bundle">Rinkinio failas main šakoje</string>
+    <string name="patch_source_dialog_via_other_bundle">Rinkinio failas %1$s šakoje, visada įkeliama ši šaka</string>
+    <string name="patch_source_dialog_priority_tooltip">Prioritetas. Įveskite skaičių arba naudokite ⌥← / ⌥→</string>
+    <string name="patch_source_dialog_priority_up">Perkelti aukštyn</string>
+    <string name="patch_source_dialog_priority_down">Perkelti žemyn</string>
+    <string name="patch_source_dialog_move_to">Perkelti į #%1$d, prieš %2$s</string>
     <string name="patch_source_dialog_move_after">Perkelti į #%1$d, po %2$s</string>
     <string name="patch_source_dialog_new_tag">Nauja</string>
+    <string name="patch_source_dialog_prerelease_warning">Išankstinės versijos gali būti nestabilios arba sutrikdyti pataisymą</string>
+    <string name="patch_source_dialog_no_mpp">Nerasta .mpp</string>
+    <string name="patch_source_dialog_no_releases">Leidimų dar nėra</string>
+    <string name="patch_source_dialog_unreachable">Nepavyko pasiekti</string>
+    <string name="patch_source_dialog_ghost_hint">Įklijuokite nuorodą arba įvilkite .mpp failą</string>
+    <string name="patch_source_dialog_already_added">Jau yra jūsų šaltiniuose</string>
+    <string name="patch_source_dialog_position_of">#%1$d iš %2$d</string>
+    <string name="patch_source_dialog_duplicate_body">Ta pati saugykla kaip šis šaltinis, todėl pridėjus dar kartą nieko nepasikeistų</string>
+    <string name="patch_source_dialog_duplicate_channel">Ta pati saugykla, dabar naudojama %1$s. Vietoj to galite perjungti jos kanalą</string>
+    <string name="patch_source_dialog_show">Rodyti #%1$d</string>
+    <string name="patch_source_dialog_switch">Perjungti #%1$d į %2$s</string>
+    <string name="patch_source_dialog_pr_of">Pull užklausa iš %1$s (#%2$d). Jei abu turi tą pačią pataisą, pirmenybė teikiama aukštesniam sąraše</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB išjungtas</string>
     <string name="device_indicator_checking">Tikrinama…</string>
@@ -816,7 +881,7 @@
     <string name="device_indicator_adb_not_found_title">ADB nerastas</string>
     <string name="device_indicator_adb_not_found_subtitle">Įdiekite Android SDK Platform Tools</string>
     <string name="device_indicator_no_devices_title">Įrenginių neaptikta</string>
-    <string name="device_indicator_no_devices_subtitle">Prijunkite įrenginį, įjungus USB arba Wi-Fi atkūrimo režimą</string>
+    <string name="device_indicator_no_devices_subtitle">Prijunkite įrenginį, įjungus USB arba Wi-Fi derinimą</string>
     <string name="device_indicator_enable_debugging_title">Įjunkite USB derinimą</string>
     <string name="device_indicator_enable_debugging_subtitle">Nustatymai → Kūrėjo parinktys → USB derinimas</string>
     <string name="device_indicator_status_connected">Prijungtas</string>
@@ -853,13 +918,13 @@
     <string name="home_updating_sources">Atnaujinami šaltiniai…</string>
     <string name="home_update_success">Šaltinių atnaujinimas baigtas</string>
     <string name="home_update_success_subtitle">Jūsų šaltiniai yra atnaujinti</string>
-    <string name="home_sources_failed_title">Kai kurie patchų šaltiniai neprieGameStateinami</string>
+    <string name="home_sources_failed_title">Kai kurie pataisų šaltiniai neprieinami</string>
     <string name="home_blocked_source_title">Aptiktas blokuotas pleido šaltinis</string>
-    <string name="home_multi_source_hint_title">Įjungta keli patchų šaltiniai</string>
+    <string name="home_multi_source_hint_title">Įjungti keli pataisų šaltiniai</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Atvirojo kodo licencijos</string>
-    <string name="licenses_dialog_empty_failed">// nepavyko įkelti licencijų</string>
-    <string name="licenses_dialog_empty_no_matches">// nėra atitikmenų</string>
+    <string name="licenses_dialog_empty_failed">Nepavyko įkelti licencijų</string>
+    <string name="licenses_search_no_matches">Nėra bibliotekų, atitinkančių "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d atitiko</string>
     <string name="licenses_search_placeholder">Ieškokite bibliotekų, SPDX ID, uniqueId…</string>
     <string name="licenses_row_authors_label">Autoriai</string>
@@ -868,7 +933,7 @@
     <string name="licenses_notice_button">Pranešimas</string>
     <string name="licenses_notice_title">Morphe pranešimas</string>
     <string name="licenses_notice_subtitle">Privalomas priskyrimo &amp; garantijos pareiškimas (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// visas licencijos tekstas neįtrauktas</string>
+    <string name="licenses_text_not_bundled">Pilnas licencijos tekstas nėra pridėtas</string>
     <string name="licenses_text_open_canonical">Atidaryti kanoninį licencijos tekstą:</string>
     <string name="licenses_text_open_license_button">Atidaryti licenciją</string>
     <!-- Settings -->
@@ -902,14 +967,14 @@
     <string name="settings_motion_follow_system">Sekti sistemą</string>
     <string name="settings_motion_full">Pilnas</string>
     <string name="settings_motion_reduced">Sumažintas</string>
-    <string name="settings_motion_desc_system_full">Atitinka jūsų sistemos nustatymą (šiuo metu – pilna judesa)</string>
+    <string name="settings_motion_desc_system_full">Atitinka jūsų sistemos nustatymą (šiuo metu – pilnas judėjimas)</string>
     <string name="settings_motion_desc_system_reduced">Sekama jūsų sistemos nustatymų (šiuo metu – ribotas judėjimas)</string>
     <string name="settings_motion_desc_full">Leidžama visas animacijas nepaisant sistemos nustatymų</string>
     <string name="settings_motion_desc_reduced">Judėjimo efektai pakeičiami paprastu išblėstimu</string>
     <string name="settings_language_display_title">Rodoma kalba</string>
     <string name="settings_language_display_desc">Bendruomenė išvertė per „Crowdin“</string>
     <string name="settings_reset_appearance">Atstatyti išvaizdą</string>
-    <string name="settings_search_no_results_for">Nėra rezultatų, atitinkančių "%1$s"</string>
+    <string name="settings_search_no_results_for">Nėra nustatymų, atitinkančių "%1$s"</string>
     <string name="settings_lock_title">Taisoma %1$s</string>
     <string name="settings_lock_title_unknown">Taisoma</string>
     <string name="settings_lock_description">Nustatymai, turintys įtaką taisymo rezultatui, yra užrakinti, kol vykdomas taisymas. Išvaizdos nustatymai išlieka prieinami</string>
@@ -922,7 +987,7 @@
     <string name="settings_footer_update">Naujinti</string>
     <string name="settings_footer_no_device">Nėra įrenginio</string>
     <string name="settings_footer_adb">ADB</string>
-    <string name="settings_footer_cache">%1$s gynybinė atmintis</string>
+    <string name="settings_footer_cache">%1$s talpykla</string>
     <string name="settings_footer_key_default">Numatytasis</string>
     <string name="settings_footer_key_custom">Pasirinktinis</string>
     <string name="settings_output_file_subtitle">Kur išsaugomi pataisyti APK ir kaip jie vadinami</string>
@@ -949,17 +1014,17 @@
     <string name="settings_after_install_subtitle">Reikia prijungto įrenginio</string>
     <string name="settings_signing_subtitle">Keystore, naudojamas pasirašyti modifikuotus APK</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">"Android" atnaujina tik tą programėlę, kuri yra pasignuota tuo pačiu raktu. Jei įdiegta programėlė naudoja kitą raktą, pasirinkite tą raktų saugyklą čia. "Morphe Manager" eksportuoja savo raktą skiltyje Nustatymai $\to$ Atsarginė kopija $\to$ Pasignuavimo raktas</string>
-    <string name="settings_strip_libs_subtitle">Patčyruotame APK išlaikomos tik pasirinktos architektūros</string>
+    <string name="settings_signing_same_key_note">"Android" atnaujina tik tą programėlę, kuri yra pasirašyta tuo pačiu raktu. Jei įdiegta programėlė naudoja kitą raktą, pasirinkite tą raktų saugyklą čia. "Morphe Manager" eksportuoja savo raktą skiltyje Nustatymai → Atsarginė kopija → Pasirašymo raktas</string>
+    <string name="settings_strip_libs_subtitle">Pataisytame APK išlaikomos tik pasirinktos architektūros</string>
     <string name="settings_developer_subtitle">Patchų kūrėjams</string>
     <string name="settings_about_up_to_date">Atnaujinta</string>
     <string name="settings_about_update_available">Yra atnaujinimas</string>
     <string name="settings_channel_dev">Kuriama</string>
-    <string name="settings_network_subtitle">Išoriniai užklausai už jūsų patchų šaltinių ribų</string>
+    <string name="settings_network_subtitle">Išorinės užklausos už jūsų pataisų šaltinių ribų</string>
     <string name="settings_adb_subtitle">Reikia ADB ir prijungto įrenginio</string>
     <string name="settings_adb_running">Veikia</string>
     <string name="settings_adb_get_platform_tools">Gauti "Platform Tools"</string>
-    <string name="settings_adb_needs_auto_start">Norinkite „Auto-start ADB“, kad naudotumėte šią funkciją</string>
+    <string name="settings_adb_needs_auto_start">Įjunkite „Auto-start ADB“, kad naudotumėte šią funkciją</string>
     <string name="settings_delete_apk_title">Ištrinti APK po įdiegimo</string>
     <string name="settings_delete_apk_keep">Išlaikyti</string>
     <string name="settings_delete_apk_success">Po sėkmingo atlikimo</string>
@@ -970,16 +1035,16 @@
     <string name="settings_foreign_key_title">Parašo konflikto metu</string>
     <string name="settings_foreign_key_ask">Klausti kiekvieną kartą</string>
     <string name="settings_foreign_key_replace">Pakeisti</string>
-    <string name="settings_foreign_key_desc_ask">Klausti prieš pakeičiant programėlę, pasignedą kitu raktu. Pašalinus programėlę, visi jos duomenys bus ištrinti</string>
+    <string name="settings_foreign_key_desc_ask">Klausti prieš pakeičiant programėlę, pasirašytą kitu raktu. Pašalinus programėlę, visi jos duomenys bus ištrinti</string>
     <string name="settings_foreign_key_desc_replace">Pašalink esamą programėlę ir įdiegk pataisytą APK. Tai visiškai ištrins visus programėlės duomenis</string>
-    <string name="settings_foreign_key_signing_link">Arba pasigneduoku tuo pačiu raktų saugyklamu: Pasignuodavimas →</string>
+    <string name="settings_foreign_key_signing_link">Arba pasirašykite tuo pačiu raktų saugykla: Pasirašymas →</string>
     <string name="settings_notifications_subtitle">Rodoma tik tada, kai Morphe veikia fone</string>
     <string name="settings_notifications_title">Sistemos pranešimai</string>
     <string name="settings_notifications_desc">Rodyti pranešimą, kai fone baigiasi pataisymas arba diegimas</string>
     <string name="settings_notifications_test">Siųsti testą</string>
     <string name="settings_notifications_patching_title">Pataisymas baigtas</string>
     <string name="settings_notifications_patching_desc">Pranešti, kai pavienių arba paketinių pataisymų procesas pavyksta arba nepavyksta</string>
-    <string name="settings_notifications_install_title">Įdiegimas baigėsi arba nepavyko的に</string>
+    <string name="settings_notifications_install_title">Įdiegimas baigėsi arba nepavyko</string>
     <string name="settings_notifications_install_desc">Pranešti, kai įdiegimas į įrenginį baigiasi arba nepavyksta</string>
     <string name="settings_notifications_sound_title">Leidžiamas garsas</string>
     <string name="settings_notifications_sound_desc">Naudojamas sistemos pranešimų garsas</string>
@@ -987,8 +1052,8 @@
     <string name="settings_storage_used">naudoja Morphe</string>
     <string name="settings_storage_used_free">naudoja Morphe · Laisva %1$s</string>
     <string name="settings_storage_back">Grįžti į sistemą</string>
-    <string name="settings_storage_caches">Tarpdarbiai</string>
-    <string name="settings_storage_caches_subtitle">Pakoreguotai APK failai nepavikusi</string>
+    <string name="settings_storage_caches">Talpyklos</string>
+    <string name="settings_storage_caches_subtitle">Pataisytų APK failų tai nepaveikia</string>
     <string name="settings_storage_chart_description">Naudojama saugykla pagal talpyklą</string>
     <string name="settings_storage_clear_all_button">Išvalyti viską</string>
     <string name="settings_storage_clear_all_desc">Išvalo visas aukščiau išvardintas talpyklas. Programėlės pataisai, piktogramos ir avatarai bus vėl atsisiųsti, kai jų reikės</string>
@@ -997,18 +1062,18 @@
     <string name="settings_cache_desc_temp">Laikini rinkimo ir darbo vietos failai iš pataisymo proceso</string>
     <string name="settings_cache_desc_logs">Programėlės žurnalų failai ir įrenginio logcat kopijos</string>
     <string name="settings_cache_desc_app_icons">Piktogramos iš APK, įrenginių ir "Play Store"</string>
-    <string name="settings_cache_desc_avatars">Įtalpinti prisContribuavusių ir rėmėjų avatarai</string>
+    <string name="settings_cache_desc_avatars">Talpykloje saugomi prisidėjusių ir rėmėjų avatarai</string>
     <string name="settings_cache_desc_translations">Įsimintų pakeitimų žurnalų ir pataisos aprašymų vertimai</string>
     <string name="settings_cache_desc_downloaded_apks">Originalūs APK failai, atsisiųsti naudojant padėjimo programas</string>
-    <string name="settings_preview_title">Tiesioginis peržiūra</string>
-    <string name="settings_preview_subtitle">Pokyčiai pritaikomi akivaiziai</string>
+    <string name="settings_preview_title">Tiesioginė peržiūra</string>
+    <string name="settings_preview_subtitle">Pokyčiai taikomi iškart</string>
     <string name="settings_preview_footnote">Pagrįsto ekrano masto peržiūra, atitinkanti temą, akcentinį spalvą, kampus, kontūrus, fono animaciją ir programėlės korteles</string>
     <string name="settings_next_patch_title">Jūsų kitas pataisymas</string>
     <string name="settings_next_patch_example">Pavyzdys</string>
     <string name="settings_next_patch_step_decode">Dekoduoti</string>
     <string name="settings_next_patch_step_apply">Pritaikyti pataisymus</string>
     <string name="settings_next_patch_step_validate">Patikrinti skirtumų sumas</string>
-    <string name="settings_next_patch_step_strip">Išstripped bibliotekos</string>
+    <string name="settings_next_patch_step_strip">Pašalintos bibliotekos</string>
     <string name="settings_next_patch_step_sign">Pasirašyti</string>
     <string name="settings_next_patch_step_verify">SDK patikra</string>
     <string name="settings_next_patch_step_install">Įdiegti į įrenginį</string>
@@ -1022,12 +1087,12 @@
     <string name="settings_next_patch_links_patched_only">Tik pataisyta programėlė (standartinė išjungta)</string>
     <string name="settings_next_patch_saved">Išsaugota į</string>
     <string name="settings_next_patch_footnote">Atnaujinimai vyksta tiesiogiai, keičiant nustatymus kairėje</string>
-    <string name="settings_storage_preview_manage">Tvarkyti gniazdas</string>
+    <string name="settings_storage_preview_manage">Tvarkyti talpyklas</string>
     <string name="settings_storage_preview_healthy">Klaidų nerasta</string>
-    <string name="settings_storage_preview_footnote">Peržiūrėti ir išvalyti gniazdus nepailikingai paveikdami pataisytų APK</string>
+    <string name="settings_storage_preview_footnote">Peržiūrėti ir išvalyti talpyklas nepaveikiant pataisytų APK</string>
     <string name="settings_problem_output_folder">Išvesties aplanko nerasta arba diskas atjungtas. Išsaugojus APK, pataisymo procesas neveiks</string>
     <string name="settings_problem_keystore">Nepavyko atrakinti slapto raktų saugyklos naudojant išsaugotą slaptažodį. Pasirašymo etape pataisymo procesas neveiks</string>
-    <string name="settings_problem_github_token">"GitHub" atmetė šį žetoną. Kol jis nebus atnaujintas, nepavyks atsisiųsti ištraukimo užaišklaudos šaltinių</string>
+    <string name="settings_problem_github_token">"GitHub" atmetė šį prieigos raktą. Kol jis nebus atnaujintas, nepavyks atsisiųsti traukimo užklausų šaltinių</string>
     <string name="settings_problem_adb">ADB nerasta. Įdiegimas į įrenginį nepasiekiamas</string>
     <string name="notification_patched_title">%1$s pataisytas</string>
     <string name="notification_patched_body">Atidarykite "Morphe", kad įdiegtumėte</string>
@@ -1037,6 +1102,8 @@
     <string name="notification_installed_body">Įdiegta %1$s</string>
     <string name="notification_install_failed_title">Nepavyko įdiegti %1$s</string>
     <string name="notification_batch_patch_partial_title">Paketinių pataisymų procesas baigėsi</string>
+    <string name="notification_batch_patch_partial_body">Pataisyta: %1$d, nepavyko: %2$d</string>
+    <string name="notification_batch_install_partial_body">%1$d nepavyko įrenginyje %2$s</string>
     <string name="notification_mounted_title">%1$s pritvyrta</string>
     <string name="notification_mounted_body">Pritvyrta %1$s</string>
     <string name="notification_mount_failed_title">Nepavyko pritvirtinti %1$s</string>
@@ -1046,9 +1113,9 @@
     <string name="settings_section_language">Kalba</string>
     <string name="settings_language_dialog_title">Programėlės kalba</string>
     <string name="settings_language_translate_title">Padėti versti „Morphe“</string>
-    <string name="settings_language_search_no_results">Rezultatų nerasta</string>
-    <string name="settings_appearance_translation_language">Vertinti turinį į</string>
-    <string name="settings_appearance_translation_language_automatic_description">Programėlės kalba arba sistemos kalba, kai programėlė yra angliškų</string>
+    <string name="settings_language_search_no_matches">Nėra kalbų, atitinkančių "%1$s"</string>
+    <string name="settings_appearance_translation_language">Versti turinį į</string>
+    <string name="settings_appearance_translation_language_automatic_description">Programėlės kalba arba sistemos kalba, kai programėlė rodoma angliškai</string>
     <string name="settings_section_theme">Tema</string>
     <string name="settings_appearance_theme_mode">Temos režimas</string>
     <string name="settings_theme_light">Šviesi</string>
@@ -1068,7 +1135,7 @@
     <string name="settings_accent_remove_color_description">Pašalinti išsaugotą spalvą</string>
     <string name="settings_section_app_cards">Programų kortelės</string>
     <string name="settings_app_cards_color_all">Kiekvienos kortelės spalva</string>
-    <string name="settings_app_cards_reset_overrides">Atstatyti išvaldytojus</string>
+    <string name="settings_app_cards_reset_overrides">Atstatyti perrašymus</string>
     <string name="settings_toggle_app_icons_label">Atsisiųsti trūkstamas programėlių piktogramas</string>
     <string name="settings_toggle_app_icons_desc">Gaukia „Play Store“ piktogramas iš publicmetadata.co.uk programėlių, kurių nerasta lokaliai arba prijungtame įrenginyje; duomenys slapstomi 30 dienoms. Siunčia programėlės paketo pavadinimą. Išjungus, programėlės rodo savo pradinę</string>
     <string name="settings_appearance_more_apps_card">„Daugiau programų“ kortelė</string>
@@ -1101,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">Keičiasi kas tris vietines kalendoriaus dienas</string>
     <string name="settings_toggle_parallax_label">Paralakso efektas</string>
     <string name="settings_toggle_parallax_desc">Fonu juda kartu su pelės kursoriumi</string>
+    <string name="settings_appearance_seasonal_themes">Sezoninės temos</string>
+    <string name="settings_appearance_seasonal_themes_description">Šventiniai fonai ir sveikinimai per šventes</string>
+    <string name="settings_appearance_seasonal_background_notice">Kai sezoninės temos įjungtos, %1$s fonas rodomas iki %2$s</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Eksperto režimas</string>
     <string name="settings_toggle_expert_mode_desc">Visiška pataisų pasirinkimo ir konfigūravimo kontrolė</string>
@@ -1108,7 +1178,7 @@
     <string name="settings_toggle_route_links_label">Nukreipti nuorodas į pataisytą programą</string>
     <string name="settings_toggle_route_links_desc">Atidaryti palaikomas tinklo nuorodas pataisytoje programėlėje, o ne naršyklėje ar standartinėje programėlėje</string>
     <string name="settings_toggle_disable_stock_links_label">Taip pat išjungti standartinės programėlės nuorodas</string>
-    <string name="settings_toggle_disable_stock_links_desc">Taikoma, kai naudojamas pervardymo pataisymas ir įdengta standartinė programėlė</string>
+    <string name="settings_toggle_disable_stock_links_desc">Taikoma, kai naudojamas pervardymo pataisymas ir įdiegta standartinė programėlė</string>
     <string name="settings_section_signing">Pasirašymas</string>
     <string name="settings_section_strip_libs">Pašalinti bibliotekas</string>
     <string name="settings_toggle_developer_options_label">Kūrėjo parinktys</string>
@@ -1135,7 +1205,7 @@
     <string name="settings_original_apks_mode_desc_copy">Po patch'avimo nukopijuoja kiekvienos programėlės originalų APK, kad vėliau būtų galima vėl patch'avimą atlikti. Išlaikoma tik naujausia kiekvienos programėlės versija</string>
     <string name="settings_original_apks_mode_desc_move">Po patch'avimo perkelia kiekvienos programėlės originalų APK, pašalinant jį iš vietos, kurioje jis buvo pasirinktas. Išlaikoma tik naujausia kiekvienos programėlės versija</string>
     <string name="settings_original_apks_mode_desc_off">Originalūs APK nėra išlaikomi. Norint vėl patch'avimą atlikti, pasirinktas APK turi likti savo vietoje</string>
-    <string name="settings_original_apks_kept_title">Išlaikyti originalūs APK</string>
+    <string name="settings_original_apks_kept_title">Išlaikomi originalūs APK</string>
     <string name="settings_original_apks_open_button">Atidaryti aplanką</string>
     <string name="settings_original_apks_confirm_title">Ištrinti išsaugotus originalius APK?</string>
     <string name="settings_original_apks_confirm_message">Bus ištrinti visi originalūs APK, kuriuos išsaugojo Morphe. Vėl modifikuojant programėlę, vėl reikės jos APK</string>
@@ -1143,23 +1213,23 @@
     <string name="settings_toggle_auto_start_adb_label">Automatiškai paleisti ADB</string>
     <string name="settings_toggle_auto_start_adb_desc">Paleisti ADB serverį paleidžiant programėlę, kad būtų aptikti prijungti įrenginiai. Išjungus, Morphe jo niekada nepaleidžia, o diegimas tampa nepasiekiamas</string>
     <string name="settings_toggle_auto_install_label">Automatiškai diegti po pataisymo</string>
-    <string name="settings_toggle_auto_install_desc">Įdiegti arba pamatyti kiekvieną pataisytą programėlę pasirinktame įrenginyje iškart po užbaigimo</string>
+    <string name="settings_toggle_auto_install_desc">Įdiegti arba montuoti kiekvieną pataisytą programėlę pasirinktame įrenginyje iškart po užbaigimo</string>
     <string name="settings_section_storage">Saugykla &amp; talpykla</string>
     <string name="settings_cache_clear_all_title">Išvalyti visą slapstyklių atmintį</string>
     <string name="settings_cache_category_patches">Pataisos</string>
     <string name="settings_cache_category_logs">Žurnalai</string>
     <string name="settings_cache_category_temp">Laikinieji failai</string>
-    <string name="settings_cache_category_avatars">Avatarų gnystas</string>
-    <string name="settings_cache_category_app_icons">Programėlių piktogramų gnybtas</string>
+    <string name="settings_cache_category_avatars">Avatarų talpykla</string>
+    <string name="settings_cache_category_app_icons">Programėlių piktogramų talpykla</string>
     <string name="settings_cache_confirm_patches_title">Išvalyti modifikacijas?</string>
     <string name="settings_cache_confirm_patches_message">Tai ištrins atsisiųstus modifikacijų failus. Reikiamais atvejais modifikacijos bus atsisiųstos iš naujo</string>
     <string name="settings_cache_confirm_logs_title">Išvalyti žurnalus?</string>
     <string name="settings_cache_confirm_logs_message">Tai ištrins visus programėlės žurnalų failus ir įrenginio „logcat“ kopijas</string>
     <string name="settings_cache_confirm_temp_title">Išvalyti laikinius failus?</string>
-    <string name="settings_cache_confirm_temp_message">Tai ištrins laikinuosius braižymo ir darbo srities failus</string>
-    <string name="settings_cache_confirm_avatars_title">Išvalyti avatarų gnystą?</string>
-    <string name="settings_cache_confirm_avatars_message">Tai ištrins visus įgnystą nuotolinius avatarų vaizdus</string>
-    <string name="settings_cache_confirm_app_icons_title">Išvalyti programėlių piktogramų gnybtą?</string>
+    <string name="settings_cache_confirm_temp_message">Tai ištrins laikinuosius juodraščio ir darbo srities failus</string>
+    <string name="settings_cache_confirm_avatars_title">Išvalyti avatarų talpyklą?</string>
+    <string name="settings_cache_confirm_avatars_message">Tai ištrins visus talpykloje saugomus nuotolinius avatarų vaizdus</string>
+    <string name="settings_cache_confirm_app_icons_title">Išvalyti programėlių piktogramų talpyklą?</string>
     <string name="settings_cache_confirm_app_icons_message">Tai ištrins visas programėlių piktogramas, įskaitant iš „Play Store“ atsisiųstas. Jos grįš, kai programėlės bus vėl rodomos</string>
     <string name="settings_cache_category_downloaded_apks">Atsisiųsti APK</string>
     <string name="settings_cache_category_translations">Vertimai</string>
@@ -1206,8 +1276,8 @@
     <string name="settings_signing_failed_to_generate">Nepavyko sugeneruoti: %1$s</string>
     <string name="settings_signing_generated_button">Raktų saugykla sugeneruota</string>
     <string name="settings_signing_generate_button">Sugeneruoti raktų saugyklą</string>
-    <string name="settings_signing_generate_dialog_title">Naujas raktų saugyklavyklis</string>
-    <string name="settings_signing_generate_dialog_message">Išsaugokite šiuos duomenis. Atnaujinant šiuo raktų saugyklavikiu pasirašytą programėlę, reikia naudoti tą patį saugyklaviklį ir duomenis</string>
+    <string name="settings_signing_generate_dialog_title">Nauja raktų saugykla</string>
+    <string name="settings_signing_generate_dialog_message">Išsaugokite šiuos duomenis. Atnaujinant šia raktų saugykla pasirašytą programėlę, reikia naudoti tą pačią raktų saugyklą ir duomenis</string>
     <string name="settings_signing_generate_dialog_optional">Pasirinktina</string>
     <string name="settings_signing_generate_dialog_choose">Pasirinkite išsaugymo vietą…</string>
     <string name="settings_signing_generate_dialog_required">Aliasas ir rakto slaptažodis negali būti tušti</string>
@@ -1240,13 +1310,13 @@
     <string name="settings_runtime_logs_nothing_captured">Kol kas nieko neužfiksuota. Paleiskite pataisytą programėlę telefone ir bandykite išsaugoti dar kartą</string>
     <!-- Settings - Access Tokens -->
     <string name="settings_section_access_tokens">Prisijungimo raktai</string>
-    <string name="settings_access_tokens_github_description">surašinėjimo prašymų šaltiniams, privačiam repozitorijams ir didesnei „GitHub“ ribai</string>
+    <string name="settings_access_tokens_github_description">Skirta traukimo užklausų šaltiniams, privatiems repozitorijams ir didesnei „GitHub“ ribai</string>
     <string name="settings_access_tokens_gitlab_description">privačių „GitLab“ repozitorijų šaltiniams</string>
     <string name="settings_access_token_create">Sukurkite raktą %1$s</string>
     <string name="settings_access_token_create_description">Atidaro %1$s jau pasirinkta %2$s sritis</string>
     <string name="settings_access_token_checking">Tikrinama per %1$s…</string>
     <string name="settings_access_token_account">Prisijungta prie %1$s kaip %2$s</string>
-    <string name="settings_access_token_rejected">%1$s atmetė šį raktą. Galbūt jis pasenjo arba buvo panaikintas</string>
+    <string name="settings_access_token_rejected">%1$s atmetė šį raktą. Galbūt jis pasibaigė arba buvo panaikintas</string>
     <string name="settings_access_token_unreachable">Nepavyko susisiekti su %1$s, kad būtų galima patikrinti šį raktą</string>
     <!-- Settings - APK Download Helpers -->
     <string name="settings_section_download_helpers">APK atsisiuntimo pagalbos programos</string>
@@ -1262,7 +1332,7 @@
     <string name="settings_download_helpers_add_not_saved">Nepavyko išsaugoti pagalbininko į pagalbininkų aplanką</string>
     <string name="settings_download_helpers_empty_title">Dar nėra jokių pagalbinių programų</string>
     <string name="settings_download_helpers_empty_desc">Vieną kartą paleisk pagalbiniką, kad jį čia užregistruotum, arba pridėk jį rankiniu būdu. Prieš naudojant, Morphe paklaus, ar jam pasitikėti</string>
-    <string name="settings_download_helpers_untrust">Neberinkite pasitikėjimo</string>
+    <string name="settings_download_helpers_untrust">Nebepasitikėti</string>
     <string name="settings_download_helpers_tag_trusted">Patikėta</string>
     <string name="settings_download_helpers_tag_not_trusted">Nepatikėta</string>
     <string name="settings_download_helpers_tag_missing">Trūksta</string>
@@ -1271,7 +1341,7 @@
     <string name="settings_download_helpers_missing_desc">Pagalbiniko failas nerastas. Paleisk jį dar kartą iš naujos vietos arba ištrink jį</string>
     <string name="settings_download_helpers_open_right_away">Iš karto atidaryti pagalbinę programėlę</string>
     <string name="settings_download_helpers_open_right_away_desc">Praleidžia atsisiuntimo meniu ir tiesiogiai atidaro patikimą pagalbininką, kai patikimas tik vienas</string>
-    <string name="settings_download_helpers_batch">Automatiškai atsisiųsti APK pliku grupe</string>
+    <string name="settings_download_helpers_batch">Automatiškai atsisiųsti APK grupėmis</string>
     <string name="settings_download_helpers_batch_desc">Atsisiunčia trūkstamus APK failus eilėje stovančioms programėlėms, naudojant pirmąjį patikimą pagalbininką</string>
     <string name="settings_download_helpers_docs">Kurti pagalbininką?</string>
     <string name="settings_download_helpers_docs_desc">Dokumentacija dėl JAR failo arba vykdomojo pagalbininko, suderinamo su Morphe, kūrimo</string>
@@ -1329,7 +1399,7 @@
     <!-- Result screen: handoff -->
     <string name="handoff_step_patched">1 žingsnis · Modifikuota</string>
     <string name="handoff_step_failed">1 žingsnis · Nepavyko</string>
-    <string name="handoff_step_cancelled">1 žingsnis · Atšaukti</string>
+    <string name="handoff_step_cancelled">1 žingsnis · Atšaukta</string>
     <string name="handoff_tag_install">2 žingsnis · Įdiegti</string>
     <string name="handoff_tag_installing">2 žingsnis · Diegiama</string>
     <string name="handoff_tag_replacing">2 žingsnis · Pakeičiama</string>
@@ -1344,7 +1414,7 @@
     <!-- Wrap the neon-highlighted status phrase in **...** -->
     <string name="handoff_headline_patched">%1$s yra **supatchinta.**</string>
     <string name="handoff_headline_installing">%1$s **diegiama.**</string>
-    <string name="handoff_headline_installed">%1$s yra **diegiama.**</string>
+    <string name="handoff_headline_installed">%1$s yra **įdiegta.**</string>
     <string name="handoff_headline_mounted">%1$s yra **sumontuota.**</string>
     <string name="handoff_headline_not_installed">%1$s yra **supatchinta, bet neįdiegiama.**</string>
     <string name="handoff_headline_not_mounted">%1$s yra **supatchinta, bet nesumontuota.**</string>
@@ -1392,11 +1462,11 @@
     <string name="handoff_check_mount_mismatch">Originali %1$s yra %2$s, tačiau šis APK yra %3$s. Root montavimui reikia sutinkančių versijų</string>
     <string name="handoff_device_ready">Parengta</string>
     <string name="handoff_device_unauthorized">Neautorizuota</string>
-    <string name="handoff_device_offline">פריסי</string>
+    <string name="handoff_device_offline">Neprisijungęs</string>
     <string name="handoff_device_unauthorized_hint">Atrakinkite įrenginį ir sutikite su USB debagingo užklausa</string>
     <string name="handoff_install_on">Įdiegti į %1$s</string>
     <string name="handoff_update_on">Atnaujinti %1$s</string>
-    <string name="handoff_mount_on">Prisijungti prie %1$s</string>
+    <string name="handoff_mount_on">Montuoti ant %1$s</string>
     <string name="handoff_mount_caption">Reikia root prieigos ir sutinkančios originalios programėlės versijos</string>
     <string name="handoff_many_caption">Įdiegti visuose pasirinktuose įrenginiuose</string>
     <string name="handoff_after_links">Tada nukreipti nuorodas</string>
@@ -1406,18 +1476,18 @@
     <string name="handoff_after_links_and_delete_always">Tada nukreipti nuorodas ir ištrinti APK (visada)</string>
     <string name="handoff_change">Pakeisti</string>
     <string name="handoff_waiting">Laukiama įrenginio…</string>
-    <string name="handoff_waiting_caption">Prijunkite įrenginį, kuriame įjungta USB arba Wi-Fi atsistatymo funkcija</string>
+    <string name="handoff_waiting_caption">Prijunkite įrenginį, kuriame įjungta USB arba Wi-Fi derinimo funkcija</string>
     <string name="handoff_waiting_auto">Automatinis diegimas prasideda automatiškai, kai prijungiamas įrenginys</string>
     <string name="handoff_adb_off_title">ADB išjungta</string>
-    <string name="handoff_adb_off_caption">Morphe neperziūri prijungtų įrenginių</string>
+    <string name="handoff_adb_off_caption">Morphe nestebi prijungtų įrenginių</string>
     <string name="handoff_adb_missing_title">ADB nerasta</string>
     <string name="handoff_turn_on_adb">Įjungti ADB</string>
     <string name="handoff_started_by_auto">Pradėta automatinio diegimo režimu</string>
     <string name="handoff_step_replace">Pašalinama esama %1$s…</string>
-    <string name="handoff_step_install">Diegiam…</string>
+    <string name="handoff_step_install">Diegiama…</string>
     <string name="handoff_step_update">Atnaujinama…</string>
     <string name="handoff_step_mount">Montuojama…</string>
-    <string name="handoff_step_links">Kuriamos nuorodų tiesios…</string>
+    <string name="handoff_step_links">Nukreipiamos nuorodos…</string>
     <string name="handoff_step_delete">Trinamas APK…</string>
     <string name="handoff_queued">eilėje</string>
     <string name="handoff_done">baigta</string>
@@ -1431,7 +1501,7 @@
     <string name="handoff_unmount">Atmontuoti</string>
     <string name="handoff_another_phone">Kitas įrenginys</string>
     <string name="handoff_fail_other_key_title">%1$s įrenginyje %2$s naudojamas kitas raktas</string>
-    <string name="handoff_fail_other_key_desc">Įdiegta programėlė yra pasignuota kitu raktu. Pakeiskite ją arba pasignuokite naudojant tą pačią raktų saugyklą. Jei "Morphe Manager" ją pataisė, eksportuokite raktą ten, skiltyje Nustatymai $\to$ Atsarginė kopija $\to$ Pasignuavimo raktas, pasirinkite jį pasignuovimo nustatymuose čia ir pataisykite dar kartą</string>
+    <string name="handoff_fail_other_key_desc">Įdiegta programėlė yra pasirašyta kitu raktu. Pakeiskite ją arba pasirašykite naudojant tą pačią raktų saugyklą. Jei "Morphe Manager" ją pataisė, eksportuokite raktą ten, skiltyje Nustatymai → Atsarginė kopija → Pasirašymo raktas, pasirinkite jį pasirašymo nustatymuose čia ir pataisykite dar kartą</string>
     <string name="handoff_fail_version_title">Netinkama standartinė %1$s versija</string>
     <string name="handoff_fail_version_desc">„Root“ montavimui reikia tos pačios versijos kaip šiam APK. Pirmiausia atnaujinkite standartinę programėlę per „Google Play“</string>
     <string name="handoff_fail_no_stock_title">Standartinė %1$s nėra įdiegta</string>
@@ -1445,7 +1515,7 @@
     <string name="handoff_copy_error">Kopijavimo klaida</string>
     <string name="handoff_signing_settings">Parašymo nustatymai</string>
     <string name="handoff_other_key_title">%2$s įrenginyje %1$s naudojamas kitas raktas</string>
-    <string name="handoff_other_key_desc">"Android" negali atnaujinti programėlės, kuri yra pasignuota kitu raktu. Pakeiskite esamą programėlę arba pasignuokite naudojant tą pačią raktų saugyklą. Jei "Morphe Manager" ją pataisė, eksportuokite raktą ten, skiltyje Nustatymai $\to$ Atsarginė kopija $\to$ Pasignuavimo raktas, pasirinkite jį pasignuovimo nustatymuose čia ir pataisykite dar kartą</string>
+    <string name="handoff_other_key_desc">"Android" negali atnaujinti programėlės, kuri yra pasirašyta kitu raktu. Pakeiskite esamą programėlę arba pasirašykite naudojant tą pačią raktų saugyklą. Jei "Morphe Manager" ją pataisė, eksportuokite raktą ten, skiltyje Nustatymai → Atsarginė kopija → Pasirašymo raktas, pasirinkite jį pasirašymo nustatymuose čia ir pataisykite dar kartą</string>
     <string name="handoff_replace_and_install">Pakeisti ir įdiegti</string>
     <string name="handoff_wipe_title">Pirmiausia pašalinkite %1$s iš %2$s</string>
     <string name="handoff_wipe_desc">Pašalinus programėlę, visi jos duomenys bus ištrinti visam laikui. Pataisyta programėlė bus paleista iš naujo</string>
@@ -1514,6 +1584,7 @@
     <string name="handoff_log_running">vykdoma</string>
     <string name="handoff_log_warn">! įspėjimas</string>
     <string name="handoff_log_kept">palaikyta</string>
+    <string name="handoff_log_patches">%1$d pataisų · %2$s</string>
     <string name="handoff_log_waiting_device">Laukiama įrenginio</string>
     <string name="handoff_log_waiting_you">Laukiama veiksmo</string>
     <string name="handoff_log_adb_off">ADB išjungtas · įdiegimas nepasiekiamas</string>
@@ -1537,7 +1608,7 @@
     <string name="download_helper_open_in_browser_desc">Atidarykite atsisiuntimo puslapį naršyklėje</string>
     <string name="download_helper_untrusted_note">%1$s buvo rasta, tačiau dar nepatikima, todėl čia nesiūloma</string>
     <string name="download_helper_review">Peržiūrėti %1$s</string>
-    <string name="download_helper_trust_title">Pasikelti šios pagalbinės programėlės?</string>
+    <string name="download_helper_trust_title">Pasitikėti šia pagalbine programėle?</string>
     <string name="download_helper_trust_subtitle">Šiame kompiuteryje buvo rastas naujas APK atsisiuntimo pagalbininkas</string>
     <string name="download_helper_version">v%1$s</string>
     <!-- Version and self-reported author of a download helper -->
@@ -1567,7 +1638,7 @@
     <string name="download_helper_step_downloaded">Atsisiųsta</string>
     <string name="download_helper_step_checking">Tikrinamas APK</string>
     <string name="download_helper_step_cancelled">Atšaukta</string>
-    <string name="download_helper_keep_using">Kuriant APK failą, galite toliau naudoti „Morphe“</string>
+    <string name="download_helper_keep_using">Kol APK failas atsisiunčiamas, galite toliau naudoti „Morphe“</string>
     <string name="download_helper_said">Žinutė iš %1$s</string>
     <string name="download_helper_failed_no_reason">Pagalbine programė uždaryta negrąžinus rezultato</string>
     <string name="download_helper_could_not_start">Nepavyko paleidti pagalbinės programės. Patikrinkite, ar failas vis dar egzistuoja ir ar jį galima paleisti šiame kompiuteryje</string>
@@ -1585,8 +1656,8 @@
     <string name="download_helper_other_version">Užprašyta %1$s · ši versija taip pat yra palaikoma</string>
     <!-- Content translation -->
     <string name="automatic">Automatinis</string>
-    <string name="content_translate">Vertinti</string>
+    <string name="content_translate">Versti</string>
     <string name="content_show_original">Originalus</string>
-    <string name="content_translation_failed">Nepavyko išvertinti: %1$s</string>
+    <string name="content_translation_failed">Nepavyko išversti: %1$s</string>
     <string name="content_translation_no_network">Nėra interneto</string>
 </resources>

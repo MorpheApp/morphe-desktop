@@ -54,7 +54,7 @@
     </plurals>
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="one">i-core %1$d</item>
-        <item quantity="other">%1$d cores</item>
+        <item quantity="other">ama-core %1$d</item>
     </plurals>
     <plurals name="patcher_warning_count">
         <item quantity="one">Isixwayiso esisodwa (%1$d)</item>
@@ -105,8 +105,8 @@
         <item quantity="other">%1$d ukukhishwa okudala kunalokhu</item>
     </plurals>
     <plurals name="versions_patch_count">
-        <item quantity="one">%1$d iphetshi</item>
-        <item quantity="other">%1$d amaphetshi</item>
+        <item quantity="one">%1$d i-patch</item>
+        <item quantity="other">%1$d ama-patch</item>
     </plurals>
     <plurals name="versions_app_count">
         <item quantity="one">%1$d ihlelo</item>

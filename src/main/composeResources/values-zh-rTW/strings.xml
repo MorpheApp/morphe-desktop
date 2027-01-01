@@ -260,7 +260,7 @@
     <string name="home_greeting_2">準備讓應用程式重返榮耀了嗎？</string>
     <string name="home_greeting_3">坐穩扶好，準備開修！</string>
     <string name="home_greeting_4">日日是好日，天天零廣告</string>
-    <string name="home_greeting_5">想看廣告？謝謝，再聯絡</string>
+    <string name="home_greeting_5">想看廣告？我也不想</string>
     <string name="home_greeting_6">應用程式不聽話？來好好管教一下</string>
     <string name="home_greeting_7">今日天氣：晴時多雲偶陣修補</string>
     <string name="home_greeting_8">準備好化腐朽為神奇了嗎？</string>
@@ -384,7 +384,7 @@
     <string name="patch_selection_continue_on_error_description">發生錯誤時繼續</string>
     <string name="patch_selection_no_patches_found">找不到修補程式</string>
     <string name="patch_selection_no_source_patches_for_app">您啟用的來源中，沒有任何來源提供此應用程式的修補程式</string>
-    <string name="patch_selection_no_search_matches">沒有符合搜尋條件的修補程式</string>
+    <string name="patch_selection_search_no_matches">沒有符合「%1$s」的修補程式</string>
     <string name="patch_selection_action_patch">修補 (%1$d)</string>
     <string name="patch_selection_filter_selected">已選取</string>
     <string name="patch_selection_configure_options_description">設定選項</string>
@@ -415,7 +415,7 @@
     <string name="patch_selection_arch_keep">保留</string>
     <string name="patch_selection_arch_strip">移除</string>
     <string name="patch_selection_arch_not_in_apk">不在 APK 中</string>
-    <string name="patch_selection_no_matches_in_bundle">此修補程式集中沒有相符項目</string>
+    <string name="patch_selection_bundle_search_no_matches">此修補程式集中沒有符合「%1$s」的項目</string>
     <string name="patch_selection_error_patches_file_missing">修補程式檔案遺失且無法下載：%1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">無法列出修補程式：%1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">預覽等效的 CLI 命令</string>
@@ -710,6 +710,22 @@
     <string name="sources_page_summary">已啟用 %1$d 個（共 %2$d 個），%4$d 個應用程式中包含 %3$d 個修補程式</string>
     <string name="sources_page_priority_hint">拖曳來源以設定優先順序。當兩個來源包含相同修補程式時，數字較小者優先</string>
     <string name="sources_page_reloading">正在重新載入來源…</string>
+    <string name="sources_page_reorder_disabled_hint">請切換至手動排序並清除篩選條件，以將來源拖曳至優先順序</string>
+    <string name="sources_sort_manual">手動</string>
+    <string name="sources_sort_enabled_first">已啟用優先</string>
+    <string name="sources_sort_last_updated">最後更新</string>
+    <string name="sources_sort_name_asc">名稱（A 到 Z）</string>
+    <string name="sources_sort_name_desc">名稱（Z 到 A）</string>
+    <string name="sources_filter_all">全部</string>
+    <string name="sources_filter_enabled">已啟用</string>
+    <string name="sources_filter_disabled">已停用</string>
+    <string name="sources_filter_needs_attention">需要注意</string>
+    <string name="sources_search_hint">搜尋來源或應用程式</string>
+    <string name="sources_search_no_matches">沒有符合「%1$s」的來源</string>
+    <string name="sources_filter_empty_enabled">沒有已啟用的來源</string>
+    <string name="sources_filter_empty_disabled">沒有已停用的來源</string>
+    <string name="sources_filter_empty_issues">沒有需要注意的來源</string>
+    <string name="sources_clear_filters">顯示所有來源</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">從 Manager 匯入</string>
     <string name="sources_import_step_export">在 Morphe Manager 中，開啟「設定」→「備份」→「Morphe 設定」並點擊「匯出」</string>
@@ -762,6 +778,7 @@
     <string name="source_card_priority">優先順序 %1$d</string>
     <string name="source_card_enable_description">啟用 %1$s</string>
     <string name="versions_search_hint">搜尋版本</string>
+    <string name="versions_rail_search_no_matches">沒有符合「%1$s」的版本</string>
     <string name="versions_in_use">使用中</string>
     <string name="versions_downloaded">已下載</string>
     <string name="versions_following_stable">追蹤穩定版</string>
@@ -784,6 +801,7 @@
     <string name="versions_universal_scope">任何應用程式</string>
     <string name="versions_new_app">新支援</string>
     <string name="versions_search_apps_and_patches">搜尋應用程式與修補程式</string>
+    <string name="versions_search_no_matches">沒有符合「%1$s」的應用程式或補丁</string>
     <string name="versions_patch_removed">已移除</string>
     <string name="versions_patch_off">預設關閉</string>
     <string name="versions_patch_off_tip">除非手動啟用，否則預設停用</string>
@@ -905,8 +923,8 @@
     <string name="home_multi_source_hint_title">已啟用多個修補來源</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">開源授權</string>
-    <string name="licenses_dialog_empty_failed">// 無法載入授權</string>
-    <string name="licenses_dialog_empty_no_matches">// 沒有相符項目</string>
+    <string name="licenses_dialog_empty_failed">無法載入授權</string>
+    <string name="licenses_search_no_matches">沒有符合「%1$s」的程式庫</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d 相符</string>
     <string name="licenses_search_placeholder">搜尋程式庫、SPDX id、uniqueId…</string>
     <string name="licenses_row_authors_label">作者</string>
@@ -915,7 +933,7 @@
     <string name="licenses_notice_button">聲明</string>
     <string name="licenses_notice_title">Morphe 聲明</string>
     <string name="licenses_notice_subtitle">GPLv3 第 7 條要求的姓名標示與免責聲明</string>
-    <string name="licenses_text_not_bundled">// 未隨附完整授權條款文字</string>
+    <string name="licenses_text_not_bundled">未隨附完整的授權文本</string>
     <string name="licenses_text_open_canonical">開啟正式的授權條款文字：</string>
     <string name="licenses_text_open_license_button">開啟授權</string>
     <!-- Settings -->
@@ -956,7 +974,7 @@
     <string name="settings_language_display_title">顯示語言</string>
     <string name="settings_language_display_desc">由社群在 Crowdin 上翻譯</string>
     <string name="settings_reset_appearance">重設外觀</string>
-    <string name="settings_search_no_results_for">沒有符合「%1$s」的項目</string>
+    <string name="settings_search_no_results_for">沒有符合「%1$s」的設定</string>
     <string name="settings_lock_title">正在修補 %1$s</string>
     <string name="settings_lock_title_unknown">修補</string>
     <string name="settings_lock_description">在修補過程中，影響修補輸出的設定將被鎖定。外觀設定仍然可用</string>
@@ -1095,7 +1113,7 @@
     <string name="settings_section_language">語言</string>
     <string name="settings_language_dialog_title">應用程式語言</string>
     <string name="settings_language_translate_title">協助翻譯 Morphe</string>
-    <string name="settings_language_search_no_results">找不到結果</string>
+    <string name="settings_language_search_no_matches">沒有符合「%1$s」的語言</string>
     <string name="settings_appearance_translation_language">將內容翻譯為</string>
     <string name="settings_appearance_translation_language_automatic_description">應用程式語言，或當應用程式為英文時使用系統語言</string>
     <string name="settings_section_theme">主題</string>
@@ -1435,7 +1453,7 @@
     <string name="handoff_phone_description">%1$s，裝置</string>
     <string name="handoff_check_checking">正在檢查裝置……</string>
     <string name="handoff_check_fresh">未安裝 %1$s · 全新安裝</string>
-    <string name="handoff_check_update">已安裝 %1$s (Morphe) · 更新就緒並保留應用程式數據</string>
+    <string name="handoff_check_update">已安裝 %1$s (Morphe) · 就地更新並保留應用程式資料</string>
     <string name="handoff_check_installed">已安裝 %1$s · 將被取代</string>
     <string name="handoff_check_next_to_stock">已安裝原廠 %1$s · 將與原廠應用程式並存</string>
     <string name="handoff_check_other_key">%1$s 使用不同的金鑰簽署 · 標準安裝將失敗</string>
@@ -1501,7 +1519,7 @@
     <string name="handoff_replace_and_install">替換並安裝</string>
     <string name="handoff_wipe_title">請先從 %2$s 解除安裝 %1$s</string>
     <string name="handoff_wipe_desc">解除安裝將永久刪除所有應用程式數據。修補後的應用程式將重新開始</string>
-    <string name="handoff_uninstall_and_install">解除掛載並安裝</string>
+    <string name="handoff_uninstall_and_install">解除安裝並安裝</string>
     <string name="handoff_install_anyway">仍然安裝</string>
     <string name="handoff_also">此外</string>
     <string name="handoff_temp_cleaned">已清理暫存檔案</string>

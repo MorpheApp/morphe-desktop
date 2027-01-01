@@ -9,8 +9,8 @@
         <item quantity="other">%1$d gepatchte toepassings geïnstalleer</item>
     </plurals>
     <plurals name="home_blocked_source_subtitle">
-        <item quantity="one">%1$d geblokkeerde kolwerbron is gedeaktiveer. Hersien en verwyder dit in Bronne</item>
-        <item quantity="other">%1$d geblokkeerde kolwerbronne is gedeaktiveer. Hersien en verwyder hulle in Bronne</item>
+        <item quantity="one">%1$d geblokkeerde patchbron is gedeaktiveer. Hersien en verwyder dit in Bronne</item>
+        <item quantity="other">%1$d geblokkeerde patchbronne is gedeaktiveer. Hersien en verwyder hulle in Bronne</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d reël is na %2$s gestoor</item>
