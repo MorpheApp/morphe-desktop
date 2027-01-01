@@ -211,11 +211,10 @@ fun parseCliOptionValue(value: String?): Any? {
 
         value.startsWith("\"") && value.endsWith("\"") -> value.substring(1, value.length - 1)
         value.startsWith("'") && value.endsWith("'") -> value.substring(1, value.length - 1)
-        value.endsWith("f") -> value.dropLast(1).toFloatOrNull() ?: value
         value.endsWith("L") -> value.dropLast(1).toLongOrNull() ?: value
         value.equals("true", ignoreCase = true) -> true
         value.equals("false", ignoreCase = true) -> false
-        // A number written differently, such as 1.10 or 007, stays text until the option type is known
+        // A number written differently, such as 1.10, 007 or 1.0f, stays text until the option type is known
         value.toIntOrNull()?.toString() == value -> value.toInt()
         value.toLongOrNull()?.toString() == value -> value.toLong()
         value.toDoubleOrNull()?.toString() == value -> value.toDouble()
