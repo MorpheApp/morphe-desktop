@@ -6,11 +6,13 @@
 package app.morphe.gui
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.awt.ComposeWindow
@@ -30,6 +32,7 @@ import app.morphe.engine.SelfUpdater
 import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.util.Logger
 import app.morphe.engine.workspace.WorkspaceManager
+import app.morphe.gui.data.model.WindowPreferences
 import app.morphe.gui.data.repository.ActiveMode
 import app.morphe.gui.data.repository.ConfigRepository
 import app.morphe.gui.data.repository.PatchSourceManager
@@ -54,6 +57,9 @@ import javax.imageio.ImageIO
 import javax.swing.SwingUtilities
 import javax.swing.UIManager
 import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.runBlocking
 import org.jetbrains.skia.Image
 import org.koin.core.context.startKoin
@@ -85,9 +91,10 @@ fun launchGui(args: Array<String>) {
         modules(appModule)
     }.koin
     val patchSourceManager = koin.get<PatchSourceManager>()
+    val configRepository = koin.get<ConfigRepository>()
     val [config, engineConfig] = runBlocking {
         patchSourceManager.initialize()
-        koin.get<ConfigRepository>().loadConfig() to koin.get<EngineConfigRepository>().loadConfig()
+        configRepository.loadConfig() to koin.get<EngineConfigRepository>().loadConfig()
     }
     applyLocale(config.language)
     val initialSimplifiedMode = when {
@@ -127,12 +134,19 @@ fun launchGui(args: Array<String>) {
         })
     }
 
-    val normalSize = DpSize(1024.dp, 768.dp) * uiScale
+    val startMaximized = config.window.maximized
+    val maximizedSize = GraphicsEnvironment.getLocalGraphicsEnvironment().maximumWindowBounds
+        .run { DpSize(width.dp, height.dp) }
+    // Clamp to current screen bounds in case the size was saved on a larger monitor.
+    val normalSize = DpSize(
+        (config.window.width.dp * uiScale).coerceAtMost(maximizedSize.width),
+        (config.window.height.dp * uiScale).coerceAtMost(maximizedSize.height),
+    )
     val windowState = rememberWindowState(
-        placement = WindowPlacement.Maximized,
-        size = if (X11UiScale.isX11) {
-            // X11 only maximizes once mapped, so start at maximized bounds for initial layout.
-            GraphicsEnvironment.getLocalGraphicsEnvironment().maximumWindowBounds.run { DpSize(width.dp, height.dp) }
+        placement = if (startMaximized) WindowPlacement.Maximized else WindowPlacement.Floating,
+        size = if (X11UiScale.isX11 && startMaximized) {
+            // X11 maximizes only after the window is shown; seed initial bounds to avoid layout jump.
+            maximizedSize
         } else {
             normalSize
         },
@@ -140,6 +154,27 @@ fun launchGui(args: Array<String>) {
     )
     var isReady by remember { mutableStateOf(false) }
     val background = Color(baseColorScheme(config.getThemePreference(), config.getThemeStyle()).surface.toArgb())
+
+    LaunchedEffect(isReady) {
+        if (!isReady) return@LaunchedEffect
+        snapshotFlow { Triple(windowState.placement, windowState.size, windowState.isMinimized) }
+            .collectLatest { [placement, size, isMinimized] ->
+                // Debounce rapid resize events and wait for separate size/placement updates to settle.
+                delay(500.milliseconds)
+                if (isMinimized) return@collectLatest
+                configRepository.updateWindow {
+                    if (placement == WindowPlacement.Floating) {
+                        WindowPreferences(
+                            maximized = false,
+                            width = (size.width.value / uiScale).roundToInt(),
+                            height = (size.height.value / uiScale).roundToInt(),
+                        )
+                    } else {
+                        it.copy(maximized = true)
+                    }
+                }
+            }
+    }
 
     SwingWindow(
         onCloseRequest = ::exitApplication,
@@ -186,7 +221,7 @@ fun launchGui(args: Array<String>) {
                             if (frames > 1) {
                                 drawThenShow(frames - 1)
                             } else {
-                                if (X11UiScale.isX11) prepareX11Window(window, normalSize, background)
+                                if (X11UiScale.isX11) prepareX11Window(window, normalSize.takeIf { startMaximized }, background)
                                 isReady = true
                             }
                         }
@@ -201,26 +236,28 @@ fun launchGui(args: Array<String>) {
 
 /**
  * Applies native X11 tweaks right before showing the window: sets the restore (un-maximized) bounds
- * to [normalSize], fills the canvas background with [background] to avoid a black flash, and sets
- * NorthWest bit gravity so X11 doesn't clear drawn pixels on resize.
+ * to [restoreSize] if the window starts maximized, fills the canvas background with [background] to
+ * avoid a black flash, and sets NorthWest bit gravity so X11 doesn't clear drawn pixels on resize.
  */
-private fun prepareX11Window(window: ComposeWindow, normalSize: DpSize, background: Color) {
+private fun prepareX11Window(window: ComposeWindow, restoreSize: DpSize?, background: Color) {
     try {
         val x11 = X11.INSTANCE
         val display = x11.XOpenDisplay(null) ?: return
 
-        val scale = window.graphicsConfiguration.defaultTransform.scaleX
-        val insets = window.insets
-        val width = normalSize.width.value - insets.left - insets.right
-        val height = normalSize.height.value - insets.top - insets.bottom
-        x11.XMoveResizeWindow(
-            display,
-            X11.Window(Native.getWindowID(window)),
-            ((window.x + (window.width - width) / 2) * scale).roundToInt(),
-            ((window.y + (window.height - height) / 2) * scale).roundToInt(),
-            (width * scale).roundToInt(),
-            (height * scale).roundToInt(),
-        )
+        if (restoreSize != null) {
+            val scale = window.graphicsConfiguration.defaultTransform.scaleX
+            val insets = window.insets
+            val width = restoreSize.width.value - insets.left - insets.right
+            val height = restoreSize.height.value - insets.top - insets.bottom
+            x11.XMoveResizeWindow(
+                display,
+                X11.Window(Native.getWindowID(window)),
+                ((window.x + (window.width - width) / 2) * scale).roundToInt(),
+                ((window.y + (window.height - height) / 2) * scale).roundToInt(),
+                (width * scale).roundToInt(),
+                (height * scale).roundToInt(),
+            )
+        }
 
         window.contentPane.findCanvas()?.let { canvas ->
             val attributes = X11.XSetWindowAttributes().apply {

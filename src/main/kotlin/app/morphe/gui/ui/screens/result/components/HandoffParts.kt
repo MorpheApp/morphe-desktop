@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
@@ -54,6 +53,8 @@ import app.morphe.gui.ui.components.MorpheIconButtonVariant
 import app.morphe.gui.ui.components.MorphePanel
 import app.morphe.gui.ui.components.MorpheProgressRing
 import app.morphe.gui.ui.components.MorpheTooltip
+import app.morphe.gui.ui.components.maxWidth
+import app.morphe.gui.ui.components.rememberLabelColumnWidth
 import app.morphe.gui.ui.components.staggeredEntrance
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.patching.components.PatchingReportButton
@@ -180,7 +181,7 @@ internal fun HandoffPhoneCheck(
 ) {
     val warn = tone == MorpheBadgeTone.Warning
     MorphePanel(
-        modifier = modifier.widthIn(max = maxWidth),
+        modifier = modifier.maxWidth(maxWidth),
         color = if (warn) tone.container.copy(alpha = 0.08f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.015f),
         border = outlineStroke(if (warn) tone.content.copy(alpha = 0.4f) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
     ) {
@@ -271,6 +272,11 @@ data class RunLogLine(
     val state: LogLineState,
 )
 
+private val RunLogVerbMinWidth = 64.dp
+
+@Composable
+private fun runLogVerbStyle() = MorpheTheme.typography.codeExtraSmall.copy(letterSpacing = 0.12.em)
+
 /** The step-by-step of what happened to this APK, sliding in from the side. */
 @Composable
 internal fun RunLogDrawer(
@@ -316,9 +322,10 @@ internal fun RunLogDrawer(
                     onClick = onClose,
                 )
             }
+            val verbWidth = rememberLabelColumnWidth(lines.map { it.verb.uppercase() }, runLogVerbStyle(), RunLogVerbMinWidth)
             LazyColumn(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
                 itemsIndexed(lines, key = { index, line -> "$index:${line.verb}" }) { index, line ->
-                    RunLogRow(line, Modifier.staggeredEntrance(index, stepMillis = 40L, startMillis = 0L))
+                    RunLogRow(line, verbWidth, Modifier.staggeredEntrance(index, stepMillis = 40L, startMillis = 0L))
                 }
             }
         }
@@ -326,7 +333,7 @@ internal fun RunLogDrawer(
 }
 
 @Composable
-private fun RunLogRow(line: RunLogLine, modifier: Modifier = Modifier) {
+private fun RunLogRow(line: RunLogLine, verbWidth: Dp, modifier: Modifier = Modifier) {
     val rule = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
     val mute = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText)
     val accent: Color = when (line.state) {
@@ -349,9 +356,9 @@ private fun RunLogRow(line: RunLogLine, modifier: Modifier = Modifier) {
         Text(line.time, style = MorpheTheme.typography.codeSmall, color = mute, modifier = Modifier.width(58.dp))
         Text(
             text = line.verb.uppercase(),
-            style = MorpheTheme.typography.codeExtraSmall.copy(letterSpacing = 0.12.em),
+            style = runLogVerbStyle(),
             color = verbColor,
-            modifier = Modifier.width(64.dp),
+            modifier = Modifier.width(verbWidth),
         )
         Text(
             text = line.text,

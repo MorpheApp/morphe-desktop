@@ -17,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.gui.ui.screens.home.HomeUiState
@@ -44,6 +45,10 @@ internal fun HomeSplitLayout(
     isBatchRunning: Boolean = false,
     onPatchOutdatedAll: () -> Unit = {},
     onBatchPatchSelected: (List<String>) -> Unit = {},
+    onRequestHideApp: (HomeAppEntry) -> Unit = {},
+    onHidePackages: (List<String>) -> Unit = {},
+    onUnhidePackages: (List<String>) -> Unit = {},
+    onRequestUnhideAll: (Int) -> Unit = {},
     selectedPackage: String? = null,
     onSelectPackage: (String?) -> Unit = {},
     groupBySource: Boolean = uiState.groupBySource,
@@ -80,12 +85,7 @@ internal fun HomeSplitLayout(
     }
 
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
-        val inspectorWidth = when {
-            maxWidth < 980.dp -> 340.dp
-            maxWidth < 1260.dp -> 350.dp
-            maxWidth < 1600.dp -> 360.dp
-            else -> 380.dp
-        }
+        val inspectorWidth = homeInspectorWidth(maxWidth)
 
         Row(modifier = Modifier.fillMaxSize()) {
             SupportedAppsListPane(
@@ -108,6 +108,11 @@ internal fun HomeSplitLayout(
                 sortMode = uiState.sortMode,
                 onSortModeChange = onSortModeChange,
                 onBatchPatchSelected = onBatchPatchSelected,
+                hiddenPackages = uiState.hiddenPackages,
+                onRequestHideApp = onRequestHideApp,
+                onHidePackages = onHidePackages,
+                onUnhidePackages = onUnhidePackages,
+                onRequestUnhideAll = onRequestUnhideAll,
                 hasPendingBatchQueue = hasPendingBatchQueue,
                 isBatchRunning = isBatchRunning,
                 modifier = Modifier
@@ -142,6 +147,9 @@ internal fun HomeSplitLayout(
                 onOpenPatchedFolder = onOpenPatchedFolder,
                 onOpenFullOptions = onShowDetail,
                 onPatchOutdatedAll = onPatchOutdatedAll,
+                hiddenPackages = uiState.hiddenPackages,
+                onRequestHideApp = onRequestHideApp,
+                onUnhideApp = { entry -> onUnhidePackages(listOf(entry.packageName)) },
                 installingPackage = installingPackage,
                 preparingPatch = preparingPatch,
                 patchPrepProgress = patchPrepProgress,
@@ -151,4 +159,11 @@ internal fun HomeSplitLayout(
             )
         }
     }
+}
+
+internal fun homeInspectorWidth(maxWidth: Dp): Dp = when {
+    maxWidth < 980.dp -> 340.dp
+    maxWidth < 1260.dp -> 350.dp
+    maxWidth < 1600.dp -> 360.dp
+    else -> 380.dp
 }

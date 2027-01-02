@@ -15,6 +15,9 @@
     <string name="close">Затвори</string>
     <string name="trust">Поверење</string>
     <string name="delete">Избриши</string>
+    <string name="hide">Сакриј</string>
+    <string name="hidden">Скривено</string>
+    <string name="unhide">Прикажи</string>
     <string name="disabled_while_patching">Онемогућено током примене закрпа</string>
     <string name="drop_apk_here">Превуците APK фајл(ове) овде</string>
     <string name="release_to_drop">Отпустите за испуштање</string>
@@ -121,7 +124,7 @@
     <string name="adb_error_storage">Нема довољно простора за складиштење на уређају</string>
     <string name="adb_error_invalid_apk">Неисправна APK датотека</string>
     <string name="adb_error_no_certificates">APK није правилно потписан</string>
-    <string name="adb_error_update_incompatible">Некомпаibilno ажеурирање, потписи се не поклапају. Прво деинсталирајте постојећу апликацију са сваког корисника и профила (нпр. профил за посао, Private Space, Secure Folder)</string>
+    <string name="adb_error_update_incompatible">Некомпатибилно ажурирање, потписи се не поклапају. Прво деинсталирајте постојећу апликацију са сваког корисника и профила (нпр. профил за посао, Private Space, Secure Folder)</string>
     <string name="adb_error_user_restricted">Инсталација је ограничена подешавањима корисника</string>
     <string name="adb_error_verification_failure">Провера пакета није успела</string>
     <string name="adb_error_generic">Инсталација није успела: %1$s</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Деинсталирај %1$s?</string>
     <string name="home_dialog_uninstall_message">Ово уклања %1$s са повезаног уређаја. Закрпљени APK на диску и ваша историја се чувају осим ако испод не одлучите другачије</string>
     <string name="home_dialog_uninstall_also_forget">Такође уклони из „Твоје апликације“</string>
+    <string name="home_dialog_hide_title">Сакриј %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s ће бити скривено са листе апликација. Можете га вратити у било ком тренутку из картице Скривено или га пронаћи путем претраге</string>
+    <string name="home_dialog_unhide_all_title">Прикажи све апликације?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Управљај изворима</string>
     <string name="home_header_multi_source_hint">Закрпе из свих омогућених извора се обједињују. Управљајте дугметом извора изнад</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Све</string>
     <string name="home_filter_updates">Ажурирања</string>
     <string name="home_filter_on_device">На уређају</string>
+    <string name="home_filter_hidden">Скривено</string>
+    <string name="home_all_apps_hidden_title">Све апликације су скривене</string>
+    <string name="home_all_apps_hidden_subtitle">Сакрили сте сваку апликацију у каталогу</string>
+    <string name="home_no_hidden_apps">Нема скривених апликација</string>
     <string name="home_group_by_source">По извору</string>
     <string name="home_group_other">Остало</string>
     <string name="home_card_recommended_version">Препоручено · %1$s</string>
@@ -234,10 +244,10 @@
     <string name="home_card_patched_version">Закрпљено · %1$s</string>
     <string name="home_card_update_to_version">Доступно ажурирање · %1$s</string>
     <string name="home_inspector_staged_apk">Припремљени APK</string>
-    <string name="home_inspector_last_patched">Последњи пут исправљено</string>
+    <string name="home_inspector_last_patched">Последњи пут закрпљено</string>
     <string name="home_inspector_open_folder">Отвори фолдер са излазом</string>
     <string name="home_inspector_full_options">Пуне опције…</string>
-    <string name="home_inspector_download_apk">Преузми kompatibilan APK</string>
+    <string name="home_inspector_download_apk">Преузми компатибилан APK</string>
     <string name="home_inspector_stable_hint">Препоручено за најбољу стабилност</string>
     <string name="home_inspector_experimental_hint">Може садржати нетестиране измене</string>
     <string name="home_inspector_all_stable_versions">Све подржане стабилне верзије</string>
@@ -246,16 +256,16 @@
     <string name="home_inspector_updates_title">Доступна ажурирања (%1$d)</string>
     <string name="home_inspector_idle_hint">Изаберите било коју апликацију да испитате верзије, изворе &amp; линкове за преузимање</string>
     <!-- Home Screen - Time-of-day greetings -->
-    <string name="home_greeting_1">Коју апликацију желите да печујете?</string>
+    <string name="home_greeting_1">Коју апликацију желите да закрпите?</string>
     <string name="home_greeting_2">Спремни сте да апликације поново учините легендарним?</string>
-    <string name="home_greeting_3">Вежите се, време је за печовање</string>
+    <string name="home_greeting_3">Вежите се, време је за закрпљивање</string>
     <string name="home_greeting_4">Још један дан, још једно ремек-дело без реклама</string>
     <string name="home_greeting_5">Желите да гледате рекламе? Ни ја</string>
     <string name="home_greeting_6">Учинимо да ваше апликације буду добре</string>
     <string name="home_greeting_7">Данашња прогноза: 100% шанси за закрпљивање</string>
     <string name="home_greeting_8">Спремни да промените просечно у сјајно?</string>
     <string name="home_greeting_9">Спасавамо апликације од њих самих од данас</string>
-    <string name="home_greeting_10">Покренуто кафеином и добрим печовима</string>
+    <string name="home_greeting_10">Покрећу је кафеин и добре закрпе</string>
     <string name="home_greeting_morning_1">Устани и закрпи</string>
     <string name="home_greeting_morning_2">Добро јутро! Апликације се саме неће закрпити.</string>
     <string name="home_greeting_afternoon_1">Поподневна клонулост? Закрпи нешто</string>
@@ -272,9 +282,21 @@
     <string name="home_greeting_super_late_3">У овом тренутку, останите будни и закрпите</string>
     <string name="home_greeting_super_late_4">Ви и сервери, обоје будни</string>
     <string name="home_greeting_super_late_5">Ноћни и продуктивни</string>
+    <string name="home_greeting_halloween_1">Трик или закрпа?</string>
+    <string name="home_greeting_halloween_2">Нема духова у овим APK-овима, проверили смо</string>
+    <string name="home_greeting_halloween_3">Језива сезона, свеже закрпе</string>
+    <string name="home_greeting_halloween_4">Нешто опако овамо крпи</string>
+    <string name="home_greeting_winter_1">Срећни празници, свеже закрпе</string>
+    <string name="home_greeting_winter_2">Нека пада снег, нека падају закрпе</string>
+    <string name="home_greeting_winter_3">Нова година, нове закрпе</string>
+    <string name="home_greeting_winter_4">Крпећи кроз снег</string>
+    <string name="home_greeting_new_year_1">Срећна Нова година!</string>
+    <string name="home_greeting_new_year_2">Одбројавамо до свежих закрпа</string>
+    <string name="home_greeting_new_year_3">Нова година, исте апликације без реклама</string>
+    <string name="home_greeting_new_year_4">Напоље са старим верзијама, унутра с новим</string>
     <string name="home_action_reinstall_to_device">Поново инсталирај (ADB)</string>
     <string name="home_drag_overlay_title">Превуците APK(s) било где за пачовање</string>
-    <string name="home_drag_overlay_subtitle">Превуците 1 датоку за припрему &amp; преглед · Превуците 2+ датоке за отварање Batch Patcher-а</string>
+    <string name="home_drag_overlay_subtitle">Превуците 1 датотеку за припрему &amp; преглед · Превуците 2+ датотеке за отварање Batch Patcher-а</string>
     <string name="home_filter_pin_tooltip">Отвори Почетну на овој картици</string>
     <string name="home_filter_pinned_tooltip">Почетна се отвара на овој картици</string>
     <string name="home_filter_pin_description">Отвори Почетну на %1$s</string>
@@ -286,6 +308,9 @@
     <string name="home_action_update">Ажурирај</string>
     <string name="home_action_repatch">Поново закрпи</string>
     <string name="home_action_uninstalling">Деинсталирање…</string>
+    <string name="home_action_hide_app">Сакриј апликацију</string>
+    <string name="home_action_unhide_app">Прикажи апликацију</string>
+    <string name="home_action_unhide_all">Прикажи све</string>
     <string name="home_detail_source_apk_label">Изворни APK</string>
     <string name="home_detail_patch_bundle_label">Пакет закрпа</string>
     <string name="home_detail_no_sources_enabled">Нема омогућених извора</string>
@@ -324,12 +349,13 @@
     <string name="home_detail_source_removed">Уклоњено</string>
     <string name="home_detail_source_disabled_sub">Извор је онемогућен у Изворима. Омогући га да поново примениш исправку</string>
     <string name="home_detail_source_disabled_alternatives_sub">Оригинални извор је онемогућен. Изаберите алтернативни извор или га поново омогућите у Изворима</string>
-    <string name="home_detail_no_compatible_source">Нема омогућеног kompatibilnog извора</string>
+    <string name="home_detail_no_compatible_source">Нема омогућеног компатибилног извора</string>
     <string name="home_detail_choose_source">Изаберите извор за патчевање</string>
     <string name="home_advice_unsupported_by_patches">v%1$s више није подржана од стране најновијих закрпа</string>
     <string name="home_date_yesterday">јуче</string>
     <string name="home_date_seconds_ago">пре %1$ds</string>
     <string name="home_date_minutes_ago">пре %1$dm</string>
+    <string name="home_date_hours_ago">пре %1$dч</string>
     <string name="home_date_days_ago">пре %1$d дана</string>
     <string name="home_your_apps_empty_title">Још нема закрпљених апликација</string>
     <string name="home_your_apps_empty_subtitle">Закрпите апликацију и она ће се појавити овде</string>
@@ -353,11 +379,12 @@
     <string name="patch_selection_cmd_preview">Преглед команде</string>
     <string name="patch_selection_root_mode_description">Режим монтирања рута</string>
     <string name="patch_selection_lock_unavailable">Недоступно за root mount</string>
+    <string name="patch_selection_lock_required">Обавезно</string>
     <string name="patch_selection_continue_on_error_tooltip">Настави закрпљивање чак и ако закрпа не успе</string>
     <string name="patch_selection_continue_on_error_description">Настави при грешци</string>
     <string name="patch_selection_no_patches_found">Нема пронађених закрпа</string>
     <string name="patch_selection_no_source_patches_for_app">Ниједан од ваших омогућених извора нема закрпе за ову апликацију</string>
-    <string name="patch_selection_no_search_matches">Нема закрпа које одговарају вашој претрази</string>
+    <string name="patch_selection_search_no_matches">Нема закрпа које одговарају "%1$s"</string>
     <string name="patch_selection_action_patch">Закрпи (%1$d)</string>
     <string name="patch_selection_filter_selected">Изабрано</string>
     <string name="patch_selection_configure_options_description">Подеси опције</string>
@@ -388,7 +415,7 @@
     <string name="patch_selection_arch_keep">задржи</string>
     <string name="patch_selection_arch_strip">уклони</string>
     <string name="patch_selection_arch_not_in_apk">није у apk-у</string>
-    <string name="patch_selection_no_matches_in_bundle">Нема подударања у овом пакету</string>
+    <string name="patch_selection_bundle_search_no_matches">Нема закрпа у овом пакету које одговарају "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Датотека закрпа недостаје и није могла бити преузета: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Листање закрпа није успело: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Прикажи преглед еквивалентне CLI команде</string>
@@ -462,20 +489,46 @@
     <string name="patching_banner_native_libs_kept">Задржано</string>
     <string name="patching_banner_native_libs_stripped">Уклоњено</string>
     <string name="patching_error_failed_patches">Неуспеле закрпе: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Преображавамо вашу апликацију у нешто невероватно… 🏆</string>
+    <string name="patcher_message_2">Учимо старе апликације новим триковима… 🎩</string>
+    <string name="patcher_message_3">Радимо дигитални сервис ваше апликације… 🔧</string>
+    <string name="patcher_message_4">Кувамо дигиталну магију… ☕</string>
+    <string name="patcher_message_5">Препоручује се пауза за кафу… ☕</string>
+    <string name="patcher_message_6">Погледајте напоље, лепо је тамо… 🌤️</string>
+    <string name="patcher_message_7">Подешавамо 1 и 0… 🤖</string>
+    <string name="patcher_message_8">Расплитање дигиталних шпагетија… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Поправљамо грешке у незакрпљеној апликацији… 🪲</string>
+    <string name="patcher_message_10">Вредни патчеви вреде чекања… ⏳</string>
+    <string name="patcher_message_11">Полирање пиксела док не засијају… 💎</string>
+    <string name="patcher_message_12">Молимо останите седети док капетан не искључи знак „Закрпљивање у току”… 💺✈️</string>
+    <string name="patcher_message_13">Кување ваше закрпљене апликације, вруће и свеже… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Љубазно преговарање са бајткодом… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Сви системи су у нормали… путања закрпљивања је стабилна… 🚀</string>
+    <string name="patcher_message_16">Цедимо додатну снагу, као сок из дигиталног лимона… 🍋</string>
+    <string name="patcher_message_17">Подстичемо апликацију да прихвати своје ново, боље ја… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Промена суперпозиције апликације из незакрпљене у закрпљену… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Ваша апликација има повишену температуру, а једини лек су додатне закрпе… 🩺🔔</string>
+    <string name="patcher_message_20">Уклањање бесмислица. Молимо почекајте… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Закрпи другу</string>
     <string name="patcher_report_title">Извештај о закрпљивању</string>
     <string name="patcher_report_warnings">Упозорења</string>
     <string name="patcher_report_logs">Дневници</string>
     <string name="patcher_report_copied">Извештај о закрпљивању је копиран</string>
-    <string name="patcher_failed_to_apply">Није успело примена %1$s</string>
+    <string name="patcher_failed_to_apply">Примена %1$s није успела</string>
     <string name="patcher_error_details">Детаљи о грешци</string>
     <string name="patcher_error_dialog_diagnostics">Дијагностика</string>
     <string name="patcher_error_technical">Технички детаљи</string>
     <string name="patcher_change_patches">Промени закрпе</string>
     <string name="patcher_cancelled_card_title">Није креиран излазни APK</string>
     <string name="patcher_cancelled_card_desc_expert">Ваш оригинални APK је остао непромењен. Прилагодите свој избор закрпе или поново започните са Почетног екрана</string>
-    <string name="patcher_cancelled_card_desc_simple">Ваш оригинални APK је остао непромењен. Поново започните са Почетног екрана да biste поново применили закрпу</string>
+    <string name="patcher_cancelled_card_desc_simple">Ваш оригинални APK је остао непромењен. Почните испочетка са почетног екрана да бисте поново применили закрпе</string>
     <string name="patcher_field_app">Апликација</string>
     <string name="patcher_field_package">Пакет</string>
     <string name="patcher_field_failed_patch">Неуспешна закрпа</string>
@@ -518,7 +571,7 @@
     <string name="batch_patch_action_exclude">Искључи</string>
     <string name="batch_patch_action_include">Укључи</string>
     <string name="batch_patch_action_install">Инсталирај</string>
-    <string name="batch_patch_action_mount">Прикачи</string>
+    <string name="batch_patch_action_mount">Монтирај</string>
     <string name="batch_patch_action_view_error">Прикажи грешку</string>
     <string name="batch_patch_action_save_selection">Сачувај селекцију (%1$d)</string>
     <string name="batch_patch_state_needs_apk">Потребан APK</string>
@@ -657,6 +710,36 @@
     <string name="sources_page_summary">%1$d од %2$d омогућено, %3$d исправки у %4$d апликацијама</string>
     <string name="sources_page_priority_hint">Превуците изворе да поставите приоритет. Мањи бројеви имају приоритет када два извора садрже исту исправку</string>
     <string name="sources_page_reloading">Поновно учитавање извора…</string>
+    <string name="sources_page_reorder_disabled_hint">Пребаците на Ручно сортирање и очистите филтере како бисте превукли изворе у редослед приоритета</string>
+    <string name="sources_sort_manual">Ручно</string>
+    <string name="sources_sort_enabled_first">Прво омогућени</string>
+    <string name="sources_sort_last_updated">Последњи пут ажурирано</string>
+    <string name="sources_sort_name_asc">Име (А до З)</string>
+    <string name="sources_sort_name_desc">Име (З до А)</string>
+    <string name="sources_filter_all">Сви</string>
+    <string name="sources_filter_enabled">Омогућено</string>
+    <string name="sources_filter_disabled">Онемогућен</string>
+    <string name="sources_filter_needs_attention">Захтева пажњу</string>
+    <string name="sources_search_hint">Претражите изворе или апликације</string>
+    <string name="sources_search_no_matches">Нема извора који одговарају "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Нема омогућених извора</string>
+    <string name="sources_filter_empty_disabled">Нема онемогућених извора</string>
+    <string name="sources_filter_empty_issues">Ниједан извор не захтева пажњу</string>
+    <string name="sources_clear_filters">Прикажи све изворе</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Увези из Менаџера</string>
+    <string name="sources_import_step_export">У Morphe Менаџеру, отвори Подешавања → Резервна копија → Morphe подешавања и додирни Извези</string>
+    <string name="sources_import_step_save">Оставите Извори одабраним и сачувајте датотеку</string>
+    <string name="sources_import_step_choose">Пребаците датотеку на овај компјутер и изаберите је испод</string>
+    <string name="sources_import_local_note">Локални .mpp фајлови се не увозе. Поново их додајте помоћу Додај извор</string>
+    <string name="sources_import_choose_file">Изабери датотеку</string>
+    <string name="sources_import_error_invalid">Ово није датотека подешавања извезена из Morphe Менаџера</string>
+    <string name="sources_import_error_empty">Ова датотека нема изворе за увоз. Одаберите Извори при извозу из Менаџера</string>
+    <string name="sources_import_added_and_skipped">%1$d додато, %2$d прескочено</string>
+    <string name="sources_export">Извези за Manager</string>
+    <string name="sources_export_local_note">Локални .mpp фајлови нису укључени</string>
+    <string name="sources_export_success">Извори су извезени. У Manager-у, увезите датотеку помоћу опције Merge with existing</string>
+    <string name="sources_export_failed">Није могуће извезти изворе</string>
     <string name="source_card_version">Верзија</string>
     <string name="source_card_refresh_tooltip">Провери поново</string>
     <string name="source_card_refresh_description">Провери %1$s поново</string>
@@ -695,6 +778,7 @@
     <string name="source_card_priority">Приоритет %1$d</string>
     <string name="source_card_enable_description">Омогући %1$s</string>
     <string name="versions_search_hint">Претрага верзија</string>
+    <string name="versions_rail_search_no_matches">Ниједна верзија се не поклапа са "%1$s"</string>
     <string name="versions_in_use">У употреби</string>
     <string name="versions_downloaded">Преузето</string>
     <string name="versions_following_stable">Прати стабилну</string>
@@ -717,16 +801,17 @@
     <string name="versions_universal_scope">Било која апликација</string>
     <string name="versions_new_app">Нова апликација</string>
     <string name="versions_search_apps_and_patches">Претражи апликације и закрпе</string>
+    <string name="versions_search_no_matches">Ниједна апликација или исправка се не поклапа са "%1$s"</string>
     <string name="versions_patch_removed">Уклоњено</string>
-    <string name="versions_patch_off">Искључено по освежењу</string>
-    <string name="versions_patch_off_tip">Онемогућено по освежењу осим ако се не омогући ручно</string>
+    <string name="versions_patch_off">Искључено подразумевано</string>
+    <string name="versions_patch_off_tip">Онемогућено подразумевано осим ако се не омогући ручно</string>
     <string name="versions_patch_new_tip">Није укључено у %1$s (у употреби)</string>
     <string name="versions_patch_removed_tip">Укључено у %1$s (у употреби), уклоњено у овом издању</string>
     <string name="versions_version_new_tip">Није подржано у %1$s (у употреби)</string>
     <string name="versions_version_dropped_tip">Подржано у %1$s (у употреби), уклоњено у овом издању</string>
     <string name="versions_locked">Преузмите ово издање да бисте видели његове апликације и закрпе</string>
     <string name="versions_locked_use">Преузмите овај пакет да бисте користили ову верзију</string>
-    <string name="versions_reading">Читање печева…</string>
+    <string name="versions_reading">Читање закрпа…</string>
     <string name="versions_whats_new">Шта је ново</string>
     <string name="versions_column_released">Објављено</string>
     <string name="versions_group_newer">Новије</string>
@@ -734,7 +819,7 @@
     <string name="source_remove_title">Уклонити %1$s?</string>
     <string name="source_remove_body">Његови печеви више неће бити доступни. Овај извор можете поново додати касније</string>
     <string name="source_prerelease_title">Омогући печеве пре објављивања?</string>
-    <string name="source_prerelease_body">Верзије пре објављивања су и даље у развоју. Печеви могу быть неуспешни или покварити апликацију, а функционалности се могу променити без предупреϪћења</string>
+    <string name="source_prerelease_body">Верзије пре објављивања су и даље у развоју. Закрпе могу бити неуспешне или покварити апликацију, а функционалности се могу променити без упозорења</string>
     <string name="source_prerelease_confirm">Омогући</string>
     <string name="patch_source_dialog_kind_local">Локално</string>
     <string name="patch_source_dialog_builtin_note">Ово је уграђени извор за патчеве. Његово име и локација се не могу променити. Пребаците се између стабилне и пре-релиз верзије на његовој картици</string>
@@ -751,16 +836,16 @@
     <string name="patch_source_dialog_error_blocked_with_reason">Овај извор закрпа је блокиран: %1$s</string>
     <string name="patch_source_dialog_edit_title">Уреди извор</string>
     <string name="patch_source_dialog_picker_select_folder">Изаберите фасциклу (користи се најновији .mpp)</string>
-    <string name="patch_source_dialog_field_placeholder">Залепите линк или власник/риспозиторијум</string>
+    <string name="patch_source_dialog_field_placeholder">Залепите линк или власник/репозиторијум</string>
     <string name="patch_source_dialog_paste">Залепи</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
     <string name="patch_source_dialog_kind_gitlab">GitLab</string>
     <string name="patch_source_dialog_kind_codeberg">Codeberg</string>
-    <string name="patch_source_dialog_kind_pr">Pull zahtев</string>
+    <string name="patch_source_dialog_kind_pr">Pull zahtev</string>
     <string name="patch_source_dialog_kind_json">JSON пакет</string>
     <string name="patch_source_dialog_kind_file">.mpp датотека</string>
     <string name="patch_source_dialog_via_deep_link">Преко Morphe линка</string>
-    <string name="patch_source_dialog_via_bare">власник/риспозиторијум, чита се као GitHub</string>
+    <string name="patch_source_dialog_via_bare">власник/репозиторијум, чита се као GitHub</string>
     <string name="patch_source_dialog_via_dev_branch">dev грана, почиње од Pre-release verzije</string>
     <string name="patch_source_dialog_via_main_branch">main грана, почиње од Stable verzije</string>
     <string name="patch_source_dialog_via_release">Release %1$s линк, додаје цео repo и прати његово најновије издање</string>
@@ -781,7 +866,7 @@
     <string name="patch_source_dialog_already_added">Већ се налази у вашим изворима</string>
     <string name="patch_source_dialog_position_of">#%1$d од %2$d</string>
     <string name="patch_source_dialog_duplicate_body">Исти репозиторијум као овај извор, тако да његово поновно додавање неће имати ефекта</string>
-    <string name="patch_source_dialog_duplicate_channel">Исти рипозиторијум, тренутно на %1$s. Уместо тога можете променити његов канал</string>
+    <string name="patch_source_dialog_duplicate_channel">Исти репозиторијум, тренутно на %1$s. Уместо тога можете променити његов канал</string>
     <string name="patch_source_dialog_show">Прикажи #%1$d</string>
     <string name="patch_source_dialog_switch">Пребаци #%1$d на %2$s</string>
     <string name="patch_source_dialog_pr_of">Pull request од %1$s (#%2$d). Тамо где оба имају исту закрпу, побеђује она која је више на листи</string>
@@ -822,7 +907,7 @@
     <string name="update_banner_verifying_subtitle">Провера преузетог пакета…</string>
     <string name="update_banner_ready">Ажурирање је спремно · v%1$s</string>
     <string name="update_banner_ready_subtitle">Рестартујте Morphe Desktop да бисте завршили ажурирање</string>
-    <string name="update_banner_ready_patching_subtitle">Завршите apply-овање патча пре рестартирања</string>
+    <string name="update_banner_ready_patching_subtitle">Завршите закрпљивање пре рестартирања</string>
     <string name="update_banner_applying">Инсталирање ажурирања · v%1$s</string>
     <string name="update_banner_applying_subtitle">Рестартовање Morphe Desktop-а…</string>
     <string name="update_banner_failed">Ажурирање није успело</string>
@@ -833,13 +918,13 @@
     <string name="home_updating_sources">Ажурирање извора…</string>
     <string name="home_update_success">Ажурирање извора је завршено</string>
     <string name="home_update_success_subtitle">Ваши извори су ажурни</string>
-    <string name="home_sources_failed_title">Неки извори печева нису доступни</string>
+    <string name="home_sources_failed_title">Неки извори закрпа нису доступни</string>
     <string name="home_blocked_source_title">Детектован блокиран извор закрпа</string>
-    <string name="home_multi_source_hint_title">Омогућено је више извора печева</string>
+    <string name="home_multi_source_hint_title">Омогућено је више извора закрпа</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Лиценце отвореног кода</string>
-    <string name="licenses_dialog_empty_failed">// учитавање лиценци није успело</string>
-    <string name="licenses_dialog_empty_no_matches">// нема подударања</string>
+    <string name="licenses_dialog_empty_failed">Грешка при учитавању лиценци</string>
+    <string name="licenses_search_no_matches">Ниједна библиотека се не поклапа са "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d подударано</string>
     <string name="licenses_search_placeholder">Претражите библиотеке, SPDX id, uniqueId…</string>
     <string name="licenses_row_authors_label">Аутори</string>
@@ -848,7 +933,7 @@
     <string name="licenses_notice_button">Обавештење</string>
     <string name="licenses_notice_title">Morphe обавештење</string>
     <string name="licenses_notice_subtitle">Захтевана атрибуција &amp; изјава о гаранцији (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// пун текст лиценце није приложен</string>
+    <string name="licenses_text_not_bundled">Цео текст лиценце није укључен</string>
     <string name="licenses_text_open_canonical">Отворите канонски текст лиценце:</string>
     <string name="licenses_text_open_license_button">Отвори лиценцу</string>
     <!-- Settings -->
@@ -889,7 +974,7 @@
     <string name="settings_language_display_title">Језик приказа</string>
     <string name="settings_language_display_desc">Преведено од стране заједнице на Crowdin-у</string>
     <string name="settings_reset_appearance">Ресетуј изглед</string>
-    <string name="settings_search_no_results_for">Ништа се не поклапа са "%1$s"</string>
+    <string name="settings_search_no_results_for">Ниједно подешавање се не поклапа са "%1$s"</string>
     <string name="settings_lock_title">Закрпљивање %1$s</string>
     <string name="settings_lock_title_unknown">Закрпљивање</string>
     <string name="settings_lock_description">Подешавања која утичу на резултат закрпљивања су закључана док је закрпљивање у току. Подешавања изгледа остају доступна</string>
@@ -926,10 +1011,10 @@
     <string name="settings_file_name_token_version_code">Код верзије</string>
     <string name="settings_file_name_token_date">Датум закрпљивања</string>
     <string name="settings_file_name_token_time">Време закрпљивања</string>
-    <string name="settings_after_install_subtitle">Заhtева повезан уређај</string>
+    <string name="settings_after_install_subtitle">Захтева повезан уређај</string>
     <string name="settings_signing_subtitle">Keystore који се користи за потписивање закрпљених APK-ова</string>
     <string name="settings_signing_keystore_title">Кејстор</string>
-    <string name="settings_signing_same_key_note">Android ажурира само апликацију потписану истим кључем. Ако инсталирана апликација користи другачији кључ, овде изаберите тај keystore</string>
+    <string name="settings_signing_same_key_note">Android ажурира само апликацију потписану истим кључем. Ако инсталирана апликација користи другачији кључ, овде изаберите одговарајући keystore. Morphe Manager извози свој кључ у Settings → Backup → Signing key</string>
     <string name="settings_strip_libs_subtitle">Само одабране архитектуре се задржавају у закрпљеном APK-у</string>
     <string name="settings_developer_subtitle">За програмере закрпа</string>
     <string name="settings_about_up_to_date">Ажурирано</string>
@@ -958,7 +1043,7 @@
     <string name="settings_notifications_desc">Прикажи обавештење када закрпљивање или инсталација заврше у позадини</string>
     <string name="settings_notifications_test">Пошаљи тест</string>
     <string name="settings_notifications_patching_title">Закрпљивање завршено</string>
-    <string name="settings_notifications_patching_desc">Обавести када закрпљивање успе или неуспе</string>
+    <string name="settings_notifications_patching_desc">Обавести када појединачно или групно закрпљивање успе или неуспе</string>
     <string name="settings_notifications_install_title">Инсталација завршена или неуспешна</string>
     <string name="settings_notifications_install_desc">Обавести када инсталација заврши или неуспе на уређају</string>
     <string name="settings_notifications_sound_title">Пусти звук</string>
@@ -968,7 +1053,7 @@
     <string name="settings_storage_used_free">користи Morphe · %1$s слободно</string>
     <string name="settings_storage_back">Назад на системне</string>
     <string name="settings_storage_caches">Кеш меморија</string>
-    <string name="settings_storage_caches_subtitle">Пачовани APK-ови нису Affected</string>
+    <string name="settings_storage_caches_subtitle">Закрпљени APK-ови нису погођени</string>
     <string name="settings_storage_chart_description">Коришћење простора, по кешу</string>
     <string name="settings_storage_clear_all_button">Очисти све</string>
     <string name="settings_storage_clear_all_desc">Брише сваки кеш наведен изнад. Пачови, иконе и аватари ће бити поново преузети када буду потребни</string>
@@ -977,7 +1062,8 @@
     <string name="settings_cache_desc_temp">Привремени радни фајлови из процеса пачовања</string>
     <string name="settings_cache_desc_logs">Датотеке дневника апликације и logcat извештаји уређаја</string>
     <string name="settings_cache_desc_app_icons">Иконице из APK-ова, уређаја и Play Store-а</string>
-    <string name="settings_cache_desc_avatars">Кеширани аватари доприносилаца и подршавача</string>
+    <string name="settings_cache_desc_avatars">Кеширани аватари доприносилаца и подржавача</string>
+    <string name="settings_cache_desc_translations">Кеширани преводи дневника промена и описа закрпа</string>
     <string name="settings_cache_desc_downloaded_apks">Оригинални APK-ови преузети помоћним апликацијама</string>
     <string name="settings_preview_title">Преглед уживо</string>
     <string name="settings_preview_subtitle">Измене се примењују тренутно</string>
@@ -1006,7 +1092,7 @@
     <string name="settings_storage_preview_footnote">Прегледајте и обришите кешове без утицаја на патчиране APK датотеке</string>
     <string name="settings_problem_output_folder">Излазни фолдер није пронађен или је диск искључен. Патчирање ће пропасти при чувању APK датотеке</string>
     <string name="settings_problem_keystore">Није било могућности да се откључа keystore са сачуваном лозинком. Патчирање ће пропасти у кораку потписивања</string>
-    <string name="settings_problem_github_token">GitHub је одбио овај токен. Извори pull zahtева не могу се преузмети док се токен не ажурира</string>
+    <string name="settings_problem_github_token">GitHub је одбио овај токен. Извори pull zahteva не могу се преузмети док се токен не ажурира</string>
     <string name="settings_problem_adb">ADB није пронађен. Инсталирање на уређај није доступно</string>
     <string name="notification_patched_title">%1$s је закрпљен</string>
     <string name="notification_patched_body">Отворите Morphe да бисте инсталирали</string>
@@ -1015,13 +1101,21 @@
     <string name="notification_installed_title">%1$s је инсталиран</string>
     <string name="notification_installed_body">Инсталирано на %1$s</string>
     <string name="notification_install_failed_title">Инсталирање %1$s није успело</string>
+    <string name="notification_batch_patch_partial_title">Групно закрпљивање је завршено</string>
+    <string name="notification_batch_patch_partial_body">%1$d закрпљено, %2$d неуспешно</string>
+    <string name="notification_batch_install_partial_body">%1$d неуспешно на %2$s</string>
+    <string name="notification_mounted_title">%1$s је монтирано</string>
+    <string name="notification_mounted_body">Монтирано на %1$s</string>
+    <string name="notification_mount_failed_title">Неуспешно монтирање %1$s</string>
     <string name="notification_test_title">Тест обавештење</string>
     <string name="notification_test_body">Обавештења ће се појавити овде када се закрпљивање или инсталација заврше у позадини</string>
     <!-- Settings - Appearance -->
     <string name="settings_section_language">Језик</string>
     <string name="settings_language_dialog_title">Језик апликације</string>
     <string name="settings_language_translate_title">Помозите у преводу Morphe</string>
-    <string name="settings_language_search_no_results">Нема пронађених резултата</string>
+    <string name="settings_language_search_no_matches">Нијездан језик се не поклапа са "%1$s"</string>
+    <string name="settings_appearance_translation_language">Преведи садржај на</string>
+    <string name="settings_appearance_translation_language_automatic_description">Језик апликације или системски језик док је апликација на енглеском језику</string>
     <string name="settings_section_theme">Тема</string>
     <string name="settings_appearance_theme_mode">Режим теме</string>
     <string name="settings_theme_light">Светло</string>
@@ -1041,7 +1135,7 @@
     <string name="settings_accent_remove_color_description">Уклони сачувану боју</string>
     <string name="settings_section_app_cards">Картице апликација</string>
     <string name="settings_app_cards_color_all">Боја за сваку картицу</string>
-    <string name="settings_app_cards_color_all_desc">Картице које сте појединачно прилагодили задржавају своју боју</string>
+    <string name="settings_app_cards_reset_overrides">Ресетуј прилагођавања</string>
     <string name="settings_toggle_app_icons_label">Преузми недостајуће иконице апликација</string>
     <string name="settings_toggle_app_icons_desc">Преузима иконице са Play Store-а са publicmetadata.co.uk за апликације које нису пронађене локално или на повезаном уређају, кеширано на 30 дана. Шаље име пакета апликације. Када је искључено, апликације приказују своје почетне иконице</string>
     <string name="settings_appearance_more_apps_card">Картица „Више апликација”</string>
@@ -1061,6 +1155,8 @@
     <string name="settings_background_particles">Честице</string>
     <string name="settings_background_lava">Лавина лампа</string>
     <string name="settings_background_matrix">Матрица</string>
+    <string name="settings_background_halloween">Ноћ вештица</string>
+    <string name="settings_background_fireworks">Ватромет</string>
     <string name="settings_background_random">Насумично</string>
     <string name="settings_background_random_active">Тренутно се пушта %1$s</string>
     <string name="settings_background_random_interval_title">Промени позадину</string>
@@ -1072,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">Мења се сваких три локална календарска дана</string>
     <string name="settings_toggle_parallax_label">Паралакс ефекат</string>
     <string name="settings_toggle_parallax_desc">Позадина се помера са мишем</string>
+    <string name="settings_appearance_seasonal_themes">Сезонске теме</string>
+    <string name="settings_appearance_seasonal_themes_description">Свечане позадине и поздрави током празника</string>
+    <string name="settings_appearance_seasonal_background_notice">Позадина %1$s се приказује до %2$s док су сезонске теме укључене</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Стручни режим</string>
     <string name="settings_toggle_expert_mode_desc">Потпуна контрола над избором и конфигурацијом закрпа</string>
@@ -1101,7 +1200,7 @@
     <string name="settings_channel_desc_off">Провере ажурирања су искључене. Поново омогућите овде било када</string>
     <string name="settings_output_folder_picker_title">Изаберите излазну фасциклу</string>
     <string name="settings_original_apks_mode_label">Зачувај оригиналне APK-ове</string>
-    <string name="settings_original_apks_mode_copy">Kopiraj</string>
+    <string name="settings_original_apks_mode_copy">Копирај</string>
     <string name="settings_original_apks_mode_move">Помести</string>
     <string name="settings_original_apks_mode_desc_copy">Копира оригинални APK сваке апликације након патчовања, тако да се касније може поново патчовати. Чува се само најновија верзија сваке апликације</string>
     <string name="settings_original_apks_mode_desc_move">Поместа оригинални APK сваке апликације након патчовања, уклањајући га одакле сте га одабрали. Чува се само најновија верзија сваке апликације</string>
@@ -1133,12 +1232,15 @@
     <string name="settings_cache_confirm_app_icons_title">Обрисати кеш иконица апликација?</string>
     <string name="settings_cache_confirm_app_icons_message">Ово брише све иконе апликација, укључујући и оне преузмете са Play Store-а. Оне ће се појавити поново када се апликације поново прикажу</string>
     <string name="settings_cache_category_downloaded_apks">Преузети APK-ови</string>
+    <string name="settings_cache_category_translations">Преводи</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Обрисати преузете APK-ове?</string>
-    <string name="settings_cache_confirm_downloaded_apks_message">Ово ће обрисати оригиналне APK-ове преузете помоћним апликацијама. Сачувани оригинали и пачоване апликације неће бити 영향을</string>
+    <string name="settings_cache_confirm_downloaded_apks_message">Ово ће обрисати оригиналне APK-ове преузете помоћним апликацијама. Сачувани оригинали и закрпљене апликације нису погођене</string>
+    <string name="settings_cache_confirm_translations_title">Обрисати преводе?</string>
+    <string name="settings_cache_confirm_translations_message">Ово брише кеширане преводе дневника промена и описа исправки. Они ће поново бити преузети када буду потребни</string>
     <string name="settings_cache_category_cleared">%1$s је очишћено</string>
     <string name="settings_cache_category_clear_failed">Неуспешно чишћење: %1$s</string>
     <string name="settings_cache_confirm_title">Очистити кеш?</string>
-    <string name="settings_cache_confirm_message">Ово брише преузете пачове, преузете APK-ове, логове, привремене датотеке, иконице апликација и аватаре. Пачови, иконице и аватари ће се поново преузети када буду потребни</string>
+    <string name="settings_cache_confirm_message">Ово брише преузмете исправке, преузмете APK-ове, дневнике, привремене датотеке, иконе апликација, аватаре и преводе. Исправке, иконе, аватари и преводи ће се поново преузмети када буду потребни</string>
     <string name="settings_storage_open_app_data_button">Отвори податке апликације</string>
     <string name="settings_storage_open_logs_button">Отвори евиденције</string>
     <string name="settings_section_about">O programu</string>
@@ -1209,7 +1311,7 @@
     <!-- Settings - Access Tokens -->
     <string name="settings_section_access_tokens">Токени за приступ</string>
     <string name="settings_access_tokens_github_description">За изворе из pull захтева, приватне рипозиторијуме и виши GitHub лимит стопе</string>
-    <string name="settings_access_tokens_gitlab_description">За изворе у приватним GitLab рипозиторијумима</string>
+    <string name="settings_access_tokens_gitlab_description">За изворе у приватним GitLab репозиторијумима</string>
     <string name="settings_access_token_create">Креирајте токен на %1$s</string>
     <string name="settings_access_token_create_description">Отвора %1$s са већ одабраним опсегом %2$s</string>
     <string name="settings_access_token_checking">Провера се са %1$s…</string>
@@ -1221,8 +1323,8 @@
     <string name="settings_download_helpers_subtitle">Апликације помоћници могу преузети оригиналне APK-ове за вас</string>
     <string name="settings_download_helpers_apps_title">Апликације помоћници</string>
     <string name="settings_download_helpers_apps_desc">Помоћне апликације се региструју при првом покретању. Користе се само поуздани помоћници, а Morphe проверава сваку датотеку пре пачовања</string>
-    <string name="settings_download_helpers_trusted_count">Поверељиво: %1$d од %2$d</string>
-    <string name="settings_download_helpers_rescan">Поново скенiraj</string>
+    <string name="settings_download_helpers_trusted_count">Поверљиво: %1$d од %2$d</string>
+    <string name="settings_download_helpers_rescan">Поново скенирај</string>
     <string name="settings_download_helpers_add">Додај помоћника…</string>
     <string name="settings_download_helpers_add_title">Изаберите помоћну апликацију</string>
     <string name="settings_download_helpers_add_no_answer">Изабрана датотека није одговорила као помоћник за преузимање</string>
@@ -1310,7 +1412,7 @@
     <string name="handoff_tag_one_thing">Корак 2 · Конфликт потписа</string>
     <string name="handoff_meta_took">Трајало је %1$s</string>
     <!-- Wrap the neon-highlighted status phrase in **...** -->
-    <string name="handoff_headline_patched">%1$s је **флаширан.**</string>
+    <string name="handoff_headline_patched">%1$s је **закрпљен.**</string>
     <string name="handoff_headline_installing">%1$s се **инсталира.**</string>
     <string name="handoff_headline_installed">%1$s је **инсталиран.**</string>
     <string name="handoff_headline_mounted">%1$s је **монтиран.**</string>
@@ -1321,9 +1423,9 @@
     <string name="handoff_lede_installed">Инсталирано на %1$s и спремно за отварање</string>
     <string name="handoff_lede_mounted">Монтирано на %1$s преко фабричке апликације до рестарта</string>
     <string name="handoff_lede_failed">Пачировани APK је спреман, али је инсталација на уређају пропала</string>
-    <string name="handoff_lede_failed_deleted">Инсталација је неуспешна и APK је обрисан. Поново патчујте апликацију да biste покушали поново</string>
+    <string name="handoff_lede_failed_deleted">Инсталација није успела и APK је обрисан. Да бисте покушали поново, поново закрпите апликацију</string>
     <string name="handoff_lede_patch_failed">Патчовање је заустављено пре него што је APK могао бити направљен</string>
-    <string name="handoff_lede_patch_failed_patch">Патчовање је заустављено током apply-овања %1$s</string>
+    <string name="handoff_lede_patch_failed_patch">Закрпљивање је заустављено током примене %1$s</string>
     <string name="handoff_lede_patch_cancelled">Патчовање је отказано пре завршетка</string>
     <string name="handoff_lede_partial">Инсталирано на %1$s. Инсталација је неуспешна на %2$s</string>
     <string name="handoff_lede_no_device">Повежите уређај путем USB-а или Wi-Fi-ја за инсталацију</string>
@@ -1351,7 +1453,7 @@
     <string name="handoff_phone_description">%1$s, уређај</string>
     <string name="handoff_check_checking">Проверава се уређај…</string>
     <string name="handoff_check_fresh">%1$s није инсталиран · свежа инсталација</string>
-    <string name="handoff_check_update">%1$s инсталиран (Morphe) · ажурирања су спремна и задржавају податке апликације</string>
+    <string name="handoff_check_update">%1$s инсталиран (Morphe) · ажурира се на месту и задржава податке апликације</string>
     <string name="handoff_check_installed">%1$s инсталиран · биће замењен</string>
     <string name="handoff_check_next_to_stock">Stock %1$s инсталиран · инсталира се поред stock апликације</string>
     <string name="handoff_check_other_key">%1$s је потписан другим кључем · стандардна инсталација ће пропати</string>
@@ -1398,8 +1500,8 @@
     <string name="handoff_open_on_all">Отвори на свим</string>
     <string name="handoff_unmount">Демонтирај</string>
     <string name="handoff_another_phone">Други уређај</string>
-    <string name="handoff_fail_other_key_title">%1$s на %2$s користи другај кључ</string>
-    <string name="handoff_fail_other_key_desc">Инсталирана апликација је потписана другим кључем. Замените је или потпишите истим keystore-ом</string>
+    <string name="handoff_fail_other_key_title">%1$s на %2$s користи други кључ</string>
+    <string name="handoff_fail_other_key_desc">Инсталирана апликација је потписана другачијим кључем. Замените је или потпишите истим keystore-ом. Ако ју је Morphe Manager закрпио, извезите кључ тамо у Settings → Backup → Signing key, изаберите га у подешавањима потписивања овде и поново закрпите</string>
     <string name="handoff_fail_version_title">Неслагање верзије оригиналног %1$s</string>
     <string name="handoff_fail_version_desc">Root mount захтева исту верзију као овај APK. Прво ажурирајте оригиналну апликацију са Google Play-а</string>
     <string name="handoff_fail_no_stock_title">Оригинални %1$s није инсталиран</string>
@@ -1413,7 +1515,7 @@
     <string name="handoff_copy_error">Грешка при копирању</string>
     <string name="handoff_signing_settings">Подешавања потписивања</string>
     <string name="handoff_other_key_title">%2$s на %1$s користи другачији кључ</string>
-    <string name="handoff_other_key_desc">Android не може да ажурира апликацију потписану другачијим кључем. Замените постојећу апликацију или потпишите са истим keystore-ом</string>
+    <string name="handoff_other_key_desc">Android не може да ажурира апликацију потписану другачијим кључем. Замените постојећу апликацију или је потпишите истим keystore-ом. Ако ју је Morphe Manager закрпио, извезите кључ тамо у Settings → Backup → Signing key, изаберите га у подешавањима потписивања овде и поново закрпите</string>
     <string name="handoff_replace_and_install">Замени и инсталирај</string>
     <string name="handoff_wipe_title">Прво деинсталирајте %1$s са %2$s</string>
     <string name="handoff_wipe_desc">Деинсталација трајно брише све податке апликације. Закрпљена апликација ће почети испочетка</string>
@@ -1443,7 +1545,7 @@
     <string name="handoff_links_restored_hint">Подразмевано руковање везама је враћено</string>
     <string name="handoff_links_failed">Грешка при усмервању веза</string>
     <string name="handoff_links_routing">Усмервање веза…</string>
-    <string name="handoff_undo">Понштај</string>
+    <string name="handoff_undo">Поништи</string>
     <string name="handoff_route_now">Усмери сада</string>
     <string name="handoff_old_replaced">Претходни %1$s је замењен</string>
     <string name="handoff_old_replaced_hint">Постојећа апликација са другачијим потписом је деинсталирана заједно са својим подацима</string>
@@ -1482,6 +1584,7 @@
     <string name="handoff_log_running">у току</string>
     <string name="handoff_log_warn">! упозорење</string>
     <string name="handoff_log_kept">задржано</string>
+    <string name="handoff_log_patches">%1$d закрпа · %2$s</string>
     <string name="handoff_log_waiting_device">Чекање уређаја</string>
     <string name="handoff_log_waiting_you">Чекање на акцију</string>
     <string name="handoff_log_adb_off">ADB је искључен · инсталација није доступна</string>
@@ -1535,7 +1638,7 @@
     <string name="download_helper_step_downloaded">Преузето</string>
     <string name="download_helper_step_checking">Верификација APK-а</string>
     <string name="download_helper_step_cancelled">Отказано</string>
-    <string name="download_helper_keep_using">Можете наставити да користите Morphe док се APK преузима BALANCE</string>
+    <string name="download_helper_keep_using">Можете наставити да користите Morphe док се APK преузима</string>
     <string name="download_helper_said">Порука од %1$s</string>
     <string name="download_helper_failed_no_reason">Помоћна апликација је изашла без враћања резултата</string>
     <string name="download_helper_could_not_start">Није било могућности да се покрене помоћна апликација. Проверите да ли датотека и даље постоји и да ли може да се покрене на овом рачунару</string>
@@ -1551,4 +1654,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Преузео</string>
     <string name="download_helper_other_version">Затражено је %1$s · ова верзија је такође подржана</string>
+    <!-- Content translation -->
+    <string name="automatic">Аутоматски</string>
+    <string name="content_translate">Преведи</string>
+    <string name="content_show_original">Оригинална</string>
+    <string name="content_translation_failed">Превод није успео: %1$s</string>
+    <string name="content_translation_no_network">Нема интернет везе</string>
 </resources>

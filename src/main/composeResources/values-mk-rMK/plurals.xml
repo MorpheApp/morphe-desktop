@@ -20,6 +20,10 @@
         <item quantity="one">%1$d извор</item>
         <item quantity="other">%1$d извори</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d извор е додаден</item>
+        <item quantity="other">%1$d извори се додадени</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d библиотека</item>
         <item quantity="other">%1$d библиотеки</item>
@@ -117,8 +121,8 @@
         <item quantity="other">%1$d од %2$d апликации се подготвени</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%1$d апликација е во опаѓа</item>
-        <item quantity="other">%1$d апликации се во опаѓа</item>
+        <item quantity="one">%1$d апликација е во редот за чекање</item>
+        <item quantity="other">%1$d апликации се во редот за чекање</item>
     </plurals>
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d избрано</item>
@@ -142,12 +146,56 @@
         <item quantity="other">Подготвено за инсталирање на вашите уреди. %1$s на %2$s ќе биде ажуриран на место и ќе ги задржи податоците на апликацијата</item>
     </plurals>
     <plurals name="handoff_lede_installing">
-        <item quantity="one">Инсталирање на %1$s. Врзете го уредот</item>
-        <item quantity="other">Инсталирање на %1$s. Врзете ги уредите</item>
+        <item quantity="one">Инсталирање на %1$s. Оставете го уредот поврзан</item>
+        <item quantity="other">Инсталирање на %1$s. Оставете ги уредите поврзани</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s комит</item>
         <item quantity="other">+%1$s комити</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Прикажи %1$d скриена апликација</item>
+        <item quantity="other">Прикажи %1$d скриени апликации</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d апликација е скриена</item>
+        <item quantity="other">%1$d апликации се скриени</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d апликација е прикажана</item>
+        <item quantity="other">%1$d апликации се прикажани</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d скриена апликација ќе се врати во листата на апликации</item>
+        <item quantity="other">Сите %1$d скриени апликации ќе се вратат во листата на апликации</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d апликација е закрпена</item>
+        <item quantity="other">%1$d апликации се закрпени</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Закрпувањето неуспеа за %1$d апликација</item>
+        <item quantity="other">Закрпувањето неуспеа за %1$d апликации</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d апликација е инсталирана</item>
+        <item quantity="other">%1$d апликации се инсталирани</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Неуспешна инсталација на %1$d апликација</item>
+        <item quantity="other">Не успеа инсталирање на %1$d апликации</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Инсталирана е %1$d од %2$d апликација</item>
+        <item quantity="other">Инсталирани се %1$d од %2$d апликации</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s е инсталиран на %2$d од %3$d уред</item>
+        <item quantity="other">%1$s е инсталиран на %2$d од %3$d уреди</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s е монтиран на %2$d од %3$d уред</item>
+        <item quantity="other">%1$s е монтиран на %2$d од %3$d уреди</item>
     </plurals>
 </resources>

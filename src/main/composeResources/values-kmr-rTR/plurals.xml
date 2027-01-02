@@ -20,6 +20,10 @@
         <item quantity="one">%1$d çavkanî</item>
         <item quantity="other">%1$d çavkanî</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d çavkan hat zêdekirin</item>
+        <item quantity="other">%1$d çavkan hatin zêdekirin</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d pirtûkxane</item>
         <item quantity="other">%1$d pirtgeh</item>
@@ -61,16 +65,16 @@
         <item quantity="other">%1$d guherîn</item>
     </plurals>
     <plurals name="home_seconds_ago">
-        <item quantity="one">%1$d saniye berhem bû</item>
-        <item quantity="other">%1$d saniye berhem bû</item>
+        <item quantity="one">%1$d saniye berê</item>
+        <item quantity="other">%1$d saniye berê</item>
     </plurals>
     <plurals name="home_minutes_ago">
-        <item quantity="one">%1$d xulek berhem bû</item>
-        <item quantity="other">%1$d xulek berhem bû</item>
+        <item quantity="one">%1$d xulek berê</item>
+        <item quantity="other">%1$d xulek berê</item>
     </plurals>
     <plurals name="home_hours_ago">
-        <item quantity="one">%1$d saet berhem bû</item>
-        <item quantity="other">%1$d saet berhem bû</item>
+        <item quantity="one">%1$d saet berê</item>
+        <item quantity="other">%1$d saet berê</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d roj berê</item>
@@ -149,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s commitan</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d appê veşartî nîşan bide</item>
+        <item quantity="other">%1$d appên veşartî nîşan bide</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d app veşartî</item>
+        <item quantity="other">%1$d app veşartî</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d app hat nîşankirin</item>
+        <item quantity="other">%1$d app hatin nîşankirin</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d appê veşartî dê vegere lîsteya appên te</item>
+        <item quantity="other">Hemû %1$d appên veşartî dê vegerin lîsteya appên te</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d app hat patchkirin</item>
+        <item quantity="other">%1$d app hatin patchkirin</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Patchkirina %1$d appî bi sernekeft bû</item>
+        <item quantity="other">Patchkirina %1$d appan bi sernekeft bû</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d app hat sazkirin</item>
+        <item quantity="other">%1$d app hatin sazkirin</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Sazkirina %1$d aplikasyonê têk çû</item>
+        <item quantity="other">Sazkirina %1$d aplikasyonan têk çû</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d ji %2$d aplikasyon hatin sazkirin</item>
+        <item quantity="other">%1$d ji %2$d aplikasyonan hatin sazkirin</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s li ser %2$d ji %3$d amûr hat sazkirin</item>
+        <item quantity="other">%1$s li ser %2$d ji %3$d amûran hat sazkirin</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s li ser %2$d ji %3$d amûr hat monta kirin</item>
+        <item quantity="other">%1$s li ser %2$d ji %3$d amûran hat monta kirin</item>
     </plurals>
 </resources>

@@ -36,10 +36,12 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheTheme
+import java.util.Locale
 import kotlinx.coroutines.flow.drop
 
 @Composable
@@ -58,14 +60,14 @@ fun MorpheNumberField(
         2 -> 0.05f
         else -> 0.005f
     }
-    fun fmt(v: Float) = if (decimals == 0) "%.0f".format(v) else "%.${decimals}f".format(v)
+    fun fmt(v: Float) = "%.${decimals}f".format(Locale.US, v)
     val textState = rememberTextFieldState(fmt(value))
     val currentValue by rememberUpdatedState(value)
     val currentRange by rememberUpdatedState(range)
     val currentOnValue by rememberUpdatedState(onValue)
 
     LaunchedEffect(value, decimals) {
-        if (textState.text.toString().trim().toFloatOrNull() != value) {
+        if (parseNumber(textState.text)?.coerceIn(range) != value) {
             textState.setTextAndPlaceCursorAtEnd(fmt(value))
         }
     }
@@ -74,7 +76,7 @@ fun MorpheNumberField(
         snapshotFlow { textState.text.toString() }
             .drop(1)
             .collect { entered ->
-                entered.trim().toFloatOrNull()?.let { parsed ->
+                parseNumber(entered)?.let { parsed ->
                     val coerced = parsed.coerceIn(currentRange)
                     if (coerced != currentValue) currentOnValue(coerced)
                 }
@@ -96,7 +98,14 @@ fun MorpheNumberField(
                 color = MaterialTheme.colorScheme.onSurface,
             ),
             cursorBrush = SolidColor(colors.primary),
-            modifier = Modifier.weight(1f).padding(start = 6.dp),
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 6.dp)
+                .onFocusChanged {
+                    if (!it.isFocused && parseNumber(textState.text) != value) {
+                        textState.setTextAndPlaceCursorAtEnd(fmt(value))
+                    }
+                },
         )
         Column(Modifier.fillMaxHeight().width(18.dp)) {
             Box(
@@ -126,6 +135,10 @@ fun MorpheNumberField(
         }
     }
 }
+
+/** Reads a typed number, with either a dot or a comma as the decimal separator. */
+private fun parseNumber(text: CharSequence): Float? =
+    text.toString().trim().replace(',', '.').toFloatOrNull()
 
 @Composable
 fun MorpheAdjustRow(

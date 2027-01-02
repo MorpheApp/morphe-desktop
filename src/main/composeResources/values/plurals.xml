@@ -20,6 +20,10 @@
         <item quantity="one">%1$d source</item>
         <item quantity="other">%1$d sources</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d source added</item>
+        <item quantity="other">%1$d sources added</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d library</item>
         <item quantity="other">%1$d libraries</item>
@@ -149,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s commits</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Show %1$d hidden app</item>
+        <item quantity="other">Show %1$d hidden apps</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d app hidden</item>
+        <item quantity="other">%1$d apps hidden</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d app unhidden</item>
+        <item quantity="other">%1$d apps unhidden</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d hidden app will return to your apps list</item>
+        <item quantity="other">All %1$d hidden apps will return to your apps list</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d app patched</item>
+        <item quantity="other">%1$d apps patched</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Patching failed for %1$d app</item>
+        <item quantity="other">Patching failed for %1$d apps</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d app installed</item>
+        <item quantity="other">%1$d apps installed</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Failed to install %1$d app</item>
+        <item quantity="other">Failed to install %1$d apps</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d of %2$d app installed</item>
+        <item quantity="other">%1$d of %2$d apps installed</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s installed on %2$d of %3$d device</item>
+        <item quantity="other">%1$s installed on %2$d of %3$d devices</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s mounted on %2$d of %3$d device</item>
+        <item quantity="other">%1$s mounted on %2$d of %3$d devices</item>
     </plurals>
 </resources>

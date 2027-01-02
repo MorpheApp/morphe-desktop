@@ -18,8 +18,11 @@
     </plurals>
     <plurals name="count_sources">
         <item quantity="one">%1$d fonte</item>
-        <item quantity="other">
-%1$d fontes</item>
+        <item quantity="other">%1$d fontes</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d fonte engadida</item>
+        <item quantity="other">%1$d fontes engadidas</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d biblioteca</item>
@@ -140,7 +143,7 @@
     </plurals>
     <plurals name="handoff_lede_ready_update">
         <item quantity="one">Listo para instalar no seu dispositivo. %1$s en %2$s será actualizado no seu lugar e manterá os datos da aplicación</item>
-        <item quantity="other">Listo para instalar nos teus dispositivos. %1$s en %2$s actualizarseu no seu lugar e manterá os datos da aplicación</item>
+        <item quantity="other">Listo para instalar nos teus dispositivos. %1$s en %2$s será actualizado no seu lugar e manterá os datos da aplicación</item>
     </plurals>
     <plurals name="handoff_lede_installing">
         <item quantity="one">Instalando en %1$s. Mantén o dispositivo conectado</item>
@@ -150,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s commits</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Mostrar %1$d aplicación oculta</item>
+        <item quantity="other">Mostrar %1$d aplicacións ocultas</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d aplicación oculta</item>
+        <item quantity="other">%1$d aplicacións ocultas</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d aplicación mostrada</item>
+        <item quantity="other">%1$d aplicacións mostradas</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d aplicación oculta volverá á túa lista de aplicacións</item>
+        <item quantity="other">Todas as %1$d aplicacións ocultas volverán á túa lista de aplicacións</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d aplicación parcheada</item>
+        <item quantity="other">%1$d aplicacións parcheadas</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Fallou o parcheo de %1$d aplicación</item>
+        <item quantity="other">Fallou o parcheo de %1$d aplicacións</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d aplicación instalada</item>
+        <item quantity="other">%1$d aplicacións instaladas</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Fallou a instalación de %1$d aplicación</item>
+        <item quantity="other">Erro ao instalar %1$d aplicacións</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d de %2$d aplicación instalada</item>
+        <item quantity="other">%1$d de %2$d aplicacións instaladas</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s instalado en %2$d de %3$d dispositivo</item>
+        <item quantity="other">%1$s instalado en %2$d de %3$d dispositivos</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s montado en %2$d de %3$d dispositivo</item>
+        <item quantity="other">%1$s montado en %2$d de %3$d dispositivos</item>
     </plurals>
 </resources>

@@ -15,6 +15,7 @@ import app.morphe.engine.patches.BlocklistRepository
 import app.morphe.engine.util.AdbManager
 import app.morphe.engine.util.KeystoreService
 import app.morphe.engine.util.Logger
+import app.morphe.gui.PatchSelectionParams
 import app.morphe.gui.batch.BatchPatchCoordinator
 import app.morphe.gui.batch.BatchPlanResolver
 import app.morphe.gui.data.repository.AppUpdateManager
@@ -25,8 +26,11 @@ import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.data.repository.PeopleRepository
 import app.morphe.gui.data.repository.SeenPatchesRepository
 import app.morphe.gui.data.repository.UpdateCheckRepository
+import app.morphe.gui.data.translation.ContentTranslator
 import app.morphe.gui.helpers.ApkDownloadCoordinator
 import app.morphe.gui.helpers.DownloadHelperRepository
+import app.morphe.gui.ui.components.ContentTranslation
+import app.morphe.gui.ui.components.MorpheToastState
 import app.morphe.gui.ui.screens.home.HomeViewModel
 import app.morphe.gui.ui.screens.patches.PatchSelectionViewModel
 import app.morphe.gui.ui.screens.patches.PatchesViewModel
@@ -51,6 +55,9 @@ val appModule = module(createdAtStart = true) {
     single { KeystoreService.shared }
     single { ConfigRepository() }
     single { LanguageRepository() }
+    single { MorpheToastState() }
+    single { ContentTranslator(get(), get()) }
+    single { ContentTranslation(get(), get(), get()) }
     single { PatchPreferencesRepository() }
     single { SeenPatchesRepository() }
     single { BlocklistRepository(get(), get()) }
@@ -81,27 +88,42 @@ val appModule = module(createdAtStart = true) {
         )
     }
     viewModel { params ->
+        (
+            val apkPath,
+            val apkName,
+            val patchesFilePath,
+            val packageName,
+            val apkArchitectures,
+            val patchesFilePaths,
+            val patchSourceNames,
+            val initialSelectionByBundle,
+            val initialPatchOptions,
+            val apkVersion,
+            val batchEditPackageName,
+            val initialUseMount,
+        ) = params.get<PatchSelectionParams>()
         val psm = get<PatchSourceManager>()
         val enabledSources = psm.getEnabledSourcesSync()
         PatchSelectionViewModel(
-            params.get(),
-            params.get(),
-            params.get(),
-            params.get(),
-            params.get(),
-            psm.getActiveRepositorySync(),
-            get(),
-            get(),
-            psm.getLocalFilePath(),
-            params.get(),
-            params.get(),
-            params.get(),
-            params.get(),
-            params.get(),
+            apkPath = apkPath,
+            apkName = apkName,
+            patchesFilePath = patchesFilePath,
+            packageName = packageName,
+            apkArchitectures = apkArchitectures,
+            patchRepository = psm.getActiveRepositorySync(),
+            engineConfigRepository = get(),
+            preferencesRepository = get(),
+            localPatchFilePath = psm.getLocalFilePath(),
+            patchesFilePaths = patchesFilePaths.ifEmpty { listOf(patchesFilePath) },
+            patchSourceNames = patchSourceNames,
+            initialSelectionByBundle = initialSelectionByBundle,
+            initialPatchOptions = initialPatchOptions,
+            apkVersion = apkVersion,
+            seenPatchesRepository = get(),
             sourceIdsByName = enabledSources.associate { (val name, val id) -> name to id },
             enabledSources = enabledSources,
-            initialUseMount = params.get(),
-            isBatchEdit = params.get(),
+            initialUseMount = initialUseMount,
+            isBatchEdit = batchEditPackageName != null,
         )
     }
     viewModel { params ->

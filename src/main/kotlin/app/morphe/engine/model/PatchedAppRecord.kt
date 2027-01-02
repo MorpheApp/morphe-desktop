@@ -23,6 +23,8 @@ data class PatchedAppRecord(
     /** Input APK path used, or its copy in the original APK store when kept. May no longer exist on disk. */
     val inputApkPath: String,
     val outputApkPath: String,
+    /** Whether the output APK was saved in a folder of its own app, inside the output folder. */
+    val outputInAppFolder: Boolean = true,
 
     /** SHA-256 hash of the output APK to detect external changes. */
     val outputApkSha256: String? = null,

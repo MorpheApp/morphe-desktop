@@ -30,6 +30,12 @@
         <item quantity="many">%1$d джерел</item>
         <item quantity="other">%1$d джерела</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d джерело додано</item>
+        <item quantity="few">%1$d джерела додано</item>
+        <item quantity="many">%1$d джерел додано</item>
+        <item quantity="other">%1$d джерела додано</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d бібліотека</item>
         <item quantity="few">%1$d бібліотеки</item>
@@ -223,5 +229,71 @@
         <item quantity="few">+%1$s коміти</item>
         <item quantity="many">+%1$s комітів</item>
         <item quantity="other">+%1$s коміта</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Показати %1$d прихований застосунок</item>
+        <item quantity="few">Показати %1$d приховані застосунки</item>
+        <item quantity="many">Показати %1$d прихованих застосунків</item>
+        <item quantity="other">Показати %1$d прихованого застосунку</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d застосунок приховано</item>
+        <item quantity="few">%1$d застосунки приховано</item>
+        <item quantity="many">%1$d застосунків приховано</item>
+        <item quantity="other">%1$d застосунку приховано</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d застосунок знову показано</item>
+        <item quantity="few">%1$d застосунки знову показано</item>
+        <item quantity="many">%1$d застосунків знову показано</item>
+        <item quantity="other">%1$d застосунку знову показано</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d прихований застосунок повернеться до списку застосунків</item>
+        <item quantity="few">Усі %1$d приховані застосунки повернуться до списку застосунків</item>
+        <item quantity="many">Усі %1$d прихованих застосунків повернуться до списку застосунків</item>
+        <item quantity="other">%1$d прихованого застосунку повернеться до списку застосунків</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d застосунок пропатчено</item>
+        <item quantity="few">%1$d застосунки пропатчено</item>
+        <item quantity="many">%1$d застосунків пропатчено</item>
+        <item quantity="other">%1$d застосунку пропатчено</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Помилка патчингу %1$d застосунку</item>
+        <item quantity="few">Помилка патчингу %1$d застосунків</item>
+        <item quantity="many">Помилка патчингу %1$d застосунків</item>
+        <item quantity="other">Помилка патчингу %1$d застосунку</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d застосунок встановлено</item>
+        <item quantity="few">%1$d застосунки встановлено</item>
+        <item quantity="many">%1$d застосунків встановлено</item>
+        <item quantity="other">%1$d застосунку встановлено</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Не вдалося встановити %1$d застосунок</item>
+        <item quantity="few">Не вдалося встановити %1$d застосунки</item>
+        <item quantity="many">Не вдалося встановити %1$d застосунків</item>
+        <item quantity="other">Не вдалося встановити %1$d застосунку</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Встановлено %1$d із %2$d застосунку</item>
+        <item quantity="few">Встановлено %1$d із %2$d застосунків</item>
+        <item quantity="many">Встановлено %1$d із %2$d застосунків</item>
+        <item quantity="other">Встановлено %1$d із %2$d застосунку</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s встановлено на %2$d з %3$d пристрою</item>
+        <item quantity="few">%1$s встановлено на %2$d з %3$d пристроїв</item>
+        <item quantity="many">%1$s встановлено на %2$d з %3$d пристроїв</item>
+        <item quantity="other">%1$s встановлено на %2$d з %3$d пристрою</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s змонтовано на %2$d з %3$d пристрою</item>
+        <item quantity="few">%1$s змонтовано на %2$d з %3$d пристроїв</item>
+        <item quantity="many">%1$s змонтовано на %2$d з %3$d пристроїв</item>
+        <item quantity="other">%1$s змонтовано на %2$d з %3$d пристрою</item>
     </plurals>
 </resources>

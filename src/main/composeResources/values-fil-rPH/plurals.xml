@@ -20,6 +20,10 @@
         <item quantity="one">%1$d mapagkukunan</item>
         <item quantity="other">%1$d mga mapagkukunan</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d na idinagdag na mapagkukunan</item>
+        <item quantity="other">%1$d na idinagdag na mga mapagkukunan</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d na library</item>
         <item quantity="other">%1$d na library</item>
@@ -29,8 +33,8 @@
         <item quantity="other">%1$d sa %2$d ang napili</item>
     </plurals>
     <plurals name="patch_selection_group_patch_count">
-        <item quantity="one">%1$d na-patch</item>
-        <item quantity="other">%1$d mga na-patch</item>
+        <item quantity="one">%1$d patch</item>
+        <item quantity="other">%1$d mga patch</item>
     </plurals>
     <plurals name="settings_problems_count">
         <item quantity="one">%1$d na isyu ang nangangailangan ng atensyon</item>
@@ -73,8 +77,8 @@
         <item quantity="other">%1$d oras na nakalipas</item>
     </plurals>
     <plurals name="changelog_days_ago">
-        <item quantity="one">%1$da na nakalipas</item>
-        <item quantity="other">%1$da na nakalipas</item>
+        <item quantity="one">%1$d araw na nakalipas</item>
+        <item quantity="other">%1$d araw na nakalipas</item>
     </plurals>
     <plurals name="changelog_feature_count">
         <item quantity="one">%1$d na feature</item>
@@ -101,8 +105,8 @@
         <item quantity="other">%1$d na release na mas luma kaysa sa</item>
     </plurals>
     <plurals name="versions_patch_count">
-        <item quantity="one">%1$d na-patch</item>
-        <item quantity="other">%1$d mga na-patch</item>
+        <item quantity="one">%1$d patch</item>
+        <item quantity="other">%1$d mga patch</item>
     </plurals>
     <plurals name="versions_app_count">
         <item quantity="one">%1$d app</item>
@@ -149,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s commits</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Ipakita ang %1$d nakatagong aplikasyon</item>
+        <item quantity="other">Ipakita ang %1$d mga nakatagong aplikasyon</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d aplikasyon ang nakatago</item>
+        <item quantity="other">%1$d mga aplikasyon ang nakatago</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d aplikasyon ang hindi na nakatago</item>
+        <item quantity="other">%1$d mga aplikasyon ang hindi na nakatago</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">Ang %1$d nakatagong aplikasyon ay babalik sa iyong listahan ng mga aplikasyon</item>
+        <item quantity="other">Lahat ng %1$d mga nakatagong aplikasyon ay babalik sa iyong listahan ng mga aplikasyon</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d app na-patch</item>
+        <item quantity="other">%1$d app na-patch</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Nabigo ang pag-patch para sa %1$d app</item>
+        <item quantity="other">Nabigo ang pag-patch para sa %1$d app</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d app na-install</item>
+        <item quantity="other">%1$d app na-install</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Nabigong i-install ang %1$d app</item>
+        <item quantity="other">Nabigong ma-install ang %1$d na app</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d sa %2$d na app ang na-install</item>
+        <item quantity="other">%1$d sa %2$d na app ang na-install</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">Na-install ang %1$s sa %2$d sa %3$d na device</item>
+        <item quantity="other">Na-install ang %1$s sa %2$d sa %3$d na device</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">Na-mount ang %1$s sa %2$d sa %3$d na device</item>
+        <item quantity="other">Na-mount ang %1$s sa %2$d sa %3$d na device</item>
     </plurals>
 </resources>

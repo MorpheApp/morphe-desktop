@@ -112,9 +112,11 @@ private fun AppAvatarPlaceholder(
         MorpheAvatarSize.SMALL -> labelMedium
     }
 
-    val borderColor = if (onGradient) Color.White.copy(alpha = 0.35f) else tint.copy(alpha = 0.5f)
-    val bgColor = if (onGradient) Color.White.copy(alpha = 0.06f) else tint.copy(alpha = 0.08f)
-    val textColor = if (onGradient) Color.White else tint
+    val darkOnCard = onGradient && LocalAppCardColors.current?.usesDarkContent == true
+    val onCardInk = if (darkOnCard) Color.Black else Color.White
+    val borderColor = if (onGradient) onCardInk.copy(alpha = 0.35f) else tint.copy(alpha = 0.5f)
+    val bgColor = if (onGradient) onCardInk.copy(alpha = 0.06f) else tint.copy(alpha = 0.08f)
+    val textColor = if (onGradient) onCardInk else tint
 
     Box(
         modifier = modifier

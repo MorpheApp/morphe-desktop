@@ -21,6 +21,7 @@ import app.morphe.gui.data.model.NotificationPreferences
 import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.model.SourceVersionPref
 import app.morphe.gui.data.model.UpdateChannelPreference
+import app.morphe.gui.data.model.WindowPreferences
 import app.morphe.gui.helpers.DownloadHelperPrefs
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeStyle
@@ -112,6 +113,14 @@ open class ConfigRepository(
         updateConfig { it.copy(language = language) }
     }
 
+    suspend fun setTranslateContent(enabled: Boolean) {
+        updateConfig { it.copy(translateContent = enabled) }
+    }
+
+    suspend fun setTranslationLanguage(language: String) {
+        updateConfig { it.copy(translationLanguage = language) }
+    }
+
     suspend fun setThemePreference(theme: ThemePreference) {
         updateConfig { it.copy(themePreference = theme.name) }
     }
@@ -156,6 +165,10 @@ open class ConfigRepository(
         updateConfig { it.copy(homeAppSortMode = mode) }
     }
 
+    suspend fun setSourceSortMode(mode: String) {
+        updateConfig { it.copy(sourceSortMode = mode) }
+    }
+
     suspend fun setGlobalCardFill(fill: MorpheFill?) {
         updateConfig { it.copy(globalCardFill = fill) }
     }
@@ -185,6 +198,11 @@ open class ConfigRepository(
         updateConfig { it.copy(downloadHelpers = transform(it.downloadHelpers)) }
     }
 
+    /** Applies [transform] to the window preferences and saves them if they changed. */
+    suspend fun updateWindow(transform: (WindowPreferences) -> WindowPreferences) {
+        updateConfig { it.copy(window = transform(it.window)) }
+    }
+
     suspend fun setBackgroundType(type: String) {
         updateConfig { it.copy(backgroundType = type) }
     }
@@ -199,6 +217,10 @@ open class ConfigRepository(
 
     suspend fun setEnableParallax(enabled: Boolean) {
         updateConfig { it.copy(enableParallax = enabled) }
+    }
+
+    suspend fun setSeasonalThemes(enabled: Boolean) {
+        updateConfig { it.copy(seasonalThemes = enabled) }
     }
     
     suspend fun setCustomAccentColorArgb(color: Int?) {
@@ -259,7 +281,7 @@ open class ConfigRepository(
         }
     }
 
-    /** Returns active update channel preference, deriving from current build if unset. */
+    /** Returns active update channel preference, deriving from current build unless chosen or already on dev. */
     suspend fun getOrInitUpdateChannelPreference(currentVersion: String): UpdateChannelPreference {
         val derived = if (currentVersion.contains("dev")) {
             UpdateChannelPreference.DEV
@@ -267,7 +289,8 @@ open class ConfigRepository(
             UpdateChannelPreference.STABLE
         }
         val updated = updateConfig {
-            if (it.userDidChooseUpdateChannel && it.getUpdateChannelPreference() != null) {
+            val stored = it.getUpdateChannelPreference()
+            if (stored == UpdateChannelPreference.DEV || (it.userDidChooseUpdateChannel && stored != null)) {
                 it
             } else {
                 it.copy(updateChannelPreference = derived.name)
@@ -301,6 +324,11 @@ open class ConfigRepository(
             list.add((index ?: list.size).coerceIn(0, list.size), source)
             current.copy(patchSource = list)
         }
+    }
+
+    /** Adds [sources] to the end of the list. */
+    suspend fun addPatchSources(sources: List<PatchSource>) {
+        updateConfig { it.copy(patchSource = it.patchSource + sources) }
     }
 
     /** Updates an existing patch source. */
@@ -352,6 +380,24 @@ open class ConfigRepository(
     /** Persists whether the home apps catalog is grouped by patch source. */
     suspend fun setHomeGroupBySource(enabled: Boolean) {
         updateConfig { it.copy(homeGroupBySource = enabled) }
+    }
+
+    /** Adds [packageNames] to the globally hidden apps set. */
+    suspend fun hidePackages(packageNames: Collection<String>) {
+        if (packageNames.isEmpty()) return
+        updateConfig { it.copy(hiddenPackages = it.hiddenPackages + packageNames) }
+    }
+
+    /** Removes [packageNames] from the globally hidden apps set. */
+    suspend fun unhidePackages(packageNames: Collection<String>) {
+        if (packageNames.isEmpty()) return
+        val toRemove = packageNames.toSet()
+        updateConfig { it.copy(hiddenPackages = it.hiddenPackages - toRemove) }
+    }
+
+    /** Clears all globally hidden apps. */
+    suspend fun unhideAllPackages() {
+        updateConfig { it.copy(hiddenPackages = emptySet()) }
     }
 
     /** Persists the preferred patch source name for a given app package in Simple mode. */

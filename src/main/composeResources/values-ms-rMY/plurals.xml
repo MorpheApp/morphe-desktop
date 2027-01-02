@@ -15,6 +15,9 @@
     <plurals name="count_sources">
         <item quantity="other">%1$d sumber</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="other">%1$d sumber ditambah</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="other">%1$d pustaka</item>
     </plurals>
@@ -112,5 +115,38 @@
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
         <item quantity="other">+%1$s komit</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="other">Tunjukkan %1$d aplikasi tersorok</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="other">%1$d aplikasi tersorok</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="other">%1$d aplikasi tidak lagi tersorok</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="other">Semua %1$d aplikasi tersorok akan dikembalikan ke senarai aplikasi anda</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="other">%1$d aplikasi ditampal</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="other">Penampalan gagal untuk %1$d aplikasi</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="other">%1$d aplikasi dipasang</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="other">Gagal untuk memasang %1$d aplikasi</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="other">%1$d daripada %2$d aplikasi dipasang</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="other">%1$s dipasang pada %2$d daripada %3$d peranti</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="other">%1$s dipasang pada %2$d daripada %3$d peranti</item>
     </plurals>
 </resources>

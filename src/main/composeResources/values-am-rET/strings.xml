@@ -15,6 +15,9 @@
     <string name="close">ዝጋ</string>
     <string name="trust">እምነት</string>
     <string name="delete">ሰርዝ</string>
+    <string name="hide">ደብቅ</string>
+    <string name="hidden">የተደበቁ</string>
+    <string name="unhide">ግለጥ</string>
     <string name="disabled_while_patching">በማስተካከያ ወቅት አይሰራም</string>
     <string name="drop_apk_here">APK(ዎችን) እዚህ ይጣሉ</string>
     <string name="release_to_drop">ለመጣል ይልቀቁ</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s ይራገፍ?</string>
     <string name="home_dialog_uninstall_message">ይህ %1$sን ከተገናኘው መሳሪያ ያስወግደዋል። ከታች ሌላ ምርጫ ካልመረጡ በስተቀር በዲስኩ ላይ ያለው የተፓች APK እና ታሪክዎ ይቀጥላሉ</string>
     <string name="home_dialog_uninstall_also_forget">ከመተግበሪያዎችዎም ያስወግዱ</string>
+    <string name="home_dialog_hide_title">%1$sን ይደበቁ?</string>
+    <string name="home_dialog_hide_message">%1$s ከመተግበሪያዎች ዝርዝር ውስጥ ይደበቃል። በማንኛውም ጊዜ ከተደበቁው ታብ ውስጥ መልሰው ማግኘት ወይም በፍለጋ ማግኘት ይችላሉ</string>
+    <string name="home_dialog_unhide_all_title">ሁሉንም መተግበሪያዎች ግለጥ?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">ምንጮችን ያስተዳድሩ</string>
     <string name="home_header_multi_source_hint">ከሁሉም የነቁ ምንጮች የተገኙ ፓቾች ተጠቃለዋል። ከላይ ካለው የምንጮች ቁልፍ ያስተዳድሩ</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">ሁሉም</string>
     <string name="home_filter_updates">ማዘመኛዎች</string>
     <string name="home_filter_on_device">በመሣሪያው ላይ</string>
+    <string name="home_filter_hidden">የተደበቁ</string>
+    <string name="home_all_apps_hidden_title">ሁሉም መተግበሪያዎች ተደብቀዋል</string>
+    <string name="home_all_apps_hidden_subtitle">በዝርዝሩ ውስጥ ያሉትን ሁሉንም መተግበሪያዎች ደብቀዋል</string>
+    <string name="home_no_hidden_apps">የተደበቁ መተግበሪያዎች የሉም</string>
     <string name="home_group_by_source">በምንጭ በመከፋፈል</string>
     <string name="home_group_other">ሌሎች</string>
     <string name="home_card_recommended_version">የሚመከር · %1$s</string>
@@ -272,6 +282,18 @@
     <string name="home_greeting_super_late_3">በዚህ ሰዓት፣ ዝም ብለው ነቅተው ፓቺንግ ያድርጉ</string>
     <string name="home_greeting_super_late_4">እርስዎም ሰርቨሮቹም ነቅተዋል</string>
     <string name="home_greeting_super_late_5">የሌሊት ሰው እና ውጤታማ</string>
+    <string name="home_greeting_halloween_1">ተንኮል ወይስ ፓች?</string>
+    <string name="home_greeting_halloween_2">በነዚህ APKዎች ውስጥ ምንም መንፈስ የለም፣ ተረጋግጧል</string>
+    <string name="home_greeting_halloween_3">የፍርሃት ወቅት፣ አዳዲስ ፓቾች</string>
+    <string name="home_greeting_halloween_4">አስፈሪ ነገር በዚህ በኩል፣ ፓቾች ይመጣሉ</string>
+    <string name="home_greeting_winter_1">መልካም በዓላት፣ አዳዲስ ፓቾች</string>
+    <string name="home_greeting_winter_2">በረዶ ይጣል፣ ፓች ይደረግ</string>
+    <string name="home_greeting_winter_3">አዲስ ዓመት፣ አዳዲስ ፓቾች</string>
+    <string name="home_greeting_winter_4">በበረዶው ውስጥ ፓች ማድረግ</string>
+    <string name="home_greeting_new_year_1">መልካም አዲስ ዓመት!</string>
+    <string name="home_greeting_new_year_2">ወደ አዳዲስ ፓቾች እየቆጠርን ነው</string>
+    <string name="home_greeting_new_year_3">አዲስ ዓመት፣ ያው ማስታወቂያ አልባ አፕሊኬሽኖች</string>
+    <string name="home_greeting_new_year_4">አሮጌዎቹን ስሪቶች እናስወግድ፣ አዳዲሶቹን እናስገባ</string>
     <string name="home_action_reinstall_to_device">እንደገና ይጫኑ (ADB)</string>
     <string name="home_drag_overlay_title">ለፓቺንግ APK(ዎችን) የትም ይጥሉ</string>
     <string name="home_drag_overlay_subtitle">ለዝግጅት እና ለምርመራ 1 ፋይል ይጥሉ · ባች ፓቸርን ለመክፈት 2+ ፋይሎችን ይጥሉ</string>
@@ -286,6 +308,9 @@
     <string name="home_action_update">አዘምን</string>
     <string name="home_action_repatch">ድጋሚ አስተካክል</string>
     <string name="home_action_uninstalling">በማራገፍ ላይ…</string>
+    <string name="home_action_hide_app">መተግበሪያን ደብቅ</string>
+    <string name="home_action_unhide_app">መተግበሪያን ግለጥ</string>
+    <string name="home_action_unhide_all">ሁሉንም ግለጥ</string>
     <string name="home_detail_source_apk_label">የምንጭ APK</string>
     <string name="home_detail_patch_bundle_label">የፓች ጥቅል</string>
     <string name="home_detail_no_sources_enabled">የነቃ ምንጮች የሉም</string>
@@ -354,11 +379,12 @@
     <string name="patch_selection_cmd_preview">የትእዛዝ ቅድመ እይታ</string>
     <string name="patch_selection_root_mode_description">የሩት ማውንት ሞድ</string>
     <string name="patch_selection_lock_unavailable">ለroot mount አይቻልም</string>
+    <string name="patch_selection_lock_required">አስፈላጊ</string>
     <string name="patch_selection_continue_on_error_tooltip">አንድ ፓች ቢወድቅም ፓቺንግን ይቀጥሉ</string>
     <string name="patch_selection_continue_on_error_description">በስህተት ጊዜ ይቀጥል</string>
     <string name="patch_selection_no_patches_found">ምንም ፓቾች አልተገኙም</string>
     <string name="patch_selection_no_source_patches_for_app">ለዚህ መተግበሪያ ምንም የነቁ ምንጮች ፓቾች የላቸውም</string>
-    <string name="patch_selection_no_search_matches">ከፍለጋዎ ጋር የሚዛመዱ ፓቾች የሉም</string>
+    <string name="patch_selection_search_no_matches">ከ"%1$s" ጋር የሚዛመዱ ፓቾች የሉም</string>
     <string name="patch_selection_action_patch">ፓች (%1$d)</string>
     <string name="patch_selection_filter_selected">የተመረጠ</string>
     <string name="patch_selection_configure_options_description">አማራጮችን ያዋቅሩ</string>
@@ -389,7 +415,7 @@
     <string name="patch_selection_arch_keep">አቆይ</string>
     <string name="patch_selection_arch_strip">አጥፋ</string>
     <string name="patch_selection_arch_not_in_apk">በ APK ውስጥ የለም</string>
-    <string name="patch_selection_no_matches_in_bundle">በዚህ ባንድል ውስጥ ምንም የሚዛመዱ የሉም</string>
+    <string name="patch_selection_bundle_search_no_matches">በዚህ ባንድል ውስጥ ከ"%1$s" ጋር የሚዛመዱ ፓቾች የሉም</string>
     <string name="patch_selection_error_patches_file_missing">የፓቾች ፋይል የለም እና ሊወርድ አልቻለም: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">ፓቾችን ዝርዝር ለማውጣት አልተቻለም: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">ተመጣጣኙን የCLI ትዕዛዝ ቅድመ እይታ ይመልከቱ</string>
@@ -437,7 +463,7 @@
     <string name="patching_step_all_done">ሁሉም ተጠናቅቋል!</string>
     <string name="patching_step_waiting">በመጠበቅ ላይ…</string>
     <string name="patching_graph_memory_usage">የሜሞሪ አጠቃቀም</string>
-    <string name="patching_graph_memory_detail">%1$d ከ %2$d MB</string>
+    <string name="patching_graph_memory_detail">%1$d% ከ %2$d MB</string>
     <string name="patching_graph_storage_io">የስቶሬጅ I/O</string>
     <string name="patching_graph_cpu_usage">የCPU አጠቃቀም</string>
     <string name="patching_banner_started_title">ፓቺንግ ተጀምሯል</string>
@@ -463,6 +489,32 @@
     <string name="patching_banner_native_libs_kept">ተቀምጧል</string>
     <string name="patching_banner_native_libs_stripped">ተወግዷል</string>
     <string name="patching_error_failed_patches">የከሸፉ ፓቾች፡ %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">መተግበሪያዎን ወደ አስደናቂ ነገር እየቀየርነው ነው… 🏆</string>
+    <string name="patcher_message_2">ለአሮጌ መተግበሪያዎች አዳዲስ ዘዴዎችን ማስተማር… 🎩</string>
+    <string name="patcher_message_3">ለመተግበሪያዎ ዲጂታል ጥገና ማድረግ… 🔧</string>
+    <string name="patcher_message_4">ዲጂታል አስማት ማዘጋጀት… ☕</string>
+    <string name="patcher_message_5">የቡና እረፍት ይመከራል… ☕</string>
+    <string name="patcher_message_6">ወደ ውጭ ይመልከቱ፣ አየሩ ደስ ይላል… 🌤️</string>
+    <string name="patcher_message_7">የ1 እና 0 ቁጥሮችን ማስተካከል… 🤖</string>
+    <string name="patcher_message_8">የተተበተቡ ዲጂታል ኮዶችን ማላላት… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">ያልተስተካከለውን መተግበሪያ ስህተቶች ማስተካከል… 🪲</string>
+    <string name="patcher_message_10">ጥሩ ማስተካከያዎች መጠበቅ ይገባቸዋል… ⏳</string>
+    <string name="patcher_message_11">ፒክሰሎችን እስኪብሩ ድረስ ማበልበል… 💎</string>
+    <string name="patcher_message_12">ካፒቴኑ "Patching in progress" የሚለውን ምልክት እስኪያጠፋ ድረስ እባክዎን በቦታዎ ይቆዩ… 💺✈️</string>
+    <string name="patcher_message_13">የተስተካከለውን መተግበሪያዎን ትኩስ ሆኖ እያዘጋጀን ነው… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">ከመተግበሪያው ኮድ ጋር በትህትና እየተደራደረን ነው… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">ሁሉም ስርዓቶች ዝግጁ ናቸው… የጥገናው ሂደት የተረጋጋ ነው… 🚀</string>
+    <string name="patcher_message_16">እንደ ዲጂታል ሎሚ ጭማቂ ተጨማሪ አቅምን እየመጠጥን ነው… 🍋</string>
+    <string name="patcher_message_17">መተግበሪያው አዲሱን እና የተሻለውን ማንነቱን እንዲቀበል እያበረታታነው ነው… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">የመተግበሪያውን ሁኔታ ካልተስተካከለ ወደ ተስተካከለ እየቀየርነው ነው… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">መተግበሪያዎ ትኩሳት አለው፣ ብቸኛው መድኃኒት ደግሞ ተጨማሪ ጥገናዎች ናቸው… 🩺🔔</string>
+    <string name="patcher_message_20">ትርጉም የሌላቸውን ነገሮች በመቀነስ ላይ ነን። እባክዎ ይጠብቁ… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">ሌላውን ፓች አድርግ</string>
     <string name="patcher_report_title">የፓቺንግ ሪፖርት</string>
@@ -483,8 +535,8 @@
     <string name="patcher_field_source">ምንጭ</string>
     <string name="result_adb_root_not_detected">በ %1$s ላይ የRoot access አልተገኘም። Magisk/KernelSU/APatch መጫኑን እና የ su ፈቃድ መሰጠቱን ያረጋግጡ</string>
     <string name="result_adb_stock_app_not_installed">የመጀመሪያው አፕሊኬሽን %1$s በ %2$s ላይ አልተጫነም። ከመጫንዎ በፊት መጀመሪያ ይፋዊውን አፕሊኬሽን ይጫኑ</string>
-    <string name="result_adb_mount_version_mismatch">በ%3$s ላይ ያለው የክፍለ-ጊዜ መተግበሪያ v%1$s ነው፣ ነገር ግን የተስተካከለው APK v%2$s ነው። Root mount አንድ አይነት ስሪቶችን ይፈልጋል</string>
-    <string name="result_adb_mount_abi_mismatch">መሣሪያ %3$s %1$s ነው፣ ነገር ግን APK [%2$s] ብቻ ነው የያዘው። Native libraries ለመጫን ይሳካላቸዋል</string>
+    <string name="result_adb_mount_version_mismatch">በ%3$s ላይ ያለው የመጀመሪያው መተግበሪያ v%1$s ነው፣ ነገር ግን የተስተካከለው APK v%2$s ነው። Root mount አንድ አይነት ስሪቶችን ይፈልጋል</string>
+    <string name="result_adb_mount_abi_mismatch">መሣሪያ %3$s %1$s ነው፣ ነገር ግን APK [%2$s] ብቻ ነው የያዘው። ኔቲቭ ላይብረሪዎች ለመጫን ይሳናቸዋል</string>
     <string name="result_adb_not_found_hint">ADB አልተገኘም። ቀጥታ ተከላን ለማስቻል Android SDK Platform Toolsን ይጫኑ</string>
     <!-- Batch Patching -->
     <string name="batch_patch_title">ባች ፓቺንግ</string>
@@ -655,9 +707,39 @@
     <string name="source_sheet_add_pattern_description">ቅጥ አክል</string>
     <string name="source_sheet_remove_pattern_description">ቅጥ አስወግድ</string>
     <string name="sources_management_signing_key_changed_hint">የፊርማ ቁልፉ ተቀይሯል። ለመገምገም ይጫኑ</string>
-    <string name="sources_page_summary">ከ %2$d ውስጥ %1$d ተበቅለዋል፣ በ %4$d መተግበሪያዎች ውስጥ %3$d ፓቾች</string>
+    <string name="sources_page_summary">ከ %2$d ውስጥ %1$d ነቅተዋል፣ በ %4$d መተግበሪያዎች ውስጥ %3$d ፓቾች</string>
     <string name="sources_page_priority_hint">ቅድሚያ የሚሰጣቸውን ለማስቀመጥ ምንጮችን ይሳቡ። ሁለት ምንጮች ተመሳሳይ ፓች ሲያካትቱ ዝቅተኛ ቁጥሮች ቅድሚያ ያገኛሉ</string>
     <string name="sources_page_reloading">ምንጮች በድጋሚ እየተጫኑ ነው…</string>
+    <string name="sources_page_reorder_disabled_hint">ምንጮችን በቅደም ተከተል ለማስቀመጥ ወደ ማኑዋል ቅደም ተከተል ይቀይሩ እና ማጣሪያዎችን ያጽዱ</string>
+    <string name="sources_sort_manual">ማኑዋል</string>
+    <string name="sources_sort_enabled_first">የነቃዎቹ ይቀድሙ</string>
+    <string name="sources_sort_last_updated">በመጨረሻ የተዘመነው</string>
+    <string name="sources_sort_name_asc">ስም (ከሀ እስከ ፐ)</string>
+    <string name="sources_sort_name_desc">ስም (ከፐ እስከ ሀ)</string>
+    <string name="sources_filter_all">ሁሉም</string>
+    <string name="sources_filter_enabled">የነቁ</string>
+    <string name="sources_filter_disabled">ተሰናክሏል</string>
+    <string name="sources_filter_needs_attention">ትኩረት የሚሹ</string>
+    <string name="sources_search_hint">ምንጮችን ወይም መተግበሪያዎችን ይፈልጉ</string>
+    <string name="sources_search_no_matches">"%1$s" የሚለው ጋር የሚዛመድ ምንጭ የለም</string>
+    <string name="sources_filter_empty_enabled">የነቁ ምንጮች የሉም</string>
+    <string name="sources_filter_empty_disabled">ያልነቁ ምንጮች የሉም</string>
+    <string name="sources_filter_empty_issues">ትኩረት የሚፈልጉ ምንጮች የሉም</string>
+    <string name="sources_clear_filters">ሁሉንም ምንጮች አሳይ</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">ከማናጀር አስመጣ</string>
+    <string name="sources_import_step_export">በMorphe Manager ውስጥ Settings → Backup → Morphe settingsን ይክፈቱ እና Export የሚለውን ይጫኑ</string>
+    <string name="sources_import_step_save">Sources የተመረጠ መሆኑን ያረጋግጡ እና ፋይሉን ያስቀምጡ</string>
+    <string name="sources_import_step_choose">ፋይሉን ወደዚህ ኮምፒውተር ያዛውሩ እና ከታች ይምረጡት</string>
+    <string name="sources_import_local_note">የአካባቢ .mpp ፋይሎች አይጫኑም። በAdd source አማካኝነት እንደገና ይጨምሯቸው</string>
+    <string name="sources_import_choose_file">ፋይል ይምረጡ</string>
+    <string name="sources_import_error_invalid">ይህ ከMorphe Manager የተላከ የቅንብሮች ፋይል አይደለም</string>
+    <string name="sources_import_error_empty">ይህ ፋይል የሚጫኑ ምንጮች የሉትም። ከማናጀር ሲልኩት Sourcesን ይምረጡ</string>
+    <string name="sources_import_added_and_skipped">%1$d ተጨምሯል፣ %2$d ተዘለዋል</string>
+    <string name="sources_export">ለማናጀር ኤክስፖርት አድርግ</string>
+    <string name="sources_export_local_note">የአካባቢ .mpp ፋይሎች አልተካተቱም</string>
+    <string name="sources_export_success">ምንጮች ኤክስፖርት ተደርገዋል። በማናጀር ውስጥ ፋይሉን "ከነባሩ ጋር አዋህድ" በሚለው አማራጭ ኢምፖርት ያድርጉ</string>
+    <string name="sources_export_failed">ምንጮቹን ኤክስፖርት ማድረግ አልተቻለም</string>
     <string name="source_card_version">ስሪት</string>
     <string name="source_card_refresh_tooltip">እንደገና አረጋግጥ</string>
     <string name="source_card_refresh_description">%1$sን እንደገና አረጋግጥ</string>
@@ -666,9 +748,9 @@
     <string name="source_card_cached">በካሽ የተቀመጠ</string>
     <string name="source_card_cached_tip">ይህ ምንጭ ላይደርስ አልቻለም። የተጫነውን ቅጂ በመጠቀም</string>
     <string name="source_card_patches">ፓቾች</string>
-    <string name="source_card_browse_patches_tip">ሁሉንም ፓቾች ቃኘ</string>
-    <string name="source_card_browse_versions_tip">ሁሉንም ስሪቶች ቃኘ</string>
-    <string name="source_card_browse_apps_tip">ሁሉንም መተግበሪያዎች ቃኘ</string>
+    <string name="source_card_browse_patches_tip">ሁሉንም ፓቾች ያስሱ</string>
+    <string name="source_card_browse_versions_tip">ሁሉንም ስሪቶች ያስሱ</string>
+    <string name="source_card_browse_apps_tip">ሁሉንም መተግበሪያዎች ያስሱ</string>
     <string name="source_card_size">መጠን</string>
     <string name="source_card_apps">መተግበሪያዎች</string>
     <string name="source_card_search_apps">%1$d መተግበሪያዎችን ፈልግ</string>
@@ -696,6 +778,7 @@
     <string name="source_card_priority">ቅድሚያ የሚሰጠው %1$d</string>
     <string name="source_card_enable_description">%1$s አግብር</string>
     <string name="versions_search_hint">የስሪቶችን ፍለጋ ያድርጉ</string>
+    <string name="versions_rail_search_no_matches">ከ"%1$s" ጋር የሚዛመዱ ስሪቶች የሉም</string>
     <string name="versions_in_use">በአጠቃቀም ላይ ያለ</string>
     <string name="versions_downloaded">የተጫነ</string>
     <string name="versions_following_stable">የሚረጋጋውን እየተከተለ ነው</string>
@@ -718,9 +801,10 @@
     <string name="versions_universal_scope">ማንኛውም መተግበሪያ</string>
     <string name="versions_new_app">አዲስ መተግበሪያ</string>
     <string name="versions_search_apps_and_patches">መተግበሪያዎችን እና ፓቾችን ይፈልጉ</string>
+    <string name="versions_search_no_matches">ከ"%1$s" ጋር የሚዛመዱ መተግበሪያዎች ወይም ፓቾች የሉም</string>
     <string name="versions_patch_removed">ተወግዷል</string>
     <string name="versions_patch_off">በነባሪነት ዝግ ነው</string>
-    <string name="versions_patch_off_tip">በእጅ ካልተفعيل በስተቀር በነባሪነት የተ ပิด ነው</string>
+    <string name="versions_patch_off_tip">በእጅ ካልነቃ በስተቀር በነባሪነት የተዘጋ ነው</string>
     <string name="versions_patch_new_tip">በ %1$s (በአገልግሎት ላይ ያለ) ውስጥ አልተካተተም</string>
     <string name="versions_patch_removed_tip">በ %1$s (በአገልግሎት ላይ ያለ) ውስጥ ተካቷል፣ በዚህ ስሪት ውስጥ ተወግዷል</string>
     <string name="versions_version_new_tip">በ %1$s (በአገልግሎት ላይ ያለ) ውስጥ አልተደገፈም</string>
@@ -785,7 +869,7 @@
     <string name="patch_source_dialog_duplicate_channel">ተመሳሳይ ማከማቻ፣ በአሁኑ ጊዜ በ %1$s ላይ ነው። ይልቁንም የቻናሉን ዓይነት መቀየር ይችላሉ</string>
     <string name="patch_source_dialog_show">#%1$d ያሳዩ</string>
     <string name="patch_source_dialog_switch">#%1$d ወደ %2$s ይቀይሩ</string>
-    <string name="patch_source_dialog_pr_of">የ %1$s (#%2$d) የመሳቢያ ጥያቄ። ሁለቱም ተመሳሳይ ፓች ካላቸው፣ በዝርዝሩ ውስጥ የላይኛው ይቀድማል</string>
+    <string name="patch_source_dialog_pr_of">የ %1$s (#%2$d) የፑል ጥያቄ። ሁለቱም ተመሳሳይ ፓች ካላቸው፣ በዝርዝሩ ውስጥ የላይኛው ይቀድማል</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB ጠፍቷል</string>
     <string name="device_indicator_checking">በመፈተሽ ላይ…</string>
@@ -818,8 +902,8 @@
     <string name="update_banner_from_version">ከ v%1$s ጀምሮ</string>
     <string name="update_banner_later_button">ቆይ</string>
     <string name="update_banner_skip_button">v%1$sን ዝለለው</string>
-    <string name="update_banner_downloading">የዘመና aggiornamento እየወረደ ነው · v%1$s</string>
-    <string name="update_banner_verifying">የዘመና aggiornamento እየተረጋገጠ ነው · v%1$s</string>
+    <string name="update_banner_downloading">ማዘመኛ እየወረደ ነው · v%1$s</string>
+    <string name="update_banner_verifying">ማዘመኛ እየተረጋገጠ ነው · v%1$s</string>
     <string name="update_banner_verifying_subtitle">የወረደው ፓኬጅ እየተፈተሸ ነው…</string>
     <string name="update_banner_ready">ማዘመኛ ዝግጁ ነው · v%1$s</string>
     <string name="update_banner_ready_subtitle">ማዘመኑን ለማጠናቀቅ Morphe Desktopን እንደገና ያስጀምሩ</string>
@@ -839,8 +923,8 @@
     <string name="home_multi_source_hint_title">በርካታ የፓች ምንጮች አገልግሎት ላይ ናቸው</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">የክፍት ምንጭ ፈቃዶች</string>
-    <string name="licenses_dialog_empty_failed">// ፈቃዶችን ለመጫን አልተቻለም</string>
-    <string name="licenses_dialog_empty_no_matches">// ምንም የሚዛመድ አልተገኘም</string>
+    <string name="licenses_dialog_empty_failed">የፈቃድ ስምምነቶችን መጫን አልተቻለም</string>
+    <string name="licenses_search_no_matches">ከ"%1$s" ጋር የሚዛመዱ ላይብረሪዎች የሉም</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d ተዛምደዋል</string>
     <string name="licenses_search_placeholder">ላይብረሪዎችን፣ የSPDX መለያን፣ ልዩ መለያን ይፈልጉ…</string>
     <string name="licenses_row_authors_label">ደራሲያን</string>
@@ -849,7 +933,7 @@
     <string name="licenses_notice_button">ማሳሰቢያ</string>
     <string name="licenses_notice_title">የMorphe ማሳሰቢያ</string>
     <string name="licenses_notice_subtitle">የሚያስፈልግ የባለቤትነት ማረጋገጫ &amp; የዋስትና መግለጫ (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// ሙሉ የፈቃድ ጽሁፍ አልተካተተም</string>
+    <string name="licenses_text_not_bundled">ሙሉው የፈቃድ ስምምነት ጽሑፍ አልተካተተም</string>
     <string name="licenses_text_open_canonical">መደበኛውን የፈቃድ ጽሁፍ ይክፈቱ፦</string>
     <string name="licenses_text_open_license_button">ፈቃዱን ይክፈቱ</string>
     <!-- Settings -->
@@ -890,10 +974,10 @@
     <string name="settings_language_display_title">የሚታይበት ቋንቋ</string>
     <string name="settings_language_display_desc">በCrowdin ማህበረሰብ የተተረጎመ</string>
     <string name="settings_reset_appearance">መልክን መልስ</string>
-    <string name="settings_search_no_results_for">ከ"%1$s" ጋር የሚመሳሰል ምንም ነገር የለም</string>
+    <string name="settings_search_no_results_for">ከ"%1$s" ጋር የሚዛመዱ ቅንብሮች የሉም</string>
     <string name="settings_lock_title">%1$s እየተፓች ነው</string>
     <string name="settings_lock_title_unknown">ፓቺንግ</string>
-    <string name="settings_lock_description">የፓቺንግ ውጤትን የሚነኩ ቅንብሮች ፓቺንግ እየተከናወነ ባለበት ወቅት የተቆለፉ ናቸው። የገጽታ ቅንብሮች ግን доступны ናቸው</string>
+    <string name="settings_lock_description">የፓቺንግ ውጤትን የሚነኩ ቅንብሮች ፓቺንግ እየተከናወነ ባለበት ወቅት የተቆለፉ ናቸው። የገጽታ ቅንብሮች ግን ይገኛሉ ናቸው</string>
     <string name="settings_lock_view_progress">ሂደቱን ይመልከቱ</string>
     <string name="settings_footer_app">መተግበሪያ</string>
     <string name="settings_footer_device">መሣሪያ</string>
@@ -930,7 +1014,7 @@
     <string name="settings_after_install_subtitle">የተገናኘ መሳሪያ ያስፈልገዋል</string>
     <string name="settings_signing_subtitle">ፓች የተደረጉ APKዎችን ለመፈረም የሚያገለግል Keystore</string>
     <string name="settings_signing_keystore_title">ኪስቶር</string>
-    <string name="settings_signing_same_key_note">Android መተግበሪያን የሚያዘምነው በዚያው ቁልፍ ከተፈረመ ብቻ ነው። የተጫነው መተግበሪያ ሌላ ቁልፍ የሚጠቀም ከሆነ፣ እዚህ ላይ ያንን ኪስቶር ይምረጡ</string>
+    <string name="settings_signing_same_key_note">Android በዚያው ቁልፍ የተፈረመ መተግበሪያን ብቻ ነው የሚያዘምነው። የተጫነው መተግበሪያ የተለየ ቁልፍ የሚጠቀም ከሆነ፣ ያንን የቁልፍ ማከማቻ እዚህ ይምረጡ። Morphe Manager ቁልፉን በቅንብሮች → መጠባበቂያ → የመፈረሚያ ቁልፍ ውስጥ ያወጣዋል</string>
     <string name="settings_strip_libs_subtitle">በተስተካከለው APK ውስጥ የተመረጡ አርክቴክቸሮች ብቻ ይቀመጣሉ</string>
     <string name="settings_developer_subtitle">ለፓች አበልጻጊዎች</string>
     <string name="settings_about_up_to_date">እለው ነው</string>
@@ -959,11 +1043,11 @@
     <string name="settings_notifications_desc">ማስተካከያ ወይም ተከላ ከበስተጀርባ ሲጠናቀቅ ማሳወቂያ ያሳዩ</string>
     <string name="settings_notifications_test">ሙከራ ላክ</string>
     <string name="settings_notifications_patching_title">ማስተካከያው ተጠናቋል</string>
-    <string name="settings_notifications_patching_desc">የማስተካከያ ስራው ሲሳካ ወይም ሲወድቅ ያሳውቅ</string>
+    <string name="settings_notifications_patching_desc">ነጠላ ወይም የጅምላ ፓቺንግ ሲሳካ ወይም ሲወድቅ ያሳውቅ</string>
     <string name="settings_notifications_install_title">መጫን ተጠናቋል ወይም አልተሳካም</string>
     <string name="settings_notifications_install_desc">በመሣሪያ ላይ ተከላ ሲጠናቀቅ ወይም ሲወድቅ ያሳውቅ</string>
     <string name="settings_notifications_sound_title">ድምፅ አሰማ</string>
-    <string name="settings_notifications_sound_desc">የስርዓቱን የ thông báo ድምፅ ይጠቀማል</string>
+    <string name="settings_notifications_sound_desc">የስርዓቱን የማሳወቂያ ድምፅ ይጠቀማል</string>
     <string name="settings_storage_summary">%1$s ጥቅም ላይ ውሏል · %2$s ነፃ ነው</string>
     <string name="settings_storage_used">በ Morphe ጥቅም ላይ ውሏል</string>
     <string name="settings_storage_used_free">በ Morphe ጥቅም ላይ ውሏል · %1$s ነፃ ነው</string>
@@ -979,7 +1063,8 @@
     <string name="settings_cache_desc_logs">የመተግበሪያ የሎግ ፋይሎች እና የፋይነር ሎግካት ዳምፖች</string>
     <string name="settings_cache_desc_app_icons">ከAPKዎች፣ ከመሣሪያዎች እና ከPlay Store የተገኙ አይኮኖች</string>
     <string name="settings_cache_desc_avatars">የተቀመጡ የባለድርሻ አካላት እና የደጋፊዎች አቫታሮች</string>
-    <string name="settings_cache_desc_downloaded_apks">በረዳት መተግበሪያዎች የተጫኑ ዋና የ APK ፋይሎች</string>
+    <string name="settings_cache_desc_translations">የለውጥ ማስታወሻዎች እና የፓች መግለጫዎች የተቀመጡ ትርጉሞች</string>
+    <string name="settings_cache_desc_downloaded_apks">በረዳት መተግበሪያዎች የወረዱ ዋና የ APK ፋይሎች</string>
     <string name="settings_preview_title">ቀጥታ ቅድመ እይታ</string>
     <string name="settings_preview_subtitle">ለውጦች ወዲያውኑ ተፈጻሚ ይሆናሉ</string>
     <string name="settings_preview_footnote">የቲም፣ የጥበብ ቀለም፣ የጥግ፣ የቅርጽ፣ የጀርባ አኒሜሽን እና የአፕ ካርዶችን ተከትሎ የቤት ስክሪን መጠን የተቀነሰ ቅድመ እይታ</string>
@@ -992,7 +1077,7 @@
     <string name="settings_next_patch_step_sign">ፈርም</string>
     <string name="settings_next_patch_step_verify">SDK አረጋግጥ</string>
     <string name="settings_next_patch_step_install">በመሣሪያው ላይ ጫን</string>
-    <string name="settings_next_patch_skipped">ተleሏል</string>
+    <string name="settings_next_patch_skipped">ተዘሏል</string>
     <string name="settings_next_patch_patches">ፓቾች</string>
     <string name="settings_next_patch_libs">የተጠበቁ Libs</string>
     <string name="settings_next_patch_signed">ተፈርሟል</string>
@@ -1002,7 +1087,7 @@
     <string name="settings_next_patch_links_patched_only">በተስተካከለው መተግበሪያ ብቻ (መደበኛው ተዘግቷል)</string>
     <string name="settings_next_patch_saved">የተቀመጠው በ</string>
     <string name="settings_next_patch_footnote">በግራ በኩል ያሉትን ቅንብሮች ሲያስተካክሉ ማሻሻያዎቹ ወዲያውኑ ተግባራዊ ይሆናሉ</string>
-    <string name="settings_storage_preview_manage">ካሼዎችን አправля</string>
+    <string name="settings_storage_preview_manage">ካሼዎችን አስተዳድር</string>
     <string name="settings_storage_preview_healthy">ምንም ችግር አልተገኘም</string>
     <string name="settings_storage_preview_footnote">በተስተካከሉ APKዎች ላይ ተጽዕኖ ሳያሳድር ካሼዎችን ይመርምሩ እና ያፅዱ</string>
     <string name="settings_problem_output_folder">የውጤት ፎልደር አልተገኘም ወይም ድራይቭ ተቋርጧል። APKውን ሲያስቀምጡ ማስተካከል ይወድቃል</string>
@@ -1016,13 +1101,21 @@
     <string name="notification_installed_title">%1$s ተጭኗል</string>
     <string name="notification_installed_body">በ %1$s ላይ ተጭኗል</string>
     <string name="notification_install_failed_title">%1$sን ለመጫን አልተቻለም</string>
+    <string name="notification_batch_patch_partial_title">የጅምላ ፓቺንግ ተጠናቋል</string>
+    <string name="notification_batch_patch_partial_body">%1$d ተስተካክሏል፣ %2$d አልተሳካም</string>
+    <string name="notification_batch_install_partial_body">%1$d በ %2$s ላይ አልተሳካም</string>
+    <string name="notification_mounted_title">%1$s ተገጥሟል</string>
+    <string name="notification_mounted_body">በ %1$s ላይ ተገጥሟል</string>
+    <string name="notification_mount_failed_title">%1$sን ለመግጠም አልተቻለም</string>
     <string name="notification_test_title">የሙከራ ማሳወቂያ</string>
     <string name="notification_test_body">ፓቺንግ ወይም ተከላ በስተጀርባ ሲጠናቀቅ ማሳወቂያዎች እዚህ ይታያሉ</string>
     <!-- Settings - Appearance -->
     <string name="settings_section_language">ቋንቋ</string>
     <string name="settings_language_dialog_title">የመተግበሪያ ቋንቋ</string>
     <string name="settings_language_translate_title">Morpheን ለመተርጎም ይርዱ</string>
-    <string name="settings_language_search_no_results">ምንም ውጤት አልተገኘም</string>
+    <string name="settings_language_search_no_matches">ከ"%1$s" ጋር የሚዛመዱ ቋንቋዎች የሉም</string>
+    <string name="settings_appearance_translation_language">ይዘቶችን ወደ ምን ቋንቋ ይተርጉሙ</string>
+    <string name="settings_appearance_translation_language_automatic_description">የመተግበሪያው ቋንቋ፣ ወይም መተግበሪያው በእንግሊዝኛ በሆነበት ጊዜ የሲስተሙ ቋንቋ</string>
     <string name="settings_section_theme">ቲም</string>
     <string name="settings_appearance_theme_mode">የቲም ሞድ</string>
     <string name="settings_theme_light">ብሩህ</string>
@@ -1042,9 +1135,9 @@
     <string name="settings_accent_remove_color_description">የተቀመጠውን ቀለም አስወግድ</string>
     <string name="settings_section_app_cards">የመተግበሪያ ካርዶች</string>
     <string name="settings_app_cards_color_all">ለእያንዳንዱ ካርድ የሚሆን ቀለም</string>
-    <string name="settings_app_cards_color_all_desc">በግል ያሻሻሏቸው ካርዶች የራሳቸውን ቀለም ይይዛሉ</string>
-    <string name="settings_toggle_app_icons_label">የጎደሉ የঅ্যাপ ምልክቶችን አውርድ</string>
-    <string name="settings_toggle_app_icons_desc">በአካባቢያዊ ወይም በተገናኘ መሣጌ ላይ ላልተገኙ መተግበሪያዎች የPlay Store ምልክቶችን ከpublicmetadata.co.uk ያመጣል፣ ለ30 ቀናት ይቀመጣል። የመተግበሪያ ጥቅል ስምን ይልካል። ሲጠፋ፣ መተግበሪያዎች የመጀመሪያ ምልክቶቻቸውን ያሳያሉ</string>
+    <string name="settings_app_cards_reset_overrides">መሻሮችን ዳግም ያስጀምሩ</string>
+    <string name="settings_toggle_app_icons_label">የጎደሉ የመተግበሪያ ምልክቶችን አውርድ</string>
+    <string name="settings_toggle_app_icons_desc">በአካባቢያዊ ወይም በተገናኘ መሣሪያ ላይ ላልተገኙ መተግበሪያዎች የPlay Store ምልክቶችን ከpublicmetadata.co.uk ያመጣል፣ ለ30 ቀናት ይቀመጣል። የመተግበሪያ ጥቅል ስምን ይልካል። ሲጠፋ፣ መተግበሪያዎች የመጀመሪያ ፊደላቸውን ያሳያሉ</string>
     <string name="settings_appearance_more_apps_card">ተጨማሪ መተግበሪያዎች ካርድ</string>
     <string name="settings_appearance_more_apps_card_description">ወደ ማህበረሰብ ፓቾች የሚመራ በመተግበሪያዎችዎ ስር ያለ ካርድ</string>
     <string name="settings_appearance_greeting_phrases">የሰላምታ ሐረጎች</string>
@@ -1062,6 +1155,8 @@
     <string name="settings_background_particles">ንዑስ ቅንጣቶች</string>
     <string name="settings_background_lava">ላቫ ላምፕ</string>
     <string name="settings_background_matrix">ማትሪክስ</string>
+    <string name="settings_background_halloween">ሃሎዊን</string>
+    <string name="settings_background_fireworks">ርችቶች</string>
     <string name="settings_background_random">ዘፈቀደ</string>
     <string name="settings_background_random_active">በአሁኑ ጊዜ %1$s እየተጫወተ ነው</string>
     <string name="settings_background_random_interval_title">የጀርባ ምስል ይቀይሩ</string>
@@ -1073,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">በየሦስት አካባቢያዊ የቀን መቁጠሪያ ቀናት ይቀየራል</string>
     <string name="settings_toggle_parallax_label">የፓራላክስ ውጤት</string>
     <string name="settings_toggle_parallax_desc">የጀርባ ምስሉ ከማውሱ ጋር ይንቀሳቀሳል</string>
+    <string name="settings_appearance_seasonal_themes">ወቅታዊ ጭብጦች</string>
+    <string name="settings_appearance_seasonal_themes_description">በበዓላት ወቅት የበዓል ዳራዎችና ሰላምታዎች</string>
+    <string name="settings_appearance_seasonal_background_notice">ወቅታዊ ጭብጦች በርተው ሳሉ የ%1$s የጀርባ ምስል እስከ %2$s ድረስ በርቶ ይቆያል</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">የባለሙያ ሁኔታ</string>
     <string name="settings_toggle_expert_mode_desc">በፓች ምርጫ እና ውቅር ላይ ሙሉ ቁጥጥር ያግኙ</string>
@@ -1080,7 +1178,7 @@
     <string name="settings_toggle_route_links_label">ሊንኮችን ወደ ተፓች የተደረገው መተግበሪያ ያዙሩ</string>
     <string name="settings_toggle_route_links_desc">የሚደገፉ የዌብ ሊንኮችን ከብሮውዘር ወይም ከመደበኛው መተግበሪያ ይልቅ በፓች በተደረገው መተግበሪያ ውስጥ ክፈት</string>
     <string name="settings_toggle_disable_stock_links_label">የመደበኛ መተግበሪያ ሊንኮችንም አግድ</string>
-    <string name="settings_toggle_disable_stock_links_desc">የስም ለውጥ ፓች ጥቅም ላይ ሲوضع እና መደበኛው መተግበሪያ ተጭኖ ሲኖር ተግባራዊ ይሆናል</string>
+    <string name="settings_toggle_disable_stock_links_desc">የስም ለውጥ ፓች ጥቅም ላይ ሲውል እና መደበኛው መተግበሪያ ተጭኖ ሲኖር ተግባራዊ ይሆናል</string>
     <string name="settings_section_signing">ፊርማ</string>
     <string name="settings_section_strip_libs">ላይብረሪዎችን አስወግድ</string>
     <string name="settings_toggle_developer_options_label">የልማት አማራጮች</string>
@@ -1122,24 +1220,27 @@
     <string name="settings_cache_category_logs">ሎጎች</string>
     <string name="settings_cache_category_temp">ጊዜያዊ ፋይሎች</string>
     <string name="settings_cache_category_avatars">የአቫታር ካሽ</string>
-    <string name="settings_cache_category_app_icons">የመተግበሪያ ስልት ማከማቻ</string>
+    <string name="settings_cache_category_app_icons">የመተግበሪያ አይኮን ማከማቻ</string>
     <string name="settings_cache_confirm_patches_title">ፓቾችን ላጽዳ?</string>
     <string name="settings_cache_confirm_patches_message">ይህ የተጫኑ የፓች ፋይሎችን ይሰርዛል። ፓቾች በሚፈለጉበት ጊዜ እንደገና ይወርዳሉ</string>
     <string name="settings_cache_confirm_logs_title">ሎጎችን ላጽዳ?</string>
-    <string name="settings_cache_confirm_logs_message">ይህ ሁሉንም የተطبيق ሎግ ፋይሎች እና የመሣሪያ logcat dumps ይሰርዛል</string>
+    <string name="settings_cache_confirm_logs_message">ይህ ሁሉንም የመተግበሪያ መዝገቦችን እና የመሣሪያ logcat dumps ይሰርዛል</string>
     <string name="settings_cache_confirm_temp_title">ጊዜያዊ ፋይሎችን ላጽዳ?</string>
     <string name="settings_cache_confirm_temp_message">ይህ ጊዜያዊ የscratch እና የworkspace ፋይሎችን ይሰርዛል</string>
     <string name="settings_cache_confirm_avatars_title">የአቫታር ካሽን ላጽዳ?</string>
     <string name="settings_cache_confirm_avatars_message">ይህ ሁሉንም የተቀመጡ የርቀት አቫታር ምስሎችን ይሰርዛል</string>
-    <string name="settings_cache_confirm_app_icons_title">የመተግበሪያ ስልት ማከማቻን ማጽዳት ይፈልጋሉ?</string>
-    <string name="settings_cache_confirm_app_icons_message">ይህ ከ Play Store የተጫኑትን ጨምሮ ሁሉንም የመተግበሪያ చిహ్ቶች ያጠፋል። መተግበሪያዎች እንደገና ሲታዩ ተመልሰው ይመጣሉ</string>
-    <string name="settings_cache_category_downloaded_apks">የተጫኑ APKዎች</string>
-    <string name="settings_cache_confirm_downloaded_apks_title">የተጫኑትን APKዎች ይሰርዙ?</string>
-    <string name="settings_cache_confirm_downloaded_apks_message">ይህ በረዳት መተግበሪያዎች የተጫኑ ዋና የ APK ፋይሎችን ይሰርዛል። የተቀመጡ ዋና ፋይሎች እና የተስተካከሉ መተግበሪያዎች ላይ ተፅዕኖ አይኖረውም</string>
-    <string name="settings_cache_category_cleared">%1$s ተጽፏል</string>
+    <string name="settings_cache_confirm_app_icons_title">የመተግበሪያ አይኮን ማከማቻን ማጽዳት ይፈልጋሉ?</string>
+    <string name="settings_cache_confirm_app_icons_message">ይህ ከ Play Store የተጫኑትን ጨምሮ ሁሉንም የመተግበሪያ ምልክቶች ያጠፋል። መተግበሪያዎች እንደገና ሲታዩ ተመልሰው ይመጣሉ</string>
+    <string name="settings_cache_category_downloaded_apks">የወረዱ APKዎች</string>
+    <string name="settings_cache_category_translations">ትርጉሞች</string>
+    <string name="settings_cache_confirm_downloaded_apks_title">የወረዱትን APKዎች ይሰርዙ?</string>
+    <string name="settings_cache_confirm_downloaded_apks_message">ይህ በረዳት መተግበሪያዎች የወረዱ ዋና የ APK ፋይሎችን ይሰርዛል። የተቀመጡ ዋና ፋይሎች እና የተስተካከሉ መተግበሪያዎች ላይ ተፅዕኖ አይኖራቸውም</string>
+    <string name="settings_cache_confirm_translations_title">ትርጉሞቹን እናስወግድ?</string>
+    <string name="settings_cache_confirm_translations_message">ይህ በካሼ የተቀመጡ የለውጥ ዝርዝሮችን እና የፓች መግለጫ ትርጉሞችን ያጠፋል። በሚፈለጉበት ጊዜ እንደገና ይወርዳሉ</string>
+    <string name="settings_cache_category_cleared">%1$s ተጸድቷል</string>
     <string name="settings_cache_category_clear_failed">%1$s ለማፅዳት አልተቻለም</string>
     <string name="settings_cache_confirm_title">ካሼውን ላጽዳው?</string>
-    <string name="settings_cache_confirm_message">ይህ የተጫኑ ፓቾችን፣ የተጫኑ APKዎችን፣ ላጎችን፣ ጊዜያዊ ፋይሎችን፣ የመተግበሪያ ስዕላዊ መግለጫዎችን እና አቫታሮችን ይሰርዛል። ፓቾች፣ ስዕላዊ መግለጫዎች እና አቫታሮች በሚፈለጉበት ጊዜ እንደገና ይጫናሉ</string>
+    <string name="settings_cache_confirm_message">ይህ የወረዱ ፓቾችን፣ የወረዱ APKዎችን፣ መዝገቦችን፣ ጊዜያዊ ፋይሎችን፣ የመተግበሪያ አዶዎችን፣ አቫታሮችን እና ትርጉሞችን ያጠፋል። ፓቾች፣ አዶዎች፣ አቫታሮች እና ትርጉሞች በሚፈለጉበት ጊዜ እንደገና ይወርዳሉ</string>
     <string name="settings_storage_open_app_data_button">የመተግበሪያ ዳታን ክፈት</string>
     <string name="settings_storage_open_logs_button">ሎጎችን ክፈት</string>
     <string name="settings_section_about">ስለ መተግበሪያው</string>
@@ -1208,15 +1309,15 @@
     <string name="settings_runtime_logs_cleared_success">ሎጎች በመሣሪያው ላይ ተጸድተዋል</string>
     <string name="settings_runtime_logs_nothing_captured">እስካሁን ምንም የተመዘገበ ነገር የለም። የተስተካከለውን መተግበሪያ በስልክዎ ላይ ያሂዱ፣ ከዚያ እንደገና ያስቀምጡ</string>
     <!-- Settings - Access Tokens -->
-    <string name="settings_section_access_tokens">የመግቢያ டோከኖች</string>
+    <string name="settings_section_access_tokens">የመዳረሻ ቶከኖች</string>
     <string name="settings_access_tokens_github_description">ለፑል ጥያቄ ምንጮች፣ ለግል ማከማቻዎች እና ለላቀ የGitHub ፍጥነት ገደብ</string>
     <string name="settings_access_tokens_gitlab_description">በግል የGitLab ማከማቻዎች ውስጥ ላሉ ምንጮች</string>
-    <string name="settings_access_token_create">በ %1$s ላይ டோከን ፍጠራ</string>
+    <string name="settings_access_token_create">በ %1$s ላይ ቶከን ፍጠራ</string>
     <string name="settings_access_token_create_description">%1$sን በ %2$s ስኮፕ አስቀድሞ በመምረጥ ይከፍታል</string>
     <string name="settings_access_token_checking">በ %1$s እየተረጋገጠ ነው…</string>
     <string name="settings_access_token_account">ወደ %1$s እንደ %2$s ተገብቷል</string>
-    <string name="settings_access_token_rejected">%1$s ይህን டோከን ውድቅ አድርጎታል። ጊዜው አልፎ ሊሆን ይችላል ወይም ተሰርዟል</string>
-    <string name="settings_access_token_unreachable">ይህንን டோከን ለማረጋገጥ %1$sን ማግኘት አልተቻለም</string>
+    <string name="settings_access_token_rejected">%1$s ይህን ቶከን ውድቅ አድርጎታል። ጊዜው አልፎ ሊሆን ይችላል ወይም ተሰርዟል</string>
+    <string name="settings_access_token_unreachable">ይህንን ቶከን ለማረጋገጥ %1$sን ማግኘት አልተቻለም</string>
     <!-- Settings - APK Download Helpers -->
     <string name="settings_section_download_helpers">የAPK ማውረጃ ረዳቶች</string>
     <string name="settings_download_helpers_subtitle">ረዳት አፖች ኦሪጅናል APKዎችን ለእርስዎ ማውረድ ይችላሉ</string>
@@ -1228,7 +1329,7 @@
     <string name="settings_download_helpers_add_title">ረዳት መተግበሪያ ይምረጡ</string>
     <string name="settings_download_helpers_add_no_answer">የተመረጠው ፋይል እንደ ዳውንሎድ ረዳት ምላሽ አልሰጠም</string>
     <string name="settings_download_helpers_add_invalid">የተመረጠው ፋይል ተቀባይነት የሌለው የረዳት ሜታዳታ መለሰ</string>
-    <string name="settings_download_helpers_add_not_saved">ረዳቱን ወደ ረዳቶች ፎልደር ማስቀመም አልተቻለም</string>
+    <string name="settings_download_helpers_add_not_saved">ረዳቱን ወደ ረዳቶች ፎልደር ማስቀመጥ አልተቻለም</string>
     <string name="settings_download_helpers_empty_title">እስካሁን ምንም የረዳት መተግበሪያዎች የሉም</string>
     <string name="settings_download_helpers_empty_desc">እዚህ ለመመዝገብ የረዳት መተግበሪያን አንድ ጊዜ ያሂዱ፣ ወይም በእጅዎ ይጨምሩ። Morphe ከመጠቀምዎ በፊት እሱን ማመን እንደሚፈልጉ ይጠይቃል</string>
     <string name="settings_download_helpers_untrust">አታምነው</string>
@@ -1294,7 +1395,7 @@
     <string name="home_more_apps_title">ተጨማሪ መተግበሪያዎች</string>
     <string name="home_more_apps_subtitle">የማህበረሰብ ፓቾች</string>
     <string name="community_patches_notice_title">የሶስተኛ ወገን የፓች ምንጮች</string>
-    <string name="community_patches_notice_message">የማህበረሰብ ፓች ምንጮች በራሳቸው ደራሲያን የተሰሩ እና የሚጠበቁ ናቸው። Morphe የሶስተኛ ወገን ፓቾችን አይገመግምም ወይም አያረጋግጥም፣ እና ለይዘታቸው ወይም በ probabilities መሳሪያዎ ላይ ለሚያደርጉት ነገር ተጠያቂ አይደለም።</string>
+    <string name="community_patches_notice_message">የማህበረሰብ ፓች ምንጮች በራሳቸው ደራሲያን የተሰሩ እና የሚጠበቁ ናቸው። Morphe የሶስተኛ ወገን ፓቾችን አይገመግምም ወይም አያረጋግጥም፣ እና ለይዘታቸው ወይም በመሳሪያዎ ላይ ለሚያደርጉት ነገር ተጠያቂ አይደለም።</string>
     <!-- Result screen: handoff -->
     <string name="handoff_step_patched">ደረጃ 1 · ተስተካክሏል</string>
     <string name="handoff_step_failed">ደረጃ 1 · አልተሳካም</string>
@@ -1320,7 +1421,7 @@
     <string name="handoff_headline_failed">%1$s **ውድቅ ሆኗል።**</string>
     <string name="handoff_headline_cancelled">%1$s **ተሰርዟል።**</string>
     <string name="handoff_lede_installed">በ %1$s ላይ ተጭኗል እና ለመክፈት ዝግጁ ነው</string>
-    <string name="handoff_lede_mounted">እስከሚ yeniden ይነሳ ድረስ በኦሪጅናል መተግበሪያው ላይ በ %1$s ተተክሏል</string>
+    <string name="handoff_lede_mounted">እስከ ዳግም ማስነሳት ድረስ በኦሪጅናል መተግበሪያው ላይ በ %1$s ተተክሏል</string>
     <string name="handoff_lede_failed">የተስተካከለው APK ዝግጁ ነው፣ ነገር ግን በስልኩ ላይ ለመጫን አልተቻለም</string>
     <string name="handoff_lede_failed_deleted">መጫን አልተሳካም እና APKው ተሰርዟል። እንደገና ለመሞከር መተግበሪያውን ደግመው ያስተካክሉ</string>
     <string name="handoff_lede_patch_failed">APKው ከመገንባቱ በፊት ማስተካከያው ተቋርጧል</string>
@@ -1400,7 +1501,7 @@
     <string name="handoff_unmount">ንቀል</string>
     <string name="handoff_another_phone">ሌላ መሳሪያ</string>
     <string name="handoff_fail_other_key_title">በ %2$s ላይ ያለው %1$s የተለየ ቁልፍ ይጠቀማል</string>
-    <string name="handoff_fail_other_key_desc">የተጫነው መተግበሪያ የተፈረመው በተለየ ቁልፍ ነው። ይተኩት፣ ወይም በዚያው የቁልፍ ማከማቻ ይፈርሙ</string>
+    <string name="handoff_fail_other_key_desc">የተጫነው መተግበሪያ የተፈረመው በተለየ ቁልፍ ነው። ይቀይሩት ወይም በዚያው የቁልፍ ማከማቻ ይፈርሙ። Morphe Manager ካስተካከለው፣ ቁልፉን በቅንብሮች → መጠባበቂያ → የመፈረሚያ ቁልፍ ውስጥ ያውጡት፣ እዚህ በመፈረሚያ ቅንብሮች ውስጥ ይምረጡት እና እንደገና ያስተካክሉት</string>
     <string name="handoff_fail_version_title">የመጀመሪያው የ %1$s ስሪት አለመጣጣም</string>
     <string name="handoff_fail_version_desc">Root mount ከዚህ APK ጋር ተመሳሳይ ስሪት ያስፈልገዋል። በመጀመሪያ የፋብሪካውን መተግበሪያ ከGoogle Play ያዘምኑ</string>
     <string name="handoff_fail_no_stock_title">የፋብሪካው %1$s አልተጫነም</string>
@@ -1414,7 +1515,7 @@
     <string name="handoff_copy_error">የኮፒ ስህተት</string>
     <string name="handoff_signing_settings">የፊርማ ቅንብሮች</string>
     <string name="handoff_other_key_title">%1$s ላይ ያለ %2$s የተለየ ቁልፍ ይጠቀማል</string>
-    <string name="handoff_other_key_desc">Android በተለየ ቁልፍ የተፈረመ መተግበሪያን ማዘመን አይችልም። ያለውን መተግበሪያ ይቀይሩ፣ ወይም በዚያው የቁልፍ ማከማቻ ይፈርሙ</string>
+    <string name="handoff_other_key_desc">Android በተለየ ቁልፍ የተፈረመውን መተግበሪያ ሊያዘምነው አይችልም። ያለውን መተግበሪያ ይቀይሩት ወይም በዚያው የቁልፍ ማከማቻ ይፈርሙ። Morphe Manager ካስተካከለው፣ ቁልፉን በቅንብሮች → መጠባበቂያ → የመፈረሚያ ቁልፍ ውስጥ ያውጡት፣ እዚህ በመፈረሚያ ቅንብሮች ውስጥ ይምረጡት እና እንደገና ያስተካክሉት</string>
     <string name="handoff_replace_and_install">ይቀይሩ እና ይጫኑ</string>
     <string name="handoff_wipe_title">መጀመሪያ %1$sን ከ %2$s ያራግፉ</string>
     <string name="handoff_wipe_desc">መተግበሪያን ማራገፍ ሁሉንም የመተግበሪያ መረጃዎች በቋሚነት ይሰርዛል። የተስተካከለው መተግበሪያ እንደ አዲስ ይጀምራል</string>
@@ -1422,7 +1523,7 @@
     <string name="handoff_install_anyway">ያም ሆኖ ይጫኑ</string>
     <string name="handoff_also">እንዲሁም</string>
     <string name="handoff_temp_cleaned">ጊዜያዊ ፋይሎች ተጽድተዋል</string>
-    <string name="handoff_temp_cleaned_auto_hint">ከማስተካከሉ immediately በኋላ %1$s ተለቅቋል</string>
+    <string name="handoff_temp_cleaned_auto_hint">ከማስተካከሉ በኋላ ወዲያውኑ %1$s ተለቅቋል</string>
     <string name="handoff_temp_cleaned_hint">%1$s ተለቅቋል</string>
     <string name="handoff_temp_left">%1$s ጊዜያዊ ፋይሎች ቀርተዋል</string>
     <string name="handoff_temp_left_hint">ራስ-ንጽዳት ጠፍቷል። ፋይሎች እስኪጠፉ ድረስ ይቆያሉ</string>
@@ -1431,9 +1532,9 @@
     <string name="handoff_original_kept_hint">APKውን እንደገና ሳትመርጥ በኋላ ላይ እንደገና ፓች አድርገው</string>
     <string name="handoff_original_not_kept">የመጀመሪያው APK አልተጠበቀም</string>
     <string name="handoff_original_not_kept_hint">እንደገና ፓች ለማድረግ ዋናው APK አሁን ባለው ቦታ ላይ መቆየት አለበት</string>
-    <string name="handoff_links_later">ሊንኮች ከተጫኑ በኋላ ይ yön አደርጋሉ</string>
+    <string name="handoff_links_later">ሊንኮች ከተጫኑ በኋላ ይመራሉ</string>
     <string name="handoff_links_later_hint">በ ADB በኩል ከተጫነ በኋላ ይሰራል</string>
-    <string name="handoff_links_browser">የድረ-ገጽ ሊንኮች በብราวዘሩ ውስጥ ይከፈታሉ</string>
+    <string name="handoff_links_browser">የድረ-ገጽ ሊንኮች በብሮውዘሩ ውስጥ ይከፈታሉ</string>
     <string name="handoff_links_off_hint">ሊንኮችን መምራት ተዘግቷል</string>
     <string name="handoff_links_will">ሊንኮች በፓች በተደረገው መተግበሪያ ውስጥ ይከፈታሉ</string>
     <string name="handoff_links_will_hint">ከተጫነ በኋላ በራሱ ይሰራል</string>
@@ -1447,7 +1548,7 @@
     <string name="handoff_undo">ቀልብስ (Undo)</string>
     <string name="handoff_route_now">አሁን ምራ</string>
     <string name="handoff_old_replaced">የቀድሞው %1$s ተተክቷል</string>
-    <string name="handoff_old_replaced_hint">የተለየ ፊርማ ያለው ነባር መተግበሪያ ከዳታው ጋር ተብልሎ ተሰርዟል</string>
+    <string name="handoff_old_replaced_hint">የተለየ ፊርማ ያለው ነባር መተግበሪያ ከዳታው ጋር አብሮ ተሰርዟል</string>
     <string name="handoff_apk_stays">APK እስኪጫን ድረስ ይቆያል</string>
     <string name="handoff_apk_stays_hint">APKን ከጫኑ በኋላ ይሰርዘው የሚለው የሚሠራው በADB ጭነት ብቻ ነው</string>
     <string name="handoff_apk_deleted">APK ከዚህ ኮምፒውተር ላይ ተሰርዟል</string>
@@ -1477,9 +1578,9 @@
     <string name="handoff_log_delete">ሰርዝ</string>
     <string name="handoff_log_wait">ጠብቅ</string>
     <string name="handoff_log_adb">adb</string>
-    <string name="handoff_log_ok">✓ ওকে</string>
+    <string name="handoff_log_ok">✓ እሺ</string>
     <string name="handoff_log_failed">✗ አልተሳካም</string>
-    <string name="handoff_log_skipped">ተለዋውጧል</string>
+    <string name="handoff_log_skipped">ተዘሏል</string>
     <string name="handoff_log_running">እየሮጠ ነው</string>
     <string name="handoff_log_warn">! ማስጠንቀቂያ</string>
     <string name="handoff_log_kept">ተጠብቋል</string>
@@ -1491,7 +1592,7 @@
     <string name="handoff_log_uninstall_text">pm uninstall %1$s · ዳታው ተጠርጋቷል</string>
     <string name="handoff_log_install_text">pm install %1$s</string>
     <string name="handoff_log_mount_text">ከመደበኛው %1$s በላይ ይጫን</string>
-    <string name="handoff_log_links_text">የዌብ ሊንኮችን ወደ %1$s ያዘውትሩ</string>
+    <string name="handoff_log_links_text">የዌብ ሊንኮችን ወደ %1$s ያዘዋውሩ</string>
     <string name="handoff_toast_copied_path">መንገዱ ተቀድቷል</string>
     <string name="handoff_toast_copied_error">ስህተቱ ወደ ክሊፕቦርድ ተቀድቷል</string>
     <string name="handoff_toast_opened">በ %1$s ላይ ተከፍቷል</string>
@@ -1522,8 +1623,8 @@
     <string name="download_helper_trust_never_sends_settings">የመተግበሪያ ቅንብሮች እና የተስተካከሉ መተግበሪያዎች</string>
     <string name="download_helper_trust_warning">የረዳት መተግበሪያዎች በቀጥታ በኮምፒውተርዎ ላይ ነው የሚሰሩት፣ ስለዚህ የሚያውቋቸውን ብቻ ያምኑ። Morphe አሁንም ማንኛውንም ተመላሽ ፋይል ከማስተካከሉ በፊት የጥቅሉን እና የስሪቱን ትክክለኛነት ያረጋግጣል</string>
     <string name="download_helper_run_file_title">ይህንን ፋይል ያስኪዱ?</string>
-    <string name="download_helper_run_file_subtitle">Morphe የረዳት ሜታዳታውን ለማንበብ ይህንን ፋይል አንድ ጊዜ ያ çalışከዋል</string>
-    <string name="download_helper_run_file_warning">ይህ ፋይሉን ሳያረጋግጡት ወደ ኮምፒውተርዎ ሙሉ መዳረሻ እንዲኖረው አድርጎ ያ çalışየዋል። የሚያውቋቸውን ፋይሎች ብቻ ያ çalışዩ። Morphe በኋላ ላይ እንዲያረጋግጡት ይጠይቅዎታል</string>
+    <string name="download_helper_run_file_subtitle">Morphe የረዳት ሜታዳታውን ለማንበብ ይህንን ፋይል አንድ ጊዜ ያሂደዋል</string>
+    <string name="download_helper_run_file_warning">ይህ ፋይሉን ሳያረጋግጡት ወደ ኮምፒውተርዎ ሙሉ መዳረሻ እንዲኖረው አድርጎ ያሂደዋል። የሚያውቋቸውን ፋይሎች ብቻ ያሂዱ። Morphe በኋላ ላይ እንዲያረጋግጡት ይጠይቅዎታል</string>
     <string name="download_helper_run_file_confirm">አስነሳ</string>
     <string name="download_helper_not_now">አሁን አይደለም</string>
     <string name="download_helper_getting_with">በ %1$s እየተጫነ ነው</string>
@@ -1535,7 +1636,7 @@
     <string name="download_helper_step_started">በ %1$s ተጀምሯል</string>
     <string name="download_helper_step_downloading">በ %1$s እየተጫነ ነው</string>
     <string name="download_helper_step_downloaded">ወርዷል</string>
-    <string name="download_helper_step_checking">APK 正在验证</string>
+    <string name="download_helper_step_checking">APK በማረጋገጥ ላይ</string>
     <string name="download_helper_step_cancelled">ተሰርዟል</string>
     <string name="download_helper_keep_using">APK እየተጫነ ባለበት ወቅት Morpheን መጠቀም መቀጠል ይችላሉ</string>
     <string name="download_helper_said">ከ%1$s የተላከ መልዕክት</string>
@@ -1546,11 +1647,17 @@
     <string name="download_helper_cancelled_body">የማውረድ ሂደቱ ከመጠናቀቁ በፊት በረዳት መተግበሪያው ተሰርዟል</string>
     <string name="download_helper_checked_file">ማረጋገጫው አልተሳካም</string>
     <string name="download_helper_wrong_file_body">ረዳት መተግበሪያው ከ%2$s ይልቅ %1$s መልሷል። ፋይሉ ተጥሏል</string>
-    <string name="download_helper_not_saved_title">%1$s %2$s ማስቀመም አልተቻለም</string>
+    <string name="download_helper_not_saved_title">%1$s %2$s ማስቀመጥ አልተቻለም</string>
     <string name="download_helper_not_saved_body">የተወረደውን APK ማስቀመም አልተቻለም። በቂ ነጻ የዲስክ ቦታ መኖሩን ያረጋግጡ</string>
     <string name="download_helper_unreadable_file">በረዳት መተግበሪያው የተላከው APK ማንበብ አልተቻለም። ፋይሉ ተጥሏል</string>
     <string name="download_helper_try_version">%1$s ይሞክሩ</string>
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">የተጫነው በ</string>
-    <string name="download_helper_other_version">የተጠየቀው %1$s · ይህ ስሪትም поддерживается</string>
+    <string name="download_helper_other_version">የተጠየቀው %1$s · ይህ ስሪትም ይደገፋል</string>
+    <!-- Content translation -->
+    <string name="automatic">ራስ-ሰር</string>
+    <string name="content_translate">ተርጉም</string>
+    <string name="content_show_original">ኦሪጅናል</string>
+    <string name="content_translation_failed">ለመተርጎም አልተቻለም: %1$s</string>
+    <string name="content_translation_no_network">የኢንተርኔት ግንኙነት የለም</string>
 </resources>

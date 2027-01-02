@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <plurals name="home_header_sources_failed">
-        <item quantity="one">Nem sikerült betölteni %1$d javítási forrást. A sikeresen betöltötteket használjuk</item>
-        <item quantity="other">Nem sikerült betölteni %1$d javítási forrást. A sikeresen betöltötteket használjuk</item>
+        <item quantity="one">Nem sikerült betölteni %1$d módosítási forrást. A sikeresen betöltötteket használjuk</item>
+        <item quantity="other">Nem sikerült betölteni %1$d módosítási forrást. A sikeresen betöltötteket használjuk</item>
     </plurals>
     <plurals name="home_inspector_device_patched_count">
         <item quantity="one">%1$d módosított alkalmazás telepítve</item>
         <item quantity="other">%1$d módosított alkalmazás telepítve</item>
     </plurals>
     <plurals name="home_blocked_source_subtitle">
-        <item quantity="one">%1$d blokkolt javításforrás letiltva. Vizsgáld át és távolítsd el a Források menüpontban</item>
-        <item quantity="other">%1$d blokkolt javításforrás letiltva. Vizsgáld át és távolítsd el őket a Források menüpontban</item>
+        <item quantity="one">%1$d blokkolt módosításforrás letiltva. Vizsgálja át és távolítsa el a Források menüpontban</item>
+        <item quantity="other">%1$d blokkolt módosításforrás letiltva. Vizsgálja át és távolítsa el őket a Források menüpontban</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d sor elmentve ide: %2$s</item>
@@ -19,6 +19,10 @@
     <plurals name="count_sources">
         <item quantity="one">%1$d forrás</item>
         <item quantity="other">%1$d forrás</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d forrás hozzáadva</item>
+        <item quantity="other">%1$d forrás hozzáadva</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d könyvtár</item>
@@ -33,8 +37,8 @@
         <item quantity="other">%1$d módosítás</item>
     </plurals>
     <plurals name="settings_problems_count">
-        <item quantity="one">%1$d problémának igénye van figyelem</item>
-        <item quantity="other">%1$d problémának igénye van figyelem</item>
+        <item quantity="one">%1$d probléma figyelmet igényel</item>
+        <item quantity="other">%1$d probléma figyelmet igényel</item>
     </plurals>
     <plurals name="settings_search_results">
         <item quantity="one">%1$d beállítás egyezik a "%2$s" kifejezéssel</item>
@@ -139,7 +143,7 @@
     </plurals>
     <plurals name="handoff_lede_ready_update">
         <item quantity="one">Kész a telepítés az eszközére. A(z) %1$s a(z) %2$s eszközön helyben lesz frissítve, az alkalmazásadatok pedig megmaradnak</item>
-        <item quantity="other">Készen áll a készültekeire való telepítésre. A %2$s eszközön található %1$s frissítve lesz, az alkalmazásadatok pedig megmaradnak</item>
+        <item quantity="other">Készen áll a készülékeire való telepítésre. A %2$s eszközön található %1$s frissítve lesz, az alkalmazásadatok pedig megmaradnak</item>
     </plurals>
     <plurals name="handoff_lede_installing">
         <item quantity="one">Telepítés a %1$s eszközre. Tartsa csatlakozva a készüléket</item>
@@ -149,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s commit</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d rejtett alkalmazás megjelenítése</item>
+        <item quantity="other">%1$d rejtett alkalmazás megjelenítése</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d alkalmazás elrejtve</item>
+        <item quantity="other">%1$d alkalmazás elrejtve</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d alkalmazás megjelenítve</item>
+        <item quantity="other">%1$d alkalmazás megjelenítve</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d rejtett alkalmazás visszatér az alkalmazáslistájába</item>
+        <item quantity="other">Összesen %1$d rejtett alkalmazás visszakerül az alkalmazáslistájába</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d alkalmazás módosítva</item>
+        <item quantity="other">%1$d alkalmazás módosítva</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">A módosítás sikertelen %1$d alkalmazás esetében</item>
+        <item quantity="other">A módosítás sikertelen %1$d alkalmazás esetében</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d app telepítve</item>
+        <item quantity="other">%1$d app telepítve</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d alkalmazás telepítése sikertelen</item>
+        <item quantity="other">%1$d alkalmazás telepítése sikertelen</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d / %2$d alkalmazás telepítve</item>
+        <item quantity="other">%1$d / %2$d alkalmazás telepítve</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s telepítve %2$d / %3$d eszközre</item>
+        <item quantity="other">%1$s telepítve %2$d / %3$d eszközre</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s csatolva %2$d / %3$d eszközön</item>
+        <item quantity="other">%1$s csatolva %2$d / %3$d eszközön</item>
     </plurals>
 </resources>

@@ -19,10 +19,19 @@
     <!-- Patches Screen -->
     <!-- Patch Selection Screen -->
     <!-- Patching Screen -->
+    <!-- Patching Screen - Rotating Messages -->
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <!-- "bytecode" can be translated from "the app code" -->
+    <!-- Space flight communications callout. -->
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
     <!-- Result Screen -->
     <!-- Batch Patching -->
     <!-- Icon Studio -->
     <!-- Source Management Sheet -->
+    <string name="sources_filter_enabled">បានបើក</string>
+    <string name="sources_filter_disabled">បានផ្ដាច់</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="source_card_disabled_tag">បានផ្ដាច់</string>
     <!-- Signing Key Trust Dialog -->
     <!-- Patch Source Dialogs -->
@@ -60,4 +69,6 @@
     <!-- Field label before the file path of the download helper -->
     <!-- Field label above target ABI and device form factor, e.g. arm64-v8a · Phone -->
     <!-- Label before the badge naming which download helper provided the APK -->
+    <!-- Content translation -->
+    <string name="content_translation_no_network">មិនមានការតភ្ជាប់អ៊ីនធឺណិតឡើយ</string>
 </resources>

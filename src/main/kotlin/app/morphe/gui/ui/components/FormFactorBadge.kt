@@ -10,7 +10,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -46,7 +45,8 @@ fun FormFactorBadge(
 ) {
     (val icon, val labelRes) = formFactor.toMark() ?: return
     val label = stringResource(labelRes)
-    val useWhiteOnGradient = onGradient && LocalThemeState.current.style != ThemeStyle.MONOCHROME
+    val useCardTint = onGradient && LocalThemeState.current.style != ThemeStyle.MONOCHROME
+    val cardColors = if (useCardTint) appCardColors() else null
 
     MorpheTooltip(
         text = label,
@@ -54,8 +54,8 @@ fun FormFactorBadge(
     ) {
         MorpheBadge(
             tone = MorpheBadgeTone.Neutral,
-            containerColor = if (useWhiteOnGradient) Color.White.copy(alpha = 0.20f) else null,
-            contentColor = if (useWhiteOnGradient) Color.White else null,
+            containerColor = cardColors?.chipContainer,
+            contentColor = cardColors?.chipContent,
             onGradient = false,
         ) {
             Icon(

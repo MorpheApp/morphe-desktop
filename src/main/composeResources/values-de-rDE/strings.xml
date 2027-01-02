@@ -15,6 +15,9 @@
     <string name="close">Schließen</string>
     <string name="trust">Vertrauen</string>
     <string name="delete">Löschen</string>
+    <string name="hide">Ausblenden</string>
+    <string name="hidden">Ausgeblendet</string>
+    <string name="unhide">Anzeigen</string>
     <string name="disabled_while_patching">Während des Patchens deaktiviert</string>
     <string name="drop_apk_here">APK(s) hier ablegen</string>
     <string name="release_to_drop">Loslassen zum Ablegen</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s deinstallieren?</string>
     <string name="home_dialog_uninstall_message">Dadurch wird %1$s vom verbundenen Gerät entfernt. Die gepatchte APK auf der Festplatte und dein Verlauf bleiben erhalten, sofern du unten nichts anderes wählst</string>
     <string name="home_dialog_uninstall_also_forget">Auch aus „Deine Apps“ entfernen</string>
+    <string name="home_dialog_hide_title">%1$s ausblenden?</string>
+    <string name="home_dialog_hide_message">%1$s wird aus der App-Liste ausgeblendet. Du kannst sie jederzeit über den Tab "Ausgeblendet" wiederherstellen oder über die Suche finden</string>
+    <string name="home_dialog_unhide_all_title">Alle Apps wieder einblenden?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Quellen verwalten</string>
     <string name="home_header_multi_source_hint">Patches aus jeder aktivierten Quelle werden zusammengeführt. Verwalte sie über die Quellen-Schaltfläche oben</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Alle</string>
     <string name="home_filter_updates">Updates</string>
     <string name="home_filter_on_device">Auf dem Gerät</string>
+    <string name="home_filter_hidden">Ausgeblendet</string>
+    <string name="home_all_apps_hidden_title">Alle Apps sind ausgeblendet</string>
+    <string name="home_all_apps_hidden_subtitle">Du hast jede App im Katalog ausgeblendet</string>
+    <string name="home_no_hidden_apps">Keine ausgeblendeten Apps</string>
     <string name="home_group_by_source">Nach Quelle</string>
     <string name="home_group_other">Andere</string>
     <string name="home_card_recommended_version">Empfohlen · %1$s</string>
@@ -264,7 +274,7 @@
     <string name="home_greeting_evening_1">Guten Abend! Abendliche Patches sind einfach anders</string>
     <string name="home_greeting_evening_2">Der Tag neigt sich dem Ende zu? Patch vorher noch eine App</string>
     <string name="home_greeting_evening_3">Feierabend? Patch noch etwas</string>
-    <string name="home_greeting_late_night_1">Noch wach? Geht den Apps, die noch gepatcht wurden genauso</string>
+    <string name="home_greeting_late_night_1">Noch wach? Den Apps, die gepatcht werden müssen, geht es genauso</string>
     <string name="home_greeting_late_night_2">So spät noch am Patchen? Respekt</string>
     <string name="home_greeting_late_night_3">Nachteulen-Modus: aktiviert</string>
     <string name="home_greeting_super_late_1">Beste Zeit zum Patchen… angeblich</string>
@@ -272,6 +282,18 @@
     <string name="home_greeting_super_late_3">Bleib lieber wach und patche</string>
     <string name="home_greeting_super_late_4">Du und die Server, beide noch wach</string>
     <string name="home_greeting_super_late_5">Nachtaktiv und produktiv</string>
+    <string name="home_greeting_halloween_1">Patches, sonst gibt’s Saures!</string>
+    <string name="home_greeting_halloween_2">Keine Geister in diesen APK-Dateien, wir haben nachgesehen</string>
+    <string name="home_greeting_halloween_3">Gruselzeit, frische Patches</string>
+    <string name="home_greeting_halloween_4">Etwas Unheimliches patcht sich seinen Weg</string>
+    <string name="home_greeting_winter_1">Frohe Feiertage, frische Patches</string>
+    <string name="home_greeting_winter_2">Lass es schneien, lass es patchen</string>
+    <string name="home_greeting_winter_3">Neues Jahr, neue Patches</string>
+    <string name="home_greeting_winter_4">Patchen durch den Schnee</string>
+    <string name="home_greeting_new_year_1">Frohes neues Jahr!</string>
+    <string name="home_greeting_new_year_2">Countdown zu frischen Patches</string>
+    <string name="home_greeting_new_year_3">Neues Jahr, weiterhin werbefreie Apps</string>
+    <string name="home_greeting_new_year_4">Raus mit den alten Versionen, rein mit den neuen</string>
     <string name="home_action_reinstall_to_device">Neu installieren (ADB)</string>
     <string name="home_drag_overlay_title">APK(s) zum Patchen hier ablegen</string>
     <string name="home_drag_overlay_subtitle">1 Datei zum Vorbereiten &amp; Prüfen ablegen · 2+ Dateien zum Öffnen des Batch-Patchers ablegen</string>
@@ -286,6 +308,9 @@
     <string name="home_action_update">Update</string>
     <string name="home_action_repatch">Repatchen</string>
     <string name="home_action_uninstalling">Deinstallieren…</string>
+    <string name="home_action_hide_app">App ausblenden</string>
+    <string name="home_action_unhide_app">App wieder einblenden</string>
+    <string name="home_action_unhide_all">Alle wieder einblenden</string>
     <string name="home_detail_source_apk_label">Quell-APK</string>
     <string name="home_detail_patch_bundle_label">Patch-Bundle</string>
     <string name="home_detail_no_sources_enabled">Keine Quellen aktiviert</string>
@@ -359,7 +384,7 @@
     <string name="patch_selection_continue_on_error_description">Bei Fehler fortfahren</string>
     <string name="patch_selection_no_patches_found">Keine Patches gefunden</string>
     <string name="patch_selection_no_source_patches_for_app">Keine deiner aktivierten Quellen hat Patches für diese App</string>
-    <string name="patch_selection_no_search_matches">Keine Patches entsprechen deiner Suche</string>
+    <string name="patch_selection_search_no_matches">Keine Patches passen zu "%1$s"</string>
     <string name="patch_selection_action_patch">Patchen (%1$d)</string>
     <string name="patch_selection_filter_selected">Ausgewählt</string>
     <string name="patch_selection_configure_options_description">Optionen konfigurieren</string>
@@ -390,7 +415,7 @@
     <string name="patch_selection_arch_keep">behalten</string>
     <string name="patch_selection_arch_strip">entfernen</string>
     <string name="patch_selection_arch_not_in_apk">nicht in APK</string>
-    <string name="patch_selection_no_matches_in_bundle">Keine Treffer in diesem Bundle</string>
+    <string name="patch_selection_bundle_search_no_matches">Keine Patches in diesem Bundle passen zu "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Patchdatei fehlt und konnte nicht heruntergeladen werden: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Patches konnten nicht aufgelistet werden: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Den entsprechenden CLI-Befehl anzeigen</string>
@@ -464,6 +489,32 @@
     <string name="patching_banner_native_libs_kept">Behalten</string>
     <string name="patching_banner_native_libs_stripped">Entfernt</string>
     <string name="patching_error_failed_patches">Fehlgeschlagene Patches: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Wir verwandeln deine App in etwas Großartiges… 🏆</string>
+    <string name="patcher_message_2">Wir bringen alten Apps neue Tricks bei… 🎩</string>
+    <string name="patcher_message_3">Wir geben deiner App ein digitales Tuning… 🔧</string>
+    <string name="patcher_message_4">Digitale Magie entsteht… ☕</string>
+    <string name="patcher_message_5">Kaffeepause empfohlen… ☕</string>
+    <string name="patcher_message_6">Wirf einen Blick nach draußen, dort ist es wundervoll… 🌤️</string>
+    <string name="patcher_message_7">Passe 1en und 0en an… 🤖</string>
+    <string name="patcher_message_8">Entwirre digitale Spaghetti… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Behebe Bugs in der ungepatchten App… 🪲</string>
+    <string name="patcher_message_10">Großartige Patches sind das Warten wert… ⏳</string>
+    <string name="patcher_message_11">Poliere Pixel, bis sie glänzen… 💎</string>
+    <string name="patcher_message_12">Bitte bleiben Sie sitzen, bis der Kapitän das "Patchen läuft" Schild ausschaltet... 💺✈️</string>
+    <string name="patcher_message_13">Wir kochen Ihre gepatchte App, heiß und frisch… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Höflich mit Bytecode verhandeln… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Alle Systeme nominal… Patch-Trajektorie ist stabil… 🚀</string>
+    <string name="patcher_message_16">Presse extra Leistung heraus, wie Saft aus einer digitalen Zitrone… 🍋</string>
+    <string name="patcher_message_17">Ermutige die App, ihr neues, besseres Ich zu akzeptieren… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Ändere die App-Superposition von ungepatcht zu gepatcht… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Deine App hat Fieber und das einzige Rezept ist mehr Patches… 🩺🔔</string>
+    <string name="patcher_message_20">Unsinn entfernen. Bitte warten… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Andere App patchen</string>
     <string name="patcher_report_title">Patching-Bericht</string>
@@ -659,6 +710,36 @@
     <string name="sources_page_summary">%1$d von %2$d aktiviert, %3$d Patches in %4$d Apps</string>
     <string name="sources_page_priority_hint">Quellen ziehen, um Priorität festzulegen. Niedrigere Zahlen haben Vorrang, wenn zwei Quellen denselben Patch enthalten</string>
     <string name="sources_page_reloading">Quellen werden neu geladen…</string>
+    <string name="sources_page_reorder_disabled_hint">Wechseln Sie zur manuellen Sortierung und löschen Sie die Filter, um Quellen in die Prioritätsreihenfolge zu ziehen</string>
+    <string name="sources_sort_manual">Manuell</string>
+    <string name="sources_sort_enabled_first">Aktivierte zuerst</string>
+    <string name="sources_sort_last_updated">Zuletzt aktualisiert</string>
+    <string name="sources_sort_name_asc">Name (A bis Z)</string>
+    <string name="sources_sort_name_desc">Name (Z bis A)</string>
+    <string name="sources_filter_all">Alle</string>
+    <string name="sources_filter_enabled">Aktiviert</string>
+    <string name="sources_filter_disabled">Deaktiviert</string>
+    <string name="sources_filter_needs_attention">Aktion erforderlich</string>
+    <string name="sources_search_hint">Quellen oder Apps suchen</string>
+    <string name="sources_search_no_matches">Keine Quellen passen zu "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Keine aktivierten Quellen</string>
+    <string name="sources_filter_empty_disabled">Keine deaktivierten Quellen</string>
+    <string name="sources_filter_empty_issues">Keine Quellen benötigen Aufmerksamkeit</string>
+    <string name="sources_clear_filters">Alle Quellen anzeigen</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Aus Manager importieren</string>
+    <string name="sources_import_step_export">Öffnen Sie im Morphe Manager Einstellungen → Sicherung → Morphe-Einstellungen und tippen Sie auf Exportieren</string>
+    <string name="sources_import_step_save">Lassen Sie „Quellen“ ausgewählt und speichern Sie die Datei</string>
+    <string name="sources_import_step_choose">Verschieben Sie die Datei auf diesen Computer und wählen Sie sie unten aus</string>
+    <string name="sources_import_local_note">Lokale .mpp-Dateien werden nicht importiert. Fügen Sie diese erneut über „Quelle hinzufügen“ hinzu</string>
+    <string name="sources_import_choose_file">Datei auswählen</string>
+    <string name="sources_import_error_invalid">Dies ist keine aus dem Morphe Manager exportierte Einstellungsdatei</string>
+    <string name="sources_import_error_empty">Diese Datei enthält keine zu importierenden Quellen. Wählen Sie „Quellen“ beim Export aus dem Manager aus</string>
+    <string name="sources_import_added_and_skipped">%1$d hinzugefügt, %2$d übersprungen</string>
+    <string name="sources_export">Export für Manager</string>
+    <string name="sources_export_local_note">Lokale .mpp-Dateien sind nicht enthalten</string>
+    <string name="sources_export_success">Quellen exportiert. Importieren Sie die Datei im Manager mit "Mit vorhandenen zusammenführen"</string>
+    <string name="sources_export_failed">Quellen konnten nicht exportiert werden</string>
     <string name="source_card_version">Version</string>
     <string name="source_card_refresh_tooltip">Erneut prüfen</string>
     <string name="source_card_refresh_description">%1$s erneut prüfen</string>
@@ -697,6 +778,7 @@
     <string name="source_card_priority">Priorität %1$d</string>
     <string name="source_card_enable_description">%1$s aktivieren</string>
     <string name="versions_search_hint">Versionen suchen</string>
+    <string name="versions_rail_search_no_matches">Keine Versionen passen zu "%1$s"</string>
     <string name="versions_in_use">In Verwendung</string>
     <string name="versions_downloaded">Heruntergeladen</string>
     <string name="versions_following_stable">Stabil folgen</string>
@@ -719,6 +801,7 @@
     <string name="versions_universal_scope">Beliebige App</string>
     <string name="versions_new_app">Neue App</string>
     <string name="versions_search_apps_and_patches">Apps und Patches suchen</string>
+    <string name="versions_search_no_matches">Keine Apps oder Patches passen zu "%1$s"</string>
     <string name="versions_patch_removed">Entfernt</string>
     <string name="versions_patch_off">Standardmäßig aus</string>
     <string name="versions_patch_off_tip">Standardmäßig deaktiviert, sofern nicht manuell aktiviert</string>
@@ -840,8 +923,8 @@
     <string name="home_multi_source_hint_title">Mehrere Patch-Quellen aktiviert</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Open-Source-Lizenzen</string>
-    <string name="licenses_dialog_empty_failed">// Lizenzen konnten nicht geladen werden</string>
-    <string name="licenses_dialog_empty_no_matches">// keine Treffer</string>
+    <string name="licenses_dialog_empty_failed">Lizenzen konnten nicht geladen werden</string>
+    <string name="licenses_search_no_matches">Keine Bibliotheken passen zu "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d passend</string>
     <string name="licenses_search_placeholder">Bibliotheken, SPDX-ID, uniqueId durchsuchen…</string>
     <string name="licenses_row_authors_label">Autoren</string>
@@ -850,7 +933,7 @@
     <string name="licenses_notice_button">Hinweis</string>
     <string name="licenses_notice_title">Morphe-Hinweis</string>
     <string name="licenses_notice_subtitle">Erforderliche Namensnennung &amp; Gewährleistungserklärung (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// vollständiger Lizenztext nicht enthalten</string>
+    <string name="licenses_text_not_bundled">Vollständiger Lizenztext ist nicht beigefügt</string>
     <string name="licenses_text_open_canonical">Kanonischen Lizenztext öffnen:</string>
     <string name="licenses_text_open_license_button">Lizenz öffnen</string>
     <!-- Settings -->
@@ -884,14 +967,16 @@
     <string name="settings_motion_follow_system">System folgen</string>
     <string name="settings_motion_full">Vollständig</string>
     <string name="settings_motion_reduced">Reduziert</string>
+    <string name="settings_motion_desc_system_full">Folgt der Systemeinstellung (aktuell volle Bewegung)</string>
+    <string name="settings_motion_desc_system_reduced">Folgt der Systemeinstellung (aktuell reduzierte Bewegung)</string>
     <string name="settings_motion_desc_full">Alle Animationen unabhängig von den Systemeinstellungen abspielen</string>
     <string name="settings_motion_desc_reduced">Bewegungseffekte durch einfache Überblendungen ersetzen</string>
     <string name="settings_language_display_title">Anzeigesprache</string>
     <string name="settings_language_display_desc">Von der Community auf Crowdin übersetzt</string>
     <string name="settings_reset_appearance">Aussehen zurücksetzen</string>
-    <string name="settings_search_no_results_for">Nichts entspricht "%1$s"</string>
+    <string name="settings_search_no_results_for">Keine Einstellungen passen zu "%1$s"</string>
     <string name="settings_lock_title">%1$s wird gepatcht</string>
-    <string name="settings_lock_title_unknown">Patche</string>
+    <string name="settings_lock_title_unknown">Patchen</string>
     <string name="settings_lock_description">Einstellungen, die das Patch-Ergebnis beeinflussen, sind gesperrt, solange das Patchen läuft. Aussehenseinstellungen bleiben verfügbar</string>
     <string name="settings_lock_view_progress">Fortschritt anzeigen</string>
     <string name="settings_footer_app">App</string>
@@ -929,7 +1014,7 @@
     <string name="settings_after_install_subtitle">Ein verbundenes Gerät wird benötigt</string>
     <string name="settings_signing_subtitle">Keystore zum Signieren gepatchter APKs</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android aktualisiert eine App nur, wenn sie mit demselben Schlüssel signiert wurde. Wenn die installierte App einen anderen Schlüssel verwendet, wählen Sie hier den entsprechenden Keystore aus</string>
+    <string name="settings_signing_same_key_note">Android aktualisiert eine App nur, wenn sie mit demselben Schlüssel signiert ist. Wenn die installierte App einen anderen Schlüssel verwendet, wählen Sie hier diesen Keystore aus. Morphe Manager exportiert seinen Schlüssel unter Einstellungen → Backup → Signaturschlüssel</string>
     <string name="settings_strip_libs_subtitle">Nur ausgewählte Architekturen werden in der gepatchten APK beibehalten</string>
     <string name="settings_developer_subtitle">Für Patch-Entwickler</string>
     <string name="settings_about_up_to_date">Aktuell</string>
@@ -958,7 +1043,7 @@
     <string name="settings_notifications_desc">Eine Benachrichtigung anzeigen, wenn das Patchen oder die Installation im Hintergrund abgeschlossen ist</string>
     <string name="settings_notifications_test">Test senden</string>
     <string name="settings_notifications_patching_title">Patch-Vorgang abgeschlossen</string>
-    <string name="settings_notifications_patching_desc">Benachrichtigen, wenn das Patchen erfolgreich war oder fehlgeschlagen ist</string>
+    <string name="settings_notifications_patching_desc">Benachrichtigen, wenn ein einzelnes oder ein Stapel-Patching erfolgreich war oder fehlgeschlagen ist</string>
     <string name="settings_notifications_install_title">Installation abgeschlossen oder fehlgeschlagen</string>
     <string name="settings_notifications_install_desc">Benachrichtigen, wenn die Installation auf einem Gerät abgeschlossen wurde oder fehlgeschlagen ist</string>
     <string name="settings_notifications_sound_title">Ton abspielen</string>
@@ -978,6 +1063,7 @@
     <string name="settings_cache_desc_logs">App-Logdateien und Logcat-Dumps des Geräts</string>
     <string name="settings_cache_desc_app_icons">Icons aus APKs, Geräten und dem Play Store</string>
     <string name="settings_cache_desc_avatars">Avatar-Cache für Mitwirkende und Unterstützer</string>
+    <string name="settings_cache_desc_translations">Gecachte Übersetzungen von Änderungsprotokollen und Patch-Beschreibungen</string>
     <string name="settings_cache_desc_downloaded_apks">Von Helper-Apps heruntergeladene Original-APKs</string>
     <string name="settings_preview_title">Live-Vorschau</string>
     <string name="settings_preview_subtitle">Änderungen werden sofort übernommen</string>
@@ -1015,13 +1101,21 @@
     <string name="notification_installed_title">%1$s ist installiert</string>
     <string name="notification_installed_body">Installiert am %1$s</string>
     <string name="notification_install_failed_title">Installation von %1$s fehlgeschlagen</string>
+    <string name="notification_batch_patch_partial_title">Stapel-Patching beendet</string>
+    <string name="notification_batch_patch_partial_body">%1$d gepatcht, %2$d fehlgeschlagen</string>
+    <string name="notification_batch_install_partial_body">%1$d fehlgeschlagen auf %2$s</string>
+    <string name="notification_mounted_title">%1$s ist gemountet</string>
+    <string name="notification_mounted_body">Gemountet auf %1$s</string>
+    <string name="notification_mount_failed_title">Mounten von %1$s fehlgeschlagen</string>
     <string name="notification_test_title">Test-Benachrichtigung</string>
     <string name="notification_test_body">Benachrichtigungen erscheinen hier, wenn das Patchen oder die Installation im Hintergrund abgeschlossen ist</string>
     <!-- Settings - Appearance -->
     <string name="settings_section_language">Sprache</string>
     <string name="settings_language_dialog_title">App-Sprache</string>
     <string name="settings_language_translate_title">Hilf bei der Übersetzung von Morphe</string>
-    <string name="settings_language_search_no_results">Keine Ergebnisse gefunden</string>
+    <string name="settings_language_search_no_matches">Keine Sprachen passen zu "%1$s"</string>
+    <string name="settings_appearance_translation_language">Inhalt übersetzen in</string>
+    <string name="settings_appearance_translation_language_automatic_description">App-Sprache oder die Systemsprache, wenn die App auf Englisch eingestellt ist</string>
     <string name="settings_section_theme">Design</string>
     <string name="settings_appearance_theme_mode">Erscheinungsbild</string>
     <string name="settings_theme_light">Hell</string>
@@ -1041,7 +1135,7 @@
     <string name="settings_accent_remove_color_description">Gespeicherte Farbe entfernen</string>
     <string name="settings_section_app_cards">App-Karten</string>
     <string name="settings_app_cards_color_all">Farbe für jede Karte</string>
-    <string name="settings_app_cards_color_all_desc">Karten, die du einzeln angepasst hast, behalten ihre eigene Farbe</string>
+    <string name="settings_app_cards_reset_overrides">Überschreibungen zurücksetzen</string>
     <string name="settings_toggle_app_icons_label">Fehlende App-Symbole herunterladen</string>
     <string name="settings_toggle_app_icons_desc">Ruft Play Store-Symbole von publicmetadata.co.uk für Apps ab, die lokal oder auf einem verbundenen Gerät nicht gefunden wurden; wird für 30 Tage zwischengespeichert. Sendet den Paketnamen der App. Wenn deaktiviert, zeigen Apps ihre initialen Symbole</string>
     <string name="settings_appearance_more_apps_card">Karte "Weitere Apps"</string>
@@ -1061,6 +1155,8 @@
     <string name="settings_background_particles">Partikel</string>
     <string name="settings_background_lava">Lavalampe</string>
     <string name="settings_background_matrix">Matrix</string>
+    <string name="settings_background_halloween">Halloween</string>
+    <string name="settings_background_fireworks">Feuerwerk</string>
     <string name="settings_background_random">Zufällig</string>
     <string name="settings_background_random_active">Aktuell wird %1$s abgespielt</string>
     <string name="settings_background_random_interval_title">Hintergrund ändern</string>
@@ -1072,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">Ändert sich alle drei lokalen Kalendertage</string>
     <string name="settings_toggle_parallax_label">Parallax-Effekt</string>
     <string name="settings_toggle_parallax_desc">Hintergrund verschiebt sich mit der Maus</string>
+    <string name="settings_appearance_seasonal_themes">Saisonale Designs</string>
+    <string name="settings_appearance_seasonal_themes_description">Festliche Hintergründe und Grüße während der Feiertage</string>
+    <string name="settings_appearance_seasonal_background_notice">Der %1$s-Hintergrund ist bis %2$s sichtbar, solange saisonale Designs aktiv sind</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Experten-Modus</string>
     <string name="settings_toggle_expert_mode_desc">Volle Kontrolle über Patch-Auswahl und -Konfiguration</string>
@@ -1133,12 +1232,15 @@
     <string name="settings_cache_confirm_app_icons_title">App-Symbol-Cache löschen?</string>
     <string name="settings_cache_confirm_app_icons_message">Dadurch werden alle App-Symbole gelöscht, einschließlich der aus dem Play Store heruntergeladenen. Diese werden wiederhergestellt, sobald die Apps erneut angezeigt werden</string>
     <string name="settings_cache_category_downloaded_apks">Heruntergeladene APKs</string>
+    <string name="settings_cache_category_translations">Übersetzungen</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Heruntergeladene APKs löschen?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Dadurch werden die von Helper-Apps heruntergeladenen Original-APKs gelöscht. Behaltene Originale und gepatchte Apps sind nicht betroffen</string>
+    <string name="settings_cache_confirm_translations_title">Übersetzungen löschen?</string>
+    <string name="settings_cache_confirm_translations_message">Dadurch werden die zwischengespeicherten Übersetzungen von Changelogs und Patch-Beschreibungen gelöscht. Sie werden bei Bedarf erneut abgerufen</string>
     <string name="settings_cache_category_cleared">%1$s gelöscht</string>
     <string name="settings_cache_category_clear_failed">%1$s konnte nicht gelöscht werden</string>
     <string name="settings_cache_confirm_title">Cache leeren?</string>
-    <string name="settings_cache_confirm_message">Dies löscht heruntergeladene Patches, heruntergeladene APKs, Protokolle, temporäre Dateien, App-Icons und Avatare. Patches, Icons und Avatare werden bei Bedarf erneut heruntergeladen</string>
+    <string name="settings_cache_confirm_message">Dadurch werden heruntergeladene Patches, heruntergeladene APKs, Protokolle, temporäre Dateien, App-Icons, Avatare und Übersetzungen gelöscht. Patches, Icons, Avatare und Übersetzungen werden bei Bedarf erneut heruntergeladen.</string>
     <string name="settings_storage_open_app_data_button">App-Daten öffnen</string>
     <string name="settings_storage_open_logs_button">Protokolle öffnen</string>
     <string name="settings_section_about">Über</string>
@@ -1399,7 +1501,7 @@
     <string name="handoff_unmount">Unmounten</string>
     <string name="handoff_another_phone">Weiteres Gerät</string>
     <string name="handoff_fail_other_key_title">%1$s auf %2$s verwendet einen anderen Schlüssel</string>
-    <string name="handoff_fail_other_key_desc">Die installierte App ist mit einem anderen Schlüssel signiert. Ersetzen Sie diese oder signieren Sie sie mit demselben Keystore</string>
+    <string name="handoff_fail_other_key_desc">Die installierte App ist mit einem anderen Schlüssel signiert. Ersetzen Sie diese oder signieren Sie mit demselben Keystore. Wenn Morphe Manager sie gepatcht hat, exportieren Sie den Schlüssel dort unter Einstellungen → Backup → Signaturschlüssel, wählen Sie ihn hier in den Signatureinstellungen aus und patchen Sie erneut</string>
     <string name="handoff_fail_version_title">Stock %1$s Versionskonflikt</string>
     <string name="handoff_fail_version_desc">Root-Mount erfordert dieselbe Version wie diese APK. Aktualisieren Sie zuerst die Stock-App über Google Play</string>
     <string name="handoff_fail_no_stock_title">Stock %1$s ist nicht installiert</string>
@@ -1413,7 +1515,7 @@
     <string name="handoff_copy_error">Kopierfehler</string>
     <string name="handoff_signing_settings">Signatureinstellungen</string>
     <string name="handoff_other_key_title">%2$s auf %1$s verwendet einen anderen Schlüssel</string>
-    <string name="handoff_other_key_desc">Android kann eine App nicht aktualisieren, die mit einem anderen Schlüssel signiert wurde. Ersetzen Sie die vorhandene App oder signieren Sie mit demselben Keystore</string>
+    <string name="handoff_other_key_desc">Android kann eine App, die mit einem anderen Schlüssel signiert wurde, nicht aktualisieren. Ersetzen Sie die vorhandene App oder signieren Sie mit demselben Keystore. Wenn Morphe Manager sie gepatcht hat, exportieren Sie den Schlüssel dort unter Einstellungen → Backup → Signaturschlüssel, wählen Sie ihn hier in den Signatureinstellungen aus und patchen Sie erneut</string>
     <string name="handoff_replace_and_install">Ersetzen und installieren</string>
     <string name="handoff_wipe_title">Deinstallieren Sie zuerst %1$s von %2$s</string>
     <string name="handoff_wipe_desc">Durch die Deinstallation werden alle App-Daten dauerhaft gelöscht. Die gepatchte App wird komplett neu gestartet</string>
@@ -1492,7 +1594,7 @@
     <string name="handoff_log_mount_text">Über Standard-%1$s mounten</string>
     <string name="handoff_log_links_text">Web-Links an %1$s leiten</string>
     <string name="handoff_toast_copied_path">Pfad kopiert</string>
-    <string name="handoff_toast_copied_error">URL in Zwischenablage kopiert</string>
+    <string name="handoff_toast_copied_error">Fehler in die Zwischenablage kopiert</string>
     <string name="handoff_toast_opened">Geöffnet auf %1$s</string>
     <string name="handoff_toast_unmounted">Von %1$s unmounted</string>
     <string name="handoff_toast_deleted">%1$s gelöscht</string>
@@ -1552,4 +1654,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Heruntergeladen von</string>
     <string name="download_helper_other_version">%1$s angefordert · diese Version wird ebenfalls unterstützt</string>
+    <!-- Content translation -->
+    <string name="automatic">Automatisch</string>
+    <string name="content_translate">Übersetzen</string>
+    <string name="content_show_original">Original</string>
+    <string name="content_translation_failed">Übersetzung fehlgeschlagen: %1$s</string>
+    <string name="content_translation_no_network">Keine Internetverbindung</string>
 </resources>

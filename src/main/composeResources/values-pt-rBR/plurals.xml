@@ -9,8 +9,8 @@
         <item quantity="other">%1$d aplicativos modificados instalados</item>
     </plurals>
     <plurals name="home_blocked_source_subtitle">
-        <item quantity="one">%1$d fonte de patch bloqueada foi desativada. Revise e remova-a em Fontes</item>
-        <item quantity="other">%1$d fontes de patch bloqueadas foram desativadas. Revise e remova-as em Fontes</item>
+        <item quantity="one">%1$d fonte de modificações bloqueada foi desativada. Revise e remova-a em Fontes</item>
+        <item quantity="other">%1$d fontes de modificações bloqueadas foram desativadas. Revise e remova-as em Fontes</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d linha salva em %2$s</item>
@@ -19,6 +19,10 @@
     <plurals name="count_sources">
         <item quantity="one">%1$d fonte</item>
         <item quantity="other">%1$d fontes</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d fonte adicionada</item>
+        <item quantity="other">%1$d fontes adicionadas</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d biblioteca</item>
@@ -61,7 +65,7 @@
         <item quantity="other">%1$d alterações</item>
     </plurals>
     <plurals name="home_seconds_ago">
-        <item quantity="one">%1$d</item>
+        <item quantity="one">há %1$d segundo</item>
         <item quantity="other">há %1$d segundos</item>
     </plurals>
     <plurals name="home_minutes_ago">
@@ -139,7 +143,7 @@
     </plurals>
     <plurals name="handoff_lede_ready_update">
         <item quantity="one">Pronto para instalar no seu dispositivo. %1$s em %2$s será atualizado sem perder os dados do aplicativo</item>
-        <item quantity="other">Pronto para instalar nos seus dispositivos.%1$s em %2$s serão atualizados sem perder os dados dos aplicativos</item>
+        <item quantity="other">Pronto para instalar nos seus dispositivos. %1$s em %2$s serão atualizados sem perder os dados dos aplicativos</item>
     </plurals>
     <plurals name="handoff_lede_installing">
         <item quantity="one">Instalando em %1$s. Mantenha o dispositivo conectado</item>
@@ -147,7 +151,51 @@
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
-        <item quantity="one">+%1$s commit</item>
-        <item quantity="other">+%1$s commits</item>
+        <item quantity="one">+%1$s alteração</item>
+        <item quantity="other">+%1$s alterações</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Mostrar %1$d aplicativo oculto</item>
+        <item quantity="other">Mostrar %1$d aplicativos ocultos</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d aplicativo oculto</item>
+        <item quantity="other">%1$d aplicativos ocultos</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d aplicativo reexibido</item>
+        <item quantity="other">%1$d aplicativos reexibidos</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d aplicativo oculto voltará para a sua lista de aplicativos</item>
+        <item quantity="other">Todos os %1$d aplicativos ocultos voltarão para a sua lista de aplicativos</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d app modificado</item>
+        <item quantity="other">%1$d apps modificados</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Falha ao modificar %1$d app</item>
+        <item quantity="other">Falha ao modificar %1$d apps</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d app instalado</item>
+        <item quantity="other">%1$d apps instalados</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Falha ao instalar %1$d app</item>
+        <item quantity="other">Falha ao instalar %1$d apps</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d de %2$d app instalado</item>
+        <item quantity="other">%1$d de %2$d apps instalados</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s instalado em %2$d de %3$d dispositivo</item>
+        <item quantity="other">%1$s instalado em %2$d de %3$d dispositivos</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s montado em %2$d de %3$d dispositivo</item>
+        <item quantity="other">%1$s montado em %2$d de %3$d dispositivos</item>
     </plurals>
 </resources>

@@ -15,6 +15,9 @@
     <string name="close">Sluiten</string>
     <string name="trust">Vertrouwen</string>
     <string name="delete">Verwijderen</string>
+    <string name="hide">Verbergen</string>
+    <string name="hidden">Verborgen</string>
+    <string name="unhide">Weergeven</string>
     <string name="disabled_while_patching">Uitgeschakeld tijdens patchen</string>
     <string name="drop_apk_here">Sleep APK(s) hierheen</string>
     <string name="release_to_drop">Laat los om neer te zetten</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s verwijderen?</string>
     <string name="home_dialog_uninstall_message">Dit verwijdert %1$s van het verbonden apparaat. De gepatchte APK op schijf en je geschiedenis worden behouden tenzij je hieronder anders kiest</string>
     <string name="home_dialog_uninstall_also_forget">Ook verwijderen uit jouw apps</string>
+    <string name="home_dialog_hide_title">%1$s verbergen?</string>
+    <string name="home_dialog_hide_message">%1$s wordt verborgen in de app-lijst. Je kunt deze op elk moment herstellen via het tabblad Verborgen of vinden via de zoekfunctie</string>
+    <string name="home_dialog_unhide_all_title">Alle apps weergeven?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Bronnen beheren</string>
     <string name="home_header_multi_source_hint">Patches van elke ingeschakelde bron worden samengevoegd. Beheer via de bronknop hierboven</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Alle</string>
     <string name="home_filter_updates">Updates</string>
     <string name="home_filter_on_device">Op apparaat</string>
+    <string name="home_filter_hidden">Verborgen</string>
+    <string name="home_all_apps_hidden_title">Alle apps zijn verborgen</string>
+    <string name="home_all_apps_hidden_subtitle">Je hebt elke app in de catalogus verborgen</string>
+    <string name="home_no_hidden_apps">Geen verborgen apps</string>
     <string name="home_group_by_source">Op bron</string>
     <string name="home_group_other">Overige</string>
     <string name="home_card_recommended_version">Aanbevolen · %1$s</string>
@@ -272,6 +282,18 @@
     <string name="home_greeting_super_late_3">Blijf op dit punt gewoon op en patch</string>
     <string name="home_greeting_super_late_4">Jij en de servers, allebei wakker</string>
     <string name="home_greeting_super_late_5">Nocturnaal en productief</string>
+    <string name="home_greeting_halloween_1">Patch of je leven?</string>
+    <string name="home_greeting_halloween_2">Geen spookjes in deze APK's, gecheckt</string>
+    <string name="home_greeting_halloween_3">Griezelseizoen, verse patches</string>
+    <string name="home_greeting_halloween_4">Iets kwaads patcht deze kant op</string>
+    <string name="home_greeting_winter_1">Fijne feestdagen, verse patches</string>
+    <string name="home_greeting_winter_2">Laat het sneeuwen, laat het patchen</string>
+    <string name="home_greeting_winter_3">Nieuw jaar, nieuwe patches</string>
+    <string name="home_greeting_winter_4">Patchend door de sneeuw</string>
+    <string name="home_greeting_new_year_1">Gelukkig Nieuwjaar!</string>
+    <string name="home_greeting_new_year_2">Aftellen naar nieuwe patches</string>
+    <string name="home_greeting_new_year_3">Nieuw jaar, dezelfde advertentievrije apps</string>
+    <string name="home_greeting_new_year_4">Oude versies eruit, nieuwe erin</string>
     <string name="home_action_reinstall_to_device">Opnieuw installeren (ADB)</string>
     <string name="home_drag_overlay_title">Sleep APK(s) hierheen om te patchen</string>
     <string name="home_drag_overlay_subtitle">Sleep 1 bestand hierheen om klaar te zetten &amp; te inspecteren · Sleep 2+ bestanden hierheen om Batch Patcher te openen</string>
@@ -286,6 +308,9 @@
     <string name="home_action_update">Update</string>
     <string name="home_action_repatch">Opnieuw patchen</string>
     <string name="home_action_uninstalling">Verwijderen…</string>
+    <string name="home_action_hide_app">App verbergen</string>
+    <string name="home_action_unhide_app">App tonen</string>
+    <string name="home_action_unhide_all">Alles tonen</string>
     <string name="home_detail_source_apk_label">Bron-APK</string>
     <string name="home_detail_patch_bundle_label">Patchbundel</string>
     <string name="home_detail_no_sources_enabled">Geen bronnen ingeschakeld</string>
@@ -354,11 +379,12 @@
     <string name="patch_selection_cmd_preview">Opdrachtvoorbeeld</string>
     <string name="patch_selection_root_mode_description">Root mount-modus</string>
     <string name="patch_selection_lock_unavailable">Niet beschikbaar voor root-mount</string>
+    <string name="patch_selection_lock_required">Vereist</string>
     <string name="patch_selection_continue_on_error_tooltip">Ga door met patchen, zelfs als een patch mislukt</string>
     <string name="patch_selection_continue_on_error_description">Doorgaan bij fout</string>
     <string name="patch_selection_no_patches_found">Geen patches gevonden</string>
     <string name="patch_selection_no_source_patches_for_app">Geen van je ingeschakelde bronnen heeft patches voor deze app</string>
-    <string name="patch_selection_no_search_matches">Geen patches die overeenkomen met je zoekopdracht</string>
+    <string name="patch_selection_search_no_matches">Geen patches komen overeen met "%1$s"</string>
     <string name="patch_selection_action_patch">Patch (%1$d)</string>
     <string name="patch_selection_filter_selected">Geselecteerd</string>
     <string name="patch_selection_configure_options_description">Opties configureren</string>
@@ -389,7 +415,7 @@
     <string name="patch_selection_arch_keep">behouden</string>
     <string name="patch_selection_arch_strip">strippen</string>
     <string name="patch_selection_arch_not_in_apk">niet in apk</string>
-    <string name="patch_selection_no_matches_in_bundle">Geen overeenkomsten in deze bundel</string>
+    <string name="patch_selection_bundle_search_no_matches">Geen patches in dit pakket komen overeen met "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Patchbestand ontbreekt en kon niet worden gedownload: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Patches weergeven mislukt: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Bekijk het equivalente CLI-commando</string>
@@ -463,6 +489,32 @@
     <string name="patching_banner_native_libs_kept">Behouden</string>
     <string name="patching_banner_native_libs_stripped">Gestript</string>
     <string name="patching_error_failed_patches">Mislukte patches: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Je app wordt omgetoverd tot iets geweldigs… 🏆</string>
+    <string name="patcher_message_2">Oude apps nieuwe trucjes leren… 🎩</string>
+    <string name="patcher_message_3">Je app een digitale tune-up geven… 🔧</string>
+    <string name="patcher_message_4">Digitale magie brouwen… ☕</string>
+    <string name="patcher_message_5">Koffiepauze aanbevolen… ☕</string>
+    <string name="patcher_message_6">Kijk naar buiten, het is mooi weer… 🌤️</string>
+    <string name="patcher_message_7">1-en 0-en aanpassen… 🤖</string>
+    <string name="patcher_message_8">Digitale spaghetti ontwarren… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Bugs in de ongepatchte app worden opgelost… 🪲</string>
+    <string name="patcher_message_10">Geweldige patches zijn het wachten waard… ⏳</string>
+    <string name="patcher_message_11">Pixels polijsten tot ze glanzen… 💎</string>
+    <string name="patcher_message_12">Blijf zitten totdat de kapitein het "Patchen-in-behandeling" teken uitschakelt... 💺✈️</string>
+    <string name="patcher_message_13">Je gepatchte app klaarmaken, heet en vers… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Beleefd aan het onderhandelen met bytecode… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Alle systemen binnen de normen… patchtraject is stabiel… 🚀</string>
+    <string name="patcher_message_16">Extra kracht uitpersen, als sap uit een digitale citroen… 🍋</string>
+    <string name="patcher_message_17">De app aanmoedigen om haar nieuwe, betere zelf te accepteren… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">De superpositie van de app veranderen van niet-gepatched naar gepatcht… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Uw app heeft koorts, en de enige remedie is meer patches… 🩺🔔</string>
+    <string name="patcher_message_20">Onzin aan het verwijderen. Even geduld… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Een andere patchen</string>
     <string name="patcher_report_title">Patchrapport</string>
@@ -658,6 +710,36 @@
     <string name="sources_page_summary">%1$d van %2$d ingeschakeld, %3$d patches in %4$d apps</string>
     <string name="sources_page_priority_hint">Sleep bronnen om de prioriteit in te stellen. Lagere nummers hebben prioriteit wanneer twee bronnen dezelfde patch bevatten</string>
     <string name="sources_page_reloading">Bronnen worden opnieuw geladen…</string>
+    <string name="sources_page_reorder_disabled_hint">Schakel over naar Handmatige sortering en wis filters om bronnen in volgorde van prioriteit te slepen</string>
+    <string name="sources_sort_manual">Handmatig</string>
+    <string name="sources_sort_enabled_first">Eerst ingeschakeld</string>
+    <string name="sources_sort_last_updated">Laatst bijgewerkt</string>
+    <string name="sources_sort_name_asc">Naam (A tot Z)</string>
+    <string name="sources_sort_name_desc">Naam (Z tot A)</string>
+    <string name="sources_filter_all">Alle</string>
+    <string name="sources_filter_enabled">Ingeschakeld</string>
+    <string name="sources_filter_disabled">Uitgeschakeld</string>
+    <string name="sources_filter_needs_attention">Aandacht nodig</string>
+    <string name="sources_search_hint">Zoek bronnen of apps</string>
+    <string name="sources_search_no_matches">Geen bronnen komen overeen met "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Geen ingeschakelde bronnen</string>
+    <string name="sources_filter_empty_disabled">Geen uitgeschakelde bronnen</string>
+    <string name="sources_filter_empty_issues">Geen bronnen hebben aandacht nodig</string>
+    <string name="sources_clear_filters">Toon alle bronnen</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Importer vanuit Manager</string>
+    <string name="sources_import_step_export">Open in Morphe Manager Instellingen → Reservekopie → Morphe-instellingen en tik op Exporteren</string>
+    <string name="sources_import_step_save">Houd Bronnen geselecteerd en sla het bestand op</string>
+    <string name="sources_import_step_choose">Verplaats het bestand naar deze computer en selecteer het hieronder</string>
+    <string name="sources_import_local_note">Lokale .mpp-bestanden worden niet geïmporteerd. Voeg ze opnieuw toe via Bron toevoegen</string>
+    <string name="sources_import_choose_file">Bestand kiezen</string>
+    <string name="sources_import_error_invalid">Dit is geen instellingenbestand dat is geëxporteerd vanuit Morphe Manager</string>
+    <string name="sources_import_error_empty">Dit bestand bevat geen bronnen om te importeren. Selecteer Bronnen wanneer u het bestand vanuit Manager exporteert</string>
+    <string name="sources_import_added_and_skipped">%1$d toegevoegd, %2$d overgeslagen</string>
+    <string name="sources_export">Exporteren voor Manager</string>
+    <string name="sources_export_local_note">Lokale .mpp-bestanden zijn niet inbegrepen</string>
+    <string name="sources_export_success">Bronnen geëxporteerd. Importeer het bestand in Manager met "Samenvoegen met bestaande"</string>
+    <string name="sources_export_failed">Kon de bronnen niet exporteren</string>
     <string name="source_card_version">Versie</string>
     <string name="source_card_refresh_tooltip">Opnieuw controleren</string>
     <string name="source_card_refresh_description">Controleer %1$s opnieuw</string>
@@ -696,6 +778,7 @@
     <string name="source_card_priority">Prioriteit %1$d</string>
     <string name="source_card_enable_description">Schakel %1$s in</string>
     <string name="versions_search_hint">Versies zoeken</string>
+    <string name="versions_rail_search_no_matches">Geen versies komen overeen met "%1$s"</string>
     <string name="versions_in_use">In gebruik</string>
     <string name="versions_downloaded">Gedownload</string>
     <string name="versions_following_stable">Volgt stabiele versie</string>
@@ -718,6 +801,7 @@
     <string name="versions_universal_scope">Elke app</string>
     <string name="versions_new_app">Nieuwe app</string>
     <string name="versions_search_apps_and_patches">Zoek apps en patches</string>
+    <string name="versions_search_no_matches">Geen apps of patches komen overeen met "%1$s"</string>
     <string name="versions_patch_removed">Verwijderd</string>
     <string name="versions_patch_off">Standaard uit</string>
     <string name="versions_patch_off_tip">Standaard uitgeschakeld, tenzij handmatig ingeschakeld</string>
@@ -839,8 +923,8 @@
     <string name="home_multi_source_hint_title">Meerdere patchbronnen ingeschakeld</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Open Source-licenties</string>
-    <string name="licenses_dialog_empty_failed">// licenties laden mislukt</string>
-    <string name="licenses_dialog_empty_no_matches">// geen overeenkomsten</string>
+    <string name="licenses_dialog_empty_failed">Licenties laden mislukt</string>
+    <string name="licenses_search_no_matches">Geen bibliotheken komen overeen met "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d overeenkomsten</string>
     <string name="licenses_search_placeholder">Zoek bibliotheken, SPDX-id, uniqueId…</string>
     <string name="licenses_row_authors_label">Auteurs</string>
@@ -849,7 +933,7 @@
     <string name="licenses_notice_button">Kennisgeving</string>
     <string name="licenses_notice_title">Morphe Melding</string>
     <string name="licenses_notice_subtitle">Vereiste naamsvermelding &amp; garantieverklaring (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// volledige licentietekst niet meegeleverd</string>
+    <string name="licenses_text_not_bundled">Volledige licentietekst is niet gebundeld</string>
     <string name="licenses_text_open_canonical">Open de canonieke licentietekst:</string>
     <string name="licenses_text_open_license_button">Licentie openen</string>
     <!-- Settings -->
@@ -890,7 +974,7 @@
     <string name="settings_language_display_title">Weergavetaal</string>
     <string name="settings_language_display_desc">Vertaald door de community op Crowdin</string>
     <string name="settings_reset_appearance">Uiterlijk resetten</string>
-    <string name="settings_search_no_results_for">Niets komt overeen met "%1$s"</string>
+    <string name="settings_search_no_results_for">Geen instellingen komen overeen met "%1$s"</string>
     <string name="settings_lock_title">%1$s patchen</string>
     <string name="settings_lock_title_unknown">Patchen</string>
     <string name="settings_lock_description">Instellingen die de output van het patchen beïnvloeden, zijn vergrendeld terwijl het patchen bezig is. Uiterlijkinstellingen blijven beschikbaar</string>
@@ -930,7 +1014,7 @@
     <string name="settings_after_install_subtitle">Vereist een verbonden apparaat</string>
     <string name="settings_signing_subtitle">Keystore gebruikt om gepatchte APK's te ondertekenen</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android werkt alleen een app bij die met dezelfde sleutel is ondertekend. Als de geïnstalleerde app een andere sleutel gebruikt, selecteer dan hier die keystore</string>
+    <string name="settings_signing_same_key_note">Android werkt alleen een app bij die met dezelfde sleutel is ondertekend. Als de geïnstalleerde app een andere sleutel gebruikt, selecteer dan hier dat keystore. Morphe Manager exporteert de sleutel via Instellingen → Back-up → Ondertekeningssleutel</string>
     <string name="settings_strip_libs_subtitle">Alleen geselecteerde architecturen worden bewaard in de gepatchte APK</string>
     <string name="settings_developer_subtitle">Voor patch-ontwikkelaars</string>
     <string name="settings_about_up_to_date">Up to date</string>
@@ -938,7 +1022,7 @@
     <string name="settings_channel_dev">Dev</string>
     <string name="settings_network_subtitle">Externe verzoeken buiten je patchbronnen</string>
     <string name="settings_adb_subtitle">Vereist ADB en een verbonden apparaat</string>
-    <string name="settings_adb_running">Running</string>
+    <string name="settings_adb_running">Actief</string>
     <string name="settings_adb_get_platform_tools">Platform Tools downloaden</string>
     <string name="settings_adb_needs_auto_start">Schakel Automatische start ADB in om dit te gebruiken</string>
     <string name="settings_delete_apk_title">Verwijder APK na installatie</string>
@@ -959,7 +1043,7 @@
     <string name="settings_notifications_desc">Toon een melding wanneer patchen of installatie op de achtergrond is voltooid</string>
     <string name="settings_notifications_test">Test verzenden</string>
     <string name="settings_notifications_patching_title">Patchen voltooid</string>
-    <string name="settings_notifications_patching_desc">Bericht sturen wanneer patchen slaagt of mislukt</string>
+    <string name="settings_notifications_patching_desc">Melding wanneer enkelvoudig patchen of batch-patchen slaagt of mislukt</string>
     <string name="settings_notifications_install_title">Installatie voltooid of mislukt</string>
     <string name="settings_notifications_install_desc">Bericht ontvangen wanneer installatie op een apparaat voltooid is of mislukt</string>
     <string name="settings_notifications_sound_title">Geluid afspelen</string>
@@ -979,6 +1063,7 @@
     <string name="settings_cache_desc_logs">App-logbestanden en device logcat-dumps</string>
     <string name="settings_cache_desc_app_icons">Iconen van APK's, apparaten en de Play Store</string>
     <string name="settings_cache_desc_avatars">Gecachte avatars van bijdragers en supporters</string>
+    <string name="settings_cache_desc_translations">Gecachte vertalingen van changelogs en patchbeschrijvingen</string>
     <string name="settings_cache_desc_downloaded_apks">Originele APK's gedownload door helper-apps</string>
     <string name="settings_preview_title">Live voorbeeld</string>
     <string name="settings_preview_subtitle">Wijzigingen worden direct toegepast</string>
@@ -1016,13 +1101,21 @@
     <string name="notification_installed_title">%1$s is geïnstalleerd</string>
     <string name="notification_installed_body">Geïnstalleerd op %1$s</string>
     <string name="notification_install_failed_title">Installatie van %1$s is mislukt</string>
+    <string name="notification_batch_patch_partial_title">Batch-patchen voltooid</string>
+    <string name="notification_batch_patch_partial_body">%1$d gepatcht, %2$d mislukt</string>
+    <string name="notification_batch_install_partial_body">%1$d mislukt op %2$s</string>
+    <string name="notification_mounted_title">%1$s is gekoppeld</string>
+    <string name="notification_mounted_body">Gekoppeld op %1$s</string>
+    <string name="notification_mount_failed_title">Koppelen van %1$s mislukt</string>
     <string name="notification_test_title">Testmelding</string>
     <string name="notification_test_body">Meldingen verschijnen hier wanneer het patchen of de installatie op de achtergrond is voltooid</string>
     <!-- Settings - Appearance -->
     <string name="settings_section_language">Taal</string>
     <string name="settings_language_dialog_title">App-taal</string>
     <string name="settings_language_translate_title">Help Morphe vertalen</string>
-    <string name="settings_language_search_no_results">Geen resultaten gevonden</string>
+    <string name="settings_language_search_no_matches">Geen talen komen overeen met "%1$s"</string>
+    <string name="settings_appearance_translation_language">Vertaal inhoud naar</string>
+    <string name="settings_appearance_translation_language_automatic_description">App-taal, of de systeemtaal wanneer de app in het Engels staat</string>
     <string name="settings_section_theme">Thema</string>
     <string name="settings_appearance_theme_mode">Themamodus</string>
     <string name="settings_theme_light">Licht</string>
@@ -1042,7 +1135,7 @@
     <string name="settings_accent_remove_color_description">Opgeslagen kleur verwijderen</string>
     <string name="settings_section_app_cards">App-kaarten</string>
     <string name="settings_app_cards_color_all">Kleur voor elke kaart</string>
-    <string name="settings_app_cards_color_all_desc">Kaarten die je afzonderlijk hebt aangepast, behouden hun eigen kleur</string>
+    <string name="settings_app_cards_reset_overrides">Overrides resetten</string>
     <string name="settings_toggle_app_icons_label">Ontbrekende app-pictogrammen downloaden</string>
     <string name="settings_toggle_app_icons_desc">Haalt Play Store-pictogrammen op van publicmetadata.co.uk voor apps die lokaal of op een verbonden apparaat niet zijn gevonden, gecachet voor 30 dagen. Verstuurt de pakketnaam van de app. Wanneer uitgeschakeld, tonen apps hun initiële</string>
     <string name="settings_appearance_more_apps_card">Kaart 'Meer apps'</string>
@@ -1062,8 +1155,10 @@
     <string name="settings_background_particles">Deeltjes</string>
     <string name="settings_background_lava">Lavalampe</string>
     <string name="settings_background_matrix">Matrix</string>
+    <string name="settings_background_halloween">Halloween</string>
+    <string name="settings_background_fireworks">Vuurwerk</string>
     <string name="settings_background_random">Willekeurig</string>
-    <string name="settings_background_random_active">Huidig afgespeeld %1$s</string>
+    <string name="settings_background_random_active">Momenteel afgespeeld %1$s</string>
     <string name="settings_background_random_interval_title">Achtergrond wijzigen</string>
     <string name="settings_background_random_interval_launch">Bij opstarten</string>
     <string name="settings_background_random_interval_daily">Dagelijks</string>
@@ -1073,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">Wijzigt elke drie lokale kalenderdagen</string>
     <string name="settings_toggle_parallax_label">Parallax-effect</string>
     <string name="settings_toggle_parallax_desc">Achtergrond verschuift met de muis</string>
+    <string name="settings_appearance_seasonal_themes">Seizoensgebonden thema's</string>
+    <string name="settings_appearance_seasonal_themes_description">Feestelijke achtergronden en begroetingen tijdens feestdagen</string>
+    <string name="settings_appearance_seasonal_background_notice">De achtergrond %1$s is ingeschakeld tot %2$s terwijl seizoensgebonden thema's aan staan</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Expertmodus</string>
     <string name="settings_toggle_expert_mode_desc">Volledige controle over patchselectie en -configuratie</string>
@@ -1134,12 +1232,15 @@
     <string name="settings_cache_confirm_app_icons_title">Cache voor app-pictogrammen wissen?</string>
     <string name="settings_cache_confirm_app_icons_message">Hiermee worden alle app-pictogrammen verwijderd, inclusief die die zijn gedownload uit de Play Store. Ze komen terug zodra apps opnieuw worden weergegeven</string>
     <string name="settings_cache_category_downloaded_apks">Gedownloade APK's</string>
+    <string name="settings_cache_category_translations">Vertalingen</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Gedownloade APK's verwijderen?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Hiermee worden de originele APK's die door helper-apps zijn gedownload verwijderd. Bewaarde originelen en gepatchte apps worden niet beïnvloed</string>
+    <string name="settings_cache_confirm_translations_title">Vertalingen wissen?</string>
+    <string name="settings_cache_confirm_translations_message">Hiermee worden gecachte vertalingen van het changelog en de patchbeschrijving verwijderd. Deze worden opnieuw opgehaald wanneer dat nodig is</string>
     <string name="settings_cache_category_cleared">%1$s gewist</string>
     <string name="settings_cache_category_clear_failed">Het wissen van %1$s is mislukt</string>
     <string name="settings_cache_confirm_title">Cache wissen?</string>
-    <string name="settings_cache_confirm_message">Hiermee worden gedownloade patches, gedownloade APK's, logs, tijdelijke bestanden, app-pictogrammen en avatars verwijderd. Patches, pictogrammen en avatars worden opnieuw gedownload wanneer dat nodig is</string>
+    <string name="settings_cache_confirm_message">Hiermee worden gedownloade patches, gedownloade APK's, logs, tijdelijke bestanden, app-pictogrammen, avatars en vertalingen verwijderd. Patches, pictogrammen, avatars en vertalingen worden opnieuw gedownload wanneer dat nodig is</string>
     <string name="settings_storage_open_app_data_button">App-gegevens openen</string>
     <string name="settings_storage_open_logs_button">Logboeken openen</string>
     <string name="settings_section_about">Over</string>
@@ -1179,7 +1280,7 @@
     <string name="settings_signing_generate_dialog_message">Sla deze inloggegevens op. Voor het bijwerken van een app die met deze keystore is ondertekend, zijn dezelfde keystore en inloggegevens vereist</string>
     <string name="settings_signing_generate_dialog_optional">Optioneel</string>
     <string name="settings_signing_generate_dialog_choose">Kies opslaglocatie…</string>
-    <string name="settings_signing_generate_dialog_required">Alias en sleutelsleutelwoord mogen niet leeg zijn</string>
+    <string name="settings_signing_generate_dialog_required">Alias en sleutelwachtwoord mogen niet leeg zijn</string>
     <string name="settings_signing_generate_new_hint">Stel een wachtwoord en alias in om een nieuwe keystore te genereren en er gepatchte APK's mee te ondertekenen</string>
     <string name="settings_signing_certificate_button">Certificaat</string>
     <string name="settings_signing_export_button">Exporteren</string>
@@ -1400,7 +1501,7 @@
     <string name="handoff_unmount">Ontkoppelen</string>
     <string name="handoff_another_phone">Een ander apparaat</string>
     <string name="handoff_fail_other_key_title">%1$s op %2$s gebruikt een andere sleutel</string>
-    <string name="handoff_fail_other_key_desc">De geïnstalleerde app is ondertekend met een andere sleutel. Vervang deze, of onderteken met dezelfde keystore</string>
+    <string name="handoff_fail_other_key_desc">De geïnstalleerde app is ondertekend met een andere sleutel. Vervang deze, of onderteken met hetzelfde keystore. Als Morphe Manager deze heeft gepatcht, exporteer dan de sleutel daar via Instellingen → Back-up → Ondertekeningssleutel, selecteer deze hier in de ondertekeningsinstellingen en patch opnieuw</string>
     <string name="handoff_fail_version_title">Versie van standaard %1$s komt niet overeen</string>
     <string name="handoff_fail_version_desc">Root mount vereist dezelfde versie als deze APK. Werk eerst de standaardapp bij via Google Play</string>
     <string name="handoff_fail_no_stock_title">Standaard %1$s is niet geïnstalleerd</string>
@@ -1414,7 +1515,7 @@
     <string name="handoff_copy_error">Kopieerfout</string>
     <string name="handoff_signing_settings">Ondertekeningsinstellingen</string>
     <string name="handoff_other_key_title">%2$s op %1$s gebruikt een andere sleutel</string>
-    <string name="handoff_other_key_desc">Android kan geen app bijwerken die met een andere sleutel is ondertekend. Vervang de bestaande app, of onderteken met dezelfde keystore</string>
+    <string name="handoff_other_key_desc">Android kan een app die met een andere sleutel is ondertekend niet bijwerken. Vervang de bestaande app, of onderteken met hetzelfde keystore. Als Morphe Manager deze heeft gepatcht, exporteer dan de sleutel daar via Instellingen → Back-up → Ondertekeningssleutel, selecteer deze hier in de ondertekeningsinstellingen en patch opnieuw</string>
     <string name="handoff_replace_and_install">Vervangen en installeren</string>
     <string name="handoff_wipe_title">Verwijder eerst %1$s van %2$s</string>
     <string name="handoff_wipe_desc">Bij het verwijderen worden alle appgegevens definitief gewist. De gepatchte app zal opnieuw beginnen</string>
@@ -1483,6 +1584,7 @@
     <string name="handoff_log_running">bezig</string>
     <string name="handoff_log_warn">! waarschuwing</string>
     <string name="handoff_log_kept">behouden</string>
+    <string name="handoff_log_patches">%1$d patches · %2$s</string>
     <string name="handoff_log_waiting_device">Wachten op een apparaat</string>
     <string name="handoff_log_waiting_you">Wachten op actie</string>
     <string name="handoff_log_adb_off">ADB staat uit · installatie niet beschikbaar</string>
@@ -1504,7 +1606,7 @@
     <string name="download_helper_busy_desc">Er is een andere download bezig</string>
     <string name="download_helper_open_in_browser">Openen in browser</string>
     <string name="download_helper_open_in_browser_desc">Open de downloadpagina in je browser</string>
-    <string name="download_helper_untrusted_note">%1$s is gevonden maar wordt nog niet vertrouwd, لذا wordt het hier niet aangeboden</string>
+    <string name="download_helper_untrusted_note">%1$s is gevonden maar wordt nog niet vertrouwd, dus wordt het hier niet aangeboden</string>
     <string name="download_helper_review">Beoordeel %1$s</string>
     <string name="download_helper_trust_title">Deze helper vertrouwen?</string>
     <string name="download_helper_trust_subtitle">Er is een nieuwe APK download helper gevonden op deze computer</string>
@@ -1552,4 +1654,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Gedownload door</string>
     <string name="download_helper_other_version">%1$s aangevraagd · deze versie wordt ook ondersteund</string>
+    <!-- Content translation -->
+    <string name="automatic">Automatisch</string>
+    <string name="content_translate">Vertalen</string>
+    <string name="content_show_original">Origineel</string>
+    <string name="content_translation_failed">Vertalen mislukt: %1$s</string>
+    <string name="content_translation_no_network">Geen internetverbinding</string>
 </resources>

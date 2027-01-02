@@ -38,7 +38,9 @@ import app.morphe.gui.PatchingScreenRoute
 import app.morphe.gui.batch.BatchPatchCoordinator
 import app.morphe.gui.navigateComplex
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
+import app.morphe.gui.ui.components.MorpheSearchEmptyState
 import app.morphe.gui.ui.components.ScreenErrorDialog
+import app.morphe.gui.ui.components.rememberTranslatedMatcher
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.patches.components.selection.*
 import app.morphe.gui.ui.theme.MorpheTheme
@@ -55,14 +57,7 @@ import org.koin.core.parameter.parametersOf
 @Composable
 fun PatchSelectionScreen(
     params: PatchSelectionParams,
-    viewModel: PatchSelectionViewModel = koinViewModel {
-        val effectiveList = params.patchesFilePaths.takeIf { it.isNotEmpty() } ?: listOf(params.patchesFilePath)
-        parametersOf(
-            params.apkPath, params.apkName, params.patchesFilePath, params.packageName, params.apkArchitectures,
-            effectiveList, params.patchSourceNames, params.initialSelectionByBundle, params.initialPatchOptions,
-            params.apkVersion, params.initialUseMount, params.batchEditPackageName != null,
-        )
-    }
+    viewModel: PatchSelectionViewModel = koinViewModel { parametersOf(params) }
 ) {
     PatchSelectionScreenContent(
         viewModel = viewModel,
@@ -165,6 +160,37 @@ fun PatchSelectionScreenContent(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
         )
 
+        val allPatches = remember(uiState.bundles) { uiState.bundles.flatMap { it.patches } }
+        val matchesPatch = rememberTranslatedMatcher(
+            query = uiState.searchQuery.trim(),
+            items = allPatches,
+            translatable = { it.description.takeIf(String::isNotBlank) },
+            matchesOriginal = { (val name, val description), q ->
+                name.contains(q, ignoreCase = true) || description.contains(q, ignoreCase = true)
+            },
+        )
+        val effectiveFilteredBundles = remember(
+            uiState.bundles,
+            uiState.filteredBundles,
+            uiState.selectedByBundle,
+            uiState.searchQuery,
+            uiState.showOnlySelected,
+            matchesPatch,
+        ) {
+            if (uiState.searchQuery.isBlank()) {
+                uiState.filteredBundles
+            } else {
+                uiState.bundles.map { bundle ->
+                    val selectedInBundle = uiState.selectedByBundle[bundle.bundleId].orEmpty()
+                    bundle.copy(
+                        patches = bundle.patches.filter { patch ->
+                            matchesPatch(patch) && (!uiState.showOnlySelected || patch.uniqueId in selectedInBundle)
+                        },
+                    )
+                }
+            }
+        }
+
         when {
             uiState.isLoading -> {
                 Box(
@@ -209,7 +235,7 @@ fun PatchSelectionScreenContent(
                 val nonEmptySourceIds = uiState.bundles
                     .filter { it.patches.isNotEmpty() }
                     .map { it.bundleId }.toSet()
-                uiState.filteredBundles
+                effectiveFilteredBundles
                     .filter { it.bundleId in nonEmptySourceIds }
                     .all { it.patches.isEmpty() }
             } -> {
@@ -217,10 +243,8 @@ fun PatchSelectionScreenContent(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = stringResource(Res.string.patch_selection_no_search_matches),
-                        style = MorpheTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    MorpheSearchEmptyState(
+                        subtitle = stringResource(Res.string.patch_selection_search_no_matches, uiState.searchQuery.trim()),
                     )
                 }
             }
@@ -229,8 +253,8 @@ fun PatchSelectionScreenContent(
                 val eligibleBundles = remember(uiState.bundles) {
                     uiState.bundles.filter { it.patches.isNotEmpty() }
                 }
-                val filteredBundlesById = remember(uiState.filteredBundles) {
-                    uiState.filteredBundles.associateBy { it.bundleId }
+                val filteredBundlesById = remember(effectiveFilteredBundles) {
+                    effectiveFilteredBundles.associateBy { it.bundleId }
                 }
                 val hasMultipleBundles = eligibleBundles.size > 1
                 val sectionState = rememberPatchSectionState()
@@ -381,10 +405,11 @@ fun PatchSelectionScreenContent(
                                     modifier = Modifier.fillMaxSize(),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Text(
-                                        text = stringResource(Res.string.patch_selection_no_matches_in_bundle),
-                                        style = MorpheTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    MorpheSearchEmptyState(
+                                        subtitle = stringResource(
+                                            Res.string.patch_selection_bundle_search_no_matches,
+                                            uiState.searchQuery.trim(),
+                                        ),
                                     )
                                 }
                             } else {

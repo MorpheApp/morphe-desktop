@@ -25,6 +25,7 @@ import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.util.resolveVersionWarningContent
 import app.morphe.gui.util.toColor
 import app.morphe.morphe_desktop.generated.resources.*
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** Warning dialog displayed when the selected APK version differs from the suggested version. */
@@ -142,6 +143,57 @@ internal fun UninstallConfirmDialog(
                 label = stringResource(Res.string.home_dialog_also_delete_original),
             )
         }
+    }
+}
+
+/** Confirmation dialog for hiding an app globally from the home catalog. */
+@Composable
+internal fun HideAppConfirmDialog(
+    entry: HomeAppEntry,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit,
+) {
+    MorpheDialog(
+        onDismiss = onDismiss,
+        title = stringResource(Res.string.home_dialog_hide_title, entry.displayName),
+        icon = MorpheIcons.VisibilityOff,
+        accent = MorpheTheme.colors.primary,
+        actions = {
+            MorpheDialogActions(
+                confirmLabel = stringResource(Res.string.hide),
+                onDismiss = onDismiss,
+                onConfirm = onConfirm,
+            )
+        },
+    ) {
+        MorpheDialogText(
+            stringResource(Res.string.home_dialog_hide_message, entry.displayName)
+        )
+    }
+}
+
+/** Confirmation dialog for restoring all globally hidden apps to the home catalog. */
+@Composable
+internal fun UnhideAllConfirmDialog(
+    count: Int,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit,
+) {
+    MorpheDialog(
+        onDismiss = onDismiss,
+        title = stringResource(Res.string.home_dialog_unhide_all_title),
+        icon = MorpheIcons.Visibility,
+        actions = {
+            MorpheDialogActions(
+                confirmLabel = stringResource(Res.string.home_action_unhide_all),
+                onDismiss = onDismiss,
+                onConfirm = onConfirm,
+            )
+        },
+    ) {
+        MorpheDialogText(
+            pluralStringResource(Res.plurals.home_dialog_unhide_all_message, count, count)
+        )
     }
 }
 

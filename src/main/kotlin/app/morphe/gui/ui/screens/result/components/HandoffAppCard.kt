@@ -11,6 +11,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
@@ -35,6 +36,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.morphe.gui.ui.components.MorpheAppAvatar
@@ -43,6 +45,7 @@ import app.morphe.gui.ui.components.MorpheButton
 import app.morphe.gui.ui.components.MorpheButtonSize
 import app.morphe.gui.ui.components.MorpheButtonVariant
 import app.morphe.gui.ui.components.MorpheTooltip
+import app.morphe.gui.ui.components.rememberLabelColumnWidth
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
@@ -56,6 +59,8 @@ import app.morphe.morphe_desktop.generated.resources.handoff_fact_signed
 import app.morphe.morphe_desktop.generated.resources.handoff_on_this_computer
 import app.morphe.morphe_desktop.generated.resources.handoff_open_folder
 import org.jetbrains.compose.resources.stringResource
+
+private val FactLabelMinWidth = 64.dp
 
 /** The "from" end of the handoff: the patched app as it sits on this computer. */
 @Composable
@@ -155,13 +160,20 @@ internal fun HandoffAppCard(
                         .padding(top = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    packageName?.takeIf { it.isNotBlank() }?.let {
-                        Fact(stringResource(Res.string.handoff_fact_package), it, mono = true)
-                    }
-                    patches?.let { Fact(stringResource(Res.string.handoff_fact_patches), it) }
-                    signedWith?.let { Fact(stringResource(Res.string.handoff_fact_signed), it) }
+                    val packageLabel = stringResource(Res.string.handoff_fact_package)
+                    val patchesLabel = stringResource(Res.string.handoff_fact_patches)
+                    val signedLabel = stringResource(Res.string.handoff_fact_signed)
+                    val fileLabel = stringResource(Res.string.handoff_fact_file)
+                    val labelWidth = rememberLabelColumnWidth(
+                        labels = listOf(packageLabel, patchesLabel, signedLabel, fileLabel),
+                        style = MorpheTheme.typography.labelSmall,
+                        min = FactLabelMinWidth,
+                    )
+                    packageName?.takeIf { it.isNotBlank() }?.let { Fact(packageLabel, it, labelWidth, mono = true) }
+                    patches?.let { Fact(patchesLabel, it, labelWidth) }
+                    signedWith?.let { Fact(signedLabel, it, labelWidth) }
                     MorpheTooltip(text = filePath) {
-                        Fact(stringResource(Res.string.handoff_fact_file), fileName, mono = true, struck = goneNote != null)
+                        Fact(fileLabel, fileName, labelWidth, mono = true, struck = goneNote != null)
                     }
                 }
             }
@@ -172,9 +184,13 @@ internal fun HandoffAppCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText),
                 )
             } else if (showFileActions) {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
                     MorpheButton(
                         label = stringResource(Res.string.handoff_open_folder),
+                        modifier = WholeLabel,
                         icon = MorpheIcons.Folder,
                         variant = MorpheButtonVariant.OUTLINED,
                         size = MorpheButtonSize.COMPACT,
@@ -182,6 +198,7 @@ internal fun HandoffAppCard(
                     )
                     MorpheButton(
                         label = stringResource(Res.string.handoff_copy_path),
+                        modifier = WholeLabel,
                         icon = MorpheIcons.ContentCopy,
                         variant = MorpheButtonVariant.OUTLINED,
                         size = MorpheButtonSize.COMPACT,
@@ -194,13 +211,13 @@ internal fun HandoffAppCard(
 }
 
 @Composable
-private fun Fact(label: String, value: String, mono: Boolean = false, struck: Boolean = false) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+private fun Fact(label: String, value: String, labelWidth: Dp, mono: Boolean = false, struck: Boolean = false) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             text = label,
             style = MorpheTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = MorpheTheme.alphas.secondaryText),
-            modifier = Modifier.width(72.dp),
+            modifier = Modifier.width(labelWidth),
         )
         Text(
             text = value,

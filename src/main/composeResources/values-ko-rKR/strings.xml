@@ -15,6 +15,9 @@
     <string name="close">닫기</string>
     <string name="trust">신뢰</string>
     <string name="delete">삭제</string>
+    <string name="hide">숨기기</string>
+    <string name="hidden">숨겨짐</string>
+    <string name="unhide">숨기기 해제</string>
     <string name="disabled_while_patching">패치 중 비활성화됨</string>
     <string name="drop_apk_here">APK(들)를 여기에 놓으세요</string>
     <string name="release_to_drop">놓으려면 떼세요</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s를 제거할까요?</string>
     <string name="home_dialog_uninstall_message">그러면 연결된 기기에서 %1$s가 제거됩니다. 아래에서 달리 선택하지 않는 한 디스크의 패치된 APK와 기록은 유지됩니다</string>
     <string name="home_dialog_uninstall_also_forget">내 앱에서도 제거</string>
+    <string name="home_dialog_hide_title">%1$s 숨기기?</string>
+    <string name="home_dialog_hide_message">%1$s이 앱 목록에서 숨겨집니다. 숨김 탭에서 언제든지 복원하거나 검색을 통해 찾을 수 있습니다</string>
+    <string name="home_dialog_unhide_all_title">모든 앱의 숨김을 해제하시겠습니까?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">소스 관리</string>
     <string name="home_header_multi_source_hint">사용하도록 설정된 모든 소스의 패치가 통합됩니다. 위의 소스 버튼에서 관리하세요</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">모두</string>
     <string name="home_filter_updates">업데이트</string>
     <string name="home_filter_on_device">기기에 있음</string>
+    <string name="home_filter_hidden">숨겨짐</string>
+    <string name="home_all_apps_hidden_title">모든 앱이 숨겨졌습니다</string>
+    <string name="home_all_apps_hidden_subtitle">카탈로그의 모든 앱을 숨겼습니다</string>
+    <string name="home_no_hidden_apps">숨겨진 앱이 없습니다</string>
     <string name="home_group_by_source">소스별</string>
     <string name="home_group_other">기타</string>
     <string name="home_card_recommended_version">권장 · %1$s</string>
@@ -272,6 +282,18 @@
     <string name="home_greeting_super_late_3">이 정도면 그냥 안 자고 패치하는 게 낫겠네요</string>
     <string name="home_greeting_super_late_4">당신과 서버, 둘 다 깨어있네요</string>
     <string name="home_greeting_super_late_5">야행성이면서 생산적이네요</string>
+    <string name="home_greeting_halloween_1">트릭일까요, 패치일까요?</string>
+    <string name="home_greeting_halloween_2">이 APK에는 유령이 없어요. 저희가 꼼꼼히 확인했어요</string>
+    <string name="home_greeting_halloween_3">오싹한 할로윈 시즌, 새로운 패치가 찾아왔습니다</string>
+    <string name="home_greeting_halloween_4">무시무시한 무언가가 패치되어 찾아옵니다</string>
+    <string name="home_greeting_winter_1">즐거운 연말연시, 새로운 패치와 함께하세요</string>
+    <string name="home_greeting_winter_2">눈이 내리고, 패치가 찾아옵니다</string>
+    <string name="home_greeting_winter_3">새해에는 새로운 패치와 함께하세요</string>
+    <string name="home_greeting_winter_4">눈길을 헤치며 패치가 찾아옵니다</string>
+    <string name="home_greeting_new_year_1">새해 복 많이 받으세요!</string>
+    <string name="home_greeting_new_year_2">새로운 패치를 손꼽아 기다려 주세요</string>
+    <string name="home_greeting_new_year_3">새해에도 변함없이 광고 없는 앱을 만나보세요</string>
+    <string name="home_greeting_new_year_4">이전 버전은 보내고, 새로운 버전을 맞이하세요</string>
     <string name="home_action_reinstall_to_device">다시 설치 (ADB)</string>
     <string name="home_drag_overlay_title">패치하려면 어디든 APK(들)을 끌어다 놓으세요</string>
     <string name="home_drag_overlay_subtitle">파일 1개를 끌어다 놓아 준비 및 검사 · 파일 2개 이상을 끌어다 놓아 일괄 패처 열기</string>
@@ -286,6 +308,9 @@
     <string name="home_action_update">업데이트</string>
     <string name="home_action_repatch">다시 패치</string>
     <string name="home_action_uninstalling">제거하는 중…</string>
+    <string name="home_action_hide_app">앱 숨기기</string>
+    <string name="home_action_unhide_app">앱 숨김 해제</string>
+    <string name="home_action_unhide_all">모두 숨김 해제</string>
     <string name="home_detail_source_apk_label">소스 APK</string>
     <string name="home_detail_patch_bundle_label">패치 번들</string>
     <string name="home_detail_no_sources_enabled">사용하도록 설정된 소스 없음</string>
@@ -359,7 +384,7 @@
     <string name="patch_selection_continue_on_error_description">오류 시 계속</string>
     <string name="patch_selection_no_patches_found">패치를 찾을 수 없습니다</string>
     <string name="patch_selection_no_source_patches_for_app">사용하도록 설정된 소스 중 이 앱에 대한 패치가 없습니다</string>
-    <string name="patch_selection_no_search_matches">검색어와 일치하는 패치가 없습니다</string>
+    <string name="patch_selection_search_no_matches">"%1$s"에 해당하는 패치가 없습니다</string>
     <string name="patch_selection_action_patch">패치(%1$d)</string>
     <string name="patch_selection_filter_selected">선택됨</string>
     <string name="patch_selection_configure_options_description">옵션 구성</string>
@@ -390,7 +415,7 @@
     <string name="patch_selection_arch_keep">유지</string>
     <string name="patch_selection_arch_strip">제거</string>
     <string name="patch_selection_arch_not_in_apk">APK에 없음</string>
-    <string name="patch_selection_no_matches_in_bundle">이 번들에 일치하는 항목이 없습니다</string>
+    <string name="patch_selection_bundle_search_no_matches">이 번들에 "%1$s"에 해당하는 패치가 없습니다</string>
     <string name="patch_selection_error_patches_file_missing">패치 파일이 없고 다운로드할 수 없습니다: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">패치 목록을 가져오지 못했습니다: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">동일한 CLI 명령 미리보기</string>
@@ -464,6 +489,32 @@
     <string name="patching_banner_native_libs_kept">유지됨</string>
     <string name="patching_banner_native_libs_stripped">제거됨</string>
     <string name="patching_error_failed_patches">실패한 패치: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">앱을 멋지게 변환 중… 🏆</string>
+    <string name="patcher_message_2">오래된 앱에 새 기능 가르치는 중… 🎩</string>
+    <string name="patcher_message_3">앱에 디지털 튜닝 중… 🔧</string>
+    <string name="patcher_message_4">디지털 마법을 부리는 중… ☕</string>
+    <string name="patcher_message_5">커피 타임 추천… ☕</string>
+    <string name="patcher_message_6">밖을 보세요, 날씨가 좋아요… 🌤️</string>
+    <string name="patcher_message_7">1과 0을 조정 중… 🤖</string>
+    <string name="patcher_message_8">스파게티 코드를 푸는 중… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">패치되지 않은 앱의 버그 수정 중… 🪲</string>
+    <string name="patcher_message_10">훌륭한 패치는 기다릴 가치가 있습니다… ⏳</string>
+    <string name="patcher_message_11">픽셀이 반짝일 때까지 연마 중… 💎</string>
+    <string name="patcher_message_12">기장님이 "패치를 진행하는 중" 표시등을 끌 때까지 자리에서 대기해 주세요… 💺✈️</string>
+    <string name="patcher_message_13">패치된 앱을 뜨겁고 신선하게 요리 중… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">바이트코드와 정중하게 협상 중… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">모든 시스템 정상… 패치 궤도 안정… 🚀</string>
+    <string name="patcher_message_16">디지털 레몬에서 즙을 짜내듯 추가 전력을 짜내고 있습니다… 🍋</string>
+    <string name="patcher_message_17">앱이 새롭고 더 나은 자신을 받아들이도록 격려하고 있습니다… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">앱의 중첩 상태를 패치되지 않음에서 패치됨으로 변경 중… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">앱에서 열이 좀 나네요, 유일한 처방은 더 많은 패치뿐입니다… 🩺🔔</string>
+    <string name="patcher_message_20">잡소리를 삭제 중, 잠시만 기다려 주세요… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">다른 앱 패치</string>
     <string name="patcher_report_title">패치 보고서</string>
@@ -546,7 +597,7 @@
     <string name="batch_patch_dialog_leave_title">나중에 사용하기 위해 배치 대기열을 유지하시겠습니까?</string>
     <string name="batch_patch_dialog_leave_message">이 대기열을 유지하여 나중에 더 많은 앱을 추가하고 다시 시작하거나, 지금 삭제할 수 있습니다</string>
     <string name="batch_patch_dialog_leave_keep">목록 유지</string>
-    <string name="batch_patch_dialog_leave_clear">현재 재생목록 지우기</string>
+    <string name="batch_patch_dialog_leave_clear">대기열 지우기</string>
     <string name="batch_patch_dialog_clear_title">배치 목록을 지우겠습니까?</string>
     <string name="batch_patch_dialog_clear_message">현재 배치 목록에서 모든 앱을 제거하시겠습니까?</string>
     <string name="batch_patch_dialog_source_title">패치 소스 선택 · %1$s</string>
@@ -556,11 +607,11 @@
     <string name="batch_home_banner_finished_title">일괄 패치 완료</string>
     <string name="batch_home_banner_stopped_title">일괄 패치 중지됨</string>
     <string name="batch_home_banner_queued_title">일괄 대기열 저장됨</string>
-    <string name="batch_home_banner_open_queue">현재 재생목록 열기</string>
+    <string name="batch_home_banner_open_queue">대기열 열기</string>
     <string name="batch_home_updates_patch_all">모두 패치</string>
     <string name="batch_home_multiselect_toggle">선택</string>
     <string name="batch_home_multiselect_select_all">모두 선택</string>
-    <string name="batch_home_multiselect_deselect_all">모두 선택 해제하였습니다</string>
+    <string name="batch_home_multiselect_deselect_all">모두 선택 해제</string>
     <string name="batch_home_multiselect_patch">선택 항목 패치 (%1$d)</string>
     <string name="batch_home_multiselect_add">대기열에 추가 (%1$d)</string>
     <string name="batch_helper_waiting">다운로드 헬퍼 대기 중</string>
@@ -659,6 +710,36 @@
     <string name="sources_page_summary">%2$d개 중 %1$d개 활성화됨, %4$d개 앱에 걸쳐 %3$d개 패치</string>
     <string name="sources_page_priority_hint">소스를 드래그하여 우선순위를 설정하세요. 두 소스에 동일한 패치가 포함된 경우 숫자가 낮을수록 우선순위가 높습니다</string>
     <string name="sources_page_reloading">소스를 다시 불러오는 중…</string>
+    <string name="sources_page_reorder_disabled_hint">수동 정렬로 전환하고 필터를 지워 소스를 우선순위 순서대로 드래그하세요</string>
+    <string name="sources_sort_manual">수동</string>
+    <string name="sources_sort_enabled_first">활성화된 소스 우선</string>
+    <string name="sources_sort_last_updated">최근 업데이트 우선</string>
+    <string name="sources_sort_name_asc">이름 (오름차순)</string>
+    <string name="sources_sort_name_desc">이름 (내림차순)</string>
+    <string name="sources_filter_all">모두</string>
+    <string name="sources_filter_enabled">활성화됨</string>
+    <string name="sources_filter_disabled">비활성화됨</string>
+    <string name="sources_filter_needs_attention">주의 필요</string>
+    <string name="sources_search_hint">소스 또는 앱 검색</string>
+    <string name="sources_search_no_matches">"%1$s"와 일치하는 소스가 없습니다</string>
+    <string name="sources_filter_empty_enabled">활성화된 소스가 없습니다</string>
+    <string name="sources_filter_empty_disabled">비활성화된 소스가 없습니다</string>
+    <string name="sources_filter_empty_issues">주의가 필요한 소스가 없습니다</string>
+    <string name="sources_clear_filters">모든 소스 표시</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Manager에서 가져오기</string>
+    <string name="sources_import_step_export">Morphe Manager에서 설정 → 백업 → Morphe 설정으로 이동하여 내보내기를 누르세요</string>
+    <string name="sources_import_step_save">소스가 선택된 상태로 파일을 저장하세요</string>
+    <string name="sources_import_step_choose">파일을 이 컴퓨터로 옮긴 후 아래에서 선택하세요</string>
+    <string name="sources_import_local_note">로컬 .mpp 파일은 가져올 수 없습니다. 소스 추가를 통해 다시 추가하세요</string>
+    <string name="sources_import_choose_file">파일 선택</string>
+    <string name="sources_import_error_invalid">이 파일은 Morphe Manager에서 내보낸 설정 파일이 아닙니다</string>
+    <string name="sources_import_error_empty">이 파일에는 가져올 소스가 없습니다. Manager에서 내보낼 때 소스를 선택하세요</string>
+    <string name="sources_import_added_and_skipped">%1$d개 추가됨, %2$d개 건너뜀</string>
+    <string name="sources_export">Manager용으로 내보내기</string>
+    <string name="sources_export_local_note">로컬 .mpp 파일은 포함되지 않습니다</string>
+    <string name="sources_export_success">소스가 내보내졌습니다. Manager에서 '기존 항목과 병합'을 사용하여 파일을 가져오십시오</string>
+    <string name="sources_export_failed">소스를 내보낼 수 없습니다</string>
     <string name="source_card_version">버전</string>
     <string name="source_card_refresh_tooltip">다시 확인</string>
     <string name="source_card_refresh_description">%1$s 다시 확인</string>
@@ -697,6 +778,7 @@
     <string name="source_card_priority">우선순위 %1$d</string>
     <string name="source_card_enable_description">%1$s 활성화</string>
     <string name="versions_search_hint">버전 검색</string>
+    <string name="versions_rail_search_no_matches">"%1$s"와 일치하는 버전이 없습니다</string>
     <string name="versions_in_use">사용 중</string>
     <string name="versions_downloaded">다운로드</string>
     <string name="versions_following_stable">안정 버전 추적</string>
@@ -719,6 +801,7 @@
     <string name="versions_universal_scope">모든 앱</string>
     <string name="versions_new_app">새 앱</string>
     <string name="versions_search_apps_and_patches">앱 및 패치 검색</string>
+    <string name="versions_search_no_matches">"%1$s"와 일치하는 앱 또는 패치가 없습니다</string>
     <string name="versions_patch_removed">제거됨</string>
     <string name="versions_patch_off">기본적으로 꺼짐</string>
     <string name="versions_patch_off_tip">수동으로 설정하지 않으면 기본적으로 비활성화됨</string>
@@ -781,7 +864,7 @@
     <string name="patch_source_dialog_unreachable">연결할 수 없습니다</string>
     <string name="patch_source_dialog_ghost_hint">링크를 붙여넣거나 .mpp 파일을 드롭하세요</string>
     <string name="patch_source_dialog_already_added">이미 내 소스에 있습니다</string>
-    <string name="patch_source_dialog_position_of">#%2$d 중 %1$d</string>
+    <string name="patch_source_dialog_position_of">#%1$d 중 %2$d</string>
     <string name="patch_source_dialog_duplicate_body">이 소스와 동일한 리포지토리이므로 다시 추가해도 아무 소용이 없습니다</string>
     <string name="patch_source_dialog_duplicate_channel">동일한 리포지토리이며 현재 %1$s에 있습니다. 대신 채널을 변경할 수 있습니다</string>
     <string name="patch_source_dialog_show">#%1$d 보기</string>
@@ -840,8 +923,8 @@
     <string name="home_multi_source_hint_title">여러 패치 소스가 활성화됨</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">오픈 소스 라이선스</string>
-    <string name="licenses_dialog_empty_failed">// 라이선스를 불러오지 못했습니다</string>
-    <string name="licenses_dialog_empty_no_matches">// 일치하는 항목 없음</string>
+    <string name="licenses_dialog_empty_failed">라이선스를 불러올 수 없습니다</string>
+    <string name="licenses_search_no_matches">"%1$s"와 일치하는 라이브러리가 없습니다</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d 일치</string>
     <string name="licenses_search_placeholder">라이브러리, SPDX ID, uniqueId 검색…</string>
     <string name="licenses_row_authors_label">작성자</string>
@@ -850,7 +933,7 @@
     <string name="licenses_notice_button">고지</string>
     <string name="licenses_notice_title">Morphe 알림</string>
     <string name="licenses_notice_subtitle">필수 저작자 표시 &amp; 보증 고지(GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// 전체 라이선스 텍스트가 포함되지 않음</string>
+    <string name="licenses_text_not_bundled">전체 라이선스 텍스트가 포함되어 있지 않습니다</string>
     <string name="licenses_text_open_canonical">표준 라이선스 텍스트 열기:</string>
     <string name="licenses_text_open_license_button">라이선스 열기</string>
     <!-- Settings -->
@@ -891,7 +974,7 @@
     <string name="settings_language_display_title">표시 언어</string>
     <string name="settings_language_display_desc">Crowdin에서 커뮤니티에 의해 번역되었습니다</string>
     <string name="settings_reset_appearance">모양 초기화</string>
-    <string name="settings_search_no_results_for">"%1$s"과(와) 일치하는 항목이 없습니다</string>
+    <string name="settings_search_no_results_for">"%1$s"와 일치하는 설정이 없습니다</string>
     <string name="settings_lock_title">%1$s 패치 중</string>
     <string name="settings_lock_title_unknown">패치</string>
     <string name="settings_lock_description">패치가 진행되는 동안 패치 출력에 영향을 주는 설정은 잠깁니다. 외관 설정은 계속 사용할 수 있습니다</string>
@@ -931,7 +1014,7 @@
     <string name="settings_after_install_subtitle">연결된 기기가 필요합니다</string>
     <string name="settings_signing_subtitle">패치된 APK에 서명하는 데 사용되는 키스토어</string>
     <string name="settings_signing_keystore_title">키스토어</string>
-    <string name="settings_signing_same_key_note">Android는 동일한 키로 서명된 앱만 업데이트합니다. 설치된 앱이 다른 키를 사용하는 경우, 여기에서 해당 키스토어를 선택하십시오</string>
+    <string name="settings_signing_same_key_note">Android는 동일한 키로 서명된 앱만 업데이트합니다. 설치된 앱이 다른 키를 사용하는 경우, 여기에서 해당 키스토어를 선택하세요. Morphe Manager는 설정 → 백업 → 서명 키에서 키를 내보냅니다</string>
     <string name="settings_strip_libs_subtitle">패치된 APK에는 선택한 아키텍처만 유지됩니다</string>
     <string name="settings_developer_subtitle">패치 개발자용</string>
     <string name="settings_about_up_to_date">최신 버전</string>
@@ -960,7 +1043,7 @@
     <string name="settings_notifications_desc">백그라운드에서 패치 또는 설치가 완료되면 알림을 표시합니다</string>
     <string name="settings_notifications_test">테스트 전송</string>
     <string name="settings_notifications_patching_title">패치 완료</string>
-    <string name="settings_notifications_patching_desc">패치 성공 또는 실패 시 알림</string>
+    <string name="settings_notifications_patching_desc">단일 또는 일괄 패치 성공 또는 실패 시 알림</string>
     <string name="settings_notifications_install_title">설치 완료 또는 실패</string>
     <string name="settings_notifications_install_desc">기기에서 설치가 완료되거나 실패했을 때 알림</string>
     <string name="settings_notifications_sound_title">소리 재생</string>
@@ -980,6 +1063,7 @@
     <string name="settings_cache_desc_logs">앱 로그 파일 및 장치 logcat 덤프</string>
     <string name="settings_cache_desc_app_icons">APK, 장치 및 Play 스토어의 아이콘</string>
     <string name="settings_cache_desc_avatars">캐시된 기여자 및 후원자 아바타</string>
+    <string name="settings_cache_desc_translations">변경 로그 및 패치 설명의 캐시된 번역</string>
     <string name="settings_cache_desc_downloaded_apks">헬퍼 앱이 다운로드한 원본 APK들</string>
     <string name="settings_preview_title">실시간 미리보기</string>
     <string name="settings_preview_subtitle">변경 사항이 즉시 적용됩니다</string>
@@ -1017,13 +1101,21 @@
     <string name="notification_installed_title">%1$s이 설치됨</string>
     <string name="notification_installed_body">%1$s에 설치됨</string>
     <string name="notification_install_failed_title">%1$s 설치 실패</string>
+    <string name="notification_batch_patch_partial_title">일괄 패치 완료</string>
+    <string name="notification_batch_patch_partial_body">%1$d개 패치됨, %2$d개 실패함</string>
+    <string name="notification_batch_install_partial_body">%2$s에서 %1$d개 실패함</string>
+    <string name="notification_mounted_title">%1$s이(가) 마운트되었습니다</string>
+    <string name="notification_mounted_body">%1$s에 마운트됨</string>
+    <string name="notification_mount_failed_title">%1$s 마운트 실패</string>
     <string name="notification_test_title">테스트 알림</string>
     <string name="notification_test_body">백그라운드에서 패치 또는 설치가 완료되면 여기에 알림이 표시됩니다</string>
     <!-- Settings - Appearance -->
     <string name="settings_section_language">언어</string>
     <string name="settings_language_dialog_title">앱 언어</string>
     <string name="settings_language_translate_title">Morphe 번역 도움주기</string>
-    <string name="settings_language_search_no_results">검색 결과가 없습니다</string>
+    <string name="settings_language_search_no_matches">"%1$s"와 일치하는 언어가 없습니다</string>
+    <string name="settings_appearance_translation_language">콘텐츠 번역 대상 언어</string>
+    <string name="settings_appearance_translation_language_automatic_description">앱 언어, 또는 앱이 영어로 설정된 경우 시스템 언어</string>
     <string name="settings_section_theme">테마</string>
     <string name="settings_appearance_theme_mode">테마 모드</string>
     <string name="settings_theme_light">라이트</string>
@@ -1043,7 +1135,7 @@
     <string name="settings_accent_remove_color_description">저장된 색상 제거</string>
     <string name="settings_section_app_cards">앱 카드</string>
     <string name="settings_app_cards_color_all">모든 카드의 색상</string>
-    <string name="settings_app_cards_color_all_desc">개별적으로 사용자 지정한 카드는 고유한 색상을 유지합니다</string>
+    <string name="settings_app_cards_reset_overrides">재정의 초기화</string>
     <string name="settings_toggle_app_icons_label">누락된 앱 아이콘 다운로드</string>
     <string name="settings_toggle_app_icons_desc">로컬 또는 연결된 기기에서 찾을 수 없는 앱의 경우 publicmetadata.co.uk에서 Play 스토어 아이콘을 가져오며, 30일 동안 캐시됩니다. 앱 패키지 이름을 전송합니다. 이 설정을 끄면 앱의 기본 아이콘이 표시됩니다</string>
     <string name="settings_appearance_more_apps_card">앱 카드 더보기</string>
@@ -1063,6 +1155,8 @@
     <string name="settings_background_particles">입자</string>
     <string name="settings_background_lava">라바 램프</string>
     <string name="settings_background_matrix">매트릭스</string>
+    <string name="settings_background_halloween">할로윈</string>
+    <string name="settings_background_fireworks">불꽃놀이</string>
     <string name="settings_background_random">무작위</string>
     <string name="settings_background_random_active">현재 재생 중: %1$s</string>
     <string name="settings_background_random_interval_title">배경 변경</string>
@@ -1074,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">현지 달력 기준 3일마다 변경됩니다</string>
     <string name="settings_toggle_parallax_label">패럴랙스 효과</string>
     <string name="settings_toggle_parallax_desc">마우스 움직임에 따라 배경이 이동합니다</string>
+    <string name="settings_appearance_seasonal_themes">시즌 테마</string>
+    <string name="settings_appearance_seasonal_themes_description">기념일 및 연휴 기간에 특별한 배경과 인사말을 표시합니다</string>
+    <string name="settings_appearance_seasonal_background_notice">시즌 테마가 활성화되어 있는 동안 %1$s 배경이 %2$s까지 표시됩니다</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">전문가 모드</string>
     <string name="settings_toggle_expert_mode_desc">패치 선택 및 구성에 대한 전체 제어</string>
@@ -1135,12 +1232,15 @@
     <string name="settings_cache_confirm_app_icons_title">앱 아이콘 캐시를 지우시겠습니까?</string>
     <string name="settings_cache_confirm_app_icons_message">Play 스토어에서 다운로드한 아이콘을 포함하여 모든 앱 아이콘이 삭제됩니다. 앱이 다시 표시될 때 자동으로 복구됩니다</string>
     <string name="settings_cache_category_downloaded_apks">다운로드된 APK</string>
+    <string name="settings_cache_category_translations">번역에 도움주기</string>
     <string name="settings_cache_confirm_downloaded_apks_title">다운로드된 APK를 삭제하시겠습니까?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">헬퍼 앱이 다운로드한 원본 APK들이 삭제됩니다. 보관된 원본 및 패치된 앱은 영향을 받지 않습니다</string>
+    <string name="settings_cache_confirm_translations_title">번역 내용을 삭제하시겠습니까?</string>
+    <string name="settings_cache_confirm_translations_message">캐시된 변경 로그 및 패치 설명 번역이 삭제됩니다. 필요할 때 다시 가져옵니다</string>
     <string name="settings_cache_category_cleared">%1$s 삭제됨</string>
     <string name="settings_cache_category_clear_failed">%1$s를 삭제하지 못하였습니다.</string>
     <string name="settings_cache_confirm_title">캐시를 지우시겠습니까?</string>
-    <string name="settings_cache_confirm_message">다운로드한 패치, 다운로드한 APK, 로그, 임시 파일, 앱 아이콘 및 아바타가 삭제됩니다. 패치, 아이콘 및 아바타는 필요할 때 다시 다운로드됩니다</string>
+    <string name="settings_cache_confirm_message">다운로드한 패치, 다운로드한 APK, 로그, 임시 파일, 앱 아이콘, 아바타 및 번역이 삭제됩니다. 패치, 아이콘, 아바타 및 번역은 필요할 때 다시 다운로드됩니다</string>
     <string name="settings_storage_open_app_data_button">앱 데이터 열기</string>
     <string name="settings_storage_open_logs_button">로그 열기</string>
     <string name="settings_section_about">정보</string>
@@ -1314,7 +1414,7 @@
     <!-- Wrap the neon-highlighted status phrase in **...** -->
     <string name="handoff_headline_patched">%1$s이(가) **패치되었습니다.**</string>
     <string name="handoff_headline_installing">%1$s을(를) **설치 중입니다.**</string>
-    <string name="handoff_headline_installed">%1$s 설치됨.**</string>
+    <string name="handoff_headline_installed">%1$s **설치됨.**</string>
     <string name="handoff_headline_mounted">%1$s이(가) **마운트되었습니다.**</string>
     <string name="handoff_headline_not_installed">%1$s이(가) **패치되었으나 설치되지 않았습니다.**</string>
     <string name="handoff_headline_not_mounted">%1$s이(가) **패치되었으나 마운트되지 않았습니다.**</string>
@@ -1401,7 +1501,7 @@
     <string name="handoff_unmount">마운트 해제</string>
     <string name="handoff_another_phone">다른 기기</string>
     <string name="handoff_fail_other_key_title">%2$s의 %1$s는 다른 키를 사용합니다</string>
-    <string name="handoff_fail_other_key_desc">설치된 앱이 다른 키로 서명되었습니다. 앱을 교체하거나 동일한 키스토어로 서명하세요</string>
+    <string name="handoff_fail_other_key_desc">설치된 앱이 다른 키로 서명되었습니다. 앱을 교체하거나 동일한 키스토어로 서명하세요. Morphe Manager가 패치한 경우, 설정 → 백업 → 서명 키에서 키를 내보낸 후 여기 서명 설정에서 선택하고 다시 패치하세요</string>
     <string name="handoff_fail_version_title">순정 %1$s 버전 불일치</string>
     <string name="handoff_fail_version_desc">루트 마운트에는 이 APK와 동일한 버전이 필요합니다. 먼저 Google Play에서 순정 앱을 업데이트하세요</string>
     <string name="handoff_fail_no_stock_title">순정 %1$s가 설치되지 않았습니다</string>
@@ -1415,7 +1515,7 @@
     <string name="handoff_copy_error">오류 복사</string>
     <string name="handoff_signing_settings">서명 설정</string>
     <string name="handoff_other_key_title">%1$s의 %2$s가 다른 키를 사용하고 있습니다</string>
-    <string name="handoff_other_key_desc">Android에서는 다른 키로 서명된 앱을 업데이트할 수 없습니다. 기존 앱을 교체하거나 동일한 키스토어로 서명하세요</string>
+    <string name="handoff_other_key_desc">Android는 다른 키로 서명된 앱을 업데이트할 수 없습니다. 기존 앱을 교체하거나 동일한 키스토어로 서명하세요. Morphe Manager가 패치한 경우, 설정 → 백업 → 서명 키에서 키를 내보낸 후 여기 서명 설정에서 선택하고 다시 패치하세요</string>
     <string name="handoff_replace_and_install">교체 및 설치</string>
     <string name="handoff_wipe_title">먼저 %2$s에서 %1$s을 제거하세요</string>
     <string name="handoff_wipe_desc">언인스톨하면 모든 앱 데이터가 영구적으로 삭제됩니다. 패치된 앱은 초기 상태로 시작됩니다</string>
@@ -1554,4 +1654,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">다운로드한 사용자</string>
     <string name="download_helper_other_version">%1$s 요청됨 · 이 버전도 지원됩니다</string>
+    <!-- Content translation -->
+    <string name="automatic">자동</string>
+    <string name="content_translate">번역</string>
+    <string name="content_show_original">원본</string>
+    <string name="content_translation_failed">번역할 수 없습니다: %1$s</string>
+    <string name="content_translation_no_network">인터넷 연결이 되지 않음</string>
 </resources>

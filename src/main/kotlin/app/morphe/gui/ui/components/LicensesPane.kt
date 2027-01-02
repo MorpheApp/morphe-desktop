@@ -5,12 +5,14 @@
 
 package app.morphe.gui.ui.components
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -19,10 +21,11 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -30,15 +33,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.util.Logger
-import app.morphe.gui.ui.components.settings.SettingsSegmentCard
 import app.morphe.gui.ui.components.settings.SettingsSubViewHeader
+import app.morphe.gui.ui.components.settings.settingsRuleColor
 import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.theme.Animations
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.morphe_desktop.generated.resources.*
@@ -50,13 +56,19 @@ import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
+private sealed interface LicensesSubView {
+    data object List : LicensesSubView
+    data object Notice : LicensesSubView
+    data class LicenseText(val license: License) : LicensesSubView
+}
+
 @Composable
 internal fun LicensesPane(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     horizontalPadding: PaddingValues = PaddingValues(0.dp),
 ) {
-    val dividerColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.08f)
+    val dividerColor = settingsRuleColor().copy(alpha = 0.5f)
 
     var isLoading by remember { mutableStateOf(true) }
     val libs by produceState<Libs?>(null) {
@@ -75,8 +87,7 @@ internal fun LicensesPane(
     }
 
     var searchQuery by remember { mutableStateOf("") }
-    var viewingLicense by remember { mutableStateOf<License?>(null) }
-    var showNotice by remember { mutableStateOf(false) }
+    var subView by remember { mutableStateOf<LicensesSubView>(LicensesSubView.List) }
     val listState = rememberLazyListState()
 
     val filtered = remember(libs, searchQuery) {
@@ -95,73 +106,64 @@ internal fun LicensesPane(
         }
     }
 
-    val activeLicense = viewingLicense
-    when {
-        showNotice -> {
-            NoticeTextPane(
-                onBack = { showNotice = false },
-                modifier = modifier,
-                horizontalPadding = horizontalPadding,
-            )
-        }
-
-        activeLicense != null -> {
-            LicenseTextPane(
-                license = activeLicense,
-                onBack = { viewingLicense = null },
-                modifier = modifier,
-                horizontalPadding = horizontalPadding,
-            )
-        }
-
-        else -> {
-            val layoutDirection = LocalLayoutDirection.current
-            val padModifier = Modifier.padding(
-                start = horizontalPadding.calculateStartPadding(layoutDirection),
-                end = horizontalPadding.calculateEndPadding(layoutDirection),
-            )
-
-            Column(
-                modifier = modifier.fillMaxSize().then(padModifier).padding(bottom = 24.dp),
-            ) {
-                SettingsSubViewHeader(
-                    title = "${stringResource(Res.string.licenses_dialog_title)} · ${libs?.libraries?.size ?: 0}",
-                    backDescription = stringResource(Res.string.settings_back_to_about),
-                    onBack = onBack,
-                    trailing = {
-                        // GPLv3 §7b requires providing the warranty notice.
-                        NoticeButton(onClick = { showNotice = true })
-                    },
+    AnimatedContent(
+        targetState = subView,
+        modifier = modifier.fillMaxSize(),
+        transitionSpec = { Animations.screenEnter togetherWith Animations.screenExit },
+        label = "licensesSubViewTransition",
+    ) { target ->
+        when (target) {
+            LicensesSubView.Notice -> {
+                NoticeTextPane(
+                    onBack = { subView = LicensesSubView.List },
+                    modifier = Modifier.fillMaxSize(),
+                    horizontalPadding = horizontalPadding,
                 )
+            }
 
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Box(modifier = Modifier.weight(1f)) {
-                        SlimSearchField(
-                            value = searchQuery,
-                            onValueChange = { searchQuery = it },
-                            placeholder = stringResource(Res.string.licenses_search_placeholder),
-                        )
-                    }
-                    Text(
-                        text = if (searchQuery.isBlank()) {
-                            pluralStringResource(Res.plurals.licenses_dialog_footer_count, filtered.size, filtered.size)
-                        } else {
-                            stringResource(Res.string.licenses_dialog_footer_matched, filtered.size, libs?.libraries?.size ?: 0)
-                        },
-                        style = MorpheTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+            is LicensesSubView.LicenseText -> {
+                LicenseTextPane(
+                    license = target.license,
+                    onBack = { subView = LicensesSubView.List },
+                    modifier = Modifier.fillMaxSize(),
+                    horizontalPadding = horizontalPadding,
+                )
+            }
+
+            LicensesSubView.List -> {
+                val layoutDirection = LocalLayoutDirection.current
+                val startPad = horizontalPadding.calculateStartPadding(layoutDirection)
+                val endPad = horizontalPadding.calculateEndPadding(layoutDirection)
+                val totalCount = libs?.libraries?.size
+                val headerSubtitle = when {
+                    totalCount == null -> null
+                    searchQuery.isBlank() -> pluralStringResource(Res.plurals.licenses_dialog_footer_count, totalCount, totalCount)
+                    else -> stringResource(Res.string.licenses_dialog_footer_matched, filtered.size, totalCount)
                 }
 
-                SettingsSegmentCard(
-                    modifier = Modifier.fillMaxWidth().weight(1f),
-                    contentPadding = PaddingValues(0.dp),
-                ) {
-                    Box(modifier = Modifier.fillMaxSize()) {
+                Column(modifier = Modifier.fillMaxSize()) {
+                    SettingsSubViewHeader(
+                        title = stringResource(Res.string.licenses_dialog_title),
+                        subtitle = headerSubtitle,
+                        backDescription = stringResource(Res.string.back),
+                        onBack = onBack,
+                        modifier = Modifier.padding(horizontalPadding),
+                        trailing = {
+                            // GPLv3 §7b requires providing the warranty notice.
+                            NoticeButton(onClick = { subView = LicensesSubView.Notice })
+                        },
+                    )
+
+                    SlimSearchField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        placeholder = stringResource(Res.string.licenses_search_placeholder),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = startPad, end = endPad, bottom = 12.dp),
+                    )
+
+                    Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                         when {
                             isLoading -> {
                                 Box(
@@ -175,25 +177,31 @@ internal fun LicensesPane(
                                     )
                                 }
                             }
-                            libs == null -> EmptyHint(
-                                text = stringResource(Res.string.licenses_dialog_empty_failed),
-                                isError = true,
+                            libs == null -> MorpheSearchEmptyState(
+                                title = stringResource(Res.string.licenses_dialog_empty_failed),
+                                icon = MorpheIcons.Error,
+                                iconTint = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.align(Alignment.Center),
                             )
-                            filtered.isEmpty() -> EmptyHint(
-                                text = stringResource(Res.string.licenses_dialog_empty_no_matches),
-                                isError = false,
+                            filtered.isEmpty() -> MorpheSearchEmptyState(
+                                subtitle = stringResource(Res.string.licenses_search_no_matches, searchQuery.trim()),
+                                modifier = Modifier.align(Alignment.Center),
                             )
                             else -> {
                                 LazyColumn(
                                     state = listState,
                                     modifier = Modifier.fillMaxSize(),
-                                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
+                                    contentPadding = PaddingValues(start = startPad, end = endPad, top = 4.dp, bottom = 24.dp),
                                 ) {
-                                    items(items = filtered, key = { it.uniqueId }) { library ->
+                                    itemsIndexed(
+                                        items = filtered,
+                                        key = { _, lib -> lib.uniqueId },
+                                    ) { index, library ->
                                         LibraryRow(
                                             library = library,
                                             dividerColor = dividerColor,
-                                            onLicenseClick = { viewingLicense = it },
+                                            showDivider = index < filtered.lastIndex,
+                                            onLicenseClick = { subView = LicensesSubView.LicenseText(it) },
                                         )
                                     }
                                 }
@@ -202,7 +210,7 @@ internal fun LicensesPane(
                                     modifier = Modifier
                                         .align(Alignment.CenterEnd)
                                         .fillMaxHeight()
-                                        .padding(vertical = 6.dp, horizontal = 4.dp),
+                                        .padding(end = 4.dp, bottom = 8.dp),
                                     adapter = rememberScrollbarAdapter(listState),
                                     style = MorpheScrollbarStyle(),
                                 )
@@ -219,153 +227,158 @@ internal fun LicensesPane(
 private fun LibraryRow(
     library: Library,
     dividerColor: Color,
+    showDivider: Boolean,
     onLicenseClick: (License) -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
     val hoverInteraction = remember { MutableInteractionSource() }
     val isHovered by hoverInteraction.collectIsHoveredAsState()
-    val rotation by animateFloatAsState(
-        targetValue = if (expanded) 180f else 0f,
-        animationSpec = MorpheMotion.mediumTween()
-    )
     val bgAlpha by animateFloatAsState(
         targetValue = when {
-            expanded -> 0.05f
+            expanded -> 0.06f
             isHovered -> MorpheTheme.alphas.hover
             else -> 0f
         },
-        animationSpec = MorpheMotion.mediumTween()
+        animationSpec = MorpheMotion.mediumTween(),
     )
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(MorpheTheme.shapes.small)
-            .hoverable(hoverInteraction)
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = bgAlpha))
-            .clickable(
-                interactionSource = hoverInteraction,
-                indication = null,
-                onClick = { expanded = !expanded },
-            )
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 11.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(MorpheTheme.shapes.small)
+                .hoverable(hoverInteraction)
+                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = bgAlpha))
+                .handCursor()
+                .clickable(
+                    interactionSource = hoverInteraction,
+                    indication = null,
+                    role = Role.Button,
+                    onClick = { expanded = !expanded },
+                )
         ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = library.name,
-                        style = MorpheTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                    library.artifactVersion?.takeIf { it.isNotBlank() }?.let { v ->
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 11.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
                         Text(
-                            text = "v$v",
-                            style = MorpheTheme.typography.labelSmall,
-                            color = MorpheTheme.colors.secondary,
+                            text = library.name,
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                            color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,
-                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false),
                         )
+                        library.artifactVersion?.takeIf { it.isNotBlank() }?.let { v ->
+                            Text(
+                                text = "v$v",
+                                style = MorpheTheme.typography.labelSmall,
+                                color = MorpheTheme.colors.secondary,
+                                maxLines = 1,
+                                softWrap = false,
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = library.uniqueId,
+                        style = MorpheTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    if (library.licenses.isEmpty()) {
+                        MorpheBadge(
+                            text = stringResource(Res.string.unknown),
+                            tone = MorpheBadgeTone.Neutral,
+                        )
+                    } else {
+                        library.licenses.forEach { license ->
+                            LicenseChip(
+                                label = licenseDisplayLabel(license),
+                                accentColor = MorpheTheme.colors.primary,
+                                onClick = { onLicenseClick(license) }
+                            )
+                        }
                     }
                 }
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    text = library.uniqueId,
-                    style = MorpheTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+
+                MorpheChevron(
+                    expanded = expanded,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
 
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalAlignment = Alignment.CenterVertically
+            AnimatedVisibility(
+                visible = expanded,
+                enter = expandVertically(expandFrom = Alignment.Top, animationSpec = MorpheMotion.mediumTween()) +
+                    fadeIn(animationSpec = MorpheMotion.mediumTween()),
+                exit = shrinkVertically(shrinkTowards = Alignment.Top, animationSpec = MorpheMotion.mediumTween()) +
+                    fadeOut(animationSpec = MorpheMotion.fastTween())
             ) {
-                if (library.licenses.isEmpty()) {
-                    LicenseChip(
-                        label = stringResource(Res.string.unknown),
-                        accentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
-                        onClick = null
-                    )
-                } else {
-                    library.licenses.forEach { license ->
-                        LicenseChip(
-                            label = licenseDisplayLabel(license),
-                            accentColor = MorpheTheme.colors.primary,
-                            onClick = { onLicenseClick(license) }
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 12.dp, end = 12.dp, bottom = 14.dp, top = 2.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    library.description?.trim()?.takeIf { it.isNotEmpty() }?.let { desc ->
+                        Text(
+                            text = desc,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                }
-            }
 
-            Icon(
-                imageVector = MorpheIcons.ExpandMore,
-                contentDescription = if (expanded) stringResource(Res.string.collapse) else stringResource(Res.string.expand),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (isHovered) 0.7f else 0.4f),
-                modifier = Modifier
-                    .size(16.dp)
-                    .graphicsLayer { rotationZ = rotation }
-            )
-        }
-
-        AnimatedVisibility(
-            visible = expanded,
-            enter = expandVertically(expandFrom = Alignment.Top, animationSpec = MorpheMotion.mediumTween()) +
-                fadeIn(animationSpec = MorpheMotion.mediumTween()),
-            exit = shrinkVertically(shrinkTowards = Alignment.Top, animationSpec = MorpheMotion.mediumTween()) +
-                fadeOut(animationSpec = MorpheMotion.fastTween())
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 12.dp, end = 12.dp, bottom = 14.dp, top = 2.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                library.description?.trim()?.takeIf { it.isNotEmpty() }?.let { desc ->
-                    Text(
-                        text = desc,
-                        style = MorpheTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-
-                val devs = library.developers.mapNotNull { it.name?.takeIf { n -> n.isNotBlank() } }
-                val org = library.organization?.name?.takeIf { it.isNotBlank() }
-                if (devs.isNotEmpty() || org != null) {
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        if (devs.isNotEmpty()) {
-                            MetaLine(label = stringResource(Res.string.licenses_row_authors_label), value = devs.joinToString(", "))
+                    val devs = library.developers.mapNotNull { it.name?.takeIf { n -> n.isNotBlank() } }
+                    val org = library.organization?.name?.takeIf { it.isNotBlank() }
+                    if (devs.isNotEmpty() || org != null) {
+                        val authorsLabel = stringResource(Res.string.licenses_row_authors_label)
+                        val orgLabel = stringResource(Res.string.licenses_row_org_label)
+                        val labelWidth = rememberLabelColumnWidth(
+                            labels = listOf(authorsLabel, orgLabel),
+                            style = MorpheTheme.typography.labelSmall,
+                            min = 64.dp,
+                        )
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            if (devs.isNotEmpty()) {
+                                MetaLine(label = authorsLabel, value = devs.joinToString(", "), labelWidth = labelWidth)
+                            }
+                            org?.let { MetaLine(label = orgLabel, value = it, labelWidth = labelWidth) }
                         }
-                        org?.let { MetaLine(label = stringResource(Res.string.licenses_row_org_label), value = it) }
                     }
-                }
 
-                val website = library.website?.takeIf { it.isNotBlank() }
-                val source = library.scm?.url?.takeIf { it.isNotBlank() }
-                if (website != null || source != null) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        website?.let {
-                            LinkPill(label = stringResource(Res.string.website), url = it)
-                        }
-                        source?.let {
-                            LinkPill(label = stringResource(Res.string.licenses_row_link_source), url = it)
+                    val website = library.website?.takeIf { it.isNotBlank() }
+                    val source = library.scm?.url?.takeIf { it.isNotBlank() }
+                    if (website != null || source != null) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            website?.let {
+                                LinkPill(label = stringResource(Res.string.website), url = it)
+                            }
+                            source?.let {
+                                LinkPill(label = stringResource(Res.string.licenses_row_link_source), url = it)
+                            }
                         }
                     }
                 }
             }
         }
 
-        HorizontalDivider(color = dividerColor)
+        if (showDivider) {
+            HorizontalDivider(color = dividerColor)
+        }
     }
 }
 
@@ -373,13 +386,14 @@ private fun LibraryRow(
 private fun MetaLine(
     label: String,
     value: String,
+    labelWidth: Dp,
 ) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             text = label,
             style = MorpheTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.width(100.dp)
+            modifier = Modifier.width(labelWidth)
         )
         Text(
             text = value,
@@ -422,18 +436,6 @@ private fun LinkPill(
     )
 }
 
-@Composable
-private fun EmptyHint(text: String, isError: Boolean) {
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(
-            text = text,
-            style = MorpheTheme.typography.labelSmall,
-            color = if (isError) MaterialTheme.colorScheme.error
-                    else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
-        )
-    }
-}
-
 /** Morphe project warranty notice text required by GPLv3 §7b. */
 private const val MORPHE_NOTICE = """
     Morphe NOTICE
@@ -474,10 +476,65 @@ private fun NoticeButton(
 ) {
     MorpheButton(
         label = stringResource(Res.string.licenses_notice_button),
+        icon = MorpheIcons.Description,
         onClick = onClick,
-        variant = MorpheButtonVariant.PRIMARY,
+        variant = MorpheButtonVariant.OUTLINED,
         size = MorpheButtonSize.COMPACT,
     )
+}
+
+@Composable
+private fun LicenseDocumentPane(
+    title: String,
+    subtitle: String?,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    horizontalPadding: PaddingValues = PaddingValues(0.dp),
+    trailing: (@Composable () -> Unit)? = null,
+    text: String?,
+    emptyContent: (@Composable BoxScope.() -> Unit)? = null,
+) {
+    val layoutDirection = LocalLayoutDirection.current
+    val startPad = horizontalPadding.calculateStartPadding(layoutDirection)
+    val endPad = horizontalPadding.calculateEndPadding(layoutDirection)
+
+    Column(modifier = modifier.fillMaxSize()) {
+        SettingsSubViewHeader(
+            title = title,
+            subtitle = subtitle,
+            backDescription = stringResource(Res.string.licenses_back_to_list),
+            onBack = onBack,
+            modifier = Modifier.padding(horizontalPadding),
+            trailing = trailing,
+        )
+
+        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            if (text != null) {
+                val scrollState = rememberScrollState()
+                SelectionContainer {
+                    Text(
+                        text = text,
+                        style = MorpheTheme.typography.codeSmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScroll(scrollState)
+                            .padding(start = startPad, end = endPad, top = 4.dp, bottom = 24.dp),
+                    )
+                }
+                VerticalScrollbar(
+                    modifier = Modifier
+                        .align(Alignment.CenterEnd)
+                        .fillMaxHeight()
+                        .padding(end = 4.dp, bottom = 8.dp),
+                    adapter = rememberScrollbarAdapter(scrollState),
+                    style = MorpheScrollbarStyle(),
+                )
+            } else {
+                emptyContent?.invoke(this)
+            }
+        }
+    }
 }
 
 /** Inline view displaying the project [MORPHE_NOTICE]. */
@@ -487,52 +544,14 @@ private fun NoticeTextPane(
     modifier: Modifier = Modifier,
     horizontalPadding: PaddingValues = PaddingValues(0.dp),
 ) {
-    val layoutDirection = LocalLayoutDirection.current
-    val padModifier = Modifier.padding(
-        start = horizontalPadding.calculateStartPadding(layoutDirection),
-        end = horizontalPadding.calculateEndPadding(layoutDirection),
+    LicenseDocumentPane(
+        title = stringResource(Res.string.licenses_notice_title),
+        subtitle = stringResource(Res.string.licenses_notice_subtitle),
+        onBack = onBack,
+        modifier = modifier,
+        horizontalPadding = horizontalPadding,
+        text = MORPHE_NOTICE,
     )
-
-    Column(modifier = modifier.fillMaxSize().then(padModifier).padding(bottom = 24.dp)) {
-        SettingsSubViewHeader(
-            title = stringResource(Res.string.licenses_notice_title),
-            backDescription = stringResource(Res.string.licenses_back_to_list),
-            onBack = onBack,
-        )
-
-        Text(
-            text = stringResource(Res.string.licenses_notice_subtitle),
-            style = MorpheTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(bottom = 12.dp),
-        )
-
-        SettingsSegmentCard(
-            modifier = Modifier.weight(1f).fillMaxWidth(),
-            contentPadding = PaddingValues(0.dp),
-        ) {
-            Box(modifier = Modifier.fillMaxSize()) {
-                val scrollState = rememberScrollState()
-                Text(
-                    text = MORPHE_NOTICE,
-                    style = MorpheTheme.typography.codeSmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(scrollState)
-                        .padding(horizontal = 20.dp, vertical = 16.dp),
-                )
-                VerticalScrollbar(
-                    modifier = Modifier
-                        .align(Alignment.CenterEnd)
-                        .fillMaxHeight()
-                        .padding(vertical = 6.dp, horizontal = 4.dp),
-                    adapter = rememberScrollbarAdapter(scrollState),
-                    style = MorpheScrollbarStyle(),
-                )
-            }
-        }
-    }
 }
 
 @Composable
@@ -542,80 +561,43 @@ private fun LicenseTextPane(
     modifier: Modifier = Modifier,
     horizontalPadding: PaddingValues = PaddingValues(0.dp),
 ) {
-    val layoutDirection = LocalLayoutDirection.current
-    val padModifier = Modifier.padding(
-        start = horizontalPadding.calculateStartPadding(layoutDirection),
-        end = horizontalPadding.calculateEndPadding(layoutDirection),
-    )
     val content = license.licenseContent?.takeIf { it.isNotBlank() }
+    val url = license.url?.takeIf { it.isNotBlank() }
     val chipLabel = licenseDisplayLabel(license)
+    val uriHandler = LocalUriHandler.current
 
-    Column(modifier = modifier.fillMaxSize().then(padModifier).padding(bottom = 24.dp)) {
-        SettingsSubViewHeader(
-            title = chipLabel,
-            backDescription = stringResource(Res.string.licenses_back_to_list),
-            onBack = onBack,
-        )
-
-        if (license.name.isNotBlank() && !license.name.equals(chipLabel, ignoreCase = true)) {
-            Text(
-                text = license.name,
-                style = MorpheTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(bottom = 12.dp),
-            )
-        }
-
-        SettingsSegmentCard(
-            modifier = Modifier.weight(1f).fillMaxWidth(),
-            contentPadding = PaddingValues(0.dp),
-        ) {
-            Box(modifier = Modifier.fillMaxSize()) {
-                if (content != null) {
-                    val scrollState = rememberScrollState()
-                    Text(
-                        text = content,
-                        style = MorpheTheme.typography.codeSmall,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .verticalScroll(scrollState)
-                            .padding(horizontal = 20.dp, vertical = 16.dp),
-                    )
-                    VerticalScrollbar(
-                        modifier = Modifier
-                            .align(Alignment.CenterEnd)
-                            .fillMaxHeight()
-                            .padding(vertical = 6.dp, horizontal = 4.dp),
-                        adapter = rememberScrollbarAdapter(scrollState),
-                        style = MorpheScrollbarStyle(),
-                    )
-                } else {
-                    Column(
-                        modifier = Modifier.fillMaxSize().padding(20.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        Text(
-                            text = stringResource(Res.string.licenses_text_not_bundled),
-                            style = MorpheTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        license.url?.takeIf { it.isNotBlank() }?.let { url ->
-                            Text(
-                                text = stringResource(Res.string.licenses_text_open_canonical),
-                                style = MorpheTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            LinkPill(
-                                label = stringResource(Res.string.licenses_text_open_license_button),
-                                url = url,
-                            )
-                        }
-                    }
-                }
+    LicenseDocumentPane(
+        title = chipLabel,
+        subtitle = license.name.takeIf { it.isNotBlank() && !it.equals(chipLabel, ignoreCase = true) },
+        onBack = onBack,
+        modifier = modifier,
+        horizontalPadding = horizontalPadding,
+        trailing = if (content != null && url != null) {
+            {
+                MorpheButton(
+                    label = stringResource(Res.string.licenses_text_open_license_button),
+                    icon = MorpheIcons.OpenInNew,
+                    variant = MorpheButtonVariant.OUTLINED,
+                    size = MorpheButtonSize.COMPACT,
+                    onClick = { uriHandler.openUri(url) },
+                )
             }
-        }
-    }
+        } else {
+            null
+        },
+        text = content,
+        emptyContent = {
+            MorpheSearchEmptyState(
+                title = stringResource(Res.string.licenses_text_not_bundled),
+                subtitle = if (url != null) stringResource(Res.string.licenses_text_open_canonical) else null,
+                icon = MorpheIcons.Description,
+                actionLabel = if (url != null) stringResource(Res.string.licenses_text_open_license_button) else null,
+                actionIcon = MorpheIcons.OpenInNew,
+                onAction = url?.let { target -> { uriHandler.openUri(target) } },
+                modifier = Modifier.align(Alignment.Center),
+            )
+        },
+    )
 }
 
 private fun licenseDisplayLabel(license: License): String {

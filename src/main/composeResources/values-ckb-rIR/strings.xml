@@ -15,6 +15,9 @@
     <string name="close">داخستن</string>
     <string name="trust">متمانە</string>
     <string name="delete">سڕینەوە</string>
+    <string name="hide">بشارەوە</string>
+    <string name="hidden">شاردراوەتەوە</string>
+    <string name="unhide">نەشارەوە</string>
     <string name="disabled_while_patching">بێکارکراوە لە کاتی پاتچکردن</string>
     <string name="drop_apk_here">APK(ە)کان لێرە دابنێ</string>
     <string name="release_to_drop">ئازاد بکە بۆ دانان</string>
@@ -198,6 +201,9 @@
     <string name="home_dialog_uninstall_title">%1$s بسڕمەوە؟</string>
     <string name="home_dialog_uninstall_message">ئەمە %1$s لە ئامێرە بەستراوەکە لادەبات. APK پاتچکراوەکە لەسەر دیسک و مێژووەکەت دەمێننەوە مەگەر لە خوارەوە بڕیار بدەیت بە شێوەیەکی تر</string>
     <string name="home_dialog_uninstall_also_forget">هەروەها لە ئەپەکانی تۆش لابەرە</string>
+    <string name="home_dialog_hide_title">%1$s بشارەوە؟</string>
+    <string name="home_dialog_hide_message">%1$s لە لیستی ئەپەکاندا دەشارێتەوە. دەتوانیت لە هەر کاتێک بێت لە بەشی "شاردراوەتەوە" گەڕاندنەوەی بکەیت یان لە ڕێگەی گەڕانەوە بدۆزیتەوە</string>
+    <string name="home_dialog_unhide_all_title">هەموو ئەپەکان نەشارەوە؟</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">بەڕێوەبردنی سەرچاوەکان</string>
     <string name="home_header_multi_source_hint">پینەکانی هەموو سەرچاوەی چالاککراو کۆکراونەتەوە. لە ڕێگەی دوگمەی سەرچاوەکانی سەرەوەوە بەڕێوەیان ببە</string>
@@ -231,6 +237,10 @@
     <string name="home_filter_all">هەموویان</string>
     <string name="home_filter_updates">نوێکردنەوەکان</string>
     <string name="home_filter_on_device">لەسەر ئامێرەکە</string>
+    <string name="home_filter_hidden">شاردراوەتەوە</string>
+    <string name="home_all_apps_hidden_title">هەموو ئەپەکان شاراوەن</string>
+    <string name="home_all_apps_hidden_subtitle">تۆ هەموو ئەپەکانی ناو کتەلۆگەکەت شاردووەتەوە</string>
+    <string name="home_no_hidden_apps">ئەپی شاراوە نیە</string>
     <string name="home_group_by_source">بەپێی سەرچاوە</string>
     <string name="home_group_other">هی تر</string>
     <string name="home_card_recommended_version">پێشنیارکراو · %1$s</string>
@@ -276,11 +286,23 @@
     <string name="home_greeting_super_late_3">لە ئێستادا، تەنها بەدەرەو و پاتچ بکە</string>
     <string name="home_greeting_super_late_4">تۆ و سێرڤەرەکان، هەردووکەت بەدەرەوین</string>
     <string name="home_greeting_super_late_5">شەوان و بەرهەمدار</string>
+    <string name="home_greeting_halloween_1">فێڵ یان پاتچ؟</string>
+    <string name="home_greeting_halloween_2">هیچ شەیتانێک لە نێو ئەم APKانەدا نییە، پشکنینمان کردووە</string>
+    <string name="home_greeting_halloween_3">وەرزی ترسناک، پاتچە نوێیەکان</string>
+    <string name="home_greeting_halloween_4">شتێکی ترسناک بەرەو ئەم پاتچانە دێت</string>
+    <string name="home_greeting_winter_1">بۆنەکانتان پیرۆز بێت، پاتچە نوێیەکان</string>
+    <string name="home_greeting_winter_2">با بەفر ببارێت، با پاتچ بکرێت</string>
+    <string name="home_greeting_winter_3">ساڵێکی نوێ، پاتچێکی نوێ</string>
+    <string name="home_greeting_winter_4">پاتچکردن لەناو بەفردا</string>
+    <string name="home_greeting_new_year_1">ساڵی نوێ پیرۆز بێت!</string>
+    <string name="home_greeting_new_year_2">چاوەڕوانی پاتچە نوێیەکان</string>
+    <string name="home_greeting_new_year_3">ساڵێکی نوێ، هەمان ئەپەکانی بێ ڕیکلام</string>
+    <string name="home_greeting_new_year_4">وەشانە کۆنەکان بڕۆن، نوێیەکان بێن</string>
     <string name="home_action_reinstall_to_device">دووبارە دابەزاندن (ADB)</string>
     <string name="home_drag_overlay_title">APK(کان) لێرە دابنێ بۆ پاتچکردن</string>
     <string name="home_drag_overlay_subtitle">١ فایل لێرە دابنێ بۆ ئامادەکردن &amp; پشکنین · ٢ فایل یان زیاتر لێرە دابنێ بۆ کردنەوەی Batch Patcher</string>
-    <string name="home_filter_pin_tooltip">سەرەت لەم تەبەرەدا بکەرەوە</string>
-    <string name="home_filter_pinned_tooltip">سەرەت لەم تەبەرەدا دەکرێتەوە</string>
+    <string name="home_filter_pin_tooltip">لاپەڕەی سەرەکی لەم تەبەرەدا بکەرەوە</string>
+    <string name="home_filter_pinned_tooltip">لاپەڕەی سەرەکی لەم تەبەرەدا دەکرێتەوە</string>
     <string name="home_filter_pin_description">سەرەت لە %1$s بکەرەوە</string>
     <string name="home_banner_view">بینین</string>
     <string name="home_your_apps_install_ready">ئامادەیە بۆ دابەزاندن</string>
@@ -290,6 +312,9 @@
     <string name="home_action_update">نوێکردنەوە</string>
     <string name="home_action_repatch">دووبارە پاتچکردنەوە</string>
     <string name="home_action_uninstalling">خەریکی سڕینەوەیە…</string>
+    <string name="home_action_hide_app">بشارەوە ئەپ</string>
+    <string name="home_action_unhide_app">دەرخستنی ئەپ</string>
+    <string name="home_action_unhide_all">دەرخستنی هەموویان</string>
     <string name="home_detail_source_apk_label">APKی سەرچاوە</string>
     <string name="home_detail_patch_bundle_label">باندڵی پاتچ</string>
     <string name="home_detail_no_sources_enabled">هیچ سەرچاوەیەک چالاک نییە</string>
@@ -358,11 +383,12 @@
     <string name="patch_selection_cmd_preview">پێشبینینی فەرمان</string>
     <string name="patch_selection_root_mode_description">شێوازی ڕۆت بەستن</string>
     <string name="patch_selection_lock_unavailable">بەردەست نییە بۆ ڕۆت بەستن</string>
+    <string name="patch_selection_lock_required">پێویستە</string>
     <string name="patch_selection_continue_on_error_tooltip">بەردەوام بە لە پاتچکردن تەنانەت ئەگەر پاتچێک سەرکەوتوو نەبوو</string>
     <string name="patch_selection_continue_on_error_description">بەردەوامبە لە کاتی هەڵەدا</string>
     <string name="patch_selection_no_patches_found">هیچ پاتچێک نەدۆزرایەوە</string>
     <string name="patch_selection_no_source_patches_for_app">هیچ سەرچاوەیەکی چالاکت پاتچی بۆ ئەم ئەپە نییە</string>
-    <string name="patch_selection_no_search_matches">هیچ پاتچێک لەگەڵ گەڕانەکەت ناگونجێت</string>
+    <string name="patch_selection_search_no_matches">هیچ پاتچێک لەگەڵ "%1$s" ناگونجێت</string>
     <string name="patch_selection_action_patch">پاتچ (%1$d)</string>
     <string name="patch_selection_filter_selected">دیاریکراوە</string>
     <string name="patch_selection_configure_options_description">ڕێکخستنی بژاردەکان</string>
@@ -393,7 +419,7 @@
     <string name="patch_selection_arch_keep">پاراستن</string>
     <string name="patch_selection_arch_strip">لابردن</string>
     <string name="patch_selection_arch_not_in_apk">لە apk دا نییە</string>
-    <string name="patch_selection_no_matches_in_bundle">هیچ ئەنجامێک لەم باندڵەدا نییە</string>
+    <string name="patch_selection_bundle_search_no_matches">هیچ پاتچێک لەم باندڵەدا لەگەڵ "%1$s" ناگونجێت</string>
     <string name="patch_selection_error_patches_file_missing">فایلی پاتچەکان نەدۆزرانەوە و نەتوانرا دابەزێندرێت: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">لیستکردنی پاتچەکان سەرکەوتوو نەبوو: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">پێشبینینی فەرمانی هاوشێوەی CLI</string>
@@ -467,6 +493,32 @@
     <string name="patching_banner_native_libs_kept">پارێزراوە</string>
     <string name="patching_banner_native_libs_stripped">لابراوە</string>
     <string name="patching_error_failed_patches">پاتچەکانی سەرکەوتوو نەبوون: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">گۆڕینی کاربەرنامەکەت بۆ شتێکی نایاب… 🏆</string>
+    <string name="patcher_message_2">فێرکردنی فێڵێکی نوێ بۆ ئەپە کۆنەکان… 🎩</string>
+    <string name="patcher_message_3">پێدانی دەستکاری دیجیتاڵی بە ئەپەکەت… 🔧</string>
+    <string name="patcher_message_4">دروستکردنی جادووی دیجیتاڵی… ☕</string>
+    <string name="patcher_message_5">پشووی قاوە پێشنیار کراوە… ☕</string>
+    <string name="patcher_message_6">سەیری دەرەوە بکە، دەرەوە خۆشە… 🌤️</string>
+    <string name="patcher_message_7">ڕێکخستنی 1 و 0… 🤖</string>
+    <string name="patcher_message_8">هەڵوەشاندنەوەی سپاگێتی دیجیتاڵی… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">چارەسەرکردنی کێشەکان لە ئەپە پینەنەکراوەکە… 🪲</string>
+    <string name="patcher_message_10">پینەی مەزن شایەنی چاوەڕوانکردنن… ⏳</string>
+    <string name="patcher_message_11">بریقەدار کردنی پیکسڵەکان تا دەدرەوشێنەوە… 💎</string>
+    <string name="patcher_message_12">تکایە بە دانیشتن بمێنەرەوە تاوەکو کاپتنەکە هێمای "پینەکردن لە بەردەوامیدا" دەکوژێنێتەوە… 💺✈️</string>
+    <string name="patcher_message_13">ئامادەکردنی ئەپی پینەکراوت، گەرم و تازە… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">گفتوگۆکردن بە بەڕێزانە لەگەڵ بایت کۆد… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">هەموو سیستەمەکان ئاسایین… ڕێڕەوەکە جێگیرە… 🚀</string>
+    <string name="patcher_message_16">گوشینی وزەی زیادە، وەک شەربەتی لیمۆی دیجیتاڵی… 🍋</string>
+    <string name="patcher_message_17">هاندانی ئەپەکە بۆ باوەشکردنی خودی نوێ و پێشکەوتووتربوە… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">گۆڕینی سەرهەڵدانی ئەپەکە لە پینەنەکراوەوە بۆ پینەکراو… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">ئەپەکەت تای هەیە، و تاکە ڕەچەتەیە پینەی زیاتری بدەینێ… 🩺🔔</string>
+    <string name="patcher_message_20">لابردنی قسەی بێمانا. تکایە ئامادە بە… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">پاتچێکی تری بکە</string>
     <string name="patcher_report_title">ڕاپۆرتی پاتشکردن</string>
@@ -507,7 +559,7 @@
     <string name="batch_patch_policy_target_device">ئامێری ئامانج: %1$s</string>
     <string name="batch_patch_multi_source_warning_title">چەندین سەرچاوەی پاتچ تێکەڵکراون</string>
     <string name="batch_patch_multi_source_warning">هەندێک لە ئەپەکانی ڕیزکراو پاتچەکانی چەندین سەرچاوەی چالاک تێکەڵ دەکەن. پێداچوونەوە بە هەڵبژاردنی هەر ئەپێک بکە ئەگەر دژبەیەکدانی نەچاوەڕوانراو ڕوویدا</string>
-    <string name="batch_patch_summary_saved_hint">APK-ی چاککراوەکان لە فۆڵدەرەکەی دەرەجەکەت پاشەکەوت دەکرێن و ئامادەن بۆ دابەزاندن</string>
+    <string name="batch_patch_summary_saved_hint">APK-ی چاککراوەکان لە فۆڵدەری دەرئەنجامەکەت پاشەکەوت دەکرێن و ئامادەن بۆ دابەزاندن</string>
     <string name="batch_patch_action_start">دەستپێکردنی کۆمەڵە (%1$d)</string>
     <string name="batch_patch_action_add_apks">زیادکردنی APK-کان</string>
     <string name="batch_patch_action_done">تەواو بوو</string>
@@ -544,13 +596,13 @@
     <string name="batch_patch_detail_no_selection">هیچ پاتچێک بۆ ئەم ئەپە هەڵبژێردراون.</string>
     <string name="batch_patch_detail_failed_patch">شکستی خوارد لە پاتچی: %1$s</string>
     <string name="batch_patch_dialog_stop_title">وەستانی پاتچکردنی کۆمەڵەیی؟</string>
-    <string name="batch_patch_dialog_stop_message">ئەپڵیکەیشنی ئێستا پاتچی دەکرێت 취ەڵ دەکرێت و ئەپڵیکەیشنەکانی تری کە لە ڕیزدایە فەرامۆش دەکرێن. ئەو ئەپڵیکەیشنانەی پاتچییان کراوە دەمێننەوە</string>
+    <string name="batch_patch_dialog_stop_message">ئەپڵیکەیشنی ئێستا پاتچی دەکرێت هەڵدەوەشێنرێتەوە و ئەپڵیکەیشنەکانی تری کە لە ڕیزدایە فەرامۆش دەکرێن. ئەو ئەپڵیکەیشنانەی پاتچییان کراوە دەمێننەوە</string>
     <string name="batch_patch_dialog_stop_confirm">ڕاگرتنی کۆمەڵە پاتچەکان</string>
     <string name="batch_patch_dialog_leave_title">ڕیزبەندی کۆمەڵە پاتچەکان بۆ دواتر بهێڵیتەوە؟</string>
-    <string name="batch_patch_dialog_leave_message">دەتوانیت ئەم ڕیزبەندییە بهێڵیتەوە بۆ ئەوەی ئەپڵیکەیشنی زیاتر زیاد بکەیت و دواتر دەستپێی بکەیتەوە، یان ئێستا پاساویکە</string>
+    <string name="batch_patch_dialog_leave_message">دەتوانیت ئەم ڕیزبەندییە بهێڵیتەوە بۆ ئەوەی ئەپڵیکەیشنی زیاتر زیاد بکەیت و دواتر دەستپێی بکەیتەوە، یان ئێستا پاکی بکەیتەوە</string>
     <string name="batch_patch_dialog_leave_keep">هێڵانەوەی ڕیزبەندی</string>
-    <string name="batch_patch_dialog_leave_clear">پاساویکردنی ڕیزبەندی</string>
-    <string name="batch_patch_dialog_clear_title">پاساویکردنی ڕیزبەندی کۆمەڵە پاتچەکان؟</string>
+    <string name="batch_patch_dialog_leave_clear">پاککردنەوەی ڕیزبەندی</string>
+    <string name="batch_patch_dialog_clear_title">پاککردنەوەی ڕیزبەندی کۆمەڵەیی؟</string>
     <string name="batch_patch_dialog_clear_message">هەموو ئەپڵیکەیشنەکان لە ڕیزبەندی کۆمەڵە پاتچەکانی ئێستاوە لابدەین؟</string>
     <string name="batch_patch_dialog_source_title">سەرچاوەی پاتچ هەڵبژێرە · %1$s</string>
     <string name="batch_patch_drop_hint">APK-ەکان لێرە دابنێ بۆ زیادکردن بە ڕیزبەندی کۆمەڵاوە</string>
@@ -660,8 +712,38 @@
     <string name="source_sheet_remove_pattern_description">شێوازەکە لابرە</string>
     <string name="sources_management_signing_key_changed_hint">کلیلی واژۆکردن گۆڕاوە. کلیک بکە بۆ پێداچوونەوەی</string>
     <string name="sources_page_summary">%1$d لە %2$d چالاکە، %3$d پاتچی لەسەر %4$d ئەپ</string>
-    <string name="sources_page_priority_hint">سەرچاوەکان ڕابکێشە بۆ دیاریکردنی پێشینە. ژمارە بچووکترەکان پێشینەیان دەبێت کاتێک دوو سەرچاوە هەمان پاتشیان تێدایە</string>
+    <string name="sources_page_priority_hint">سەرچاوەکان ڕابکێشە بۆ دیاریکردنی پێشینە. ژمارە بچووکترەکان پێشینەیان دەبێت کاتێک دوو سەرچاوە هەمان پاتچیان تێدایە</string>
     <string name="sources_page_reloading">دووبارە بارکردنی سەرچاوەکان...</string>
+    <string name="sources_page_reorder_disabled_hint">بگوڕێ بۆ ڕیزبەندی دەستی و فلتەرەکان پاک بکەرەوە بۆ ئەوەی سەرچاوەکان بە ڕاکێشان بخەیتە ڕیزبەندی ئەولەویەت</string>
+    <string name="sources_sort_manual">بەدەستی</string>
+    <string name="sources_sort_enabled_first">سەرەتا چالاککراوەکان</string>
+    <string name="sources_sort_last_updated">دوایین نوێکردنەوە</string>
+    <string name="sources_sort_name_asc">ناو (A بۆ Z)</string>
+    <string name="sources_sort_name_desc">ناو (Z بۆ A)</string>
+    <string name="sources_filter_all">هەمووی</string>
+    <string name="sources_filter_enabled">چالاککراو</string>
+    <string name="sources_filter_disabled">ناچالاک</string>
+    <string name="sources_filter_needs_attention">پێویستی بە سەرنجە</string>
+    <string name="sources_search_hint">گەڕان بۆ سەرچاوەکان یان ئەپەکان</string>
+    <string name="sources_search_no_matches">هیچ سەرچاوەیەک لەگەڵ "%1$s" ناگونجێت</string>
+    <string name="sources_filter_empty_enabled">هیچ سەرچاوەیەکی چالاک نییە</string>
+    <string name="sources_filter_empty_disabled">هیچ سەرچاوەیەکی ناچالاک نییە</string>
+    <string name="sources_filter_empty_issues">هیچ سەرچاوەیەک پێویستی بە سەرنج نییە</string>
+    <string name="sources_clear_filters">پیشاندانی هەموو سەرچاوەکان</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">هاووردەکردن لەڕێگەی بەڕێوەبەرەوە</string>
+    <string name="sources_import_step_export">لە Morphe Manager، بڕۆ بۆ ڕێکخستنەکان ← پشتکۆپی ← ڕێکخستنەکانی Morphe و کلیک لەسەر هەناردەکردن بکە</string>
+    <string name="sources_import_step_save">بژاردەی سەرچاوەکان هەڵبژێرە و پەڕگەکە پاشکەوت بکە</string>
+    <string name="sources_import_step_choose">پەڕگەکە بگوازە بۆ ئەم کۆمپیوتەرە و لە خوارەوە هەڵیبژێرە</string>
+    <string name="sources_import_local_note">پەڕگە ناوخۆییەکانی .mpp هاووردە ناکرێن. دووبارە لەڕێگەی زیادکردنی سەرچاوەوە زیادیان بکە</string>
+    <string name="sources_import_choose_file">پەڕگە هەڵبژێرە</string>
+    <string name="sources_import_error_invalid">ئەمە پەڕگەی ڕێکخستن نییە کە لە Morphe Manager هەناردە کرابێت</string>
+    <string name="sources_import_error_empty">ئەم پەڕگەیە هیچ سەرچاوەیەک نییە بۆ هاووردەکردن. کاتێک لە بەڕێوەبەرەوە هەناردەی دەکەیت، سەرچاوەکان هەڵبژێرە</string>
+    <string name="sources_import_added_and_skipped">%1$d زیادکرا، %2$d تێپەڕدرا</string>
+    <string name="sources_export">هەناردەکردن بۆ بەڕێوەبەر</string>
+    <string name="sources_export_local_note">فایلە ناوخۆییەکانی .mpp تێدا نین</string>
+    <string name="sources_export_success">سەرچاوەکان هەناردەکران. لە بەڕێوەبەردا، فایڵەکە ئیمپۆرت بکە بە بژاردەی تێکەڵکردن لەگەڵ هەبووەکان</string>
+    <string name="sources_export_failed">نەتوانرا سەرچاوەکان هەناردە بکرێن</string>
     <string name="source_card_version">وەشان</string>
     <string name="source_card_refresh_tooltip">دووبارە پشکنین بکەرەوە</string>
     <string name="source_card_refresh_description">دووبارە پشکنینی %1$s بکەرەوە</string>
@@ -700,6 +782,7 @@
     <string name="source_card_priority">ئەولەویەتی %1$d</string>
     <string name="source_card_enable_description">چالاککردنی %1$s</string>
     <string name="versions_search_hint">گەڕان لە وەشانەکاندا</string>
+    <string name="versions_rail_search_no_matches">هیچ وەشانێک لەگەڵ "%1$s" ناگونجێت</string>
     <string name="versions_in_use">لە بەکارهێناندایە</string>
     <string name="versions_downloaded">دابەزیوە</string>
     <string name="versions_following_stable">شوێنکەوتنی جێگیر</string>
@@ -722,6 +805,7 @@
     <string name="versions_universal_scope">هەر ئەپێک</string>
     <string name="versions_new_app">ئەپی نوێ</string>
     <string name="versions_search_apps_and_patches">گەڕان بۆ ئەپ و پاتچەکان</string>
+    <string name="versions_search_no_matches">هیچ ئەپێک یان پاتچێک لەگەڵ "%1$s" ناگونجێت</string>
     <string name="versions_patch_removed">لابرایە</string>
     <string name="versions_patch_off">بە شێوەیەکی پێشینەکراو کوژاوەتەوە</string>
     <string name="versions_patch_off_tip">بە شێوەیەکی پێشینەکراو ناچالاکە مەگەر بە دەستی چالاک بکرێت</string>
@@ -736,8 +820,8 @@
     <string name="versions_column_released">بڵاوکراوە</string>
     <string name="versions_group_newer">نوێتر</string>
     <string name="versions_group_older">کۆنتر</string>
-    <string name="source_remove_title">%1$s لابدراورێت؟</string>
-    <string name="source_remove_body">پینەکانی ئارستەی ئەمە چیتر بەردەست نابن. دەتوانیت دواتر ئەم سەرچاوەیە جارێکی تر زیاد بکەیت</string>
+    <string name="source_remove_title">%1$s لابدرێت؟</string>
+    <string name="source_remove_body">پاتچەکانی ئەم سەرچاوەیە چیتر بەردەست نابن. دەتوانیت دواتر ئەم سەرچاوەیە جارێکی تر زیاد بکەیت</string>
     <string name="source_prerelease_title">چالاککردنی پاتچەکانی پێش بڵاوکردنەوە؟</string>
     <string name="source_prerelease_body">بڵاوکراوەکانی پێش بڵاوکردنەوە هێشتا لە قۆناغی گەشەپێداندان. ڕەنگە پاتچەکان سەرکەوتوو نەبن یان ئەپڵیکەیشنەکە تێکبدەن، هەروەها تایبەتمەندییەکان دەکرێت بەبێ ئاگادارکردنەوە بگۆڕدرێن</string>
     <string name="source_prerelease_confirm">چالاککردن</string>
@@ -768,7 +852,7 @@
     <string name="patch_source_dialog_via_bare">خاوەن/کۆگا، وەکو GitHub دەخوێندرێت</string>
     <string name="patch_source_dialog_via_dev_branch">لقى گەشەپێدان، لە Pre-release دەست پێ دەکات</string>
     <string name="patch_source_dialog_via_main_branch">بڕشە سەرەکی، لە Stable دەستپێدەکات</string>
-    <string name="patch_source_dialog_via_release">لینکی بڵاوکراوەی %1$s، هەموو ڕیپۆزیتۆرییەکە زیاد دەکات و دوایین بڵاوکراوەی 그것 دەکەوێت</string>
+    <string name="patch_source_dialog_via_release">لینکی بڵاوکراوەی %1$s، هەموو ڕیپۆزیتۆرییەکە زیاد دەکات و دوایین بڵاوکراوەکەی دەکەوێت</string>
     <string name="patch_source_dialog_via_dev_bundle">فایلی Bundle لە dev، لە Pre-release دەستپێدەکات</string>
     <string name="patch_source_dialog_via_main_bundle">فایلی Bundle لە main</string>
     <string name="patch_source_dialog_via_other_bundle">فایلی Bundle لە %1$s، هەمیشە ئەم بڕشەیە بار دەکات</string>
@@ -781,9 +865,9 @@
     <string name="patch_source_dialog_prerelease_warning">بونیادنانی Pre-release ڕەنگە ناجێگیر بن یان پرۆسەی پاتشینگ تێک بدەن</string>
     <string name="patch_source_dialog_no_mpp">هیچ .mpp نەدۆزرایەوە</string>
     <string name="patch_source_dialog_no_releases">تا ئێستا هیچ بڵاوکراوەیەک نییە</string>
-    <string name="patch_source_dialog_unreachable">نەتوانرا دەستگەیشترێ</string>
+    <string name="patch_source_dialog_unreachable">نەتوانرا پەیوەندی پێوە بکرێت</string>
     <string name="patch_source_dialog_ghost_hint">لینکێک دابنێ یان فایلێکی .mpp بخە</string>
-    <string name="patch_source_dialog_already_added">ئەگەر لە سەرچاوەکانتدا هەبێت</string>
+    <string name="patch_source_dialog_already_added">لە سەرچاوەکانتدا هەیە</string>
     <string name="patch_source_dialog_position_of">#%1$d لە %2$d</string>
     <string name="patch_source_dialog_duplicate_body">هەمان کۆگای ئەم سەرچاوەیە، بۆیە زیادکردنی دووبارە هیچ کاریگەرییەک نییە</string>
     <string name="patch_source_dialog_duplicate_channel">هەمان کۆگا، ئێستا لەسەر %1$sـە. دەتوانیت لە جیاتی ئەوە چانەڵی بگۆڕیت</string>
@@ -816,7 +900,7 @@
     <string name="error_dialog_disk_full">بۆشایی دیسک بەس نییە. تکایە هەندێک بۆشایی چاک بکە و دووبارە هەوڵ بدەرەوە</string>
     <string name="error_dialog_exit_code">پرۆسەی پاتچکردن تووشی هەڵەیەک بوو. بۆ وردەکارییەکان سەیری لۆگۆکان بکە</string>
     <!-- Banners -->
-    <string name="offline_banner_text">ئۆفلاینە، بەکارهێنانی پاتچەکانی کەش</string>
+    <string name="offline_banner_text">ئۆفلاینە، بەکارهێنانی پاتچەکانی کاش</string>
     <string name="update_banner_available">نوێکردنەوە بەردەستە · v%1$s</string>
     <string name="update_banner_from_version_crosses">لە v%1$s · dev → stable</string>
     <string name="update_banner_from_version">لە v%1$s</string>
@@ -830,7 +914,7 @@
     <string name="update_banner_ready_patching_subtitle">پێش دووبارە دەستپێکردنەوە، پرۆسەی چاکسازی تەواو بکە</string>
     <string name="update_banner_applying">دامەزراندنی نوێکردنەوەکە · v%1$s</string>
     <string name="update_banner_applying_subtitle">دووبارە دەستپێکردنەوەی Morphe Desktop…</string>
-    <string name="update_banner_failed">نوێکردنەوە شکستس هێنا</string>
+    <string name="update_banner_failed">نوێکردنەوە شکستی هێنا</string>
     <string name="update_banner_restart_button">ئێستا دووبارە دەستپێبکەرەوە</string>
     <string name="update_banner_open_releases">کردنەوەی بڵاوکراوەکان</string>
     <string name="update_banner_homebrew_hint">بەڕێوەبردن لەلایەن Homebrew · brew upgrade morphe بنوسە</string>
@@ -843,8 +927,8 @@
     <string name="home_multi_source_hint_title">چەندین سەرچاوەی پاتچی چالاک کراوە</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">مۆڵەتنامەکانی سەرچاوەی کراوە</string>
-    <string name="licenses_dialog_empty_failed">// شکست هێنا لە بارکردنی مۆڵەتەکان</string>
-    <string name="licenses_dialog_empty_no_matches">// هیچ گەڕانێک نەدۆزرایەوە</string>
+    <string name="licenses_dialog_empty_failed">بارکردنی مۆڵەتنامەکان سەرکەوتوو نەبوو</string>
+    <string name="licenses_search_no_matches">هیچ کتێبخانەیەک لەگەڵ "%1$s" ناگونجێت</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d گونجاوە</string>
     <string name="licenses_search_placeholder">گەڕان لە کتێبخانەکان، ناسنامەی SPDX، ناسنامەی تاکەکەسی...</string>
     <string name="licenses_row_authors_label">نووسەران</string>
@@ -853,7 +937,7 @@
     <string name="licenses_notice_button">ئاگاداری</string>
     <string name="licenses_notice_title">ئاگاداری Morphe</string>
     <string name="licenses_notice_subtitle">بەیانی پێویستی ئاماژەکردن و گەرانتی (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// دەقی تەواوی مۆڵەتەکە لەگەڵدا نییە</string>
+    <string name="licenses_text_not_bundled">دەقی تەواوی مۆڵەتنامەکە لەگەڵدا نییە</string>
     <string name="licenses_text_open_canonical">دەقی ڕەسەنی مۆڵەتەکە بکەرەوە:</string>
     <string name="licenses_text_open_license_button">کردنەوەی مۆڵەت</string>
     <!-- Settings -->
@@ -881,7 +965,7 @@
     <string name="settings_theme_subtitle">بە خێرایی جێبەجێ دەبێت</string>
     <string name="settings_accent_subtitle_default">%1$s · پێشنیاری</string>
     <string name="settings_accent_subtitle_custom">%1$s · تایبەت</string>
-    <string name="settings_effects_subtitle">ئەمەکان لە ئامێرە خاوەکانیتردا بگەرێ</string>
+    <string name="settings_effects_subtitle">ئەمانە لە ئامێرە خاوەکاندا بکوژێنەوە</string>
     <string name="settings_motion_subtitle">کۆنتڕۆڵی ئەنیمەیشنەکان دەکات لە شاشەی ئەنجامەکاندا</string>
     <string name="settings_motion_title">ئەنیمەیشنەکان</string>
     <string name="settings_motion_follow_system">پەیڕەوی سیستەم</string>
@@ -894,7 +978,7 @@
     <string name="settings_language_display_title">زمانی پیشاندان</string>
     <string name="settings_language_display_desc">لەلایەن کۆمەڵگەوە لە Crowdin وەرگێڕدراوە</string>
     <string name="settings_reset_appearance">سەرەتای شێوەکە بگەڕێنەرەوە</string>
-    <string name="settings_search_no_results_for">هیچ شتێک لەگەڵ "%1$s" ناگونجێت</string>
+    <string name="settings_search_no_results_for">هیچ ڕێکخستنێک لەگەڵ "%1$s" ناگونجێت</string>
     <string name="settings_lock_title">پاتچکردنی %1$s</string>
     <string name="settings_lock_title_unknown">پاتچکردن</string>
     <string name="settings_lock_description">ئەو ڕێکخستنانەی کاریگەرییان لەسەر دەرئەنجامی پاتچکردن هەیە، لە کاتی بەردەوامی پاتچکردندا قفڵ دەکرێن. ڕێکخستنانەکانی شێوەبەردارێتی بەردەست دەمێنن</string>
@@ -934,7 +1018,7 @@
     <string name="settings_after_install_subtitle">پێویستی بە ئامێرێکی بەستراوە هەیە</string>
     <string name="settings_signing_subtitle">Keystore کە بۆ واژۆکردنی APK-کانی دەستکاریکراو بەکاردێت</string>
     <string name="settings_signing_keystore_title">کیس تۆری (Keystore)</string>
-    <string name="settings_signing_same_key_note">Android تەنها ئەپێک نوێ دەکاتەوە کە بە هەمان کلیل واژۆ کرابێت. ئەگەر ئەپی دامەزراو کلیلێکی جیاواز بەکاردێنێت، لێرەوە ئەو keystore-ە هەڵبژێرە</string>
+    <string name="settings_signing_same_key_note">Android تەنها ئەپڵیکەیشنێک نوێ دەکاتەوە کە بە هەمان کلیل واژۆ کرابێت. ئەگەر ئەپڵیکەیشنی دامەزراو کلیلێکی جیاواز بەکاربهێنێت، لێرەدا ئەو keystore-ە هەڵبژێرە. Morphe Manager کلیلی خۆی لە Settings → Backup → Signing key دەر دەکات</string>
     <string name="settings_strip_libs_subtitle">تەنها ئەو تەلارساتانەی هەڵبژێردراون لە APK-ی دەستکاریکراوەکەدا دەمێننەوە</string>
     <string name="settings_developer_subtitle">بۆ گەشەپێدەرانی پاتچ</string>
     <string name="settings_about_up_to_date">نوێترین وەشانە</string>
@@ -963,7 +1047,7 @@
     <string name="settings_notifications_desc">ئاگادارکردنەوەیەک نیشان بدە کاتێک پاتچکردن یان دامەزراندن لە پاشبنەمادا تەواو دەبێت</string>
     <string name="settings_notifications_test">ناردنی تاقیکردنەوە</string>
     <string name="settings_notifications_patching_title">پاتچکردن تەواو بوو</string>
-    <string name="settings_notifications_patching_desc">ئاگادارکەرەوە کاتێک پاتچکردن سەرکەوتوو دەبێت یان شکست دەهێنێت</string>
+    <string name="settings_notifications_patching_desc">ئاگادارکەرەوە کاتێک پاتچکردنی تاک یان کۆمەڵەیی سەرکەوتوو بێت یان شکستی ئاراستە بکات</string>
     <string name="settings_notifications_install_title">دامەزراندن تەواو بوو یان شکست هێنا</string>
     <string name="settings_notifications_install_desc">ئاگادارکەرەوە کاتێک دامەزاندن لەسەر ئامێرێک تەواو دەبێت یان شکست دەهێنێت</string>
     <string name="settings_notifications_sound_title">لێدانی دەنگێک</string>
@@ -983,6 +1067,7 @@
     <string name="settings_cache_desc_logs">فایلەکانی لۆگی ئەپ و دۆمپەکانی logcatی ئامێر</string>
     <string name="settings_cache_desc_app_icons">ئایکۆنەکانی APK، ئامێرەکان و Play Store</string>
     <string name="settings_cache_desc_avatars">ئەڤاتارەکانی کاشکراوی بەشدارکەران و پشتگیران</string>
+    <string name="settings_cache_desc_translations">وەرگێڕانەکانی پاشکەوتکراوی گۆڕانکارییەکان و وەسفی پاتچەکان</string>
     <string name="settings_cache_desc_downloaded_apks">APKیە ڕەسەنەکانی داگرتراو لەلایەن ئەپەکانی یارمەتیدەرەوە</string>
     <string name="settings_preview_title">پێشبینی ڕاستەوخۆ</string>
     <string name="settings_preview_subtitle">گۆڕانکارییەکان دەستبەجێ جێبەجێ دەبن</string>
@@ -992,7 +1077,7 @@
     <string name="settings_next_patch_step_decode">دیکۆد</string>
     <string name="settings_next_patch_step_apply">جێبەجێکردنی پاتچەکان</string>
     <string name="settings_next_patch_step_validate">سەلماندنی پەنجەمۆرەکان</string>
-    <string name="settings_next_patch_step_strip">لابردنی ليبسەکان</string>
+    <string name="settings_next_patch_step_strip">لابردنی لیبسەکان</string>
     <string name="settings_next_patch_step_sign">واژۆ</string>
     <string name="settings_next_patch_step_verify">پشکنینی SDK</string>
     <string name="settings_next_patch_step_install">دامەزراندن لەسەر ئامێر</string>
@@ -1009,8 +1094,8 @@
     <string name="settings_storage_preview_manage">بەڕێوەبردنی کاشەکان</string>
     <string name="settings_storage_preview_healthy">هیچ کێشەیەک نەدۆزرایەوە</string>
     <string name="settings_storage_preview_footnote">پشکنین و پاککردنەوەی کاشەکان بەبێ کاریگەری سەر APK پاتچکراوەکان</string>
-    <string name="settings_problem_output_folder">فۆڵدەرى دەرئەنجام نەدۆزرایەوە یان درایڤەکە بڕاوەتەوە. پاتچکردنەکە دësەبێت کاتی پاشکەوتکردنی APK</string>
-    <string name="settings_problem_keystore">نەتوانرا قفلی keystore بکرێتەوە بەو وشەی نهێنییەی پاشکەوتکراوە. پاتچکردنەکە لە هەنگاوی واژۆکردندا دësەبێت</string>
+    <string name="settings_problem_output_folder">فۆڵدەری دەرئەنجام نەدۆزرایەوە یان درایڤەکە بڕاوەتەوە. پاتچکردنەکە کاتی پاشەکەوتکردنی APK شکست دەهێنێت</string>
+    <string name="settings_problem_keystore">نەتوانرا قفلی keystore بکرێتەوە بەو وشەی نهێنییەی پاشەکەوتکراوە. پاتچکردنەکە لە هەنگاوی واژۆکردندا شکست دەهێنێت</string>
     <string name="settings_problem_github_token">GitHub ئەم تۆکنەی ڕەتکردەوە. سەرچاوەکانی Pull request ناتوانرێت دابزێردرێن تاوەکو نوێ بکرێنەوە</string>
     <string name="settings_problem_adb">ADB نەدۆزرایەوە. دابەزاندن بۆ ئامێرێک بەردەست نییە</string>
     <string name="notification_patched_title">%1$s پاتچ کرا</string>
@@ -1020,13 +1105,21 @@
     <string name="notification_installed_title">%1$s دابەزێنراوه‌</string>
     <string name="notification_installed_body">لە %1$s دابەزێنراوه‌</string>
     <string name="notification_install_failed_title">دامەزراندنی %1$s سەرکەوتوو نەبوو</string>
+    <string name="notification_batch_patch_partial_title">پاتچکردنی کۆمەڵەیی کۆتایی هات</string>
+    <string name="notification_batch_patch_partial_body">%1$d پاتچکرا، %2$d شکستی هێنا</string>
+    <string name="notification_batch_install_partial_body">%1$d شکستی هێنا لە %2$s</string>
+    <string name="notification_mounted_title">%1$s جێگیرکراوە</string>
+    <string name="notification_mounted_body">جێگیرکراوە لە %1$s</string>
+    <string name="notification_mount_failed_title">سەرکەوتوو نەبوو لە جێگیرکردنی %1$s</string>
     <string name="notification_test_title">ئاگادارکردنەوەی تاقیکردنەوە</string>
     <string name="notification_test_body">ئاگادارکردنەوەکان لێرە دەردەکەون کاتێک چاککردن یان دامەزراندن لە پاشبنەما و تەواو دەبێت</string>
     <!-- Settings - Appearance -->
     <string name="settings_section_language">زمان</string>
     <string name="settings_language_dialog_title">زمانی ئەپ</string>
     <string name="settings_language_translate_title">یارمەتی وەرگێڕانی Morphe بدە</string>
-    <string name="settings_language_search_no_results">هیچ ئەنجامێک نەدۆزرایەوە</string>
+    <string name="settings_language_search_no_matches">هیچ زمانێک لەگەڵ "%1$s" ناگونجێت</string>
+    <string name="settings_appearance_translation_language">وەرگێڕانی ناوەڕۆک بۆ</string>
+    <string name="settings_appearance_translation_language_automatic_description">زمانی ئەپەکە، یان زمانی سیستمەکە کاتێک ئەپەکە بە زمانی ئینگلیزییە</string>
     <string name="settings_section_theme">تێما</string>
     <string name="settings_appearance_theme_mode">شێوازی تێما</string>
     <string name="settings_theme_light">ڕووناک</string>
@@ -1046,7 +1139,7 @@
     <string name="settings_accent_remove_color_description">ڕەنگی پاشەکەوتکراو لابدە</string>
     <string name="settings_section_app_cards">کارتەکانی ئەپ</string>
     <string name="settings_app_cards_color_all">ڕەنگ بۆ هەموو کارتەکان</string>
-    <string name="settings_app_cards_color_all_desc">ئەو کارتانەی کە بە شێوەیەکی تاکەکەس گۆڕیانت تێدا کردووە ڕەنگی خۆیان دەپارێزن</string>
+    <string name="settings_app_cards_reset_overrides">سەرەتای گۆڕانکارییەکان بگەڕێنەرەوە</string>
     <string name="settings_toggle_app_icons_label">داگرتنی ئایکۆنە نەمانەوەکانی ئەپەکان</string>
     <string name="settings_toggle_app_icons_desc">ئایکۆنەکانی Play Store لە publicmetadata.co.uk وەردەگرێت بۆ ئەو ئەپانەی کە لە ناو کۆمپیوتەرەکە یان ئامێرێکی بەستراوەدا نەدۆزرێنەوە، بۆ ماوەی ٣٠ ڕۆژ پاشەکەوت دەکرێن. ناوی پاکێجی ئەپەکە دەنێرێت. کاتێک کوژاوەیە، ئەپەکان شێوە سەرەتایییەکانیان نیشان دەدەن</string>
     <string name="settings_appearance_more_apps_card">کارتی بەرنامەی زیاتر</string>
@@ -1066,6 +1159,8 @@
     <string name="settings_background_particles">تەنۆلکەکان</string>
     <string name="settings_background_lava">لامپای لاڤا</string>
     <string name="settings_background_matrix">ماتریکس</string>
+    <string name="settings_background_halloween">هالووین</string>
+    <string name="settings_background_fireworks">ئاگربازی</string>
     <string name="settings_background_random">هەڕەمەکی</string>
     <string name="settings_background_random_active">ئێستا %1$s لێدەدرێت</string>
     <string name="settings_background_random_interval_title">گۆڕینی پاشخان</string>
@@ -1077,6 +1172,9 @@
     <string name="settings_background_random_interval_desc_3days">هەموو سێ ڕۆژ جارێک بەپێی ڕۆژنامەی ناوخۆیی دەگۆڕێت</string>
     <string name="settings_toggle_parallax_label">کاریگەری لاڕێ</string>
     <string name="settings_toggle_parallax_desc">پاشبنەماکە لەگەڵ جوڵەی ماوسەکە دەجوڵێت</string>
+    <string name="settings_appearance_seasonal_themes">تیمەکانی وەرزەکان</string>
+    <string name="settings_appearance_seasonal_themes_description">پاشبنەما و سڵاوکارییەکانی بۆنەکان لە کاتی پشووەکاندا</string>
+    <string name="settings_appearance_seasonal_background_notice">پاشبنەمای %1$s تاوەکو %2$s دەمێنێتەوە کاتێک تیمەکانی وەرزەکان چالاکن</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">مۆدی شارەزا</string>
     <string name="settings_toggle_expert_mode_desc">کۆنترۆڵی تەواو بەسەر هەڵبژاردن و ڕێکخستنی پاتچەکاندا</string>
@@ -1117,9 +1215,9 @@
     <string name="settings_original_apks_confirm_message">ئەمە هەموو APK-کانی ڕەسەن کە Morphe پارێزیویەتی دەسڕێتەوە. بۆ دووبارەکردنەوەی پاتچی ئەپێک، دووبارە پێویستی بە APK-ی دەبێت</string>
     <string name="settings_section_adb_install">ADB &amp; دامەزراندن</string>
     <string name="settings_toggle_auto_start_adb_label">دەستپێکردنی خۆکار ADB</string>
-    <string name="settings_toggle_auto_start_adb_desc">سێرڤەری ADB لە کاتی دەستپێکردندا چالاک بکە بۆ ئەوەی ئامێرە بەستراوەکان دەستنیشان بکرێن. کاتێکNúکۆت دەبێت، Morphe هەرگیز نایەیکات و دابەزاندن بەردەست نابێت</string>
+    <string name="settings_toggle_auto_start_adb_desc">سێرڤەری ADB لە کاتی دەستپێکردندا چالاک بکە بۆ ئەوەی ئامێرە بەستراوەکان دەستنیشان بکرێن. کاتێک کوژاوە دەبێت، Morphe هەرگیز دەستی پێناکات و دابەزاندن بەردەست نابێت</string>
     <string name="settings_toggle_auto_install_label">دامەزراندنی خۆکار دوای پاتچکردن</string>
-    <string name="settings_toggle_auto_install_desc">هەر ئەپڵیکەیشنێکی چاککراو دەستبەجێ لەسەر ئامێری هەڵبژێردراو دابەزێنە یان لایبەرە هەر کە تەواو بوو</string>
+    <string name="settings_toggle_auto_install_desc">هەر ئەپڵیکەیشنێکی چاککراو دەستبەجێ لەسەر ئامێری هەڵبژێردراو دابەزێنە یان بیبەستە هەر کە تەواو بوو</string>
     <string name="settings_section_storage">کۆگا و کاش</string>
     <string name="settings_cache_clear_all_title">سڕینەوەی هەموو کەشییەکان</string>
     <string name="settings_cache_category_patches">پینەکان</string>
@@ -1138,12 +1236,15 @@
     <string name="settings_cache_confirm_app_icons_title">کەشەی وێنۆچکەکانی ئەپ پاک بکرێتەوە؟</string>
     <string name="settings_cache_confirm_app_icons_message">ئەمە هەموو ئایکۆنەکانی ئەپڵیکەیشنەکان دەسڕێتەوە، لەوانە ئەوانەی لە Play Store دابەزێنراون. دووبارە دەگەڕێنەوە کاتێک ئەپەکان دووبارە پیشان دەدرێن</string>
     <string name="settings_cache_category_downloaded_apks">APKی دابەزێندراوەکان</string>
+    <string name="settings_cache_category_translations">وەرگێڕانەکان</string>
     <string name="settings_cache_confirm_downloaded_apks_title">APKی دابەزێندراوەکان بسڕیتەوە?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">ئەمە APKیە ڕەسەنەکانی داگرتراو لەلایەن ئەپەکانی یارمەتیدەرەوە دەسڕێتەوە. ڕەسەنەکانی مانەوە و ئەپە چاککراوەکان کاریگەرییان لێ نایەت</string>
+    <string name="settings_cache_confirm_translations_title">وەرگێڕانەکان بسڕینەوە?</string>
+    <string name="settings_cache_confirm_translations_message">ئەمە وەرگێڕانەکانی کاشی گۆڕانکارییەکان و وەسفی پاتچەکان دەسڕێتەوە. دووبارە وەردەگیرێنەوە کاتێک پێویست بن</string>
     <string name="settings_cache_category_cleared">%1$s پاککرا وه‌</string>
     <string name="settings_cache_category_clear_failed">شکستی هێنا لە پاککردنەوەی %1$s</string>
     <string name="settings_cache_confirm_title">کاش پاکبکرێتەوە؟</string>
-    <string name="settings_cache_confirm_message">ئەمە پاتچەکانی داگرتراو، APKی داگرتراو، تۆمارەکان، فایلە کاتییەکان، ئایکۆنی ئەپ و ئەڤاتارەکان دەسڕێتەوە. پاتچ و ئایکۆن و ئەڤاتارەکان دووبارە دەداگریێنەوە کاتێک پێویست بن</string>
+    <string name="settings_cache_confirm_message">ئەمە پاتچەکانی داگرتراو، APK-ی داگرتراو، تۆمارەکان، فایلە کاتییەکان، ئایکۆنەکانی ئەپ، ئەڤاتارەکان و وەرگێڕانەکان دەسڕێتەوە. پاتچەکان، ئایکۆنەکان، ئەڤاتارەکان و وەرگێڕانەکان دووبارە دادەگرێن کاتێک پێویست بن</string>
     <string name="settings_storage_open_app_data_button">کردنەوەی داتای ئەپ</string>
     <string name="settings_storage_open_logs_button">کردنەوەی تۆمارەکان</string>
     <string name="settings_section_about">دەربارە</string>
@@ -1183,8 +1284,8 @@
     <string name="settings_signing_generate_dialog_message">ئەم زانیارییانەی دەستڕەسی پاشکەوت بکە. نوێکردنەوەی ئەپێک کە بەم کێستۆرییە واژۆ کراوە، پێویستی بە هەمان کێستۆر و زانیاریی دەستڕەسی هەیە</string>
     <string name="settings_signing_generate_dialog_optional">ئارەزوومەندانە</string>
     <string name="settings_signing_generate_dialog_choose">شوێنی پاشکەوتکردن هەڵبژێرە…</string>
-    <string name="settings_signing_generate_dialog_required">ناوی بەدل و وشەی نهێنیی کلیل نەکراوەت بە بەتاڵ</string>
-    <string name="settings_signing_generate_new_hint">وشەی نهێنی و ناوێکی بەدل دابنێ بۆ دروستکردنی کێستۆرێکی نوێ و واژۆکردنی APK-کانی دەستکاری کراو بە ڕێگەی</string>
+    <string name="settings_signing_generate_dialog_required">ناوی بەدل و وشەی نهێنیی کلیل نابێت بەتاڵ بن</string>
+    <string name="settings_signing_generate_new_hint">وشەی نهێنی و ناوێکی بەدل دابنێ بۆ دروستکردنی کێستۆرێکی نوێ و واژۆکردنی APK-کانی دەستکاری کراو پێی</string>
     <string name="settings_signing_certificate_button">بڕوانامە</string>
     <string name="settings_signing_export_button">هەناردان</string>
     <string name="settings_signing_picker_export_title">هەناردانی کۆگای کلیلەکان</string>
@@ -1231,7 +1332,7 @@
     <string name="settings_download_helpers_add">زیادکردنی یارمەتیدەر…</string>
     <string name="settings_download_helpers_add_title">ئەپی یاریدەدەر هەڵبژێرە</string>
     <string name="settings_download_helpers_add_no_answer">فایلی هەڵبژێردراو وەک یاریدەدەرێکی داگرتن وەڵامی نەدا</string>
-    <string name="settings_download_helpers_add_invalid">فایلی هەڵبژێردراو داتای یاریدەدەرێکی شڵژای گەڕاندەوە</string>
+    <string name="settings_download_helpers_add_invalid">فایلی هەڵبژێردراو داتای یاریدەدەرێکی نادروست گەڕاندەوە</string>
     <string name="settings_download_helpers_add_not_saved">نەتوانرا یاریدەدەرەکە لە فۆڵدەری یاریدەدەرەکان پاشکەوت بکرێت</string>
     <string name="settings_download_helpers_empty_title">هێشتا هیچ ئەپێکی یاریدەر نییە</string>
     <string name="settings_download_helpers_empty_desc">یەکجار ئەپی یاریدەدەرێک ڕابکە بۆ ئەوەی لێرە تۆمار بکرێت، یان بە دەستی زیاد و بکە. Morphe پێش بەکارهێنانی لێت دەپرسێت ئایا متمانەت پێی هەیە</string>
@@ -1250,7 +1351,7 @@
     <string name="settings_download_helpers_docs_desc">دۆکیومێنتەیشن بۆ دروستکردنی JAR یان یاریدەدەرێکی جێبەجێکەر کە لەگەڵ Morphe گونجاو بێت</string>
     <!-- App Info Dialog -->
     <string name="about_component">دێسکتۆپ</string>
-    <string name="about_version_patcher">پاچی وێرژن %1$s</string>
+    <string name="about_version_patcher">پاتچەری وەشانی %1$s</string>
     <string name="about_update_available">نوێکردنەوەی بەردەستە: %1$s</string>
     <string name="about_up_to_date">نوێکراوە</string>
     <string name="about_links">لینکە فەرمییەکان</string>
@@ -1319,7 +1420,7 @@
     <string name="handoff_headline_installing">%1$s **خەریکی دابەزاندنە.**</string>
     <string name="handoff_headline_installed">%1$s **دابەزێنرا.**</string>
     <string name="handoff_headline_mounted">%1$s **ماونت کرا.**</string>
-    <string name="handoff_headline_not_installed">%1$s **پاتچ کرا، بەڵام دابەزێنرا.**</string>
+    <string name="handoff_headline_not_installed">%1$s **پاتچ کرا، بەڵام دانەمەزرا.**</string>
     <string name="handoff_headline_not_mounted">%1$s **پاتچ کرا، بەڵام ماونت نەکرا.**</string>
     <string name="handoff_headline_failed">%1$s **شکستی هێنا.**</string>
     <string name="handoff_headline_cancelled">%1$s **هەڵوەشێنرا.**</string>
@@ -1349,7 +1450,7 @@
     <string name="handoff_copy_path">کۆپیکردنی ڕێگەی فایل</string>
     <string name="handoff_deleted_after_install">دوای دامەزراندن لەم کۆمپیوتەرەدا سڕاوەتەوە</string>
     <string name="handoff_deleted_after_failure">دوای شکست لە دامەزراندن لەم کۆمپیوتەرەدا سڕاوەتەوە</string>
-    <string name="handoff_deleted_by_you">لەەم کۆمپیوتەرەدا سڕاوەتەوە</string>
+    <string name="handoff_deleted_by_you">لەم کۆمپیوتەرەدا سڕاوەتەوە</string>
     <string name="handoff_on_phone">لەسەر %1$s</string>
     <string name="handoff_on_phone_root">لەسەر %1$s · root</string>
     <string name="handoff_no_phone">هیچ ئامێرێک نییە</string>
@@ -1398,13 +1499,13 @@
     <string name="handoff_mounted_on">بەستراوە لەسەر %1$s</string>
     <string name="handoff_installed_caption_links">لینکەکانی وێبی پشتگیریکراوی %1$s ئێستا لە بەرنامەی چاککراوەکەدا دەکرێنەوە</string>
     <string name="handoff_installed_caption">ئامادەیە بۆ کردنەوە لەسەر ئامێرەکەت</string>
-    <string name="handoff_mounted_caption">لە هەر کاتێک بێت بڕوانەوە بۆ گەڕاندنەوەی بەرنامەی ئەسڵییەکە</string>
+    <string name="handoff_mounted_caption">لە هەر کاتێکدا بەستنەکە لابەرە بۆ گەڕاندنەوەی ئەپە ئەسڵییەکە</string>
     <string name="handoff_open_on_phone">کردنەوە لەسەر ئامێر</string>
     <string name="handoff_open_on_all">لە هەموویاندا بکەرەوە</string>
-    <string name="handoff_unmount">سڕانەوە</string>
+    <string name="handoff_unmount">لابردنی بەستن</string>
     <string name="handoff_another_phone">ئامێرێکی تر</string>
     <string name="handoff_fail_other_key_title">%1$s لەسەر %2$s کلیلێکی جیاواز بەکاردەهێنێت</string>
-    <string name="handoff_fail_other_key_desc">ئەپڵیکەیشنی دامەزراوەکە بە کلیلێکی جیاواز واژۆ کراوە. گۆڕینی بکە، یان بە هەمان keystore واژۆی بکە</string>
+    <string name="handoff_fail_other_key_desc">ئەپڵیکەیشنی دامەزراو بە کلیلێکی جیاواز واژۆ کراوە. جێگەی بگۆڕە، یان بە هەمان keystore واژۆی بکە. ئەگەر Morphe Manager پاتچی کردبێت، کلیلەکە لەوێ لە Settings → Backup → Signing key دەر بکە، لێرەدا لە ڕێکخستنەکانی واژۆکردندا هەڵیبژێرە و دووبارە پاتچی بکەرەوە</string>
     <string name="handoff_fail_version_title">ناگونجانی وەشانى Stock %1$s</string>
     <string name="handoff_fail_version_desc">Root mount پێویستی بە هەمان وەشانی ئەم APK هەیە. سەرەتا ئەپی stock لە Google Play نوێ بکەرەوە</string>
     <string name="handoff_fail_no_stock_title">Stock %1$s دامەزراونە</string>
@@ -1418,7 +1519,7 @@
     <string name="handoff_copy_error">هەڵەی کۆپیکردن</string>
     <string name="handoff_signing_settings">ڕێکخستنەکانی واژۆکردن</string>
     <string name="handoff_other_key_title">%2$s لەسەر %1$s کلیلێکی جیاواز بەکاردەهێنێت</string>
-    <string name="handoff_other_key_desc">ئاندڕۆید ناتوانێت ئەپڵیکەیشنێک نوێ بکاتەوە کە بە کلیلێکی جیاواز واژۆ کرابێت. ئەپڵیکەیشنی ئێستاکە بگۆڕە، یان بە هەمان کیستۆر واژۆی بکە</string>
+    <string name="handoff_other_key_desc">Android ناتوانێت ئەپڵیکەیشنێک نوێ بکاتەوە کە بە کلیلێکی جیاواز واژۆ کرابێت. ئەپڵیکەیشنی ئێستاکە جێگەی بگۆڕە، یان بە هەمان keystore واژۆی بکە. ئەگەر Morphe Manager پاتچی کردبێت، کلیلەکە لەوێ لە Settings → Backup → Signing key دەر بکە، لێرەدا لە ڕێکخستنەکانی واژۆکردندا هەڵیبژێرە و دووبارە پاتچی بکەرەوە</string>
     <string name="handoff_replace_and_install">گۆڕین و دامەزراندن</string>
     <string name="handoff_wipe_title">سەرەتا %1$s لە %2$s بسڕەوە</string>
     <string name="handoff_wipe_desc">سڕینەوە بە شێوەیەکی هەتاهەتایە هەموو داتاکانی ئەپەکە دەسڕێتەوە. ئەپی دەستکاریکراو بە شێوەیەکی نوێ دەست پێ دەکات</string>
@@ -1505,8 +1606,8 @@
     <string name="handoff_toast_pick_one">بە لایەنی کەمێک ئامێر هەڵبژێرە</string>
     <!-- APK Download Helpers -->
     <string name="download_helper_get_with">داگرتن بە %1$s</string>
-    <string name="download_helper_get_with_desc">APK-ی ڕەسەنەکە دادەبەزێنێت و بە شێوەیەکی ئۆتۆماتیکیکی لۆد دەکات</string>
-    <string name="download_helper_busy_desc">داگرتنێکی تری لە دەرەوشانە</string>
+    <string name="download_helper_get_with_desc">APK-ی ڕەسەنەکە دادەبەزێنێت و بە شێوەیەکی ئۆتۆماتیکی لۆد دەکات</string>
+    <string name="download_helper_busy_desc">داگرتنێکی تری لە پرۆسەدایە</string>
     <string name="download_helper_open_in_browser">کردنەوە لە وێبگەڕ</string>
     <string name="download_helper_open_in_browser_desc">لاپەڕەی داگرتنەکە لە وێبگەڕەکەتدا بکەرەوە</string>
     <string name="download_helper_untrusted_note">%1$s دۆزراوەتەوە بەڵام هێشتا متمانەی پێ نەکراوە، بۆیە لێرە پێشنیار ناکرێت</string>
@@ -1526,8 +1627,8 @@
     <string name="download_helper_trust_never_sends_settings">ڕێکخستنەکانی ئەپ و ئەو ئەپانەی دەستکاری کراون</string>
     <string name="download_helper_trust_warning">بەرنامەکانی یاریدەدەر ڕاستەوخۆ لەسەر کۆمپیوتەرەکەت کار دەکەن، بۆیە تەنها متمانەت بەوانە هەبێت کە دەیناسیت. Morphe هێشتا پشکنینی پاکێج و وەشانی هەر فایلێکی گەڕێنراو دەکات پێش ئەوەی دەستکاری بکرێت</string>
     <string name="download_helper_run_file_title">ئەم فایلە ڕابکە؟</string>
-    <string name="download_helper_run_file_subtitle">Morphe ئەم فایلە جارێک ڕانەکات بۆ خواندنی داتای یاریدەدەرەکەی</string>
-    <string name="download_helper_run_file_warning">ئەمە فایلەکە ڕانەکات پێش ئەوەی متمانەت پێی بێت، بە دەستڕەسی تەواو بۆ کۆمپیوتەرەکەت. تەنها ئەو فایلانە ڕابکە کە دەیناسیت. Morphe دواتر پرسیاری لێت دەکات ئایا متمانەت پێی هەبێت یان نا</string>
+    <string name="download_helper_run_file_subtitle">Morphe ئەم فایلە جارێک ڕادەکات بۆ خواندنی داتای یاریدەدەرەکەی</string>
+    <string name="download_helper_run_file_warning">ئەمە فایلەکە ڕادەکات پێش ئەوەی متمانەت پێی بێت، بە دەستڕەسی تەواو بۆ کۆمپیوتەرەکەت. تەنها ئەو فایلانە ڕابکە کە دەیناسیت. Morphe دواتر پرسیاری لێت دەکات ئایا متمانەت پێی هەبێت یان نا</string>
     <string name="download_helper_run_file_confirm">ئەنجام بدە</string>
     <string name="download_helper_not_now">ئێستا نا</string>
     <string name="download_helper_getting_with">داگرتن بە %1$s</string>
@@ -1557,4 +1658,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">دابەزێنراوە لەلایەن</string>
     <string name="download_helper_other_version">داواکرا %1$s · ئەم وەشانەش پشتگیری دەکرێت</string>
+    <!-- Content translation -->
+    <string name="automatic">خۆکار</string>
+    <string name="content_translate">وەرگێڕان</string>
+    <string name="content_show_original">ڕەسەن</string>
+    <string name="content_translation_failed">وەرگێڕانی سەرکەوتوو نەبوو: %1$s</string>
+    <string name="content_translation_no_network">هێڵی ئینتەرنێت نییە</string>
 </resources>

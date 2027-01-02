@@ -15,6 +15,9 @@
     <string name="close">閉じる</string>
     <string name="trust">信頼</string>
     <string name="delete">削除</string>
+    <string name="hide">非表示</string>
+    <string name="hidden">非表示</string>
+    <string name="unhide">再表示</string>
     <string name="disabled_while_patching">パッチ適用中は無効です</string>
     <string name="drop_apk_here">APK(s) をここにドロップしてください</string>
     <string name="release_to_drop">離すとドロップ</string>
@@ -51,7 +54,7 @@
     <string name="off">オフ</string>
     <string name="on">オン</string>
     <string name="browse">参照</string>
-    <string name="save">適用</string>
+    <string name="save">保存</string>
     <string name="select_folder">フォルダを選択</string>
     <string name="status_loading">読み込み中…</string>
     <string name="download">ダウンロード</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s をアンインストールしますか？</string>
     <string name="home_dialog_uninstall_message">これにより、接続されたデバイスから %1$s が削除されます。ディスク上のパッチ適用済み APK および履歴は、以下で別途選択しない限り保持されます</string>
     <string name="home_dialog_uninstall_also_forget">「マイアプリ」からも削除</string>
+    <string name="home_dialog_hide_title">%1$s を非表示にしますか？</string>
+    <string name="home_dialog_hide_message">%1$s はアプリリストから非表示になります。「非表示」タブからいつでも復元できるほか、検索で見つけることも可能です</string>
+    <string name="home_dialog_unhide_all_title">すべてのアプリを再表示しますか？</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">ソースを管理</string>
     <string name="home_header_multi_source_hint">有効なすべてのソースのパッチが統合されます。上のソースボタンから管理できます</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">すべて</string>
     <string name="home_filter_updates">アップデート</string>
     <string name="home_filter_on_device">デバイス上</string>
+    <string name="home_filter_hidden">非表示</string>
+    <string name="home_all_apps_hidden_title">すべてのアプリが非表示です</string>
+    <string name="home_all_apps_hidden_subtitle">カタログ内のすべてのアプリが非表示になっています</string>
+    <string name="home_no_hidden_apps">非表示のアプリはありません</string>
     <string name="home_group_by_source">ソース別</string>
     <string name="home_group_other">その他</string>
     <string name="home_card_recommended_version">推奨 · %1$s</string>
@@ -272,6 +282,18 @@
     <string name="home_greeting_super_late_3">この時点で、起きてパッチを適用するだけです</string>
     <string name="home_greeting_super_late_4">あなたもサーバーも、夜更かし中</string>
     <string name="home_greeting_super_late_5">夜型、絶好調</string>
+    <string name="home_greeting_halloween_1">トリック・オア・パッチ？</string>
+    <string name="home_greeting_halloween_2">これらの APK にはおばけはいません。確認済みです</string>
+    <string name="home_greeting_halloween_3">不気味な季節に、できたてのパッチを</string>
+    <string name="home_greeting_halloween_4">不気味な何かが、パッチとともにやってくる</string>
+    <string name="home_greeting_winter_1">ハッピーホリデー！新しいパッチをどうぞ</string>
+    <string name="home_greeting_winter_2">雪よ降れ、パッチも降れ！</string>
+    <string name="home_greeting_winter_3">新年に、新しいパッチを</string>
+    <string name="home_greeting_winter_4">雪の中でもパッチ中</string>
+    <string name="home_greeting_new_year_1">ハッピーニューイヤー！</string>
+    <string name="home_greeting_new_year_2">最新パッチの公開までカウントダウン中</string>
+    <string name="home_greeting_new_year_3">新年も、いつも通り広告なしのアプリで</string>
+    <string name="home_greeting_new_year_4">古いバージョンに別れを、新しいバージョンを迎えよう</string>
     <string name="home_action_reinstall_to_device">再インストール (ADB)</string>
     <string name="home_drag_overlay_title">パッチを適用するには、APK(s) を任意の場所にドロップしてください</string>
     <string name="home_drag_overlay_subtitle">1 個のファイルをドロップしてステージ &amp; 確認 · 2 個以上のファイルをドロップしてバッチ パッチャーを開く</string>
@@ -286,6 +308,9 @@
     <string name="home_action_update">更新</string>
     <string name="home_action_repatch">再パッチ</string>
     <string name="home_action_uninstalling">アンインストール中…</string>
+    <string name="home_action_hide_app">アプリを非表示</string>
+    <string name="home_action_unhide_app">アプリを再表示</string>
+    <string name="home_action_unhide_all">すべて再表示</string>
     <string name="home_detail_source_apk_label">ソース APK</string>
     <string name="home_detail_patch_bundle_label">パッチバンドル</string>
     <string name="home_detail_no_sources_enabled">有効なソースがありません</string>
@@ -354,11 +379,12 @@
     <string name="patch_selection_cmd_preview">コマンド プレビュー</string>
     <string name="patch_selection_root_mode_description">root 権限マウントモード</string>
     <string name="patch_selection_lock_unavailable">root マウントでは利用できません</string>
+    <string name="patch_selection_lock_required">必須</string>
     <string name="patch_selection_continue_on_error_tooltip">パッチが失敗してもパッチ適用を続行</string>
     <string name="patch_selection_continue_on_error_description">エラー時も続行</string>
     <string name="patch_selection_no_patches_found">パッチが見つかりません</string>
     <string name="patch_selection_no_source_patches_for_app">有効なソースにこのアプリ向けのパッチがありません</string>
-    <string name="patch_selection_no_search_matches">検索に一致するパッチがありません</string>
+    <string name="patch_selection_search_no_matches">「%1$s」に一致するパッチはありません</string>
     <string name="patch_selection_action_patch">パッチ (%1$d)</string>
     <string name="patch_selection_filter_selected">選択済み</string>
     <string name="patch_selection_configure_options_description">オプションを設定</string>
@@ -389,13 +415,13 @@
     <string name="patch_selection_arch_keep">保持</string>
     <string name="patch_selection_arch_strip">ストリップ</string>
     <string name="patch_selection_arch_not_in_apk">APK には含まれていません</string>
-    <string name="patch_selection_no_matches_in_bundle">このバンドルに一致するものはありません</string>
+    <string name="patch_selection_bundle_search_no_matches">このバンドル内に「%1$s」に一致するパッチはありません</string>
     <string name="patch_selection_error_patches_file_missing">パッチファイルが見つからず、ダウンロードもできませんでした: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">パッチ一覧の取得に失敗しました: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">同等の CLI コマンドをプレビュー</string>
     <string name="patch_selection_run_info_tooltip">この実行で使用された APK とパッチバンドル</string>
     <string name="patch_selection_run_info_description">実行情報</string>
-    <string name="patch_selection_badge_new">New</string>
+    <string name="patch_selection_badge_new">新規</string>
     <string name="patch_selection_option_required">このオプションは必須です</string>
     <string name="patch_selection_option_expected">期待される入力: %1$s</string>
     <string name="patch_selection_option_hint_list">カンマ区切りのリスト。各項目は %1$s</string>
@@ -463,6 +489,32 @@
     <string name="patching_banner_native_libs_kept">保持</string>
     <string name="patching_banner_native_libs_stripped">ストリップ</string>
     <string name="patching_error_failed_patches">失敗したパッチ: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">アプリを最高な姿に変身中… 🏆</string>
+    <string name="patcher_message_2">古いアプリに新技伝授中… 🎩</string>
+    <string name="patcher_message_3">アプリをデジタルチューンアップ中… 🔧</string>
+    <string name="patcher_message_4">デジタル魔法、抽出中… ☕</string>
+    <string name="patcher_message_5">コーヒーで休憩はいかが？ ☕</string>
+    <string name="patcher_message_6">外を見てみて。今日はいい天気… 🌤️</string>
+    <string name="patcher_message_7">1 と 0 をいじっています… 🤖</string>
+    <string name="patcher_message_8">スパゲッティコード解体中… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">元のアプリのバグを直しています… 🪲</string>
+    <string name="patcher_message_10">いいパッチは、待つ価値がある… ⏳</string>
+    <string name="patcher_message_11">ピクセルが輝くまで磨いています… 💎</string>
+    <string name="patcher_message_12">「パッチ中」 のサインが消えるまで、席にお座りのままでお待ちください… 💺✈️</string>
+    <string name="patcher_message_13">あなたのアプリをアツアツに調理中です… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">バイトコードと穏やかに交渉中… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">全システム正常。パッチは順調です… 🚀</string>
+    <string name="patcher_message_16">デジタルのレモンから果汁を絞るように、性能を引き出しています… 🍋</string>
+    <string name="patcher_message_17">アプリの成長を見守り中… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">アプリの状態を未パッチからパッチ済みに変更中… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">アプリが発熱中。唯一の処方箋は、パッチ増量のみ… 🩺🔔</string>
+    <string name="patcher_message_20">不要なものを片付け中。しばらくお待ちください… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">別のアプリをパッチ</string>
     <string name="patcher_report_title">パッチ適用レポート</string>
@@ -659,6 +711,36 @@
     <string name="sources_page_summary">%2$d 中 %1$d 個が有効、%4$d 個のアプリにまたがる %3$d 個のパッチ</string>
     <string name="sources_page_priority_hint">ソースをドラッグして優先順位を設定します。2つのソースに同じパッチが含まれている場合は、数値が小さい方が優先されます。</string>
     <string name="sources_page_reloading">ソースを再読み込み中…</string>
+    <string name="sources_page_reorder_disabled_hint">手動ソートに切り替えてフィルターをクリアすると、ソースを優先順にドラッグできます</string>
+    <string name="sources_sort_manual">手動</string>
+    <string name="sources_sort_enabled_first">有効なものを優先</string>
+    <string name="sources_sort_last_updated">最終更新日</string>
+    <string name="sources_sort_name_asc">名前 (AからZ)</string>
+    <string name="sources_sort_name_desc">名前 (ZからA)</string>
+    <string name="sources_filter_all">すべて</string>
+    <string name="sources_filter_enabled">有効</string>
+    <string name="sources_filter_disabled">無効</string>
+    <string name="sources_filter_needs_attention">要確認</string>
+    <string name="sources_search_hint">ソースまたはアプリを検索</string>
+    <string name="sources_search_no_matches">「%1$s」に一致するソースはありません</string>
+    <string name="sources_filter_empty_enabled">有効なソースはありません</string>
+    <string name="sources_filter_empty_disabled">無効なソースはありません</string>
+    <string name="sources_filter_empty_issues">対応が必要なソースはありません</string>
+    <string name="sources_clear_filters">すべてのソースを表示</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">マネージャーからインポート</string>
+    <string name="sources_import_step_export">Morphe Manager で [設定] → [バックアップ] → [Morphe 設定] を開き、[エクスポート] をタップします</string>
+    <string name="sources_import_step_save">[ソース] を選択したままにして、ファイルを保存します</string>
+    <string name="sources_import_step_choose">ファイルをこのコンピュータに移動し、以下でファイルを選択してください</string>
+    <string name="sources_import_local_note">ローカルの .mpp ファイルはインポートされません。[ソースを追加] で再度追加してください</string>
+    <string name="sources_import_choose_file">ファイルを選択</string>
+    <string name="sources_import_error_invalid">これは Morphe Manager からエクスポートされた設定ファイルではありません</string>
+    <string name="sources_import_error_empty">このファイルにはインポートするソースがありません。マネージャーからエクスポートする際に [ソース] を選択してください</string>
+    <string name="sources_import_added_and_skipped">%1$d件追加、%2$d件スキップされました</string>
+    <string name="sources_export">マネージャー用にエクスポート</string>
+    <string name="sources_export_local_note">ローカルの.mppファイルは含まれません</string>
+    <string name="sources_export_success">ソースをエクスポートしました。マネージャーで「既存とマージ」を選択してファイルをインポートしてください</string>
+    <string name="sources_export_failed">ソースをエクスポートできませんでした</string>
     <string name="source_card_version">バージョン</string>
     <string name="source_card_refresh_tooltip">再確認</string>
     <string name="source_card_refresh_description">%1$sを再確認</string>
@@ -697,6 +779,7 @@
     <string name="source_card_priority">優先度 %1$d</string>
     <string name="source_card_enable_description">%1$s を有効にする</string>
     <string name="versions_search_hint">バージョンを検索</string>
+    <string name="versions_rail_search_no_matches">"%1$s"に一致するバージョンはありません</string>
     <string name="versions_in_use">使用中</string>
     <string name="versions_downloaded">ダウンロード済み</string>
     <string name="versions_following_stable">安定版を追従</string>
@@ -719,6 +802,7 @@
     <string name="versions_universal_scope">すべてのアプリ</string>
     <string name="versions_new_app">新しいアプリ</string>
     <string name="versions_search_apps_and_patches">アプリとパッチを検索</string>
+    <string name="versions_search_no_matches">"%1$s"に一致するアプリまたはパッチはありません</string>
     <string name="versions_patch_removed">削除</string>
     <string name="versions_patch_off">デフォルトでオフ</string>
     <string name="versions_patch_off_tip">手動で有効にしない限り、デフォルトで無効になります</string>
@@ -774,7 +858,7 @@
     <string name="patch_source_dialog_priority_down">下に移動</string>
     <string name="patch_source_dialog_move_to">#%1$d に移動し、%2$s の前に配置します</string>
     <string name="patch_source_dialog_move_after">#%1$d に移動し、%2$s の後に配置します</string>
-    <string name="patch_source_dialog_new_tag">新機能</string>
+    <string name="patch_source_dialog_new_tag">新規</string>
     <string name="patch_source_dialog_prerelease_warning">プレリリース版のビルドは不安定な場合があり、パッチ適用に支障をきたすことがあります</string>
     <string name="patch_source_dialog_no_mpp">.mpp ファイルが見つかりませんでした</string>
     <string name="patch_source_dialog_no_releases">まだリリースはありません</string>
@@ -840,8 +924,8 @@
     <string name="home_multi_source_hint_title">複数のパッチソースが有効になっています</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">オープンソースライセンス</string>
-    <string name="licenses_dialog_empty_failed">// ライセンスの読み込みに失敗しました</string>
-    <string name="licenses_dialog_empty_no_matches">// 一致なし</string>
+    <string name="licenses_dialog_empty_failed">ライセンスの読み込みに失敗しました</string>
+    <string name="licenses_search_no_matches">「%1$s」に一致するライブラリはありません</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d 件一致</string>
     <string name="licenses_search_placeholder">ライブラリ、SPDX ID、uniqueId を検索…</string>
     <string name="licenses_row_authors_label">作者</string>
@@ -850,7 +934,7 @@
     <string name="licenses_notice_button">通知</string>
     <string name="licenses_notice_title">Morphe からの通知</string>
     <string name="licenses_notice_subtitle">必須の帰属表示 &amp; 保証声明（GPLv3 §7）</string>
-    <string name="licenses_text_not_bundled">// 完全なライセンス文は同梱されていません</string>
+    <string name="licenses_text_not_bundled">ライセンスの全文は同梱されていません</string>
     <string name="licenses_text_open_canonical">正規のライセンス文を開く:</string>
     <string name="licenses_text_open_license_button">ライセンスを開く</string>
     <!-- Settings -->
@@ -891,7 +975,7 @@
     <string name="settings_language_display_title">表示言語</string>
     <string name="settings_language_display_desc">Crowdinのコミュニティによって翻訳されました</string>
     <string name="settings_reset_appearance">外観をリセット</string>
-    <string name="settings_search_no_results_for">「%1$s」に一致するものはありません</string>
+    <string name="settings_search_no_results_for">「%1$s」に一致する設定はありません</string>
     <string name="settings_lock_title">%1$s にパッチ適用中</string>
     <string name="settings_lock_title_unknown">パッチ処理</string>
     <string name="settings_lock_description">パッチ適用中は、パッチ出力に影響する設定がロックされます。外観設定は引き続き利用可能です</string>
@@ -931,7 +1015,7 @@
     <string name="settings_after_install_subtitle">接続されたデバイスが必要です</string>
     <string name="settings_signing_subtitle">パッチ適用済み APK の署名に使用されるキーストア</string>
     <string name="settings_signing_keystore_title">キーストア</string>
-    <string name="settings_signing_same_key_note">Androidは同じキーで署名されたアプリのみを更新します。インストールされているアプリに別のキーが使用されている場合は、ここでそのキーストアを選択してください</string>
+    <string name="settings_signing_same_key_note">Androidは同じ鍵で署名されたアプリのみを更新します。インストール済みのアプリに別の鍵が使用されている場合は、ここでそのキーストアを選択してください。Morphe Managerは、「設定」→「バックアップ」→「署名鍵」から鍵をエクスポートできます</string>
     <string name="settings_strip_libs_subtitle">パッチ適用済み APK には、選択したアーキテクチャのみが保持されます</string>
     <string name="settings_developer_subtitle">パッチ開発者向け</string>
     <string name="settings_about_up_to_date">最新の状態です</string>
@@ -960,7 +1044,7 @@
     <string name="settings_notifications_desc">バックグラウンドでのパッチ適用またはインストールが完了したときに通知を表示します</string>
     <string name="settings_notifications_test">テスト送信</string>
     <string name="settings_notifications_patching_title">パッチ完了</string>
-    <string name="settings_notifications_patching_desc">パッチの成功または失敗時に通知する</string>
+    <string name="settings_notifications_patching_desc">単一または一括パッチの成功または失敗時に通知します</string>
     <string name="settings_notifications_install_title">インストール完了または失敗</string>
     <string name="settings_notifications_install_desc">デバイスでのインストール完了または失敗時に通知する</string>
     <string name="settings_notifications_sound_title">サウンドを再生</string>
@@ -980,6 +1064,7 @@
     <string name="settings_cache_desc_logs">アプリのログファイルとデバイスのlogcatダンプ</string>
     <string name="settings_cache_desc_app_icons">APK、デバイス、Play ストアのアイコン</string>
     <string name="settings_cache_desc_avatars">キャッシュされたコントリビューターとサポーターのアバター</string>
+    <string name="settings_cache_desc_translations">変更履歴とパッチ説明のキャッシュ済み翻訳</string>
     <string name="settings_cache_desc_downloaded_apks">ヘルパーアプリによってダウンロードされた元の APK</string>
     <string name="settings_preview_title">ライブ プレビュー</string>
     <string name="settings_preview_subtitle">変更は即座に適用されます</string>
@@ -1017,13 +1102,21 @@
     <string name="notification_installed_title">%1$s がインストールされました</string>
     <string name="notification_installed_body">%1$s にインストールされました</string>
     <string name="notification_install_failed_title">%1$s のインストールに失敗しました</string>
+    <string name="notification_batch_patch_partial_title">一括パッチが完了しました</string>
+    <string name="notification_batch_patch_partial_body">%1$d 件にパッチを適用、%2$d 件失敗しました</string>
+    <string name="notification_batch_install_partial_body">%2$s で %1$d 件失敗しました</string>
+    <string name="notification_mounted_title">%1$s がマウントされています</string>
+    <string name="notification_mounted_body">%1$s にマウントされました</string>
+    <string name="notification_mount_failed_title">%1$s のマウントに失敗しました</string>
     <string name="notification_test_title">テスト通知</string>
     <string name="notification_test_body">バックグラウンドでのパッチ適用またはインストールが完了すると、ここに通知が表示されます</string>
     <!-- Settings - Appearance -->
     <string name="settings_section_language">言語</string>
     <string name="settings_language_dialog_title">アプリの言語</string>
     <string name="settings_language_translate_title">Morphe の翻訳に協力する</string>
-    <string name="settings_language_search_no_results">検索結果は見つかりませんでした</string>
+    <string name="settings_language_search_no_matches">「%1$s」に一致する言語はありません</string>
+    <string name="settings_appearance_translation_language">コンテンツの翻訳先言語</string>
+    <string name="settings_appearance_translation_language_automatic_description">アプリの言語、またはアプリが英語に設定されている場合はシステム言語を使用します</string>
     <string name="settings_section_theme">テーマ</string>
     <string name="settings_appearance_theme_mode">テーマモード</string>
     <string name="settings_theme_light">ライト</string>
@@ -1043,7 +1136,7 @@
     <string name="settings_accent_remove_color_description">保存した色を削除</string>
     <string name="settings_section_app_cards">アプリカード</string>
     <string name="settings_app_cards_color_all">すべてのカードの色</string>
-    <string name="settings_app_cards_color_all_desc">個別にカスタマイズしたカードは独自の色を保持します</string>
+    <string name="settings_app_cards_reset_overrides">上書き設定をリセット</string>
     <string name="settings_toggle_app_icons_label">不足しているアプリアイコンをダウンロードする</string>
     <string name="settings_toggle_app_icons_desc">ローカルまたは接続されたデバイスに見つからないアプリについて、publicmetadata.co.uk から Play ストアのアイコンを取得し、30 日間キャッシュします。アプリのパッケージ名が送信されます。オフの場合、アプリには初期アイコンが表示されます</string>
     <string name="settings_appearance_more_apps_card">その他のアプリカード</string>
@@ -1063,6 +1156,8 @@
     <string name="settings_background_particles">パーティクル</string>
     <string name="settings_background_lava">溶岩ランプ</string>
     <string name="settings_background_matrix">マトリックス</string>
+    <string name="settings_background_halloween">ハロウィーン</string>
+    <string name="settings_background_fireworks">花火</string>
     <string name="settings_background_random">ランダム</string>
     <string name="settings_background_random_active">現在再生中: %1$s</string>
     <string name="settings_background_random_interval_title">バックグラウンドを変更</string>
@@ -1074,6 +1169,9 @@
     <string name="settings_background_random_interval_desc_3days">現地暦で 3 日ごとに変更されます</string>
     <string name="settings_toggle_parallax_label">視差効果</string>
     <string name="settings_toggle_parallax_desc">マウスに合わせて背景が移動します</string>
+    <string name="settings_appearance_seasonal_themes">季節限定のテーマ</string>
+    <string name="settings_appearance_seasonal_themes_description">ホリデーシーズンに特別な背景と挨拶メッセージを表示します</string>
+    <string name="settings_appearance_seasonal_background_notice">季節限定のテーマが有効な間は、%1$s の背景が %2$s まで表示されます</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">エキスパート モード</string>
     <string name="settings_toggle_expert_mode_desc">パッチの選択と設定を完全に制御</string>
@@ -1135,12 +1233,15 @@
     <string name="settings_cache_confirm_app_icons_title">アプリアイコンのキャッシュを消去しますか？</string>
     <string name="settings_cache_confirm_app_icons_message">Play ストアからダウンロードしたアイコンを含む、すべてのアプリ アイコンが削除されます。アプリが再度表示される際に復元されます</string>
     <string name="settings_cache_category_downloaded_apks">ダウンロード済み APK</string>
+    <string name="settings_cache_category_translations">翻訳</string>
     <string name="settings_cache_confirm_downloaded_apks_title">ダウンロード済み APK を削除しますか？</string>
     <string name="settings_cache_confirm_downloaded_apks_message">これにより、ヘルパーアプリによってダウンロードされた元の APK が削除されます。保存済みの元の APK やパッチ適用済みのアプリには影響ありません</string>
+    <string name="settings_cache_confirm_translations_title">翻訳を消去しますか？</string>
+    <string name="settings_cache_confirm_translations_message">キャッシュされた変更履歴とパッチ説明の翻訳が削除されます。必要に応じて再度取得されます</string>
     <string name="settings_cache_category_cleared">%1$sを消去しました</string>
     <string name="settings_cache_category_clear_failed">%1$sの消去に失敗しました</string>
     <string name="settings_cache_confirm_title">キャッシュを消去しますか？</string>
-    <string name="settings_cache_confirm_message">これにより、ダウンロードしたパッチ、APK、ログ、一時ファイル、アプリアイコン、アバターが削除されます。パッチ、アイコン、アバターは、必要に応じて再度ダウンロードされます</string>
+    <string name="settings_cache_confirm_message">これにより、ダウンロードしたパッチ、APK、ログ、一時ファイル、アプリアイコン、アバター、および翻訳が削除されます。パッチ、アイコン、アバター、翻訳は、必要に応じて再度ダウンロードされます</string>
     <string name="settings_storage_open_app_data_button">アプリデータを開く</string>
     <string name="settings_storage_open_logs_button">ログを開く</string>
     <string name="settings_section_about">このアプリについて</string>
@@ -1277,7 +1378,7 @@
     <string name="changelog_section_app_support">アプリのサポート</string>
     <string name="changelog_section_fixes">修正</string>
     <string name="changelog_section_improvements">改善</string>
-    <string name="changelog_section_new">新機能</string>
+    <string name="changelog_section_new">新規</string>
     <string name="changelog_section_other">変更</string>
     <string name="changelog_section_performance">最適化</string>
     <string name="changelog_show_all">すべて表示（%1$d）</string>
@@ -1401,7 +1502,7 @@
     <string name="handoff_unmount">アンマウント</string>
     <string name="handoff_another_phone">別のデバイス</string>
     <string name="handoff_fail_other_key_title">%2$s上の%1$sは別のキーを使用しています</string>
-    <string name="handoff_fail_other_key_desc">インストールされているアプリは別のキーで署名されています。アプリを置き換えるか、同じキーストアで署名してください</string>
+    <string name="handoff_fail_other_key_desc">インストール済みのアプリは別の鍵で署名されています。アプリを置き換えるか、同じキーストアで署名してください。Morphe Managerでパッチを適用した場合は、「設定」→「バックアップ」→「署名鍵」から鍵をエクスポートし、ここでの署名設定でそれを選択して再度パッチを適用してください</string>
     <string name="handoff_fail_version_title">純正 %1$s のバージョンが一致しません</string>
     <string name="handoff_fail_version_desc">ルートマウントには、この APK と同じバージョンのアプリが必要です。まずGoogle Play ストアから純正アプリを更新してください</string>
     <string name="handoff_fail_no_stock_title">純正%1$sがインストールされていません</string>
@@ -1415,7 +1516,7 @@
     <string name="handoff_copy_error">エラーをコピー</string>
     <string name="handoff_signing_settings">署名設定</string>
     <string name="handoff_other_key_title">%1$s の %2$s は異なるキーを使用しています</string>
-    <string name="handoff_other_key_desc">Android では、異なるキーで署名されたアプリを更新することはできません。既存のアプリを置き換えるか、同じキーストアで署名してください</string>
+    <string name="handoff_other_key_desc">Androidは別の鍵で署名されたアプリを更新できません。既存のアプリを置き換えるか、同じキーストアで署名してください。Morphe Managerでパッチを適用した場合は、「設定」→「バックアップ」→「署名鍵」から鍵をエクスポートし、ここでの署名設定でそれを選択して再度パッチを適用してください</string>
     <string name="handoff_replace_and_install">置き換えてインストール</string>
     <string name="handoff_wipe_title">先に %2$s から %1$s をアンインストールしてください</string>
     <string name="handoff_wipe_desc">アンインストールすると、すべてのアプリデータが完全に消去されます。パッチ適用後のアプリは初期状態で開始されます</string>
@@ -1554,4 +1655,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">ダウンロード元</string>
     <string name="download_helper_other_version">リクエストされたものは %1$s です。このバージョンもサポートされています</string>
+    <!-- Content translation -->
+    <string name="automatic">自動</string>
+    <string name="content_translate">翻訳</string>
+    <string name="content_show_original">原文</string>
+    <string name="content_translation_failed">翻訳に失敗しました: %1$s</string>
+    <string name="content_translation_no_network">インターネットに接続されていません</string>
 </resources>

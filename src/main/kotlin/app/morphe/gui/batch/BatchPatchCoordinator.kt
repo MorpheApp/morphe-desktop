@@ -48,6 +48,7 @@ import app.morphe.gui.ui.screens.patching.PatchingStatus
 import app.morphe.gui.ui.screens.patching.PatchingUiState
 import app.morphe.gui.ui.screens.patching.formatElapsedDuration
 import app.morphe.gui.ui.screens.patching.resolveStepFailureMessage
+import app.morphe.gui.util.AppNotifier
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.util.PatchSourceNaming
@@ -741,7 +742,20 @@ class BatchPatchCoordinator(
                     )
                 }
 
-                maybeStartAutoInstall(engineCfg)
+                val finishedState = _state.value
+                val autoInstallStarted = maybeStartAutoInstall(engineCfg)
+                if (finishedState != null) {
+                    val succeeded = finishedState.succeeded
+                    val failed = finishedState.failed
+                    val singleAppName = finishedState.items
+                        .singleOrNull { it.state == BatchItemState.SUCCEEDED || it.state == BatchItemState.FAILED }
+                        ?.appName
+                    val suppressForAutoInstall =
+                        autoInstallStarted && failed == 0 && AppNotifier.preferences.installFinished
+                    if (!suppressForAutoInstall) {
+                        AppNotifier.batchPatchingFinished(succeeded, failed, singleAppName)
+                    }
+                }
             } catch (e: CancellationException) {
                 markRemainingCancelled()
                 throw e
@@ -1112,23 +1126,29 @@ class BatchPatchCoordinator(
         }
     }
 
-    private fun maybeStartAutoInstall(engineCfg: EngineConfig) {
-        val current = _state.value ?: return
-        if (current.policy != BatchInstallPolicy.INSTALL_AFTER) return
-        if (current.autoInstallStarted || current.patchedItems.isEmpty()) return
-        if (!engineCfg.autoStartAdb) return
+    private fun maybeStartAutoInstall(engineCfg: EngineConfig): Boolean {
+        val current = _state.value ?: return false
+        if (current.policy != BatchInstallPolicy.INSTALL_AFTER) return false
+        if (current.autoInstallStarted || current.patchedItems.isEmpty()) return false
+        if (!engineCfg.autoStartAdb) return false
 
         val readyDevice = DeviceMonitor.state.value.selectedDevice?.takeIf { it.isReady }
             ?: DeviceMonitor.state.value.devices.firstOrNull { it.isReady }
-            ?: return
+            ?: return false
 
         Logger.info("Auto-installing ${current.patchedItems.size} batch-patched app(s) on ${readyDevice.displayName}")
         _state.update { it?.copy(autoInstallStarted = true) }
         launchInstallQueue(current.patchedItems.map { it.id })
+        return true
     }
 
     private fun launchInstallQueue(packageIds: List<String>) {
         if (packageIds.isEmpty()) return
+        val singleItem = if (packageIds.size == 1) {
+            _state.value?.items?.firstOrNull { it.id == packageIds.first() }
+        } else {
+            null
+        }
         installJob?.cancel()
         installJob = scope.launch {
             val device = DeviceMonitor.state.value.selectedDevice?.takeIf { it.isReady }
@@ -1147,6 +1167,13 @@ class BatchPatchCoordinator(
                         }
                     )
                 }
+                AppNotifier.batchInstallFinished(
+                    installed = 0,
+                    failed = packageIds.size,
+                    deviceName = "",
+                    singleAppName = singleItem?.appName,
+                    singleItemIsMount = singleItem?.useMount == true,
+                )
                 return@launch
             }
 
@@ -1161,6 +1188,8 @@ class BatchPatchCoordinator(
             }
 
             try {
+                var installedCount = 0
+                var failedCount = 0
                 packageIds.forEachIndexed { idx, pkgId ->
                     val item = _state.value?.items?.firstOrNull { it.id == pkgId } ?: return@forEachIndexed
                     val apkPath = item.outputApkPath ?: return@forEachIndexed
@@ -1200,11 +1229,13 @@ class BatchPatchCoordinator(
 
                     installResult.fold(
                         onSuccess = {
+                            installedCount++
                             updateItemById(pkgId) {
                                 it.copy(installOutcome = BatchInstallOutcome.INSTALLED, installMessage = null)
                             }
                         },
                         onFailure = { error ->
+                            failedCount++
                             val userMsg = (error as? AdbException)?.getUserMessage()
                                 ?: error.message
                                 ?: getString(Res.string.error_patching_unknown)
@@ -1214,6 +1245,13 @@ class BatchPatchCoordinator(
                         },
                     )
                 }
+                AppNotifier.batchInstallFinished(
+                    installed = installedCount,
+                    failed = failedCount,
+                    deviceName = device.displayName,
+                    singleAppName = singleItem?.appName,
+                    singleItemIsMount = singleItem?.useMount == true,
+                )
             } finally {
                 _state.update { current ->
                     current?.copy(

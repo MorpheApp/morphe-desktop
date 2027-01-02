@@ -64,7 +64,6 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -72,6 +71,8 @@ import androidx.compose.ui.unit.sp
 import app.morphe.engine.model.PatchMetadata
 import app.morphe.engine.model.SupportedApp
 import app.morphe.engine.util.DownloadUrlResolver.openUrlAndFollowRedirects
+import app.morphe.gui.ui.components.ContentWithTrailing
+import app.morphe.gui.ui.components.EndColumnLabel
 import app.morphe.gui.ui.components.MorpheAppAvatar
 import app.morphe.gui.ui.components.MorpheAvatarSize
 import app.morphe.gui.ui.components.MorpheBadge
@@ -80,10 +81,13 @@ import app.morphe.gui.ui.components.MorpheBadgeVariant
 import app.morphe.gui.ui.components.MorpheChevron
 import app.morphe.gui.ui.components.MorphePopupSurface
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
+import app.morphe.gui.ui.components.MorpheSearchEmptyState
 import app.morphe.gui.ui.components.MorpheTooltip
 import app.morphe.gui.ui.components.SlimSearchField
 import app.morphe.gui.ui.components.appAccentColor
 import app.morphe.gui.ui.components.handCursor
+import app.morphe.gui.ui.components.rememberTranslated
+import app.morphe.gui.ui.components.rememberTranslatedMatcher
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.components.DisclosureEnter
 import app.morphe.gui.ui.screens.home.components.DisclosureExit
@@ -134,6 +138,7 @@ private val PatchRowGap = 8.dp
 private val PatchListBottomClearance = 2.dp
 private val PatchCellGap = 4.dp
 private val PatchColumnGap = 12.dp
+private val PatchSearchMinWidth = 200.dp
 private val PatchSearchMaxWidth = 320.dp
 private val OptionPadding = 8.dp
 private val HairlineWidth = 1.dp
@@ -161,10 +166,21 @@ internal fun BundleAppsControls(
     onSelectApp: (String?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(
+    ContentWithTrailing(
+        minContentWidth = PatchSearchMinWidth,
+        gap = 10.dp,
         modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
+        trailing = {
+            if (rows.size > 1) {
+                AppFilterDropdown(
+                    rows = rows,
+                    totalUniquePatches = totalUniquePatches,
+                    selectedKey = selectedKey,
+                    universalLabel = universalLabel,
+                    onSelect = onSelectApp,
+                )
+            }
+        },
     ) {
         SlimSearchField(
             value = query,
@@ -172,15 +188,6 @@ internal fun BundleAppsControls(
             placeholder = stringResource(Res.string.versions_search_apps_and_patches),
             maxWidth = PatchSearchMaxWidth,
         )
-        if (rows.size > 1) {
-            AppFilterDropdown(
-                rows = rows,
-                totalUniquePatches = totalUniquePatches,
-                selectedKey = selectedKey,
-                universalLabel = universalLabel,
-                onSelect = onSelectApp,
-            )
-        }
     }
 }
 
@@ -214,19 +221,27 @@ internal fun BundleAppsTable(
     val activeAppKey = rawSelectedKey?.takeIf { key -> rows.any { it.key == key } }
     val needle = query.trim()
 
-    val shownRows = remember(rows, activeAppKey, needle) {
+    val allPatches = remember(rows) { rows.flatMap { (val patches, val removed) -> patches + removed }.distinctBy { it.uniqueId } }
+    val matchesPatch = rememberTranslatedMatcher(
+        query = needle,
+        items = allPatches,
+        translatable = { it.description.takeIf(String::isNotBlank) },
+        matchesOriginal = { patch, q -> patch.matches(q) },
+    )
+
+    val shownRows = remember(rows, activeAppKey, needle, matchesPatch) {
         if (activeAppKey != null) {
             rows.filter { it.key == activeAppKey }
         } else {
-            rows.filter { matchOf(it, needle) != RowMatch.NONE }
+            rows.filter { matchOf(it, needle, matchesPatch) != RowMatch.NONE }
         }
     }
-    val matches = remember(rows, needle, activeAppKey) {
+    val matches = remember(rows, needle, activeAppKey, matchesPatch) {
         rows.associate { row ->
             row.key to if (activeAppKey != null) {
                 if (needle.isNotEmpty()) RowMatch.PATCH else RowMatch.ALL
             } else {
-                matchOf(row, needle)
+                matchOf(row, needle, matchesPatch)
             }
         }
     }
@@ -252,12 +267,19 @@ internal fun BundleAppsTable(
             )
         }
         if (shownRows.isEmpty()) {
-            Text(
-                text = stringResource(Res.string.no_matches),
-                style = MorpheTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = outerInsetModifier,
-            )
+            Box(
+                modifier = if (scrollable) Modifier.weight(1f).fillMaxWidth() else Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center,
+            ) {
+                MorpheSearchEmptyState(
+                    subtitle = if (needle.isNotEmpty()) {
+                        stringResource(Res.string.versions_search_no_matches, needle)
+                    } else {
+                        null
+                    },
+                    icon = if (needle.isNotEmpty()) MorpheIcons.Search else null,
+                )
+            }
             return@Column
         }
         if (scrollable) {
@@ -285,6 +307,7 @@ internal fun BundleAppsTable(
                                 isOpen = isOpen,
                                 baseTag = baseTag,
                                 patchQuery = if (activeAppKey != null || byPatch) needle else "",
+                                matchesPatch = matchesPatch,
                                 onToggle = { expanded = if (row.key in expanded) expanded - row.key else expanded + row.key },
                                 index = index,
                                 animationKey = animationKey,
@@ -317,6 +340,7 @@ internal fun BundleAppsTable(
                                 isOpen = isOpen,
                                 baseTag = baseTag,
                                 patchQuery = if (activeAppKey != null || byPatch) needle else "",
+                                matchesPatch = matchesPatch,
                                 onToggle = { expanded = if (row.key in expanded) expanded - row.key else expanded + row.key },
                                 index = index,
                                 animationKey = animationKey,
@@ -347,6 +371,7 @@ private fun ConnectedAppCard(
     isOpen: Boolean,
     baseTag: String?,
     patchQuery: String,
+    matchesPatch: (PatchMetadata) -> Boolean,
     onToggle: () -> Unit,
     index: Int = 0,
     animationKey: Any? = null,
@@ -383,6 +408,7 @@ private fun ConnectedAppCard(
                 row = row,
                 baseTag = baseTag,
                 query = patchQuery,
+                matchesPatch = matchesPatch,
             )
         }
     }
@@ -495,14 +521,14 @@ private fun AppFilterPopupContent(
     onSelect: (String?) -> Unit,
 ) {
     var query by remember { mutableStateOf("") }
+    val trimmedQuery = query.trim()
     val appRows = remember(rows) { rows.filter { it.app != null } }
-    val shown = remember(rows, query, universalLabel) {
-        val needle = query.trim()
-        if (needle.isEmpty()) rows
+    val shown = remember(rows, trimmedQuery, universalLabel) {
+        if (trimmedQuery.isEmpty()) rows
         else rows.filter { row ->
             val displayName = row.app?.displayName ?: universalLabel
             val packageName = row.app?.packageName.orEmpty()
-            displayName.contains(needle, ignoreCase = true) || packageName.contains(needle, ignoreCase = true)
+            displayName.contains(trimmedQuery, ignoreCase = true) || packageName.contains(trimmedQuery, ignoreCase = true)
         }
     }
     val listState = rememberLazyListState()
@@ -521,13 +547,22 @@ private fun AppFilterPopupContent(
             onValueChange = { query = it },
             placeholder = stringResource(Res.string.source_card_search_apps, appRows.size),
         )
-        Row(Modifier.fillMaxWidth().padding(rowPadding), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(pluralStringResource(Res.plurals.versions_app_count, appRows.size, appRows.size), style = metaStyle, color = muted)
-            Text(stringResource(Res.string.source_card_patches), style = metaStyle, color = muted)
-        }
         if (shown.isEmpty()) {
-            Text(stringResource(Res.string.no_matches), style = MorpheTheme.typography.bodySmall, color = muted, modifier = Modifier.padding(rowPadding))
+            MorpheSearchEmptyState(
+                compact = true,
+                subtitle = if (trimmedQuery.isNotEmpty()) {
+                    stringResource(Res.string.home_list_no_apps_match, trimmedQuery)
+                } else {
+                    null
+                },
+                icon = if (trimmedQuery.isNotEmpty()) MorpheIcons.Search else null,
+                modifier = Modifier.fillMaxWidth(),
+            )
         } else {
+            Row(Modifier.fillMaxWidth().padding(rowPadding), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(pluralStringResource(Res.plurals.versions_app_count, appRows.size, appRows.size), style = metaStyle, color = muted)
+                Text(stringResource(Res.string.source_card_patches), style = metaStyle, color = muted)
+            }
             Box(Modifier.fillMaxWidth().heightIn(max = AppsListMaxHeight)) {
                 LazyColumn(
                     state = listState,
@@ -654,14 +689,18 @@ private fun AppFilterOptionRow(
 
 private enum class RowMatch { ALL, APP, PATCH, NONE }
 
-private fun matchOf(row: AppRowModel, needle: String): RowMatch {
+private fun matchOf(
+    row: AppRowModel,
+    needle: String,
+    matchesPatch: (PatchMetadata) -> Boolean,
+): RowMatch {
     if (needle.isEmpty()) return RowMatch.ALL
     val app = row.app
     val appMatches = app != null &&
         (app.displayName.contains(needle, ignoreCase = true) || app.packageName.contains(needle, ignoreCase = true))
     return when {
         appMatches -> RowMatch.APP
-        row.patches.any { it.matches(needle) } -> RowMatch.PATCH
+        row.patches.any(matchesPatch) -> RowMatch.PATCH
         else -> RowMatch.NONE
     }
 }
@@ -680,13 +719,7 @@ private fun HeaderRow(modifier: Modifier = Modifier) {
         Text(stringResource(Res.string.versions_column_app), style = style, color = color, modifier = Modifier.weight(APP_COLUMN_WEIGHT))
         Text(stringResource(Res.string.version_label_recommended), style = style, color = color, modifier = Modifier.width(RecommendedColumnWidth))
         Text(stringResource(Res.string.versions_column_supported), style = style, color = color, modifier = Modifier.weight(VERSIONS_COLUMN_WEIGHT))
-        Text(
-            stringResource(Res.string.source_card_patches),
-            style = style,
-            color = color,
-            textAlign = TextAlign.End,
-            modifier = Modifier.width(PatchesColumnWidth),
-        )
+        EndColumnLabel(stringResource(Res.string.source_card_patches), style, color, PatchesColumnWidth)
     }
 }
 
@@ -854,11 +887,16 @@ private fun AppRow(
 }
 
 @Composable
-private fun PatchPanel(row: AppRowModel, baseTag: String?, query: String) {
-    val shown = remember(row, query) {
+private fun PatchPanel(
+    row: AppRowModel,
+    baseTag: String?,
+    query: String,
+    matchesPatch: (PatchMetadata) -> Boolean,
+) {
+    val shown = remember(row, query, matchesPatch) {
         val needle = query.trim()
         (row.patches + row.removed)
-            .filter { needle.isEmpty() || it.matches(needle) }
+            .filter { needle.isEmpty() || matchesPatch(it) }
             .sortedWith(compareBy<PatchMetadata> { patchRank(it, row) }.thenBy { it.name.lowercase() })
     }
     val gridState = rememberLazyStaggeredGridState()
@@ -883,10 +921,16 @@ private fun PatchPanel(row: AppRowModel, baseTag: String?, query: String) {
             verticalArrangement = Arrangement.spacedBy(PanelGap),
         ) {
             if (shown.isEmpty()) {
-                Text(
-                    text = stringResource(Res.string.no_matches),
-                    style = MorpheTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                val trimmedQuery = query.trim()
+                MorpheSearchEmptyState(
+                    compact = true,
+                    subtitle = if (trimmedQuery.isNotEmpty()) {
+                        stringResource(Res.string.patch_selection_search_no_matches, trimmedQuery)
+                    } else {
+                        null
+                    },
+                    icon = if (trimmedQuery.isNotEmpty()) MorpheIcons.Search else null,
+                    modifier = Modifier.fillMaxWidth(),
                 )
             } else {
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -1031,7 +1075,7 @@ private fun PatchCell(
         }
         if (patch.description.isNotBlank()) {
             Text(
-                text = patch.description,
+                text = rememberTranslated(patch.description),
                 style = bodySmall,
                 color = scheme.onSurfaceVariant,
                 textDecoration = if (isRemoved) TextDecoration.LineThrough else null,
@@ -1050,7 +1094,7 @@ private fun PatchCell(
                         ) {
                             Text(title, style = labelSmall.copy(fontWeight = FontWeight.SemiBold), color = scheme.onSurface)
                             if (description.isNotBlank()) {
-                                Text(description, style = labelSmall, color = scheme.onSurfaceVariant)
+                                Text(rememberTranslated(description), style = labelSmall, color = scheme.onSurfaceVariant)
                             }
                         }
                     }

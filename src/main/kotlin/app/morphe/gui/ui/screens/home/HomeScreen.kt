@@ -22,6 +22,7 @@ import app.morphe.engine.model.VersionStatus
 import app.morphe.engine.patches.SupportedAppCatalog
 import app.morphe.engine.patches.resolveVersionStatus
 import app.morphe.engine.util.AdbException
+import app.morphe.engine.util.Logger
 import app.morphe.gui.BatchPatcherScreenRoute
 import app.morphe.gui.LocalExitApplication
 import app.morphe.gui.LocalIsPatching
@@ -38,9 +39,11 @@ import app.morphe.gui.data.model.PatchSourceType
 import app.morphe.gui.data.repository.AppUpdateManager
 import app.morphe.gui.data.repository.AppUpdateState
 import app.morphe.gui.data.repository.PatchSourceManager
+import app.morphe.gui.data.repository.writeManagerSources
 import app.morphe.gui.navigateComplex
 import app.morphe.gui.ui.components.LocalSettingsState
 import app.morphe.gui.ui.components.MorpheErrorBar
+import app.morphe.gui.ui.components.MorpheToastState
 import app.morphe.gui.ui.components.PatchSourceDialog
 import app.morphe.gui.ui.components.SettingsPage
 import app.morphe.gui.ui.components.SourcesPage
@@ -48,17 +51,22 @@ import app.morphe.gui.ui.screens.home.components.ForgetConfirmDialog
 import app.morphe.gui.ui.screens.home.components.FullScreenDropZone
 import app.morphe.gui.ui.screens.home.components.FullWindowDropOverlay
 import app.morphe.gui.ui.screens.home.components.HeaderBar
+import app.morphe.gui.ui.screens.home.components.HideAppConfirmDialog
+import app.morphe.gui.ui.screens.home.components.HomeAppEntry
 import app.morphe.gui.ui.screens.home.components.HomeBanners
 import app.morphe.gui.ui.screens.home.components.HomeSplitLayout
 import app.morphe.gui.ui.screens.home.components.PatchedAppDetailDialog
+import app.morphe.gui.ui.screens.home.components.UnhideAllConfirmDialog
 import app.morphe.gui.ui.screens.home.components.UninstallConfirmDialog
 import app.morphe.gui.ui.screens.home.components.VersionWarningDialog
+import app.morphe.gui.ui.screens.home.components.AppListFilter
 import app.morphe.gui.ui.screens.home.components.handleContinue
 import app.morphe.gui.ui.screens.home.components.openFilesPicker
 import app.morphe.gui.ui.screens.home.components.proceedToPatching
 import app.morphe.gui.ui.theme.Defaults
 import app.morphe.gui.ui.theme.backgrounds.startBackgroundMotion
 import app.morphe.gui.util.LocalPatchSourceHeader
+import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.gui.util.PatchException
 import app.morphe.gui.util.getUserMessage
 import app.morphe.gui.util.humanizePatchLoadError
@@ -72,11 +80,14 @@ import app.morphe.gui.util.sourceVersionMap
 import app.morphe.morphe_desktop.generated.resources.*
 import java.awt.Desktop
 import java.io.File
+import java.io.IOException
 import java.util.UUID
 import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -109,6 +120,7 @@ fun HomeScreenContent(
     val patchSourceManager: PatchSourceManager = koinInject()
     val batchPatchCoordinator: BatchPatchCoordinator = koinInject()
     val appUpdateManager: AppUpdateManager = koinInject()
+    val toastState: MorpheToastState = koinInject()
     val allSources by patchSourceManager.allSources.collectAsState()
     val blockedSources by patchSourceManager.blockedSources.collectAsState()
     val batchState by batchPatchCoordinator.state.collectAsState()
@@ -231,6 +243,63 @@ fun HomeScreenContent(
 
     var detailRecord by remember { mutableStateOf<PatchedAppRecord?>(null) }
     var inspectedPackage by remember { mutableStateOf<String?>(null) }
+    var hideConfirmEntry by remember { mutableStateOf<HomeAppEntry?>(null) }
+    var unhideAllConfirmCount by remember { mutableStateOf<Int?>(null) }
+    val hidePackagesWithToast: (Collection<String>) -> Unit = { pkgs ->
+        val clean = pkgs.filter { it.isNotBlank() }.distinct()
+        if (clean.isNotEmpty()) {
+            viewModel.hidePackages(clean)
+            if (inspectedPackage in clean && uiState.appListFilter != AppListFilter.HIDDEN) {
+                inspectedPackage = null
+            }
+            coroutineScope.launch {
+                toastState.show(getPluralString(Res.plurals.home_apps_hidden_toast, clean.size, clean.size))
+            }
+        }
+    }
+    val unhidePackagesWithToast: (Collection<String>) -> Unit = { pkgs ->
+        val clean = pkgs.filter { it.isNotBlank() }.distinct()
+        if (clean.isNotEmpty()) {
+            viewModel.unhidePackages(clean)
+            if (inspectedPackage in clean && uiState.appListFilter == AppListFilter.HIDDEN) {
+                inspectedPackage = null
+            }
+            coroutineScope.launch {
+                toastState.show(getPluralString(Res.plurals.home_apps_unhidden_toast, clean.size, clean.size))
+            }
+        }
+    }
+    val unhideAllWithToast: (Int) -> Unit = { count ->
+        viewModel.unhideAllPackages()
+        if (uiState.appListFilter == AppListFilter.HIDDEN) {
+            inspectedPackage = null
+        }
+        if (count > 0) {
+            coroutineScope.launch {
+                toastState.show(getPluralString(Res.plurals.home_apps_unhidden_toast, count, count))
+            }
+        }
+    }
+    hideConfirmEntry?.let { entry ->
+        HideAppConfirmDialog(
+            entry = entry,
+            onDismiss = { hideConfirmEntry = null },
+            onConfirm = {
+                hideConfirmEntry = null
+                hidePackagesWithToast(listOf(entry.packageName))
+            },
+        )
+    }
+    unhideAllConfirmCount?.let { count ->
+        UnhideAllConfirmDialog(
+            count = count,
+            onDismiss = { unhideAllConfirmCount = null },
+            onConfirm = {
+                unhideAllConfirmCount = null
+                unhideAllWithToast(count)
+            },
+        )
+    }
     val onShowDetail: (PatchedAppRecord) -> Unit = { detailRecord = it }
     LaunchedEffect(uiState.isAnalyzing, uiState.apkInfo?.filePath) {
         if (uiState.isAnalyzing || uiState.apkInfo != null) inspectedPackage = null
@@ -336,13 +405,44 @@ fun HomeScreenContent(
         )
     }
 
+    val importSources: (List<PatchSource>) -> Unit = { imported ->
+        coroutineScope.launch {
+            val added = patchSourceManager.importSources(imported)
+            val skipped = imported.size - added
+            toastState.show(
+                if (skipped == 0) {
+                    getPluralString(Res.plurals.sources_import_added, added, added)
+                } else {
+                    getString(Res.string.sources_import_added_and_skipped, added, skipped)
+                }
+            )
+        }
+    }
+    val exportSources: () -> Unit = {
+        coroutineScope.launch {
+            val file = MorpheFilePicker.saveFile(
+                title = getString(Res.string.sources_export),
+                baseName = "morphe_sources",
+                extension = "json",
+            ) ?: return@launch
+            val message = try {
+                withContext(Dispatchers.IO) { file.writeText(writeManagerSources(allSources)) }
+                Res.string.sources_export_success
+            } catch (e: IOException) {
+                Logger.error("Failed to export sources", e)
+                Res.string.sources_export_failed
+            }
+            toastState.show(getString(message))
+        }
+    }
+
     var openChangelogToken by remember { mutableIntStateOf(0) }
     var isChangelogOpen by remember { mutableStateOf(false) }
 
     detailRecord?.let { record ->
         val recordSources = remember(record, allSources) { viewModel.activePatchSourcesFor(record) }
         val compSources = remember(record, allSources) { viewModel.compatiblePatchSourcesFor(record.packageName) }
-        val updateInfo = remember(record) { viewModel.recallUpdateInfo(record) }
+        val updateInfo = remember(record, uiState.updateInfoByPackage) { viewModel.recallUpdateInfo(record) }
         PatchedAppDetailDialog(
             record = record,
             state = uiState.patchedStates[record.packageName] ?: PatchedAppState.PATCHED,
@@ -587,7 +687,6 @@ fun HomeScreenContent(
                             onDismissUpdateVersion = { viewModel.dismissUpdateForVersion() },
                             onDismissMultiSourceHint = { viewModel.dismissMultiSourceHint() },
                             onManageSources = { openPage(HomePage.SOURCES) },
-                            onDismissSourcesFailed = { viewModel.dismissSourcesFailedBanner() },
                             onShowChangelog = {
                                 isChangelogOpen = true
                                 openChangelogToken++
@@ -619,6 +718,8 @@ fun HomeScreenContent(
                                         sources = allSources,
                                         blockedSources = blockedSources,
                                         sourceDetails = details,
+                                        sortMode = uiState.sourceSortMode,
+                                        onSortModeChange = viewModel::setSourceSortMode,
                                         totalPatches = snapshot?.unionPatches?.size ?: 0,
                                         totalApps = remember(details) { details.values.flatMap { d -> d.apps.map { it.packageName } }.toSet().size },
                                         onChannelChange = { source, preRelease -> viewModel.setSourceChannel(source, preRelease) },
@@ -635,7 +736,7 @@ fun HomeScreenContent(
                                                 viewModel.retryLoadPatches()
                                             }
                                         },
-                                        isLoading = uiState.isLoadingPatches,
+                                        isLoading = uiState.isUpdatingSources,
                                         reloadingSourceIds = uiState.reloadingSourceIds,
                                         onToggleEnabled = { id, enabled ->
                                             coroutineScope.launch {
@@ -645,6 +746,8 @@ fun HomeScreenContent(
                                         onAdd = { source, position ->
                                             coroutineScope.launch { patchSourceManager.addSource(source, position - 1) }
                                         },
+                                        onImport = importSources,
+                                        onExport = exportSources,
                                         onEdit = { updated, orderedIds ->
                                             coroutineScope.launch {
                                                 patchSourceManager.updateSource(updated)
@@ -695,6 +798,10 @@ fun HomeScreenContent(
                                         onBatchPatchSelected = { pkgs ->
                                             viewModel.enqueueBatchTargets(pkgs.map { BatchTarget(it) })
                                         },
+                                        onRequestHideApp = { hideConfirmEntry = it },
+                                        onHidePackages = hidePackagesWithToast,
+                                        onUnhidePackages = unhidePackagesWithToast,
+                                        onRequestUnhideAll = { unhideAllConfirmCount = it },
                                         selectedPackage = inspectedPackage,
                                         onSelectPackage = { inspectedPackage = it },
                                         groupBySource = uiState.groupBySource,

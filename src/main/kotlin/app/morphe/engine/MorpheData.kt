@@ -38,6 +38,9 @@ object MorpheData {
     /** Directory for cached app icons extracted from APKs. */
     val appIconsDir: File by lazy { File(root, "app-icons").also { it.mkdirs() } }
 
+    /** Directory for cached content translations. */
+    val translationsDir: File by lazy { File(root, "translations").also { it.mkdirs() } }
+
     /** Directory for temporary patcher scratch files. */
     val tmpDir: File by lazy { File(root, "tmp").also { it.mkdirs() } }
 

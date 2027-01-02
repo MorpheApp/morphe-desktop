@@ -15,6 +15,9 @@
     <string name="close">Bağla</string>
     <string name="trust">Etibar et</string>
     <string name="delete">Sil</string>
+    <string name="hide">Gizlət</string>
+    <string name="hidden">Gizlədildi</string>
+    <string name="unhide">Göstər</string>
     <string name="disabled_while_patching">Yamaqlama zamanı söndürülür</string>
     <string name="drop_apk_here">APK(s)-nı bura burax</string>
     <string name="release_to_drop">Atmaq üçün buraxın</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s tətbiqi silinsin?</string>
     <string name="home_dialog_uninstall_message">Bu, %1$s tətbiqini qoşulmuş cihazdan silir. Aşağıda başqa cür seçmədiyiniz halda, diskdəki yamaqlanmış APK və tarixçəniz saxlanılır</string>
     <string name="home_dialog_uninstall_also_forget">Həmçinin "Tətbiqləriniz" bölməsindən silinsin</string>
+    <string name="home_dialog_hide_title">%1$s gizlədilsin?</string>
+    <string name="home_dialog_hide_message">%1$s tətbiqlər siyahısından gizlədiləcək. Onu istənilən vaxt "Gizli" bölməsindən bərpa edə və ya axtarış vasitəsilə tapa bilərsiniz</string>
+    <string name="home_dialog_unhide_all_title">Bütün tətbiqlər göstərilsin?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Mənbələri idarə et</string>
     <string name="home_header_multi_source_hint">Aktivləşdirilmiş hər bir mənbədən olan yamaqlar birləşdirilir. Yuxarıdakı mənbələr düyməsindən idarə edin</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Hamısı</string>
     <string name="home_filter_updates">Yenilənmələr</string>
     <string name="home_filter_on_device">Cihazdadır</string>
+    <string name="home_filter_hidden">Gizlədildi</string>
+    <string name="home_all_apps_hidden_title">Bütün tətbiqlər gizlidir</string>
+    <string name="home_all_apps_hidden_subtitle">Kataloqdakı bütün tətbiqləri gizlətmisiniz</string>
+    <string name="home_no_hidden_apps">Gizlədilən tətbiqlər yoxdur</string>
     <string name="home_group_by_source">Mənbəyə görə</string>
     <string name="home_group_other">Digər</string>
     <string name="home_card_recommended_version">Tövsiyə olunur · %1$s</string>
@@ -272,9 +282,21 @@
     <string name="home_greeting_super_late_3">Artıq bu yerdə, oyaq qal və yamaqla</string>
     <string name="home_greeting_super_late_4">Sən və serverlər, ikiniz də oyaqsınız</string>
     <string name="home_greeting_super_late_5">Gecəcil və səmərəli</string>
+    <string name="home_greeting_halloween_1">Hiylə yaxud yamaq?</string>
+    <string name="home_greeting_halloween_2">Bu APK-larda heç bir cin yoxdur, yoxladıq</string>
+    <string name="home_greeting_halloween_3">Sehrli mövsüm, yeni yamaqlar</string>
+    <string name="home_greeting_halloween_4">Buralara dəhşətli yamaqlar gəlir</string>
+    <string name="home_greeting_winter_1">Bayramınız mübarək, təzə yamaqlar</string>
+    <string name="home_greeting_winter_2">Qar yağsın, yamaqlansın</string>
+    <string name="home_greeting_winter_3">Yeni il, yeni yamaqlar</string>
+    <string name="home_greeting_winter_4">Qarların arasından yamaqlayaraq</string>
+    <string name="home_greeting_new_year_1">Yeni İliniz Mübarək!</string>
+    <string name="home_greeting_new_year_2">Təzə yamaqlar üçün geri sayım</string>
+    <string name="home_greeting_new_year_3">Yeni il, eyni reklamsız tətbiqlər</string>
+    <string name="home_greeting_new_year_4">Köhnə versiyalara əlvida, yenilərə salam</string>
     <string name="home_action_reinstall_to_device">Təkrar quraşdır (ADB)</string>
-    <string name="home_drag_overlay_title">Yamamaq üçün APK(lar)ı istənilən yerə buraxın</string>
-    <string name="home_drag_overlay_subtitle">Hazırlamaq &amp; yoxlamaq üçün 1 fayl buraxın · Toplu Yamamaq bölməsini açmaq üçün 2+ fayl buraxın</string>
+    <string name="home_drag_overlay_title">Yamaqlamaq üçün APK(lar)ı istənilən yerə buraxın</string>
+    <string name="home_drag_overlay_subtitle">Hazırlamaq &amp; yoxlamaq üçün 1 fayl buraxın · Toplu Yamaqlama bölməsini açmaq üçün 2+ fayl buraxın</string>
     <string name="home_filter_pin_tooltip">Əsas səhifəni bu tabda aç</string>
     <string name="home_filter_pinned_tooltip">Əsas səhifə bu tabda açılır</string>
     <string name="home_filter_pin_description">Əsas səhifəni %1$s-də aç</string>
@@ -286,6 +308,9 @@
     <string name="home_action_update">Yenilə</string>
     <string name="home_action_repatch">Yenidən yamaqla</string>
     <string name="home_action_uninstalling">Silinir…</string>
+    <string name="home_action_hide_app">Tətbiqi gizlət</string>
+    <string name="home_action_unhide_app">Tətbiqi göstər</string>
+    <string name="home_action_unhide_all">Hamısını göstər</string>
     <string name="home_detail_source_apk_label">Mənbə APK</string>
     <string name="home_detail_patch_bundle_label">Yamaq paketi</string>
     <string name="home_detail_no_sources_enabled">Heç bir mənbə aktivləşdirilməyib</string>
@@ -359,7 +384,7 @@
     <string name="patch_selection_continue_on_error_description">Xəta baş verdikdə davam et</string>
     <string name="patch_selection_no_patches_found">Heç bir yamaq tapılmadı</string>
     <string name="patch_selection_no_source_patches_for_app">Aktiv edilmiş mənbələrinizin heç birində bu tətbiq üçün yama yoxdur</string>
-    <string name="patch_selection_no_search_matches">Axtarışınıza uyğun yamaq tapılmadı</string>
+    <string name="patch_selection_search_no_matches">"%1$s" ilə uyğun gələn yamaq tapılmadı</string>
     <string name="patch_selection_action_patch">Yamaqla (%1$d)</string>
     <string name="patch_selection_filter_selected">Seçilib</string>
     <string name="patch_selection_configure_options_description">Seçimləri tənzimləyin</string>
@@ -390,7 +415,7 @@
     <string name="patch_selection_arch_keep">saxla</string>
     <string name="patch_selection_arch_strip">təmizlə</string>
     <string name="patch_selection_arch_not_in_apk">apk-da yoxdur</string>
-    <string name="patch_selection_no_matches_in_bundle">Bu paketdə uyğunluq tapılmadı</string>
+    <string name="patch_selection_bundle_search_no_matches">Bu paketdə "%1$s" ilə uyğun gələn yamaq tapılmadı</string>
     <string name="patch_selection_error_patches_file_missing">Yama faylı yoxdur və endirilə bilmədi: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Yamaqları siyahıya almaq mümkün olmadı: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Ekvivalent CLI əmrinə ön baxış</string>
@@ -464,6 +489,32 @@
     <string name="patching_banner_native_libs_kept">Saxlanılanlar</string>
     <string name="patching_banner_native_libs_stripped">Təmizlənənlər</string>
     <string name="patching_error_failed_patches">Xətaya uğrayan yamaqlar: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Tətbiqiniz mükəmməl bir şeyə döndərilir... 🏆</string>
+    <string name="patcher_message_2">Köhnə tətbiqlərə yeni fokuslar öyrədirik… 🎩</string>
+    <string name="patcher_message_3">Tətbiqinizə rəqəmsal qurulma imkanı veririk... 🔧</string>
+    <string name="patcher_message_4">Rəqəmsal sehr düzəldilir… ☕ </string>
+    <string name="patcher_message_5">Qəhvə fasiləsi tövsiyə olunur... ☕ </string>
+    <string name="patcher_message_6">Bayıra bax, orada hava çox gözəldir… 🌤️</string>
+    <string name="patcher_message_7">1 və 0-ların sazlanması… 🤖 </string>
+    <string name="patcher_message_8">Rəqəmsal makaron açılır... 🍝 </string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Yamaqlanmayan tətbiqdəki səhvləri bərpa edir...  🪲</string>
+    <string name="patcher_message_10">Əla yamaqlar, gözləməyə dəyər... ⏳ </string>
+    <string name="patcher_message_11">Piksellər parıldayana qədər cilalanır... 💎 </string>
+    <string name="patcher_message_12">Kapitan "Yamaqlama irəliləyişdədir" işarəsini söndürənə qədər yerinizdə qalın... 💺✈️ </string>
+    <string name="patcher_message_13">Yamaqlanan tətbiqinizi hazırlayırıq, isti və təzə... 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Bayt-kodla nəzakətlə şərtlər müzakirə olunur... 🤝 </string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Bütün sistemlər nominaldır... yamaqlanma işi cizgisi sabitdir... 🚀 </string>
+    <string name="patcher_message_16">Rəqəmsal limondan çıxan şirə kimi əlavə gücü sıxır... 🍋 </string>
+    <string name="patcher_message_17">Tətbiqi yeni, daha yaxşı özünü təqdir etməyə həvəsləndirir... 🌱 </string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Tətbiqin superpozisiyasını yamaqlanmamışdan yamaqlanmışa dəyişdirir... 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Tətbiqinizin hərarəti var və yeganə resept daha çox yamaqdır... 🩺🔔 </string>
+    <string name="patcher_message_20">Lazımsız olanı silirəm. Zəhmət olmasa, gözləyin... 🗑️ </string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Başqasını yamaqla</string>
     <string name="patcher_report_title">Yamaqlama hesabatı</string>
@@ -621,7 +672,7 @@
     <string name="icon_studio_toggle_underline">Altıxətli</string>
     <string name="icon_studio_toggle_strike">Üstüxətli</string>
     <string name="icon_studio_adjust_spacing">Məsafə</string>
-    <string name="icon_studio_default_font">Defolt şrift</string>
+    <string name="icon_studio_default_font">İlkin şrift</string>
     <string name="icon_studio_add_file_button">Fayl əlavə et</string>
     <string name="icon_studio_background_label">Arxa plan</string>
     <string name="icon_studio_background_solid">Bütöv rəng</string>
@@ -659,6 +710,36 @@
     <string name="sources_page_summary">%2$d 'dən %1$d aktiv, %4$d tətbiq üzrə %3$d yamaq</string>
     <string name="sources_page_priority_hint">Mənbələrin üstünlüyünü təyin etmək üçün sürüklə. İki mənbə eyni yamağı ehtiva etdikdə daha kiçik rəqəmlər üstünlük təşkil edir</string>
     <string name="sources_page_reloading">Mənbələri yenidən yükləyir…</string>
+    <string name="sources_page_reorder_disabled_hint">Mənbələri prioritet sırasına düzmək üçün Manual çeşidləməyə keçin və filtrləri təmizləyin</string>
+    <string name="sources_sort_manual">Əl ilə</string>
+    <string name="sources_sort_enabled_first">Əvvəlcə aktivləşdirilmiş</string>
+    <string name="sources_sort_last_updated">Axırıncı dəfə yeniləndi</string>
+    <string name="sources_sort_name_asc">Ad (A-dan Z-yə)</string>
+    <string name="sources_sort_name_desc">Ad (Z-dən A-ya)</string>
+    <string name="sources_filter_all">Hamısı</string>
+    <string name="sources_filter_enabled">Aktivdir</string>
+    <string name="sources_filter_disabled">Qapalıdı</string>
+    <string name="sources_filter_needs_attention">Diqqət tələb edir</string>
+    <string name="sources_search_hint">Mənbələri və ya tətbiqləri axtar</string>
+    <string name="sources_search_no_matches">"%1$s" sorğusuna uyğun mənbə tapılmadı</string>
+    <string name="sources_filter_empty_enabled">Heç bir aktiv mənbə yoxdur</string>
+    <string name="sources_filter_empty_disabled">Heç bir deaktiv mənbə yoxdur</string>
+    <string name="sources_filter_empty_issues">Diqqət tələb edən mənbə yoxdur</string>
+    <string name="sources_clear_filters">Bütün mənbələri göstər</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Menecerdən idxal et</string>
+    <string name="sources_import_step_export">Morphe Manager-də Ayarlar → Ehtiyat nüsxə → Morphe ayarları bölməsini açın və Eksport düyməsini basın</string>
+    <string name="sources_import_step_save">Mənbələr seçimini saxlayın və faylı yadda saxlayın</string>
+    <string name="sources_import_step_choose">Faylı bu kompüterə köçürün və aşağıdan seçin</string>
+    <string name="sources_import_local_note">Yerli .mpp faylları idxal edilmir. Onları "Mənbə əlavə et" vasitəsilə yenidən əlavə edin</string>
+    <string name="sources_import_choose_file">Faylı seçin</string>
+    <string name="sources_import_error_invalid">Bu, Morphe Manager-dən eksport edilmiş ayarlar faylı deyil</string>
+    <string name="sources_import_error_empty">Bu faylda idxal ediləcək mənbələr yoxdur. Onu Menecerdən eksport edərkən Mənbələr seçimini edin</string>
+    <string name="sources_import_added_and_skipped">%1$d əlavə edildi, %2$d ötürüldü</string>
+    <string name="sources_export">Menecer üçün ixrac et</string>
+    <string name="sources_export_local_note">Yerli .mpp faylları daxil edilməyib</string>
+    <string name="sources_export_success">Mənbələr ixrac edildi. Menecerdə faylı "Mövcud olanla birləşdir" seçimi ilə idxal edin</string>
+    <string name="sources_export_failed">Mənbələri ixrac etmək olmadı</string>
     <string name="source_card_version">Versiya</string>
     <string name="source_card_refresh_tooltip">Yenidən yoxla</string>
     <string name="source_card_refresh_description">%1$s-i yenidən yoxla</string>
@@ -697,6 +778,7 @@
     <string name="source_card_priority">Prioritet %1$d</string>
     <string name="source_card_enable_description">%1$s 'ı aktivləşdir</string>
     <string name="versions_search_hint">Versiyaları axtar</string>
+    <string name="versions_rail_search_no_matches">"%1$s" sorğusuna uyğun versiya tapılmadı</string>
     <string name="versions_in_use">İstifadədə</string>
     <string name="versions_downloaded">Yüklənildi</string>
     <string name="versions_following_stable">Stabili izləyir</string>
@@ -719,6 +801,7 @@
     <string name="versions_universal_scope">İstənilən tətbiq</string>
     <string name="versions_new_app">Yeni tətbiq</string>
     <string name="versions_search_apps_and_patches">Tətbiqləri və yamaqları axtar</string>
+    <string name="versions_search_no_matches">"%1$s" sorğusuna uyğun tətbiq və ya yamaq tapılmadı</string>
     <string name="versions_patch_removed">Silindi</string>
     <string name="versions_patch_off">Standart olaraq qapalı</string>
     <string name="versions_patch_off_tip">Əl ilə aktivləşdirilməyibsə, standart olaraq bağlıdır</string>
@@ -840,8 +923,8 @@
     <string name="home_multi_source_hint_title">Çoxlu yamaq mənbəyi aktivləşdirildi</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Açıq Mənbə lisenziyaları</string>
-    <string name="licenses_dialog_empty_failed">// lisenziyaları yükləmək mümkün olmadı</string>
-    <string name="licenses_dialog_empty_no_matches">// uyğunluq tapılmadı</string>
+    <string name="licenses_dialog_empty_failed">Lisenziyaları yükləmək mümkün olmadı</string>
+    <string name="licenses_search_no_matches">"%1$s" sorğusuna uyğun kitabxana tapılmadı</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d uyğun gəldi</string>
     <string name="licenses_search_placeholder">Kitabxanaları, SPDX id, uniqueId axtarın…</string>
     <string name="licenses_row_authors_label">Müəlliflər</string>
@@ -850,7 +933,7 @@
     <string name="licenses_notice_button">Xəbərdarlıq</string>
     <string name="licenses_notice_title">Morphe Bildirişi</string>
     <string name="licenses_notice_subtitle">Tələb olunan müəlliflik hüququ və zəmanət bəyanatı (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// tam lisenziya mətni dəstəyə daxil edilməyib</string>
+    <string name="licenses_text_not_bundled">Tam lisenziya mətni dəstəyə daxil edilməyib</string>
     <string name="licenses_text_open_canonical">Kanonik lisenziya mətnini açın:</string>
     <string name="licenses_text_open_license_button">Lisenziyanı aç</string>
     <!-- Settings -->
@@ -891,7 +974,7 @@
     <string name="settings_language_display_title">Ekran dili</string>
     <string name="settings_language_display_desc">Crowdin-də icma tərəfindən tərcümə edilib</string>
     <string name="settings_reset_appearance">Görünüşü sıfırla</string>
-    <string name="settings_search_no_results_for">"%1$s" sorğusuna uyğun heç nə tapılmadı</string>
+    <string name="settings_search_no_results_for">"%1$s" sorğusuna uyğun tənzimləmə tapılmadı</string>
     <string name="settings_lock_title">%1$s yamaqlanır</string>
     <string name="settings_lock_title_unknown">Yamaqlanma</string>
     <string name="settings_lock_description">Yamaqlama prosesi davam edərkən yamaqlama nəticəsinə təsir edən parametrlər kilidlənir. Görünüş parametrləri mövcud qalır</string>
@@ -931,7 +1014,7 @@
     <string name="settings_after_install_subtitle">Qoşulmuş cihaz tələb olunur</string>
     <string name="settings_signing_subtitle">Yamaqlanmış APK-ları imzalamaq üçün istifadə olunan Keystore</string>
     <string name="settings_signing_keystore_title">Açar ehtiyatı</string>
-    <string name="settings_signing_same_key_note">Android tətbiqi yalnız eyni açarla imzalanmış olduqda yeniləyir. Quraşdırılmış tətbiq fərqli açardan istifadə edirsə, burada həmin açarlar anbarını seçin</string>
+    <string name="settings_signing_same_key_note">Android tətbiqi yalnız eyni açarla imzalanmış halda yeniləyir. Quraşdırılmış tətbiq fərqli açardan istifadə edirsə, həmin açar anbarını burada seçin. Morphe Manager öz açarını Parametrlər → Yedəkləmə → İmzalama açarı bölməsində ixrac edir</string>
     <string name="settings_strip_libs_subtitle">Yamaqlanmış APK-da yalnız seçilmiş arxitekturalar saxlanılır</string>
     <string name="settings_developer_subtitle">Yamaq tərtibatçıları üçün</string>
     <string name="settings_about_up_to_date">Yenilənib</string>
@@ -960,7 +1043,7 @@
     <string name="settings_notifications_desc">Yamaqlama və ya quraşdırma fonda başa çatdıqda bildiriş göstər</string>
     <string name="settings_notifications_test">Test göndər</string>
     <string name="settings_notifications_patching_title">Yamaqlama başa çatdı</string>
-    <string name="settings_notifications_patching_desc">Yamaqlama uğurlu olduqda və ya uğursuz olduqda bildiriş göndər</string>
+    <string name="settings_notifications_patching_desc">Təkli və ya toplu yamalama uğurlu olduqda və ya uğursuz olduqda bildiriş göndər</string>
     <string name="settings_notifications_install_title">Quraşdırma başa çatdı və ya uğursuz oldu</string>
     <string name="settings_notifications_install_desc">Quraşdırma cihazda başa çatdıqda və ya uğursuz olduqda bildiriş göndər</string>
     <string name="settings_notifications_sound_title">Səs çalınsın</string>
@@ -980,6 +1063,7 @@
     <string name="settings_cache_desc_logs">Tətbiq loq faylları və cihazın logcat dump-ları</string>
     <string name="settings_cache_desc_app_icons">APK-lar, cihazlar və Play Store-dan olan ikonlar</string>
     <string name="settings_cache_desc_avatars">Keşlənmiş töhfəçilər və dəstəkləyici avatarları</string>
+    <string name="settings_cache_desc_translations">Dəyişikliklər siyahısının və yamaq təsvirlərinin keşlənmiş tərcümələri</string>
     <string name="settings_cache_desc_downloaded_apks">Köməkçi tətbiqlər tərəfindən yüklənmiş orijinal APK-lar</string>
     <string name="settings_preview_title">Canlı önizləmə</string>
     <string name="settings_preview_subtitle">Dəyişikliklər dərhal tətbiq olunur</string>
@@ -1017,13 +1101,21 @@
     <string name="notification_installed_title">%1$s quraşdırıldı</string>
     <string name="notification_installed_body">%1$s üzərində quraşdırıldı</string>
     <string name="notification_install_failed_title">%1$s quraşdırıla bilmədi</string>
+    <string name="notification_batch_patch_partial_title">Toplu yamaqlama bitdi</string>
+    <string name="notification_batch_patch_partial_body">%1$d yamaqlandı, %2$d uğursuz oldu</string>
+    <string name="notification_batch_install_partial_body">%2$s üzərində %1$d uğursuz oldu</string>
+    <string name="notification_mounted_title">%1$s montaj edilib</string>
+    <string name="notification_mounted_body">%1$s üzərində montaj edilib</string>
+    <string name="notification_mount_failed_title">%1$s montaj edilə bilmədi</string>
     <string name="notification_test_title">Test bildirişi</string>
     <string name="notification_test_body">Yamaqlama və ya quraşdırma arxa planda başa çatdıqda bildirişlər burada görünəcək</string>
     <!-- Settings - Appearance -->
     <string name="settings_section_language">Dil</string>
     <string name="settings_language_dialog_title">Tətbiq dili</string>
     <string name="settings_language_translate_title">Morphe-ni tərcümə etməyə kömək edin</string>
-    <string name="settings_language_search_no_results">Nəticə tapılmadı</string>
+    <string name="settings_language_search_no_matches">"%1$s" sorğusuna uyğun dil tapılmadı</string>
+    <string name="settings_appearance_translation_language">Məzmunu bu dilə tərcümə et</string>
+    <string name="settings_appearance_translation_language_automatic_description">Tətbiq dili və ya tətbiq ingilis dilində olduqda sistem dili</string>
     <string name="settings_section_theme">Mövzu</string>
     <string name="settings_appearance_theme_mode">Kolorit rejimi</string>
     <string name="settings_theme_light">İşıqlı</string>
@@ -1043,7 +1135,7 @@
     <string name="settings_accent_remove_color_description">Saxlanılmış rəngi sil</string>
     <string name="settings_section_app_cards">Tətbiq kartları</string>
     <string name="settings_app_cards_color_all">Hər bir kart üçün rəng</string>
-    <string name="settings_app_cards_color_all_desc">Fərdi olaraq özəlləşdirdiyiniz kartlar öz rənglərini saxlayır</string>
+    <string name="settings_app_cards_reset_overrides">Dəyişiklikləri sıfırla</string>
     <string name="settings_toggle_app_icons_label">Çatışmayan tətbiq ikonlarını yüklə</string>
     <string name="settings_toggle_app_icons_desc">Yerli olaraq və ya qoşulmuş cihazda tapılmayan tətbiqlər üçün publicmetadata.co.uk saytından Play Store ikonlarını əldə edir və onları 30 gün ərzində keşləyir. Tətbiqin paket adını göndərir. Söndürüldükdə, tətbiqlər öz ilkin ikonlarını göstərir</string>
     <string name="settings_appearance_more_apps_card">Daha çox tətbiq kartı</string>
@@ -1063,6 +1155,8 @@
     <string name="settings_background_particles">Zərrəciklər</string>
     <string name="settings_background_lava">Lava çırağı</string>
     <string name="settings_background_matrix">Matris</string>
+    <string name="settings_background_halloween">Cadugərlər bayramı</string>
+    <string name="settings_background_fireworks">Fişənglər</string>
     <string name="settings_background_random">Təsadüfi</string>
     <string name="settings_background_random_active">Hazırda oxunur: %1$s</string>
     <string name="settings_background_random_interval_title">Fonu dəyişdir</string>
@@ -1074,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">Hər üç yerli təqvim günündən bir dəyişir</string>
     <string name="settings_toggle_parallax_label">Paralaks effekti</string>
     <string name="settings_toggle_parallax_desc">Arxa fon siçanla birlikdə sürüşür</string>
+    <string name="settings_appearance_seasonal_themes">Mövsümi mövzular</string>
+    <string name="settings_appearance_seasonal_themes_description">Bayramlar zamanı şənlik fonları və təbrikləri</string>
+    <string name="settings_appearance_seasonal_background_notice">Mövsümi mövzular aktiv olduğu halda %1$s fonu %2$s-ə qədər aktivdir</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Ekspert rejimi</string>
     <string name="settings_toggle_expert_mode_desc">Yamaq seçimi və konfiqurasiyası üzərində tam nəzarət</string>
@@ -1081,7 +1178,7 @@
     <string name="settings_toggle_route_links_label">Keçidləri yamaqlanmış tətbiqə yönləndir</string>
     <string name="settings_toggle_route_links_desc">Dəstəklənən veb keçidlərini brauzer və ya orijinal tətbiq əvəzinə yamaqlanmış tətbiqdə açın</string>
     <string name="settings_toggle_disable_stock_links_label">Orijinal tətbiqin keçidlərini də söndürün</string>
-    <string name="settings_toggle_disable_stock_links_desc">Ad dəyişdirme yamağı istifadə edildikdə və orijinal tətbiq quraşdırıldıqda tətbiq olunur</string>
+    <string name="settings_toggle_disable_stock_links_desc">Ad dəyişdirmə yamağı istifadə edildikdə və orijinal tətbiq quraşdırıldıqda tətbiq olunur</string>
     <string name="settings_section_signing">İmzalama</string>
     <string name="settings_section_strip_libs">Kitabxanaları təmizlə</string>
     <string name="settings_toggle_developer_options_label">Tərtibatçı seçimləri</string>
@@ -1107,7 +1204,7 @@
     <string name="settings_original_apks_mode_move">Köçür</string>
     <string name="settings_original_apks_mode_desc_copy">Yamaqlandıqdan sonra yenidən təkrar yamaqlana bilməsi üçün hər tətbiqin orijinal APK-sını kopyalayır. Hər tətbiqin yalnız ən son versiyası saxlanılır</string>
     <string name="settings_original_apks_mode_desc_move">Yamaqlandıqdan sonra hər tətbiqin orijinal APK-sını seçdiyiniz yerdən silərək köçürür. Hər tətbiqin yalnız ən son versiyası saxlanılır</string>
-    <string name="settings_original_apks_mode_desc_off">Orijinal APK-lar saxlanılmır. Yenidən yamaqlama seçdiyiniz APK-nın hələ də orada qalmasın tələb edir</string>
+    <string name="settings_original_apks_mode_desc_off">Orijinal APK-lar saxlanılmır. Yenidən yamaqlama seçdiyiniz APK-nın hələ də orada qalmasını tələb edir</string>
     <string name="settings_original_apks_kept_title">Orijinal APK-lar saxlanıldı</string>
     <string name="settings_original_apks_open_button">Qovluğu aç</string>
     <string name="settings_original_apks_confirm_title">Saxlanılan orijinal APK-lar silinsin?</string>
@@ -1135,12 +1232,15 @@
     <string name="settings_cache_confirm_app_icons_title">Tətbiq simvolu keşini təmizləsin?</string>
     <string name="settings_cache_confirm_app_icons_message">Bu, Play Store-dan yüklənilənlər də daxil olmaqla bütün tətbiq ikonlarını silir. Tətbiqlər yenidən göstərildikdə onlar geri qayıdır</string>
     <string name="settings_cache_category_downloaded_apks">Yüklənilmiş APK-lar</string>
+    <string name="settings_cache_category_translations">Tərcümələr</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Yüklənilmiş APK-lar silinsin?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Bu, köməkçi tətbiqlər tərəfindən yüklənmiş orijinal APK-ları siləcək. Saxlanılan orijinallar və yamalanmış tətbiqlərə təsir etmir</string>
+    <string name="settings_cache_confirm_translations_title">Tərcümələr təmizlənsin?</string>
+    <string name="settings_cache_confirm_translations_message">Bu, keşlənmiş dəyişikliklər siyahısı və yamaların təsviri tərcümələrini silir. Ehtiyac olduqda onlar yenidən yüklənəcək</string>
     <string name="settings_cache_category_cleared">%1$s təmizləndi</string>
     <string name="settings_cache_category_clear_failed">%1$s təmizlənə bilmədi</string>
     <string name="settings_cache_confirm_title">Keşi təmizləsin?</string>
-    <string name="settings_cache_confirm_message">Bu, yüklənmiş yamaları, yüklənmiş APK-ları, loqları, müvəqqəti faylları, tətbiq ikonlarını və avatarları silir. Yamalar, ikonlar və avatarlar lazım olduqda yenidən yüklənir</string>
+    <string name="settings_cache_confirm_message">Bu, yüklənmiş yamaları, yüklənmiş APK-ları, loqları, müvəqqəti faylları, tətbiq ikonlarını, avatarları və tərcümələri silir. Yamalar, ikonlar, avatarlar və tərcümələr ehtiyac olduqda yenidən yüklənir</string>
     <string name="settings_storage_open_app_data_button">Tətbiq məlumatlarını aç</string>
     <string name="settings_storage_open_logs_button">Jurnalları aç</string>
     <string name="settings_section_about">Haqqında</string>
@@ -1188,7 +1288,7 @@
     <!-- Settings - Keystore Info Dialog -->
     <string name="settings_cert_info_title">Sertifikat məlumatı</string>
     <string name="settings_cert_info_alias">Ləqəb</string>
-    <string name="settings_cert_info_issuer">Problem sahibi</string>
+    <string name="settings_cert_info_issuer">Verən</string>
     <string name="settings_cert_info_valid_from">Etibarlılıq başlanğıcı</string>
     <string name="settings_cert_info_valid_until">Etibarlılıq sonu</string>
     <string name="settings_cert_info_sha256">SHA-256 barmaq izi</string>
@@ -1318,7 +1418,7 @@
     <string name="handoff_headline_mounted">%1$s **quraşdırıldı.**</string>
     <string name="handoff_headline_not_installed">%1$s **yamaqlandı, lakin quraşdırılmadı.**</string>
     <string name="handoff_headline_not_mounted">%1$s **yamaqlandı, lakin quraşdırılmadı.**</string>
-    <string name="handoff_headline_failed">%1$s **alınmadı.**</string>
+    <string name="handoff_headline_failed">%1$s **uğursuz oldu.**</string>
     <string name="handoff_headline_cancelled">%1$s **ləğv edildi.**</string>
     <string name="handoff_lede_installed">%1$s cihazına quraşdırıldı və açmağa hazırdır</string>
     <string name="handoff_lede_mounted">Yenidən başladılana qədər %1$s üzərində standart tətbiqin yerinə quraşdırıldı</string>
@@ -1340,7 +1440,7 @@
     <string name="handoff_fact_patches">Yamaqlar</string>
     <string name="handoff_fact_signed">İmzalandı</string>
     <string name="handoff_fact_file">Fayl</string>
-    <string name="handoff_key_default">Defolt açar</string>
+    <string name="handoff_key_default">İlkin açar</string>
     <string name="handoff_key_custom">Fərdi açar</string>
     <string name="handoff_open_folder">Qovluğu aç</string>
     <string name="handoff_copy_path">Yolu köçür</string>
@@ -1401,7 +1501,7 @@
     <string name="handoff_unmount">Montajı sil</string>
     <string name="handoff_another_phone">Başqa cihaz</string>
     <string name="handoff_fail_other_key_title">%2$s cihazındakı %1$s fərqli açardan istifadə edir</string>
-    <string name="handoff_fail_other_key_desc">Quraşdırılmış tətbiq fərqli açarla imzalanıb. Onu əvəz edin və ya eyni keystore ilə imzalayın</string>
+    <string name="handoff_fail_other_key_desc">Quraşdırılmış tətbiq fərqli açarla imzalanıb. Onu əvəz edin və ya eyni açar anbarı ilə imzalayın. Əgər Morphe Manager onu yamalamışsa, açarı Parametrlər → Yedəkləmə → İmzalama açarı bölməsində ixrac edin, onu buradakı imzalama parametrlərində seçin və yenidən yamalayın</string>
     <string name="handoff_fail_version_title">Stok %1$s versiyası uyğunlaşmır</string>
     <string name="handoff_fail_version_desc">Root mount bu APK ilə eyni versiyanı tələb edir. Əvvəlcə stok tətbiqini Google Play-dən yeniləyin</string>
     <string name="handoff_fail_no_stock_title">Stok %1$s quraşdırılmayıb</string>
@@ -1415,7 +1515,7 @@
     <string name="handoff_copy_error">Xətanı köçür</string>
     <string name="handoff_signing_settings">İmzalama tənzimləmələri</string>
     <string name="handoff_other_key_title">%1$s cihazındakı %2$s fərqli açardan istifadə edir</string>
-    <string name="handoff_other_key_desc">Android fərqli açarla imzalanmış tətbiqi yeniləyə bilməz. Mövcud tətbiqi əvəz edin və ya eyni açar anbarı ilə imzalayın</string>
+    <string name="handoff_other_key_desc">Android fərqli açarla imzalanmış tətbiqi yeniləyə bilmir. Mövcud tətbiqi əvəz edin və ya eyni açar anbarı ilə imzalayın. Əgər Morphe Manager onu yamalamışsa, açarı Parametrlər → Yedəkləmə → İmzalama açarı bölməsində ixrac edin, onu buradakı imzalama parametrlərində seçin və yenidən yamalayın</string>
     <string name="handoff_replace_and_install">Əvəz et və quraşdır</string>
     <string name="handoff_wipe_title">Əvvəlcə %1$s tətbiqini %2$s cihazından silin</string>
     <string name="handoff_wipe_desc">Silmə prosesi bütün tətbiq məlumatlarını daimi olaraq pozur. Yamaqlanmış tətbiq sıfırdan başlayacaq</string>
@@ -1554,4 +1654,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Yükləyən</string>
     <string name="download_helper_other_version">Tələb olunan %1$s · bu versiya da dəstəklənir</string>
+    <!-- Content translation -->
+    <string name="automatic">Avtomatik</string>
+    <string name="content_translate">Tərcümə et</string>
+    <string name="content_show_original">Orijinal</string>
+    <string name="content_translation_failed">Tərcümə etmək olmadı: %1$s</string>
+    <string name="content_translation_no_network">İnternet bağlantısı yoxdur</string>
 </resources>

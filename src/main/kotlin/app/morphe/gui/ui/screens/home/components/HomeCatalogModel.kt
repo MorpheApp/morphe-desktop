@@ -17,7 +17,8 @@ enum class AppListFilter {
     ALL,
     PATCHED,
     UPDATES,
-    ON_DEVICE;
+    ON_DEVICE,
+    HIDDEN;
 
     companion object {
         fun fromPreference(raw: String?): AppListFilter = when (raw) {
@@ -110,6 +111,15 @@ fun buildHomeAppEntries(
     return result
 }
 
+/** Splits [entries] into (visible, hidden) according to [hiddenPackages]. */
+fun partitionHomeAppEntries(
+    entries: List<HomeAppEntry>,
+    hiddenPackages: Set<String>,
+): Pair<List<HomeAppEntry>, List<HomeAppEntry>> {
+    if (hiddenPackages.isEmpty()) return entries to emptyList()
+    return entries.partition { it.packageName !in hiddenPackages }
+}
+
 /** Filters entries by active chip and search query, then sorts using [sortMode]. */
 fun filterAndSortHomeAppEntries(
     entries: List<HomeAppEntry>,
@@ -122,7 +132,7 @@ fun filterAndSortHomeAppEntries(
     return entries
         .filter { entry ->
             val matchesFilter = when (filter) {
-                AppListFilter.ALL -> true
+                AppListFilter.ALL, AppListFilter.HIDDEN -> true
                 AppListFilter.PATCHED -> entry.isPatched
                 AppListFilter.UPDATES -> entry.hasUpdate
                 AppListFilter.ON_DEVICE -> entry.isOnDevice
@@ -134,6 +144,22 @@ fun filterAndSortHomeAppEntries(
                 entry.patchedRecord?.installedAppName?.contains(query, ignoreCase = true) == true
         }
         .sortedWith(compareBy(order) { it.sortKeys() })
+}
+
+/**
+ * Returns hidden entries matching [searchQuery] and the active status [filter] when searching
+ * outside the [AppListFilter.HIDDEN] tab.
+ */
+fun filterHiddenSearchMatches(
+    hiddenEntries: List<HomeAppEntry>,
+    filter: AppListFilter,
+    searchQuery: String,
+    sortMode: HomeAppSortMode,
+): List<HomeAppEntry> {
+    if (filter == AppListFilter.HIDDEN || searchQuery.isBlank() || hiddenEntries.isEmpty()) {
+        return emptyList()
+    }
+    return filterAndSortHomeAppEntries(hiddenEntries, filter, searchQuery, sortMode)
 }
 
 /**

@@ -272,6 +272,22 @@ class PatchSourceManager(
         _sourceVersion.value++
     }
 
+    /** Adds the remote [sources] that are not blocked or listed yet, and returns how many were added. */
+    suspend fun importSources(sources: List<PatchSource>): Int {
+        val known = configRepository.loadConfig().patchSource
+            .mapNotNullTo(mutableSetOf()) { source -> source.url?.let(::sourceLinkKey) }
+        val added = sources.filter { source ->
+            val url = source.url
+            url != null && !isBlocked(source) && known.add(sourceLinkKey(url))
+        }
+        Logger.info("Importing ${added.size} of ${sources.size} patch sources")
+        if (added.isEmpty()) return 0
+        configRepository.addPatchSources(added)
+        refreshEnabledSources()
+        _sourceVersion.value++
+        return added.size
+    }
+
     /** Removes a patch source by ID and clears its cached repository. */
     suspend fun removeSource(id: String) {
         configRepository.removePatchSource(id)

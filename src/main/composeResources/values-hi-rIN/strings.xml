@@ -15,6 +15,9 @@
     <string name="close">बंद करें</string>
     <string name="trust">भरोसा</string>
     <string name="delete">हटाएँ</string>
+    <string name="hide">छुपायें</string>
+    <string name="hidden">छिपा हुआ</string>
+    <string name="unhide">अनहाइड करें</string>
     <string name="disabled_while_patching">पैचिंग के दौरान उपलब्ध नहीं</string>
     <string name="drop_apk_here">APK(s) यहाँ ड्रॉप करें</string>
     <string name="release_to_drop">ड्रॉप करने के लिए छोड़ें</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">%1$s अनइंस्टॉल करें?</string>
     <string name="home_dialog_uninstall_message">यह %1$s को कनेक्टेड डिवाइस से हटाता है। डिस्क पर पैच किया गया APK और आपका इतिहास रखा जाता है जब तक आप नीचे अन्यथा न चुनें</string>
     <string name="home_dialog_uninstall_also_forget">अपने ऐप्स से भी हटाएँ</string>
+    <string name="home_dialog_hide_title">%1$s को छुपाएं?</string>
+    <string name="home_dialog_hide_message">%1$s को ऐप्स की सूची से छुपा दिया जाएगा। आप इसे किसी भी समय Hidden टैब से पुनर्स्थापित कर सकते हैं या खोज के माध्यम से पा सकते हैं</string>
+    <string name="home_dialog_unhide_all_title">सभी ऐप्स को अनहाइड करें?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">स्रोत प्रबंधित करें</string>
     <string name="home_header_multi_source_hint">प्रत्येक सक्षम स्रोत से पैच संयुक्त होते हैं। ऊपर स्रोत बटन से प्रबंधित करें</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">सभी</string>
     <string name="home_filter_updates">अपडेट</string>
     <string name="home_filter_on_device">डिवाइस पर</string>
+    <string name="home_filter_hidden">छिपा हुआ</string>
+    <string name="home_all_apps_hidden_title">सभी ऐप्स छिपे हुए हैं</string>
+    <string name="home_all_apps_hidden_subtitle">आपने कैटलॉग के हर ऐप को छुपा दिया है</string>
+    <string name="home_no_hidden_apps">कोई छिपा ऐप नहीं</string>
     <string name="home_group_by_source">सोर्स के अनुसार</string>
     <string name="home_group_other">अन्य</string>
     <string name="home_card_recommended_version">सुझाया गया · %1$s</string>
@@ -239,7 +249,7 @@
     <string name="home_inspector_full_options">पूर्ण विकल्प…</string>
     <string name="home_inspector_download_apk">संगत APK डाउनलोड करें</string>
     <string name="home_inspector_stable_hint">बेहतर स्थिरता के लिए अनुशंसित</string>
-    <string name="home_inspector_experimental_hint">इसमें अप्रयुक्त परिवर्तन हो सकते हैं</string>
+    <string name="home_inspector_experimental_hint">इसमें अपरीक्षित परिवर्तन हो सकते हैं</string>
     <string name="home_inspector_all_stable_versions">सभी समर्थित स्थिर संस्करण</string>
     <string name="home_inspector_all_experimental_versions">सभी समर्थित प्रयोगात्मक संस्करण</string>
     <string name="home_inspector_mini_drop_hint">APK डाउनलोड कर लिया? इसे यहाँ छोड़ें या ब्राउज़ करने के लिए क्लिक करें</string>
@@ -272,6 +282,18 @@
     <string name="home_greeting_super_late_3">इस मोड़ पर, बस जागे रहें और पैच करें</string>
     <string name="home_greeting_super_late_4">आप और सर्वर, दोनों जागे हुए हैं</string>
     <string name="home_greeting_super_late_5">निशाचर और उत्पादक</string>
+    <string name="home_greeting_halloween_1">ट्रिक या पैच?</string>
+    <string name="home_greeting_halloween_2">इन APK फ़ाइलों में कोई भूत नहीं है, हमने जाँच की है</string>
+    <string name="home_greeting_halloween_3">डरावना सीज़न, ताज़े पैच</string>
+    <string name="home_greeting_halloween_4">कुछ बुरा इसी ओर आ रहा है, पैच के साथ</string>
+    <string name="home_greeting_winter_1">शुभ छुट्टियाँ, ताज़े पैच</string>
+    <string name="home_greeting_winter_2">बर्फ़ गिरने दो, पैच होने दो</string>
+    <string name="home_greeting_winter_3">नया साल, नए पैच</string>
+    <string name="home_greeting_winter_4">बर्फ़ में पैच करते हुए</string>
+    <string name="home_greeting_new_year_1">नया साल मुबारक!</string>
+    <string name="home_greeting_new_year_2">ताज़े पैच की उल्टी गिनती</string>
+    <string name="home_greeting_new_year_3">नया साल, वही विज्ञापन-मुक्त ऐप्स</string>
+    <string name="home_greeting_new_year_4">पुराने वर्शन हटाओ, नए वर्शन लाओ</string>
     <string name="home_action_reinstall_to_device">पुनः इंस्टॉल करें (ADB)</string>
     <string name="home_drag_overlay_title">पैच करने के लिए APK(s) को कहीं भी ड्रॉप करें</string>
     <string name="home_drag_overlay_subtitle">स्टेज &amp; निरीक्षण करने के लिए 1 फ़ाइल ड्रॉप करें · बैच पैचर खोलने के लिए 2+ फ़ाइलें ड्रॉप करें</string>
@@ -286,6 +308,9 @@
     <string name="home_action_update">अपडेट</string>
     <string name="home_action_repatch">पुनः पैच करें</string>
     <string name="home_action_uninstalling">अनइंस्टॉल हो रहा है…</string>
+    <string name="home_action_hide_app">ऐप छिपाएं</string>
+    <string name="home_action_unhide_app">ऐप अनहाइड करें</string>
+    <string name="home_action_unhide_all">सभी अनहाइड करें</string>
     <string name="home_detail_source_apk_label">स्रोत APK</string>
     <string name="home_detail_patch_bundle_label">पैच बंडल</string>
     <string name="home_detail_no_sources_enabled">कोई स्रोत सक्षम नहीं</string>
@@ -328,7 +353,7 @@
     <string name="home_detail_choose_source">पैच स्रोत चुनें</string>
     <string name="home_advice_unsupported_by_patches">v%1$s अब नवीनतम पैच द्वारा समर्थित नहीं है</string>
     <string name="home_date_yesterday">कल</string>
-    <string name="home_date_seconds_ago">%1$d दिन पहले</string>
+    <string name="home_date_seconds_ago">%1$d सेकंड पहले</string>
     <string name="home_date_minutes_ago">%1$d मिनट पहले</string>
     <string name="home_date_hours_ago">%1$d घंटे पहले</string>
     <string name="home_date_days_ago">%1$d दिन पहले</string>
@@ -354,11 +379,12 @@
     <string name="patch_selection_cmd_preview">कमांड पूर्वावलोकन</string>
     <string name="patch_selection_root_mode_description">रूट माउंट मोड</string>
     <string name="patch_selection_lock_unavailable">रूट माउंट के लिए अनुपलब्ध</string>
+    <string name="patch_selection_lock_required">आवश्यक</string>
     <string name="patch_selection_continue_on_error_tooltip">पैच विफल होने पर भी पैचिंग जारी रखें</string>
     <string name="patch_selection_continue_on_error_description">त्रुटि पर जारी रखें</string>
     <string name="patch_selection_no_patches_found">कोई पैच नहीं मिला</string>
     <string name="patch_selection_no_source_patches_for_app">आपके किसी भी सक्षम स्रोत में इस ऐप के लिए पैच नहीं हैं</string>
-    <string name="patch_selection_no_search_matches">आपकी खोज से मेल खाते कोई पैच नहीं</string>
+    <string name="patch_selection_search_no_matches">"%1$s" से मेल खाने वाला कोई पैच नहीं मिला</string>
     <string name="patch_selection_action_patch">पैच (%1$d)</string>
     <string name="patch_selection_filter_selected">चयनित</string>
     <string name="patch_selection_configure_options_description">विकल्प कॉन्फ़िगर करें</string>
@@ -389,7 +415,7 @@
     <string name="patch_selection_arch_keep">रखें</string>
     <string name="patch_selection_arch_strip">स्ट्रिप करें</string>
     <string name="patch_selection_arch_not_in_apk">apk में नहीं</string>
-    <string name="patch_selection_no_matches_in_bundle">इस बंडल में कोई मेल नहीं</string>
+    <string name="patch_selection_bundle_search_no_matches">इस बंडल में "%1$s" से मेल खाने वाला कोई पैच नहीं मिला</string>
     <string name="patch_selection_error_patches_file_missing">पैच फ़ाइल गायब है और डाउनलोड नहीं हो सकी: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">पैच सूचीबद्ध करने में विफल: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">समकक्ष CLI कमांड का पूर्वावलोकन करें</string>
@@ -463,6 +489,32 @@
     <string name="patching_banner_native_libs_kept">रखा गया</string>
     <string name="patching_banner_native_libs_stripped">स्ट्रिप किया गया</string>
     <string name="patching_error_failed_patches">विफल पैच: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">आपके ऐप को कुछ शानदार में बदला जा रहा है… 🏆</string>
+    <string name="patcher_message_2">पुराने ऐप्स को नई तरकीबें सिखाई जा रही हैं… 🎩</string>
+    <string name="patcher_message_3">आपके ऐप का डिजिटल ट्यून-अप किया जा रहा है… 🔧</string>
+    <string name="patcher_message_4">डिजिटल जादू तैयार किया जा रहा है… ☕</string>
+    <string name="patcher_message_5">कॉफ़ी ब्रेक की सलाह दी जाती है… ☕</string>
+    <string name="patcher_message_6">बाहर देखें, वहाँ मौसम अच्छा है… 🌤️</string>
+    <string name="patcher_message_7">1s और 0s को एडजस्ट किया जा रहा है… 🤖</string>
+    <string name="patcher_message_8">डिजिटल स्पेगेटी सुलझाई जा रही है… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">अनपैच्ड ऐप में बग्स को ठीक किया जा रहा है… 🪲</string>
+    <string name="patcher_message_10">अच्छे पैच का इंतज़ार सार्थक है… ⏳</string>
+    <string name="patcher_message_11">चमकने तक पिक्सेल पॉलिश किए जा रहे हैं… 💎</string>
+    <string name="patcher_message_12">कृपया तब तक बैठे रहें जब तक कप्तान "पैचिंग जारी है" का संकेत बंद न कर दे… 💺✈️</string>
+    <string name="patcher_message_13">आपका पैच किया गया ऐप गरमागरम और ताज़ा तैयार किया जा रहा है… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">बाइटकोड के साथ विनम्रता से बातचीत हो रही है… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">सभी सिस्टम सामान्य हैं… पैचिंग की दिशा स्थिर है… 🚀</string>
+    <string name="patcher_message_16">डिजिटल नींबू से रस की तरह अतिरिक्त शक्ति निचोड़ी जा रही है… 🍋</string>
+    <string name="patcher_message_17">ऐप को उसका नया, बेहतर रूप स्वीकार करने के लिए प्रोत्साहित किया जा रहा है… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">ऐप की अवस्था को अनपैच्ड से पैच्ड में बदला जा रहा है… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">आपके ऐप को बुखार है, और इसका एकमात्र इलाज है और अधिक पैच… 🩺🔔</string>
+    <string name="patcher_message_20">अनावश्यक को हटाया जा रहा है। कृपया प्रतीक्षा करें… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">दूसरा पैच करें</string>
     <string name="patcher_report_title">पैचिंग रिपोर्ट</string>
@@ -489,7 +541,7 @@
     <!-- Batch Patching -->
     <string name="batch_patch_title">बैच पैचिंग</string>
     <string name="batch_patch_preparing">बैच क्यू तैयार की जा रही है…</string>
-    <string name="batch_patch_inspecting_apks">APK का निरीक्षण किया जा रहा है (%1$d of %2$d)…</string>
+    <string name="batch_patch_inspecting_apks">APK का निरीक्षण किया जा रहा है (%2$d में से %1$d)…</string>
     <string name="batch_patch_preparing_next">अगला ऐप तैयार किया जा रहा है…</string>
     <string name="batch_patch_subtitle_running">%2$d में से %1$d पैच हो रहा है · %3$s</string>
     <string name="batch_patch_subtitle_finished">%1$d पैच हुए · %2$d विफल · %3$d छोड़े गए</string>
@@ -533,7 +585,7 @@
     <string name="batch_patch_badge_install_failed">इंस्टॉल विफल रहा</string>
     <string name="batch_patch_source_saved">मूल सुरक्षित किया गया</string>
     <string name="batch_patch_source_attached">फ़ाइल संलग्न है</string>
-    <string name="batch_patch_detail_wrong_package">संलग्न APK %2$s के बजाय %1$s के लिए है</string>
+    <string name="batch_patch_detail_wrong_package">संलग्न APK %1$s के लिए है, %2$s के बजाय</string>
     <string name="batch_patch_detail_needs_apk">कोई स्थानीय APK नहीं मिला। समर्थित APK संलग्न करें या डाउनलोड करें</string>
     <string name="batch_patch_detail_version_mismatch">वर्जन %1$s सक्षम पैच द्वारा आधिकारिक तौर पर समर्थित नहीं है</string>
     <string name="batch_patch_detail_no_patches">कोई भी सक्षम पैच स्रोत इस ऐप का समर्थन नहीं करता है।</string>
@@ -658,6 +710,36 @@
     <string name="sources_page_summary">%2$d में से %1$d सक्षम, %4$d ऐप्स में %3$d पैच</string>
     <string name="sources_page_priority_hint">प्राथमिकता सेट करने के लिए सोर्स को ड्रैग करें। जब दो सोर्स में एक ही पैच शामिल हो, तो कम नंबर वाली प्राथमिकता ली जाती है</string>
     <string name="sources_page_reloading">सोर्स रीलोड हो रहे हैं…</string>
+    <string name="sources_page_reorder_disabled_hint">सोर्स को प्राथमिकता क्रम में ड्रैग करने के लिए Manual सॉर्ट पर स्विच करें और फ़िल्टर साफ़ करें</string>
+    <string name="sources_sort_manual">मैनुअल</string>
+    <string name="sources_sort_enabled_first">सक्षम पहले</string>
+    <string name="sources_sort_last_updated">अंतिम अपडेट</string>
+    <string name="sources_sort_name_asc">नाम (A से Z)</string>
+    <string name="sources_sort_name_desc">नाम (Z से A)</string>
+    <string name="sources_filter_all">सभी</string>
+    <string name="sources_filter_enabled">चालू किया गया</string>
+    <string name="sources_filter_disabled">बंद किया गया</string>
+    <string name="sources_filter_needs_attention">ध्यान देने की आवश्यकता है</string>
+    <string name="sources_search_hint">सोर्स या ऐप्स खोजें</string>
+    <string name="sources_search_no_matches">कोई भी सोर्स "%1$s" से मेल नहीं खाता</string>
+    <string name="sources_filter_empty_enabled">कोई सक्षम सोर्स नहीं</string>
+    <string name="sources_filter_empty_disabled">कोई अक्षम सोर्स नहीं</string>
+    <string name="sources_filter_empty_issues">किसी भी सोर्स को ध्यान देने की आवश्यकता नहीं है</string>
+    <string name="sources_clear_filters">सभी स्रोत दिखाएं</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Manager से इंपोर्ट करें</string>
+    <string name="sources_import_step_export">Morphe Manager में, Settings → Backup → Morphe settings खोलें और Export पर टैप करें</string>
+    <string name="sources_import_step_save">Sources को सिलेक्टेड रखें और फ़ाइल को सेव करें</string>
+    <string name="sources_import_step_choose">फ़ाइल को इस कंप्यूटर पर ले जाएँ और नीचे इसे चुनें</string>
+    <string name="sources_import_local_note">लोकल .mpp फ़ाइलें इंपोर्ट नहीं की जाती हैं। उन्हें Add source के साथ फिर से जोड़ें</string>
+    <string name="sources_import_choose_file">फ़ाइल चुनें</string>
+    <string name="sources_import_error_invalid">यह Morphe Manager से एक्सपोर्ट की गई सेटिंग्स फ़ाइल नहीं है</string>
+    <string name="sources_import_error_empty">इस फ़ाइल में इंपोर्ट करने के लिए कोई स्रोत नहीं हैं। जब आप इसे Manager से एक्सपोर्ट करें तो Sources को चुनें</string>
+    <string name="sources_import_added_and_skipped">%1$d जोड़े गए, %2$d छोड़े गए</string>
+    <string name="sources_export">मैनेजर के लिए एक्सपोर्ट करें</string>
+    <string name="sources_export_local_note">स्थानीय .mpp फाइलें शामिल नहीं हैं</string>
+    <string name="sources_export_success">सोर्स एक्सपोर्ट कर दिए गए। मैनेजर में, फाइल को "Merge with existing" के साथ इम्पोर्ट करें</string>
+    <string name="sources_export_failed">सोर्स एक्सपोर्ट नहीं किए जा सके</string>
     <string name="source_card_version">संस्करण</string>
     <string name="source_card_refresh_tooltip">फिर से जांचें</string>
     <string name="source_card_refresh_description">%1$s को फिर से जांचें</string>
@@ -696,6 +778,7 @@
     <string name="source_card_priority">प्राथमिकता %1$d</string>
     <string name="source_card_enable_description">%1$s चालू करें</string>
     <string name="versions_search_hint">वर्जन खोजें</string>
+    <string name="versions_rail_search_no_matches">"%1$s" से मेल खाने वाला कोई वर्शन नहीं है</string>
     <string name="versions_in_use">उपयोग में है</string>
     <string name="versions_downloaded">डाउनलोड किया गया</string>
     <string name="versions_following_stable">स्टेबल का अनुसरण कर रहा है</string>
@@ -718,6 +801,7 @@
     <string name="versions_universal_scope">कोई भी ऐप</string>
     <string name="versions_new_app">नया ऐप</string>
     <string name="versions_search_apps_and_patches">ऐप्स और पैच खोजें</string>
+    <string name="versions_search_no_matches">"%1$s" से मेल खाने वाला कोई ऐप या पैच नहीं है</string>
     <string name="versions_patch_removed">हटा दिया गया</string>
     <string name="versions_patch_off">डिफ़ॉल्ट रूप से बंद</string>
     <string name="versions_patch_off_tip">मैन्युअल रूप से सक्षम जब तक कि सक्षम न किया जाए, डिफ़ॉल्ट रूप से अक्षम</string>
@@ -752,6 +836,7 @@
     <string name="patch_source_dialog_error_blocked_with_reason">यह पैच स्रोत ब्लॉक है: %1$s</string>
     <string name="patch_source_dialog_edit_title">स्रोत संपादित करें</string>
     <string name="patch_source_dialog_picker_select_folder">एक फ़ोल्डर चुनें (नवीनतम .mpp उपयोग होता है)</string>
+    <string name="patch_source_dialog_field_placeholder">लिंक पेस्ट करें, या owner/repo</string>
     <string name="patch_source_dialog_paste">पेस्ट करें</string>
     <string name="patch_source_dialog_kind_github">GitHub</string>
     <string name="patch_source_dialog_kind_gitlab">GitLab</string>
@@ -759,7 +844,32 @@
     <string name="patch_source_dialog_kind_pr">पुल रिक्वेस्ट</string>
     <string name="patch_source_dialog_kind_json">JSON bundle</string>
     <string name="patch_source_dialog_kind_file">.mpp फ़ाइल</string>
+    <string name="patch_source_dialog_via_deep_link">Morphe लिंक से</string>
+    <string name="patch_source_dialog_via_bare">owner/repo, GitHub के रूप में पढ़ा जाएगा</string>
+    <string name="patch_source_dialog_via_dev_branch">dev ब्रांच, Pre-release पर शुरू होगा</string>
+    <string name="patch_source_dialog_via_main_branch">main ब्रांच, Stable पर शुरू होगा</string>
+    <string name="patch_source_dialog_via_release">Release %1$s लिंक, पूरी रिपॉज़िटरी जोड़ता है और उसकी नवीनतम रिलीज़ का अनुसरण करता है</string>
+    <string name="patch_source_dialog_via_dev_bundle">dev पर बंडल फ़ाइल, Pre-release पर शुरू होगा</string>
+    <string name="patch_source_dialog_via_main_bundle">main पर बंडल फ़ाइल</string>
+    <string name="patch_source_dialog_via_other_bundle">%1$s पर बंडल फ़ाइल, हमेशा यही ब्रांच लोड करती है</string>
+    <string name="patch_source_dialog_priority_tooltip">प्राथमिकता। नंबर लिखें या ⌥← / ⌥→ इस्तेमाल करें</string>
+    <string name="patch_source_dialog_priority_up">ऊपर ले जाएं</string>
+    <string name="patch_source_dialog_priority_down">नीचे ले जाएं</string>
+    <string name="patch_source_dialog_move_to">#%1$d पर ले जाएं, %2$s से पहले</string>
     <string name="patch_source_dialog_move_after">#%1$d पर ले जाएँ, %2$s के बाद</string>
+    <string name="patch_source_dialog_new_tag">नया</string>
+    <string name="patch_source_dialog_prerelease_warning">Pre-release बिल्ड अस्थिर हो सकते हैं या पैचिंग में बाधा डाल सकते हैं</string>
+    <string name="patch_source_dialog_no_mpp">.mpp फ़ाइल नहीं मिली</string>
+    <string name="patch_source_dialog_no_releases">अभी कोई रिलीज़ नहीं है</string>
+    <string name="patch_source_dialog_unreachable">इस तक पहुँच नहीं हो सकी</string>
+    <string name="patch_source_dialog_ghost_hint">लिंक पेस्ट करें या .mpp फ़ाइल यहाँ डालें</string>
+    <string name="patch_source_dialog_already_added">यह पहले से आपके स्रोतों में है</string>
+    <string name="patch_source_dialog_position_of">%2$d में से #%1$d</string>
+    <string name="patch_source_dialog_duplicate_body">यह इस स्रोत की ही रिपॉज़िटरी है, इसलिए इसे फिर से जोड़ने से कुछ नहीं होगा</string>
+    <string name="patch_source_dialog_duplicate_channel">वही रिपॉज़िटरी, अभी %1$s पर है। इसके बजाय आप इसका चैनल बदल सकते हैं</string>
+    <string name="patch_source_dialog_show">#%1$d दिखाएं</string>
+    <string name="patch_source_dialog_switch">#%1$d को %2$s पर बदलें</string>
+    <string name="patch_source_dialog_pr_of">%1$s का पुल रिक्वेस्ट (#%2$d)। जहाँ दोनों में एक ही पैच हो, वहाँ सूची में ऊपर वाला स्रोत चलता है</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB बंद</string>
     <string name="device_indicator_checking">जाँच हो रही है…</string>
@@ -813,8 +923,8 @@
     <string name="home_multi_source_hint_title">कई पैच स्रोत सक्षम हैं</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">ओपन सोर्स लाइसेंस</string>
-    <string name="licenses_dialog_empty_failed">// लाइसेंस लोड करने में विफल</string>
-    <string name="licenses_dialog_empty_no_matches">// कोई मेल नहीं</string>
+    <string name="licenses_dialog_empty_failed">लाइसेंस लोड करने में विफल</string>
+    <string name="licenses_search_no_matches">"%1$s" से मेल खाने वाली कोई लाइब्रेरी नहीं है</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d मेल खाए</string>
     <string name="licenses_search_placeholder">लाइब्रेरी, SPDX id, uniqueId खोजें…</string>
     <string name="licenses_row_authors_label">लेखक</string>
@@ -823,7 +933,7 @@
     <string name="licenses_notice_button">सूचना</string>
     <string name="licenses_notice_title">Morphe सूचना</string>
     <string name="licenses_notice_subtitle">आवश्यक एट्रिब्यूशन &amp; वारंटी विवरण (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// पूर्ण लाइसेंस पाठ बंडल नहीं है</string>
+    <string name="licenses_text_not_bundled">पूर्ण लाइसेंस टेक्स्ट बंडल नहीं है</string>
     <string name="licenses_text_open_canonical">विहित लाइसेंस पाठ खोलें:</string>
     <string name="licenses_text_open_license_button">लाइसेंस खोलें</string>
     <!-- Settings -->
@@ -864,7 +974,7 @@
     <string name="settings_language_display_title">प्रदर्शित भाषा</string>
     <string name="settings_language_display_desc">Crowdin पर समुदाय द्वारा अनुवादित</string>
     <string name="settings_reset_appearance">दिखावट रीसेट करें</string>
-    <string name="settings_search_no_results_for">"%1$s" से कुछ भी मेल नहीं खाता</string>
+    <string name="settings_search_no_results_for">"%1$s" से मेल खाने वाली कोई सेटिंग नहीं है</string>
     <string name="settings_lock_title">%1$s की पैचिंग हो रही है</string>
     <string name="settings_lock_title_unknown">पैचिंग</string>
     <string name="settings_lock_description">पैचिंग के दौरान पैचिंग आउटपुट को प्रभावित करने वाली सेटिंग्स लॉक रहती हैं। दिखावट सेटिंग्स उपलब्ध रहती हैं</string>
@@ -904,7 +1014,7 @@
     <string name="settings_after_install_subtitle">एक जुड़े हुए डिवाइस की आवश्यकता है</string>
     <string name="settings_signing_subtitle">पैच किए गए APK को साइन करने के लिए उपयोग किया गया कीस्टोर</string>
     <string name="settings_signing_keystore_title">कीस्टोर</string>
-    <string name="settings_signing_same_key_note">Android केवल उसी कुंजी से साइन किए गए ऐप को अपडेट करता है। यदि इंस्टॉल किया गया ऐप किसी अलग कुंजी का उपयोग करता है, तो यहाँ उस कीस्टोर को चुनें</string>
+    <string name="settings_signing_same_key_note">Android केवल उसी कुंजी से हस्ताक्षरित ऐप को अपडेट करता है। यदि इंस्टॉल किया गया ऐप किसी अलग कुंजी का उपयोग करता है, तो यहाँ वह कीस्टोर चुनें। Morphe Manager अपनी कुंजी को Settings → Backup → Signing key में एक्सपोर्ट करता है</string>
     <string name="settings_strip_libs_subtitle">पैच किए गए APK में केवल चयनित आर्किटेक्चर रखे जाते हैं</string>
     <string name="settings_developer_subtitle">पैच डेवलपर्स के लिए</string>
     <string name="settings_about_up_to_date">अप टू डेट</string>
@@ -933,7 +1043,7 @@
     <string name="settings_notifications_desc">जब बैकग्राउंड में पैचिंग या इंस्टॉलेशन पूरा हो जाए तो एक सूचना दिखाएं</string>
     <string name="settings_notifications_test">टेस्ट भेजें</string>
     <string name="settings_notifications_patching_title">पैचिंग पूरी हुई</string>
-    <string name="settings_notifications_patching_desc">पैचिंग सफल होने या विफल होने पर सूचित करें</string>
+    <string name="settings_notifications_patching_desc">सिंगल या बैच पैचिंग सफल होने या विफल होने पर सूचित करें</string>
     <string name="settings_notifications_install_title">इंस्टॉलेशन पूरा हुआ या विफल रहा</string>
     <string name="settings_notifications_install_desc">जब किसी डिवाइस पर इंस्टॉलेशन पूरा हो जाए या विफल हो जाए तो सूचित करें</string>
     <string name="settings_notifications_sound_title">ध्वनि बजाएं</string>
@@ -953,6 +1063,7 @@
     <string name="settings_cache_desc_logs">ऐप लॉग फ़ाइलें और डिवाइस लॉगकैट डंप</string>
     <string name="settings_cache_desc_app_icons">APK, डिवाइस और प्ले स्टोर से आइकन</string>
     <string name="settings_cache_desc_avatars">कैश किए गए योगदानकर्ता और समर्थक अवतार</string>
+    <string name="settings_cache_desc_translations">चेंजलॉग और पैच विवरणों के कैश किए गए अनुवाद</string>
     <string name="settings_cache_desc_downloaded_apks">Helper ऐप्स द्वारा डाउनलोड किए गए मूल APKs</string>
     <string name="settings_preview_title">लाइव पूर्वावलोकन</string>
     <string name="settings_preview_subtitle">परिवर्तन तुरंत लागू होते हैं</string>
@@ -990,13 +1101,21 @@
     <string name="notification_installed_title">%1$s इंस्टॉल हो गया है</string>
     <string name="notification_installed_body">%1$s पर इंस्टॉल किया गया</string>
     <string name="notification_install_failed_title">%1$s को इंस्टॉल करने में विफलता</string>
+    <string name="notification_batch_patch_partial_title">बैच पैचिंग समाप्त हुई</string>
+    <string name="notification_batch_patch_partial_body">%1$d पैच किए गए, %2$d विफल</string>
+    <string name="notification_batch_install_partial_body">%2$s पर %1$d विफल</string>
+    <string name="notification_mounted_title">%1$s माउंट हो गया है</string>
+    <string name="notification_mounted_body">%1$s पर माउंट किया गया</string>
+    <string name="notification_mount_failed_title">%1$s को माउंट करने में विफल</string>
     <string name="notification_test_title">टेस्ट नोटिफिकेशन</string>
     <string name="notification_test_body">जब बैकग्राउंड में पैचिंग या इंस्टॉलेशन पूरा हो जाएगा तो नोटिफिकेशन यहाँ दिखाई देंगे</string>
     <!-- Settings - Appearance -->
     <string name="settings_section_language">भाषा</string>
     <string name="settings_language_dialog_title">ऐप भाषा</string>
     <string name="settings_language_translate_title">Morphe का अनुवाद करने में मदद करें</string>
-    <string name="settings_language_search_no_results">कोई परिणाम नहीं मिला</string>
+    <string name="settings_language_search_no_matches">"%1$s" से मेल खाने वाली कोई भाषा नहीं है</string>
+    <string name="settings_appearance_translation_language">सामग्री का अनुवाद करें इसमें</string>
+    <string name="settings_appearance_translation_language_automatic_description">ऐप की भाषा, या सिस्टम की भाषा जब ऐप अंग्रेजी में हो</string>
     <string name="settings_section_theme">थीम</string>
     <string name="settings_appearance_theme_mode">थीम मोड</string>
     <string name="settings_theme_light">लाइट</string>
@@ -1016,7 +1135,7 @@
     <string name="settings_accent_remove_color_description">सहेजा गया रंग हटाएँ</string>
     <string name="settings_section_app_cards">ऐप कार्ड</string>
     <string name="settings_app_cards_color_all">हर कार्ड के लिए रंग</string>
-    <string name="settings_app_cards_color_all_desc">जिन कार्डों को आपने व्यक्तिगत रूप से अनुकूलित किया है वे अपना रंग बनाए रखते हैं</string>
+    <string name="settings_app_cards_reset_overrides">ओवरराइड्स रीसेट करें</string>
     <string name="settings_toggle_app_icons_label">लापता ऐप आइकन डाउनलोड करें</string>
     <string name="settings_toggle_app_icons_desc">उन ऐप्स के लिए publicmetadata.co.uk से प्ले स्टोर आइकन प्राप्त करता है जो स्थानीय रूप से या जुड़े हुए डिवाइस पर नहीं मिलते हैं, जिन्हें 30 दिनों के लिए कैश किया जाता है। यह ऐप पैकेज नाम भेजता है। बंद होने पर, ऐप्स अपने शुरुआती आइकन दिखाते हैं</string>
     <string name="settings_appearance_more_apps_card">अधिक ऐप्स कार्ड</string>
@@ -1036,6 +1155,8 @@
     <string name="settings_background_particles">कण</string>
     <string name="settings_background_lava">लावा लैंप</string>
     <string name="settings_background_matrix">मैट्रिक्स</string>
+    <string name="settings_background_halloween">हैलोवीन</string>
+    <string name="settings_background_fireworks">आतिशबाज़ी</string>
     <string name="settings_background_random">रैंडम</string>
     <string name="settings_background_random_active">वर्तमान में %1$s चल रहा है</string>
     <string name="settings_background_random_interval_title">बैकग्राउंड बदलें</string>
@@ -1047,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">हर तीन स्थानीय कैलेंडर दिनों में बदलता है</string>
     <string name="settings_toggle_parallax_label">पैरालैक्स प्रभाव</string>
     <string name="settings_toggle_parallax_desc">बैकग्राउंड माउस के साथ बदलता है</string>
+    <string name="settings_appearance_seasonal_themes">मौसमी थीम</string>
+    <string name="settings_appearance_seasonal_themes_description">छुट्टियों के दौरान उत्सवी पृष्ठभूमियाँ और शुभकामनाएँ</string>
+    <string name="settings_appearance_seasonal_background_notice">मौसमी थीम चालू होने पर %1$s पृष्ठभूमि %2$s तक चालू रहती है</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">एक्सपर्ट मोड</string>
     <string name="settings_toggle_expert_mode_desc">पैच चयन और कॉन्फ़िगरेशन पर पूर्ण नियंत्रण</string>
@@ -1108,12 +1232,15 @@
     <string name="settings_cache_confirm_app_icons_title">ऐप आइकन कैश साफ़ करें?</string>
     <string name="settings_cache_confirm_app_icons_message">यह सभी ऐप आइकन हटा देता है, जिनमें प्ले स्टोर से डाउनलोड किए गए आइकन भी शामिल हैं। ऐप्स के फिर से दिखने पर वे वापस आ जाते हैं</string>
     <string name="settings_cache_category_downloaded_apks">डाउनलोड किए गए APK</string>
+    <string name="settings_cache_category_translations">अनुवाद</string>
     <string name="settings_cache_confirm_downloaded_apks_title">डाउनलोड किए गए APK हटा दें?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">इससे Helper ऐप्स द्वारा डाउनलोड किए गए मूल APKs हट जाएंगे। रखे गए मूल और पैच किए गए ऐप्स प्रभावित नहीं होंगे</string>
+    <string name="settings_cache_confirm_translations_title">अनुवाद हटाएँ?</string>
+    <string name="settings_cache_confirm_translations_message">यह कैश किए गए चेंजलॉग और पैच विवरण अनुवादों को हटा देता है। आवश्यकता होने पर उन्हें फिर से प्राप्त किया जाएगा</string>
     <string name="settings_cache_category_cleared">%1$s साफ़ कर दिया गया</string>
     <string name="settings_cache_category_clear_failed">%1$s को साफ़ करने में विफल</string>
     <string name="settings_cache_confirm_title">कैश साफ़ करें?</string>
-    <string name="settings_cache_confirm_message">इससे डाउनलोड किए गए पैच, डाउनलोड किए गए APKs, लॉग, अस्थायी फाइलें, ऐप आइकन और अवतार हट जाते हैं। पैच, आइकन और अवतार जरूरत पड़ने पर दोबारा डाउनलोड हो जाते हैं</string>
+    <string name="settings_cache_confirm_message">यह डाउनलोड किए गए पैच, डाउनलोड किए गए APK, लॉग, अस्थायी फ़ाइलें, ऐप आइकन, अवतार और अनुवादों को हटा देता है। पैच, आइकन, अवतार और अनुवाद आवश्यकता होने पर फिर से डाउनलोड हो जाते हैं</string>
     <string name="settings_storage_open_app_data_button">ऐप डेटा खोलें</string>
     <string name="settings_storage_open_logs_button">लॉग खोलें</string>
     <string name="settings_section_about">इसके बारे में</string>
@@ -1326,7 +1453,7 @@
     <string name="handoff_phone_description">%1$s, डिवाइस</string>
     <string name="handoff_check_checking">डिवाइस की जाँच की जा रही है…</string>
     <string name="handoff_check_fresh">%1$s इंस्टॉल नहीं है · फ्रेश इंस्टॉल</string>
-    <string name="handoff_check_update">%1$s इंस्टॉल है (Morphe) · अपडेट उपलब्ध हैं और ऐप डेटा सुरक्षित रहता है</string>
+    <string name="handoff_check_update">%1$s इंस्टॉल है (Morphe) · यथास्थान अपडेट होता है और ऐप डेटा सुरक्षित रहता है</string>
     <string name="handoff_check_installed">%1$s इंस्टॉल किया गया · इसे बदला जाएगा</string>
     <string name="handoff_check_next_to_stock">स्टॉक %1$s इंस्टॉल किया गया · स्टॉक ऐप के साथ इंस्टॉल होता है</string>
     <string name="handoff_check_other_key">%1$s एक अलग कुंजी के साथ हस्ताक्षरित है · मानक इंस्टॉलेशन विफल हो जाएगा</string>
@@ -1374,7 +1501,7 @@
     <string name="handoff_unmount">अनमाउंट करें</string>
     <string name="handoff_another_phone">दूसरा डिवाइस</string>
     <string name="handoff_fail_other_key_title">%2$s पर %1$s एक अलग कुंजी का उपयोग करता है</string>
-    <string name="handoff_fail_other_key_desc">इंस्टॉल किया गया ऐप एक अलग कुंजी के साथ साइन किया गया है। इसे बदलें, या उसी कीस्टोर के साथ साइन करें</string>
+    <string name="handoff_fail_other_key_desc">इंस्टॉल किया गया ऐप एक अलग कुंजी से हस्ताक्षरित है। इसे बदलें, या उसी कीस्टोर से हस्ताक्षर करें। यदि Morphe Manager ने इसे पैच किया है, तो कुंजी को वहां Settings → Backup → Signing key में एक्सपोर्ट करें, यहाँ हस्ताक्षर सेटिंग्स में उसे चुनें और फिर से पैच करें</string>
     <string name="handoff_fail_version_title">स्टॉक %1$s वर्ज़न मिसमैच</string>
     <string name="handoff_fail_version_desc">रूट माउंट के लिए इस APK के समान वर्ज़न की आवश्यकता है। पहले Google Play से स्टॉक ऐप अपडेट करें</string>
     <string name="handoff_fail_no_stock_title">स्टॉक %1$s इंस्टॉल नहीं है</string>
@@ -1388,7 +1515,7 @@
     <string name="handoff_copy_error">कॉपी त्रुटि</string>
     <string name="handoff_signing_settings">साइनिंग सेटिंग</string>
     <string name="handoff_other_key_title">%1$s पर %2$s एक अलग कुंजी का उपयोग करता है</string>
-    <string name="handoff_other_key_desc">Android एक अलग कुंजी के साथ साइन किए गए ऐप को अपडेट नहीं कर सकता। मौजूदा ऐप को बदलें, या उसी कीस्टोर के साथ साइन करें</string>
+    <string name="handoff_other_key_desc">Android अलग कुंजी से हस्ताक्षरित ऐप को अपडेट नहीं कर सकता। मौजूदा ऐप को बदलें, या उसी कीस्टोर से हस्ताक्षर करें। यदि Morphe Manager ने इसे पैच किया है, तो कुंजी को वहां Settings → Backup → Signing key में एक्सपोर्ट करें, यहाँ हस्ताक्षर सेटिंग्स में उसे चुनें और फिर से पैच करें</string>
     <string name="handoff_replace_and_install">बदलें और इंस्टॉल करें</string>
     <string name="handoff_wipe_title">पहले %2$s से %1$s को अनइंस्टॉल करें</string>
     <string name="handoff_wipe_desc">अनइंस्टॉल करने से ऐप का सारा डेटा स्थायी रूप से मिट जाता है। पैच किया गया ऐप नए सिरे से शुरू होगा</string>
@@ -1442,7 +1569,7 @@
     <string name="handoff_log_save">सेव करें</string>
     <string name="handoff_log_clean">साफ़ करें</string>
     <string name="handoff_log_keep">रखें</string>
-    <string name="handoff_log_check">जाँच करे </string>
+    <string name="handoff_log_check">जांच करें</string>
     <string name="handoff_log_uninstall">अनइंस्टॉल करें</string>
     <string name="handoff_log_install">इंस्टॉल करें</string>
     <string name="handoff_log_update">अपडेट</string>
@@ -1467,7 +1594,7 @@
     <string name="handoff_log_mount_text">स्टॉक %1$s पर माउंट करें</string>
     <string name="handoff_log_links_text">वेब लिंक को %1$s पर रूट करें</string>
     <string name="handoff_toast_copied_path">पाथ कॉपी हो गया</string>
-    <string name="handoff_toast_copied_error">Error copied to clipboard</string>
+    <string name="handoff_toast_copied_error">त्रुटि क्लिपबोर्ड पर कॉपी की गई</string>
     <string name="handoff_toast_opened">%1$s पर खोला गया</string>
     <string name="handoff_toast_unmounted">%1$s से अनमाउंट किया गया</string>
     <string name="handoff_toast_deleted">%1$s हटाया गया</string>
@@ -1527,4 +1654,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">इसके द्वारा डाउनलोड किया गया</string>
     <string name="download_helper_other_version">अनुरोधित %1$s · यह वर्ज़न भी समर्थित है</string>
+    <!-- Content translation -->
+    <string name="automatic">स्वचालित</string>
+    <string name="content_translate">अनुवाद करें</string>
+    <string name="content_show_original">ओरिजिनल</string>
+    <string name="content_translation_failed">अनुवाद करने में विफल: %1$s</string>
+    <string name="content_translation_no_network">कोई इंटरनेट कनेक्शन नहीं</string>
 </resources>

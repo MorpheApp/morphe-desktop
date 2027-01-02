@@ -30,7 +30,7 @@ open class GitHubPatchSource(
     override val provider = PatchProvider.GITHUB
     override val supportsPrerelease: Boolean = true
 
-    private val releasesEndpoint = "$apiBase/repos/$repoPath/releases"
+    private val releasesEndpoint = "$apiBase/repos/$repoPath/releases?per_page=100"
 
     @Suppress("UastIncorrectHttpHeaderInspection")
     override suspend fun listReleases(): Result<List<Release>> = withContext(Dispatchers.IO) {

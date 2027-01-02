@@ -20,6 +20,10 @@
         <item quantity="one">%1$d மூலம்</item>
         <item quantity="other">%1$d மூலங்கள்</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d மூலம் சேர்க்கப்பட்டது</item>
+        <item quantity="other">%1$d மூலங்கள் சேர்க்கப்பட்டன</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d லைப்ரரி</item>
         <item quantity="other">%1$d நூலகங்கள்</item>
@@ -47,6 +51,10 @@
     <plurals name="home_detail_download_bundles">
         <item quantity="one">%1$d பண்டிலை பதிவிறக்கவும்</item>
         <item quantity="other">%1$d பண்டில்களை பதிவிறக்கவும்</item>
+    </plurals>
+    <plurals name="patching_graph_cpu_cores_detail">
+        <item quantity="one">%1$d கோர்</item>
+        <item quantity="other">%1$d கோர்கள்</item>
     </plurals>
     <plurals name="patcher_warning_count">
         <item quantity="one">%1$d எச்சரிக்கை</item>
@@ -79,6 +87,10 @@
     <plurals name="changelog_fix_count">
         <item quantity="one">%1$d சரிசெய்தல்</item>
         <item quantity="other">%1$d சரிசெய்தல்கள்</item>
+    </plurals>
+    <plurals name="changelog_performance_count">
+        <item quantity="one">%1$d மேம்படுத்தல்</item>
+        <item quantity="other">%1$d தேர்வுமுறைகள்</item>
     </plurals>
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d கோப்பு)</item>
@@ -139,7 +151,51 @@
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
-        <item quantity="one">+%1$s কমিட்</item>
-        <item quantity="other">+%1$s কমিட்கள்</item>
+        <item quantity="one">+%1$s கமிட்</item>
+        <item quantity="other">+%1$s கமிட்கள்</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d மறைக்கப்பட்ட செயலியைக்காட்டு</item>
+        <item quantity="other">%1$d மறைக்கப்பட்ட செயலிகளைக் காட்டு</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d செயலி மறைக்கப்பட்டது</item>
+        <item quantity="other">%1$d செயலிகள் மறைக்கப்பட்டன</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d செயலி மறைக்கப்படுவது நீக்கப்பட்டது</item>
+        <item quantity="other">%1$d செயலிகள் மறைக்கப்படுவது நீக்கப்பட்டன</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d மறைக்கப்பட்ட செயலி உங்கள் செயலிகள் பட்டியலுக்குத் திரும்பும்</item>
+        <item quantity="other">அனைத்து %1$d மறைக்கப்பட்ட செயலிகளும் உங்கள் செயலிகள் பட்டியலுக்குத் திரும்பும்</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d ஆப் பேட்ச் செய்யப்பட்டது</item>
+        <item quantity="other">%1$d ஆப்ஸ்கள் பேட்ச் செய்யப்பட்டன</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">%1$d ஆப்பிற்கு பேட்ச் செய்வது தோல்வியுற்றது</item>
+        <item quantity="other">%1$d ஆப்ஸிற்கு பேட்ச் செய்வது தோல்வியுற்றது</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d ஆப் நிறுவப்பட்டது</item>
+        <item quantity="other">%1$d ஆப்ஸ்கள் நிறுவப்பட்டன</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d ஆப்பை நிறுவுவதில் தோல்வி</item>
+        <item quantity="other">%1$d ஆப்ஸை நிறுவுவதில் தோல்வி</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d ஆப்புகளில் %1$d ஆப் நிறுவப்பட்டது</item>
+        <item quantity="other">%2$d செயலிகளில் %1$d நிறுவப்பட்டன</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%3$d சாதனங்களில் %2$d-ல் %1$s நிறுவப்பட்டது</item>
+        <item quantity="other">%3$d சாதனங்களில் %2$d-ல் %1$s நிறுவப்பட்டது</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%3$d சாதனங்களில் %2$d-ல் %1$s மவுண்ட் செய்யப்பட்டது</item>
+        <item quantity="other">%3$d சாதனங்களில் %2$d-ல் %1$s மவுண்ட் செய்யப்பட்டது</item>
     </plurals>
 </resources>

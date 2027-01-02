@@ -13,21 +13,31 @@
     <!-- Home Screen - SupportedAppListRow -->
     <!-- Home Screen - SupportedAppsListPane -->
     <!-- Home Screen - YourAppsPane -->
+    <string name="home_no_hidden_apps">ఏ యాపూ దాచలే </string>
     <!-- Home Screen - Time-of-day greetings -->
     <string name="home_greeting_3">సిద్ధమవ్వండి, ఇది ప్యాచ్ చేసే వేళ</string>
     <string name="home_greeting_4">మరో రోజు, మరో ప్రకటన లేని కళాఖండం</string>
     <string name="home_greeting_6">మీ ఆప్లకు క్రమశిక్షణ నేర్పిద్దామా</string>
     <string name="home_greeting_morning_2">శుభోదయం! అప్లు వాటికవే ప్యాచ్ అవ్వవు </string>
     <string name="home_greeting_evening_1">శుభ సాయంకాలం! సాయంకాలంలో ప్యాచులే వేరు</string>
+    <string name="home_greeting_halloween_2">ఈ APKలలో దెయ్యలేవి లేవు, మేము చూసాము</string>
     <!-- Patches Screen -->
     <!-- Patch Selection Screen -->
     <!-- Patching Screen -->
+    <!-- Patching Screen - Rotating Messages -->
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <!-- "bytecode" can be translated from "the app code" -->
+    <!-- Space flight communications callout. -->
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
     <!-- Result Screen -->
     <!-- Batch Patching -->
     <!-- Icon Studio -->
     <!-- Source Management Sheet -->
+    <string name="sources_filter_disabled">నిలిపివేయబడింది</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="source_card_apps">యాప్లు</string>
-    <string name="source_card_disabled_tag">నిలిపివే</string>
+    <string name="source_card_disabled_tag">నిలిపివేయబడింది</string>
     <!-- Signing Key Trust Dialog -->
     <!-- Patch Source Dialogs -->
     <!-- Device Indicator -->
@@ -60,4 +70,5 @@
     <!-- Field label before the file path of the download helper -->
     <!-- Field label above target ABI and device form factor, e.g. arm64-v8a · Phone -->
     <!-- Label before the badge naming which download helper provided the APK -->
+    <!-- Content translation -->
 </resources>

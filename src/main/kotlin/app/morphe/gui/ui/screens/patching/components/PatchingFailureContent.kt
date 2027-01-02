@@ -11,6 +11,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -76,6 +77,7 @@ import app.morphe.gui.ui.screens.result.components.HandoffAppCard
 import app.morphe.gui.ui.screens.result.components.HandoffFooter
 import app.morphe.gui.ui.screens.result.components.HandoffHeadline
 import app.morphe.gui.ui.screens.result.components.NeonMood
+import app.morphe.gui.ui.screens.result.components.WholeLabel
 import app.morphe.gui.ui.screens.result.components.emphasized
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineStroke
@@ -543,13 +545,14 @@ private fun FailureDetailStage(
             }
         }
 
-        Row(
+        FlowRow(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             if (onChangePatches != null) {
                 MorpheButton(
                     label = stringResource(Res.string.patcher_change_patches),
+                    modifier = WholeLabel,
                     icon = MorpheIcons.Tune,
                     variant = MorpheButtonVariant.FILLED,
                     onClick = onChangePatches,
@@ -558,6 +561,7 @@ private fun FailureDetailStage(
             if (!isCancelled) {
                 MorpheButton(
                     label = stringResource(Res.string.handoff_copy_error),
+                    modifier = WholeLabel,
                     icon = MorpheIcons.ContentCopy,
                     variant = MorpheButtonVariant.OUTLINED,
                     onClick = onCopyError,

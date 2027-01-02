@@ -20,6 +20,10 @@
         <item quantity="one">%1$d mənbə</item>
         <item quantity="other">%1$d mənbə</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d mənbə əlavə edildi</item>
+        <item quantity="other">%1$d mənbə əlavə edildi</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d kitabxana</item>
         <item quantity="other">%1$d kitabxana</item>
@@ -149,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s kommit</item>
         <item quantity="other">+%1$s kommit</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d gizli tətbiqi göstər</item>
+        <item quantity="other">%1$d gizli tətbiqi göstər</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d tətbiq gizlədilib</item>
+        <item quantity="other">%1$d tətbiq gizlədilib</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d tətbiq gizli siyahıdan çıxarıldı</item>
+        <item quantity="other">%1$d tətbiq gizli siyahıdan çıxarıldı</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d gizli tətbiq tətbiqlər siyahınıza qaytarılacaq</item>
+        <item quantity="other">Bütün %1$d gizli tətbiq tətbiqlər siyahınıza qaytarılacaq</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d tətbiq yamaqlandı</item>
+        <item quantity="other">%1$d tətbiq yamaqlandı</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">%1$d tətbiq üçün yamaqlama uğursuz oldu</item>
+        <item quantity="other">%1$d tətbiq üçün yamaqlama uğursuz oldu</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d tətbiq quraşdırıldı</item>
+        <item quantity="other">%1$d tətbiq quraşdırılıb</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d tətbiqi quraşdırmaq olmadı</item>
+        <item quantity="other">%1$d tətbiqi quraşdırmaq olmadı</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d tətbiqdən %1$d quraşdırılıb</item>
+        <item quantity="other">%2$d tətbiqdən %1$d quraşdırılıb</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s %3$d cihazdan %2$d-unda quraşdırıldı</item>
+        <item quantity="other">%1$s %3$d cihazdan %2$d-unda quraşdırıldı</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s %3$d cihazdan %2$d-una bağlandı</item>
+        <item quantity="other">%1$s %3$d cihazdan %2$d-una bağlandı</item>
     </plurals>
 </resources>

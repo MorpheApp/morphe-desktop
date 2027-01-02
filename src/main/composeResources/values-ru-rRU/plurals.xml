@@ -30,6 +30,12 @@
         <item quantity="many">%1$d источников</item>
         <item quantity="other">%1$d источника</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">Добавлен %1$d источник</item>
+        <item quantity="few">Добавлено %1$d источника</item>
+        <item quantity="many">Добавлено %1$d источников</item>
+        <item quantity="other">Добавлено %1$d источника</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d библиотека</item>
         <item quantity="few">%1$d библиотеки</item>
@@ -223,5 +229,71 @@
         <item quantity="few">+%1$s коммита</item>
         <item quantity="many">+%1$s коммитов</item>
         <item quantity="other">+%1$s коммита</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Показать %1$d скрытое приложение</item>
+        <item quantity="few">Показать %1$d скрытых приложения</item>
+        <item quantity="many">Показать %1$d скрытых приложений</item>
+        <item quantity="other">Показать %1$d скрытых приложений</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d приложение скрыто</item>
+        <item quantity="few">%1$d приложения скрыты</item>
+        <item quantity="many">%1$d приложений скрыто</item>
+        <item quantity="other">%1$d приложений скрыто</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d приложение отображено</item>
+        <item quantity="few">%1$d приложения отображены</item>
+        <item quantity="many">%1$d приложений отображено</item>
+        <item quantity="other">%1$d приложений отображено</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d скрытое приложение вернется в список приложений</item>
+        <item quantity="few">Все %1$d скрытых приложения вернутся в список приложений</item>
+        <item quantity="many">Все %1$d скрытых приложения вернутся в список приложений</item>
+        <item quantity="other">Все %1$d скрытых приложения вернутся в список приложений</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d приложение пропатчено</item>
+        <item quantity="few">%1$d приложения пропатчены</item>
+        <item quantity="many">%1$d приложений пропатчено</item>
+        <item quantity="other">%1$d приложения пропатчены</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Ошибка патчинга %1$d приложения</item>
+        <item quantity="few">Ошибка патчинга %1$d приложений</item>
+        <item quantity="many">Ошибка патчинга %1$d приложений</item>
+        <item quantity="other">Ошибка патчинга %1$d приложения</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">Установлено приложение %1$d</item>
+        <item quantity="few">Установлено %1$d приложений</item>
+        <item quantity="many">Установлено %1$d приложений</item>
+        <item quantity="other">Установлено %1$d приложения</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Не удалось установить %1$d приложение</item>
+        <item quantity="few">Не удалось установить %1$d приложения</item>
+        <item quantity="many">Не удалось установить %1$d приложений</item>
+        <item quantity="other">Не удалось установить %1$d приложения</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Установлено %1$d из %2$d приложения</item>
+        <item quantity="few">Установлено %1$d из %2$d приложений</item>
+        <item quantity="many">Установлено %1$d из %2$d приложений</item>
+        <item quantity="other">Установлено %1$d из %2$d приложений</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s установлен на %2$d из %3$d устройства</item>
+        <item quantity="few">%1$s установлен на %2$d из %3$d устройств</item>
+        <item quantity="many">%1$s установлен на %2$d из %3$d устройств</item>
+        <item quantity="other">%1$s установлен на %2$d из %3$d устройств</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s смонтирован на %2$d из %3$d устройства</item>
+        <item quantity="few">%1$s смонтирован на %2$d из %3$d устройств</item>
+        <item quantity="many">%1$s смонтирован на %2$d из %3$d устройств</item>
+        <item quantity="other">%1$s смонтировано на %2$d из %3$d устройств</item>
     </plurals>
 </resources>

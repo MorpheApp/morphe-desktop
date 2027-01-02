@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <plurals name="home_header_sources_failed">
-        <item quantity="zero">%1$d patch avotiem neizdevās ielādēt. Tiek izmantoti tie, kuri tika veikli ielādēti</item>
-        <item quantity="one">%1$d patch avotam neizdevās ielādēt. Tiek izmantoti tie, kuri tika veikli ielādēti</item>
-        <item quantity="other">%1$d patch avotiem neizdevās ielādēt. Tiek izmantoti tie, kuri tika veikli ielādēti</item>
+        <item quantity="zero">%1$d patchu avotu neizdevās ielādēt. Tiek izmantoti tie, kuri tika veiksmīgi ielādēti</item>
+        <item quantity="one">%1$d patchu avotu neizdevās ielādēt. Tiek izmantoti tie, kuri tika veiksmīgi ielādēti</item>
+        <item quantity="other">%1$d patchu avotus neizdevās ielādēt. Tiek izmantoti tie, kuri tika veiksmīgi ielādēti</item>
     </plurals>
     <plurals name="home_inspector_device_patched_count">
-        <item quantity="zero">%1$d patched apps installed</item>
-        <item quantity="one">%1$d patched app instalēta</item>
-        <item quantity="other">%1$d patched apps installed</item>
+        <item quantity="zero">%1$d patchētas lietotnes instalētas</item>
+        <item quantity="one">%1$d patchēta lietotne instalēta</item>
+        <item quantity="other">%1$d patchētas lietotnes instalētas</item>
     </plurals>
     <plurals name="home_blocked_source_subtitle">
         <item quantity="zero">%1$d bloķēti lāpīšanas avoti tika deaktivēti. Pārskatiet un dzēsiet tos sadaļā Avoti</item>
@@ -25,6 +25,11 @@
         <item quantity="one">%1$d avots</item>
         <item quantity="other">%1$d avoti</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="zero">Pievienots %1$d avoti</item>
+        <item quantity="one">Pievienots %1$d avots</item>
+        <item quantity="other">Pievienoti %1$d avoti</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="zero">%1$d bibliotēkas</item>
         <item quantity="one">%1$d bibliotēka</item>
@@ -36,9 +41,9 @@
         <item quantity="other">atlasīti %1$d no %2$d</item>
     </plurals>
     <plurals name="patch_selection_group_patch_count">
-        <item quantity="zero">%1$d pielāgojumi</item>
-        <item quantity="one">%1$d plāsturs</item>
-        <item quantity="other">%1$d plāsturi</item>
+        <item quantity="zero">%1$d patchu</item>
+        <item quantity="one">%1$d patchs</item>
+        <item quantity="other">%1$d patchi</item>
     </plurals>
     <plurals name="settings_problems_count">
         <item quantity="zero">%1$d problēmām nepieciešama uzmanība</item>
@@ -186,5 +191,60 @@
         <item quantity="zero">+%1$s commitu</item>
         <item quantity="one">+%1$s commits</item>
         <item quantity="other">+%1$s commitu</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="zero">Rādīt %1$d paslēptās lietotnes</item>
+        <item quantity="one">Rādīt %1$d paslēptu lietotni</item>
+        <item quantity="other">Rādīt %1$d paslēptas lietotnes</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="zero">Paslēptas %1$d lietotnes</item>
+        <item quantity="one">%1$d lietotne paslēpta</item>
+        <item quantity="other">%1$d lietotnes paslēptas</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="zero">Atklātas %1$d lietotnes</item>
+        <item quantity="one">%1$d lietotne atklāta</item>
+        <item quantity="other">%1$d lietotnes atmaskotas</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="zero">Visas %1$d slēptās lietotnes tiks atgriezti jūsu lietotņu sarakstā</item>
+        <item quantity="one">%1$d slēpta lietotne tiks atgriezta jūsu lietotņu sarakstā</item>
+        <item quantity="other">Visas %1$d slēptās lietotnes tiks atgriezti jūsu lietotņu sarakstā</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="zero">%1$d lietotnes patchētas</item>
+        <item quantity="one">%1$d lietotne patchēta</item>
+        <item quantity="other">%1$d lietotnes patchētas</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="zero">Patchēšana neizdevās %1$d lietotnēm</item>
+        <item quantity="one">Patchēšana neizdevās %1$d lietotnei</item>
+        <item quantity="other">Patchēšana neizdevās %1$d lietotnēm</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="zero">%1$d lietotnes uzstādītas</item>
+        <item quantity="one">%1$d lietotne uzstādīta</item>
+        <item quantity="other">%1$d lietotnes uzstādītas</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="zero">Neizdevās uzstādīt %1$d lietotnes</item>
+        <item quantity="one">Neizdevās uzstādīt %1$d lietotni</item>
+        <item quantity="other">Neizdevās uzstādīt %1$d lietotnes</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="zero">Uzstādītas %1$d no %2$d lietotnēm</item>
+        <item quantity="one">Uzstādīta %1$d no %2$d lietotnēm</item>
+        <item quantity="other">Uzstādītas %1$d no %2$d lietotnēm</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="zero">%1$s instalēts %2$d no %3$d ierīcēm</item>
+        <item quantity="one">%1$s instalēts %2$d no %3$d ierīces</item>
+        <item quantity="other">%1$s instalēts %2$d no %3$d ierīcēm</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="zero">%1$s montēts %2$d no %3$d ierīcēm</item>
+        <item quantity="one">%1$s montēts %2$d no %3$d ierīces</item>
+        <item quantity="other">%1$s montēts %2$d no %3$d ierīcēm</item>
     </plurals>
 </resources>

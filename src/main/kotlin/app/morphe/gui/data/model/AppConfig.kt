@@ -7,6 +7,7 @@ package app.morphe.gui.data.model
 
 import app.morphe.gui.batch.BatchInstallPolicy
 import app.morphe.gui.batch.SavedBatchQueue
+import app.morphe.gui.data.translation.AUTOMATIC_TRANSLATION
 import app.morphe.gui.helpers.DownloadHelperPrefs
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeStyle
@@ -39,6 +40,14 @@ data class NotificationPreferences(
     val playSound: Boolean = false,
 )
 
+/** Persisted window placement and un-maximized size (stored before X11 UI scaling). */
+@Serializable
+data class WindowPreferences(
+    val maximized: Boolean = true,
+    val width: Int = 1024,
+    val height: Int = 768,
+)
+
 /** Release tracking mode for a patch source. */
 @Serializable
 enum class FollowMode { FOLLOW_STABLE, FOLLOW_DEV, PINNED }
@@ -53,10 +62,13 @@ data class SourceVersionPref(
 @Serializable
 data class AppConfig(
     val language: String = "system",
+    val translateContent: Boolean = false,
+    val translationLanguage: String = AUTOMATIC_TRANSLATION,
     val themePreference: String = ThemePreference.SYSTEM.name,
     val themeStyle: String = ThemeStyle.MORPHE.name,
     val backgroundType: String = "CIRCLES",
     val enableParallax: Boolean = true,
+    val seasonalThemes: Boolean = true,
     val randomBackgroundInterval: String = RandomBackgroundInterval.DEFAULT.name,
     val lastRandomBackground: String? = null,
     val customAccentColorArgb: Int? = null,
@@ -77,10 +89,12 @@ data class AppConfig(
     val downloadMissingAppIcons: Boolean = true,
     val motionPreference: MotionPreference = MotionPreference.SYSTEM,
     val notifications: NotificationPreferences = NotificationPreferences(),
+    val window: WindowPreferences = WindowPreferences(),
     val showMoreAppsCard: Boolean = true,
     val showGreetingPhrases: Boolean = true,
     val communityNoticeAcknowledged: Boolean = false,
     val homeAppSortMode: String = "RECOMMENDED",
+    val sourceSortMode: String = "MANUAL",
     val preferredPatchChannel: String = "STABLE",
     val useSimpleMode: Boolean = true,
     val patchSource: List<PatchSource> = listOf(DEFAULT_PATCH_SOURCE),
@@ -96,6 +110,8 @@ data class AppConfig(
     val homeAppListFilter: String = "ALL",
     // Group home apps catalog by primary patch source.
     val homeGroupBySource: Boolean = false,
+    // Globally hidden app package names excluded from the main home catalog.
+    val hiddenPackages: Set<String> = emptySet(),
     /** Preferred patch source name per app package name for Simple mode. */
     val preferredPatchSourceByPackage: Map<String, String> = emptyMap(),
     /** Last chosen post-patch install policy for batch runs. */
@@ -130,7 +146,8 @@ data class AppConfig(
     }
     fun getBackgroundType(): BackgroundType {
         return try {
-            BackgroundType.valueOf(backgroundType)
+            BackgroundType.valueOf(backgroundType).takeUnless { it in BackgroundType.SEASONAL }
+                ?: BackgroundType.DEFAULT
         } catch (_: Exception) {
             BackgroundType.DEFAULT
         }
@@ -145,7 +162,7 @@ data class AppConfig(
     fun getLastRandomBackground(): BackgroundType? {
         val raw = lastRandomBackground ?: return null
         return try {
-            BackgroundType.valueOf(raw)
+            BackgroundType.valueOf(raw).takeUnless { it in BackgroundType.SEASONAL }
         } catch (_: Exception) {
             null
         }

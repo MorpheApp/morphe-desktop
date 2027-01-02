@@ -32,6 +32,7 @@ import app.morphe.gui.batch.BatchPatchItem
 import app.morphe.gui.batch.BatchPhase
 import app.morphe.gui.helpers.ApkDownloadProblem
 import app.morphe.gui.helpers.ApkDownloadStage
+import app.morphe.gui.ui.components.ContentWithTrailing
 import app.morphe.gui.ui.components.FormFactorBadge
 import app.morphe.gui.ui.components.MorpheAppAvatar
 import app.morphe.gui.ui.components.MorpheAvatarSize
@@ -53,6 +54,8 @@ import app.morphe.morphe_desktop.generated.resources.*
 import java.io.File
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+
+private val CardTextMinWidth = 120.dp
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -129,38 +132,50 @@ internal fun BatchItemCard(
                     icon = appIcon,
                 )
 
-                Column(modifier = Modifier.weight(1f)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
+                ContentWithTrailing(
+                    minContentWidth = CardTextMinWidth,
+                    gap = 8.dp,
+                    modifier = Modifier.weight(1f),
+                    trailing = {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            if (isBusy) {
+                                LoadingIndicator(
+                                    modifier = Modifier.size(18.dp),
+                                    color = MorpheTheme.colors.primary,
+                                )
+                            }
+                            ItemStatusBadges(item = item)
+                        }
+                    },
+                ) {
+                    Column {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Text(
+                                text = item.appName,
+                                style = MorpheTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false),
+                            )
+                            FormFactorBadge(formFactor = item.formFactor)
+                        }
+
                         Text(
-                            text = item.appName,
-                            style = MorpheTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            text = item.packageName,
+                            style = MorpheTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f, fill = false),
                         )
-                        FormFactorBadge(formFactor = item.formFactor)
                     }
-
-                    Text(
-                        text = item.packageName,
-                        style = MorpheTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
                 }
-
-                if (isBusy) {
-                    LoadingIndicator(
-                        modifier = Modifier.size(18.dp),
-                        color = MorpheTheme.colors.primary,
-                    )
-                }
-                ItemStatusBadges(item = item)
             }
 
             val detailText = buildDetailText(item)
@@ -338,9 +353,10 @@ internal fun BatchItemCard(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ItemStatusBadges(item: BatchPatchItem) {
-    Row(
+    FlowRow(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         if (item.useMount && item.state != BatchItemState.EXCLUDED) {
             MorpheBadge(

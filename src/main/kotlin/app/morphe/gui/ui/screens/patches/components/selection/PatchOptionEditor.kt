@@ -159,7 +159,7 @@ internal fun PatchOptionEditor(
                     .trim()
             }
             Text(
-                text = formattedDesc,
+                text = rememberTranslated(formattedDesc),
                 style = MorpheTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

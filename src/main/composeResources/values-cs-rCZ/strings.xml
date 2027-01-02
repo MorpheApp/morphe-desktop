@@ -15,6 +15,9 @@
     <string name="close">Zavřít</string>
     <string name="trust">Důvěra</string>
     <string name="delete">Smazat</string>
+    <string name="hide">Skrýt</string>
+    <string name="hidden">Skryté</string>
+    <string name="unhide">Zobrazit</string>
     <string name="disabled_while_patching">Zakázáno během záplatování</string>
     <string name="drop_apk_here">Sem přetáhněte APK(s)</string>
     <string name="release_to_drop">Pusťte pro vložení</string>
@@ -32,7 +35,7 @@
     <string name="unknown">Neznámý</string>
     <string name="installing">Instaluji…</string>
     <string name="installed">Nainstalováno</string>
-    <string name="patched">Opraveno</string>
+    <string name="patched">Záplatováno</string>
     <string name="root_mount">Připojení rootu</string>
     <string name="change_apk">Změnit APK</string>
     <string name="folder">Složka</string>
@@ -121,7 +124,7 @@
     <string name="adb_error_storage">Na zařízení není dostatek místa ve úložišti</string>
     <string name="adb_error_invalid_apk">Neplatný soubor APK</string>
     <string name="adb_error_no_certificates">APK není správně podepsáno</string>
-    <string name="adb_error_update_incompatible">Nekompatibilní aktualizace, podpisy neodpovídají. Nejprve odinstalujte stávající aplikaci pro všechny uživatele a profily (např. pracovní profil, Soukromý prostor, Bezpečný složka)</string>
+    <string name="adb_error_update_incompatible">Nekompatibilní aktualizace, podpisy neodpovídají. Nejprve odinstalujte stávající aplikaci pro všechny uživatele a profily (např. pracovní profil, Soukromý prostor, Bezpečná složka)</string>
     <string name="adb_error_user_restricted">Instalace je omezena nastavením uživatele</string>
     <string name="adb_error_verification_failure">Ověření balíčku selhalo</string>
     <string name="adb_error_generic">Instalace selhala: %1$s</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Odinstalovat %1$s?</string>
     <string name="home_dialog_uninstall_message">Tím se %1$s odstraní z připojeného zařízení. Záplatovaný APK na disku a vaše historie zůstanou zachovány, pokud níže nezvolíte jinak.</string>
     <string name="home_dialog_uninstall_also_forget">Také odstranit z „Vaše aplikace“</string>
+    <string name="home_dialog_hide_title">Skrýt %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s bude skryto ze seznamu aplikací. Kdykoli jej můžete obnovit v záložce Skryté nebo jej najít pomocí vyhledávání</string>
+    <string name="home_dialog_unhide_all_title">Zobrazit všechny aplikace?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Spravovat zdroje</string>
     <string name="home_header_multi_source_hint">Záplaty ze všech povolených zdrojů jsou sjednoceny. Spravujte je pomocí tlačítka zdrojů výše</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Vše</string>
     <string name="home_filter_updates">Aktualizace</string>
     <string name="home_filter_on_device">Na zařízení</string>
+    <string name="home_filter_hidden">Skryté</string>
+    <string name="home_all_apps_hidden_title">Všechny aplikace jsou skryté</string>
+    <string name="home_all_apps_hidden_subtitle">Skryli jste každou aplikaci v katalogu</string>
+    <string name="home_no_hidden_apps">Žádné skryté aplikace</string>
     <string name="home_group_by_source">Podle zdroje</string>
     <string name="home_group_other">Jiné</string>
     <string name="home_card_recommended_version">Doporučeno · %1$s</string>
@@ -242,7 +252,7 @@
     <string name="home_inspector_experimental_hint">Může obsahovat netestované změny</string>
     <string name="home_inspector_all_stable_versions">Všechny podporované stabilní verze</string>
     <string name="home_inspector_all_experimental_versions">Všechny podporované experimentální verze</string>
-    <string name="home_inspector_mini_drop_hint">Stáhli jste APK? Přetáhněte ji sem nebo klikněte pro prochzedání</string>
+    <string name="home_inspector_mini_drop_hint">Stáhli jste APK? Přetáhněte ji sem nebo klikněte pro procházení</string>
     <string name="home_inspector_updates_title">Dostupné aktualizace (%1$d)</string>
     <string name="home_inspector_idle_hint">Vyberte jakoukoli aplikaci pro kontrolu verzí, zdrojů &amp; odkazů pro stažení</string>
     <!-- Home Screen - Time-of-day greetings -->
@@ -267,11 +277,23 @@
     <string name="home_greeting_late_night_1">Stále vzhůru? Aplikace, které potřebují záplatu, také.</string>
     <string name="home_greeting_late_night_2">Pozdní noční záplata? Respekt</string>
     <string name="home_greeting_late_night_3">Mód noční sovy: aktivován</string>
-    <string name="home_greeting_super_late_1">Špička pro instalaci záplat… </string>
+    <string name="home_greeting_super_late_1">Údajná špička pro záplatování…</string>
     <string name="home_greeting_super_late_2">Nemůžete spát? Záplatujte něco</string>
     <string name="home_greeting_super_late_3">V tomto bodě se jen drž a záplatuj</string>
     <string name="home_greeting_super_late_4">Ty a servery, oba vzhůru</string>
     <string name="home_greeting_super_late_5">Noční a produktivní</string>
+    <string name="home_greeting_halloween_1">Trik, nebo záplata?</string>
+    <string name="home_greeting_halloween_2">Žádní duchové v těchto APK, ověřili jsme to</string>
+    <string name="home_greeting_halloween_3">Strašidelná sezóna, čerstvé záplaty</string>
+    <string name="home_greeting_halloween_4">Něco zlého tudy záplatuje</string>
+    <string name="home_greeting_winter_1">Veselé svátky, čerstvé záplaty</string>
+    <string name="home_greeting_winter_2">Ať sněží, ať záplatuje</string>
+    <string name="home_greeting_winter_3">Nový rok, nové záplaty</string>
+    <string name="home_greeting_winter_4">Záplatujeme i ve sněhu</string>
+    <string name="home_greeting_new_year_1">Šťastný nový rok!</string>
+    <string name="home_greeting_new_year_2">Odpočítáváme do nových záplat</string>
+    <string name="home_greeting_new_year_3">Nový rok, pořád aplikace bez reklam</string>
+    <string name="home_greeting_new_year_4">Pryč se starými verzemi, ať žijí nové</string>
     <string name="home_action_reinstall_to_device">Znovu nainstalovat (ADB)</string>
     <string name="home_drag_overlay_title">K patchování sem přetáhněte APK(s)</string>
     <string name="home_drag_overlay_subtitle">Přetáhněte 1 soubor pro přípravu &amp; kontrolu · Přetáhněte 2+ souborů pro otevření hromadného patchovače</string>
@@ -286,6 +308,9 @@
     <string name="home_action_update">Aktualizovat</string>
     <string name="home_action_repatch">Znovu záplatovat</string>
     <string name="home_action_uninstalling">Odinstalovuji…</string>
+    <string name="home_action_hide_app">Skrýt aplikaci</string>
+    <string name="home_action_unhide_app">Zobrazit aplikaci</string>
+    <string name="home_action_unhide_all">Zobrazit vše</string>
     <string name="home_detail_source_apk_label">Zdrojová APK</string>
     <string name="home_detail_patch_bundle_label">Balíček záplat</string>
     <string name="home_detail_no_sources_enabled">Žádné zdroje nejsou aktivovány</string>
@@ -328,6 +353,9 @@
     <string name="home_detail_choose_source">Vyberte zdroj záplat</string>
     <string name="home_advice_unsupported_by_patches">Verze v%1$s již není podporována nejnovějšími záplatami</string>
     <string name="home_date_yesterday">včera</string>
+    <string name="home_date_seconds_ago">před %1$ds</string>
+    <string name="home_date_minutes_ago">před %1$dm</string>
+    <string name="home_date_hours_ago">před %1$dh</string>
     <string name="home_date_days_ago">před %1$d dny</string>
     <string name="home_your_apps_empty_title">Ještě žádné záplatované aplikace</string>
     <string name="home_your_apps_empty_subtitle">Záplatujte aplikaci a zobrazí se zde</string>
@@ -351,11 +379,12 @@
     <string name="patch_selection_cmd_preview">Náhled příkazu</string>
     <string name="patch_selection_root_mode_description">Režim připojení rootu</string>
     <string name="patch_selection_lock_unavailable">Nedostupné pro připojení rootu</string>
+    <string name="patch_selection_lock_required">Povinné</string>
     <string name="patch_selection_continue_on_error_tooltip">Pokračovat v záplatování i v případě chyby záplaty</string>
     <string name="patch_selection_continue_on_error_description">Pokračovat při chybě</string>
     <string name="patch_selection_no_patches_found">Nebyly nalezeny žádné záplaty</string>
     <string name="patch_selection_no_source_patches_for_app">Žádný z vašich aktivovaných zdrojů nemá záplaty pro tuto aplikaci</string>
-    <string name="patch_selection_no_search_matches">Žádné záplaty neodpovídají vašemu hledání</string>
+    <string name="patch_selection_search_no_matches">Žádné záplaty neodpovídají výrazu "%1$s"</string>
     <string name="patch_selection_action_patch">Záplatovat (%1$d)</string>
     <string name="patch_selection_filter_selected">Vybráno</string>
     <string name="patch_selection_configure_options_description">Konfigurovat možnosti</string>
@@ -386,7 +415,7 @@
     <string name="patch_selection_arch_keep">ponechat</string>
     <string name="patch_selection_arch_strip">odebrat</string>
     <string name="patch_selection_arch_not_in_apk">není v apk</string>
-    <string name="patch_selection_no_matches_in_bundle">V tomto balíčku nebyly nalezeny žádné shody</string>
+    <string name="patch_selection_bundle_search_no_matches">V tomto balíčku žádné záplaty neodpovídají výrazu "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Soubor záplat chybí a nebylo možné jej stáhnout: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Nepodařilo se vypsat záplaty: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Zobrazit náhled ekvivalentního příkazu CLI</string>
@@ -460,6 +489,32 @@
     <string name="patching_banner_native_libs_kept">Ponecháno</string>
     <string name="patching_banner_native_libs_stripped">Odstraněno</string>
     <string name="patching_error_failed_patches">Selhané záplaty: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Morphuji vaši aplikaci v něco úžasného… 🏆</string>
+    <string name="patcher_message_2">Učím staré aplikace novým kouskům… 🐕</string>
+    <string name="patcher_message_3">Dávám vaší aplikaci digitální tuning… 🔧</string>
+    <string name="patcher_message_4">Vařím digitální magii… ☕</string>
+    <string name="patcher_message_5">Pauza na kávu doporučena… ☕</string>
+    <string name="patcher_message_6">Podívejte se ven, je tam pěkně… 🌤️</string>
+    <string name="patcher_message_7">Upravuji 1 a 0… 🤖</string>
+    <string name="patcher_message_8">Rozmotávám digitální špagety… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Opravuji chyby v nezáplatované aplikaci… 🪲</string>
+    <string name="patcher_message_10">Skvělé záplaty stojí za počkání… ⏳</string>
+    <string name="patcher_message_11">Leštím pixely, dokud nezačnou zářit… 💎</string>
+    <string name="patcher_message_12">Prosím, zůstaňte na svých místech, než kapitán zhasne značku "Probíhá záplatování"… 💺✈️</string>
+    <string name="patcher_message_13">Vaše záplatovaná aplikace už se peče… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Zdvořile vyjednávám se zdrojovým kódem… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Všechny systémy v normě… kurz k záplatám stabilní… 🚀</string>
+    <string name="patcher_message_16">Ždímám z aplikace extra výkon, jako šťávu z digitálního citronu… 🍋</string>
+    <string name="patcher_message_17">Povzbuzuji aplikaci, aby přijala své nové, lepší já… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Měním superpozici aplikace z nezáplatované na záplatovanou… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Vaše aplikace má horečku a jediným lékem je více záplat… 🩺🔔</string>
+    <string name="patcher_message_20">Odstraňuji nesmysly. Počkejte, prosím… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Záplatovat jinou</string>
     <string name="patcher_report_title">Hlášení o záplatování</string>
@@ -485,18 +540,18 @@
     <string name="result_adb_not_found_hint">ADB nenalezeno. Pro přímou instalaci nainstalujte Android SDK Platform Tools</string>
     <!-- Batch Patching -->
     <string name="batch_patch_title">Hromadné záplatování</string>
-    <string name="batch_patch_preparing">Příprava hromadného frontu…</string>
+    <string name="batch_patch_preparing">Příprava hromadné fronty…</string>
     <string name="batch_patch_inspecting_apks">Kontrola APK (%1$d z %2$d)…</string>
     <string name="batch_patch_preparing_next">Příprava další aplikace…</string>
     <string name="batch_patch_subtitle_running">Záplatování %1$d z %2$d · %3$s</string>
-    <string name="batch_patch_subtitle_finished">%1$d opraveno · %2$d selhalo · %3$d vynecháno</string>
-    <string name="batch_patch_subtitle_stopped">Zastaveno · %1$d opraveno · %2$d selhalo</string>
+    <string name="batch_patch_subtitle_finished">%1$d záplatováno · %2$d selhalo · %3$d vynecháno</string>
+    <string name="batch_patch_subtitle_stopped">Zastaveno · %1$d záplatováno · %2$d selhalo</string>
     <string name="batch_patch_policy_install_title">Instalovat po dokončení</string>
-    <string name="batch_patch_policy_install_desc">Po dokončení záplatování automaticky instalovat opravené aplikace na vybrané ADB zařízení</string>
+    <string name="batch_patch_policy_install_desc">Po dokončení záplatování automaticky instalovat záplatované aplikace na vybrané ADB zařízení</string>
     <string name="batch_patch_policy_mount_title">Připojit po dokončení</string>
-    <string name="batch_patch_policy_mount_desc">Po dokončení záplatování automaticky root-připojit opravené aplikace na vybrané ADB zařízení</string>
+    <string name="batch_patch_policy_mount_desc">Po dokončení záplatování automaticky root-připojit záplatované aplikace na vybrané ADB zařízení</string>
     <string name="batch_patch_policy_mixed_title">Instalovat &amp; připojit po dokončení</string>
-    <string name="batch_patch_policy_mixed_desc">Po dokončení záplatování automaticky instalovat nebo root-připojit opravené aplikace na vybrané ADB zařízení</string>
+    <string name="batch_patch_policy_mixed_desc">Po dokončení záplatování automaticky instalovat nebo root-připojit záplatované aplikace na vybrané ADB zařízení</string>
     <string name="batch_patch_policy_target_device">Cílové zařízení: %1$s</string>
     <string name="batch_patch_multi_source_warning_title">Kombinace více zdrojů záplat</string>
     <string name="batch_patch_multi_source_warning">Některé aplikace ve frontě kombinují záplaty z více povolených zdrojů. Pokud dojde k nečekaným konfliktům, zkontrolujte výběr u každé aplikace</string>
@@ -526,7 +581,7 @@
     <string name="batch_patch_state_running">Záplatování…</string>
     <string name="batch_patch_state_cancelled">Zrušeno</string>
     <string name="batch_patch_badge_forced">Vynuceno</string>
-    <string name="batch_patch_badge_newer_version">dostupna verze v%1$s</string>
+    <string name="batch_patch_badge_newer_version">dostupná verze v%1$s</string>
     <string name="batch_patch_badge_install_failed">Instalace selhala</string>
     <string name="batch_patch_source_saved">Původní uloženo</string>
     <string name="batch_patch_source_attached">Přiložený soubor</string>
@@ -601,10 +656,10 @@
     <string name="icon_studio_adjust_y_offset">Posun Y</string>
     <string name="icon_studio_adjust_blur">Rozostření</string>
     <string name="icon_studio_effect_glow">Záře</string>
-    <string name="icon_studio_effect_stroke">Obvod</string>
+    <string name="icon_studio_effect_stroke">Obrys</string>
     <string name="icon_studio_adjust_width">Šířka</string>
     <string name="icon_studio_save_icon_button">Uložit ikonu</string>
-    <string name="icon_studio_foreground_label">Knihovna předního plánu</string>
+    <string name="icon_studio_foreground_label">Přední plán</string>
     <string name="icon_studio_add_image_button">Obrázek</string>
     <string name="icon_studio_add_text_button">Text</string>
     <string name="icon_studio_add_shape_button">Tvar</string>
@@ -655,6 +710,36 @@
     <string name="sources_page_summary">%1$d z %2$d povoleno, %3$d záplat v %4$d aplikacích</string>
     <string name="sources_page_priority_hint">Přetáhněte zdroje pro nastavení priority. Nižší čísla mají přednost, pokud dva zdroje obsahují stejnou záplatu</string>
     <string name="sources_page_reloading">Zdroje se znovu načítají…</string>
+    <string name="sources_page_reorder_disabled_hint">Přepněte na ruční řazení a vymažte filtry, abyste mohli zdroje přetahovat do pořadí priority</string>
+    <string name="sources_sort_manual">Ručně</string>
+    <string name="sources_sort_enabled_first">Nejdříve povolené</string>
+    <string name="sources_sort_last_updated">Naposledy aktualizováno</string>
+    <string name="sources_sort_name_asc">Jméno (A až Z)</string>
+    <string name="sources_sort_name_desc">Jméno (Z až A)</string>
+    <string name="sources_filter_all">Vše</string>
+    <string name="sources_filter_enabled">Povolené</string>
+    <string name="sources_filter_disabled">Vypnuto</string>
+    <string name="sources_filter_needs_attention">Vyžadují pozornost</string>
+    <string name="sources_search_hint">Hledat zdroje nebo aplikace</string>
+    <string name="sources_search_no_matches">Žádné zdroje neodpovídají výrazu „%1$s“</string>
+    <string name="sources_filter_empty_enabled">Žádné povolené zdroje</string>
+    <string name="sources_filter_empty_disabled">Žádné zakázané zdroje</string>
+    <string name="sources_filter_empty_issues">Žádné zdroje nevyžadují pozornost</string>
+    <string name="sources_clear_filters">Zobrazit všechny zdroje</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Importovat z aplikace Manager</string>
+    <string name="sources_import_step_export">V aplikaci Morphe Manager otevřete Nastavení → Záloha → Nastavení Morphe a klepněte na Exportovat</string>
+    <string name="sources_import_step_save">Nechte vybrané Zdroje a soubor uložte</string>
+    <string name="sources_import_step_choose">Přesuňte soubor do tohoto počítače a níže jej vyberte</string>
+    <string name="sources_import_local_note">Lokální soubory .mpp nejsou importovány. Přidejte je znovu pomocí funkce Přidat zdroj</string>
+    <string name="sources_import_choose_file">Vybrat soubor</string>
+    <string name="sources_import_error_invalid">Toto není soubor s nastavením exportovaný z aplikace Morphe Manager</string>
+    <string name="sources_import_error_empty">Tento soubor neobsahuje žádné zdroje k importu. Při exportu z aplikace Manager vyberte Zdroje</string>
+    <string name="sources_import_added_and_skipped">Přidáno: %1$d, přeskočeno: %2$d</string>
+    <string name="sources_export">Exportovat pro Manažera</string>
+    <string name="sources_export_local_note">Lokální soubory .mpp nejsou zahrnuty</string>
+    <string name="sources_export_success">Zdroje byly exportovány. V Manažeru importujte soubor s volbou Sloučit s existujícími</string>
+    <string name="sources_export_failed">Zdroje se nepodařilo exportovat</string>
     <string name="source_card_version">Verze</string>
     <string name="source_card_refresh_tooltip">Zkontrolovat znovu</string>
     <string name="source_card_refresh_description">Zkontrolovat %1$s znovu</string>
@@ -675,10 +760,10 @@
     <string name="source_card_loads_pr">Automaticky aktualizuje z nejnovějšího PR buildu</string>
     <string name="source_card_loads_json">Aktualizuje z JSON manifestu</string>
     <string name="source_card_loads_channel">Automaticky aktualizuje z vybraného kanálu</string>
-    <string name="source_card_disabled">Tento zdroj je zakázán. Pro načtení oprav jej povolte</string>
+    <string name="source_card_disabled">Tento zdroj je zakázán. Pro načtení záplat jej povolte</string>
     <string name="source_card_disabled_tag">Vypnuto</string>
     <string name="source_card_blocked_tag">Zablokováno</string>
-    <string name="source_card_last_enabled">Alespon jeden zdroj musí zůstat povolen</string>
+    <string name="source_card_last_enabled">Alespoň jeden zdroj musí zůstat povolen</string>
     <string name="source_card_retry">Zkusit znovu</string>
     <string name="source_card_review_key">Zkontrolovat podpisový klíč</string>
     <string name="source_card_open_pull_request">Otevřít pull request</string>
@@ -693,6 +778,7 @@
     <string name="source_card_priority">Priorita %1$d</string>
     <string name="source_card_enable_description">Povolit %1$s</string>
     <string name="versions_search_hint">Hledat verze</string>
+    <string name="versions_rail_search_no_matches">Žádné verze neodpovídají výrazu „%1$s“</string>
     <string name="versions_in_use">V použití</string>
     <string name="versions_downloaded">Staženo</string>
     <string name="versions_following_stable">Sledovat stabilní verzi</string>
@@ -715,6 +801,7 @@
     <string name="versions_universal_scope">Jakákoli aplikace</string>
     <string name="versions_new_app">Nová aplikace</string>
     <string name="versions_search_apps_and_patches">Vyhledat aplikace a záplaty</string>
+    <string name="versions_search_no_matches">Žádné aplikace ani záplaty neodpovídají výrazu "%1$s"</string>
     <string name="versions_patch_removed">Odstraněno</string>
     <string name="versions_patch_off">Ve výchozím nastavení vypnuto</string>
     <string name="versions_patch_off_tip">Ve výchozím nastavení zakázáno, pokud není povoleno ručně</string>
@@ -820,7 +907,7 @@
     <string name="update_banner_verifying_subtitle">Kontrola staženého balíčku…</string>
     <string name="update_banner_ready">Aktualizace připravena · v%1$s</string>
     <string name="update_banner_ready_subtitle">K dokončení aktualizace restartujte Morphe Desktop</string>
-    <string name="update_banner_ready_patching_subtitle">Před restartem dokončete aplikování oprav</string>
+    <string name="update_banner_ready_patching_subtitle">Před restartem dokončete záplatování</string>
     <string name="update_banner_applying">Instalace aktualizace · v%1$s</string>
     <string name="update_banner_applying_subtitle">Restartování Morphe Desktop…</string>
     <string name="update_banner_failed">Aktualizace selhala</string>
@@ -832,12 +919,12 @@
     <string name="home_update_success">Aktualizace zdrojů dokončena</string>
     <string name="home_update_success_subtitle">Vaše zdroje jsou aktuální</string>
     <string name="home_sources_failed_title">Některé zdroje záplat nejsou k dispozici</string>
-    <string name="home_blocked_source_title">Zjisteno zablokovaný zdroj záplat</string>
+    <string name="home_blocked_source_title">Zjištěn zablokovaný zdroj záplat</string>
     <string name="home_multi_source_hint_title">Vybráno více zdrojů záplat</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Licence Open Source</string>
-    <string name="licenses_dialog_empty_failed">// nepodařilo se načíst licence</string>
-    <string name="licenses_dialog_empty_no_matches">// žádné shody</string>
+    <string name="licenses_dialog_empty_failed">Nepodařilo se načíst licence</string>
+    <string name="licenses_search_no_matches">Žádné knihovny neodpovídají výrazu "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d shody</string>
     <string name="licenses_search_placeholder">Hledat knihovny, ID SPDX, uniqueId…</string>
     <string name="licenses_row_authors_label">Autoři</string>
@@ -846,7 +933,7 @@
     <string name="licenses_notice_button">Upozornění</string>
     <string name="licenses_notice_title">Upozornění Morphe</string>
     <string name="licenses_notice_subtitle">Povinné uvedení autorství a záruční prohlášení (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// plný text licence není součástí balíčku</string>
+    <string name="licenses_text_not_bundled">Celý text licence není součástí balíčku</string>
     <string name="licenses_text_open_canonical">Otevřít kanonický text licence:</string>
     <string name="licenses_text_open_license_button">Otevřít licenci</string>
     <!-- Settings -->
@@ -880,14 +967,14 @@
     <string name="settings_motion_follow_system">Sledovat systém</string>
     <string name="settings_motion_full">Plné</string>
     <string name="settings_motion_reduced">Omezené</string>
-    <string name="settings_motion_desc_system_full">Odrazuje systémové nastavení (aktuálně plný pohyb)</string>
-    <string name="settings_motion_desc_system_reduced">Odrazuje systémové nastavení (aktuálně omezený pohyb)</string>
+    <string name="settings_motion_desc_system_full">Řídí se systémovým nastavením (aktuálně plný pohyb)</string>
+    <string name="settings_motion_desc_system_reduced">Řídí se systémovým nastavením (aktuálně omezený pohyb)</string>
     <string name="settings_motion_desc_full">Přehrávat všechny animace bez ohledu na systémové nastavení</string>
     <string name="settings_motion_desc_reduced">Nahradit pohybové efekty jednoduchým přechodem</string>
     <string name="settings_language_display_title">Jazyk zobrazení</string>
     <string name="settings_language_display_desc">Přeloženo komunitou na Crowdin</string>
     <string name="settings_reset_appearance">Resetovat vzhled</string>
-    <string name="settings_search_no_results_for">Nic neodpovídá "%1$s"</string>
+    <string name="settings_search_no_results_for">Žádná nastavení neodpovídají výrazu "%1$s"</string>
     <string name="settings_lock_title">Záplatování %1$s</string>
     <string name="settings_lock_title_unknown">Záplatování</string>
     <string name="settings_lock_description">Nastavení ovlivňující výstup záplatování jsou během procesu záplatování uzamčena. Nastavení vzhledu zůstávají dostupná</string>
@@ -927,7 +1014,7 @@
     <string name="settings_after_install_subtitle">Vyžaduje připojené zařízení</string>
     <string name="settings_signing_subtitle">Keystore použitý k podpisu upravených APK</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android aktualizuje aplikaci pouze v případě, že je podepsána stejným klíčem. Pokud nainstalovaná aplikace používá jiný klíč, vyberte zde odpovídající úložiště klíčů</string>
+    <string name="settings_signing_same_key_note">Android aktualizuje pouze aplikaci podepsanou stejným klíčem. Pokud nainstalovaná aplikace používá jiný klíč, vyberte zde odpovídající úložiště klíčů. Morphe Manager exportuje svůj klíč v Nastavení → Záloha → Podpisový klíč</string>
     <string name="settings_strip_libs_subtitle">V upraveném APK jsou zachovány pouze vybrané architektury</string>
     <string name="settings_developer_subtitle">Pro vývojáře patchů</string>
     <string name="settings_about_up_to_date">Aktuální verze</string>
@@ -956,7 +1043,7 @@
     <string name="settings_notifications_desc">Zobrazit oznámení, když záplatování nebo instalace na pozadí skončí</string>
     <string name="settings_notifications_test">Odeslat test</string>
     <string name="settings_notifications_patching_title">Záplatování dokončeno</string>
-    <string name="settings_notifications_patching_desc">Upozornit při úspěchu nebo selhání patchování</string>
+    <string name="settings_notifications_patching_desc">Upozornit při úspěchu nebo selhání jednorázového či hromadného patchování</string>
     <string name="settings_notifications_install_title">Instalace dokončena nebo selhala</string>
     <string name="settings_notifications_install_desc">Upozornit, když instalace na zařízení skončí nebo selže</string>
     <string name="settings_notifications_sound_title">Přehrát zvuk</string>
@@ -976,6 +1063,7 @@
     <string name="settings_cache_desc_logs">Logovací soubory aplikací a dumpy logcatu zařízení</string>
     <string name="settings_cache_desc_app_icons">Ikony z APK, zařízení a Obchodu Play</string>
     <string name="settings_cache_desc_avatars">Cache avatarů přispěvovatelů a podporovatelů</string>
+    <string name="settings_cache_desc_translations">Cacheované překlady změn a popisů oprav</string>
     <string name="settings_cache_desc_downloaded_apks">Původní APK stažené pomocí pomocných aplikací</string>
     <string name="settings_preview_title">Živý náhled</string>
     <string name="settings_preview_subtitle">Změny se aplikují okamžitě</string>
@@ -1003,7 +1091,7 @@
     <string name="settings_storage_preview_healthy">Nebyly nalezeny žádné problémy</string>
     <string name="settings_storage_preview_footnote">Prohlédněte a vymažte mezipaměti, aniž by došlo k ovlivnění upravených souborů APK</string>
     <string name="settings_problem_output_folder">Výstupní složka nebyla nalezena nebo je disk odpojen. Při ukládání APK bude proces úpravy selhat</string>
-    <string name="settings_problem_keystore">Klíčový úložiště nešlo odemknout uloženým heslem. Proces úpravy selže v kroku podpisu</string>
+    <string name="settings_problem_keystore">Úložiště klíčů nešlo odemknout uloženým heslem. Záplatování selže v kroku podpisu</string>
     <string name="settings_problem_github_token">GitHub tento token zamítl. Zdroje pull requestů nelze stáhnout, dokud nebudou aktualizovány</string>
     <string name="settings_problem_adb">ADB nebylo nalezeno. Instalace do zařízení není dostupná</string>
     <string name="notification_patched_title">%1$s je upraveno</string>
@@ -1013,20 +1101,28 @@
     <string name="notification_installed_title">%1$s je nainstalováno</string>
     <string name="notification_installed_body">Nainstalováno %1$s</string>
     <string name="notification_install_failed_title">Nepodařilo se nainstalovat %1$s</string>
+    <string name="notification_batch_patch_partial_title">Hromadné patchování dokončeno</string>
+    <string name="notification_batch_patch_partial_body">Záplatováno: %1$d, selhalo: %2$d</string>
+    <string name="notification_batch_install_partial_body">Na %2$s selhalo %1$d</string>
+    <string name="notification_mounted_title">%1$s je připojeno</string>
+    <string name="notification_mounted_body">Připojeno na %1$s</string>
+    <string name="notification_mount_failed_title">Nepodařilo se připojit %1$s</string>
     <string name="notification_test_title">Testovací oznámení</string>
     <string name="notification_test_body">Oznámení se zde zobrazí, když proběhne záplatování nebo instalace na pozadí</string>
     <!-- Settings - Appearance -->
     <string name="settings_section_language">Jazyk</string>
     <string name="settings_language_dialog_title">Jazyk aplikace</string>
     <string name="settings_language_translate_title">Pomozte s překladem Morphe</string>
-    <string name="settings_language_search_no_results">Nebyly nalezeny žádné výsledky</string>
+    <string name="settings_language_search_no_matches">Žádné jazyky neodpovídají výrazu "%1$s"</string>
+    <string name="settings_appearance_translation_language">Překládat obsah do</string>
+    <string name="settings_appearance_translation_language_automatic_description">Jazyk aplikace, nebo systémový jazyk, pokud je aplikace v angličtině</string>
     <string name="settings_section_theme">Motiv</string>
     <string name="settings_appearance_theme_mode">Režim motivu</string>
     <string name="settings_theme_light">Světlý</string>
     <string name="settings_theme_dark">Tmavý</string>
     <string name="settings_theme_amoled">Čistá černá</string>
     <string name="settings_appearance_color_style">Barevný styl</string>
-    <string name="settings_appearance_color_style_description">Ztínovaná paleta Morphe nebo stupňovitý šedý monochrom</string>
+    <string name="settings_appearance_color_style_description">Tónovaná paleta Morphe, nebo monochromatická ve stupních šedi</string>
     <string name="settings_appearance_style_morphe">Morphe</string>
     <string name="settings_appearance_monochrome">Monochromatický</string>
     <string name="settings_toggle_sharp_corners_label">Ostré rohy</string>
@@ -1039,7 +1135,7 @@
     <string name="settings_accent_remove_color_description">Odebrat uloženou barvu</string>
     <string name="settings_section_app_cards">Karty aplikací</string>
     <string name="settings_app_cards_color_all">Barva pro všechny karty</string>
-    <string name="settings_app_cards_color_all_desc">Karty, které jste přizpůsobili jednotlivě, si ponechají svou vlastní barvu</string>
+    <string name="settings_app_cards_reset_overrides">Resetovat přepsání</string>
     <string name="settings_toggle_app_icons_label">Stáhnout chybějící ikony aplikací</string>
     <string name="settings_toggle_app_icons_desc">Stahuje ikony z Play Store z publicmetadata.co.uk pro aplikace, které nebyly nalezeny lokálně nebo na připojeném zařízení, s mezipamětí na 30 dní. Odesílá název balíčku aplikace. Když je tato funkce vypnutá, aplikace zobrazí své počáteční ikony</string>
     <string name="settings_appearance_more_apps_card">Karta Další aplikace</string>
@@ -1059,6 +1155,8 @@
     <string name="settings_background_particles">Částice</string>
     <string name="settings_background_lava">Lávová lampa</string>
     <string name="settings_background_matrix">Matrice</string>
+    <string name="settings_background_halloween">Halloween</string>
+    <string name="settings_background_fireworks">Ohňostroj</string>
     <string name="settings_background_random">Náhodné</string>
     <string name="settings_background_random_active">Aktuálně přehrává %1$s</string>
     <string name="settings_background_random_interval_title">Změnit pozadí</string>
@@ -1070,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">Změna každé tři místní kalendářní dny</string>
     <string name="settings_toggle_parallax_label">Paralaxní efekt</string>
     <string name="settings_toggle_parallax_desc">Pozadí se posouvá s myší</string>
+    <string name="settings_appearance_seasonal_themes">Sezónní motivy</string>
+    <string name="settings_appearance_seasonal_themes_description">Slavnostní pozadí a pozdravy během svátků</string>
+    <string name="settings_appearance_seasonal_background_notice">Pozadí %1$s je zapnuté do %2$s, dokud jsou sezónní motivy zapnuté</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Režim Expert</string>
     <string name="settings_toggle_expert_mode_desc">Plná kontrola nad výběrem a konfigurací záplat</string>
@@ -1101,13 +1202,13 @@
     <string name="settings_original_apks_mode_label">Zachovávat původní APK</string>
     <string name="settings_original_apks_mode_copy">Kopírovat</string>
     <string name="settings_original_apks_mode_move">Přesunout</string>
-    <string name="settings_original_apks_mode_desc_copy">Po patchování zkopíruje původní APK každé aplikace, aby bylo možné ji později znovu zapatchovat. Je zachovávána pouze nejnovější verze každé aplikace</string>
-    <string name="settings_original_apks_mode_desc_move">Po patchování přesune původní APK každé aplikace a odstraní jej z místa, kde jste jej vybrali. Je zachovávána pouze nejnovější verze každé aplikace</string>
-    <string name="settings_original_apks_mode_desc_off">Původní APK nejsou zachovávána. Pro opětovné patchování je nutné, aby vybrané APK zůstalo na svém místě</string>
+    <string name="settings_original_apks_mode_desc_copy">Po záplatování zkopíruje původní APK každé aplikace, aby bylo možné ji později znovu záplatovat. Je zachovávána pouze nejnovější verze každé aplikace</string>
+    <string name="settings_original_apks_mode_desc_move">Po záplatování přesune původní APK každé aplikace a odstraní jej z místa, kde jste jej vybrali. Je zachovávána pouze nejnovější verze každé aplikace</string>
+    <string name="settings_original_apks_mode_desc_off">Původní APK nejsou zachovávána. Pro opětovné záplatování je nutné, aby vybrané APK zůstalo na svém místě</string>
     <string name="settings_original_apks_kept_title">Zachovaná původní APK</string>
     <string name="settings_original_apks_open_button">Otevřít složku</string>
     <string name="settings_original_apks_confirm_title">Smazat zachované originální soubory APK?</string>
-    <string name="settings_original_apks_confirm_message">Tímto budou smazány všechny originální soubory APK, které Morphe zachoval. Pro opětovné patchování aplikace bude být APK opět vyžadován</string>
+    <string name="settings_original_apks_confirm_message">Tímto budou smazány všechny originální soubory APK, které Morphe zachoval. Pro opětovné záplatování aplikace bude opět potřeba APK</string>
     <string name="settings_section_adb_install">ADB &amp; instalace</string>
     <string name="settings_toggle_auto_start_adb_label">Automaticky spustit ADB</string>
     <string name="settings_toggle_auto_start_adb_desc">Spustit ADB server při startu, aby byly rozpoznány připojené zařízení. Pokud je tato možnost vypnutá, Morphe jej nikdy nespustí a instalace není dostupná</string>
@@ -1118,7 +1219,7 @@
     <string name="settings_cache_category_patches">Záplaty</string>
     <string name="settings_cache_category_logs">Protokoly</string>
     <string name="settings_cache_category_temp">Dočasné soubory</string>
-    <string name="settings_cache_category_avatars">Vymezeň avatarů</string>
+    <string name="settings_cache_category_avatars">Mezipaměť avatarů</string>
     <string name="settings_cache_category_app_icons">Mezipaměť ikon aplikací</string>
     <string name="settings_cache_confirm_patches_title">Vymazat záplaty?</string>
     <string name="settings_cache_confirm_patches_message">Tímto budou smazány stažené soubory záplat. Záplaty budou znovu staženy, když budou potřeba</string>
@@ -1126,17 +1227,20 @@
     <string name="settings_cache_confirm_logs_message">Tímto budou smazány všechny soubory protokolů aplikace a výpisy logcatu zařízení</string>
     <string name="settings_cache_confirm_temp_title">Vymazat dočasné soubory?</string>
     <string name="settings_cache_confirm_temp_message">Tímto budou smazány dočasné pracovní soubory a soubory pracovního prostoru</string>
-    <string name="settings_cache_confirm_avatars_title">Vymazat vymezeň avatarů?</string>
-    <string name="settings_cache_confirm_avatars_message">Tímto vymažete všechny vycacheované vzdálené obrázky avatarů</string>
+    <string name="settings_cache_confirm_avatars_title">Vymazat mezipaměť avatarů?</string>
+    <string name="settings_cache_confirm_avatars_message">Tímto vymažete všechny vzdálené obrázky avatarů uložené v mezipaměti</string>
     <string name="settings_cache_confirm_app_icons_title">Vymazat mezipaměť ikon aplikací?</string>
-    <string name="settings_cache_confirm_app_icons_message">Tímto sema vymažou všechny ikony aplikací, včetně těch stažených z Play Store. Znovu se objeví, jakmile se aplikace znovu zobrazí</string>
+    <string name="settings_cache_confirm_app_icons_message">Tímto se vymažou všechny ikony aplikací, včetně těch stažených z Play Store. Znovu se objeví, jakmile se aplikace znovu zobrazí</string>
     <string name="settings_cache_category_downloaded_apks">Stažené soubory APK</string>
+    <string name="settings_cache_category_translations">Překlady</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Smazat stažené soubory APK?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Tímto smažete původní APK stažené pomocí pomocných aplikací. Zachované originály a patchované aplikace nebudou ovlivněny</string>
+    <string name="settings_cache_confirm_translations_title">Smazat překlady?</string>
+    <string name="settings_cache_confirm_translations_message">Tímto smažete vycachené překlady seznamu změn a popisů oprav. Budou znovu staženy, když budou potřeba</string>
     <string name="settings_cache_category_cleared">%1$s vymazáno</string>
     <string name="settings_cache_category_clear_failed">Nepodařilo se vymazat %1$s</string>
     <string name="settings_cache_confirm_title">Vymazat mezipaměť?</string>
-    <string name="settings_cache_confirm_message">Tímto smažete stažené patche, stažené APK, logy, dočasné soubory, ikony aplikací a avatary. Patche, ikony a avatary se v případě potřeby znovu stáhnou</string>
+    <string name="settings_cache_confirm_message">Tímto smažete stažené opravy, stažené APK, protokoly, dočasné soubory, ikony aplikací, avatary a překlady. Opravy, ikony, avatary a překlady se znovu stáhnou, když budou potřeba</string>
     <string name="settings_storage_open_app_data_button">Otevřít data aplikace</string>
     <string name="settings_storage_open_logs_button">Otevřít protokoly</string>
     <string name="settings_section_about">O aplikaci</string>
@@ -1223,23 +1327,23 @@
     <string name="settings_download_helpers_rescan">Znovu naskenovat</string>
     <string name="settings_download_helpers_add">Přidat pomocníka…</string>
     <string name="settings_download_helpers_add_title">Vyberte pomocnou aplikaci</string>
-    <string name="settings_download_helpers_add_no_answer">Vybraný soubor neodpověděl jako pomůcek pro stahování</string>
-    <string name="settings_download_helpers_add_invalid">Vybraný soubor vrátil neplatná metadata pomůcníka</string>
-    <string name="settings_download_helpers_add_not_saved">Pomůcek nebylo možné uložit do složky pomůcků</string>
+    <string name="settings_download_helpers_add_no_answer">Vybraný soubor neodpověděl jako pomocník pro stahování</string>
+    <string name="settings_download_helpers_add_invalid">Vybraný soubor vrátil neplatná metadata pomocníka</string>
+    <string name="settings_download_helpers_add_not_saved">Pomocníka nebylo možné uložit do složky pomocníků</string>
     <string name="settings_download_helpers_empty_title">Zatím zde nejsou žádné pomocné aplikace</string>
-    <string name="settings_download_helpers_empty_desc">K registraci zde spusťte aplikaci pomůcka jednou, nebo ji přidejte ručně. Morphe se před jejím použitím zeptá, zda jí chcete důvěřovat</string>
+    <string name="settings_download_helpers_empty_desc">K registraci zde spusťte aplikaci pomocníka jednou, nebo ji přidejte ručně. Morphe se před jejím použitím zeptá, zda jí chcete důvěřovat</string>
     <string name="settings_download_helpers_untrust">Odebrat důvěru</string>
     <string name="settings_download_helpers_tag_trusted">Důvěryhodné</string>
     <string name="settings_download_helpers_tag_not_trusted">Nedůvěryhodné</string>
     <string name="settings_download_helpers_tag_missing">Chybějící</string>
     <string name="settings_download_helpers_tag_updated">Aktualizováno z %1$s</string>
     <string name="settings_download_helpers_untrusted_desc">Nepoužívá se, dokud není důvěryhodný</string>
-    <string name="settings_download_helpers_missing_desc">Soubor pomůcka nebyl nalezen. Spusťte jej znovu z nové lokace, nebo jej zapomeňte</string>
-    <string name="settings_download_helpers_open_right_away">Otevřít pomůvku hned</string>
-    <string name="settings_download_helpers_open_right_away_desc">Vynechá menu stahování a otevře přímo důvěryhodného pomůcka, pokud je důvěryhodný pouze jeden</string>
+    <string name="settings_download_helpers_missing_desc">Soubor pomocníka nebyl nalezen. Spusťte jej znovu z nového umístění, nebo jej zapomeňte</string>
+    <string name="settings_download_helpers_open_right_away">Otevřít pomocníka hned</string>
+    <string name="settings_download_helpers_open_right_away_desc">Vynechá menu stahování a otevře přímo důvěryhodného pomocníka, pokud je důvěryhodný pouze jeden</string>
     <string name="settings_download_helpers_batch">Automaticky stahovat APK v dávkách</string>
-    <string name="settings_download_helpers_batch_desc">Stahuje chybějící APK pro aplikace ve frontě pomocí prvního důvěryhodného pomůcka</string>
-    <string name="settings_download_helpers_docs">Vytváříte pomůvku?</string>
+    <string name="settings_download_helpers_batch_desc">Stahuje chybějící APK pro aplikace ve frontě pomocí prvního důvěryhodného pomocníka</string>
+    <string name="settings_download_helpers_docs">Vytváříte pomocníka?</string>
     <string name="settings_download_helpers_docs_desc">Dokumentace pro sestavení JAR souboru nebo spustitelného pomocníka kompatibilního s Morphe</string>
     <!-- App Info Dialog -->
     <string name="about_component">Stolní verze</string>
@@ -1349,7 +1453,7 @@
     <string name="handoff_phone_description">%1$s, zařízení</string>
     <string name="handoff_check_checking">Kontrola zařízení…</string>
     <string name="handoff_check_fresh">%1$s není nainstalováno · čistá instalace</string>
-    <string name="handoff_check_update">%1$s nainstalováno (Morphe) · aktualizace jsou k dispozici a data aplikace budou zachována</string>
+    <string name="handoff_check_update">%1$s nainstalováno (Morphe) · aktualizuje se na místě a data aplikace budou zachována</string>
     <string name="handoff_check_installed">%1$s nainstalováno · bude nahrazeno</string>
     <string name="handoff_check_next_to_stock">Původní %1$s je nainstalováno · instalace vedle původní aplikace</string>
     <string name="handoff_check_other_key">%1$s je podepsáno jiným klíčem · standardní instalace selže</string>
@@ -1397,7 +1501,7 @@
     <string name="handoff_unmount">Odpojit</string>
     <string name="handoff_another_phone">Jiné zařízení</string>
     <string name="handoff_fail_other_key_title">%1$s na %2$s používá jiný klíč</string>
-    <string name="handoff_fail_other_key_desc">Instalovaná aplikace je podepsána jiným klíčem. Nahraďte ji nebo ji podepište stejným úložištěm klíčů</string>
+    <string name="handoff_fail_other_key_desc">Nainstalovaná aplikace je podepsána jiným klíčem. Nahraďte ji nebo ji podepište stejným úložištěm klíčů. Pokud ji záplatoval Morphe Manager, exportujte tam klíč v Nastavení → Záloha → Podpisový klíč, vyberte jej zde v nastavení podpisu a aplikaci znovu záplatujte</string>
     <string name="handoff_fail_version_title">Nesoulad verze původního %1$s</string>
     <string name="handoff_fail_version_desc">Root mount vyžaduje stejnou verzi jako tato APK. Nejprve aktualizujte původní aplikaci z Google Play</string>
     <string name="handoff_fail_no_stock_title">Původní %1$s není instalována</string>
@@ -1407,14 +1511,14 @@
     <string name="handoff_fail_title">Instalace na %1$s selhala</string>
     <string name="handoff_try_again">Zkusit znovu</string>
     <string name="handoff_try_again_on">Zkusit znovu na %1$s</string>
-    <string name="handoff_patch_again">Zaplatit znovu</string>
+    <string name="handoff_patch_again">Znovu záplatovat</string>
     <string name="handoff_copy_error">Chyba kopírování</string>
     <string name="handoff_signing_settings">Nastavení podepisování</string>
     <string name="handoff_other_key_title">%2$s na %1$s používá jiný klíč</string>
-    <string name="handoff_other_key_desc">Android nemůže aktualizovat aplikaci podepsanou jiným klíčem. Nahraďte stávající aplikaci nebo ji podepište stejným úložištěm klíčů</string>
+    <string name="handoff_other_key_desc">Android nemůže aktualizovat aplikaci podepsanou jiným klíčem. Nahraďte stávající aplikaci nebo ji podepište stejným úložištěm klíčů. Pokud ji záplatoval Morphe Manager, exportujte tam klíč v Nastavení → Záloha → Podpisový klíč, vyberte jej zde v nastavení podpisu a aplikaci znovu záplatujte</string>
     <string name="handoff_replace_and_install">Nahradit a nainstalovat</string>
     <string name="handoff_wipe_title">Nejprve odinstalujte %1$s z %2$s</string>
-    <string name="handoff_wipe_desc">Odinstalací budou trvale smazána všechna data aplikace. Zaplatovaná aplikace začne s čistým štítem</string>
+    <string name="handoff_wipe_desc">Odinstalací budou trvale smazána všechna data aplikace. Záplatovaná aplikace začne od nuly</string>
     <string name="handoff_uninstall_and_install">Odinstalovat a nainstalovat</string>
     <string name="handoff_install_anyway">Přesto instalovat</string>
     <string name="handoff_also">Také</string>
@@ -1480,13 +1584,14 @@
     <string name="handoff_log_running">spuštěno</string>
     <string name="handoff_log_warn">! varování</string>
     <string name="handoff_log_kept">zachováno</string>
+    <string name="handoff_log_patches">%1$d záplat · %2$s</string>
     <string name="handoff_log_waiting_device">Čekání na zařízení</string>
     <string name="handoff_log_waiting_you">Čekání na akci</string>
     <string name="handoff_log_adb_off">ADB je vypnuto · instalace není dostupná</string>
     <string name="handoff_log_original_kept">Původní APK byla zachována pro opětovnou aplikaci záplat</string>
     <string name="handoff_log_uninstall_text">pm uninstall %1$s · data byla smazána</string>
     <string name="handoff_log_install_text">pm install %1$s</string>
-    <string name="handoff_log_mount_text">Připojit přes stock %1$s</string>
+    <string name="handoff_log_mount_text">Připojit přes původní %1$s</string>
     <string name="handoff_log_links_text">Směrovat webové odkazy na %1$s</string>
     <string name="handoff_toast_copied_path">Cesta zkopírována</string>
     <string name="handoff_toast_copied_error">Chyba zkopírována do schránky</string>
@@ -1549,4 +1654,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Staženo pomocí</string>
     <string name="download_helper_other_version">Požadováno %1$s · tato verze je také podporována</string>
+    <!-- Content translation -->
+    <string name="automatic">Automaticky</string>
+    <string name="content_translate">Přeložit</string>
+    <string name="content_show_original">Původní</string>
+    <string name="content_translation_failed">Nepodařilo se přeložit: %1$s</string>
+    <string name="content_translation_no_network">Žádné připojení k internetu</string>
 </resources>

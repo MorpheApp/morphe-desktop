@@ -20,6 +20,10 @@
         <item quantity="one">%1$d източник</item>
         <item quantity="other">%1$d източници</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d източник е добавен</item>
+        <item quantity="other">%1$d източника са добавени</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d библиотека</item>
         <item quantity="other">%1$d библиотеки</item>
@@ -121,7 +125,7 @@
         <item quantity="other">%1$d приложения в опашка</item>
     </plurals>
     <plurals name="batch_selected_count">
-        <item quantity="one">%1$d избрани</item>
+        <item quantity="one">%1$d избран</item>
         <item quantity="other">%1$d избрани</item>
     </plurals>
     <plurals name="handoff_phones">
@@ -149,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s коммит</item>
         <item quantity="other">+%1$s комита</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Покажи %1$d скрито приложение</item>
+        <item quantity="other">Покажи %1$d скрити приложения</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d приложение е скрито</item>
+        <item quantity="other">%1$d приложения са скрити</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d приложение е разкрито</item>
+        <item quantity="other">%1$d приложения са разкрити</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d скрито приложение ще бъде върнато в списъка с приложения</item>
+        <item quantity="other">Всички %1$d скрити приложения ще бъдат върнати в списъка с приложения</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d приложение е пачнато</item>
+        <item quantity="other">%1$d приложения са пачнати</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Пачването се провали за %1$d приложение</item>
+        <item quantity="other">Пачването се провали за %1$d приложения</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d приложение е инсталирано</item>
+        <item quantity="other">%1$d приложения са инсталирани</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Неуспешно инсталиране на %1$d приложение</item>
+        <item quantity="other">Неуспешно инсталиране на %1$d приложения</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Инсталирано %1$d от %2$d приложения</item>
+        <item quantity="other">Инсталирани %1$d от %2$d приложения</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s е инсталирано на %2$d от %3$d устройство</item>
+        <item quantity="other">%1$s е инсталирано на %2$d от %3$d устройства</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s е монтирано на %2$d от %3$d устройство</item>
+        <item quantity="other">%1$s е монтирано на %2$d от %3$d устройства</item>
     </plurals>
 </resources>

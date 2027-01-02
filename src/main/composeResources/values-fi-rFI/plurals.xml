@@ -9,8 +9,8 @@
         <item quantity="other">%1$d korjattua sovellusta asennettu</item>
     </plurals>
     <plurals name="home_blocked_source_subtitle">
-        <item quantity="one">%1$d estetty päivityslähde poistettiin käytöstä. Tarkista ja poista se Lähdät-osiosta</item>
-        <item quantity="other">%1$d estettyä päivityslähdettä poistettiin käytöstä. Tarkista ja poista ne Lähdät-osiosta</item>
+        <item quantity="one">%1$d estetty päivityslähde poistettiin käytöstä. Tarkista ja poista se Lähteet-osiosta</item>
+        <item quantity="other">%1$d estettyä päivityslähdettä poistettiin käytöstä. Tarkista ja poista ne Lähteet-osiosta</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Tallennettu %1$d rivi kohteeseen %2$s</item>
@@ -19,6 +19,10 @@
     <plurals name="count_sources">
         <item quantity="one">%1$d lähde</item>
         <item quantity="other">%1$d lähdettä</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d lähde lisätty</item>
+        <item quantity="other">%1$d lähdettä lisätty</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d kirjasto</item>
@@ -61,16 +65,16 @@
         <item quantity="other">%1$d muutosta</item>
     </plurals>
     <plurals name="home_seconds_ago">
-        <item quantity="one">%1$d sek ago</item>
-        <item quantity="other">%1$d sek ago</item>
+        <item quantity="one">%1$d sek sitten</item>
+        <item quantity="other">%1$d sek sitten</item>
     </plurals>
     <plurals name="home_minutes_ago">
         <item quantity="one">%1$d min sitten</item>
         <item quantity="other">%1$d min sitten</item>
     </plurals>
     <plurals name="home_hours_ago">
-        <item quantity="one">%1$d t ago</item>
-        <item quantity="other">%1$d t ago</item>
+        <item quantity="one">%1$d t sitten</item>
+        <item quantity="other">%1$d t sitten</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d päivä sitten</item>
@@ -149,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s committia</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Näytä %1$d piilotettu sovellus</item>
+        <item quantity="other">Näytä %1$d piilotettua sovellusta</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d sovellus piilotettu</item>
+        <item quantity="other">%1$d sovellusta piilotettu</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d sovellus palautettu</item>
+        <item quantity="other">%1$d sovellusta palautettu</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d piilotettu sovellus palautetaan sovellusluetteloon</item>
+        <item quantity="other">Kaikki %1$d piilotettua sovellusta palautetaan sovellusluetteloon</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d sovellus paikattu</item>
+        <item quantity="other">%1$d sovellusta paikattu</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Paikkaus epäonnistui %1$d sovellukselle</item>
+        <item quantity="other">Paikkaus epäonnistui %1$d sovellukselle</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d sovellus asennettu</item>
+        <item quantity="other">%1$d sovellusta asennettu</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Sovelluksen asennus epäonnistui %1$d krt</item>
+        <item quantity="other">%1$d sovelluksen asennus epäonnistui</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d sovelluksesta %2$d asennettu</item>
+        <item quantity="other">%1$d sovelluksesta %2$d asennettu</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s asennettu %2$d:lle %3$d laitteesta</item>
+        <item quantity="other">%1$s asennettu %2$d:lle %3$d laitteesta</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s liitetty %2$d:lle %3$d laitteesta</item>
+        <item quantity="other">%1$s liitetty %2$d:lle %3$d laitteesta</item>
     </plurals>
 </resources>

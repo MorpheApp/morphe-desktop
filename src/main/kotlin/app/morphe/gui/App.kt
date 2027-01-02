@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.*
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -36,9 +37,12 @@ import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.data.repository.UpdateCheckRepository
 import app.morphe.gui.data.repository.isRtlLanguage
 import app.morphe.gui.ui.components.CardFillHost
+import app.morphe.gui.ui.components.ContentTranslation
 import app.morphe.gui.ui.components.DownloadHelperTrustPrompt
 import app.morphe.gui.ui.components.LocalFrameWindowScope
 import app.morphe.gui.ui.components.LocalSettingsState
+import app.morphe.gui.ui.components.MorpheToastHost
+import app.morphe.gui.ui.components.MorpheToastState
 import app.morphe.gui.ui.components.SettingsPage
 import app.morphe.gui.ui.components.rememberSettingsStateHolder
 import app.morphe.gui.ui.components.settings.SettingsSectionId
@@ -54,9 +58,11 @@ import app.morphe.gui.ui.theme.Animations
 import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.LocalThemeState
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.SeasonalEvent
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeState
 import app.morphe.gui.ui.theme.ThemeStyle
+import app.morphe.gui.ui.theme.backgroundOver
 import app.morphe.gui.ui.theme.backgrounds.AnimatedBackground
 import app.morphe.gui.ui.theme.backgrounds.BackgroundType
 import app.morphe.gui.ui.theme.backgrounds.LocalParallaxState
@@ -129,7 +135,7 @@ fun <T : Any, R : Any> NavController.navigateComplex(route: R, data: T) {
 
 fun <T : Any> NavBackStackEntry.getComplexArg(): T? = savedStateHandle["args"]
 
-private val systemDefaultLocale = Locale.getDefault()
+internal val systemDefaultLocale = Locale.getDefault()
 
 internal fun applyLocale(language: String) {
     Locale.setDefault(
@@ -173,6 +179,8 @@ val LocalBackgroundType = compositionLocalOf<MutableState<BackgroundType>> {
 val LocalEnableParallax = compositionLocalOf<MutableState<Boolean>> {
     error("No LocalEnableParallax provided")
 }
+
+val LocalSeasonalEvent = compositionLocalOf<SeasonalEvent?> { null }
 
 val LocalBackgroundSpeed = compositionLocalOf { mutableFloatStateOf(1f) }
 val LocalPatchingCompleted = compositionLocalOf { mutableStateOf(false) }
@@ -221,6 +229,9 @@ fun app(
     val updateCheckRepository: UpdateCheckRepository = koinInject()
     val patchingSessionTracker: PatchingSessionTracker = koinInject()
     val batchPatchCoordinator: BatchPatchCoordinator = koinInject()
+    val contentTranslation: ContentTranslation = koinInject()
+    val appToastState: MorpheToastState = koinInject()
+    remember(contentTranslation, initialConfig) { contentTranslation.initialize(initialConfig) }
     val patchingSession by patchingSessionTracker.state.collectAsState()
     val batchState by batchPatchCoordinator.state.collectAsState()
     val scope = rememberCoroutineScope()
@@ -234,8 +245,12 @@ fun app(
     var themeStyle by remember { mutableStateOf(initialConfig.getThemeStyle()) }
     var isSimpleMode by remember { mutableStateOf(initialSimplifiedMode) }
     var appLanguage by remember { mutableStateOf(initialConfig.language) }
+    var translationLanguage by remember { mutableStateOf(initialConfig.translationLanguage) }
     var autoStartAdb by remember { mutableStateOf(initialAutoStartAdb) }
     val backgroundTypeState = remember { mutableStateOf(initialConfig.getBackgroundType()) }
+    val seasonalThemesState = remember { mutableStateOf(initialConfig.seasonalThemes) }
+    // Evaluated once per launch so seasonal themes don't switch mid-session.
+    val seasonalEvent = remember { SeasonalEvent.on() }
     val randomBackgroundIntervalState = remember { mutableStateOf(initialConfig.getRandomBackgroundInterval()) }
     val previousLaunchRandomBackground = initialConfig.getLastRandomBackground()
     var cardFills by remember { mutableStateOf(initialConfig.cardFills) }
@@ -304,6 +319,12 @@ fun app(
     val onLanguageChange: (String) -> Unit = { newLang ->
         appLanguage = newLang
         applyLocale(newLang)
+        contentTranslation.onAppLanguageChanged(newLang)
+    }
+
+    val onTranslationLanguageChange: (String) -> Unit = { newLang ->
+        translationLanguage = newLang
+        contentTranslation.setTranslationLanguage(newLang)
     }
 
     val themeState = ThemeState(
@@ -367,6 +388,8 @@ fun app(
         updateCheckRepository = updateCheckRepository,
         languageProvider = { appLanguage },
         onLanguageChange = onLanguageChange,
+        translationLanguageProvider = { translationLanguage },
+        onTranslationLanguageChange = onTranslationLanguageChange,
         themeStateProvider = { themeState },
         simpleModeProvider = { isSimpleMode },
         onSimpleModeChange = onModeChange,
@@ -379,6 +402,8 @@ fun app(
         randomBackgroundIntervalState = randomBackgroundIntervalState,
         resolvedRandomBackgroundProvider = { resolvedRandomBackground },
         enableParallaxState = enableParallaxState,
+        seasonalThemesState = seasonalThemesState,
+        seasonalEvent = seasonalEvent,
         downloadMissingAppIconsState = downloadMissingAppIconsState,
         motionPreferenceState = motionPreferenceState,
         notificationPreferencesState = notificationPreferencesState,
@@ -412,6 +437,7 @@ fun app(
                 LocalExitApplication provides onExitApplication,
                 LocalBackgroundType provides backgroundTypeState,
                 LocalEnableParallax provides enableParallaxState,
+                LocalSeasonalEvent provides seasonalEvent.takeIf { seasonalThemesState.value },
                 LocalParallaxState provides parallaxState,
                 LocalCustomAccentColor provides customAccentColorState,
                 LocalSharpCorners provides sharpCornersState,
@@ -473,7 +499,7 @@ fun app(
 
                             Box(modifier = Modifier.fillMaxWidth().weight(1f).then(parallaxMod)) {
                                 AnimatedBackground(
-                                    type = backgroundTypeState.value,
+                                    type = seasonalEvent.backgroundOver(backgroundTypeState.value, seasonalThemesState.value),
                                     resolvedType = resolvedRandomBackground,
                                     enableParallax = enableParallaxState.value,
                                     speedMultiplier = { backgroundSpeedState.floatValue },
@@ -563,6 +589,10 @@ fun app(
                                         }
                                     }
                                     DownloadHelperTrustPrompt()
+                                    MorpheToastHost(
+                                        state = appToastState,
+                                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 18.dp),
+                                    )
                                 }
                             }
                         }

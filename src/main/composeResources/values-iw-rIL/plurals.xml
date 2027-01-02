@@ -25,6 +25,11 @@
         <item quantity="two">%1$d מקורות</item>
         <item quantity="other">%1$d מקורות</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d מקור נוסף</item>
+        <item quantity="two">%1$d מקורות נוספו</item>
+        <item quantity="other">%1$d מקורות נוספו</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d ספרייה</item>
         <item quantity="two">%1$d ספריות</item>
@@ -186,5 +191,60 @@
         <item quantity="one">+%1$s קומיט</item>
         <item quantity="two">+%1$s קומיטים</item>
         <item quantity="other">+%1$s קומיטים</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">הצג %1$d אפליקציה מוסתרת</item>
+        <item quantity="two">הצג %1$d אפליקציות מוסתרות</item>
+        <item quantity="other">הצג %1$d אפליקציות מוסתרות</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d אפליקציה הוסתרה</item>
+        <item quantity="two">%1$d אפליקציות הוסתרו</item>
+        <item quantity="other">%1$d אפליקציות הוסתרו</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d אפליקציה הוסרה מההסתרה</item>
+        <item quantity="two">%1$d אפליקציות הוסרו מההסתרה</item>
+        <item quantity="other">%1$d אפליקציות הוסרו מההסתרה</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d אפליקציה מוסתרת תחזור לרשימת האפליקציות שלך</item>
+        <item quantity="two">כל %1$d האפליקציות המוסתרות יחזרו לרשימת האפליקציות שלך</item>
+        <item quantity="other">כל %1$d האפליקציות המוסתרות יחזרו לרשימת האפליקציות שלך</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d אפליקציה תוקנה</item>
+        <item quantity="two">%1$d אפליקציות תוקנו</item>
+        <item quantity="other">%1$d אפליקציות תוקנו</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">התיקון נכשל עבור %1$d אפליקציה</item>
+        <item quantity="two">התיקון נכשל עבור %1$d אפליקציות</item>
+        <item quantity="other">התיקון נכשל עבור %1$d אפליקציות</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d אפליקציה הותקנה</item>
+        <item quantity="two">%1$d אפליקציות הותקנו</item>
+        <item quantity="other">%1$d אפליקציות הותקנו</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">ההתקנה של %1$d אפליקציה נכשלה</item>
+        <item quantity="two">ההתקנה של %1$d אפליקציות נכשלה</item>
+        <item quantity="other">ההתקנה של %1$d אפליקציות נכשלה</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d מתוך %2$d אפליקציות הותקנה</item>
+        <item quantity="two">%1$d מתוך %2$d אפליקציות הותקנו</item>
+        <item quantity="other">%1$d מתוך %2$d אפליקציות הותקנו</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s הותקן ב-%2$d מתוך %3$d מכשירים</item>
+        <item quantity="two">%1$s הותקן ב-%2$d מתוך %3$d מכשירים</item>
+        <item quantity="other">%1$s הותקן ב-%2$d מתוך %3$d מכשירים</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s מותקן במכשיר %2$d מתוך %3$d</item>
+        <item quantity="two">%1$s מותקן ב-%2$d מתוך %3$d מכשירים</item>
+        <item quantity="other">%1$s מותקן ב-%2$d מתוך %3$d מכשירים</item>
     </plurals>
 </resources>

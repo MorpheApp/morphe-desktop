@@ -17,9 +17,12 @@ import java.lang.ref.WeakReference
 import java.util.concurrent.TimeUnit
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 
 /**
@@ -29,6 +32,7 @@ import org.jetbrains.compose.resources.getString
 object AppNotifier {
     private val TRAY_ICON_LINGER = 8.seconds
     private const val COMMAND_TIMEOUT_SECONDS = 5L
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     @Volatile
     var preferences: NotificationPreferences = NotificationPreferences()
@@ -36,12 +40,27 @@ object AppNotifier {
     @Volatile
     private var window: WeakReference<Window>? = null
 
+    private val defaultBackgroundCheck: () -> Boolean = { window?.get()?.let { !it.isFocused } == true }
+
+    @Volatile
+    internal var backgroundCheck: () -> Boolean = defaultBackgroundCheck
+
+    @Volatile
+    internal var presenterOverride: ((title: String, body: String, sound: Boolean) -> Unit)? = null
+
+    internal fun resetForTest() {
+        preferences = NotificationPreferences()
+        window = null
+        backgroundCheck = defaultBackgroundCheck
+        presenterOverride = null
+    }
+
     fun attach(window: Window) {
         this.window = WeakReference(window)
     }
 
     private val inBackground: Boolean
-        get() = window?.get()?.isFocused != true
+        get() = backgroundCheck()
 
     suspend fun patchingFinished(appName: String, success: Boolean) {
         (val enabled, val patchingFinished) = preferences
@@ -53,13 +72,113 @@ object AppNotifier {
         }
     }
 
-    suspend fun installFinished(appName: String, deviceName: String, success: Boolean) {
+    suspend fun installFinished(
+        appName: String,
+        deviceName: String,
+        success: Boolean,
+        isMount: Boolean = false,
+    ) {
         (val enabled, val installFinished) = preferences
         if (!enabled || !installFinished || !inBackground) return
-        if (success) {
-            show(getString(Res.string.notification_installed_title, appName), getString(Res.string.notification_installed_body, deviceName))
-        } else {
-            show(getString(Res.string.notification_install_failed_title, appName), getString(Res.string.notification_open_morphe_body))
+        when {
+            success && isMount -> show(
+                getString(Res.string.notification_mounted_title, appName),
+                getString(Res.string.notification_mounted_body, deviceName),
+            )
+            success -> show(
+                getString(Res.string.notification_installed_title, appName),
+                getString(Res.string.notification_installed_body, deviceName),
+            )
+            isMount -> show(
+                getString(Res.string.notification_mount_failed_title, appName),
+                getString(Res.string.notification_open_morphe_body),
+            )
+            else -> show(
+                getString(Res.string.notification_install_failed_title, appName),
+                getString(Res.string.notification_open_morphe_body),
+            )
+        }
+    }
+
+    suspend fun installFinished(
+        appName: String,
+        deviceNames: String,
+        succeeded: Int,
+        total: Int,
+        isMount: Boolean = false,
+    ) {
+        (val enabled, val installFinished) = preferences
+        if (!enabled || !installFinished || !inBackground) return
+        if (total <= 0) return
+        when (succeeded) {
+            total -> installFinished(appName, deviceNames, success = true, isMount = isMount)
+            0 -> installFinished(appName, deviceNames, success = false, isMount = isMount)
+            else -> show(
+                getPluralString(
+                    if (isMount) Res.plurals.notification_mount_partial_title else Res.plurals.notification_install_partial_title,
+                    total,
+                    appName,
+                    succeeded,
+                    total,
+                ),
+                getString(Res.string.notification_open_morphe_body),
+            )
+        }
+    }
+
+    suspend fun batchPatchingFinished(succeeded: Int, failed: Int, singleAppName: String? = null) {
+        (val enabled, val patchingFinished) = preferences
+        if (!enabled || !patchingFinished || !inBackground) return
+        val total = succeeded + failed
+        if (total <= 0) return
+        if (total == 1 && singleAppName != null) {
+            patchingFinished(singleAppName, success = succeeded == 1)
+            return
+        }
+        when {
+            failed == 0 -> show(
+                getPluralString(Res.plurals.notification_batch_patched_title, succeeded, succeeded),
+                getString(Res.string.notification_patched_body),
+            )
+            succeeded == 0 -> show(
+                getPluralString(Res.plurals.notification_batch_patch_failed_title, failed, failed),
+                getString(Res.string.notification_open_morphe_body),
+            )
+            else -> show(
+                getString(Res.string.notification_batch_patch_partial_title),
+                getString(Res.string.notification_batch_patch_partial_body, succeeded, failed),
+            )
+        }
+    }
+
+    suspend fun batchInstallFinished(
+        installed: Int,
+        failed: Int,
+        deviceName: String,
+        singleAppName: String? = null,
+        singleItemIsMount: Boolean = false,
+    ) {
+        (val enabled, val installFinished) = preferences
+        if (!enabled || !installFinished || !inBackground) return
+        val total = installed + failed
+        if (total <= 0) return
+        if (total == 1 && singleAppName != null) {
+            installFinished(singleAppName, deviceName, success = failed == 0, isMount = singleItemIsMount)
+            return
+        }
+        when {
+            failed == 0 -> show(
+                getPluralString(Res.plurals.notification_batch_installed_title, installed, installed),
+                getString(Res.string.notification_installed_body, deviceName),
+            )
+            installed == 0 -> show(
+                getPluralString(Res.plurals.notification_batch_install_failed_title, failed, failed),
+                getString(Res.string.notification_open_morphe_body),
+            )
+            else -> show(
+                getPluralString(Res.plurals.notification_batch_install_partial_title, total, installed, total),
+                getString(Res.string.notification_batch_install_partial_body, failed, deviceName),
+            )
         }
     }
 
@@ -68,8 +187,18 @@ object AppNotifier {
         show(getString(Res.string.notification_test_title), getString(Res.string.notification_test_body))
     }
 
-    private suspend fun show(title: String, body: String): Unit = withContext(Dispatchers.IO) {
+    private fun show(title: String, body: String) {
         val sound = preferences.playSound
+        presenterOverride?.let { override ->
+            override(title, body, sound)
+            return
+        }
+        scope.launch {
+            deliver(title, body, sound)
+        }
+    }
+
+    private suspend fun deliver(title: String, body: String, sound: Boolean) {
         try {
             when {
                 PlatformDetector.isMac -> run(

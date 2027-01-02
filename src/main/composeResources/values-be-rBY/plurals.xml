@@ -2,19 +2,19 @@
 <resources>
     <plurals name="home_header_sources_failed">
         <item quantity="one">Не ўдалося загрузіць %1$d крыніцу патча. Выкарыстоўваюцца тыя, што загрузіліся паспяхова</item>
-        <item quantity="few">Не ўдалося загрузіць %1$d крыніц патча. Выкарыстоўваюцца тыя, што загрузіліся паспяхова</item>
+        <item quantity="few">Не ўдалося загрузіць %1$d крыніцы патча. Выкарыстоўваюцца тыя, што загрузіліся паспяхова</item>
         <item quantity="many">Не ўдалося загрузіць %1$d крыніц патча. Выкарыстоўваюцца тыя, што загрузіліся паспяхова</item>
         <item quantity="other">Не ўдалося загрузіць %1$d крыніц патча. Выкарыстоўваюцца тыя, што загрузіліся паспяхова</item>
     </plurals>
     <plurals name="home_inspector_device_patched_count">
-        <item quantity="one">ўсталявана %1$d патчаванае праграма</item>
+        <item quantity="one">ўсталявана %1$d патчаваная праграма</item>
         <item quantity="few">ўсталявана %1$d патчаваныя праграмы</item>
         <item quantity="many">ўсталявана %1$d патчаваных праграм</item>
         <item quantity="other">ўсталявана %1$d патчаваных праграм</item>
     </plurals>
     <plurals name="home_blocked_source_subtitle">
-        <item quantity="one">%1$d заблакаванае крыніца патча была адключана. Праверце і выдаліце яе ў раздзеле "Крыніцы"</item>
-        <item quantity="few">%1$d заблакаваных крыніц патча былі адключаны. Праверце і выдаліце іх у раздзеле "Крыніцы"</item>
+        <item quantity="one">%1$d заблакаваная крыніца патча была адключана. Праверце і выдаліце яе ў раздзеле "Крыніцы"</item>
+        <item quantity="few">%1$d заблакаваныя крыніцы патча былі адключаны. Праверце і выдаліце іх у раздзеле "Крыніцы"</item>
         <item quantity="many">%1$d заблакаваных крыніц патча былі адключаны. Праверце і выдаліце іх у раздзеле "Крыніцы"</item>
         <item quantity="other">%1$d заблакаваных крыніц патча былі адключаны. Праверце і выдаліце іх у раздзеле "Крыніцы"</item>
     </plurals>
@@ -29,6 +29,12 @@
         <item quantity="few">%1$d крыніцы</item>
         <item quantity="many">%1$d крыніц</item>
         <item quantity="other">%1$d крыніцы</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d крыніца дададзена</item>
+        <item quantity="few">%1$d крыніцы дададзены</item>
+        <item quantity="many">%1$d крыніц дададзена</item>
+        <item quantity="other">%1$d крыніц дададзена</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d бібліятэка</item>
@@ -56,21 +62,21 @@
     </plurals>
     <plurals name="settings_search_results">
         <item quantity="one">%1$d налада супадае з "%2$s"</item>
-        <item quantity="few">%1$d налад супадаюць з "%2$s"</item>
+        <item quantity="few">%1$d налады супадаюць з "%2$s"</item>
         <item quantity="many">%1$d налад супадаюць з "%2$s"</item>
         <item quantity="other">%1$d налад супадаюць з "%2$s"</item>
     </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d картка перакрывае гэта</item>
         <item quantity="few">%1$d карткі перакрываюць гэта</item>
-        <item quantity="many">%1$d карткі перакрываюць гэта</item>
+        <item quantity="many">%1$d картак перакрываюць гэта</item>
         <item quantity="other">%1$d карткі перакрываюць гэта</item>
     </plurals>
     <plurals name="home_detail_download_bundles">
         <item quantity="one">Спампаваць %1$d пакунак</item>
-        <item quantity="few">Спампаваць %1$d пакатунак</item>
-        <item quantity="many">Спампаваць %1$d пакатункаў</item>
-        <item quantity="other">Спампаваць %1$d пакатункаў</item>
+        <item quantity="few">Спампаваць %1$d пакункі</item>
+        <item quantity="many">Спампаваць %1$d пакункаў</item>
+        <item quantity="other">Спампаваць %1$d пакунка</item>
     </plurals>
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="one">%1$d ядро</item>
@@ -116,7 +122,7 @@
     </plurals>
     <plurals name="changelog_feature_count">
         <item quantity="one">%1$d функцыя</item>
-        <item quantity="few">%1$d функцый</item>
+        <item quantity="few">%1$d функцыі</item>
         <item quantity="many">%1$d функцый</item>
         <item quantity="other">%1$d функцый</item>
     </plurals>
@@ -153,7 +159,7 @@
     <plurals name="versions_patch_count">
         <item quantity="one">%1$d патч</item>
         <item quantity="few">%1$d патчы</item>
-        <item quantity="many">%1$d патчы</item>
+        <item quantity="many">%1$d патчаў</item>
         <item quantity="other">%1$d патчы</item>
     </plurals>
     <plurals name="versions_app_count">
@@ -165,7 +171,7 @@
     <plurals name="versions_option_count">
         <item quantity="one">%1$d варыянт</item>
         <item quantity="few">%1$d варыянты</item>
-        <item quantity="many">%1$d варыянтоў</item>
+        <item quantity="many">%1$d варыянтаў</item>
         <item quantity="other">%1$d варыянтаў</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
@@ -176,7 +182,7 @@
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%1$d праграма ў чарзе</item>
-        <item quantity="few">%1$d праграм у чарзе</item>
+        <item quantity="few">%1$d праграмы ў чарзе</item>
         <item quantity="many">%1$d праграм у чарзе</item>
         <item quantity="other">%1$d праграм у чарзе</item>
     </plurals>
@@ -206,10 +212,10 @@
         <item quantity="other">Гатова да ўсталёўкі на вашы прылады</item>
     </plurals>
     <plurals name="handoff_lede_ready_update">
-        <item quantity="one">Гатова да ўсталёўкі на вашу прыладу. %1$s на %2$s будзе абноўлена на месцы, а даныя праграмы застануцься</item>
-        <item quantity="few">Гатова да ўсталёўкі на вашы прылады. %1$s на %2$s будзе абноўлена на месцы, а даныя праграмы застануцься</item>
-        <item quantity="many">Гатова да ўсталёўкі на вашы прылады. %1$s на %2$s будзе абноўлена на месцы, а даныя праграмы застануцься</item>
-        <item quantity="other">Гатова да ўсталёўкі на вашы прылады. %1$s на %2$s будзе абноўлена на месцы, а даныя праграмы застануцься</item>
+        <item quantity="one">Гатова да ўсталёўкі на вашу прыладу. %1$s на %2$s будзе абноўлена на месцы, а даныя праграмы застануцца</item>
+        <item quantity="few">Гатова да ўсталёўкі на вашы прылады. %1$s на %2$s будзе абноўлена на месцы, а даныя праграмы застануцца</item>
+        <item quantity="many">Гатова да ўсталёўкі на вашы прылады. %1$s на %2$s будзе абноўлена на месцы, а даныя праграмы застануцца</item>
+        <item quantity="other">Гатова да ўсталёўкі на вашы прылады. %1$s на %2$s будзе абноўлена на месцы, а даныя праграмы застануцца</item>
     </plurals>
     <plurals name="handoff_lede_installing">
         <item quantity="one">Усталёўка на %1$s. Трымайце прыладу падключанай</item>
@@ -220,8 +226,74 @@
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s каміце</item>
-        <item quantity="few">+%1$s камітоў</item>
+        <item quantity="few">+%1$s каміты</item>
         <item quantity="many">+%1$s камітаў</item>
         <item quantity="other">+%1$s камітаў</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Паказаць %1$d схаваную праграму</item>
+        <item quantity="few">Паказаць %1$d схаваныя праграмы</item>
+        <item quantity="many">Паказаць %1$d схаваных праграм</item>
+        <item quantity="other">Паказаць %1$d схаваныя праграмы</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d праграма схавана</item>
+        <item quantity="few">%1$d праграм схавано</item>
+        <item quantity="many">%1$d праграм схавано</item>
+        <item quantity="other">%1$d праграм схавано</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d праграма адкрыта</item>
+        <item quantity="few">%1$d праграм адкрыта</item>
+        <item quantity="many">%1$d праграм адкрыта</item>
+        <item quantity="other">%1$d праграм адкрыта</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d схаваная праграма вернецца ў спіс праграм</item>
+        <item quantity="few">Усе %1$d схаваныя праграмы вернуцца ў спіс праграм</item>
+        <item quantity="many">Усе %1$d схаваных праграм вернуцца ў спіс праграм</item>
+        <item quantity="other">Усе %1$d схаваных праграм вернуцца ў спіс праграм</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">Прапатчана %1$d праграма</item>
+        <item quantity="few">Прапатчаны %1$d праграмы</item>
+        <item quantity="many">Прапацавана %1$d праграм</item>
+        <item quantity="other">Прапацавана %1$d праграм</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Не ўдалося прапатчыць %1$d праграму</item>
+        <item quantity="few">Не ўдалося прапатчыць %1$d праграмы</item>
+        <item quantity="many">Патчынг памылку для %1$d праграм</item>
+        <item quantity="other">Патчынг памылку для %1$d праграм</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d праграма ўсталявана</item>
+        <item quantity="few">%1$d праграмы ўсталяваны</item>
+        <item quantity="many">%1$d праграм усталявана</item>
+        <item quantity="other">%1$d праграмы ўсталяваны</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Не ўдалося ўсталяваць %1$d праграму</item>
+        <item quantity="few">Не ўдалося ўсталяваць %1$d праграмы</item>
+        <item quantity="many">Не ўдалося ўсталяваць %1$d праграм</item>
+        <item quantity="other">Не ўдалося ўсталяваць %1$d праграмы</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Усталявана %1$d з %2$d праграмы</item>
+        <item quantity="few">Усталявана %1$d з %2$d праграм</item>
+        <item quantity="many">Усталявана %1$d з %2$d праграм</item>
+        <item quantity="other">Усталявана %1$d з %2$d праграм</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s усталявана на %2$d з %3$d прылады</item>
+        <item quantity="few">%1$s усталявана на %2$d з %3$d прылад</item>
+        <item quantity="many">%1$s усталявана на %2$d з %3$d прылад</item>
+        <item quantity="other">%1$s усталявана на %2$d з %3$d прылад</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s падыменана на %2$d з %3$d прылады</item>
+        <item quantity="few">%1$s падыменана на %2$d з %3$d прылад</item>
+        <item quantity="many">%1$s падыменана на %2$d з %3$d прылад</item>
+        <item quantity="other">%1$s падыменана на %2$d з %3$d прылад</item>
     </plurals>
 </resources>

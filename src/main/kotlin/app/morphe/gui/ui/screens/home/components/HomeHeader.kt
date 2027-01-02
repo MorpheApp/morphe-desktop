@@ -5,7 +5,13 @@
 
 package app.morphe.gui.ui.screens.home.components
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.keyframes
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -14,8 +20,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.unit.dp
+import app.morphe.gui.LocalSeasonalEvent
 import app.morphe.gui.ui.components.MorpheBanner
 import app.morphe.gui.ui.components.MorpheBannerAction
 import app.morphe.gui.ui.components.MorpheBannerTone
@@ -29,10 +38,13 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.icons.autoMirrored
 import app.morphe.gui.ui.screens.home.HomePage
 import app.morphe.gui.ui.screens.home.HomeUiState
+import app.morphe.gui.ui.theme.BrandingDecoration
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.LocalThemeState
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.morphe_desktop.generated.resources.*
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -215,39 +227,79 @@ internal fun BlockedSourcesBanner(
     }
 }
 
-/** Warning banner displayed when one or more patch sources fail to load. */
-@Composable
-internal fun SourcesFailedBanner(
-    count: Int,
-    onManageSources: () -> Unit,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    MorpheBanner(
-        title = stringResource(Res.string.home_sources_failed_title),
-        subtitle = pluralStringResource(Res.plurals.home_header_sources_failed, count, count),
-        tone = MorpheBannerTone.Error,
-        icon = MorpheIcons.Warning,
-        onDismiss = onDismiss,
-        modifier = modifier,
-    ) {
-        MorpheBannerAction(
-            label = stringResource(Res.string.home_header_manage_sources_button),
-            onClick = onManageSources,
-        )
-    }
-}
-
 @Composable
 internal fun BrandingSection(isCompact: Boolean = false) {
     val themeState = LocalThemeState.current
+    val decoration = LocalSeasonalEvent.current?.decoration
+    val reducedMotion = LocalReducedMotion.current
     val isDark = when (themeState.current) {
         ThemePreference.SYSTEM -> isSystemInDarkTheme()
         else -> themeState.current.isDark()
     }
-    Image(
-        painter = painterResource(if (isDark) Res.drawable.morphe_dark else Res.drawable.morphe_light),
-        contentDescription = stringResource(Res.string.morphe_logo_content_description),
-        modifier = Modifier.height(if (isCompact) 36.dp else 60.dp)
-    )
+    val toss = remember { Animatable(0f) }
+    val swing = remember { Animatable(0f) }
+    val scope = rememberCoroutineScope()
+    val interactionSource = remember { MutableInteractionSource() }
+
+    Box(
+        modifier = if (decoration != null) {
+            Modifier.clickable(
+                interactionSource = interactionSource,
+                indication = null,
+            ) {
+                if (reducedMotion) return@clickable
+                scope.launch {
+                    launch {
+                        toss.snapTo(0f)
+                        toss.animateTo(
+                            targetValue = 0f,
+                            animationSpec = keyframes {
+                                durationMillis = 500
+                                0f at 0 using LinearOutSlowInEasing
+                                (-0.18f) at 140 using FastOutLinearInEasing
+                                0f at 320 using LinearOutSlowInEasing
+                                (-0.05f) at 420 using FastOutLinearInEasing
+                            },
+                        )
+                    }
+                    launch {
+                        swing.snapTo(0f)
+                        swing.animateTo(
+                            targetValue = 0f,
+                            animationSpec = keyframes {
+                                durationMillis = 600
+                                (-10f) at 150
+                                8f at 290
+                                (-5f) at 410
+                                2f at 510
+                            },
+                        )
+                    }
+                }
+            }
+        } else {
+            Modifier
+        },
+    ) {
+        Image(
+            painter = painterResource(if (isDark) Res.drawable.morphe_dark else Res.drawable.morphe_light),
+            contentDescription = stringResource(Res.string.morphe_logo_content_description),
+            modifier = Modifier.height(if (isCompact) 36.dp else 60.dp),
+        )
+        if (decoration == BrandingDecoration.SANTA_HAT) {
+            Image(
+                painter = painterResource(Res.drawable.morphe_santa_hat),
+                contentDescription = null,
+                modifier = Modifier
+                    .matchParentSize()
+                    .graphicsLayer {
+                        transformOrigin = SantaHatAnchor
+                        translationY = toss.value * size.height
+                        rotationZ = swing.value
+                    },
+            )
+        }
+    }
 }
+
+private val SantaHatAnchor = TransformOrigin(128f / 516f, 65f / 192f)

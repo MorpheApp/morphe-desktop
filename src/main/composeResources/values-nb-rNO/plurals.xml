@@ -20,6 +20,10 @@
         <item quantity="one">%1$d kilde</item>
         <item quantity="other">%1$d kilder</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d kilde lagt til</item>
+        <item quantity="other">%1$d kilder lagt til</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d bibliotek</item>
         <item quantity="other">%1$d biblioteker</item>
@@ -131,7 +135,7 @@
     <!-- Wrap the neon-highlighted status phrase in **...** -->
     <plurals name="handoff_headline_partial">
         <item quantity="one">%1$s er **på enhet %2$d av %3$d.**</item>
-        <item quantity="other">%1$s er **på enhet %2$d av %3$d.**</item>
+        <item quantity="other">%1$s er **på %2$d av %3$d enheter.**</item>
     </plurals>
     <plurals name="handoff_lede_ready">
         <item quantity="one">Klar til å installere på enheten din</item>
@@ -149,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s commits</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Vis %1$d skjult app</item>
+        <item quantity="other">Vis %1$d skjulte apper</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d app skjult</item>
+        <item quantity="other">%1$d apper skjult</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d app vist igjen</item>
+        <item quantity="other">%1$d apper vist igjen</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d skjult app vil returnere til applisten din</item>
+        <item quantity="other">Alle %1$d skjulte apper vil returnere til applisten din</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d app patchet</item>
+        <item quantity="other">%1$d apper patchet</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Patching mislyktes for %1$d app</item>
+        <item quantity="other">Patching mislyktes for %1$d apper</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d app installert</item>
+        <item quantity="other">%1$d apper installert</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Mislyktes med å installere %1$d app</item>
+        <item quantity="other">Mislyktes med å installere %1$d apper</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d av %2$d app installert</item>
+        <item quantity="other">%1$d av %2$d apper installert</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s installert på %2$d av %3$d enhet</item>
+        <item quantity="other">%1$s installert på %2$d av %3$d enheter</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s montert på %2$d av %3$d enhet</item>
+        <item quantity="other">%1$s montert på %2$d av %3$d enheter</item>
     </plurals>
 </resources>

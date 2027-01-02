@@ -11,7 +11,7 @@
         <item quantity="other">%1$d aplicații patchuite instalate</item>
     </plurals>
     <plurals name="home_blocked_source_subtitle">
-        <item quantity="one">%1$d sursă de patch blocată a fost dezactivată. Revizuiește-o și elimin-o din Surse</item>
+        <item quantity="one">%1$d sursă de patch blocată a fost dezactivată. Revizuiți-o și eliminați-o din Surse</item>
         <item quantity="few">%1$d surse de patch blocate au fost dezactivate. Revizuiește-le și elimină-le din Surse</item>
         <item quantity="other">%1$d surse de patch blocate au fost dezactivate. Revizuiește-le și elimină-le din Surse</item>
     </plurals>
@@ -24,6 +24,11 @@
         <item quantity="one">%1$d sursă</item>
         <item quantity="few">%1$d de surse</item>
         <item quantity="other">%1$d de surse</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d sursă adăugată</item>
+        <item quantity="few">%1$d surse adăugate</item>
+        <item quantity="other">%1$d surse adăugate</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d bibliotecă</item>
@@ -91,9 +96,9 @@
         <item quantity="other">acum %1$d ore</item>
     </plurals>
     <plurals name="changelog_days_ago">
-        <item quantity="one">acuza %1$d zi</item>
-        <item quantity="few">acuza %1$d zile</item>
-        <item quantity="other">acuza %1$d zile</item>
+        <item quantity="one">acum %1$d zi</item>
+        <item quantity="few">acum %1$d zile</item>
+        <item quantity="other">acum %1$d zile</item>
     </plurals>
     <plurals name="changelog_feature_count">
         <item quantity="one">%1$d funcționalitate</item>
@@ -163,8 +168,8 @@
     <!-- Wrap the neon-highlighted status phrase in **...** -->
     <plurals name="handoff_headline_partial">
         <item quantity="one">%1$s este **pe dispozitivul %2$d din %3$d.**</item>
-        <item quantity="few">%1$s este **pe dispozitivul %2$d din %3$d dispozitive.**</item>
-        <item quantity="other">%1$s este **pe dispozitivul %2$d din %3$d dispozitive.**</item>
+        <item quantity="few">%1$s este **pe %2$d din %3$d dispozitive.**</item>
+        <item quantity="other">%1$s este **pe %2$d din %3$d dispozitive.**</item>
     </plurals>
     <plurals name="handoff_lede_ready">
         <item quantity="one">Gata pentru instalare pe dispozitivul tău</item>
@@ -186,5 +191,60 @@
         <item quantity="one">+%1$s commit</item>
         <item quantity="few">+%1$s commit-uri</item>
         <item quantity="other">+%1$s commit-uri</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Arată %1$d aplicație ascunsă</item>
+        <item quantity="few">Arată %1$d aplicații ascunse</item>
+        <item quantity="other">Arată %1$d aplicații ascunse</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d aplicație ascunsă</item>
+        <item quantity="few">%1$d aplicații ascunse</item>
+        <item quantity="other">%1$d aplicații ascunse</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d aplicație afișată</item>
+        <item quantity="few">%1$d aplicații au fost dezascunse</item>
+        <item quantity="other">%1$d aplicații au fost dezascunse</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d aplicație ascunsă va reveni în lista de aplicații</item>
+        <item quantity="few">Toate cele %1$d aplicații ascunse vor reveni în lista de aplicații</item>
+        <item quantity="other">Toate cele %1$d aplicații ascunse vor reveni în lista de aplicații</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d aplicație patch-uită</item>
+        <item quantity="few">%1$d aplicații patch-uite</item>
+        <item quantity="other">%1$d aplicații patch-uite</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Patch-uirea a eșuat pentru %1$d aplicație</item>
+        <item quantity="few">Patch-uirea a eșuat pentru %1$d aplicații</item>
+        <item quantity="other">Patch-uirea a eșuat pentru %1$d aplicații</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d aplicație instalată</item>
+        <item quantity="few">%1$d aplicații instalate</item>
+        <item quantity="other">%1$d de aplicații instalate</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Nu s-a putut instala %1$d aplicație</item>
+        <item quantity="few">Nu s-au putut instala %1$d aplicații</item>
+        <item quantity="other">Nu s-au putut instala %1$d aplicații</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d din %2$d aplicații instalate</item>
+        <item quantity="few">%1$d din %2$d aplicații instalate</item>
+        <item quantity="other">%1$d din %2$d aplicații instalate</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s instalat pe %2$d din %3$d dispozitiv</item>
+        <item quantity="few">%1$s instalat pe %2$d din %3$d dispozitive</item>
+        <item quantity="other">%1$s instalat pe %2$d din %3$d dispozitive</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s montat pe %2$d din %3$d dispozitiv</item>
+        <item quantity="few">%1$s montat pe %2$d din %3$d dispozitive</item>
+        <item quantity="other">%1$s montat pe %2$d din %3$d dispozitive</item>
     </plurals>
 </resources>

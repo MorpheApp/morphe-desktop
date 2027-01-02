@@ -7,7 +7,10 @@ package app.morphe.gui.ui.components
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.updateTransition
+import androidx.compose.animation.fadeIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
@@ -37,6 +40,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.movableContentOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -46,6 +50,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -64,7 +70,6 @@ import app.morphe.gui.ui.components.settings.SettingsCategoryHeader
 import app.morphe.gui.ui.components.settings.SettingsLivePreview
 import app.morphe.gui.ui.components.settings.SettingsLockBanner
 import app.morphe.gui.ui.components.settings.SettingsNextPatch
-import app.morphe.gui.ui.components.settings.SettingsNoResults
 import app.morphe.gui.ui.components.settings.SettingsPageState
 import app.morphe.gui.ui.components.settings.SettingsSearchField
 import app.morphe.gui.ui.components.settings.SettingsSectionId
@@ -82,6 +87,7 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.components.SimpleTopBar
 import app.morphe.gui.ui.screens.patching.PatchingSessionTracker
 import app.morphe.gui.ui.theme.Animations
+import app.morphe.gui.ui.theme.Defaults
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.morphe_desktop.generated.resources.*
 import kotlinx.coroutines.flow.drop
@@ -89,7 +95,7 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
-private enum class SettingsSubView { NONE, LANGUAGE, ABOUT, CHANGELOG, LICENSES, STORAGE }
+private enum class SettingsSubView { NONE, LANGUAGE, TRANSLATION_LANGUAGE, ABOUT, CHANGELOG, LICENSES, STORAGE }
 
 private enum class SettingsLayout(val contentPadding: Dp) {
     WIDE(24.dp),
@@ -228,27 +234,26 @@ fun SettingsPage(
                         modifier = Modifier.weight(1f).fillMaxHeight(),
                         transitionSpec = {
                             val exit = if (initialState == SettingsSubView.NONE) {
-                                Animations.screenExit + ExitTransition.KeepUntilTransitionsFinished
+                                Animations.fadeOut + ExitTransition.KeepUntilTransitionsFinished
                             } else {
-                                Animations.screenExit
+                                Animations.fadeOut
                             }
-                            Animations.screenEnter togetherWith exit
+                            fadeIn(tween(Defaults.SCREEN_ENTER_DURATION, easing = LinearOutSlowInEasing)) togetherWith exit
                         },
                     ) { target ->
                         if (target == SettingsSubView.NONE) {
                             if (mainPageInTransition) mainPage(layout, status.update, currentLanguage, showBackHeader)
                         } else {
-                            key(currentLanguage) {
-                                SettingsSubViewContent(
-                                    target = target,
-                                    page = page,
-                                    layout = layout,
-                                    storage = storage,
-                                    update = status.update,
-                                    lockExpertMode = showBackHeader,
-                                    onOpen = { subView = it },
-                                )
-                            }
+                            SettingsSubViewContent(
+                                target = target,
+                                page = page,
+                                layout = layout,
+                                storage = storage,
+                                update = status.update,
+                                lockExpertMode = showBackHeader,
+                                onOpen = { subView = it },
+                                entered = transition.currentState == target,
+                            )
                         }
                     }
                     if (!mainPageInTransition && mainPageBuilt) {
@@ -271,6 +276,7 @@ private fun SettingsSubViewContent(
     update: AppUpdateCheck?,
     lockExpertMode: Boolean,
     onOpen: (SettingsSubView) -> Unit,
+    entered: Boolean = true,
 ) {
     val settings = LocalSettingsState.current
     val padding = PaddingValues(horizontal = layout.contentPadding)
@@ -286,6 +292,22 @@ private fun SettingsSubViewContent(
                 onBack = close,
                 modifier = Modifier.fillMaxSize(),
                 horizontalPadding = padding,
+                entered = entered,
+            )
+        }
+        SettingsSubView.TRANSLATION_LANGUAGE -> SubViewBox {
+            LanguagePane(
+                currentLanguageCode = settings.translationLanguage,
+                onLanguageSelected = { code ->
+                    settings.setTranslationLanguage(code)
+                    close()
+                },
+                onBack = close,
+                mode = LanguagePickerMode.TRANSLATION_LANGUAGE,
+                displayLanguageCode = LocalLanguageState.current.current,
+                modifier = Modifier.fillMaxSize(),
+                horizontalPadding = padding,
+                entered = entered,
             )
         }
         SettingsSubView.ABOUT -> SubViewBox {
@@ -301,15 +323,26 @@ private fun SettingsSubViewContent(
             SettingsStoragePage(storage = storage, onBack = close)
         }
         SettingsSubView.NONE -> Row(Modifier.fillMaxSize()) {
-            SettingsScrollArea(page = page, layout = layout, modifier = Modifier.weight(1f)) {
+            var narrowNavHeightPx by remember { mutableIntStateOf(0) }
+            val density = LocalDensity.current
+            SettingsScrollArea(page = page, layout = layout, modifier = Modifier.weight(1f)) { viewportHeight ->
                 if (layout == SettingsLayout.NARROW) {
-                    NarrowNavigation(page)
+                    NarrowNavigation(
+                        page = page,
+                        modifier = Modifier.onSizeChanged { narrowNavHeightPx = it.height },
+                    )
+                }
+                val narrowNavHeight = if (layout == SettingsLayout.NARROW) {
+                    with(density) { narrowNavHeightPx.toDp() }
+                } else {
+                    0.dp
                 }
                 SettingsBody(
                     page = page,
                     storage = storage,
                     update = update,
                     lockExpertMode = lockExpertMode,
+                    emptyAreaMinHeight = (viewportHeight - 24.dp - narrowNavHeight).coerceAtLeast(0.dp),
                     onOpen = onOpen,
                 )
             }
@@ -357,6 +390,7 @@ private fun SettingsBody(
     storage: SettingsStorageState,
     update: AppUpdateCheck?,
     lockExpertMode: Boolean,
+    emptyAreaMinHeight: Dp,
     onOpen: (SettingsSubView) -> Unit,
 ) {
     val settings = LocalSettingsState.current
@@ -367,6 +401,7 @@ private fun SettingsBody(
             SettingsCategory.APPEARANCE -> AppearanceSettings(
                 settings = settings,
                 onOpenLanguage = { onOpen(SettingsSubView.LANGUAGE) },
+                onOpenTranslationLanguage = { onOpen(SettingsSubView.TRANSLATION_LANGUAGE) },
             )
             SettingsCategory.ADVANCED -> AdvancedSettings(
                 settings = settings,
@@ -386,16 +421,27 @@ private fun SettingsBody(
 
     if (page.isSearching) {
         val hits = page.searchHits
-        Text(
-            text = pluralStringResource(Res.plurals.settings_search_results, hits.size, hits.size, page.query.trim()),
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.padding(bottom = 28.dp),
-        )
+        if (hits.isNotEmpty()) {
+            Text(
+                text = pluralStringResource(Res.plurals.settings_search_results, hits.size, hits.size, page.query.trim()),
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(bottom = 28.dp),
+            )
+        }
         CompositionLocalProvider(LocalSettingsSearchQuery provides page.query.trim()) {
             SettingsCategory.entries.forEach { category(it) }
         }
-        if (hits.isEmpty()) SettingsNoResults(page.query)
+        if (hits.isEmpty()) {
+            Box(
+                modifier = Modifier.fillMaxWidth().heightIn(min = emptyAreaMinHeight),
+                contentAlignment = Alignment.Center,
+            ) {
+                MorpheSearchEmptyState(
+                    subtitle = stringResource(Res.string.settings_search_no_results_for, page.query.trim()),
+                )
+            }
+        }
     } else {
         SettingsCategoryHeader(
             category = page.category,
@@ -420,9 +466,9 @@ private fun SettingsBody(
 }
 
 @Composable
-private fun NarrowNavigation(page: SettingsPageState) {
+private fun NarrowNavigation(page: SettingsPageState, modifier: Modifier = Modifier) {
     Column(
-        modifier = Modifier.fillMaxWidth().padding(bottom = 28.dp),
+        modifier = modifier.fillMaxWidth().padding(bottom = 28.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         SettingsSearchField(page)
@@ -441,10 +487,11 @@ private fun SettingsScrollArea(
     page: SettingsPageState?,
     layout: SettingsLayout,
     modifier: Modifier = Modifier,
-    content: @Composable () -> Unit,
+    content: @Composable (viewportHeight: Dp) -> Unit,
 ) {
     val scroll = page?.scroll ?: rememberScrollState()
-    Box(modifier = modifier.fillMaxHeight()) {
+    BoxWithConstraints(modifier = modifier.fillMaxHeight()) {
+        val viewportHeight = maxHeight
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -457,7 +504,7 @@ private fun SettingsScrollArea(
                     .fillMaxWidth()
                     .onPlaced { coordinates -> page?.content = coordinates },
             ) {
-                content()
+                content(viewportHeight)
             }
         }
         VerticalScrollbar(

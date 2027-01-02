@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <plurals name="home_header_sources_failed">
-        <item quantity="one">%1$d पॅच स्रोत लोड होऊ Didnी. यशस्वीरित्या लोड झालेल्या स्रोतांचा वापर करत आहे</item>
-        <item quantity="other">%1$d पॅच स्रोत लोड होऊ Didnी. यशस्वीरित्या लोड झालेल्या स्रोतांचा वापर करत आहे</item>
+        <item quantity="one">%1$d पॅच स्रोत लोड होऊ शकला नाही. यशस्वीरित्या लोड झालेल्या स्रोतांचा वापर करत आहे</item>
+        <item quantity="other">%1$d पॅच स्रोत लोड होऊ शकले नाहीत. यशस्वीरित्या लोड झालेल्या स्रोतांचा वापर करत आहे</item>
     </plurals>
     <plurals name="home_inspector_device_patched_count">
         <item quantity="one">%1$d पॅच केलेले ॲप स्थापित आहे</item>
@@ -17,8 +17,12 @@
         <item quantity="other">%1$d ओळी %2$s मध्ये जतन केल्या</item>
     </plurals>
     <plurals name="count_sources">
-        <item quantity="one">%1$d मूळ</item>
-        <item quantity="other">%1$d मुळे</item>
+        <item quantity="one">%1$d स्रोत</item>
+        <item quantity="other">%1$d स्रोत</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d स्रोत जोडला गेला</item>
+        <item quantity="other">%1$d स्रोत जोडले गेले</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d लायब्ररी</item>
@@ -149,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s कमिट</item>
         <item quantity="other">+%1$s कमिट्स</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d लपवलेले ॲप दाखवा</item>
+        <item quantity="other">%1$d लपवलेली ॲप्स दाखवा</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d ॲप लपवले</item>
+        <item quantity="other">%1$d ॲप्स लपवले</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d ॲप अनहिड केले</item>
+        <item quantity="other">%1$d ॲप्स अनहिड केले</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d लपवलेले ॲप तुमच्या ॲप्सच्या सूचीत परत येईल</item>
+        <item quantity="other">सर्व %1$d लपवलेली ॲप्स तुमच्या ॲप्सच्या सूचीमध्ये परत येतील</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d ॲप पॅच केले</item>
+        <item quantity="other">%1$d ॲप्स पॅच केले</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">%1$d ॲपसाठी पॅचिंग अयशस्वी झाले</item>
+        <item quantity="other">%1$d ॲप्ससाठी पॅचिंग अयशस्वी झाले</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d ॲप स्थापित केले</item>
+        <item quantity="other">%1$d ॲप्स स्थापित झाले</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d ॲप स्थापित करण्यात अयशस्वी</item>
+        <item quantity="other">%1$d ॲप्स स्थापित करण्यात अयशस्वी</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d पैकी %1$d ॲप स्थापित झाले</item>
+        <item quantity="other">%2$d पैकी %1$d ॲप्स स्थापित झाले</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s %3$d पैकी %2$d डिव्हाइसवर स्थापित झाले</item>
+        <item quantity="other">%1$s %3$d पैकी %2$d डिव्हाइसेसवर स्थापित झाले</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s %3$d पैकी %2$d डिव्हाइसवर माउंट झाले</item>
+        <item quantity="other">%3$d उपकरणांपैकी %2$d वर %1$s माउंट केले आहे</item>
     </plurals>
 </resources>

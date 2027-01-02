@@ -15,9 +15,12 @@
     <string name="close">Stäng</string>
     <string name="trust">Lita på</string>
     <string name="delete">Radera</string>
+    <string name="hide">Dölj</string>
+    <string name="hidden">Dolt</string>
+    <string name="unhide">Visa</string>
     <string name="disabled_while_patching">Inaktiverad under patchning</string>
     <string name="drop_apk_here">Släpp APK(s) här</string>
-    <string name="release_to_drop">Släpp för att öppna</string>
+    <string name="release_to_drop">Släpp för att välja</string>
     <string name="click_to_browse">eller klicka för att bläddra</string>
     <string name="error_could_not_load_patches">Det gick inte att läsa in några tillägg</string>
     <string name="error_network_timeout">Tidsgräns i nätverket har nåtts, kontrollera anslutningen och försök igen</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Avinstallera %1$s?</string>
     <string name="home_dialog_uninstall_message">Detta tar bort %1$s från den anslutna enheten. Den patchade APK-filen på disken och din historik behålls om du inte väljer annat nedan.</string>
     <string name="home_dialog_uninstall_also_forget">Ta även bort från Dina appar</string>
+    <string name="home_dialog_hide_title">Dölj %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s kommer att döljas från applistan. Du kan återställa den när som helst från fliken Dolda eller hitta den via sökning</string>
+    <string name="home_dialog_unhide_all_title">Visa alla appar?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Hantera källor</string>
     <string name="home_header_multi_source_hint">Patchar från varje aktiverad källa kombineras. Hantera via knappen för källor ovan</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Alla</string>
     <string name="home_filter_updates">Uppdateringar</string>
     <string name="home_filter_on_device">På enhet</string>
+    <string name="home_filter_hidden">Dolt</string>
+    <string name="home_all_apps_hidden_title">Alla appar är dolda</string>
+    <string name="home_all_apps_hidden_subtitle">Du har döljt alla appar i katalogen</string>
+    <string name="home_no_hidden_apps">Inga dolda appar</string>
     <string name="home_group_by_source">Efter källa</string>
     <string name="home_group_other">Annat</string>
     <string name="home_card_recommended_version">Rekommenderad · %1$s</string>
@@ -252,7 +262,7 @@
     <string name="home_greeting_4">En annan dag, ett annat mästerverk med annonsblockering</string>
     <string name="home_greeting_5">Vill du se annonser? Det vill inte jag heller</string>
     <string name="home_greeting_6">Vi får dina appar att uppföra sig</string>
-    <string name="home_greeting_7">Dagens prognos: 100 % risk för modifiering</string>
+    <string name="home_greeting_7">Dagens prognos: 100 % chans att modifiera</string>
     <string name="home_greeting_8">Redo att göra det medelmåttiga fantastiskt?</string>
     <string name="home_greeting_9">Räddar appar från sig själva sedan i dag</string>
     <string name="home_greeting_10">Drivs av koffein och bra tillägg</string>
@@ -272,6 +282,18 @@
     <string name="home_greeting_super_late_3">Vid det här laget, håll dig bara vaken och modifiera</string>
     <string name="home_greeting_super_late_4">Du och servrarna – båda är vakna</string>
     <string name="home_greeting_super_late_5">Nattaktiv och produktiv</string>
+    <string name="home_greeting_halloween_1">Bus eller tillägg?</string>
+    <string name="home_greeting_halloween_2">Inga spöken i de här APK-filerna, vi har kollat</string>
+    <string name="home_greeting_halloween_3">Läskig säsong, färska tillägg</string>
+    <string name="home_greeting_halloween_4">Något ont hitåt modifierar</string>
+    <string name="home_greeting_winter_1">Trevliga högtider, färska tillägg</string>
+    <string name="home_greeting_winter_2">Låt det snöa, låt det modifiera</string>
+    <string name="home_greeting_winter_3">Nytt år, nya tillägg</string>
+    <string name="home_greeting_winter_4">Modifierar genom snön</string>
+    <string name="home_greeting_new_year_1">Gott nytt år!</string>
+    <string name="home_greeting_new_year_2">Nedräkning till färska tillägg</string>
+    <string name="home_greeting_new_year_3">Nytt år, samma annonsfria appar</string>
+    <string name="home_greeting_new_year_4">Ut med de gamla versionerna, in med de nya</string>
     <string name="home_action_reinstall_to_device">Installera om (ADB)</string>
     <string name="home_drag_overlay_title">Släpp APK(er) var som helst för att patcha</string>
     <string name="home_drag_overlay_subtitle">Släpp 1 fil för att förbereda &amp; granska · Släpp 2+ filer för att öppna Batch Patcher</string>
@@ -286,6 +308,9 @@
     <string name="home_action_update">Uppdatera</string>
     <string name="home_action_repatch">Modifiera igen</string>
     <string name="home_action_uninstalling">Avinstallerar …</string>
+    <string name="home_action_hide_app">Dölj app</string>
+    <string name="home_action_unhide_app">Visa app</string>
+    <string name="home_action_unhide_all">Visa alla</string>
     <string name="home_detail_source_apk_label">Käll-APK</string>
     <string name="home_detail_patch_bundle_label">Patchpaket</string>
     <string name="home_detail_no_sources_enabled">Inga källor aktiverade</string>
@@ -354,11 +379,12 @@
     <string name="patch_selection_cmd_preview">Kommandoförhandsvisning</string>
     <string name="patch_selection_root_mode_description">Rotmonteringsläge</string>
     <string name="patch_selection_lock_unavailable">Otillgängligt för root-montering</string>
+    <string name="patch_selection_lock_required">Obligatorisk</string>
     <string name="patch_selection_continue_on_error_tooltip">Fortsätt patchningen även om en patch misslyckas</string>
     <string name="patch_selection_continue_on_error_description">Fortsätt vid fel</string>
     <string name="patch_selection_no_patches_found">Inga tillägg hittades</string>
     <string name="patch_selection_no_source_patches_for_app">Ingen av dina aktiverade källor har patchar för den här appen</string>
-    <string name="patch_selection_no_search_matches">Inga patchar matchar din sökning</string>
+    <string name="patch_selection_search_no_matches">Inga tillägg matchar "%1$s"</string>
     <string name="patch_selection_action_patch">Patcha (%1$d)</string>
     <string name="patch_selection_filter_selected">Vald</string>
     <string name="patch_selection_configure_options_description">Konfigurera alternativ</string>
@@ -389,7 +415,7 @@
     <string name="patch_selection_arch_keep">behåll</string>
     <string name="patch_selection_arch_strip">strippa</string>
     <string name="patch_selection_arch_not_in_apk">inte i apk</string>
-    <string name="patch_selection_no_matches_in_bundle">Inga matchningar i det här paketet</string>
+    <string name="patch_selection_bundle_search_no_matches">Inga tillägg i det här paketet matchar "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Patchfilen saknas och kunde inte laddas ner: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Det gick inte att lista patchar: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Förhandsgranska motsvarande CLI-kommando</string>
@@ -463,6 +489,32 @@
     <string name="patching_banner_native_libs_kept">Behållna</string>
     <string name="patching_banner_native_libs_stripped">Strippade</string>
     <string name="patching_error_failed_patches">Misslyckade patchar: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Omvandlar appen till något fantastiskt … 🏆</string>
+    <string name="patcher_message_2">Lär gamla appar att sitta … 🎩</string>
+    <string name="patcher_message_3">Trimmar appen digitalt … 🔧</string>
+    <string name="patcher_message_4">Brygger digital magi … ☕</string>
+    <string name="patcher_message_5">Kaffepaus rekommenderas … ☕</string>
+    <string name="patcher_message_6">Titta ut, det är fint där ute … 🌤️</string>
+    <string name="patcher_message_7">Justerar ettor och nollor … 🤖</string>
+    <string name="patcher_message_8">Reder ut digital spaghetti … 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Åtgärdar fel i den omodifierade appen … 🪲</string>
+    <string name="patcher_message_10">Bra tillägg är värda att vänta på … ⏳</string>
+    <string name="patcher_message_11">Polerar pixlarna tills de glänser … 💎</string>
+    <string name="patcher_message_12">Vänligen sitt kvar tills kaptenen har släckt skylten "Modifiering pågår" … 💺✈️</string>
+    <string name="patcher_message_13">Tillreder den modifierade appen, varm och färsk … 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Förhandlar artigt med bytekoden … 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Alla system är på … modifieringsbanan är stabil … 🚀</string>
+    <string name="patcher_message_16">Pressar ut extra kraft, som saft ur en digital citron … 🍋</string>
+    <string name="patcher_message_17">Uppmuntrar appen att acceptera sitt nya, bättre jag … 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Ändrar appens superposition från omodifierad till modifierad … 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Appen är sjuk, och det enda botemedlet är fler tillägg … 🩺🔔</string>
+    <string name="patcher_message_20">Tar bort nonsens. Vänta … 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Patcha en annan</string>
     <string name="patcher_report_title">Modifieringsrapport</string>
@@ -553,7 +605,7 @@
     <string name="batch_patch_already_running">Gruppmodifiering körs just nu. Öppna gruppskärmen för att kontrollera framstegen</string>
     <string name="batch_home_banner_running_title">Gruppmodifiering pågår</string>
     <string name="batch_home_banner_finished_title">Gruppmodifiering avslutad</string>
-    <string name="batch_home_banner_stopped_title">Gruppmodifiering avslutad</string>
+    <string name="batch_home_banner_stopped_title">Gruppmodifiering stoppad</string>
     <string name="batch_home_banner_queued_title">Gruppkö sparad</string>
     <string name="batch_home_banner_open_queue">Öppna kö</string>
     <string name="batch_home_updates_patch_all">Modifiera alla</string>
@@ -658,6 +710,36 @@
     <string name="sources_page_summary">%1$d av %2$d aktiverade, %3$d patchar i %4$d appar</string>
     <string name="sources_page_priority_hint">Dra källor för att ange prioritet. Lägre nummer prioriteras när två källor innehåller samma patch</string>
     <string name="sources_page_reloading">Laddar om källor…</string>
+    <string name="sources_page_reorder_disabled_hint">Byt till manuell sortering och rensa filter för att dra källor i prioritetsordning</string>
+    <string name="sources_sort_manual">Manuell</string>
+    <string name="sources_sort_enabled_first">Aktiverade först</string>
+    <string name="sources_sort_last_updated">Senast uppdaterade</string>
+    <string name="sources_sort_name_asc">Namn (A–Ö)</string>
+    <string name="sources_sort_name_desc">Namn (Ö–A)</string>
+    <string name="sources_filter_all">Alla</string>
+    <string name="sources_filter_enabled">Aktiverad</string>
+    <string name="sources_filter_disabled">Inaktiverad</string>
+    <string name="sources_filter_needs_attention">Åtgärd krävs</string>
+    <string name="sources_search_hint">Sök källor eller appar</string>
+    <string name="sources_search_no_matches">Inga källor matchar "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Inga aktiverade källor</string>
+    <string name="sources_filter_empty_disabled">Inga inaktiverade källor</string>
+    <string name="sources_filter_empty_issues">Inga källor behöver uppmärksamhet</string>
+    <string name="sources_clear_filters">Visa alla källor</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Importera från Manager</string>
+    <string name="sources_import_step_export">Öppna Inställningar → Säkerhetskopiering → Morphe-inställningar i Morphe Manager och tryck på Exportera</string>
+    <string name="sources_import_step_save">Behåll Källor markerat och spara filen</string>
+    <string name="sources_import_step_choose">Flytta filen till den här datorn och välj den nedan</string>
+    <string name="sources_import_local_note">Lokala .mpp-filer importeras inte. Lägg till dem igen med Lägg till källa</string>
+    <string name="sources_import_choose_file">Välj fil</string>
+    <string name="sources_import_error_invalid">Detta är inte en inställningsfil exporterad från Morphe Manager</string>
+    <string name="sources_import_error_empty">Den här filen har inga källor att importera. Markera Källor när du exporterar den från Manager</string>
+    <string name="sources_import_added_and_skipped">%1$d tillagda, %2$d hoppade över</string>
+    <string name="sources_export">Exportera för Manager</string>
+    <string name="sources_export_local_note">Lokala .mpp-filer inkluderas inte</string>
+    <string name="sources_export_success">Källor exporterade. Importera filen i Manager med "Slå samman med befintlig"</string>
+    <string name="sources_export_failed">Kunde inte exportera källorna</string>
     <string name="source_card_version">Version</string>
     <string name="source_card_refresh_tooltip">Kontrollera igen</string>
     <string name="source_card_refresh_description">Kontrollera %1$s igen</string>
@@ -696,6 +778,7 @@
     <string name="source_card_priority">Prioritet %1$d</string>
     <string name="source_card_enable_description">Aktivera %1$s</string>
     <string name="versions_search_hint">Sök versioner</string>
+    <string name="versions_rail_search_no_matches">Inga versioner matchar "%1$s"</string>
     <string name="versions_in_use">Används</string>
     <string name="versions_downloaded">Nedladdad</string>
     <string name="versions_following_stable">Följer stabil</string>
@@ -712,12 +795,13 @@
     <string name="versions_open_release_page">Öppna versionssida</string>
     <string name="versions_apps_and_patches">Appar och tillägg</string>
     <string name="versions_column_app">App</string>
-    <string name="versions_column_supported">Supported versioner</string>
+    <string name="versions_column_supported">Stödda versioner</string>
     <string name="versions_any_version">Fungerar med alla versioner</string>
     <string name="versions_universal">Universella tillägg</string>
     <string name="versions_universal_scope">Vilken app som helst</string>
     <string name="versions_new_app">Ny app</string>
     <string name="versions_search_apps_and_patches">Sök efter appar och tillägg</string>
+    <string name="versions_search_no_matches">Inga appar eller tillägg matchar "%1$s"</string>
     <string name="versions_patch_removed">Borttagen</string>
     <string name="versions_patch_off">Avstängd som standard</string>
     <string name="versions_patch_off_tip">Inaktiverad som standard om den inte aktiveras manuellt</string>
@@ -839,8 +923,8 @@
     <string name="home_multi_source_hint_title">Flera tilläggskällor är aktiverade</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Licenser för öppen källkod</string>
-    <string name="licenses_dialog_empty_failed">// det gick inte att läsa in licenser</string>
-    <string name="licenses_dialog_empty_no_matches">// inga matchningar</string>
+    <string name="licenses_dialog_empty_failed">Det gick inte att ladda licenser</string>
+    <string name="licenses_search_no_matches">Inga bibliotek matchar "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d matchade</string>
     <string name="licenses_search_placeholder">Sök bibliotek, SPDX-id, uniqueId…</string>
     <string name="licenses_row_authors_label">Författare</string>
@@ -849,7 +933,7 @@
     <string name="licenses_notice_button">Meddelande</string>
     <string name="licenses_notice_title">Morphe-meddelande</string>
     <string name="licenses_notice_subtitle">Obligatorisk tillskrivning &amp; garantiförklaring (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// fullständig licenstext ingår inte</string>
+    <string name="licenses_text_not_bundled">Fullständig licenstext är inte inkluderad</string>
     <string name="licenses_text_open_canonical">Öppna den kanoniska licenstexten:</string>
     <string name="licenses_text_open_license_button">Öppna licens</string>
     <!-- Settings -->
@@ -890,7 +974,7 @@
     <string name="settings_language_display_title">Visningsspråk</string>
     <string name="settings_language_display_desc">Översatt av communityn på Crowdin</string>
     <string name="settings_reset_appearance">Återställ utseende</string>
-    <string name="settings_search_no_results_for">Inget matchar "%1$s"</string>
+    <string name="settings_search_no_results_for">Inga inställningar matchar "%1$s"</string>
     <string name="settings_lock_title">Modifierar %1$s</string>
     <string name="settings_lock_title_unknown">Modifiering</string>
     <string name="settings_lock_description">Inställningar som påverkar modifieringsresultatet är låsta medan modifiering pågår. Utseendeinställningar är fortfarande tillgängliga</string>
@@ -930,7 +1014,7 @@
     <string name="settings_after_install_subtitle">Kräver en ansluten enhet</string>
     <string name="settings_signing_subtitle">Keystore som används för att signera patchade APK:er</string>
     <string name="settings_signing_keystore_title">Nyckellager</string>
-    <string name="settings_signing_same_key_note">Android uppdaterar endast en app som är signerad med samma nyckel. Om den installerade appen använder en annan nyckel, välj den keystoren här</string>
+    <string name="settings_signing_same_key_note">Android uppdaterar endast en app som är signerad med samma nyckel. Om den installerade appen använder en annan nyckel, välj nyckelarkivet här. Morphe Manager exporterar sin nyckel i Inställningar → Säkerhetskopiering → Signeringsnyckel</string>
     <string name="settings_strip_libs_subtitle">Endast valda arkitekturer behålls i den patchade APK:n</string>
     <string name="settings_developer_subtitle">För patch-utvecklare</string>
     <string name="settings_about_up_to_date">Uppdaterat</string>
@@ -959,7 +1043,7 @@
     <string name="settings_notifications_desc">Visa en avisering när modifiering eller installation avslutas i bakgrunden</string>
     <string name="settings_notifications_test">Skicka test</string>
     <string name="settings_notifications_patching_title">Modifieringen slutfördes</string>
-    <string name="settings_notifications_patching_desc">Meddela när modifieringen lyckas eller misslyckas</string>
+    <string name="settings_notifications_patching_desc">Meddela när enstaka eller gruppmodifiering lyckas eller misslyckas</string>
     <string name="settings_notifications_install_title">Installation slutförd eller misslyckades</string>
     <string name="settings_notifications_install_desc">Meddela när installationen slutförs eller misslyckas på en enhet</string>
     <string name="settings_notifications_sound_title">Spela ett ljud</string>
@@ -979,6 +1063,7 @@
     <string name="settings_cache_desc_logs">Apploggar och enhetens logcat-dumpar</string>
     <string name="settings_cache_desc_app_icons">Ikoner från APK:er, enheter och Play Store</string>
     <string name="settings_cache_desc_avatars">Cachade avatarer för bidragsgivare och supportrar</string>
+    <string name="settings_cache_desc_translations">Cachade översättningar av ändringsloggar och beskrivningar av patchar</string>
     <string name="settings_cache_desc_downloaded_apks">Originala APK:er nedladdade av hjälpmedelsappar</string>
     <string name="settings_preview_title">Live-förhandstitt</string>
     <string name="settings_preview_subtitle">Ändringar tillämpas direkt</string>
@@ -1016,13 +1101,21 @@
     <string name="notification_installed_title">%1$s är installerad</string>
     <string name="notification_installed_body">Installerades på %1$s</string>
     <string name="notification_install_failed_title">Det gick inte att installera %1$s</string>
+    <string name="notification_batch_patch_partial_title">Gruppmodifiering avslutad</string>
+    <string name="notification_batch_patch_partial_body">%1$d modifierades, %2$d misslyckades</string>
+    <string name="notification_batch_install_partial_body">%1$d misslyckades på %2$s</string>
+    <string name="notification_mounted_title">%1$s är monterad</string>
+    <string name="notification_mounted_body">Monterad på %1$s</string>
+    <string name="notification_mount_failed_title">Det gick inte att montera %1$s</string>
     <string name="notification_test_title">Testmeddelande</string>
     <string name="notification_test_body">Aviseringar visas här när patchning eller installation slutförs i bakgrunden</string>
     <!-- Settings - Appearance -->
     <string name="settings_section_language">Språk</string>
     <string name="settings_language_dialog_title">Appspråk</string>
     <string name="settings_language_translate_title">Hjälp till att översätta Morphe</string>
-    <string name="settings_language_search_no_results">Inga resultat hittades</string>
+    <string name="settings_language_search_no_matches">Inga språk matchar "%1$s"</string>
+    <string name="settings_appearance_translation_language">Översätt innehåll till</string>
+    <string name="settings_appearance_translation_language_automatic_description">Appspråk, eller systemspråket när appen är på engelska</string>
     <string name="settings_section_theme">Tema</string>
     <string name="settings_appearance_theme_mode">Temaläge</string>
     <string name="settings_theme_light">Ljust</string>
@@ -1042,7 +1135,7 @@
     <string name="settings_accent_remove_color_description">Ta bort sparad färg</string>
     <string name="settings_section_app_cards">Appkort</string>
     <string name="settings_app_cards_color_all">Färg för alla kort</string>
-    <string name="settings_app_cards_color_all_desc">Kort som du har anpassat individuellt behåller sin egen färg</string>
+    <string name="settings_app_cards_reset_overrides">Återställ åsidosättningar</string>
     <string name="settings_toggle_app_icons_label">Ladda ner saknade appikoner</string>
     <string name="settings_toggle_app_icons_desc">Hämtar Play Store-ikoner från publicmetadata.co.uk för appar som inte hittas lokalt eller på en ansluten enhet, cachas i 30 dagar. Skickar appens paketnamn. När den är avstängd visas apparnas initialer</string>
     <string name="settings_appearance_more_apps_card">Kort för fler appar</string>
@@ -1062,6 +1155,8 @@
     <string name="settings_background_particles">Partiklar</string>
     <string name="settings_background_lava">Lavafärg</string>
     <string name="settings_background_matrix">Matris</string>
+    <string name="settings_background_halloween">Halloween</string>
+    <string name="settings_background_fireworks">Fyrverkerier</string>
     <string name="settings_background_random">Slumpmässig</string>
     <string name="settings_background_random_active">Spelar just nu %1$s</string>
     <string name="settings_background_random_interval_title">Ändra bakgrund</string>
@@ -1073,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">Ändras var tredje lokal kalenderdag</string>
     <string name="settings_toggle_parallax_label">Parallaxeffekt</string>
     <string name="settings_toggle_parallax_desc">Bakgrunden förskjuts med musen</string>
+    <string name="settings_appearance_seasonal_themes">Säsongsteman</string>
+    <string name="settings_appearance_seasonal_themes_description">Festliga bakgrunder och hälsningar under högtider</string>
+    <string name="settings_appearance_seasonal_background_notice">Bakgrunden %1$s är aktiverad fram till %2$s medan säsongsteman är aktiverade</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Expertläge</string>
     <string name="settings_toggle_expert_mode_desc">Full kontroll över val av patchar och konfiguration</string>
@@ -1134,12 +1232,15 @@
     <string name="settings_cache_confirm_app_icons_title">Rensa cache för appikoner?</string>
     <string name="settings_cache_confirm_app_icons_message">Detta tar bort alla appikoner, inklusive de som laddats ner från Play Store. De återkommer när apparna visas igen</string>
     <string name="settings_cache_category_downloaded_apks">Nedladdade APK-filer</string>
+    <string name="settings_cache_category_translations">Översättningar</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Radera nedladdade APK-filer?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Detta tar bort original-APK:er nedladdade av hjälpmedelsappar. Sparade original och patchade appar påverkas inte</string>
+    <string name="settings_cache_confirm_translations_title">Rensa översättningar?</string>
+    <string name="settings_cache_confirm_translations_message">Detta tar bort cachade översättningar av ändringsloggar och patchbeskrivningar. De hämtas igen vid behov</string>
     <string name="settings_cache_category_cleared">%1$s rensade</string>
     <string name="settings_cache_category_clear_failed">Det gick inte att rensa %1$s</string>
     <string name="settings_cache_confirm_title">Rensa cache?</string>
-    <string name="settings_cache_confirm_message">Detta tar bort nedladdade patchar, nedladdade APK:er, loggar, tillfälliga filer, appikoner och avatarer. Patchar, ikoner och avatarer laddas ner igen vid behov</string>
+    <string name="settings_cache_confirm_message">Detta tar bort nedladdade patchar, nedladdade APK-filer, loggar, tillfälliga filer, appikoner, avatarer och översättningar. Patchar, ikoner, avatarer och översättningar laddas ner igen vid behov</string>
     <string name="settings_storage_open_app_data_button">Öppna appdata</string>
     <string name="settings_storage_open_logs_button">Öppna loggar</string>
     <string name="settings_section_about">Om</string>
@@ -1392,7 +1493,7 @@
     <string name="handoff_done">klart</string>
     <string name="handoff_installed_on">Installerad på %1$s</string>
     <string name="handoff_mounted_on">Monterad på %1$s</string>
-    <string name="handoff_installed_caption_links">Supported %1$s webblänkar öppnas nu i den patchade appen</string>
+    <string name="handoff_installed_caption_links">Stödda %1$s-webblänkar öppnas nu i den patchade appen</string>
     <string name="handoff_installed_caption">Klar att öppnas på din enhet</string>
     <string name="handoff_mounted_caption">Avmontera när som helst för att återställa originalappen</string>
     <string name="handoff_open_on_phone">Öppna på enhet</string>
@@ -1400,7 +1501,7 @@
     <string name="handoff_unmount">Avmontera</string>
     <string name="handoff_another_phone">En annan enhet</string>
     <string name="handoff_fail_other_key_title">%1$s på %2$s använder en annan nyckel</string>
-    <string name="handoff_fail_other_key_desc">Den installerade appen är signerad med en annan nyckel. Ersätt den, eller signera med samma keystore</string>
+    <string name="handoff_fail_other_key_desc">Den installerade appen är signerad med en annan nyckel. Ersätt den, eller signera med samma nyckelarkiv. Om Morphe Manager patchade den, exportera nyckeln där i Inställningar → Säkerhetskopiering → Signeringsnyckel, välj den i signeringsinställningarna här och patcha igen</string>
     <string name="handoff_fail_version_title">Versionen av standard-%1$s stämmer inte överens</string>
     <string name="handoff_fail_version_desc">Root-montering kräver samma version som denna APK. Uppdatera standardappen från Google Play först</string>
     <string name="handoff_fail_no_stock_title">Standard-%1$s är inte installerad</string>
@@ -1414,7 +1515,7 @@
     <string name="handoff_copy_error">Kopieringsfel</string>
     <string name="handoff_signing_settings">Signeringsinställningar</string>
     <string name="handoff_other_key_title">%2$s på %1$s använder en annan nyckel</string>
-    <string name="handoff_other_key_desc">Android kan inte uppdatera en app som är signerad med en annan nyckel. Ersätt den befintliga appen eller signera med samma keystore</string>
+    <string name="handoff_other_key_desc">Android kan inte uppdatera en app som är signerad med en annan nyckel. Ersätt den befintliga appen, eller signera med samma nyckelarkiv. Om Morphe Manager patchade den, exportera nyckeln där i Inställningar → Säkerhetskopiering → Signeringsnyckel, välj den i signeringsinställningarna här och patcha igen</string>
     <string name="handoff_replace_and_install">Ersätt och installera</string>
     <string name="handoff_wipe_title">Avinstallera %1$s från %2$s först</string>
     <string name="handoff_wipe_desc">Avinstallation raderar permanent all appdata. Den patchade appen kommer att starta på nytt</string>
@@ -1553,4 +1654,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Nedladdad av</string>
     <string name="download_helper_other_version">Begärd %1$s · den här versionen stöds också</string>
+    <!-- Content translation -->
+    <string name="automatic">Automatiskt</string>
+    <string name="content_translate">Översätt</string>
+    <string name="content_show_original">Original</string>
+    <string name="content_translation_failed">Misslyckades med att översätta: %1$s</string>
+    <string name="content_translation_no_network">Ingen internetanslutning</string>
 </resources>

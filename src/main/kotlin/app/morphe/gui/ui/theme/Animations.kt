@@ -7,7 +7,9 @@ package app.morphe.gui.ui.theme
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.remember
 
 object Defaults {
     /** Duration used for screen exit transitions. */
@@ -20,6 +22,18 @@ object Defaults {
 
 /** True when the bigger animations should be cut back, from the Motion setting or the OS. */
 val LocalReducedMotion = compositionLocalOf { false }
+
+/** Returns [value], or the last non-null value it held so exiting content stays visible while animating out. */
+@Composable
+fun <T : Any> rememberLatest(value: T?): T? {
+    val latest = remember { LatestHolder<T>() }
+    if (value != null) latest.value = value
+    return value ?: latest.value
+}
+
+private class LatestHolder<T : Any> {
+    var value: T? = null
+}
 
 /** Canonical motion tokens and animation specs. */
 object MorpheMotion {

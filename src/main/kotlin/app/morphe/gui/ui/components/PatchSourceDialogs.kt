@@ -841,9 +841,10 @@ private fun SourceField(
                 if (textState.text.isEmpty()) {
                     Text(
                         stringResource(Res.string.patch_source_dialog_field_placeholder),
-                        style = MorpheTheme.typography.bodyMedium,
+                        style = MorpheTheme.typography.bodyMedium.copy(lineHeight = 18.sp),
                         color = scheme.onSurfaceVariant.copy(alpha = 0.5f),
-                        maxLines = 1,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
                 BasicTextField(
@@ -1008,7 +1009,7 @@ private fun FieldHintBar(icon: ImageVector, tint: Color, text: String) {
 }
 
 @Composable
-private fun Note(icon: ImageVector, tint: Color, text: String, textColor: Color? = null) {
+internal fun Note(icon: ImageVector, tint: Color, text: String, textColor: Color? = null) {
     Row(
         modifier = Modifier.padding(horizontal = 2.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -1216,7 +1217,7 @@ private fun VersionSide(candidate: Candidate, lookup: Lookup, local: LocalInfo?)
 private fun StatusText(icon: ImageVector, text: String, color: Color) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
         Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(14.dp))
-        Text(text, style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.5.sp), color = color, maxLines = 1)
+        Text(text, style = MorpheTheme.typography.bodySmall.copy(fontSize = 11.5.sp), color = color)
     }
 }
 

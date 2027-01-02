@@ -6,6 +6,10 @@
 package app.morphe.gui.ui.screens.home.components
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -22,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -36,6 +41,7 @@ import app.morphe.gui.data.repository.updateInfoOrNull
 import app.morphe.gui.ui.components.MorpheBanner
 import app.morphe.gui.ui.components.MorpheBannerAction
 import app.morphe.gui.ui.components.MorpheBannerDefaults
+import app.morphe.gui.ui.components.MorpheBannerDisc
 import app.morphe.gui.ui.components.MorpheBannerProgressRing
 import app.morphe.gui.ui.components.MorpheBannerRingIcon
 import app.morphe.gui.ui.components.MorpheBannerTone
@@ -45,9 +51,19 @@ import app.morphe.gui.ui.components.UpdateBanner
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.HomeUiState
 import app.morphe.gui.ui.theme.Defaults
+import app.morphe.gui.ui.theme.LocalReducedMotion
+import app.morphe.gui.ui.theme.rememberLatest
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+
+private enum class BatchBannerKind { Running, Planning, Finished, Pending }
+
+private data class BatchBannerSnapshot(
+    val kind: BatchBannerKind,
+    val runState: BatchRunState?,
+    val pendingCount: Int,
+)
 
 @Composable
 internal fun HomeBanners(
@@ -64,7 +80,6 @@ internal fun HomeBanners(
     onDismissUpdateVersion: () -> Unit,
     onDismissMultiSourceHint: () -> Unit,
     onManageSources: () -> Unit,
-    onDismissSourcesFailed: () -> Unit,
     modifier: Modifier = Modifier,
     hideUpdateBanner: Boolean = false,
     blockedSourcesCount: Int = 0,
@@ -99,14 +114,21 @@ internal fun HomeBanners(
         else -> 0
     }
     val showBatchPending = !showBatchRunning && !showBatchPlanning && !showBatchFinished && pendingQueueCount > 0
-    val showBatchBanner = showBatchRunning || showBatchPlanning || showBatchFinished || showBatchPending
+    val batchSnapshot = when {
+        showBatchRunning -> BatchBannerSnapshot(BatchBannerKind.Running, batchState, 0)
+        showBatchPlanning -> BatchBannerSnapshot(BatchBannerKind.Planning, batchState, 0)
+        showBatchFinished -> BatchBannerSnapshot(BatchBannerKind.Finished, batchState, 0)
+        showBatchPending -> BatchBannerSnapshot(BatchBannerKind.Pending, null, pendingQueueCount)
+        else -> null
+    }
+    val shownBatch = rememberLatest(batchSnapshot)
+    val shownUpdateInfo = rememberLatest(effectiveUpdateInfo)
 
     val anyVisible = blockedSourcesCount > 0 ||
-        showBatchBanner ||
+        batchSnapshot != null ||
         uiState.sourceUpdateBanner.visible ||
         showUpdate ||
-        uiState.showMultiSourceHint ||
-        uiState.showSourcesFailedBanner
+        uiState.showMultiSourceHint
 
     val borderColor = MaterialTheme.colorScheme.outlineVariant
     BannerSlot(visible = anyVisible, modifier = modifier) {
@@ -129,116 +151,24 @@ internal fun HomeBanners(
                         onManageSources = onManageSources,
                     )
                 }
-                BannerSlot(visible = showBatchBanner) {
-                    when {
-                        showBatchRunning -> {
-                            val itemFraction = batchState.activePatchingState?.progress ?: 0f
-                            val progress = if (batchState.total > 0) {
-                                ((batchState.processed + itemFraction) / batchState.total.toFloat()).coerceIn(0f, 1f)
-                            } else {
-                                null
-                            }
-                            val subtitle = batchState.activeItem?.let { active ->
-                                stringResource(
-                                    Res.string.batch_patch_subtitle_running,
-                                    batchState.position,
-                                    batchState.total,
-                                    active.appName,
-                                )
-                            } ?: stringResource(Res.string.batch_patch_preparing_next)
-                            MorpheBanner(
-                                title = stringResource(Res.string.batch_home_banner_running_title),
-                                subtitle = subtitle,
-                                tone = MorpheBannerTone.Info,
-                                leading = {
-                                    MorpheBannerProgressRing(progress = progress) {
-                                        MorpheBannerRingIcon(MorpheIcons.Build)
-                                    }
-                                },
-                                badge = if (batchState.total > 0) "${batchState.position}/${batchState.total}" else null,
-                            ) {
-                                MorpheBannerAction(
-                                    label = stringResource(Res.string.home_banner_view),
-                                    onClick = onOpenBatch,
-                                )
-                            }
-                        }
-                        showBatchPlanning -> {
-                            val plan = batchState.planningProgress
-                            val subtitle = if (plan?.stage == BatchPlanningStage.INSPECTING && plan.total > 0) {
-                                stringResource(Res.string.batch_patch_inspecting_apks, plan.completed, plan.total)
-                            } else {
-                                stringResource(Res.string.batch_patch_preparing)
-                            }
-                            val progress = if (plan?.stage == BatchPlanningStage.INSPECTING && plan.total > 0) {
-                                (plan.completed.toFloat() / plan.total.toFloat()).coerceIn(0f, 1f)
-                            } else {
-                                null
-                            }
-                            MorpheBanner(
-                                title = stringResource(Res.string.batch_patch_title),
-                                subtitle = subtitle,
-                                tone = MorpheBannerTone.Info,
-                                leading = {
-                                    MorpheBannerProgressRing(progress = progress) {
-                                        MorpheBannerRingIcon(MorpheIcons.PlaylistAdd)
-                                    }
-                                },
-                            ) {
-                                MorpheBannerAction(
-                                    label = stringResource(Res.string.home_banner_view),
-                                    onClick = onOpenBatch,
-                                )
-                            }
-                        }
-                        showBatchFinished -> {
-                            val hasIssues = batchState.failed > 0 || batchState.wasStopped
-                            val title = stringResource(
-                                if (batchState.wasStopped) Res.string.batch_home_banner_stopped_title
-                                else Res.string.batch_home_banner_finished_title
-                            )
-                            val subtitle = if (batchState.wasStopped) {
-                                stringResource(Res.string.batch_patch_subtitle_stopped, batchState.succeeded, batchState.failed)
-                            } else {
-                                stringResource(Res.string.batch_patch_subtitle_finished, batchState.succeeded, batchState.failed, batchState.skipped)
-                            }
-                            MorpheBanner(
-                                title = title,
-                                subtitle = subtitle,
-                                tone = if (hasIssues) MorpheBannerTone.Warning else MorpheBannerTone.Success,
-                                icon = if (hasIssues) MorpheIcons.Warning else MorpheIcons.CheckCircle,
-                                onDismiss = onDismissBatch,
-                            ) {
-                                MorpheBannerAction(
-                                    label = stringResource(Res.string.home_banner_view),
-                                    onClick = onOpenBatch,
-                                )
-                            }
-                        }
-                        showBatchPending -> {
-                            MorpheBanner(
-                                title = stringResource(Res.string.batch_home_banner_queued_title),
-                                subtitle = pluralStringResource(Res.plurals.batch_queue_pending_count, pendingQueueCount, pendingQueueCount),
-                                tone = MorpheBannerTone.Info,
-                                icon = MorpheIcons.PlaylistAdd,
-                                onDismiss = onDismissBatch,
-                            ) {
-                                MorpheBannerAction(
-                                    label = stringResource(Res.string.batch_home_banner_open_queue),
-                                    onClick = onOpenBatch,
-                                )
-                            }
-                        }
+                BannerSlot(visible = batchSnapshot != null) {
+                    shownBatch?.let { snapshot ->
+                        BatchHomeBanner(
+                            snapshot = snapshot,
+                            onOpenBatch = onOpenBatch,
+                            onDismissBatch = onDismissBatch,
+                        )
                     }
                 }
                 BannerSlot(visible = uiState.sourceUpdateBanner.visible) {
                     SourceUpdateBanner(
                         state = uiState.sourceUpdateBanner,
                         onDismiss = onDismissSourceUpdate,
+                        onManageSources = onManageSources,
                     )
                 }
                 BannerSlot(visible = showUpdate) {
-                    effectiveUpdateInfo?.let { info ->
+                    shownUpdateInfo?.let { info ->
                         UpdateBanner(
                             info = info,
                             updateState = appUpdateState,
@@ -261,16 +191,136 @@ internal fun HomeBanners(
                         onDismiss = onDismissMultiSourceHint,
                     )
                 }
-                BannerSlot(visible = uiState.showSourcesFailedBanner) {
-                    SourcesFailedBanner(
-                        count = uiState.failedSourcesCount,
-                        onManageSources = onManageSources,
-                        onDismiss = onDismissSourcesFailed,
-                    )
-                }
             }
             Spacer(modifier = Modifier.height(MorpheBannerDefaults.Spacing))
         }
+    }
+}
+
+@Composable
+private fun BatchHomeBanner(
+    snapshot: BatchBannerSnapshot,
+    onOpenBatch: () -> Unit,
+    onDismissBatch: () -> Unit,
+) {
+    val reducedMotion = LocalReducedMotion.current
+    val state = snapshot.runState
+    val hasIssues = state != null && (state.failed > 0 || state.wasStopped)
+
+    val title: String
+    val subtitle: String
+    val tone: MorpheBannerTone
+    var badge: String? = null
+    var ringProgress: Float? = null
+    val dismiss: (() -> Unit)?
+    val actionLabel: String
+
+    when (snapshot.kind) {
+        BatchBannerKind.Running -> {
+            val itemFraction = state?.activePatchingState?.progress ?: 0f
+            val total = state?.total ?: 0
+            ringProgress = if (state != null && total > 0) {
+                ((state.processed + itemFraction) / total.toFloat()).coerceIn(0f, 1f)
+            } else {
+                null
+            }
+            title = stringResource(Res.string.batch_home_banner_running_title)
+            subtitle = state?.activeItem?.let { active ->
+                stringResource(
+                    Res.string.batch_patch_subtitle_running,
+                    state.position,
+                    total,
+                    active.appName,
+                )
+            } ?: stringResource(Res.string.batch_patch_preparing_next)
+            tone = MorpheBannerTone.Info
+            badge = if (state != null && total > 0) "${state.position} / $total" else null
+            dismiss = null
+            actionLabel = stringResource(Res.string.home_banner_view)
+        }
+        BatchBannerKind.Planning -> {
+            val plan = state?.planningProgress
+            ringProgress = if (plan?.stage == BatchPlanningStage.INSPECTING && plan.total > 0) {
+                (plan.completed.toFloat() / plan.total.toFloat()).coerceIn(0f, 1f)
+            } else {
+                null
+            }
+            title = stringResource(Res.string.batch_patch_title)
+            subtitle = if (plan?.stage == BatchPlanningStage.INSPECTING && plan.total > 0) {
+                stringResource(Res.string.batch_patch_inspecting_apks, plan.completed, plan.total)
+            } else {
+                stringResource(Res.string.batch_patch_preparing)
+            }
+            tone = MorpheBannerTone.Info
+            dismiss = null
+            actionLabel = stringResource(Res.string.home_banner_view)
+        }
+        BatchBannerKind.Finished -> {
+            val succeeded = state?.succeeded ?: 0
+            val failed = state?.failed ?: 0
+            val skipped = state?.skipped ?: 0
+            val wasStopped = state?.wasStopped == true
+            title = stringResource(
+                if (wasStopped) Res.string.batch_home_banner_stopped_title
+                else Res.string.batch_home_banner_finished_title
+            )
+            subtitle = if (wasStopped) {
+                stringResource(Res.string.batch_patch_subtitle_stopped, succeeded, failed)
+            } else {
+                stringResource(Res.string.batch_patch_subtitle_finished, succeeded, failed, skipped)
+            }
+            tone = if (hasIssues) MorpheBannerTone.Warning else MorpheBannerTone.Success
+            dismiss = onDismissBatch
+            actionLabel = stringResource(Res.string.home_banner_view)
+        }
+        BatchBannerKind.Pending -> {
+            title = stringResource(Res.string.batch_home_banner_queued_title)
+            subtitle = pluralStringResource(
+                Res.plurals.batch_queue_pending_count,
+                snapshot.pendingCount,
+                snapshot.pendingCount,
+            )
+            tone = MorpheBannerTone.Info
+            dismiss = onDismissBatch
+            actionLabel = stringResource(Res.string.batch_home_banner_open_queue)
+        }
+    }
+
+    MorpheBanner(
+        title = title,
+        subtitle = subtitle,
+        tone = tone,
+        badge = badge,
+        onDismiss = dismiss,
+        leading = {
+            Crossfade(
+                targetState = snapshot.kind,
+                animationSpec = tween(if (reducedMotion) 0 else Defaults.ANIMATION_DURATION),
+                label = "batchBannerLeading",
+            ) { shown ->
+                when (shown) {
+                    BatchBannerKind.Running -> MorpheBannerProgressRing(progress = ringProgress) {
+                        MorpheBannerRingIcon(MorpheIcons.Build)
+                    }
+                    BatchBannerKind.Planning -> MorpheBannerProgressRing(progress = ringProgress) {
+                        MorpheBannerRingIcon(MorpheIcons.PlaylistAdd)
+                    }
+                    BatchBannerKind.Finished -> MorpheBannerDisc(
+                        icon = if (hasIssues) MorpheIcons.Warning else MorpheIcons.CheckCircle,
+                        tone = if (hasIssues) MorpheBannerTone.Warning else MorpheBannerTone.Success,
+                    )
+                    BatchBannerKind.Pending -> MorpheBannerDisc(
+                        icon = MorpheIcons.PlaylistAdd,
+                        tone = MorpheBannerTone.Info,
+                    )
+                }
+            }
+        },
+    ) {
+        MorpheBannerAction(
+            label = actionLabel,
+            onClick = onOpenBatch,
+        )
     }
 }
 
@@ -280,10 +330,27 @@ private fun BannerSlot(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
+    val reducedMotion = LocalReducedMotion.current
     AnimatedVisibility(
         visible = visible,
-        enter = fadeIn(tween(Defaults.ANIMATION_DURATION)) + expandVertically(tween(Defaults.ANIMATION_DURATION)),
-        exit = fadeOut(tween(Defaults.ANIMATION_DURATION)) + shrinkVertically(tween(Defaults.ANIMATION_DURATION)),
+        enter = if (reducedMotion) {
+            EnterTransition.None
+        } else {
+            fadeIn(tween(Defaults.ANIMATION_DURATION)) +
+                expandVertically(
+                    tween(Defaults.ANIMATION_DURATION, easing = FastOutSlowInEasing),
+                    expandFrom = Alignment.Top,
+                )
+        },
+        exit = if (reducedMotion) {
+            ExitTransition.None
+        } else {
+            fadeOut(tween(Defaults.ANIMATION_DURATION)) +
+                shrinkVertically(
+                    tween(Defaults.ANIMATION_DURATION, easing = FastOutSlowInEasing),
+                    shrinkTowards = Alignment.Top,
+                )
+        },
         modifier = modifier,
     ) {
         content()

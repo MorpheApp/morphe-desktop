@@ -15,6 +15,9 @@
     <plurals name="count_sources">
         <item quantity="other">%1$d 개의 소스</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="other">%1$d 개의 소스가 추가됨</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="other">%1$d 개의 라이브러리</item>
     </plurals>
@@ -112,5 +115,38 @@
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
         <item quantity="other">+%1$s 커밋</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="other">숨겨진 앱 %1$d개 보이기</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="other">%1$d 개의 앱 숨겨짐</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="other">앱 %1$d개가 숨기기 해제되었습니다</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="other">숨겨진 앱 %1$d개가 모두 앱 목록으로 돌아갑니다</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="other">%1$d개의 앱 패치됨</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="other">%1$d개의 앱 패치 실패</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="other">%1$d개의 앱 설치됨</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="other">%1$d개의 앱 설치 실패</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="other">%2$d개의 앱 중 %1$d개 설치됨</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="other">%3$d개의 기기 중 %2$d개에 %1$s 설치됨</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="other">%3$d개의 기기 중 %2$d개에 %1$s 마운트됨</item>
     </plurals>
 </resources>

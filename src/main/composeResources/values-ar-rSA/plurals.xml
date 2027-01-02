@@ -35,10 +35,18 @@
     <plurals name="count_sources">
         <item quantity="zero">%1$d مصادر التعديل</item>
         <item quantity="one">%1$d مصدر</item>
-        <item quantity="two">%1$d مصادر التعديل</item>
+        <item quantity="two">%1$d مصدران</item>
         <item quantity="few">%1$d مصادر التعديل</item>
         <item quantity="many">%1$d مصادر التعديل</item>
         <item quantity="other">%1$d مصادر التعديل</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="zero">تم إضافة %1$d مصدر</item>
+        <item quantity="one">تم إضافة مصدر واحد %1$d</item>
+        <item quantity="two">تم إضافة مصدرين %1$d</item>
+        <item quantity="few">تم إضافة %1$d مصادر</item>
+        <item quantity="many">تم إضافة %1$d مصدر</item>
+        <item quantity="other">%1$d مصادر تمت إضافتها</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="zero">%1$d مكتبةً</item>
@@ -297,5 +305,93 @@
         <item quantity="few">+%1$s اعتماد</item>
         <item quantity="many">+%1$s اعتماد</item>
         <item quantity="other">+%1$s اعتماد</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="zero">إظهار %1$d تطبيقات مخفية</item>
+        <item quantity="one">إظهار %1$d تطبيق مخفي</item>
+        <item quantity="two">إظهار %1$d تطبيقين مخفيين</item>
+        <item quantity="few">إظهار %1$d تطبيقات مخفية</item>
+        <item quantity="many">إظهار %1$d تطبيقًا مخفيًا</item>
+        <item quantity="other">إظهار %1$d تطبيقات مخفية</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="zero">%1$d تطبيقًا مخفيًا</item>
+        <item quantity="one">%1$d تطبيق مخفي</item>
+        <item quantity="two">%1$d تطبيقين مخفيين</item>
+        <item quantity="few">%1$d تطبيقات مخفية</item>
+        <item quantity="many">%1$d تطبيقًا مخفيًا</item>
+        <item quantity="other">%1$d تطبيقًا مخفيًا</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="zero">تم إلغاء إخفاء %1$d تطبيقات</item>
+        <item quantity="one">تم إلغاء إخفاء %1$d تطبيق</item>
+        <item quantity="two">تم إلغاء إخفاء %1$d تطبيق</item>
+        <item quantity="few">تم إلغاء إخفاء %1$d تطبيقات</item>
+        <item quantity="many">تم إظهار %1$d تطبيقات</item>
+        <item quantity="other">تم إظهار %1$d تطبيق</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="zero">ستعود جميع التطبيقات المخفية الـ %1$d إلى قائمة تطبيقاتك</item>
+        <item quantity="one">سيعود التطبيق المخفي الـ %1$d إلى قائمة تطبيقاتك</item>
+        <item quantity="two">سيعود التطبيقان المخفيان الـ %1$d إلى قائمة تطبيقاتك</item>
+        <item quantity="few">ستعود التطبيقات المخفية الـ %1$d إلى قائمة تطبيقاتك</item>
+        <item quantity="many">ستعود التطبيقات المخفية الـ %1$d إلى قائمة تطبيقاتك</item>
+        <item quantity="other">ستعود كافة التطبيقات المخفية %1$d إلى قائمة تطبيقاتك</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="zero">تم تعديل %1$d تطبيقات</item>
+        <item quantity="one">تم تعديل %1$d تطبيق</item>
+        <item quantity="two">تم تعديل %1$d تطبيقين</item>
+        <item quantity="few">تم تعديل %1$d تطبيقات</item>
+        <item quantity="many">تم تعديل %1$d تطبيقًا</item>
+        <item quantity="other">تم تعديل %1$d تطبيق</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="zero">فشل التعديل لـ %1$d تطبيقات</item>
+        <item quantity="one">فشل التعديل لتطبيق %1$d</item>
+        <item quantity="two">فشل التعديل لتطبيقين %1$d</item>
+        <item quantity="few">فشل التعديل لـ %1$d تطبيقات</item>
+        <item quantity="many">فشل التعديل لـ %1$d تطبيقات</item>
+        <item quantity="other">فشل التعديل لـ %1$d تطبيق</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="zero">تم تثبيت %1$d تطبيقات</item>
+        <item quantity="one">تم تثبيت %1$d تطبيق</item>
+        <item quantity="two">تم تثبيت %1$d تطبيقين</item>
+        <item quantity="few">تم تثبيت %1$d تطبيقات</item>
+        <item quantity="many">تم تثبيت %1$d تطبيقًا</item>
+        <item quantity="other">تم تثبيت %1$d تطبيق</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="zero">فشل تثبيت %1$d تطبيقات</item>
+        <item quantity="one">فشل تثبيت %1$d تطبيق</item>
+        <item quantity="two">فشل تثبيت تطبيقين %1$d</item>
+        <item quantity="few">فشل تثبيت %1$d تطبيقات</item>
+        <item quantity="many">فشل تثبيت %1$d تطبيقًا</item>
+        <item quantity="other">فشل تثبيت %1$d تطبيقات</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="zero">تم تثبيت %1$d من أصل %2$d تطبيقات</item>
+        <item quantity="one">تم تثبيت %1$d من أصل %2$d تطبيق</item>
+        <item quantity="two">تم تثبيت %1$d من أصل %2$d تطبيقين</item>
+        <item quantity="few">تم تثبيت %1$d من أصل %2$d تطبيقات</item>
+        <item quantity="many">تم تثبيت %1$d من أصل %2$d تطبيقاً</item>
+        <item quantity="other">تم تثبيت %1$d من أصل %2$d تطبيق</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="zero">%1$s تم تثبيته على %2$d من أصل %3$d أجهزة</item>
+        <item quantity="one">%1$s تم تثبيته على %2$d من أصل %3$d جهاز</item>
+        <item quantity="two">%1$s تم تثبيته على %2$d من أصل %3$d جهازين</item>
+        <item quantity="few">%1$s مُثبّت على %2$d من أصل %3$d أجهزة</item>
+        <item quantity="many">%1$s مُثبّت على %2$d من أصل %3$d جهاز</item>
+        <item quantity="other">%1$s مُثبّت على %2$d من أصل %3$d جهاز</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="zero">%1$s مُثبّت على %2$d من أصل %3$d أجهزة</item>
+        <item quantity="one">%1$s مثبت على %2$d من أصل %3$d جهاز</item>
+        <item quantity="two">%1$s مثبت على %2$d من أصل %3$d جهازين</item>
+        <item quantity="few">%1$s مثبت على %2$d من أصل %3$d أجهزة</item>
+        <item quantity="many">%1$s مثبت على %2$d من أصل %3$d جهاز</item>
+        <item quantity="other">%1$s مثبت على %2$d من أصل %3$d أجهزة</item>
     </plurals>
 </resources>

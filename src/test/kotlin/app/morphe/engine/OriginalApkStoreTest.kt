@@ -143,6 +143,14 @@ class OriginalApkStoreTest {
     }
 
     @Test
+    fun `output base for a kept original saved without an app folder is the folder it was saved in`() = runBlocking {
+        val kept = store.save(apk("app.apk"), "com.app", "1.0")!!
+        patchedApps.upsert(record(inputApk = kept, outputApk = File(downloads, "App-1.0.apk"), inAppFolder = false))
+
+        assertEquals(downloads.absoluteFile, store.outputBaseFor(kept))
+    }
+
+    @Test
     fun `output base for a kept original no record points at is the home folder`() = runBlocking {
         val kept = store.save(apk("app.apk"), "com.app", "1.0")!!
         patchedApps.upsert(record(inputApk = apk("other.apk"), outputApk = File(downloads, "App/App-1.0.apk")))
@@ -194,12 +202,13 @@ class OriginalApkStoreTest {
         assertNull(store.findFor("   "))
     }
 
-    private fun record(inputApk: File, outputApk: File) = PatchedAppRecord(
+    private fun record(inputApk: File, outputApk: File, inAppFolder: Boolean = true) = PatchedAppRecord(
         packageName = "com.app",
         displayName = "App",
         apkVersion = "1.0",
         inputApkPath = inputApk.absolutePath,
         outputApkPath = outputApk.absolutePath,
+        outputInAppFolder = inAppFolder,
         patchedAt = 1L,
         patchedWithMorpheVersion = "test",
     )

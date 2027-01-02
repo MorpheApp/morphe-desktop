@@ -20,6 +20,10 @@
         <item quantity="one">umthombo owodwa (%1$d)</item>
         <item quantity="other">imithombo (%1$d)</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">uMthombo owodwa owengeziwe %1$d</item>
+        <item quantity="other">imithombo engu-%1$d eyengeziwe</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">ilayibrari %1$d</item>
         <item quantity="other">izilayibrari %1$d</item>
@@ -50,7 +54,7 @@
     </plurals>
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="one">i-core %1$d</item>
-        <item quantity="other">%1$d cores</item>
+        <item quantity="other">ama-core %1$d</item>
     </plurals>
     <plurals name="patcher_warning_count">
         <item quantity="one">Isixwayiso esisodwa (%1$d)</item>
@@ -101,8 +105,8 @@
         <item quantity="other">%1$d ukukhishwa okudala kunalokhu</item>
     </plurals>
     <plurals name="versions_patch_count">
-        <item quantity="one">%1$d iphetshi</item>
-        <item quantity="other">%1$d amaphetshi</item>
+        <item quantity="one">%1$d i-patch</item>
+        <item quantity="other">%1$d ama-patch</item>
     </plurals>
     <plurals name="versions_app_count">
         <item quantity="one">%1$d ihlelo</item>
@@ -149,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s i-commit</item>
         <item quantity="other">+%1$s ama-commit</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Khombisa i-app eyodwa efihliwe %1$d</item>
+        <item quantity="other">Khombisa ama-app afihliwe %1$d</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">I-app eyodwa ifihliwe %1$d</item>
+        <item quantity="other">Ama-app afihliwe %1$d</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">I-app eyodwa isusekile ekufihliweni %1$d</item>
+        <item quantity="other">Ama-app asuswe ekufihliweni %1$d</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">I-app eyodwa efihliwe %1$d izobuyela ohlwini lwakho lwe-app</item>
+        <item quantity="other">Ama-app afihliwe wonke %1$d azobuyela ohlwini lwakho lwe-app</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">i-app eyodwa i-patched %1$d</item>
+        <item quantity="other">ama-app angu-%1$d a-patched</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Ukupatsha kuhlulekile ku-app eyodwa %1$d</item>
+        <item quantity="other">Ukupatsha kuhlulekile kuma-app angu-%1$d</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">i-app eyodwa ifakiwe %1$d</item>
+        <item quantity="other">ama-app angu-%1$d afakiwe</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Kuhlulekile ukufaka i-app eyodwa %1$d</item>
+        <item quantity="other">Kuhlulekile ukufaka ohlelo %1$d</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">u %1$d we %2$d ohlelo olufakwe</item>
+        <item quantity="other">u %1$d we %2$d ohlelo olufakwe</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">u %1$s ufakwe ku %2$d we %3$d idivayisi</item>
+        <item quantity="other">u %1$s ufakwe ku %2$d we %3$d amadivayisi</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">u %1$s uxhunywe ku %2$d we %3$d idivayisi</item>
+        <item quantity="other">u %1$s uxhunywe ku %2$d we %3$d amadivayisi</item>
     </plurals>
 </resources>

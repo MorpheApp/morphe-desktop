@@ -318,6 +318,7 @@ class SettingsGroupBuilder {
         enabled: Boolean = true,
         selectedLabel: String,
         selectedIcon: ImageVector? = null,
+        detail: (@Composable ColumnScope.() -> Unit)? = null,
         items: List<MorpheDropdownItem>,
         dropdownWidth: Dp = 190.dp,
         maxHeight: Dp = 300.dp,
@@ -333,6 +334,7 @@ class SettingsGroupBuilder {
             onReset = onReset,
             problem = problem,
             enabled = enabled,
+            detail = detail,
             trailing = {
                 MorpheDropdown(
                     label = selectedLabel,
@@ -908,7 +910,11 @@ private fun SettingsSectionLayout(
                 val labelWidth = if (split) SectionLabelWidth.roundToPx() else width
                 val bodyX = if (split) labelWidth + SectionColumnGap.roundToPx() else 0
                 val bodyWidth = width - bodyX
-                val header = headerMeasurables.map { it.measure(Constraints(maxWidth = labelWidth)) }
+                val header = headerMeasurables.map {
+                    // Allow a single wide header word to spill into SectionColumnGap without overlapping the body.
+                    val headerWidth = if (split) it.minIntrinsicWidth(Constraints.Infinity).coerceIn(labelWidth, bodyX) else width
+                    it.measure(Constraints(maxWidth = headerWidth))
+                }
                 val body = bodyMeasurables.map { it.measure(Constraints(minWidth = bodyWidth, maxWidth = bodyWidth)) }
                 val headerHeight = header.sumOf { it.height }
                 val bodyHeight = body.sumOf { it.height }
@@ -1092,6 +1098,7 @@ fun SettingsSubViewHeader(
     backDescription: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    subtitle: String? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
     Row(
@@ -1109,14 +1116,27 @@ fun SettingsSubViewHeader(
             variant = MorpheIconButtonVariant.SURFACE,
             onClick = onBack,
         )
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+        Column(
             modifier = Modifier.weight(1f),
-        )
+            verticalArrangement = Arrangement.spacedBy(1.dp),
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (!subtitle.isNullOrBlank()) {
+                Text(
+                    text = subtitle,
+                    style = MorpheTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
         if (trailing != null) {
             trailing()
         }

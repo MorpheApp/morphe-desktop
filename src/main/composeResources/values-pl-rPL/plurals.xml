@@ -30,6 +30,12 @@
         <item quantity="many">%1$d źródeł</item>
         <item quantity="other">%1$d źródeł</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">Dodano %1$d źródło</item>
+        <item quantity="few">Dodano %1$d źródła</item>
+        <item quantity="many">Dodano %1$d źródeł</item>
+        <item quantity="other">Dodano %1$d źródeł</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d biblioteka</item>
         <item quantity="few">%1$d biblioteki</item>
@@ -223,5 +229,71 @@
         <item quantity="few">+%1$s commity</item>
         <item quantity="many">+%1$s commitów</item>
         <item quantity="other">+%1$s commitów</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Pokaż %1$d ukrytą aplikację</item>
+        <item quantity="few">Pokaż %1$d ukryte aplikacje</item>
+        <item quantity="many">Pokaż %1$d ukrytych aplikacji</item>
+        <item quantity="other">Pokaż %1$d ukrytych aplikacji</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">Ukryto %1$d aplikację</item>
+        <item quantity="few">Ukryto %1$d aplikacje</item>
+        <item quantity="many">Ukryto %1$d aplikacji</item>
+        <item quantity="other">Ukryto %1$d aplikacji</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">Pokazano %1$d aplikację</item>
+        <item quantity="few">Pokazano %1$d aplikacje</item>
+        <item quantity="many">Pokazano %1$d aplikacji</item>
+        <item quantity="other">Pokazano %1$d aplikacji</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d ukryta aplikacja wróci na listę aplikacji</item>
+        <item quantity="few">Wszystkie %1$d ukryte aplikacje wrócą na listę aplikacji</item>
+        <item quantity="many">Wszystkie %1$d ukrytych aplikacji wróci na listę aplikacji</item>
+        <item quantity="other">Wszystkie %1$d ukrytych aplikacji wróci na listę aplikacji</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">Zmodyfikowano %1$d aplikację</item>
+        <item quantity="few">Zmodyfikowano %1$d aplikacje</item>
+        <item quantity="many">Zmodyfikowano %1$d aplikacji</item>
+        <item quantity="other">Zmodyfikowano %1$d aplikacji</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Nie udało się zmodyfikować %1$d aplikacji</item>
+        <item quantity="few">Nie udało się zmodyfikować %1$d aplikacji</item>
+        <item quantity="many">Nie udało się zmodyfikować %1$d aplikacji</item>
+        <item quantity="other">Nie udało się zmodyfikować %1$d aplikacji</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">Zainstalowano %1$d aplikację</item>
+        <item quantity="few">Zainstalowano %1$d aplikacje</item>
+        <item quantity="many">Zainstalowano %1$d aplikacji</item>
+        <item quantity="other">Zainstalowano %1$d aplikacji</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Nie udało się zainstalować %1$d aplikacji</item>
+        <item quantity="few">Nie udało się zainstalować %1$d aplikacji</item>
+        <item quantity="many">Nie udało się zainstalować %1$d aplikacji</item>
+        <item quantity="other">Nie udało się zainstalować %1$d aplikacji</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Zainstalowano %1$d z %2$d aplikacji</item>
+        <item quantity="few">Zainstalowano %1$d z %2$d aplikacji</item>
+        <item quantity="many">Zainstalowano %1$d z %2$d aplikacji</item>
+        <item quantity="other">Zainstalowano %1$d z %2$d aplikacji</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">Zainstalowano %1$s na %2$d z %3$d urządzenia</item>
+        <item quantity="few">Zainstalowano %1$s na %2$d z %3$d urządzeń</item>
+        <item quantity="many">Zainstalowano %1$s na %2$d z %3$d urządzeń</item>
+        <item quantity="other">Zainstalowano %1$s na %2$d z %3$d urządzeń</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">Zamontowano %1$s na %2$d z %3$d urządzenia</item>
+        <item quantity="few">Zamontowano %1$s na %2$d z %3$d urządzeń</item>
+        <item quantity="many">Zamontowano %1$s na %2$d z %3$d urządzeń</item>
+        <item quantity="other">Zamontowano %1$s na %2$d z %3$d urządzeń</item>
     </plurals>
 </resources>

@@ -39,12 +39,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.lerp
 import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.contrastingForeground
 import app.morphe.gui.ui.theme.outlineBorder
+import kotlin.math.floor
 
 private val ControlHeight = 32.dp
 private val ControlPadding = 3.dp
@@ -67,7 +70,8 @@ data class MorpheSegment<T>(
 
 /**
  * A row of mutually exclusive choices with a sliding thumb. Segments share one width: the widest
- * label's, or an equal split of the available width with [fillWidth].
+ * label's, or an equal split of the available width with [fillWidth]. When that would cut a label
+ * off, each segment gets the width of its own label instead, and only the longest ones give way.
  */
 @Composable
 fun <T> MorpheSegmentedControl(
@@ -118,18 +122,30 @@ fun <T> MorpheSegmentedControl(
             val thumb = measurables.first()
             val cells = measurables.drop(1)
             val count = cells.size.coerceAtLeast(1)
-            val cell = if (fillWidth && constraints.hasBoundedWidth) {
-                constraints.maxWidth / count
-            } else {
-                val widest = cells.maxOfOrNull { it.maxIntrinsicWidth(constraints.maxHeight) } ?: 0
-                if (constraints.hasBoundedWidth) minOf(widest, constraints.maxWidth / count) else widest
+            val labelWidths = cells.map { it.maxIntrinsicWidth(constraints.maxHeight) }
+            val widest = labelWidths.maxOrNull() ?: 0
+            val share = if (constraints.hasBoundedWidth) constraints.maxWidth / count else widest
+            val spare = share * count - labelWidths.sum()
+            val widths = when {
+                widest <= share -> List(cells.size) { if (fillWidth) share else widest }
+                spare >= 0 -> labelWidths.map { if (fillWidth) it + spare / count else it }
+                else -> {
+                    val [short, long] = labelWidths.partition { it <= share }
+                    val rest = (share * count - short.sum()) / long.size
+                    labelWidths.map { minOf(it, rest) }
+                }
             }
-            val fixed = Constraints.fixed(cell, constraints.maxHeight)
-            val thumbPlaceable = thumb.measure(fixed)
-            val placeables = cells.map { it.measure(fixed) }
-            layout(cell * count, constraints.maxHeight) {
-                thumbPlaceable.place((cell * position).toInt(), 0)
-                placeables.forEachIndexed { index, placeable -> placeable.place(cell * index, 0) }
+            val starts = widths.runningFold(0, Int::plus)
+            val placeables = cells.mapIndexed { index, cell -> cell.measure(Constraints.fixed(widths[index], constraints.maxHeight)) }
+            // Clamp because the spring animation can overshoot outside 0..lastIndex.
+            val from = floor(position).toInt().coerceIn(0, (cells.size - 2).coerceAtLeast(0))
+            val to = (from + 1).coerceAtMost(cells.lastIndex)
+            val progress = position - from
+            val thumbWidth = lerp(widths[from], widths[to], progress).coerceAtLeast(0)
+            val thumbPlaceable = thumb.measure(Constraints.fixed(thumbWidth, constraints.maxHeight))
+            layout(starts.last(), constraints.maxHeight) {
+                thumbPlaceable.place(lerp(starts[from], starts[to], progress), 0)
+                placeables.forEachIndexed { index, placeable -> placeable.place(starts[index], 0) }
             }
         }
     }
@@ -183,6 +199,8 @@ private fun <T> SegmentCell(
                 ),
                 color = textColor,
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false),
             )
             if (segment.count != null) {
                 Text(

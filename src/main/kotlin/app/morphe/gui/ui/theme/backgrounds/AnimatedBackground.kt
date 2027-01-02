@@ -27,14 +27,21 @@ enum class BackgroundType {
     PARTICLES,
     LAVA,
     MATRIX,
+    HALLOWEEN,
+    FIREWORKS,
     NONE,
     RANDOM;
 
     companion object {
         val DEFAULT = CIRCLES
 
-        /** All types that can be picked when [RANDOM] is active (excludes [NONE] and [RANDOM] itself). */
-        val RANDOMIZABLE: List<BackgroundType> = entries.filter { it != NONE && it != RANDOM }
+        /** Shown only during seasonal events; excluded from manual selection and [RANDOM]. */
+        val SEASONAL: Set<BackgroundType> = setOf(HALLOWEEN, FIREWORKS)
+
+        val PICKABLE: List<BackgroundType> = entries.filter { it !in SEASONAL }
+
+        val RANDOMIZABLE: List<BackgroundType> =
+            entries.filter { it != NONE && it != RANDOM && it !in SEASONAL }
     }
 
     val displayName: String
@@ -52,6 +59,8 @@ enum class BackgroundType {
             PARTICLES -> MorpheIcons.BubbleChart
             LAVA -> MorpheIcons.WaterDrop
             MATRIX -> MorpheIcons.Code
+            HALLOWEEN -> MorpheIcons.NightsStay
+            FIREWORKS -> MorpheIcons.Flare
             NONE -> MorpheIcons.VisibilityOff
             RANDOM -> MorpheIcons.Shuffle
         }
@@ -134,6 +143,18 @@ fun AnimatedBackground(
                 patchingCompleted = resolvedPatchingCompleted
             )
             BackgroundType.MATRIX -> MatrixBackground(
+                modifier = Modifier.fillMaxSize(),
+                enableParallax = enableParallax,
+                speedMultiplier = resolvedSpeed,
+                patchingCompleted = resolvedPatchingCompleted
+            )
+            BackgroundType.HALLOWEEN -> HalloweenBackground(
+                modifier = Modifier.fillMaxSize(),
+                enableParallax = enableParallax,
+                speedMultiplier = resolvedSpeed,
+                patchingCompleted = resolvedPatchingCompleted
+            )
+            BackgroundType.FIREWORKS -> FireworksBackground(
                 modifier = Modifier.fillMaxSize(),
                 enableParallax = enableParallax,
                 speedMultiplier = resolvedSpeed,

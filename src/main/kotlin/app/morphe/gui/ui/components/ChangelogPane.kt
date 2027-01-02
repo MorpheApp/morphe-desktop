@@ -151,6 +151,7 @@ fun ChangelogPane(
                             size = MorpheButtonSize.COMPACT,
                         )
                     }
+                    TranslateToggleButton()
                     MorpheButton(
                         label = stringResource(Res.string.changelog_view_on_github_button),
                         icon = MorpheIcons.GitHub,

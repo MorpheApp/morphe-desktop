@@ -57,6 +57,12 @@ internal object ClearCacheCommand : Callable<Int> {
     private var appIconsOnly: Boolean = false
 
     @Option(
+        names = ["--translations"],
+        description = ["Target only cached content translations."],
+    )
+    private var translationsOnly: Boolean = false
+
+    @Option(
         names = ["--downloaded-apks"],
         description = ["Target only original APKs fetched by download helpers."],
     )
@@ -69,6 +75,7 @@ internal object ClearCacheCommand : Callable<Int> {
             if (tempOnly) add(CacheManager.Category.TEMP)
             if (avatarsOnly) add(CacheManager.Category.AVATARS)
             if (appIconsOnly) add(CacheManager.Category.APP_ICONS)
+            if (translationsOnly) add(CacheManager.Category.TRANSLATIONS)
             if (downloadedApksOnly) add(CacheManager.Category.DOWNLOADED_APKS)
         }.ifEmpty { CacheManager.Category.entries }
 

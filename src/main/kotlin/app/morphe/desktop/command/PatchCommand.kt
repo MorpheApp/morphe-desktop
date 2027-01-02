@@ -279,6 +279,12 @@ internal object PatchCommand : Callable<Int> {
     )
     private var unsigned: Boolean = false
 
+    @CommandLine.Option(
+        names = ["--keep-signature"],
+        description = ["Keep the signature of the input APK instead of signing the patched APK. The signature is not valid for the patched APK, so it only installs on a rooted device with signature verification disabled."],
+    )
+    private var keepSignature: Boolean = false
+
     private var keepArchitectures: Set<CpuArchitecture> = emptySet()
     @CommandLine.Option(
         names = ["--striplibs"],
@@ -360,8 +366,15 @@ internal object PatchCommand : Callable<Int> {
     private var updateOptions: Boolean = false
 
     override fun call(): Int {
+        if (unsigned && keepSignature) {
+            throw CommandLine.ParameterException(
+                spec.commandLine(),
+                "--unsigned and --keep-signature cannot be used together",
+            )
+        }
+
         // Check for any newer version while patching, and show it at the end.
-        val updateCheck = FutureTask(UpdateChecker::check)
+        val updateCheck = FutureTask { runBlocking { UpdateChecker.check() } }
         Thread(updateCheck, "Update check").apply { isDaemon = true }.start()
 
         val adbManager = if (deviceSerial != null) AdbManager() else null
@@ -468,6 +481,7 @@ internal object PatchCommand : Callable<Int> {
             exclusiveMode = exclusive,
             forceCompatibility = force,
             unsigned = unsigned || mount,
+            keepSignature = keepSignature,
             signerName = signer,
             keystoreDetails = resolvedKeystoreDetails,
             architecturesToKeep = effectiveArchitectures,

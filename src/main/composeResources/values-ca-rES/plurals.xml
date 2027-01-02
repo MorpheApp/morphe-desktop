@@ -20,6 +20,10 @@
         <item quantity="one">%1$d font</item>
         <item quantity="other">%1$d fonts</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d font s'ha afegit</item>
+        <item quantity="other">%1$d fonts s'han afegit</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d llibreria</item>
         <item quantity="other">%1$d llibreries</item>
@@ -138,8 +142,8 @@
         <item quantity="other">Preparat per instal·lar als teus dispositius</item>
     </plurals>
     <plurals name="handoff_lede_ready_update">
-        <item quantity="one">Ready per instal·lar al vostre dispositiu. %1$s a %2$s s'actualitzarà on és i es mantindran les dades de l'app</item>
-        <item quantity="other">Ready per instal·lar als vostres dispositius. %1$s a %2$s s'actualitzarà on és i es mantindran les dades de l'app</item>
+        <item quantity="one">Llest per instal·lar al vostre dispositiu. %1$s a %2$s s'actualitzarà al lloc i es mantindran les dades de l'app</item>
+        <item quantity="other">Llest per instal·lar als vostres dispositius. %1$s a %2$s s'actualitzarà al lloc i es mantindran les dades de l'app</item>
     </plurals>
     <plurals name="handoff_lede_installing">
         <item quantity="one">Instal·lant a %1$s. Mantingueu el dispositiu connectat</item>
@@ -149,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s commits</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Mostra %1$d aplicació oculta</item>
+        <item quantity="other">Mostra %1$d aplicacions ocultes</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d aplicació oculta</item>
+        <item quantity="other">%1$d aplicacions ocultes</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d aplicació mostrada</item>
+        <item quantity="other">%1$d aplicacions mostrades</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d aplicació oculta tornarà a la teva llista d'aplicacions</item>
+        <item quantity="other">Totes les %1$d aplicacions ocultes tornaran a la teva llista d'aplicacions</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d app patxada</item>
+        <item quantity="other">%1$d apps patxades</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Ha fallit el patxat de %1$d app</item>
+        <item quantity="other">S'ha fallit el patxat de %1$d apps</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d app instal·lada</item>
+        <item quantity="other">%1$d apps instal·lades</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Ha fallit la instal·lació de %1$d app</item>
+        <item quantity="other">Error en la instal·lació de %1$d aplicacions</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d de %2$d aplicació instal·lada</item>
+        <item quantity="other">%1$d de %2$d aplicacions instal·lades</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s instal·lat en %2$d de %3$d dispositiu</item>
+        <item quantity="other">%1$s instal·lat en %2$d de %3$d dispositius</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s muntat en %2$d de %3$d dispositiu</item>
+        <item quantity="other">%1$s muntat en %2$d de %3$d dispositius</item>
     </plurals>
 </resources>

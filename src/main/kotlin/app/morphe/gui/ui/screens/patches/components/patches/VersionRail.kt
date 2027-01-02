@@ -66,8 +66,10 @@ import app.morphe.engine.ReleaseChannel
 import app.morphe.engine.model.Release
 import app.morphe.engine.model.patchAssetSize
 import app.morphe.engine.model.publishedMillis
+import app.morphe.gui.ui.components.EndColumnLabel
 import app.morphe.gui.ui.components.MorpheChannelSwitch
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
+import app.morphe.gui.ui.components.MorpheSearchEmptyState
 import app.morphe.gui.ui.components.MorpheTooltip
 import app.morphe.gui.ui.components.SlimSearchField
 import app.morphe.gui.ui.components.handCursor
@@ -147,9 +149,9 @@ internal fun VersionRail(
     modifier: Modifier = Modifier,
 ) {
     val releases = state.currentReleases
-    val shown = remember(releases, state.versionQuery) {
-        val query = state.versionQuery.trim()
-        if (query.isEmpty()) releases else releases.filter { it.tagName.contains(query, ignoreCase = true) }
+    val trimmedQuery = state.versionQuery.trim()
+    val shown = remember(releases, trimmedQuery) {
+        if (trimmedQuery.isEmpty()) releases else releases.filter { it.tagName.contains(trimmedQuery, ignoreCase = true) }
     }
     val entries = remember(shown, releases, state.inUseTag) { railEntries(shown, releases, state.inUseTag) }
     val selectedTag = state.selectedRelease?.tagName
@@ -196,55 +198,74 @@ internal fun VersionRail(
         )
         Column(Modifier.weight(1f).fillMaxWidth()) {
             Hairline()
-            ColumnHeader()
-            Hairline()
+            if (entries.isNotEmpty()) {
+                ColumnHeader()
+                Hairline()
+            }
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                LazyColumn(
-                    state = listState,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .focusRequester(focus)
-                        .focusable()
-                        .onPreviewKeyEvent { event ->
-                            if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                            val step = when (event.key) {
-                                Key.DirectionDown -> 1
-                                Key.DirectionUp -> -1
-                                else -> return@onPreviewKeyEvent false
-                            }
-                            val index = shown.indexOfFirst { it.tagName == state.selectedRelease?.tagName }
-                            shown.getOrNull((index + step).coerceIn(0, shown.lastIndex))?.let(onSelect)
-                            true
+                if (entries.isEmpty()) {
+                    MorpheSearchEmptyState(
+                        title = if (trimmedQuery.isNotEmpty()) {
+                            stringResource(Res.string.no_matches)
+                        } else {
+                            stringResource(Res.string.patches_no_releases_found)
                         },
-                ) {
-                    itemsIndexed(entries, key = { _, entry -> entry.key }, contentType = { _, entry -> entry::class }) { index, entry ->
-                        val mark = marks[index]
-                        when (entry) {
-                            is RailEntry.Header -> GroupHeader(entry, mark, pathColor)
-                            is RailEntry.Version -> {
-                                val release = entry.release
-                                VersionRow(
-                                    release = release,
-                                    mark = mark,
-                                    pathColor = pathColor,
-                                    isSelected = release.tagName == state.selectedRelease?.tagName,
-                                    isDownloaded = showDownloaded && release.tagName in state.cachedReleaseVersions,
-                                    mode = mode.takeIf { release.tagName == state.inUseTag },
-                                    modeIcon = modeIcon,
-                                    onClick = {
-                                        focus.requestFocus()
-                                        onSelect(release)
-                                    },
-                                )
+                        subtitle = if (trimmedQuery.isNotEmpty()) {
+                            stringResource(Res.string.versions_rail_search_no_matches, trimmedQuery)
+                        } else {
+                            null
+                        },
+                        icon = if (trimmedQuery.isNotEmpty()) MorpheIcons.Search else null,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                } else {
+                    LazyColumn(
+                        state = listState,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .focusRequester(focus)
+                            .focusable()
+                            .onPreviewKeyEvent { event ->
+                                if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                                val step = when (event.key) {
+                                    Key.DirectionDown -> 1
+                                    Key.DirectionUp -> -1
+                                    else -> return@onPreviewKeyEvent false
+                                }
+                                val index = shown.indexOfFirst { it.tagName == state.selectedRelease?.tagName }
+                                shown.getOrNull((index + step).coerceIn(0, shown.lastIndex))?.let(onSelect)
+                                true
+                            },
+                    ) {
+                        itemsIndexed(entries, key = { _, entry -> entry.key }, contentType = { _, entry -> entry::class }) { index, entry ->
+                            val mark = marks[index]
+                            when (entry) {
+                                is RailEntry.Header -> GroupHeader(entry, mark, pathColor)
+                                is RailEntry.Version -> {
+                                    val release = entry.release
+                                    VersionRow(
+                                        release = release,
+                                        mark = mark,
+                                        pathColor = pathColor,
+                                        isSelected = release.tagName == state.selectedRelease?.tagName,
+                                        isDownloaded = showDownloaded && release.tagName in state.cachedReleaseVersions,
+                                        mode = mode.takeIf { release.tagName == state.inUseTag },
+                                        modeIcon = modeIcon,
+                                        onClick = {
+                                            focus.requestFocus()
+                                            onSelect(release)
+                                        },
+                                    )
+                                }
                             }
                         }
                     }
+                    VerticalScrollbar(
+                        modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
+                        adapter = rememberScrollbarAdapter(listState),
+                        style = MorpheScrollbarStyle(),
+                    )
                 }
-                VerticalScrollbar(
-                    modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                    adapter = rememberScrollbarAdapter(listState),
-                    style = MorpheScrollbarStyle(),
-                )
             }
             if (showDownloaded && state.cachedReleaseVersions.isNotEmpty()) {
                 Hairline()
@@ -280,20 +301,8 @@ private fun ColumnHeader() {
             color = color,
             modifier = Modifier.weight(1f).padding(start = RailSlotWidth + RailContentGap),
         )
-        Text(
-            stringResource(Res.string.versions_column_released),
-            style = style,
-            color = color,
-            textAlign = TextAlign.End,
-            modifier = Modifier.width(DateColumnWidth),
-        )
-        Text(
-            stringResource(Res.string.source_card_size),
-            style = style,
-            color = color,
-            textAlign = TextAlign.End,
-            modifier = Modifier.width(SizeColumnWidth),
-        )
+        EndColumnLabel(stringResource(Res.string.versions_column_released), style, color, DateColumnWidth)
+        EndColumnLabel(stringResource(Res.string.source_card_size), style, color, SizeColumnWidth)
     }
 }
 
@@ -514,7 +523,8 @@ private fun CellText(text: String, width: Dp) {
         style = MorpheTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.End,
-        maxLines = 1,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
         modifier = Modifier.width(width),
     )
 }

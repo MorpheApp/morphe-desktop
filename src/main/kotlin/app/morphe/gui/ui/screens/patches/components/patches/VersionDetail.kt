@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -44,6 +45,7 @@ import app.morphe.gui.ui.components.MorphePanel
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.components.MorpheSwitch
 import app.morphe.gui.ui.components.MorpheTooltip
+import app.morphe.gui.ui.components.TranslateToggleButton
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.components.humanSize
 import app.morphe.gui.ui.screens.patches.BundleContents
@@ -189,7 +191,10 @@ internal fun VersionDetail(
                     }
                 }
                 release.body?.takeIf { it.isNotBlank() }?.let { body ->
-                    Section(title = stringResource(Res.string.versions_whats_new)) {
+                    Section(
+                        title = stringResource(Res.string.versions_whats_new),
+                        trailing = { TranslateToggleButton() },
+                    ) {
                         MorphePanel(Modifier.fillMaxWidth(), color = cardFill) {
                             FormattedReleaseNotes(markdown = body, modifier = Modifier.padding(PanelPadding))
                         }
@@ -260,10 +265,11 @@ private fun Status(
     val inUse = state.inUseRelease ?: return
     val mode = modeLabel(state, inUse)
     val modeIcon = modeIcon(state)
-    Row(
+    FlowRow(
         modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
+        itemVerticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(StatusGap),
+        verticalArrangement = Arrangement.spacedBy(StatusGap),
     ) {
         if (release.tagName == inUse.tagName) {
             MorpheBadge(text = stringResource(Res.string.versions_in_use), tone = MorpheBadgeTone.Primary, variant = MorpheBadgeVariant.FILLED)
@@ -358,9 +364,20 @@ private fun HeroActions(
 }
 
 @Composable
-private fun Section(title: String, content: @Composable () -> Unit) {
+private fun Section(
+    title: String,
+    trailing: (@Composable () -> Unit)? = null,
+    content: @Composable () -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(SectionHeaderGap)) {
-        Text(title, style = MorpheTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(title, style = MorpheTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+            trailing?.invoke()
+        }
         content()
     }
 }

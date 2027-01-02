@@ -49,6 +49,7 @@ fun MorpheChoiceChip(
     active: Boolean = false,
     modifier: Modifier = Modifier,
     dense: Boolean = false,
+    maxLines: Int = 1,
     icon: ImageVector? = null,
     leadingContent: (@Composable () -> Unit)? = null,
     trailingContent: (@Composable () -> Unit)? = null,
@@ -144,7 +145,7 @@ fun MorpheChoiceChip(
                     fontWeight = if (active) FontWeight.Medium else FontWeight.Normal,
                 ),
                 color = ink,
-                maxLines = 1,
+                maxLines = maxLines,
                 overflow = TextOverflow.Ellipsis,
             )
             if (trailingContent != null) {

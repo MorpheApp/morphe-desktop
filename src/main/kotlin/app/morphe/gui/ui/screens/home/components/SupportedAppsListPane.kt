@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -39,6 +40,7 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.v2.ScrollbarAdapter
 import androidx.compose.foundation.v2.maxScrollOffset
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,6 +58,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
@@ -74,6 +77,7 @@ import app.morphe.gui.ui.components.MorpheDropdown
 import app.morphe.gui.ui.components.MorpheDropdownItem
 import app.morphe.gui.ui.components.MorphePanel
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
+import app.morphe.gui.ui.components.MorpheSearchEmptyState
 import app.morphe.gui.ui.components.SlimSearchField
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.ApkInfo
@@ -114,6 +118,11 @@ internal fun SupportedAppsListPane(
     sortMode: HomeAppSortMode = HomeAppSortMode.RECOMMENDED,
     onSortModeChange: (HomeAppSortMode) -> Unit = {},
     onBatchPatchSelected: (List<String>) -> Unit = {},
+    hiddenPackages: Set<String> = emptySet(),
+    onRequestHideApp: (HomeAppEntry) -> Unit = {},
+    onHidePackages: (List<String>) -> Unit = {},
+    onUnhidePackages: (List<String>) -> Unit = {},
+    onRequestUnhideAll: (Int) -> Unit = {},
     hasPendingBatchQueue: Boolean = false,
     isBatchRunning: Boolean = false,
     modifier: Modifier = Modifier,
@@ -138,21 +147,41 @@ internal fun SupportedAppsListPane(
     val readyDevice = DeviceMonitor.state.collectAsState().value.selectedDevice?.takeIf { it.isReady }
     val deviceId = readyDevice?.id
 
-    val allCount = entries.size
-    val patchedCount = remember(entries) { entries.count { it.isPatched } }
-    val updateCount = remember(entries) { entries.count { it.hasUpdate } }
-    val onDeviceCount = remember(entries) { entries.count { it.isOnDevice } }
-    val availableSourceCount = remember(entries) {
-        entries.flatMap { it.sourceNames }.map { it.lowercase() }.toSet().size
+    val [visibleEntries, hiddenEntries] = remember(entries, hiddenPackages) {
+        partitionHomeAppEntries(entries, hiddenPackages)
+    }
+    val isHiddenTab = filter == AppListFilter.HIDDEN
+    val activeBaseEntries = if (isHiddenTab) hiddenEntries else visibleEntries
+
+    val allCount = visibleEntries.size
+    val patchedCount = remember(visibleEntries) { visibleEntries.count { it.isPatched } }
+    val updateCount = remember(visibleEntries) { visibleEntries.count { it.hasUpdate } }
+    val onDeviceCount = remember(visibleEntries) { visibleEntries.count { it.isOnDevice } }
+    val hiddenCount = hiddenEntries.size
+    val availableSourceCount = remember(activeBaseEntries) {
+        activeBaseEntries.flatMap { it.sourceNames }.map { it.lowercase() }.toSet().size
     }
 
-    val filtered = remember(entries, filter, searchQuery, sortMode) {
-        filterAndSortHomeAppEntries(entries, filter, searchQuery, sortMode)
+    val filtered = remember(activeBaseEntries, filter, searchQuery, sortMode) {
+        filterAndSortHomeAppEntries(activeBaseEntries, filter, searchQuery, sortMode)
+    }
+    val filteredHiddenMatches = remember(hiddenEntries, filter, searchQuery, sortMode) {
+        filterHiddenSearchMatches(hiddenEntries, filter, searchQuery, sortMode)
     }
     val groups = remember(filtered, groupBySource, sourceOrder) {
         if (groupBySource) groupHomeAppEntriesBySource(filtered, sourceOrder) else emptyList()
     }
     val visiblePackages = remember(filtered) { filtered.map { it.packageName } }
+    LaunchedEffect(filter) {
+        isSelecting = false
+        selectedPackages = emptySet()
+    }
+    LaunchedEffect(visiblePackages) {
+        if (selectedPackages.isNotEmpty()) {
+            val valid = visiblePackages.toSet()
+            selectedPackages = selectedPackages.intersect(valid)
+        }
+    }
     val toggleSelection: (String) -> Unit = { pkg ->
         selectedPackages = if (pkg in selectedPackages) selectedPackages - pkg else selectedPackages + pkg
     }
@@ -174,10 +203,11 @@ internal fun SupportedAppsListPane(
                 patchedCount = patchedCount,
                 updateCount = updateCount,
                 onDeviceCount = onDeviceCount,
+                hiddenCount = hiddenCount,
                 hasReadyDevice = readyDevice != null,
             )
 
-            if (allCount > 4 || searchQuery.isNotBlank()) {
+            if (activeBaseEntries.size > 4 || hiddenCount > 0 || searchQuery.isNotBlank()) {
                 Box(modifier = Modifier.weight(1f).widthIn(min = 160.dp, max = 260.dp)) {
                     SlimSearchField(
                         value = searchQuery,
@@ -187,6 +217,16 @@ internal fun SupportedAppsListPane(
                 }
             } else {
                 Spacer(Modifier.weight(1f))
+            }
+
+            if (isHiddenTab && hiddenEntries.isNotEmpty() && !isSelecting) {
+                MorpheButton(
+                    label = stringResource(Res.string.home_action_unhide_all),
+                    icon = MorpheIcons.Visibility,
+                    variant = MorpheButtonVariant.OUTLINED,
+                    size = MorpheButtonSize.COMPACT,
+                    onClick = { onRequestUnhideAll(hiddenEntries.size) },
+                )
             }
 
             if (availableSourceCount > 1 || groupBySource) {
@@ -272,22 +312,81 @@ internal fun SupportedAppsListPane(
                         }
                     }
                 }
-                filtered.isEmpty() -> {
-                    val emptyTitle = when {
-                        searchQuery.isNotBlank() -> stringResource(Res.string.no_matches)
-                        filter == AppListFilter.PATCHED -> stringResource(Res.string.home_your_apps_empty_title)
-                        else -> stringResource(Res.string.home_list_no_supported_apps)
+                filtered.isEmpty() && filteredHiddenMatches.isEmpty() -> {
+                    if (searchQuery.isBlank() && filter == AppListFilter.ALL && visibleEntries.isEmpty() && hiddenEntries.isNotEmpty()) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                            modifier = Modifier.fillMaxWidth().padding(top = 48.dp, start = 16.dp, end = 16.dp),
+                        ) {
+                            Icon(
+                                imageVector = MorpheIcons.VisibilityOff,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(32.dp),
+                            )
+                            Text(
+                                text = stringResource(Res.string.home_all_apps_hidden_title),
+                                style = MorpheTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                                color = MaterialTheme.colorScheme.onSurface,
+                                textAlign = TextAlign.Center,
+                            )
+                            Text(
+                                text = stringResource(Res.string.home_all_apps_hidden_subtitle),
+                                style = MorpheTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
+                            )
+                            Spacer(Modifier.height(2.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                MorpheButton(
+                                    label = pluralStringResource(
+                                        Res.plurals.home_show_hidden_apps_count,
+                                        hiddenEntries.size,
+                                        hiddenEntries.size,
+                                    ),
+                                    icon = MorpheIcons.Visibility,
+                                    variant = MorpheButtonVariant.FILLED,
+                                    size = MorpheButtonSize.COMPACT,
+                                    onClick = { onFilterChange(AppListFilter.HIDDEN) },
+                                )
+                                MorpheButton(
+                                    label = stringResource(Res.string.home_action_unhide_all),
+                                    variant = MorpheButtonVariant.OUTLINED,
+                                    size = MorpheButtonSize.COMPACT,
+                                    onClick = { onRequestUnhideAll(hiddenEntries.size) },
+                                )
+                            }
+                        }
+                    } else {
+                        val trimmedQuery = searchQuery.trim()
+                        val emptyTitle = when {
+                            trimmedQuery.isNotEmpty() -> stringResource(Res.string.no_matches)
+                            filter == AppListFilter.HIDDEN -> stringResource(Res.string.home_no_hidden_apps)
+                            filter == AppListFilter.PATCHED -> stringResource(Res.string.home_your_apps_empty_title)
+                            else -> stringResource(Res.string.home_list_no_supported_apps)
+                        }
+                        val emptySubtitle = when {
+                            trimmedQuery.isNotEmpty() -> stringResource(Res.string.home_list_no_apps_match, trimmedQuery)
+                            filter == AppListFilter.PATCHED -> stringResource(Res.string.home_your_apps_empty_subtitle)
+                            else -> null
+                        }
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            MorpheSearchEmptyState(
+                                title = emptyTitle,
+                                subtitle = emptySubtitle,
+                                icon = if (trimmedQuery.isNotEmpty()) MorpheIcons.Search else null,
+                            )
+                        }
                     }
-                    val emptySubtitle = when {
-                        searchQuery.isNotBlank() -> stringResource(Res.string.home_list_no_apps_match, searchQuery)
-                        filter == AppListFilter.PATCHED -> stringResource(Res.string.home_your_apps_empty_subtitle)
-                        else -> ""
-                    }
-                    YourAppsEmptyHint(title = emptyTitle, subtitle = emptySubtitle)
                 }
                 else -> {
                     val gridState = rememberLazyGridState()
                     val otherLabel = stringResource(Res.string.home_group_other)
+                    val hiddenSectionTitle = stringResource(Res.string.hidden)
                     val showMoreAppsFooter = showMoreAppsCard && searchQuery.isBlank() && !isSelecting && filter == AppListFilter.ALL
                     val density = LocalDensity.current
                     val spacingPx = with(density) { 10.dp.roundToPx() }
@@ -302,13 +401,21 @@ internal fun SupportedAppsListPane(
                             }
                         }
                         val groupCounts = remember(groups) { groups.map { it.entries.size } }
-                        val catalogRows = remember(columns, groupBySource, filtered.size, groupCounts, showMoreAppsFooter) {
+                        val catalogRows = remember(
+                            columns,
+                            groupBySource,
+                            filtered.size,
+                            groupCounts,
+                            filteredHiddenMatches.size,
+                            showMoreAppsFooter,
+                        ) {
                             buildCatalogGridRows(
                                 columns = columns,
                                 groupBySource = groupBySource,
                                 flatItemCount = filtered.size,
                                 groupItemCounts = groupCounts,
                                 includeMoreAppsFooter = showMoreAppsFooter,
+                                hiddenSearchItemCount = filteredHiddenMatches.size,
                             )
                         }
                         val scrollbarAdapter = rememberCatalogGridScrollbarAdapter(
@@ -361,6 +468,11 @@ internal fun SupportedAppsListPane(
                                                 }
                                             },
                                             onUpdateClick = entry.patchedRecord?.let { record -> { onQuickRepatch(record) } },
+                                            isHidden = isHiddenTab,
+                                            onToggleHidden = {
+                                                if (isHiddenTab) onUnhidePackages(listOf(entry.packageName))
+                                                else onRequestHideApp(entry)
+                                            },
                                         )
                                     }
                                 }
@@ -387,6 +499,46 @@ internal fun SupportedAppsListPane(
                                             }
                                         },
                                         onUpdateClick = entry.patchedRecord?.let { record -> { onQuickRepatch(record) } },
+                                        isHidden = isHiddenTab,
+                                        onToggleHidden = {
+                                            if (isHiddenTab) onUnhidePackages(listOf(entry.packageName))
+                                            else onRequestHideApp(entry)
+                                        },
+                                    )
+                                }
+                            }
+
+                            if (filteredHiddenMatches.isNotEmpty()) {
+                                item(
+                                    key = "header_search_hidden",
+                                    span = { GridItemSpan(maxLineSpan) },
+                                ) {
+                                    SourceGroupHeader(
+                                        title = hiddenSectionTitle,
+                                        count = filteredHiddenMatches.size,
+                                    )
+                                }
+                                items(
+                                    items = filteredHiddenMatches,
+                                    key = { "hidden_search_${it.packageName}" },
+                                ) { entry ->
+                                    CatalogGridCard(
+                                        entry = entry,
+                                        selectedApk = selectedApk,
+                                        deviceId = deviceId,
+                                        isInspected = selectedPackage == entry.packageName,
+                                        isSelecting = false,
+                                        isSelected = false,
+                                        onClick = {
+                                            onSelectPackage(
+                                                if (selectedPackage == entry.packageName) null
+                                                else entry.packageName
+                                            )
+                                        },
+                                        onUpdateClick = entry.patchedRecord?.let { record -> { onQuickRepatch(record) } },
+                                        isHidden = true,
+                                        onToggleHidden = { onUnhidePackages(listOf(entry.packageName)) },
+                                        modifier = Modifier.graphicsLayer { alpha = 0.6f },
                                     )
                                 }
                             }
@@ -453,10 +605,11 @@ internal fun SupportedAppsListPane(
                     color = panelFill,
                     border = outlineStroke(MorpheTheme.colors.primary.copy(alpha = 0.45f)),
                 ) {
-                    Row(
+                    FlowRow(
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                        itemVerticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
                             text = pluralStringResource(Res.plurals.batch_selected_count, selectedPackages.size, selectedPackages.size),
@@ -491,23 +644,52 @@ internal fun SupportedAppsListPane(
                                 selectedPackages = emptySet()
                             },
                         )
-                        MorpheButton(
-                            label = stringResource(
-                                if (hasPendingBatchQueue) Res.string.batch_home_multiselect_add
-                                else Res.string.batch_home_multiselect_patch,
-                                selectedPackages.size,
-                            ),
-                            icon = MorpheIcons.PlaylistAdd,
-                            variant = MorpheButtonVariant.FILLED,
-                            size = MorpheButtonSize.COMPACT,
-                            enabled = selectedPackages.isNotEmpty(),
-                            onClick = {
-                                val chosen = selectedPackages.toList()
-                                isSelecting = false
-                                selectedPackages = emptySet()
-                                onBatchPatchSelected(chosen)
-                            },
-                        )
+                        if (isHiddenTab) {
+                            MorpheButton(
+                                label = stringResource(Res.string.unhide),
+                                icon = MorpheIcons.Visibility,
+                                variant = MorpheButtonVariant.FILLED,
+                                size = MorpheButtonSize.COMPACT,
+                                enabled = selectedPackages.isNotEmpty(),
+                                onClick = {
+                                    val chosen = selectedPackages.toList()
+                                    isSelecting = false
+                                    selectedPackages = emptySet()
+                                    onUnhidePackages(chosen)
+                                },
+                            )
+                        } else {
+                            MorpheButton(
+                                label = stringResource(Res.string.hide),
+                                icon = MorpheIcons.VisibilityOff,
+                                variant = MorpheButtonVariant.OUTLINED,
+                                size = MorpheButtonSize.COMPACT,
+                                enabled = selectedPackages.isNotEmpty(),
+                                onClick = {
+                                    val chosen = selectedPackages.toList()
+                                    isSelecting = false
+                                    selectedPackages = emptySet()
+                                    onHidePackages(chosen)
+                                },
+                            )
+                            MorpheButton(
+                                label = stringResource(
+                                    if (hasPendingBatchQueue) Res.string.batch_home_multiselect_add
+                                    else Res.string.batch_home_multiselect_patch,
+                                    selectedPackages.size,
+                                ),
+                                icon = MorpheIcons.PlaylistAdd,
+                                variant = MorpheButtonVariant.FILLED,
+                                size = MorpheButtonSize.COMPACT,
+                                enabled = selectedPackages.isNotEmpty(),
+                                onClick = {
+                                    val chosen = selectedPackages.toList()
+                                    isSelecting = false
+                                    selectedPackages = emptySet()
+                                    onBatchPatchSelected(chosen)
+                                },
+                            )
+                        }
                     }
                 }
             }
@@ -538,6 +720,9 @@ private fun CatalogGridCard(
     isSelected: Boolean,
     onClick: () -> Unit,
     onUpdateClick: (() -> Unit)? = null,
+    isHidden: Boolean = false,
+    onToggleHidden: (() -> Unit)? = null,
+    modifier: Modifier = Modifier,
 ) {
     val iconSources = remember(entry.packageName, selectedApk?.filePath, entry.patchedRecord, deviceId, entry.isOnDevice) {
         buildList {
@@ -562,6 +747,9 @@ private fun CatalogGridCard(
         isInspected = isInspected,
         selectionMode = isSelecting,
         isSelected = isSelected,
+        isHidden = isHidden,
+        onToggleHidden = onToggleHidden,
+        modifier = modifier,
     )
 }
 
@@ -628,6 +816,7 @@ internal fun buildCatalogGridRows(
     flatItemCount: Int,
     groupItemCounts: List<Int>,
     includeMoreAppsFooter: Boolean,
+    hiddenSearchItemCount: Int = 0,
 ): List<CatalogGridRow> {
     val safeCols = columns.coerceAtLeast(1)
     val rows = mutableListOf<CatalogGridRow>()
@@ -651,6 +840,12 @@ internal fun buildCatalogGridRows(
         }
     } else {
         addCardRows(flatItemCount)
+    }
+
+    if (hiddenSearchItemCount > 0) {
+        rows += CatalogGridRow(firstItemIndex = nextIndex, itemCount = 1, kind = CatalogRowKind.SOURCE_HEADER)
+        nextIndex += 1
+        addCardRows(hiddenSearchItemCount)
     }
 
     if (includeMoreAppsFooter) {

@@ -22,7 +22,6 @@ data class CardFillState(
     val onClearAll: () -> Unit = {},
     val requestEdit: (packageName: String, appName: String, appIconColorHex: String?) -> Unit =
         { _, _, _ -> },
-    val requestEditGlobal: () -> Unit = {},
 ) {
     operator fun get(packageName: String): MorpheFill? = fills[packageName] ?: globalFill
 }
@@ -30,8 +29,8 @@ data class CardFillState(
 val LocalCardFills = compositionLocalOf { CardFillState() }
 
 private data class EditTarget(
-    val packageName: String?,
-    val appName: String?,
+    val packageName: String,
+    val appName: String,
     val appIconColorHex: String?,
 )
 
@@ -52,20 +51,19 @@ fun CardFillHost(
         onGlobalChange = onGlobalChange,
         onClearAll = onClearAll,
         requestEdit = { pkg, name, hex -> editing = EditTarget(pkg, name, hex) },
-        requestEditGlobal = { editing = EditTarget(null, null, null) },
     )
 
     CompositionLocalProvider(LocalCardFills provides state) {
         content()
         editing?.let { (val packageName, val appName, val appIconColorHex) ->
             AppCardFillDialog(
+                packageName = packageName,
                 appName = appName,
                 appIconColorHex = appIconColorHex,
-                initialFill = packageName?.let { fills[it] } ?: globalFill,
+                initialFill = fills[packageName] ?: globalFill,
                 onDismiss = { editing = null },
                 onSave = { fill ->
-                    if (packageName == null) onGlobalChange(fill)
-                    else onChange(packageName, fill)
+                    onChange(packageName, fill)
                     editing = null
                 },
             )

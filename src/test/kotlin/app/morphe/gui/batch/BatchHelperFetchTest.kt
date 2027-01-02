@@ -16,6 +16,7 @@ import app.morphe.engine.options.PatchPreferencesRepository
 import app.morphe.engine.patches.BlocklistRepository
 import app.morphe.engine.util.AdbManager
 import app.morphe.gui.data.model.DEFAULT_PATCH_SOURCE
+import app.morphe.gui.data.model.NotificationPreferences
 import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.data.repository.SeenPatchesRepository
 import app.morphe.gui.helpers.ApkDownloadCoordinator
@@ -24,11 +25,13 @@ import app.morphe.gui.helpers.DownloadHelperRepository
 import app.morphe.gui.helpers.InMemoryConfigRepository
 import app.morphe.gui.helpers.writeApk
 import app.morphe.gui.helpers.writeHelperScript
+import app.morphe.gui.util.AppNotifier
 import app.morphe.gui.util.EnabledSourcesLoader
 import app.morphe.patcher.patch.patch
 import io.ktor.client.HttpClient
 import java.io.File
 import java.nio.file.Files
+import java.util.Locale
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -44,6 +47,7 @@ import kotlinx.coroutines.withTimeout
 class BatchHelperFetchTest {
 
     private val scratch: File = Files.createTempDirectory("batch-helper-test").toFile()
+    private val defaultLocale: Locale = Locale.getDefault()
     private val runs = File(scratch, "runs").apply { writeText("") }
     private val release = File(scratch, "release")
     private val httpClient = HttpClient()
@@ -53,6 +57,8 @@ class BatchHelperFetchTest {
 
     @AfterTest
     fun cleanup() {
+        Locale.setDefault(defaultLocale)
+        AppNotifier.resetForTest()
         coordinator.clear()
         httpClient.close()
         scratch.deleteRecursively()
@@ -198,6 +204,131 @@ class BatchHelperFetchTest {
         assertNull(coordinator.state.value?.item(SECOND)?.helperFetch)
         val finished = withTimeout(TIMEOUT) { coordinator.state.first { it?.phase == BatchPhase.FINISHED } }
         assertEquals(BatchItemState.NEEDS_APK, finished?.item(SECOND)?.state)
+    }
+
+    @Test
+    fun `headless runs emit no batch notifications`() = runBlocking {
+        val sent = mutableListOf<Triple<String, String, Boolean>>()
+        AppNotifier.presenterOverride = { title, body, sound -> sent += Triple(title, body, sound) }
+
+        AppNotifier.batchPatchingFinished(succeeded = 2, failed = 0)
+        AppNotifier.batchInstallFinished(installed = 2, failed = 0, deviceName = "Pixel")
+
+        val ready = File(scratch, "ready.apk").writeApk(FIRST, "1.0")
+        coordinator.enqueue(listOf(BatchTarget(FIRST, ready.absolutePath)), isSimpleMode = false)
+        awaitQueue { it.item(FIRST).state == BatchItemState.READY }
+        coordinator.start(isSimpleMode = false)
+        withTimeout(TIMEOUT) { coordinator.state.first { it?.phase == BatchPhase.FINISHED } }
+
+        assertEquals(emptyList(), sent)
+    }
+
+    @Test
+    fun `coordinator emits patching notification when backgrounded run finishes`() = runBlocking {
+        Locale.setDefault(Locale.ENGLISH)
+        val sent = java.util.Collections.synchronizedList(mutableListOf<Triple<String, String, Boolean>>())
+        AppNotifier.backgroundCheck = { true }
+        AppNotifier.presenterOverride = { title, body, sound -> sent += Triple(title, body, sound) }
+
+        val ready = File(scratch, "ready.apk").writeApk(FIRST, "1.0")
+        coordinator.enqueue(listOf(BatchTarget(FIRST, ready.absolutePath)), isSimpleMode = false)
+        awaitQueue { it.item(FIRST).state == BatchItemState.READY }
+
+        coordinator.start(isSimpleMode = false)
+        val finished = withTimeout(TIMEOUT) { coordinator.state.first { it?.phase == BatchPhase.FINISHED } }
+        withTimeout(TIMEOUT) { while (sent.isEmpty()) delay(20.milliseconds) }
+        val appName = finished!!.item(FIRST).appName
+
+        assertEquals(1, sent.size)
+        val [title, body, sound] = sent.single()
+        assertEquals("Patching $appName failed", title)
+        assertEquals("Open Morphe to view details", body)
+        assertEquals(false, sound)
+    }
+
+    @Test
+    fun `batch notification routing and preference toggles work as expected`() = runBlocking {
+        Locale.setDefault(Locale.ENGLISH)
+        val sent = mutableListOf<Triple<String, String, Boolean>>()
+        AppNotifier.backgroundCheck = { true }
+        AppNotifier.presenterOverride = { title, body, sound -> sent += Triple(title, body, sound) }
+
+        // Zero-item no-op
+        AppNotifier.batchPatchingFinished(succeeded = 0, failed = 0)
+        AppNotifier.batchInstallFinished(installed = 0, failed = 0, deviceName = "Pixel")
+        assertEquals(emptyList(), sent)
+
+        // Single-item delegation
+        AppNotifier.batchPatchingFinished(succeeded = 1, failed = 0, singleAppName = "YouTube")
+        AppNotifier.batchPatchingFinished(succeeded = 0, failed = 1, singleAppName = "Reddit")
+        AppNotifier.batchInstallFinished(installed = 1, failed = 0, deviceName = "Pixel", singleAppName = "YouTube")
+        AppNotifier.batchInstallFinished(installed = 0, failed = 1, deviceName = "Pixel", singleAppName = "Reddit")
+        AppNotifier.batchInstallFinished(installed = 1, failed = 0, deviceName = "Pixel", singleAppName = "YouTube", singleItemIsMount = true)
+        AppNotifier.batchInstallFinished(installed = 0, failed = 1, deviceName = "Pixel", singleAppName = "Reddit", singleItemIsMount = true)
+
+        // Multi-device single-app install & mount
+        AppNotifier.installFinished("YouTube", "Pixel, Tablet", succeeded = 0, total = 0)
+        AppNotifier.installFinished("YouTube", "Pixel, Tablet", succeeded = 2, total = 2)
+        AppNotifier.installFinished("YouTube", "Pixel, Tablet", succeeded = 1, total = 2)
+        AppNotifier.installFinished("YouTube", "Pixel, Tablet", succeeded = 0, total = 2)
+        AppNotifier.installFinished("YouTube", "Pixel, Tablet", succeeded = 2, total = 2, isMount = true)
+        AppNotifier.installFinished("YouTube", "Pixel, Tablet", succeeded = 1, total = 2, isMount = true)
+        AppNotifier.installFinished("YouTube", "Pixel, Tablet", succeeded = 0, total = 2, isMount = true)
+
+        // Multi-item batch summaries
+        AppNotifier.preferences = NotificationPreferences(playSound = true)
+        AppNotifier.batchPatchingFinished(succeeded = 3, failed = 0)
+        AppNotifier.batchPatchingFinished(succeeded = 2, failed = 1)
+        AppNotifier.batchPatchingFinished(succeeded = 0, failed = 2)
+        AppNotifier.batchInstallFinished(installed = 3, failed = 0, deviceName = "Pixel")
+        AppNotifier.batchInstallFinished(installed = 2, failed = 1, deviceName = "Pixel")
+        AppNotifier.batchInstallFinished(installed = 0, failed = 2, deviceName = "Pixel")
+
+        assertEquals(
+            listOf(
+                Triple("YouTube is patched", "Open Morphe to install", false),
+                Triple("Patching Reddit failed", "Open Morphe to view details", false),
+                Triple("YouTube is installed", "Installed on Pixel", false),
+                Triple("Failed to install Reddit", "Open Morphe to view details", false),
+                Triple("YouTube is mounted", "Mounted on Pixel", false),
+                Triple("Failed to mount Reddit", "Open Morphe to view details", false),
+                Triple("YouTube is installed", "Installed on Pixel, Tablet", false),
+                Triple("YouTube installed on 1 of 2 devices", "Open Morphe to view details", false),
+                Triple("Failed to install YouTube", "Open Morphe to view details", false),
+                Triple("YouTube is mounted", "Mounted on Pixel, Tablet", false),
+                Triple("YouTube mounted on 1 of 2 devices", "Open Morphe to view details", false),
+                Triple("Failed to mount YouTube", "Open Morphe to view details", false),
+                Triple("3 apps patched", "Open Morphe to install", true),
+                Triple("Batch patching finished", "2 patched, 1 failed", true),
+                Triple("Patching failed for 2 apps", "Open Morphe to view details", true),
+                Triple("3 apps installed", "Installed on Pixel", true),
+                Triple("2 of 3 apps installed", "1 failed on Pixel", true),
+                Triple("Failed to install 2 apps", "Open Morphe to view details", true),
+            ),
+            sent,
+        )
+
+        // Preference gating
+        sent.clear()
+        AppNotifier.preferences = NotificationPreferences(enabled = false)
+        AppNotifier.batchPatchingFinished(succeeded = 2, failed = 0)
+        AppNotifier.batchInstallFinished(installed = 2, failed = 0, deviceName = "Pixel")
+
+        AppNotifier.preferences = NotificationPreferences(enabled = true, patchingFinished = false, installFinished = true)
+        AppNotifier.batchPatchingFinished(succeeded = 2, failed = 0)
+        AppNotifier.batchInstallFinished(installed = 2, failed = 0, deviceName = "Pixel")
+
+        AppNotifier.preferences = NotificationPreferences(enabled = true, patchingFinished = true, installFinished = false)
+        AppNotifier.batchPatchingFinished(succeeded = 2, failed = 0)
+        AppNotifier.batchInstallFinished(installed = 2, failed = 0, deviceName = "Pixel")
+
+        assertEquals(
+            listOf(
+                Triple("2 apps installed", "Installed on Pixel", false),
+                Triple("2 apps patched", "Open Morphe to install", false),
+            ),
+            sent,
+        )
     }
 
     private companion object {

@@ -15,6 +15,9 @@
     <plurals name="count_sources">
         <item quantity="other">%1$d แหล่งที่มา</item>
     </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="other">เพิ่ม %1$d ที่มาแล้ว</item>
+    </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="other">ไลบรารี %1$d รายการ</item>
     </plurals>
@@ -112,5 +115,38 @@
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
         <item quantity="other">+%1$s คอมมิต</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="other">แสดงแอปที่ซ่อนอยู่ %1$d แอป</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="other">ซ่อนแอป %1$d แอปแล้ว</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="other">ยกเลิกการซ่อนแอป %1$d แอปแล้ว</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="other">แอปที่ซ่อนอยู่ทั้งหมด %1$d แอปจะกลับไปอยู่ในรายการแอปของคุณ</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="other">แพตช์ %1$d แอปแล้ว</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="other">การแพตช์ %1$d แอปล้มเหลว</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="other">ติดตั้ง %1$d แอปแล้ว</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="other">ไม่สามารถติดตั้ง %1$d แอปได้</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="other">ติดตั้งแล้ว %1$d จาก %2$d แอป</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="other">ติดตั้ง %1$s บน %2$d จาก %3$d อุปกรณ์แล้ว</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="other">%1$s ติดตั้งแล้ว %2$d จาก %3$d อุปกรณ์</item>
     </plurals>
 </resources>

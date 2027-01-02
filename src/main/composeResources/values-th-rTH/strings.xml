@@ -15,6 +15,9 @@
     <string name="close">ปิด</string>
     <string name="trust">เชื่อถือได้</string>
     <string name="delete">ลบ</string>
+    <string name="hide">ซ่อน</string>
+    <string name="hidden">ซ่อนแล้ว</string>
+    <string name="unhide">แสดง</string>
     <string name="disabled_while_patching">ปิดใช้งานระหว่างแพตช์</string>
     <string name="drop_apk_here">วาง APK(s) ที่นี่</string>
     <string name="release_to_drop">ปล่อยเพื่อวาง</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">ถอนการติดตั้ง %1$s ไหม?</string>
     <string name="home_dialog_uninstall_message">การนี้จะนำ %1$s ออกจากอุปกรณ์ที่เชื่อมต่อ APK ที่แพตช์แล้วบนดิสก์และประวัติของคุณจะยังคงอยู่เว้นแต่คุณเลือกเป็นอย่างอื่นด้านล่าง</string>
     <string name="home_dialog_uninstall_also_forget">เอาออกจากแอปของคุณด้วย</string>
+    <string name="home_dialog_hide_title">ซ่อน %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s จะถูกซ่อนจากรายการแอป คุณสามารถเรียกคืนได้ตลอดเวลาจากแท็บที่ซ่อนอยู่ หรือค้นหาผ่านการค้นหา</string>
+    <string name="home_dialog_unhide_all_title">แสดงแอปทั้งหมด?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">จัดการแหล่งที่มา</string>
     <string name="home_header_multi_source_hint">แพตช์จากทุกแหล่งที่เปิดใช้จะถูกรวมเข้าด้วยกัน จัดการได้จากปุ่มแหล่งที่มาด้านบน</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">ทั้งหมด</string>
     <string name="home_filter_updates">อัปเดต</string>
     <string name="home_filter_on_device">บนอุปกรณ์</string>
+    <string name="home_filter_hidden">ซ่อนแล้ว</string>
+    <string name="home_all_apps_hidden_title">แอปทั้งหมดถูกซ่อน</string>
+    <string name="home_all_apps_hidden_subtitle">คุณได้ซ่อนทุกแอปในแคตตาล็อกแล้ว</string>
+    <string name="home_no_hidden_apps">ไม่มีแอปที่ซ่อนอยู่</string>
     <string name="home_group_by_source">ตามแหล่งที่มา</string>
     <string name="home_group_other">อื่น ๆ</string>
     <string name="home_card_recommended_version">แนะนำ · %1$s</string>
@@ -253,7 +263,7 @@
     <string name="home_greeting_5">อยากดูโฆษณาไหม? ผมก็ไม่อยาก</string>
     <string name="home_greeting_6">มาปรับตัวแอปของคุณให้มีพฤติกรรมดีขึ้นเถอะ</string>
     <string name="home_greeting_7">พยากรณ์วันนี้: การแพตช์แอปมีโอกาส 100%</string>
-    <string name="home_greeting_8">พร้อมไหมที่จะเปลี่ยนแอปพลิเคชันดังเดิมที่แสนน่าเบื่อให้สุดยอดมากขึ้น</string>
+    <string name="home_greeting_8">พร้อมไหมที่จะเปลี่ยนสิ่งที่น่าผิดหวังให้กลายเป็นสุดยอด?</string>
     <string name="home_greeting_9">ช่วยแอปให้รอดตัวตั้งแต่วันนี้</string>
     <string name="home_greeting_10">สนับสนุนโดยกาแฟหนึ่งแก้วกับแพตช์ที่มีคุณภาพ</string>
     <string name="home_greeting_morning_1">ตื่นเช้าแล้วก็แพตช์</string>
@@ -272,6 +282,18 @@
     <string name="home_greeting_super_late_3">ถ้าจะขนาดนี้ ก็อยู่ตื่นแล้วแพตช์ไปเลยก็ได้</string>
     <string name="home_greeting_super_late_4">คุณกับเซิร์ฟเวอร์ ต่างก็ยังตื่นอยู่</string>
     <string name="home_greeting_super_late_5">ตื่นตัวและมีประสิทธิภาพในยามค่ำคืน</string>
+    <string name="home_greeting_halloween_1">หลอกหรือแพตช์?</string>
+    <string name="home_greeting_halloween_2">ไม่มีผีใน APK เหล่านี้ เราตรวจสอบแล้ว</string>
+    <string name="home_greeting_halloween_3">ฤดูหลอน แพตช์ใหม่</string>
+    <string name="home_greeting_halloween_4">บางสิ่งที่ชั่วร้ายทางนี้ทำการแพตช์</string>
+    <string name="home_greeting_winter_1">สุขสันต์วันหยุด แพตช์ใหม่</string>
+    <string name="home_greeting_winter_2">ปล่อยให้หิมะตก ปล่อยให้แพตช์มา</string>
+    <string name="home_greeting_winter_3">ปีใหม่ แพตช์ใหม่</string>
+    <string name="home_greeting_winter_4">แพตช์ฝ่าหิมะ</string>
+    <string name="home_greeting_new_year_1">สวัสดีปีใหม่!</string>
+    <string name="home_greeting_new_year_2">นับถอยหลังสู่แพตช์ใหม่</string>
+    <string name="home_greeting_new_year_3">ปีใหม่ แอปไร้โฆษณาเหมือนเดิม</string>
+    <string name="home_greeting_new_year_4">เวอร์ชันเก่าไป เวอร์ชันใหม่มา</string>
     <string name="home_action_reinstall_to_device">ติดตั้งใหม่ (ADB)</string>
     <string name="home_drag_overlay_title">วาง APK(s) ไว้ที่ใดก็ได้เพื่อแพตช์</string>
     <string name="home_drag_overlay_subtitle">วาง 1 ไฟล์เพื่อเตรียมการ &amp; ตรวจสอบ · วาง 2 ไฟล์ขึ้นไปเพื่อเปิด Batch Patcher</string>
@@ -286,6 +308,9 @@
     <string name="home_action_update">อัปเดต</string>
     <string name="home_action_repatch">แพตช์ใหม่</string>
     <string name="home_action_uninstalling">กำลังถอนการติดตั้ง…</string>
+    <string name="home_action_hide_app">ซ่อนแอป</string>
+    <string name="home_action_unhide_app">แสดงแอป</string>
+    <string name="home_action_unhide_all">เลิกซ่อนทั้งหมด</string>
     <string name="home_detail_source_apk_label">APK ต้นทาง</string>
     <string name="home_detail_patch_bundle_label">ชุดแพตช์</string>
     <string name="home_detail_no_sources_enabled">ยังไม่ได้เปิดใช้แหล่งที่มา</string>
@@ -354,11 +379,12 @@
     <string name="patch_selection_cmd_preview">ตัวอย่างคำสั่ง</string>
     <string name="patch_selection_root_mode_description">โหมดการเมานต์รูท</string>
     <string name="patch_selection_lock_unavailable">ไม่พร้อมใช้งานสำหรับการเมานต์แบบรูท</string>
+    <string name="patch_selection_lock_required">จำเป็น</string>
     <string name="patch_selection_continue_on_error_tooltip">แพตช์ต่อไปแม้ว่าแพตช์หนึ่งจะล้มเหลว</string>
     <string name="patch_selection_continue_on_error_description">ดำเนินการต่อเมื่อมีข้อผิดพลาด</string>
     <string name="patch_selection_no_patches_found">ไม่พบแพตช์</string>
     <string name="patch_selection_no_source_patches_for_app">ไม่มีแหล่งที่เปิดใช้ใดมีแพตช์สำหรับแอปนี้</string>
-    <string name="patch_selection_no_search_matches">ไม่มีแพตช์ที่ตรงกับการค้นหาของคุณ</string>
+    <string name="patch_selection_search_no_matches">ไม่พบแพตช์ที่ตรงกับ "%1$s"</string>
     <string name="patch_selection_action_patch">แพตช์ (%1$d)</string>
     <string name="patch_selection_filter_selected">เลือกแล้ว</string>
     <string name="patch_selection_configure_options_description">กำหนดค่าตัวเลือก</string>
@@ -389,7 +415,7 @@
     <string name="patch_selection_arch_keep">เก็บ</string>
     <string name="patch_selection_arch_strip">ตัดทิ้ง</string>
     <string name="patch_selection_arch_not_in_apk">ไม่อยู่ใน apk</string>
-    <string name="patch_selection_no_matches_in_bundle">ไม่มีรายการที่ตรงกันในชุดแพตช์นี้</string>
+    <string name="patch_selection_bundle_search_no_matches">ไม่มีแพตช์ในชุดนี้ที่ตรงกับ "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">ไฟล์แพตช์หายและไม่สามารถดาวน์โหลดได้: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">แสดงรายการแพตช์ไม่สำเร็จ: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">ดูตัวอย่างคำสั่ง CLI ที่เทียบเท่า</string>
@@ -463,6 +489,32 @@
     <string name="patching_banner_native_libs_kept">เก็บไว้</string>
     <string name="patching_banner_native_libs_stripped">ถูกตัดทิ้ง</string>
     <string name="patching_error_failed_patches">แพตช์ที่ล้มเหลว: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">กำลังเปลี่ยนแอปของคุณให้กลายเป็นสิ่งที่ยอดเยี่ยม… 🏆</string>
+    <string name="patcher_message_2">สอนทริคใหม่ๆ ให้แอปเก่า... 🎩</string>
+    <string name="patcher_message_3">กำลังจูนแอปของคุณในรูปแบบดิจิทัล... 🔧</string>
+    <string name="patcher_message_4">กำลังร่ายเวทมนตร์ดิจิทัล… ☕</string>
+    <string name="patcher_message_5">แนะนำให้พักดื่มกาแฟ... ☕</string>
+    <string name="patcher_message_6">ลองมองออกไปข้างนอกดูสิ ข้างนอกอากาศดีนะ... 🌤️</string>
+    <string name="patcher_message_7">กำลังปรับบิต 1 และ 0… 🤖</string>
+    <string name="patcher_message_8">กำลังแก้ปมสปาเกตตีดิจิทัล... 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">กำลังแก้ไขปัญหาในแอปที่ไม่ถูกแพตช์… 🪲</string>
+    <string name="patcher_message_10">แพตช์ดีๆ กับคุ้มค่ากับที่รอคอย… ⏳</string>
+    <string name="patcher_message_11">กำลังขัดเกลาเม็ดพิกเซลให้เปล่งประกาย… 💎</string>
+    <string name="patcher_message_12">โปรดนั่งรอจนกว่ากัปตันจะปิดป้ายบอกว่า 'กำลังแพตช์'… 💺✈️</string>
+    <string name="patcher_message_13">กำลังปรุงแอปที่แพตช์แล้วของคุณ สดๆ ร้อนๆ … 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">กำลังเจรจาอย่างสุภาพกับโค้ดของแอป... 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">ระบบทั้งหมดทำงานปกติ... เส้นทางการแพตช์เสถียร... 🚀</string>
+    <string name="patcher_message_16">กำลังรีดพลังเสริมออกมา เหมือนคั้นน้ำจากเลมอนดิจิทัล... 🍋</string>
+    <string name="patcher_message_17">กำลังกระตุ้นให้แอปยอมรับตัวตนใหม่ที่ดียิ่งขึ้น... 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">กำลังเปลี่ยนสถานะซ้อนทับของแอปจาก 'ยังไม่แพตช์' เป็น 'แพตช์แล้ว'... 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">แอปของคุณกำลังเป็นไข้ และวิธีรักษาเพียงอย่างเดียวคือการติดตั้งแพตช์เพิ่ม... 🩺🔔</string>
+    <string name="patcher_message_20">กำลังกำจัดสิ่งไร้สาระ กรุณารอสักครู่… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">แพตช์แอปอื่น</string>
     <string name="patcher_report_title">รายงานการแพตช์</string>
@@ -658,6 +710,36 @@
     <string name="sources_page_summary">เปิดใช้งานแล้ว %1$d จาก %2$d, %3$d แพตช์ ใน %4$d แอป</string>
     <string name="sources_page_priority_hint">ลากแหล่งที่มาเพื่อตั้งลำดับความสำคัญ ตัวเลขที่น้อยกว่าจะมีความสำคัญสูงกว่าเมื่อมีสองแหล่งที่มาที่มีแพตช์เดียวกัน</string>
     <string name="sources_page_reloading">กำลังโหลดแหล่งที่มาใหม่…</string>
+    <string name="sources_page_reorder_disabled_hint">เปลี่ยนเป็นการจัดเรียงด้วยตนเองและล้างตัวกรองเพื่อลากแหล่งที่มาไปยังลำดับความสำคัญ</string>
+    <string name="sources_sort_manual">ด้วยตนเอง</string>
+    <string name="sources_sort_enabled_first">เปิดใช้งานก่อน</string>
+    <string name="sources_sort_last_updated">อัปเดตล่าสุด</string>
+    <string name="sources_sort_name_asc">ชื่อ (A ถึง Z)</string>
+    <string name="sources_sort_name_desc">ชื่อ (Z ถึง A)</string>
+    <string name="sources_filter_all">ทั้งหมด</string>
+    <string name="sources_filter_enabled">เปิดใช้งาน</string>
+    <string name="sources_filter_disabled">ปิดการใช้งาน</string>
+    <string name="sources_filter_needs_attention">ต้องได้รับความสนใจ</string>
+    <string name="sources_search_hint">ค้นหาแหล่งที่มาหรือแอป</string>
+    <string name="sources_search_no_matches">ไม่มีแหล่งที่มาที่ตรงกับ "%1$s"</string>
+    <string name="sources_filter_empty_enabled">ไม่มีแหล่งที่มาที่เปิดใช้งาน</string>
+    <string name="sources_filter_empty_disabled">ไม่มีแหล่งที่มาที่ถูกปิดใช้งาน</string>
+    <string name="sources_filter_empty_issues">ไม่มีแหล่งที่มาที่ต้องดำเนินการ</string>
+    <string name="sources_clear_filters">แสดงแหล่งที่มาทั้งหมด</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">นำเข้าจาก Manager</string>
+    <string name="sources_import_step_export">ใน Morphe Manager ให้ไปที่ การตั้งค่า → สำรองข้อมูล → การตั้งค่า Morphe แล้วแตะ ส่งออก</string>
+    <string name="sources_import_step_save">เลือก แหล่งข้อมูล ไว้แล้วบันทึกไฟล์</string>
+    <string name="sources_import_step_choose">ย้ายไฟล์ไปยังคอมพิวเตอร์เครื่องนี้แล้วเลือกไฟล์ด้านล่าง</string>
+    <string name="sources_import_local_note">ไฟล์ .mpp ในเครื่องจะไม่ถูกนำเข้า โปรดเพิ่มอีกครั้งด้วย เพิ่มแหล่งข้อมูล</string>
+    <string name="sources_import_choose_file">เลือกไฟล์</string>
+    <string name="sources_import_error_invalid">นี่ไม่ใช่ไฟล์การตั้งค่าที่ส่งออกจาก Morphe Manager</string>
+    <string name="sources_import_error_empty">ไฟล์นี้ไม่มีแหล่งข้อมูลที่จะนำเข้า โปรดเลือก แหล่งข้อมูล เมื่อคุณส่งออกจาก Manager</string>
+    <string name="sources_import_added_and_skipped">เพิ่มแล้ว %1$d รายการ, ข้าม %2$d รายการ</string>
+    <string name="sources_export">ส่งออกสำหรับ Manager</string>
+    <string name="sources_export_local_note">ไฟล์ .mpp ในเครื่องจะไม่ถูกรวมอยู่ด้วย</string>
+    <string name="sources_export_success">ส่งออกแหล่งที่มาแล้ว ใน Manager ให้นำเข้าไฟล์ด้วยตัวเลือก Merge with existing</string>
+    <string name="sources_export_failed">ไม่สามารถส่งออกแหล่งที่มาได้</string>
     <string name="source_card_version">เวอร์ชัน</string>
     <string name="source_card_refresh_tooltip">ตรวจสอบอีกครั้ง</string>
     <string name="source_card_refresh_description">ตรวจสอบ %1$s อีกครั้ง</string>
@@ -696,6 +778,7 @@
     <string name="source_card_priority">ลำดับความสำคัญ %1$d</string>
     <string name="source_card_enable_description">เปิดใช้งาน %1$s</string>
     <string name="versions_search_hint">ค้นหาเวอร์ชัน</string>
+    <string name="versions_rail_search_no_matches">ไม่พบเวอร์ชันที่ตรงกับ "%1$s"</string>
     <string name="versions_in_use">กำลังใช้งาน</string>
     <string name="versions_downloaded">ดาวน์โหลดแล้ว</string>
     <string name="versions_following_stable">ติดตามเวอร์ชันเสถียร</string>
@@ -718,6 +801,7 @@
     <string name="versions_universal_scope">แอปใดก็ได้</string>
     <string name="versions_new_app">แอปใหม่</string>
     <string name="versions_search_apps_and_patches">ค้นหาแอปและแพตช์</string>
+    <string name="versions_search_no_matches">ไม่พบแอปหรือแพตช์ที่ตรงกับ "%1$s"</string>
     <string name="versions_patch_removed">ถูกนำออกแล้ว</string>
     <string name="versions_patch_off">ปิดเป็นค่าเริ่มต้น</string>
     <string name="versions_patch_off_tip">ปิดใช้งานเป็นค่าเริ่มต้น เว้นแต่จะเปิดใช้งานด้วยตนเอง</string>
@@ -833,14 +917,14 @@
     <string name="update_banner_progress_size">%1$s / %2$s</string>
     <string name="home_updating_sources">กำลังอัปเดตแหล่งที่มา…</string>
     <string name="home_update_success">อัปเดตแหล่งที่มาเสร็จสมบูรณ์</string>
-    <string name="home_update_success_subtitle">แหล่งทีมาของคุณเป็นเวอร์ชันล่าสุดแล้ว</string>
+    <string name="home_update_success_subtitle">แหล่งที่มาของคุณอัปเดตเป็นล่าสุดแล้ว</string>
     <string name="home_sources_failed_title">บางแหล่งแพตช์ไม่สามารถใช้งานได้</string>
     <string name="home_blocked_source_title">ตรวจพบแหล่งแพตช์ที่ถูกบล็อก</string>
     <string name="home_multi_source_hint_title">เปิดใช้งานหลายแหล่งที่มาแพตช์</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">ใบอนุญาตโอเพนซอร์ส</string>
-    <string name="licenses_dialog_empty_failed">// โหลดใบอนุญาตไม่สำเร็จ</string>
-    <string name="licenses_dialog_empty_no_matches">// ไม่มีรายการที่ตรงกัน</string>
+    <string name="licenses_dialog_empty_failed">ไม่สามารถโหลดใบอนุญาตได้</string>
+    <string name="licenses_search_no_matches">ไม่พบไลบรารีที่ตรงกับ "%1$s"</string>
     <string name="licenses_dialog_footer_matched">ตรงกัน %1$d / %2$d</string>
     <string name="licenses_search_placeholder">ค้นหาไลบรารี, SPDX id, uniqueId…</string>
     <string name="licenses_row_authors_label">ผู้เขียน</string>
@@ -849,7 +933,7 @@
     <string name="licenses_notice_button">ประกาศ</string>
     <string name="licenses_notice_title">ประกาศ Morphe</string>
     <string name="licenses_notice_subtitle">ข้อความแสดงที่มา &amp; คำรับประกันที่จำเป็น (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// ข้อความใบอนุญาตเต็มไม่ได้รวมมา</string>
+    <string name="licenses_text_not_bundled">ไม่ได้รวมข้อความใบอนุญาตฉบับเต็มไว้</string>
     <string name="licenses_text_open_canonical">เปิดข้อความใบอนุญาตต้นฉบับ:</string>
     <string name="licenses_text_open_license_button">เปิดใบอนุญาต</string>
     <!-- Settings -->
@@ -890,7 +974,7 @@
     <string name="settings_language_display_title">ภาษาที่แสดง</string>
     <string name="settings_language_display_desc">แปลโดยชุมชนบน Crowdin</string>
     <string name="settings_reset_appearance">รีเซ็ตลักษณะปรากฏ</string>
-    <string name="settings_search_no_results_for">ไม่พบสิ่งที่ตรงกับ "%1$s"</string>
+    <string name="settings_search_no_results_for">ไม่พบการตั้งค่าที่ตรงกับ "%1$s"</string>
     <string name="settings_lock_title">กำลังแพตช์ %1$s</string>
     <string name="settings_lock_title_unknown">กำลังแพตช์</string>
     <string name="settings_lock_description">การตั้งค่าที่มีผลต่อผลลัพธ์ของการแพตช์จะถูกล็อกไว้ในขณะที่กำลังดำเนินการแพตช์ ส่วนการตั้งค่ารูปลักษณ์ยังคงใช้งานได้</string>
@@ -904,7 +988,7 @@
     <string name="settings_footer_no_device">ไม่มีอุปกรณ์</string>
     <string name="settings_footer_adb">ADB</string>
     <string name="settings_footer_cache">แคช %1$s</string>
-    <string name="settings_footer_key_default">ค่าเริ่มต้นThe</string>
+    <string name="settings_footer_key_default">ค่าเริ่มต้น</string>
     <string name="settings_footer_key_custom">กำหนดเอง</string>
     <string name="settings_output_file_subtitle">ตำแหน่งที่บันทึก APK ที่แพตช์แล้วและวิธีการตั้งชื่อ</string>
     <string name="settings_output_save_to_title">บันทึกไปยัง</string>
@@ -930,7 +1014,7 @@
     <string name="settings_after_install_subtitle">ต้องเชื่อมต่ออุปกรณ์</string>
     <string name="settings_signing_subtitle">Keystore ที่ใช้สำหรับลงชื่อ APK ที่ถูกแพตช์</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android จะอัปเดตแอปที่ลงชื่อด้วยคีย์เดียวกันเท่านั้น หากแอปที่ติดตั้งใช้คีย์อื่น ให้เลือก keystore นั้นที่นี่</string>
+    <string name="settings_signing_same_key_note">Android จะอัปเดตแอปที่ลงชื่อด้วยคีย์เดียวกันเท่านั้น หากแอปที่ติดตั้งใช้คีย์ที่แตกต่างกัน ให้เลือก keystore นั้นที่นี่ Morphe Manager ส่งออกคีย์ใน การตั้งค่า → สำรองข้อมูล → คีย์ลงชื่อ</string>
     <string name="settings_strip_libs_subtitle">จะเก็บไว้เฉพาะสถาปัตยกรรมที่เลือกไว้ใน APK ที่ถูกแพตช์เท่านั้น</string>
     <string name="settings_developer_subtitle">สำหรับนักพัฒนาแพตช์</string>
     <string name="settings_about_up_to_date">เป็นเวอร์ชันล่าสุดแล้ว</string>
@@ -959,7 +1043,7 @@
     <string name="settings_notifications_desc">แสดงการแจ้งเตือนเมื่อการแพตช์หรือการติดตั้งในพื้นหลังเสร็จสิ้น</string>
     <string name="settings_notifications_test">ส่งการทดสอบ</string>
     <string name="settings_notifications_patching_title">การแพตช์เสร็จสิ้น</string>
-    <string name="settings_notifications_patching_desc">แจ้งเตือนเมื่อการแพตช์สำเร็จหรือล้มเหลว</string>
+    <string name="settings_notifications_patching_desc">แจ้งเตือนเมื่อการแพตช์แบบเดี่ยวหรือแบบชุดสำเร็จหรือล้มเหลว</string>
     <string name="settings_notifications_install_title">การติดตั้งเสร็จสิ้นหรือล้มเหลว</string>
     <string name="settings_notifications_install_desc">แจ้งเตือนเมื่อการติดตั้งบนอุปกรณ์เสร็จสิ้นหรือล้มเหลว</string>
     <string name="settings_notifications_sound_title">เล่นเสียง</string>
@@ -979,6 +1063,7 @@
     <string name="settings_cache_desc_logs">ไฟล์บันทึกของแอปและการดัมพ์ logcat ของอุปกรณ์</string>
     <string name="settings_cache_desc_app_icons">ไอคอนจาก APK, อุปกรณ์ และ Play Store</string>
     <string name="settings_cache_desc_avatars">แคชอวตารของผู้สนับสนุนและผู้ช่วยเหลือ</string>
+    <string name="settings_cache_desc_translations">แคชการแปลของบันทึกการเปลี่ยนแปลงและคำอธิบายแพตช์</string>
     <string name="settings_cache_desc_downloaded_apks">APK ต้นฉบับที่ดาวน์โหลดโดยแอป helper</string>
     <string name="settings_preview_title">ตัวอย่างแบบเรียลไทม์</string>
     <string name="settings_preview_subtitle">การเปลี่ยนแปลงจะมีผลทันที</string>
@@ -1016,13 +1101,21 @@
     <string name="notification_installed_title">ติดตั้ง %1$s แล้ว</string>
     <string name="notification_installed_body">ติดตั้งแล้วเมื่อ %1$s</string>
     <string name="notification_install_failed_title">ไม่สามารถติดตั้ง %1$s ได้</string>
+    <string name="notification_batch_patch_partial_title">การแพตช์เป็นชุดเสร็จสิ้นแล้ว</string>
+    <string name="notification_batch_patch_partial_body">%1$d ถูกแพตช์, %2$d ล้มเหลว</string>
+    <string name="notification_batch_install_partial_body">%1$d ล้มเหลวบน %2$s</string>
+    <string name="notification_mounted_title">%1$s ถูกเมานต์แล้ว</string>
+    <string name="notification_mounted_body">เมานต์บน %1$s</string>
+    <string name="notification_mount_failed_title">ไม่สามารถเมานต์ %1$s ได้</string>
     <string name="notification_test_title">การแจ้งเตือนทดสอบ</string>
     <string name="notification_test_body">การแจ้งเตือนจะปรากฏที่นี่เมื่อการแพตช์หรือการติดตั้งในพื้นหลังเสร็จสิ้น</string>
     <!-- Settings - Appearance -->
     <string name="settings_section_language">ภาษา</string>
     <string name="settings_language_dialog_title">ภาษาของแอป</string>
     <string name="settings_language_translate_title">ช่วยแปล Morphe</string>
-    <string name="settings_language_search_no_results">ไม่พบผลลัพธ์</string>
+    <string name="settings_language_search_no_matches">ไม่พบภาษาที่ตรงกับ "%1$s"</string>
+    <string name="settings_appearance_translation_language">แปลเนื้อหาเป็น</string>
+    <string name="settings_appearance_translation_language_automatic_description">ภาษาของแอป หรือภาษาของระบบในขณะที่แอปเป็นภาษาอังกฤษ</string>
     <string name="settings_section_theme">ธีม</string>
     <string name="settings_appearance_theme_mode">โหมดธีม</string>
     <string name="settings_theme_light">สว่าง</string>
@@ -1042,7 +1135,7 @@
     <string name="settings_accent_remove_color_description">ลบสีที่บันทึกไว้</string>
     <string name="settings_section_app_cards">การ์ดแอป</string>
     <string name="settings_app_cards_color_all">สีสำหรับทุกการ์ด</string>
-    <string name="settings_app_cards_color_all_desc">การ์ดที่คุณปรับแต่งเองจะคงสีของตัวเองไว้</string>
+    <string name="settings_app_cards_reset_overrides">รีเซ็ตการตั้งค่าที่เขียนทับ</string>
     <string name="settings_toggle_app_icons_label">ดาวน์โหลดไอคอนแอปที่หายไป</string>
     <string name="settings_toggle_app_icons_desc">ดึงไอคอน Play Store จาก publicmetadata.co.uk สำหรับแอปที่ไม่พบในเครื่องหรือในอุปกรณ์ที่เชื่อมต่อ โดยจะแคชไว้ 30 วัน และจะส่งชื่อแพ็กเกจของแอป เมื่อปิดการใช้งาน แอปจะแสดงไอคอนเริ่มต้น</string>
     <string name="settings_appearance_more_apps_card">การ์ดแอปเพิ่มเติม</string>
@@ -1062,6 +1155,8 @@
     <string name="settings_background_particles">อนุภาค</string>
     <string name="settings_background_lava">โคมไฟลาวา</string>
     <string name="settings_background_matrix">เมทริกซ์</string>
+    <string name="settings_background_halloween">ฮาโลวีน</string>
+    <string name="settings_background_fireworks">ดอกไม้ไฟ</string>
     <string name="settings_background_random">สุ่ม</string>
     <string name="settings_background_random_active">กำลังเล่น %1$s อยู่ในขณะนี้</string>
     <string name="settings_background_random_interval_title">เปลี่ยนพื้นหลัง</string>
@@ -1073,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">เปลี่ยนทุกๆ สามวันตามปฏิทินท้องถิ่น</string>
     <string name="settings_toggle_parallax_label">เอฟเฟกต์พารัลแลกซ์</string>
     <string name="settings_toggle_parallax_desc">พื้นหลังเคลื่อนที่ตามเมาส์</string>
+    <string name="settings_appearance_seasonal_themes">ธีมตามเทศกาล</string>
+    <string name="settings_appearance_seasonal_themes_description">พื้นหลังและคำอวยพรตามเทศกาลในช่วงวันหยุด</string>
+    <string name="settings_appearance_seasonal_background_notice">พื้นหลัง %1$s จะแสดงจนถึง %2$s ขณะที่เปิดธีมตามเทศกาลอยู่</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">โหมดเชี่ยวชาญ</string>
     <string name="settings_toggle_expert_mode_desc">ควบคุมการเลือกและการกำหนดค่าแพตช์ได้เต็มที่</string>
@@ -1134,12 +1232,15 @@
     <string name="settings_cache_confirm_app_icons_title">ล้างแคชไอคอนแอปหรือไม่?</string>
     <string name="settings_cache_confirm_app_icons_message">การดำเนินการนี้จะลบไอคอนแอปทั้งหมด รวมถึงไอคอนที่ดาวน์โหลดจาก Play Store โดยไอคอนจะกลับมาเมื่อมีการแสดงแอปอีกครั้ง</string>
     <string name="settings_cache_category_downloaded_apks">APK ที่ดาวน์โหลดแล้ว</string>
+    <string name="settings_cache_category_translations">คำแปล</string>
     <string name="settings_cache_confirm_downloaded_apks_title">ลบ APK ที่ดาวน์โหลดแล้วหรือไม่?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">การดำเนินการนี้จะลบ APK ต้นฉบับที่ดาวน์โหลดโดยแอป helper ส่วนไฟล์ต้นฉบับที่เก็บไว้และแอปที่แพตช์แล้วจะไม่ได้รับผลกระทบ</string>
+    <string name="settings_cache_confirm_translations_title">ล้างคำแปลหรือไม่?</string>
+    <string name="settings_cache_confirm_translations_message">สิ่งนี้จะลบคำแปลของบันทึกการเปลี่ยนแปลงและรายละเอียดแพตช์ที่แคชไว้ ซึ่งจะถูกดึงมาใหม่อีกครั้งเมื่อจำเป็น</string>
     <string name="settings_cache_category_cleared">ล้าง %1$s แล้ว</string>
     <string name="settings_cache_category_clear_failed">ไม่สามารถล้าง %1$s ได้</string>
     <string name="settings_cache_confirm_title">ล้างแคชหรือไม่?</string>
-    <string name="settings_cache_confirm_message">การดำเนินการนี้จะลบแพตช์ที่ดาวน์โหลด, APK ที่ดาวน์โหลด, บันทึก, ไฟล์ชั่วคราว, ไอคอนแอป และรูปโปรไฟล์ โดยแพตช์ ไอคอน และรูปโปรไฟล์จะถูกดาวน์โหลดอีกครั้งเมื่อจำเป็น</string>
+    <string name="settings_cache_confirm_message">สิ่งนี้จะลบแพตช์ที่ดาวน์โหลด, APK ที่ดาวน์โหลด, บันทึก, ไฟล์ชั่วคราว, ไอคอนแอป, อวตาร์ และคำแปล โดยแพตช์ ไอคอน อวตาร์ และคำแปลจะถูกดาวน์โหลดอีกครั้งเมื่อจำเป็น</string>
     <string name="settings_storage_open_app_data_button">เปิดข้อมูลแอป</string>
     <string name="settings_storage_open_logs_button">เปิดบันทึก</string>
     <string name="settings_section_about">เกี่ยวกับ</string>
@@ -1400,7 +1501,7 @@
     <string name="handoff_unmount">เลิกเมานต์</string>
     <string name="handoff_another_phone">อุปกรณ์อื่น</string>
     <string name="handoff_fail_other_key_title">%1$s บน %2$s ใช้คีย์ที่แตกต่างกัน</string>
-    <string name="handoff_fail_other_key_desc">แอปที่ติดตั้งถูกลงนามด้วยคีย์ที่แตกต่างกัน โปรดเปลี่ยนแอป หรือลงนามด้วย keystore เดียวกัน</string>
+    <string name="handoff_fail_other_key_desc">แอปที่ติดตั้งถูกลงชื่อด้วยคีย์ที่แตกต่างกัน ให้แทนที่แอปดังกล่าว หรือลงชื่อด้วย keystore เดียวกัน หาก Morphe Manager เป็นผู้แพตช์ ให้ส่งออกคีย์จากที่นั่นใน การตั้งค่า → สำรองข้อมูล → คีย์ลงชื่อ เลือกคีย์นั้นในการตั้งค่าการลงชื่อที่นี่ แล้วแพตช์อีกครั้ง</string>
     <string name="handoff_fail_version_title">เวอร์ชันของ %1$s เดิมไม่ตรงกัน</string>
     <string name="handoff_fail_version_desc">การติดตั้ง Root mount ต้องใช้เวอร์ชันเดียวกับ APK นี้ โปรดอัปเดตแอปเดิมจาก Google Play ก่อน</string>
     <string name="handoff_fail_no_stock_title">ไม่ได้ติดตั้ง %1$s เดิม</string>
@@ -1414,7 +1515,7 @@
     <string name="handoff_copy_error">ข้อผิดพลาดการคัดลอก</string>
     <string name="handoff_signing_settings">การตั้งค่าการลงนาม</string>
     <string name="handoff_other_key_title">%2$s บน %1$s ใช้คีย์ที่แตกต่างกัน</string>
-    <string name="handoff_other_key_desc">Android ไม่สามารถอัปเดตแอปที่ลงลายเซ็นด้วยคีย์ที่แตกต่างกันได้ ให้แทนที่แอปเดิม หรือลงลายเซ็นด้วย keystore เดียวกัน</string>
+    <string name="handoff_other_key_desc">Android ไม่สามารถอัปเดตแอปที่ลงชื่อด้วยคีย์ที่แตกต่างกันได้ ให้แทนที่แอปที่มีอยู่ หรือลงชื่อด้วย keystore เดียวกัน หาก Morphe Manager เป็นผู้แพตช์ ให้ส่งออกคีย์จากที่นั่นใน การตั้งค่า → สำรองข้อมูล → คีย์ลงชื่อ เลือกคีย์นั้นในการตั้งค่าการลงชื่อที่นี่ แล้วแพตช์อีกครั้ง</string>
     <string name="handoff_replace_and_install">แทนที่และติดตั้ง</string>
     <string name="handoff_wipe_title">ถอนการติดตั้ง %1$s จาก %2$s ก่อน</string>
     <string name="handoff_wipe_desc">การถอนการติดตั้งจะลบข้อมูลแอปทั้งหมดอย่างถาวร แอปที่ถูกแพตช์จะเริ่มต้นใหม่ทั้งหมด</string>
@@ -1553,4 +1654,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">ดาวน์โหลดโดย</string>
     <string name="download_helper_other_version">ขอ %1$s · เวอร์ชันนี้ได้รับการรองรับเช่นกัน</string>
+    <!-- Content translation -->
+    <string name="automatic">อัตโนมัติ</string>
+    <string name="content_translate">แปล</string>
+    <string name="content_show_original">ต้นฉบับ</string>
+    <string name="content_translation_failed">แปลไม่สำเร็จ: %1$s</string>
+    <string name="content_translation_no_network">ไม่มีการเชื่อมต่ออินเทอร์เน็ต</string>
 </resources>

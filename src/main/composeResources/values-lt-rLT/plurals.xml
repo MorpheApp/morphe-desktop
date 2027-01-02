@@ -7,16 +7,16 @@
         <item quantity="other">Nepavyko įkelti %1$d pataisų šaltinio. Naudojami tie, kurie buvo įkelti sėkmingai</item>
     </plurals>
     <plurals name="home_inspector_device_patched_count">
-        <item quantity="one">įdengta %1$d pataisyta programėlė</item>
-        <item quantity="few">įdengta %1$d pataisytos programėlės</item>
-        <item quantity="many">įdengta %1$d pataisytų programėlių</item>
-        <item quantity="other">įdengta %1$d pataisytų programėlių</item>
+        <item quantity="one">įdiegta %1$d pataisyta programėlė</item>
+        <item quantity="few">įdiegta %1$d pataisytos programėlės</item>
+        <item quantity="many">įdiegta %1$d pataisytų programėlių</item>
+        <item quantity="other">įdiegta %1$d pataisytų programėlių</item>
     </plurals>
     <plurals name="home_blocked_source_subtitle">
-        <item quantity="one">%1$d blokuotas pataikymo šaltinis buvo išjungtas. Peržiūrėkite ir pašalinkite jį skiltyje "Šaltiniai"</item>
-        <item quantity="few">%1$d blokuoti pataikymo šaltiniai buvo išjungti. Peržiūrėkite ir pašalinkite juos skiltyje "Šaltiniai"</item>
-        <item quantity="many">%1$d blokuoti pataikymo šaltiniai buvo išjungti. Peržiūrėkite ir pašalinkite juos skiltyje "Šaltiniai"</item>
-        <item quantity="other">%1$d blokuoti pataikymo šaltiniai buvo išjungti. Peržiūrėkite ir pašalinkite juos skiltyje "Šaltiniai"</item>
+        <item quantity="one">%1$d blokuotas pataisymų šaltinis buvo išjungtas. Peržiūrėkite ir pašalinkite jį skiltyje "Šaltiniai"</item>
+        <item quantity="few">%1$d blokuoti pataisymų šaltiniai buvo išjungti. Peržiūrėkite ir pašalinkite juos skiltyje "Šaltiniai"</item>
+        <item quantity="many">%1$d blokuoti pataisymų šaltiniai buvo išjungti. Peržiūrėkite ir pašalinkite juos skiltyje "Šaltiniai"</item>
+        <item quantity="other">%1$d blokuoti pataisymų šaltiniai buvo išjungti. Peržiūrėkite ir pašalinkite juos skiltyje "Šaltiniai"</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Išsaugota %1$d eilutė į %2$s</item>
@@ -29,6 +29,12 @@
         <item quantity="few">%1$d šaltiniai</item>
         <item quantity="many">%1$d šaltinio</item>
         <item quantity="other">%1$d šaltinių</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d šaltinis pridėtas</item>
+        <item quantity="few">%1$d šaltiniai pridėti</item>
+        <item quantity="many">%1$d šaltinių pridėta</item>
+        <item quantity="other">%1$d šaltinių pridėta</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d biblioteka</item>
@@ -58,7 +64,7 @@
         <item quantity="one">%1$d nustatymas atitinka "%2$s"</item>
         <item quantity="few">%1$d nustatymai atitinka "%2$s"</item>
         <item quantity="many">%1$d nustatymai atitinka "%2$s"</item>
-        <item quantity="other">%1$d nustatymai atitinka "%2$s"</item>
+        <item quantity="other">%1$d nustatymų atitinka "%2$s"</item>
     </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d kortelė perrašo tai</item>
@@ -70,7 +76,7 @@
         <item quantity="one">Atsisiųsti %1$d rinkinį</item>
         <item quantity="few">Atsisiųsti %1$d rinkinius</item>
         <item quantity="many">Atsisiųsti %1$d rinkinių</item>
-        <item quantity="other">Atsisiųsti %1$d rinkinio</item>
+        <item quantity="other">Atsisiųsti %1$d rinkinių</item>
     </plurals>
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="one">%1$d branduolys</item>
@@ -118,7 +124,7 @@
         <item quantity="one">%1$d funkcija</item>
         <item quantity="few">%1$d funkcijos</item>
         <item quantity="many">%1$d funkcijų</item>
-        <item quantity="other">%1$d funkcijos</item>
+        <item quantity="other">%1$d funkcijų</item>
     </plurals>
     <plurals name="changelog_fix_count">
         <item quantity="one">%1$d pataisymas</item>
@@ -128,7 +134,7 @@
     </plurals>
     <plurals name="changelog_performance_count">
         <item quantity="one">%1$d optimizavimas</item>
-        <item quantity="few">%1$d optimizavimų</item>
+        <item quantity="few">%1$d optimizavimai</item>
         <item quantity="many">%1$d optimizavimų</item>
         <item quantity="other">%1$d optimizavimų</item>
     </plurals>
@@ -142,13 +148,13 @@
         <item quantity="one">%1$d versija naujesnė už</item>
         <item quantity="few">%1$d versijos naujesnės už</item>
         <item quantity="many">%1$d versijų naujesnės už</item>
-        <item quantity="other">%1$d versijos naujesnės už</item>
+        <item quantity="other">%1$d versijų naujesnės už</item>
     </plurals>
     <plurals name="versions_older_than">
         <item quantity="one">%1$d versija senesnė už</item>
         <item quantity="few">%1$d versijos senesnės už</item>
         <item quantity="many">%1$d versijų senesnės už</item>
-        <item quantity="other">%1$d versijos senesnės už</item>
+        <item quantity="other">%1$d versijų senesnės už</item>
     </plurals>
     <plurals name="versions_patch_count">
         <item quantity="one">%1$d pataisa</item>
@@ -158,7 +164,7 @@
     </plurals>
     <plurals name="versions_app_count">
         <item quantity="one">%1$d programėlė</item>
-        <item quantity="few">%1$d programėlių</item>
+        <item quantity="few">%1$d programėlės</item>
         <item quantity="many">%1$d programų</item>
         <item quantity="other">%1$d programų</item>
     </plurals>
@@ -178,7 +184,7 @@
         <item quantity="one">%1$d programa eilėje</item>
         <item quantity="few">%1$d programos eilėje</item>
         <item quantity="many">%1$d programos eilėje</item>
-        <item quantity="other">%1$d programos eilėje</item>
+        <item quantity="other">%1$d programų eilėje</item>
     </plurals>
     <plurals name="batch_selected_count">
         <item quantity="one">pasirinkta %1$d</item>
@@ -223,5 +229,71 @@
         <item quantity="few">+%1$s commitai</item>
         <item quantity="many">+%1$s commitų</item>
         <item quantity="other">+%1$s commitų</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Rodyti %1$d paslėptą programėlę</item>
+        <item quantity="few">Rodyti %1$d paslėptas programėles</item>
+        <item quantity="many">Rodyti %1$d paslėptas programėles</item>
+        <item quantity="other">Rodyti %1$d paslėptų programėlių</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d programėlė paslėpta</item>
+        <item quantity="few">%1$d programėlės paslėptos</item>
+        <item quantity="many">%1$d programos paslėptos</item>
+        <item quantity="other">%1$d programų paslėptos</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d programa atslėpta</item>
+        <item quantity="few">%1$d programos atslėptos</item>
+        <item quantity="many">%1$d programos atslėptos</item>
+        <item quantity="other">%1$d programų atslėptos</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d paslėpta programa grįš į jūsų programų sąrašą</item>
+        <item quantity="few">Visos %1$d paslėptos programos grįš į jūsų programų sąrašą</item>
+        <item quantity="many">Visos %1$d paslėptos programos grįš į jūsų programų sąrašą</item>
+        <item quantity="other">Visos %1$d paslėptų programėlių grįš į jūsų programėlių sąrašą</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d programa pataisyta</item>
+        <item quantity="few">%1$d programos pataisytos</item>
+        <item quantity="many">%1$d programos pataisytos</item>
+        <item quantity="other">%1$d programų pataisytos</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Nepavyko pataisyti %1$d programos</item>
+        <item quantity="few">Nepavyko pataisyti %1$d programų</item>
+        <item quantity="many">Nepavyko pataisyti %1$d programų</item>
+        <item quantity="other">Nepavyko pataisyti %1$d programų</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d programėlė įdiegta</item>
+        <item quantity="few">%1$d programėlės įdiegtos</item>
+        <item quantity="many">%1$d programos įdiegtos</item>
+        <item quantity="other">%1$d programų įdiegtos</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Nepavyko įdiegti %1$d programos</item>
+        <item quantity="few">Nepavyko įdiegti %1$d programų</item>
+        <item quantity="many">Nepavyko įdiegti %1$d programų</item>
+        <item quantity="other">Nepavyko įdiegti %1$d programų</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Įdiegta %1$d iš %2$d programos</item>
+        <item quantity="few">Įdiegta %1$d iš %2$d programų</item>
+        <item quantity="many">Įdiegta %1$d iš %2$d programų</item>
+        <item quantity="other">Įdiegta %1$d iš %2$d programų</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s įdiegta į %2$d iš %3$d įrenginio</item>
+        <item quantity="few">%1$s įdiegta į %2$d iš %3$d įrenginių</item>
+        <item quantity="many">%1$s įdiegta į %2$d iš %3$d įrenginių</item>
+        <item quantity="other">%1$s įdiegtas %2$d iš %3$d įrenginių</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s sumontuotas %2$d iš %3$d įrenginio</item>
+        <item quantity="few">%1$s sumontuotas %2$d iš %3$d įrenginių</item>
+        <item quantity="many">%1$s sumontuotas %2$d iš %3$d įrenginių</item>
+        <item quantity="other">%1$s sumontuotas %2$d iš %3$d įrenginių</item>
     </plurals>
 </resources>

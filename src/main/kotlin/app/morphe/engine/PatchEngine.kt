@@ -10,6 +10,7 @@ package app.morphe.engine
 
 import app.morphe.engine.apk.ApkInspector
 import app.morphe.engine.apk.ApkOutputNaming
+import app.morphe.engine.apk.ApkSignature
 import app.morphe.engine.apk.BundleFormats
 import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.engine.options.PatchBundle
@@ -39,6 +40,7 @@ import app.morphe.patcher.logging.toMorpheLogger
 import app.morphe.patcher.patch.FormFactor
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.appliesTo
+import app.morphe.patcher.patch.namedDependencies
 import app.morphe.patcher.patch.narrowingFormFactor
 import app.morphe.patcher.patch.setOptions
 import app.morphe.patcher.patch.supports
@@ -135,6 +137,8 @@ object PatchEngine {
         val patchOptions: Map<String, Map<String, Any?>> = emptyMap(),
         val flatPatchOptions: Map<String, String> = emptyMap(),
         val unsigned: Boolean = false,
+        /** Gives the output the signature of [inputApk] in place of a new one, even if [unsigned] is set. */
+        val keepSignature: Boolean = false,
         val mount: Boolean = false,
         val signerName: String = DEFAULT_SIGNER_NAME,
         val keystoreDetails: ApkUtils.KeyStoreDetails? = null,
@@ -157,7 +161,7 @@ object PatchEngine {
             get() = PatchStep.entries.filter { step ->
                 when (step) {
                     PatchStep.MERGING_SPLITS -> BundleFormats.isBundle(inputApk)
-                    PatchStep.SIGNING -> !unsigned
+                    PatchStep.SIGNING -> !unsigned || keepSignature
                     else -> true
                 }
             }
@@ -234,34 +238,26 @@ object PatchEngine {
             resolveOutputApk(config, outputBaseDir = outputBaseDir, createOutputDir = false).absolutePath
         }
 
+        fun signingFailure(message: String) = Result(
+            success = false,
+            outputPath = failureOutputPath,
+            packageName = "",
+            packageVersion = "",
+            stepResults = listOf(StepResult(PatchStep.SIGNING, false, message)),
+            failureReason = message,
+            failureDetail = message,
+        )
+
         // Verify custom keystore exists before starting.
-        if (!config.unsigned && config.keystoreDetails != null &&
+        if (!config.unsigned && !config.keepSignature && config.keystoreDetails != null &&
             config.keystoreDetails.keyStore != MorpheData.defaultKeystoreFile
         ) {
             val customKeystore = config.keystoreDetails.keyStore
             if (!customKeystore.exists()) {
-                val msg = "Keystore file not found at ${customKeystore.absolutePath}"
-                return@withContext Result(
-                    success = false,
-                    outputPath = failureOutputPath,
-                    packageName = "",
-                    packageVersion = "",
-                    stepResults = listOf(StepResult(PatchStep.SIGNING, false, msg)),
-                    failureReason = msg,
-                    failureDetail = msg,
-                )
+                return@withContext signingFailure("Keystore file not found at ${customKeystore.absolutePath}")
             }
             if (!customKeystore.canRead()) {
-                val msg = "Keystore file is not readable: ${customKeystore.absolutePath}"
-                return@withContext Result(
-                    success = false,
-                    outputPath = failureOutputPath,
-                    packageName = "",
-                    packageVersion = "",
-                    stepResults = listOf(StepResult(PatchStep.SIGNING, false, msg)),
-                    failureReason = msg,
-                    failureDetail = msg,
-                )
+                return@withContext signingFailure("Keystore file is not readable: ${customKeystore.absolutePath}")
             }
         }
 
@@ -319,6 +315,14 @@ object PatchEngine {
             patcherLogger.addHandler(patcherLogHandler)
 
             try {
+                // Read before patching, so that an APK with no signature to keep fails right away
+                val originalSignature = if (config.keepSignature) {
+                    ApkSignature.read(config.inputApk, tempDir)
+                        ?: return@withContext signingFailure("${config.inputApk.name} has no signature to keep")
+                } else {
+                    null
+                }
+
                 val actualInputApk = if (PatchStep.MERGING_SPLITS in config.steps) {
                     report(PatchEvent.StepStarted(PatchStep.MERGING_SPLITS))
                     info("Merging split APK bundle...")
@@ -535,16 +539,21 @@ object PatchEngine {
                             writePatchBundles(config.optionsFile, patchesSnapshotForFinally)
                         }
                     }
-                    val filtered = filterPatches(
+                    val filtered = filterBundlePatches(
                         patches = config.patches,
+                        names = emptyMap(),
                         packageName = packageName,
                         packageVersion = packageVersion,
                         packageVersionCode = packageVersionCode,
                         formFactor = config.patches.narrowingFormFactor(packageName, config.inputApk),
-                        enabledPatches = config.enabledPatches,
-                        disabledPatches = config.disabledPatches,
-                        exclusiveMode = config.exclusiveMode,
-                        forceCompatibility = config.forceCompatibility,
+                        enabledNames = config.enabledPatches,
+                        enabledIndices = emptySet(),
+                        disabledNames = config.disabledPatches,
+                        disabledIndices = emptySet(),
+                        jsonEnabledPatches = emptySet(),
+                        jsonDisabledPatches = emptySet(),
+                        exclusive = config.exclusiveMode,
+                        force = config.forceCompatibility,
                         log = ::info,
                     )
                     val jsonOptions = config.optionsFile?.takeIf { it.exists() }?.let { file ->
@@ -655,29 +664,34 @@ object PatchEngine {
                         Config.DEFAULT_KEYSTORE_PASSWORD,
                     )
 
-                    if (!rawKeystore.keyStore.exists() && rawKeystore.keyStore != MorpheData.defaultKeystoreFile) {
+                    if (originalSignature == null && !rawKeystore.keyStore.exists() && rawKeystore.keyStore != MorpheData.defaultKeystoreFile) {
                         val msg = "Keystore file not found at ${rawKeystore.keyStore.absolutePath}"
                         stepResults.add(StepResult(PatchStep.SIGNING, false, msg))
                         return@withContext earlyResult("Signing failed: $msg", msg)
                     }
 
                     try {
-                        // The patcher reads PKCS12, BKS and JKS keystores as they are.
-                        // The APK is signed in place: a failed attempt, such as one with the wrong
-                        // keystore password, throws before the file is modified, so the legacy retry
-                        // signs the same unsigned APK.
-                        signWithLegacyFallback(
-                            primary = rawKeystore,
-                            allowLegacyFallback = config.keystoreDetails == null ||
-                                (rawKeystore.alias == Config.DEFAULT_KEYSTORE_ALIAS &&
-                                 rawKeystore.password == Config.DEFAULT_KEYSTORE_PASSWORD),
-                        ) { details ->
-                            ApkUtils.signApk(
-                                rebuiltApk,
-                                rebuiltApk,
-                                config.signerName,
-                                details,
-                            )
+                        if (originalSignature != null) {
+                            info("Keeping the original signature (${originalSignature.schemes.joinToString()})...")
+                            originalSignature.writeTo(rebuiltApk)
+                        } else {
+                            // The patcher reads PKCS12, BKS and JKS keystores as they are.
+                            // The APK is signed in place: a failed attempt, such as one with the wrong
+                            // keystore password, throws before the file is modified, so the legacy retry
+                            // signs the same unsigned APK.
+                            signWithLegacyFallback(
+                                primary = rawKeystore,
+                                allowLegacyFallback = config.keystoreDetails == null ||
+                                    (rawKeystore.alias == Config.DEFAULT_KEYSTORE_ALIAS &&
+                                     rawKeystore.password == Config.DEFAULT_KEYSTORE_PASSWORD),
+                            ) { details ->
+                                ApkUtils.signApk(
+                                    rebuiltApk,
+                                    rebuiltApk,
+                                    config.signerName,
+                                    details,
+                                )
+                            }
                         }
                         stepResults.add(StepResult(PatchStep.SIGNING, true))
                     } catch (e: CancellationException) {
@@ -748,6 +762,7 @@ object PatchEngine {
                             formFactor = resolvedFormFactor,
                             inputApkPath = (keptOriginalApk ?: config.inputApk).absolutePath,
                             outputApkPath = finalApk.absolutePath,
+                            outputInAppFolder = config.outputApk == null && config.outputNameFormat.folderPerApp,
                             outputApkSha256 = sha,
                             outputApkSize = if (size > 0L) size else finalApk.length(),
                             patchSelectionByBundle = config.historyMetadata?.patchSelectionByBundle ?: emptyMap(),
@@ -836,7 +851,9 @@ object PatchEngine {
         exclusive: Boolean,
         force: Boolean,
         log: (String) -> Unit,
-    ): Set<Patch> = buildSet {
+    ): Set<Patch> {
+        val selected = mutableMapOf<Patch, String>()
+        val disabled = mutableMapOf<Patch, String>()
         val enabledLower = enabledNames.map { it.lowercase() }.toSet()
         val disabledLower = disabledNames.map { it.lowercase() }.toSet()
 
@@ -849,14 +866,14 @@ object PatchEngine {
 
             val isCliDisabled = patchNameLower in disabledLower || i in disabledIndices
             if (isCliDisabled) {
-                log("Skipping disabled: $patchName")
+                disabled[patch] = patchName
                 return@patchLoop
             }
 
             val isCliEnabled = patchNameLower in enabledLower || i in enabledIndices
             val isJsonDisabled = !isCliEnabled && patchNameLower in jsonDisabledPatches
             if (isJsonDisabled) {
-                log("Skipping disabled: $patchName (from options file)")
+                disabled[patch] = "$patchName (from options file)"
                 return@patchLoop
             }
 
@@ -864,50 +881,32 @@ object PatchEngine {
             val isEnabled = !exclusive && patch.default
 
             if (!(isEnabled || isCliEnabled || isJsonEnabled)) {
-                log("Skipping disabled: $patchName (default)")
+                disabled[patch] = "$patchName (default)"
                 return@patchLoop
             }
 
-            add(patch)
+            selected[patch] = patchName
         }
+
+        logDisabled(disabled, selected, log)
+        return selected.keys
     }
 
-    private fun filterPatches(
-        patches: Set<Patch>,
-        packageName: String,
-        packageVersion: String,
-        packageVersionCode: Long?,
-        formFactor: FormFactor?,
-        enabledPatches: Set<String>,
-        disabledPatches: Set<String>,
-        exclusiveMode: Boolean,
-        forceCompatibility: Boolean,
-        log: (String) -> Unit,
-    ): Set<Patch> = buildSet {
-        val disabledLower = disabledPatches.map { it.lowercase() }.toSet()
-        val enabledLower = enabledPatches.map { it.lowercase() }.toSet()
+    /**
+     * Logs the [disabled] patches, both maps holding the label of each patch. One that a [selected]
+     * patch depends on is still applied, so it is not logged as skipped.
+     */
+    private fun logDisabled(disabled: Map<Patch, String>, selected: Map<Patch, String>, log: (String) -> Unit) {
+        val dependents = selected
+            .flatMap { [patch, label] -> patch.namedDependencies().map { it to label } }
+            .groupBy({ it.first }, { it.second })
 
-        patches.forEach patchLoop@{ patch ->
-            val patchName = patch.name ?: return@patchLoop
-            val patchNameLower = patchName.lowercase()
-
-            if (!isPatchCompatible(patch, patchName, packageName, packageVersion, packageVersionCode, formFactor, forceCompatibility, log)) {
-                return@patchLoop
-            }
-
-            if (patchNameLower in disabledLower) {
-                log("Skipping disabled: $patchName")
-                return@patchLoop
-            }
-
-            val isManuallyEnabled = patchNameLower in enabledLower
-            val isEnabledByDefault = !exclusiveMode && patch.default
-
-            if (!(isEnabledByDefault || isManuallyEnabled)) {
-                return@patchLoop
-            }
-
-            add(patch)
+        disabled.forEach { [patch, label] ->
+            val requiredBy = dependents[patch]
+            log(
+                if (requiredBy == null) "Skipping disabled: $label"
+                else "Including disabled: $label, required by ${requiredBy.joinToString()}"
+            )
         }
     }
 

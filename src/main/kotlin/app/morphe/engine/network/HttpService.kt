@@ -11,6 +11,7 @@ import io.ktor.client.HttpClient
 import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.get
 import io.ktor.client.request.head
+import io.ktor.client.request.header
 import io.ktor.client.request.headers
 import io.ktor.client.request.prepareGet
 import io.ktor.client.statement.HttpResponse
@@ -110,8 +111,8 @@ class HttpService(
     }
 
     /**
-     * Streams [url] directly to [saveLocation] via a `.part` file, avoiding buffering
-     * large files in memory. Incomplete files are deleted on failure.
+     * Streams [url] to [saveLocation] via a `.part` file, resuming with HTTP `Range` on retry when
+     * the server's strong ETag matches. Deletes the `.part` file on failure.
      */
     suspend fun downloadToFile(
         url: String,
@@ -121,15 +122,40 @@ class HttpService(
     ): File {
         saveLocation.parentFile?.mkdirs()
         val part = File(saveLocation.parentFile, "${saveLocation.name}.part")
+        // Strong ETag for the partial bytes in `part`, or null if range resume isn't safe.
+        var partETag: String? = null
         try {
             withRetry("download ${saveLocation.name}") {
-                http.prepareGet(url) { builder() }.execute { response ->
+                val offset = if (partETag != null) part.length() else 0L
+                if (offset > 0) Logger.info("Resuming download of ${saveLocation.name} at $offset bytes")
+                http.prepareGet(url) {
+                    builder()
+                    if (offset > 0) header(HttpHeaders.Range, "bytes=$offset-")
+                }.execute { response ->
+                    // Verify ETag manually since GitHub ignores If-Range.
+                    val resumed = offset > 0 &&
+                        response.status == HttpStatusCode.PartialContent &&
+                        response.headers[HttpHeaders.ETag] == partETag &&
+                        response.headers[HttpHeaders.ContentRange]?.startsWith("bytes $offset-") == true
+                    if (offset > 0 && !resumed &&
+                        (response.status == HttpStatusCode.PartialContent ||
+                            response.status == HttpStatusCode.RequestedRangeNotSatisfiable)
+                    ) {
+                        partETag = null
+                        throw IOException("Cannot resume ${saveLocation.name} at $offset bytes")
+                    }
                     response.throwIfError(url)
-                    val contentLength = response.headers[HttpHeaders.ContentLength]?.toLongOrNull()
+                    val bodyLength = response.headers[HttpHeaders.ContentLength]?.toLongOrNull()
+                    if (!resumed) {
+                        // Require a strong ETag and Content-Length (missing length may mean transparently decoded bytes whose offsets won't match Range).
+                        partETag = response.headers[HttpHeaders.ETag]
+                            ?.takeIf { bodyLength != null && !it.startsWith("W/") }
+                    }
+                    val startAt = if (resumed) offset else 0L
                     withContext(Dispatchers.IO) {
-                        FileOutputStream(part, false).use { out ->
+                        FileOutputStream(part, resumed).use { out ->
                             response.bodyAsChannel().toInputStream().use { input ->
-                                copyStreaming(input, out, contentLength, onProgress)
+                                copyStreaming(input, out, bodyLength?.plus(startAt), onProgress, startAt)
                             }
                         }
                     }
@@ -306,9 +332,10 @@ class HttpService(
         output: OutputStream,
         contentLength: Long?,
         onProgress: ((bytesRead: Long, contentLength: Long?) -> Unit)?,
+        startAt: Long = 0L,
     ) {
         val buffer = ByteArray(64 * 1024)
-        var total = 0L
+        var total = startAt
         var lastBytes = 0L
         var lastAt = 0L
         while (true) {

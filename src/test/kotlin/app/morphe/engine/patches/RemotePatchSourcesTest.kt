@@ -14,6 +14,7 @@ import com.sun.net.httpserver.HttpExchange
 import com.sun.net.httpserver.HttpServer
 import java.net.InetSocketAddress
 import java.nio.file.Files
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -62,12 +63,14 @@ class RemotePatchSourcesTest {
     fun `GitHubPatchSource fetches releases and main or dev manifests`() {
         var acceptValues: List<String> = emptyList()
         var apiVersionHeader: String? = null
+        var seenQuery: String? = null
         withLocalHttp(
             handler = { exchange ->
                 when (exchange.requestURI.path) {
                     "/api/repos/Owner/Repo/releases" -> {
                         acceptValues = exchange.requestHeaders["Accept"]?.toList().orEmpty()
                         apiVersionHeader = exchange.requestHeaders.getFirst("X-GitHub-Api-Version")
+                        seenQuery = exchange.requestURI.rawQuery
                         exchange.respond(
                             200,
                             """
@@ -100,6 +103,7 @@ class RemotePatchSourcesTest {
             val releases = source.listReleases().getOrThrow()
             assertTrue(acceptValues.any { "application/vnd.github+json" in it }, "Accept headers were: $acceptValues")
             assertEquals("2022-11-28", apiVersionHeader)
+            assertEquals("per_page=100", seenQuery)
             assertEquals(listOf("v1.4.0", "v1.5.0-dev.1"), releases.map { it.tagName })
             assertEquals("v1.5.0-dev.1", source.fetchLatestFromManifest(prerelease = true).getOrThrow().tagName)
         }
@@ -145,6 +149,34 @@ class RemotePatchSourcesTest {
             assertEquals(1, releases.size)
             assertEquals(128L, releases.single().assets.single().size)
             assertEquals("v2.0.0", source.fetchLatestFromManifest(prerelease = false).getOrThrow().tagName)
+        }
+    }
+
+    @Test
+    fun `GitLabPatchSource lists a full page but only looks up sizes for the newest 20 releases`() {
+        var seenQuery: String? = null
+        val headRequests = AtomicInteger()
+        withLocalHttp(
+            handler = { exchange ->
+                if (exchange.requestMethod == "HEAD") {
+                    headRequests.incrementAndGet()
+                    exchange.responseHeaders.add("Content-Length", "128")
+                    exchange.respond(200, ByteArray(0), contentType = "application/octet-stream")
+                } else {
+                    seenQuery = exchange.requestURI.rawQuery
+                    val releases = (21 downTo 1).joinToString(",", "[", "]") { n ->
+                        val url = "http://127.0.0.1:${exchange.localAddress.port}/files/$n.mpp"
+                        """{"tag_name":"v1.$n.0","assets":{"links":[{"name":"$n.mpp","direct_asset_url":"$url"}]}}"""
+                    }
+                    exchange.respond(200, releases.toByteArray())
+                }
+            },
+        ) { base, http ->
+            val releases = GitLabPatchSource(http, "Owner/Repo", apiBase = "$base/api").listReleases().getOrThrow()
+            assertEquals("per_page=100", seenQuery)
+            assertEquals(20, headRequests.get())
+            assertEquals(List(20) { 128L } + 0L, releases.map { it.assets.single().size })
+            assertEquals("v1.1.0", releases.last().tagName)
         }
     }
 

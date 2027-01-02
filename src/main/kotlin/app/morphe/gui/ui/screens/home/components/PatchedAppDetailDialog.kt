@@ -52,6 +52,7 @@ import app.morphe.gui.ui.components.MorpheDialogSurface
 import app.morphe.gui.ui.components.MorpheDropdown
 import app.morphe.gui.ui.components.MorpheDropdownItem
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
+import app.morphe.gui.ui.components.MorpheSearchEmptyState
 import app.morphe.gui.ui.components.SlimSearchField
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.ActivePatchSource
@@ -590,12 +591,24 @@ fun PatchedAppDetailDialog(
                                 placeholder = stringResource(Res.string.patches_search_hint),
                             )
                         }
-                        record.patchSelectionByBundle.forEach { [bundle, patches] ->
-                            val shown = patches
-                                .map { patchDisplayName(it) }
-                                .filter { patchSearch.isBlank() || it.contains(patchSearch, ignoreCase = true) }
-                                .sorted()
-                            if (shown.isNotEmpty()) {
+                        val trimmedPatchSearch = patchSearch.trim()
+                        val filteredBundles = remember(record.patchSelectionByBundle, trimmedPatchSearch) {
+                            record.patchSelectionByBundle.mapNotNull { [bundle, patches] ->
+                                val shown = patches
+                                    .map { patchDisplayName(it) }
+                                    .filter { trimmedPatchSearch.isEmpty() || it.contains(trimmedPatchSearch, ignoreCase = true) }
+                                    .sorted()
+                                if (shown.isNotEmpty()) bundle to shown else null
+                            }
+                        }
+                        if (filteredBundles.isEmpty() && trimmedPatchSearch.isNotEmpty()) {
+                            MorpheSearchEmptyState(
+                                compact = true,
+                                subtitle = stringResource(Res.string.patch_selection_search_no_matches, trimmedPatchSearch),
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        } else {
+                            filteredBundles.forEach { [bundle, shown] ->
                                 Text(
                                     text = PatchSourceNaming.sanitize(bundle),
                                     style = MorpheTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),

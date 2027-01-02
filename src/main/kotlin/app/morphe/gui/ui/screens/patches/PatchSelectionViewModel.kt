@@ -82,7 +82,7 @@ class PatchSelectionViewModel(
     private val initialPatchOptions: Map<String, String> = emptyMap(),
     /** Target app version name used for naming and compatibility checks. */
     private val apkVersion: String = "",
-    private val seenPatchesRepository: SeenPatchesRepository = SeenPatchesRepository(),
+    private val seenPatchesRepository: SeenPatchesRepository,
     /** Maps source names to stable source IDs. */
     private val sourceIdsByName: Map<String, String> = emptyMap(),
     private val enabledSources: List<PatchSource> = emptyList(),

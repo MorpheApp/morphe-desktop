@@ -15,6 +15,9 @@
     <string name="close">Cerrar</string>
     <string name="trust">Confiar</string>
     <string name="delete">Eliminar</string>
+    <string name="hide">Ocultar</string>
+    <string name="hidden">Oculto</string>
+    <string name="unhide">Mostrar</string>
     <string name="disabled_while_patching">Desactivado durante el parcheo</string>
     <string name="drop_apk_here">Suelta el APK(s) aquí</string>
     <string name="release_to_drop">Suelta para cargar</string>
@@ -200,6 +203,9 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="home_dialog_uninstall_title">¿Desinstalar %1$s?</string>
     <string name="home_dialog_uninstall_message">Esto elimina %1$s del dispositivo conectado. El APK parcheado en disco y tu historial se conservan, a menos que elijas lo contrario abajo</string>
     <string name="home_dialog_uninstall_also_forget">Eliminar también de Tus aplicaciones</string>
+    <string name="home_dialog_hide_title">¿Ocultar %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s se ocultará de la lista de aplicaciones. Puedes restaurarla en cualquier momento desde la pestaña Ocultos o encontrarla mediante la búsqueda</string>
+    <string name="home_dialog_unhide_all_title">¿Mostrar todas las aplicaciones?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Gestionar fuentes</string>
     <string name="home_header_multi_source_hint">Los parches de todas las fuentes activadas se combinan. Gestiónalos desde el botón de fuentes de arriba</string>
@@ -233,6 +239,10 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="home_filter_all">Todo</string>
     <string name="home_filter_updates">Actualizaciones</string>
     <string name="home_filter_on_device">En el dispositivo</string>
+    <string name="home_filter_hidden">Oculto</string>
+    <string name="home_all_apps_hidden_title">Todas las aplicaciones están ocultas</string>
+    <string name="home_all_apps_hidden_subtitle">Has ocultado todas las aplicaciones del catálogo</string>
+    <string name="home_no_hidden_apps">No hay aplicaciones ocultas</string>
     <string name="home_group_by_source">Por fuente</string>
     <string name="home_group_other">Otro</string>
     <string name="home_card_recommended_version">Recomendado · %1$s</string>
@@ -278,6 +288,18 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="home_greeting_super_late_3">A estas alturas, simplemente quédate despierto y parchea</string>
     <string name="home_greeting_super_late_4">Tú y los servidores, ambos despiertos</string>
     <string name="home_greeting_super_late_5">Nocturno y productivo</string>
+    <string name="home_greeting_halloween_1">¿Truco o parche?</string>
+    <string name="home_greeting_halloween_2">No hay fantasmas en estos APK, comprobado</string>
+    <string name="home_greeting_halloween_3">Temporada escalofriante, parches recién salidos</string>
+    <string name="home_greeting_halloween_4">Algo maligno viene parcheando</string>
+    <string name="home_greeting_winter_1">Felices fiestas, parches recién salidos</string>
+    <string name="home_greeting_winter_2">Nieve y parches para todos</string>
+    <string name="home_greeting_winter_3">Año nuevo, parches nuevos</string>
+    <string name="home_greeting_winter_4">Parcheando entre la nieve</string>
+    <string name="home_greeting_new_year_1">¡Feliz Año Nuevo!</string>
+    <string name="home_greeting_new_year_2">Cuenta atrás para parches recién salidos</string>
+    <string name="home_greeting_new_year_3">Año nuevo, mismas aplicaciones sin anuncios</string>
+    <string name="home_greeting_new_year_4">Fuera versiones viejas, que entren las nuevas</string>
     <string name="home_action_reinstall_to_device">Reinstalar (ADB)</string>
     <string name="home_drag_overlay_title">Suelte APK(s) en cualquier lugar para parchear</string>
     <string name="home_drag_overlay_subtitle">Suelte 1 archivo para preparar &amp; inspeccionar · Suelte 2+ archivos para abrir el Parcheador por Lotes</string>
@@ -292,6 +314,9 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="home_action_update">Actualizar</string>
     <string name="home_action_repatch">Volver a parchear</string>
     <string name="home_action_uninstalling">Desinstalando…</string>
+    <string name="home_action_hide_app">Ocultar aplicación</string>
+    <string name="home_action_unhide_app">Mostrar aplicación</string>
+    <string name="home_action_unhide_all">Mostrar todo</string>
     <string name="home_detail_source_apk_label">APK de origen</string>
     <string name="home_detail_patch_bundle_label">Paquete de parches</string>
     <string name="home_detail_no_sources_enabled">No hay fuentes activadas</string>
@@ -365,7 +390,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="patch_selection_continue_on_error_description">Continuar si hay errores</string>
     <string name="patch_selection_no_patches_found">No se encontraron parches</string>
     <string name="patch_selection_no_source_patches_for_app">Ninguna de tus fuentes activadas tiene parches para esta aplicación</string>
-    <string name="patch_selection_no_search_matches">Ningún parche coincide con tu búsqueda</string>
+    <string name="patch_selection_search_no_matches">No hay parches que coincidan con "%1$s"</string>
     <string name="patch_selection_action_patch">Parchear (%1$d)</string>
     <string name="patch_selection_filter_selected">Seleccionados</string>
     <string name="patch_selection_configure_options_description">Configurar opciones</string>
@@ -396,7 +421,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="patch_selection_arch_keep">conservar</string>
     <string name="patch_selection_arch_strip">eliminar</string>
     <string name="patch_selection_arch_not_in_apk">no está en el APK</string>
-    <string name="patch_selection_no_matches_in_bundle">No hay coincidencias en este paquete</string>
+    <string name="patch_selection_bundle_search_no_matches">Ningún parche de este paquete coincide con "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Falta el archivo de parches y no se pudo descargar: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Error al listar los parches: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Vista previa del comando CLI equivalente</string>
@@ -470,6 +495,32 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="patching_banner_native_libs_kept">Conservadas</string>
     <string name="patching_banner_native_libs_stripped">Eliminadas</string>
     <string name="patching_error_failed_patches">Parches fallidos: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Transformando tu aplicación en algo increíble… 🏆</string>
+    <string name="patcher_message_2">Enseñando trucos nuevos a aplicaciones viejas… 🎩</string>
+    <string name="patcher_message_3">Dándole una puesta a punto digital a tu aplicación… 🔧</string>
+    <string name="patcher_message_4">Preparando magia digital… ☕</string>
+    <string name="patcher_message_5">Se recomienda un descanso para tomar café… ☕</string>
+    <string name="patcher_message_6">Mira fuera, hace buen día… 🌤️</string>
+    <string name="patcher_message_7">Ajustando 1s y 0s… 🤖</string>
+    <string name="patcher_message_8">Desenredando los espaguetis digitales… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Arreglando fallos de la aplicación sin parchear… 🪲</string>
+    <string name="patcher_message_10">Los buenos parches merecen la espera… ⏳</string>
+    <string name="patcher_message_11">Puliendo píxeles hasta que brillen… 💎</string>
+    <string name="patcher_message_12">Por favor, permanezca sentado hasta que el capitán apague el letrero de "Parche en progreso"… 💺✈️</string>
+    <string name="patcher_message_13">Preparando tu aplicación parcheada, recién salida del horno… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Negociando educadamente con el bytecode… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Todos los sistemas en orden… la misión de parcheo sigue estable… 🚀</string>
+    <string name="patcher_message_16">Exprimiendo potencia extra, como zumo de un limón digital… 🍋</string>
+    <string name="patcher_message_17">Ayudando a la aplicación a aceptar su nueva y mejor versión… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Cambiando la superposición de la aplicación de no parcheada a parcheada… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Tu app tiene fiebre, y el único remedio son más parches… 🩺🔔</string>
+    <string name="patcher_message_20">Eliminando tonterías. Por favor, espera… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Parchear otra</string>
     <string name="patcher_report_title">Informe de parcheo</string>
@@ -488,7 +539,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="patcher_field_package">Paquete</string>
     <string name="patcher_field_failed_patch">Parche fallido</string>
     <string name="patcher_field_source">Fuente</string>
-    <string name="result_adb_root_not_detected">No se detectó acceso root en %1$s. Asegúrate de que Magisk/KernelSU/APatch esté instalado y se haya concedido el permiso su</string>
+    <string name="result_adb_root_not_detected">No se detectó acceso root en %1$s. Asegúrate de que Magisk/KernelSU/APatch esté instalado y se haya concedido el permiso de superusuario (su)</string>
     <string name="result_adb_stock_app_not_installed">La aplicación de fábrica %1$s no está instalada en %2$s. Instala primero la aplicación oficial antes de montar</string>
     <string name="result_adb_mount_version_mismatch">La aplicación de stock en %3$s es v%1$s, pero el APK parcheado es v%2$s. El montaje de root requiere versiones coincidentes</string>
     <string name="result_adb_mount_abi_mismatch">El dispositivo %3$s es %1$s, pero el APK solo contiene [%2$s]. Las bibliotecas nativas no se podrán cargar</string>
@@ -665,6 +716,36 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="sources_page_summary">%1$d de %2$d habilitados, %3$d parches en %4$d aplicaciones</string>
     <string name="sources_page_priority_hint">Arrastra las fuentes para establecer la prioridad. Los números más bajos tienen prioridad cuando dos fuentes incluyen el mismo parche</string>
     <string name="sources_page_reloading">Recargando fuentes…</string>
+    <string name="sources_page_reorder_disabled_hint">Cambia a ordenación manual y borra los filtros para arrastrar las fuentes en orden de prioridad</string>
+    <string name="sources_sort_manual">Manual</string>
+    <string name="sources_sort_enabled_first">Activadas primero</string>
+    <string name="sources_sort_last_updated">Última actualización</string>
+    <string name="sources_sort_name_asc">Nombre (A a Z)</string>
+    <string name="sources_sort_name_desc">Nombre (Z a A)</string>
+    <string name="sources_filter_all">Todo</string>
+    <string name="sources_filter_enabled">Activado</string>
+    <string name="sources_filter_disabled">Desactivado</string>
+    <string name="sources_filter_needs_attention">Requiere atención</string>
+    <string name="sources_search_hint">Buscar fuentes o aplicaciones</string>
+    <string name="sources_search_no_matches">No hay fuentes que coincidan con "%1$s"</string>
+    <string name="sources_filter_empty_enabled">No hay fuentes activadas</string>
+    <string name="sources_filter_empty_disabled">No hay fuentes desactivadas</string>
+    <string name="sources_filter_empty_issues">No hay fuentes que requieran atención</string>
+    <string name="sources_clear_filters">Mostrar todas las fuentes</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Importar desde Manager</string>
+    <string name="sources_import_step_export">En Morphe Manager, abre Ajustes → Copia de seguridad → Ajustes de Morphe y toca Exportar</string>
+    <string name="sources_import_step_save">Mantén seleccionadas las Fuentes y guarda el archivo</string>
+    <string name="sources_import_step_choose">Mueve el archivo a este ordenador y selecciónalo a continuación</string>
+    <string name="sources_import_local_note">Los archivos .mpp locales no se importan. Añádelos de nuevo con Añadir fuente</string>
+    <string name="sources_import_choose_file">Seleccionar archivo</string>
+    <string name="sources_import_error_invalid">Este no es un archivo de ajustes exportado desde Morphe Manager</string>
+    <string name="sources_import_error_empty">Este archivo no tiene fuentes para importar. Selecciona Fuentes al exportarlo desde Manager</string>
+    <string name="sources_import_added_and_skipped">%1$d añadidos, %2$d omitidos</string>
+    <string name="sources_export">Exportar para Manager</string>
+    <string name="sources_export_local_note">Los archivos .mpp locales no están incluidos</string>
+    <string name="sources_export_success">Fuentes exportadas. En Manager, importe el archivo con "Fusionar con los existentes"</string>
+    <string name="sources_export_failed">No se han podido exportar las fuentes</string>
     <string name="source_card_version">Versión</string>
     <string name="source_card_refresh_tooltip">Volver a comprobar</string>
     <string name="source_card_refresh_description">Volver a comprobar %1$s</string>
@@ -703,6 +784,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="source_card_priority">Prioridad %1$d</string>
     <string name="source_card_enable_description">Activar %1$s</string>
     <string name="versions_search_hint">Buscar versiones</string>
+    <string name="versions_rail_search_no_matches">No hay versiones que coincidan con "%1$s"</string>
     <string name="versions_in_use">En uso</string>
     <string name="versions_downloaded">Descargado</string>
     <string name="versions_following_stable">Seguir estable</string>
@@ -725,6 +807,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="versions_universal_scope">Cualquier aplicación</string>
     <string name="versions_new_app">Nueva aplicación</string>
     <string name="versions_search_apps_and_patches">Buscar aplicaciones y parches</string>
+    <string name="versions_search_no_matches">No hay aplicaciones ni parches que coincidan con "%1$s"</string>
     <string name="versions_patch_removed">Eliminado</string>
     <string name="versions_patch_off">Desactivado por defecto</string>
     <string name="versions_patch_off_tip">Desactivado por defecto a menos que se active manualmente</string>
@@ -846,8 +929,8 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="home_multi_source_hint_title">Múltiples fuentes de parches habilitadas</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Licencias de código abierto</string>
-    <string name="licenses_dialog_empty_failed">// error al cargar las licencias</string>
-    <string name="licenses_dialog_empty_no_matches">// no hay coincidencias</string>
+    <string name="licenses_dialog_empty_failed">Error al cargar las licencias</string>
+    <string name="licenses_search_no_matches">No hay librerías que coincidan con "%1$s"</string>
     <string name="licenses_dialog_footer_matched">%1$d / %2$d coincidencias</string>
     <string name="licenses_search_placeholder">Buscar bibliotecas, id SPDX, uniqueId…</string>
     <string name="licenses_row_authors_label">Autores</string>
@@ -856,7 +939,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="licenses_notice_button">Aviso</string>
     <string name="licenses_notice_title">Aviso de Morphe</string>
     <string name="licenses_notice_subtitle">Atribución y declaración de garantía obligatorias (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// el texto completo de la licencia no está incluido</string>
+    <string name="licenses_text_not_bundled">El texto completo de la licencia no está incluido</string>
     <string name="licenses_text_open_canonical">Abre el texto canónico de la licencia:</string>
     <string name="licenses_text_open_license_button">Abrir licencia</string>
     <!-- Settings -->
@@ -897,7 +980,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_language_display_title">Idioma de pantalla</string>
     <string name="settings_language_display_desc">Traducido por la comunidad en Crowdin</string>
     <string name="settings_reset_appearance">Restablecer apariencia</string>
-    <string name="settings_search_no_results_for">No hay coincidencias con "%1$s"</string>
+    <string name="settings_search_no_results_for">No hay ajustes que coincidan con "%1$s"</string>
     <string name="settings_lock_title">Parcheando %1$s</string>
     <string name="settings_lock_title_unknown">Parcheo</string>
     <string name="settings_lock_description">Los ajustes que afectan al resultado del parcheo están bloqueados mientras el parcheo está en curso. Los ajustes de apariencia siguen estando disponibles</string>
@@ -937,7 +1020,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_after_install_subtitle">Requiere un dispositivo conectado</string>
     <string name="settings_signing_subtitle">Almacén de claves usado para firmar los APK parcheados</string>
     <string name="settings_signing_keystore_title">Almacén de claves</string>
-    <string name="settings_signing_same_key_note">Android solo actualiza una aplicación firmada con la misma clave. Si la aplicación instalada utiliza una clave diferente, seleccione ese almacén de claves aquí</string>
+    <string name="settings_signing_same_key_note">Android solo actualiza una aplicación firmada con la misma clave. Si la aplicación instalada utiliza una clave diferente, seleccione ese almacén de claves aquí. Morphe Manager exporta su clave en Ajustes → Copia de seguridad → Clave de firma</string>
     <string name="settings_strip_libs_subtitle">Solo se mantienen las arquitecturas seleccionadas en el APK parcheado</string>
     <string name="settings_developer_subtitle">Para desarrolladores de parches</string>
     <string name="settings_about_up_to_date">Actualizado</string>
@@ -960,13 +1043,13 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_foreign_key_replace">Reemplazar</string>
     <string name="settings_foreign_key_desc_ask">Preguntar antes de reemplazar una aplicación firmada con una clave diferente. La desinstalación borra todos los datos de la aplicación</string>
     <string name="settings_foreign_key_desc_replace">Desinstala la aplicación existente e instala el APK parcheado. Esto borra permanentemente todos los datos de la aplicación</string>
-    <string name="settings_foreign_key_signing_link">O firma con el mismo almacén de claves: Firma $→</string>
+    <string name="settings_foreign_key_signing_link">O firma con el mismo almacén de claves: Firma →</string>
     <string name="settings_notifications_subtitle">Solo se muestra mientras Morphe está en segundo plano</string>
     <string name="settings_notifications_title">Notificaciones del sistema</string>
     <string name="settings_notifications_desc">Mostrar una notificación cuando el parcheo o la instalación finalicen en segundo plano</string>
     <string name="settings_notifications_test">Enviar prueba</string>
     <string name="settings_notifications_patching_title">Parcheo finalizado</string>
-    <string name="settings_notifications_patching_desc">Notificar cuando el parcheo tenga éxito o falle</string>
+    <string name="settings_notifications_patching_desc">Notificar cuando el parcheo individual o por lotes tenga éxito o falle</string>
     <string name="settings_notifications_install_title">Instalación finalizada o fallida</string>
     <string name="settings_notifications_install_desc">Notificar cuando la instalación finalice o falle en un dispositivo</string>
     <string name="settings_notifications_sound_title">Reproducir un sonido</string>
@@ -986,6 +1069,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_cache_desc_logs">Archivos de registro de la aplicación y volcados de logcat del dispositivo</string>
     <string name="settings_cache_desc_app_icons">Iconos de APK, dispositivos y de la Play Store</string>
     <string name="settings_cache_desc_avatars">Avatares de colaboradores y patrocinadores almacenados en caché</string>
+    <string name="settings_cache_desc_translations">Traducciones almacenadas en caché de los registros de cambios y las descripciones de los parches</string>
     <string name="settings_cache_desc_downloaded_apks">APK originales descargados por aplicaciones asistentes</string>
     <string name="settings_preview_title">Vista previa en vivo</string>
     <string name="settings_preview_subtitle">Los cambios se aplican al instante</string>
@@ -1023,13 +1107,21 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="notification_installed_title">%1$s está instalado</string>
     <string name="notification_installed_body">Instalado en %1$s</string>
     <string name="notification_install_failed_title">Error al instalar %1$s</string>
+    <string name="notification_batch_patch_partial_title">Parcheo por lotes finalizado</string>
+    <string name="notification_batch_patch_partial_body">%1$d parcheados, %2$d fallidos</string>
+    <string name="notification_batch_install_partial_body">%1$d falló en %2$s</string>
+    <string name="notification_mounted_title">%1$s está montado</string>
+    <string name="notification_mounted_body">Montado en %1$s</string>
+    <string name="notification_mount_failed_title">Error al montar %1$s</string>
     <string name="notification_test_title">Notificación de prueba</string>
     <string name="notification_test_body">Las notificaciones aparecerán aquí cuando el parcheo o la instalación finalicen en segundo plano</string>
     <!-- Settings - Appearance -->
     <string name="settings_section_language">Idioma</string>
     <string name="settings_language_dialog_title">Idioma de la aplicación</string>
     <string name="settings_language_translate_title">Ayudar a traducir Morphe</string>
-    <string name="settings_language_search_no_results">No se encontraron resultados</string>
+    <string name="settings_language_search_no_matches">No hay idiomas que coincidan con "%1$s"</string>
+    <string name="settings_appearance_translation_language">Traducir contenido a</string>
+    <string name="settings_appearance_translation_language_automatic_description">Idioma de la aplicación, o el idioma del sistema mientras la aplicación esté en inglés</string>
     <string name="settings_section_theme">Tema</string>
     <string name="settings_appearance_theme_mode">Modo del tema</string>
     <string name="settings_theme_light">Claro</string>
@@ -1049,7 +1141,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_accent_remove_color_description">Eliminar color guardado</string>
     <string name="settings_section_app_cards">Tarjetas de aplicaciones</string>
     <string name="settings_app_cards_color_all">Color para todas las tarjetas</string>
-    <string name="settings_app_cards_color_all_desc">Las tarjetas que hayas personalizado individualmente conservan su propio color</string>
+    <string name="settings_app_cards_reset_overrides">Restablecer anulaciones</string>
     <string name="settings_toggle_app_icons_label">Descargar iconos de aplicaciones faltantes</string>
     <string name="settings_toggle_app_icons_desc">Obtiene iconos de Play Store de publicmetadata.co.uk para aplicaciones no encontradas localmente o en un dispositivo conectado, almacenados en caché durante 30 días. Envía el nombre del paquete de la aplicación. Cuando está desactivado, las aplicaciones muestran su inicial</string>
     <string name="settings_appearance_more_apps_card">Tarjeta de Más aplicaciones</string>
@@ -1069,6 +1161,8 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_background_particles">Partículas</string>
     <string name="settings_background_lava">Lámpara de lava</string>
     <string name="settings_background_matrix">Matrix</string>
+    <string name="settings_background_halloween">Halloween</string>
+    <string name="settings_background_fireworks">Fuegos artificiales</string>
     <string name="settings_background_random">Aleatorio</string>
     <string name="settings_background_random_active">Reproduciendo actualmente %1$s</string>
     <string name="settings_background_random_interval_title">Cambiar fondo</string>
@@ -1080,6 +1174,9 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_background_random_interval_desc_3days">Cambia cada tres días del calendario local</string>
     <string name="settings_toggle_parallax_label">Efecto parallax</string>
     <string name="settings_toggle_parallax_desc">El fondo se desplaza con el ratón</string>
+    <string name="settings_appearance_seasonal_themes">Temas de temporada</string>
+    <string name="settings_appearance_seasonal_themes_description">Fondos y saludos festivos durante las vacaciones</string>
+    <string name="settings_appearance_seasonal_background_notice">El fondo %1$s está activo hasta el %2$s mientras los temas de temporada estén activados</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Modo Experto</string>
     <string name="settings_toggle_expert_mode_desc">Control total sobre la selección y configuración de parches</string>
@@ -1141,12 +1238,15 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="settings_cache_confirm_app_icons_title">¿Borrar caché de iconos de apps?</string>
     <string name="settings_cache_confirm_app_icons_message">Esto elimina todos los iconos de aplicaciones, incluidos los descargados de la Play Store. Volverán a aparecer cuando se muestren las aplicaciones nuevamente</string>
     <string name="settings_cache_category_downloaded_apks">APK descargados</string>
+    <string name="settings_cache_category_translations">Traducciones</string>
     <string name="settings_cache_confirm_downloaded_apks_title">¿Eliminar los APK descargados?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Esto eliminará los APK originales descargados por aplicaciones asistentes. Los originales conservados y las aplicaciones parcheadas no se verán afectados</string>
+    <string name="settings_cache_confirm_translations_title">¿Borrar traducciones?</string>
+    <string name="settings_cache_confirm_translations_message">Esto elimina las traducciones almacenadas en caché del registro de cambios y de la descripción del parche. Se volverán a obtener cuando sea necesario</string>
     <string name="settings_cache_category_cleared">%1$s limpiado</string>
     <string name="settings_cache_category_clear_failed">No se pudo limpiar %1$s</string>
     <string name="settings_cache_confirm_title">¿Borrar la caché?</string>
-    <string name="settings_cache_confirm_message">Esto elimina los parches descargados, los APK descargados, los registros, los archivos temporales, los iconos de aplicaciones y los avatares. Los parches, iconos y avatares se descargarán de nuevo cuando sea necesario</string>
+    <string name="settings_cache_confirm_message">Esto elimina los parches descargados, los APK descargados, los registros, los archivos temporales, los iconos de la aplicación, los avatares y las traducciones. Los parches, iconos, avatares y traducciones se descargan de nuevo cuando es necesario</string>
     <string name="settings_storage_open_app_data_button">Abrir datos de la aplicación</string>
     <string name="settings_storage_open_logs_button">Abrir registros</string>
     <string name="settings_section_about">Acerca de</string>
@@ -1359,7 +1459,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="handoff_phone_description">%1$s, dispositivo</string>
     <string name="handoff_check_checking">Comprobando dispositivo…</string>
     <string name="handoff_check_fresh">%1$s no está instalado · instalación limpia</string>
-    <string name="handoff_check_update">%1$s instalado (Morphe) · actualizaciones disponibles y se conservan los datos de la aplicación</string>
+    <string name="handoff_check_update">%1$s instalado (Morphe) · se actualiza en su lugar y conserva los datos de la aplicación</string>
     <string name="handoff_check_installed">%1$s instalado · será reemplazado</string>
     <string name="handoff_check_next_to_stock">%1$s de fábrica instalado · se instala junto a la aplicación de fábrica</string>
     <string name="handoff_check_other_key">%1$s está firmado con una clave diferente · la instalación estándar fallará</string>
@@ -1407,7 +1507,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="handoff_unmount">Desmontar</string>
     <string name="handoff_another_phone">Otro dispositivo</string>
     <string name="handoff_fail_other_key_title">%1$s en %2$s usa una clave diferente</string>
-    <string name="handoff_fail_other_key_desc">La aplicación instalada está firmada con una clave diferente. Reemplácela o fírmela con el mismo almacén de claves</string>
+    <string name="handoff_fail_other_key_desc">La aplicación instalada está firmada con una clave diferente. Reemplácela o fírmela con el mismo almacén de claves. Si Morphe Manager la parcheó, exporte la clave allí en Ajustes → Copia de seguridad → Clave de firma, selecciónela en los ajustes de firma aquí y parchee de nuevo</string>
     <string name="handoff_fail_version_title">Discrepancia de versión de %1$s de fábrica</string>
     <string name="handoff_fail_version_desc">El montaje de root requiere la misma versión que este APK. Actualice primero la aplicación de fábrica desde Google Play</string>
     <string name="handoff_fail_no_stock_title">%1$s de fábrica no está instalado</string>
@@ -1421,7 +1521,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="handoff_copy_error">Copiar error</string>
     <string name="handoff_signing_settings">Ajustes de firma</string>
     <string name="handoff_other_key_title">%2$s en %1$s utiliza una clave diferente</string>
-    <string name="handoff_other_key_desc">Android no puede actualizar una aplicación firmada con una clave diferente. Reemplace la aplicación existente o firme con el mismo almacén de claves</string>
+    <string name="handoff_other_key_desc">Android no puede actualizar una aplicación firmada con una clave diferente. Reemplace la aplicación existente o fírmela con el mismo almacén de claves. Si Morphe Manager la parcheó, exporte la clave allí en Ajustes → Copia de seguridad → Clave de firma, selecciónela en los ajustes de firma aquí y parchee de nuevo</string>
     <string name="handoff_replace_and_install">Reemplazar e instalar</string>
     <string name="handoff_wipe_title">Desinstale primero %1$s de %2$s</string>
     <string name="handoff_wipe_desc">La desinstalación borra permanentemente todos los datos de la aplicación. La aplicación parcheada comenzará desde cero</string>
@@ -1488,7 +1588,7 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <string name="handoff_log_failed">✗ falló</string>
     <string name="handoff_log_skipped">omitido</string>
     <string name="handoff_log_running">ejecutando</string>
-    <string name="handoff_log_warn">! adv}</string>
+    <string name="handoff_log_warn">! aviso</string>
     <string name="handoff_log_kept">conservadas</string>
     <string name="handoff_log_patches">%1$d parches · %2$s</string>
     <string name="handoff_log_waiting_device">Esperando un dispositivo</string>
@@ -1560,4 +1660,10 @@ Esta no es una versión compatible oficialmente. Es muy probable que los parches
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Descargado por</string>
     <string name="download_helper_other_version">Solicitado %1$s · también es compatible con esta versión</string>
+    <!-- Content translation -->
+    <string name="automatic">Automático</string>
+    <string name="content_translate">Traducir</string>
+    <string name="content_show_original">Original</string>
+    <string name="content_translation_failed">Error al traducir: %1$s</string>
+    <string name="content_translation_no_network">Sin conexión a internet</string>
 </resources>

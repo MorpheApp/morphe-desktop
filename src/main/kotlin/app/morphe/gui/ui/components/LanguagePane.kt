@@ -32,9 +32,11 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollbarAdapter
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -68,7 +70,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpSize
@@ -79,11 +80,14 @@ import androidx.compose.ui.unit.sp
 import app.morphe.gui.data.constants.AppConstants
 import app.morphe.gui.data.repository.LanguageOption
 import app.morphe.gui.data.repository.LanguageRepository
+import app.morphe.gui.data.translation.AUTOMATIC_TRANSLATION
 import app.morphe.gui.ui.components.settings.SettingsSubViewHeader
 import app.morphe.gui.ui.components.settings.rememberSettingsCardBorderColor
 import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.icons.autoMirrored
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.contrastingForeground
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.morphe_desktop.generated.resources.*
@@ -92,7 +96,13 @@ import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
-/** Inline app language picker sub-view rendered inside Settings' detail pane. */
+/** Selects whether [LanguagePane] picks the app UI language or the content translation target. */
+enum class LanguagePickerMode { APP_LANGUAGE, TRANSLATION_LANGUAGE }
+
+/**
+ * Inline language picker sub-view rendered inside Settings' detail pane. The grid waits for [entered],
+ * as building it takes one long frame that would swallow the transition into this page.
+ */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun LanguagePane(
@@ -101,26 +111,61 @@ fun LanguagePane(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     horizontalPadding: PaddingValues = PaddingValues(0.dp),
+    mode: LanguagePickerMode = LanguagePickerMode.APP_LANGUAGE,
+    displayLanguageCode: String = currentLanguageCode,
+    entered: Boolean = true,
     languageRepository: LanguageRepository = koinInject(),
 ) {
+    val isTranslationMode = mode == LanguagePickerMode.TRANSLATION_LANGUAGE
+    val defaultCode = if (isTranslationMode) AUTOMATIC_TRANSLATION else LanguageRepository.SYSTEM_CODE
     val uriHandler = LocalUriHandler.current
     val layoutDirection = LocalLayoutDirection.current
     val systemLabel = stringResource(Res.string.settings_theme_system)
+    val automaticLabel = stringResource(Res.string.automatic)
+    val defaultLabel = if (isTranslationMode) automaticLabel else systemLabel
+    val currentLanguageLabel = remember(currentLanguageCode, displayLanguageCode, defaultLabel, isTranslationMode) {
+        if (isTranslationMode) {
+            languageRepository.getTranslationLanguageByCode(
+                code = currentLanguageCode,
+                appLanguageCode = displayLanguageCode,
+                automaticLabel = automaticLabel,
+            ).displayName
+        } else {
+            (val code, val displayName) = languageRepository.getLanguageByCode(currentLanguageCode, displayLanguageCode)
+            if (code == LanguageRepository.SYSTEM_CODE) systemLabel else displayName
+        }
+    }
     var searchQuery by remember { mutableStateOf("") }
 
     val allLanguages by produceState(
-        initialValue = languageRepository.getCachedLanguages(currentLanguageCode) ?: emptyList(),
-        key1 = currentLanguageCode,
+        initialValue = if (isTranslationMode) {
+            emptyList()
+        } else {
+            languageRepository.getCachedLanguages(displayLanguageCode) ?: emptyList()
+        },
+        key1 = displayLanguageCode,
+        key2 = mode,
+        key3 = automaticLabel,
     ) {
-        value = withContext(Dispatchers.Default) {
-            languageRepository.filterLanguages("", currentLanguageCode)
+        val languages = withContext(Dispatchers.Default) {
+            if (isTranslationMode) {
+                languageRepository.getTranslationLanguages(displayLanguageCode, automaticLabel)
+            } else {
+                languageRepository.filterLanguages("", displayLanguageCode)
+            }
         }
+        value = languages
     }
-    val filteredLanguages = remember(searchQuery, allLanguages, currentLanguageCode) {
+    val filteredLanguages = remember(searchQuery, allLanguages, displayLanguageCode, isTranslationMode, automaticLabel) {
         when {
             allLanguages.isEmpty() -> emptyList()
             searchQuery.isBlank() -> allLanguages
-            else -> languageRepository.filterLanguages(searchQuery, currentLanguageCode)
+            isTranslationMode -> languageRepository.filterTranslationLanguages(
+                query = searchQuery,
+                appLanguageCode = displayLanguageCode,
+                automaticLabel = automaticLabel,
+            )
+            else -> languageRepository.filterLanguages(searchQuery, displayLanguageCode)
         }
     }
 
@@ -130,7 +175,7 @@ fun LanguagePane(
     LaunchedEffect(currentLanguageCode, allLanguages) {
         if (!hasScrolledToSelection && searchQuery.isBlank() && allLanguages.isNotEmpty()) {
             val selectedIndex = allLanguages.indexOfFirst { option ->
-                isLanguageSelected(option.code, currentLanguageCode)
+                isLanguageSelected(option.code, currentLanguageCode, defaultCode)
             }
             if (selectedIndex >= 6) {
                 gridState.scrollToItem(selectedIndex)
@@ -144,18 +189,37 @@ fun LanguagePane(
 
     Column(modifier = modifier.fillMaxSize()) {
         SettingsSubViewHeader(
-            title = stringResource(Res.string.settings_language_dialog_title),
+            title = stringResource(
+                if (isTranslationMode) Res.string.settings_appearance_translation_language
+                else Res.string.settings_language_dialog_title
+            ),
             backDescription = stringResource(Res.string.back),
             onBack = onBack,
             modifier = Modifier.padding(horizontalPadding),
-            trailing = {
-                MorpheButton(
-                    label = stringResource(Res.string.settings_language_translate_title),
-                    icon = MorpheIcons.Translate,
-                    onClick = { uriHandler.openUri("${AppConstants.WEBSITE_URL}/translate") },
-                    variant = MorpheButtonVariant.OUTLINED,
-                    size = MorpheButtonSize.COMPACT,
-                )
+            subtitle = currentLanguageLabel,
+            trailing = if (isTranslationMode) {
+                null
+            } else {
+                {
+                    MorpheButton(
+                        onClick = { uriHandler.openUri("${AppConstants.WEBSITE_URL}/translate") },
+                        variant = MorpheButtonVariant.OUTLINED,
+                        size = MorpheButtonSize.COMPACT,
+                    ) {
+                        Icon(
+                            imageVector = MorpheIcons.Translate,
+                            contentDescription = null,
+                            modifier = Modifier.size(MorpheButtonSize.COMPACT.iconSize),
+                        )
+                        Text(text = stringResource(Res.string.settings_language_translate_title))
+                        Icon(
+                            imageVector = MorpheIcons.OpenInNew,
+                            contentDescription = null,
+                            tint = LocalContentColor.current.copy(alpha = 0.7f),
+                            modifier = Modifier.size(MorpheButtonSize.COMPACT.iconSize).autoMirrored(),
+                        )
+                    }
+                }
             },
         )
 
@@ -170,7 +234,7 @@ fun LanguagePane(
 
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when {
-                allLanguages.isEmpty() -> {
+                allLanguages.isEmpty() || !entered -> {
                     Box(
                         modifier = Modifier.fillMaxSize(),
                         contentAlignment = Alignment.Center,
@@ -182,27 +246,10 @@ fun LanguagePane(
                     }
                 }
                 filteredLanguages.isEmpty() -> {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 24.dp)
-                            .align(Alignment.Center),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-                    ) {
-                        Icon(
-                            imageVector = MorpheIcons.Search,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                            modifier = Modifier.size(32.dp),
-                        )
-                        Text(
-                            text = stringResource(Res.string.settings_language_search_no_results),
-                            style = MorpheTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
-                        )
-                    }
+                    MorpheSearchEmptyState(
+                        subtitle = stringResource(Res.string.settings_language_search_no_matches, searchQuery.trim()),
+                        modifier = Modifier.align(Alignment.Center),
+                    )
                 }
                 else -> {
                     LazyVerticalGrid(
@@ -224,8 +271,9 @@ fun LanguagePane(
                         ) { languageOption ->
                             LanguageOptionCard(
                                 option = languageOption,
-                                systemLabel = systemLabel,
-                                isSelected = isLanguageSelected(languageOption.code, currentLanguageCode),
+                                defaultCode = defaultCode,
+                                defaultLabel = defaultLabel,
+                                isSelected = isLanguageSelected(languageOption.code, currentLanguageCode, defaultCode),
                                 onClick = { onLanguageSelected(languageOption.code) },
                             )
                         }
@@ -248,13 +296,14 @@ fun LanguagePane(
 @Composable
 private fun LanguageOptionCard(
     option: LanguageOption,
-    systemLabel: String,
+    defaultCode: String,
+    defaultLabel: String,
     isSelected: Boolean,
     onClick: () -> Unit,
 ) {
-    val isSystem = option.code == LanguageRepository.SYSTEM_CODE
-    val primaryLabel = if (isSystem) systemLabel else option.displayName
-    val secondaryLabel = languageSecondaryLabel(option)
+    val isDefault = option.code == defaultCode
+    val primaryLabel = if (isDefault) defaultLabel else option.displayName
+    val secondaryLabel = languageSecondaryLabel(option, defaultCode)
     val badgeBorderColor by animateColorAsState(
         targetValue = if (isSelected) MorpheTheme.colors.primary else rememberSettingsCardBorderColor(),
         animationSpec = MorpheMotion.fastTween(),
@@ -274,7 +323,7 @@ private fun LanguageOptionCard(
                 .outlineBorder(badgeBorderColor, MorpheTheme.shapes.small),
             contentAlignment = Alignment.Center,
         ) {
-            if (isSystem) {
+            if (isDefault) {
                 Icon(
                     imageVector = MorpheIcons.Language,
                     contentDescription = null,
@@ -304,6 +353,23 @@ private fun LanguageOptionCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+
+        if (isSelected) {
+            Box(
+                modifier = Modifier
+                    .size(20.dp)
+                    .clip(CircleShape)
+                    .background(MorpheTheme.colors.primary),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = MorpheIcons.Check,
+                    contentDescription = null,
+                    tint = MorpheTheme.colors.primary.contrastingForeground(),
+                    modifier = Modifier.size(13.dp),
                 )
             }
         }
@@ -407,13 +473,16 @@ private fun FlagImage(flag: String) {
     )
 }
 
-private fun languageSecondaryLabel(option: LanguageOption): String? =
-    if (option.code == LanguageRepository.SYSTEM_CODE) {
+private fun languageSecondaryLabel(
+    option: LanguageOption,
+    defaultCode: String,
+): String? =
+    if (option.code == defaultCode) {
         null
     } else {
         option.nativeName.takeIf { it.isNotBlank() && it != option.displayName }
     }
 
-private fun isLanguageSelected(optionCode: String, currentLanguageCode: String): Boolean =
+private fun isLanguageSelected(optionCode: String, currentLanguageCode: String, defaultCode: String): Boolean =
     optionCode.equals(currentLanguageCode, ignoreCase = true) ||
-        (currentLanguageCode.isBlank() && optionCode == LanguageRepository.SYSTEM_CODE)
+        (currentLanguageCode.isBlank() && optionCode == defaultCode)

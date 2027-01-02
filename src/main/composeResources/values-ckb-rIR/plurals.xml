@@ -10,7 +10,7 @@
     </plurals>
     <plurals name="home_blocked_source_subtitle">
         <item quantity="one">%1$d سەرچاوەی پاتچی بلۆکراو لادرا. لە بەشی سەرچاوەکان پێداچوونەوەی بکە و لابەری بکە</item>
-        <item quantity="other">%1$d سەرچاوەی پاتچی بلۆکراو لادران. لە بەشی سەرچاوەکان پێداچوونەوەیان بۆ بکە و لابەریان بە</item>
+        <item quantity="other">%1$d سەرچاوەی پاتچی بلۆکراو ناچالاککران. لە بەشی سەرچاوەکان پێداچوونەوەیان بۆ بکە و لابەریان بکە</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d هێڵ بۆ %2$s خەزنکرا</item>
@@ -19,6 +19,10 @@
     <plurals name="count_sources">
         <item quantity="one">%1$d سەرچاوەیەک</item>
         <item quantity="other">%1$d سەرچاوە</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d سەرچاوە زیادکرا</item>
+        <item quantity="other">%1$d سەرچاوە زیادکران</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d کتێبخانە</item>
@@ -149,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s کۆمیت</item>
         <item quantity="other">+%1$s کۆمیت</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">نیشاندانی %1$d ئەپ شاراوە</item>
+        <item quantity="other">نیشاندانی %1$d ئەپی شاراوە</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d ئەپ شاردراوەتەوە</item>
+        <item quantity="other">%1$d ئەپ شاردراوەتەوە</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d ئەپ دەرهێنرا لە شاراوەکان</item>
+        <item quantity="other">%1$d ئەپ دەرهێنرا لە شاراوەکان</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d ئەپی شاراوە دەگەڕێتەوە بۆ لیستی ئەپەکانت</item>
+        <item quantity="other">هەموو %1$d ئەپی شاراوە دەگەڕێنەوە بۆ لیستی ئەپەکانت</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d ئەپ پاتچکرا</item>
+        <item quantity="other">%1$d ئەپ پاتچکران</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">پاتچکردن بۆ %1$d ئەپ سەرکەوتوو نەبوو</item>
+        <item quantity="other">پاتچکردن بۆ %1$d ئەپ سەرکەوتوو نەبوو</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d ئەپ دابەزێنرا</item>
+        <item quantity="other">%1$d ئەپ دابەزێنراون</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">دامەزراندنی %1$d ئەپ سەرکەوتوو نەبوو</item>
+        <item quantity="other">دامەزراندنی %1$d ئەپ سەرکەوتوو نەبوو</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d لە %2$d ئەپ دامەزراوە</item>
+        <item quantity="other">%1$d لە %2$d ئەپ دامەزراوە</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s لەسەر %2$d لە %3$d ئامێر دابەزاوە</item>
+        <item quantity="other">%1$s لەسەر %2$d لە %3$d ئامێر دابەزاوە</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s لەسەر %2$d لە %3$d ئامێر جێگیرکراوە</item>
+        <item quantity="other">%1$s لەسەر %2$d لە %3$d ئامێر جێگیرکراوە</item>
     </plurals>
 </resources>

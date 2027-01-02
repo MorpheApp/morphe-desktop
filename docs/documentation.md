@@ -14,6 +14,7 @@ Now that you've done your first run, let's dig deeper into how the magic happens
   - [Simple mode](#gui-simple)
   - [Expert mode](#gui-expert)
   - [Managing patch sources](#gui-expert-sources)
+    - [Moving sources between Desktop and Manager](#gui-expert-sources-manager)
   - [Browsing patches & versions](#gui-expert-source)
   - [Signing key verification & trust](#gui-signing-trust)
   - [Custom app icons (Icon Studio)](#gui-icon-studio)
@@ -143,7 +144,7 @@ The **Navigation Pill** sits in the center of the bar on Home with an animated s
 
 | Control                   | What it does                                                                                                                                                                                                                                                           |
 |---------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Sources** tab           | Opens the **Sources page** to add, edit, reorder, refresh, or remove patch sources, switch release channels (**Stable** / **Pre-release**), browse versions (Expert mode), and review signing keys – see [Managing patch sources](#gui-expert-sources). |
+| **Sources** tab           | Opens the **Sources page** to add, edit, filter, sort, reorder, refresh, or remove patch sources, switch release channels (**Stable** / **Pre-release**), browse versions (Expert mode), and review signing keys – see [Managing patch sources](#gui-expert-sources). |
 | **Apps** tab              | Opens the **Apps page** with the unified apps catalog grid and the contextual right-hand Inspector (APK staging, app details, updates summary, and device status). |
 | **Settings** tab / button | Opens the integrated **Settings page** for preferences, storage & cache management, signing, native lib stripping, and about info – see [Settings](#gui-settings).                                                                                                     |
 | **Loading indicator**     | Displays an animated loading pill while patch manifests and releases are being fetched.                                                                                                                                                                               |
@@ -203,7 +204,7 @@ Each card displays the app icon, name, form factor badge, a compact status line 
 
 The **Sources page** (accessed via the **Sources** tab in the top navigation pill) lets you manage the patch sources Morphe fetches from: add community sources (GitHub, GitLab, or Codeberg repos, GitHub pull requests, `.json` bundle manifest URLs, or `morphe.software/add-source` links), switch release channels, reorder priority, refresh, or remove them on demand. Adding more than one source is the GUI counterpart to passing several `-p` URLs on the CLI: their patches show up together, grouped by bundle, on the patch selection screen.
 
-The page header displays a live summary (`N of M enabled, X patches across Y apps`), a **Reload patches** refresh button, and an **Add source** button. Below it, enabled and disabled sources appear in a responsive grid of **source cards**, each displaying:
+The page header displays a live summary (`N of M enabled, X patches across Y apps`), a **Reload patches** refresh button, an **Add source** button, and a **`⋯` More actions** menu to [move sources to or from Morphe Manager](#gui-expert-sources-manager). Below it, enabled and disabled sources appear in a responsive grid of **source cards**, each displaying:
 - **Header**: source avatar with its priority number (`1`, `2`, …), source name, status tags (**Built-in**, **Disabled**, **Failed**, **Blocked**), inline bundle **size & release date** (hover for the exact timestamp), a per-card **Refresh** button, an enable/disable toggle (locked when only one source remains enabled), and a **`⋯` More actions** menu (**Report an issue**, **Edit**, and **Remove** for custom sources).
 - **Facts strip**:
   - **Patches**: patch count (clickable in Expert mode for both remote and local sources to open the **Patches** view).
@@ -213,9 +214,35 @@ The page header displays a live summary (`N of M enabled, X patches across Y app
 - **Channel / status row**: a segmented **Stable / Pre-release** switch on remote repository sources (switching to **Pre-release** asks you to confirm, since pre-release builds are still in development). Local, developer folder, GitHub PR, non-channel JSON, and offline sources show an info icon with their status note (*"Replace the file manually to update"*, *"Uses the newest .mpp in this folder"*, *"Auto-updates from the latest PR build"*, *"Updates from the JSON manifest"*, or the offline cached notice).
 - **Footer bar**: contextual quick actions – **Open repo** for remote sources, a highlighted **Update to `<version>`** paired with **Open repo** when a newer release is available, **Show in folder** (with the active `.mpp` filename) for local sources, **Open pull request** for PR sources, **Review signing key ›** on signer mismatch, or **Retry** on load failure.
 
-**Reordering.** Drag any source card directly to change its position in the grid. The priority number on each avatar represents **load priority** – lower numbers are loaded first. If two sources ship a patch or class with identical names, the higher-priority (lower-numbered) source wins.
+**Sorting, filtering & searching.** When two or more sources are configured, an inline toolbar appears above the grid:
+- **Filter chips** (with live counts): **All**, **Enabled**, contextual **Disabled** (shown when any source is disabled), and contextual **Need attention** (shown when any source is blocked, has a signing key mismatch, or failed to load).
+- **Search**: Filters by source name, repository URL / local file path, or supported app name / package name (ranking name matches first, then URL/path, then apps).
+- **Sort dropdown** (persisted across launches): **Manual** (priority order), **Enabled first**, **Last updated** (most recently released enabled sources first; disabled or unloaded sources without timestamps sort last), **Name (A to Z)**, or **Name (Z to A)**.
+
+**Reordering.** Drag any source card directly to change its position in the grid. The priority number on each avatar represents **load priority** – lower numbers are loaded first. If two sources ship a patch or class with identical names, the higher-priority (lower-numbered) source wins. Cards always keep their global priority badge numbers, and drag-to-reorder is active in **Manual** sort with no active filter or search.
 
 **Adding & editing sources.** Click **Add source** and choose **Remote** (accepts GitHub, GitLab - including nested groups such as `gitlab.com/group/subgroup/repo` - or Codeberg repo URLs, GitHub pull request URLs, `.json` bundle manifests, or `morphe.software/add-source` links with live URL validation; private GitHub/GitLab repositories and private `.json` manifests work when an access token is configured under **Settings → Advanced → Access tokens**) or **Local** (pick a `.mpp` file, or a build folder when [Developer options](#gui-settings-developer) is enabled — you can also drag a `.mpp` file or folder directly onto the preview card inside the dialog). The **Add source** dialog also includes a **More apps** card linking to community patches.
+
+<a id="gui-expert-sources-manager"></a>**Moving sources between Desktop and Manager.** Sources you added in the Morphe Manager Android app don't have to be added again by hand, and the other way around. You move them in a file, so the two apps are not kept in sync.
+
+*From Manager to Desktop:*
+1. In Morphe Manager, open **Settings → Backup → Morphe settings** and tap **Export**.
+2. Keep **Sources** selected and save the file. You can clear the other sections, since Desktop only reads the sources.
+3. Move the file to your computer.
+4. In Morphe Desktop, open the **Sources** tab, click **`⋯`** → **Import from Manager** → **Choose file**, and select it.
+
+*From Desktop to Manager:*
+1. On the **Sources** tab, click **`⋯`** → **Export for Manager** and save the file.
+2. Move the file to your phone.
+3. In Morphe Manager, open **Settings → Backup → Morphe settings**, tap **Import**, keep **Sources** selected, and choose the file.
+4. Choose **Merge with existing**.
+
+> [!WARNING]
+> **Replace existing** in Manager removes every remote source on the phone that is not in the file. Choose **Merge with existing** to keep them.
+
+- **What moves**: GitHub, GitLab, and Codeberg repositories, GitHub pull requests, and `.json` links, each with its name, whether it is enabled, and its **Stable** / **Pre-release** channel.
+- **What doesn't**: local `.mpp` files and folders are never imported or exported, because they only exist on one device. Add them again on the other one. Access tokens don't move either, so pull requests and private repositories need a token set up on each device.
+- **What is skipped on import**: sources you already have, which stay as they are, and sources on the blocklist. New sources are added to the end of the list.
 
 **Local sources & Folder watching.** A local source can point at a `.mpp` file on disk. When [Developer options](#gui-settings-developer) is enabled, local sources can also point at a build **folder** and an **Ignored .mpp patterns** editor appears at the bottom of the Sources page. Morphe automatically loads the newest `.mpp` built into that directory, and clicking **Reload patches** re-scans on demand without restarting the app.
 
@@ -649,7 +676,7 @@ A couple of items worth expanding on:
 - **Keep original APKs** *(Settings → System → Files)* - after a successful patch, Morphe keeps a copy of the APK you patched in `morphe-data/original-apks/`, named `<package>-<version>.<ext>`, and the app's repatch dialog uses that copy from then on, so you can tidy up your Downloads folder without losing it. The segmented switch chooses **Copy** (the default), **Move**, which also removes the APK from where you picked it, or **Off**. When you **Forget** or **Uninstall** an app that has a kept APK, the dialog offers to delete that APK as well. When no **Save to** output folder is set, repatching from a kept APK saves the patched APK where the app's previous one was saved.
 - **ADB & installation** *(Settings → System → ADB & installation)* - when **Auto-start ADB** is off, Morphe never starts the ADB server and installing is unavailable (when enabled, it shows a **Running** badge, or a **Get Platform Tools** button if ADB is missing). **Auto-install after patching** automatically installs (or root-mounts) finished APKs onto the selected connected device on the Result screen (pausing for confirmation if a warning such as a signature conflict is detected) and turns on **Install / Mount when finished** by default in batch patching. **Delete APK after installing** controls whether the patched APK stays on your computer after an ADB install (**Keep**, **After success**, or **Always** — removing it even if installation fails). **On signature conflict** defaults to **Ask every time** (keeping existing app data safe until you confirm **Replace and install** on the Result screen), or can be set to **Replace** to automatically uninstall conflicting apps (permanently erasing their app data) before installing; a shortcut links directly to **Signing** if you prefer to reuse the same keystore.
 - **Route links to patched app** *(Settings → Advanced → After installing with ADB)* - when on, every ADB install is followed by routing the app's supported web links to the patched app (the [Link handling](#gui-expert-links) step, run automatically). A nested **Also disable stock app links** option also stops the original app from opening those links – applies when a rename patch is used and the stock app is installed. Both are reversible and need a connected device.
-- **Check for updates** *(Settings → System → Updates)* - **Stable** checks stable releases only; **Dev** surfaces pre-releases and stable releases; **Off** disables update checks (defaults to **Dev** on dev builds, else **Stable**). When a newer release is found and you're running a signed release JAR in a writable folder, you can update in-app from the Home update banner, **Settings → System → About**, or **Changelog**: Morphe downloads the new JAR into `morphe-data/updates/`, verifies its cryptographic signature against the running JAR's signing certificate, swaps the JAR (renaming versioned `morphe-desktop-*-all.jar` files or updating symlinks and custom filenames in place), and restarts automatically (pausing at **Restart now** if a patch or batch run is active). Homebrew installs prompt `brew upgrade morphe`, and unsigned or read-only installs fall back to opening the release page.
+- **Check for updates** *(Settings → System → Updates)* - **Stable** checks stable releases only; **Dev** surfaces pre-releases and stable releases; **Off** disables update checks (defaults to **Dev** on dev builds, else **Stable**; **Dev** stays selected after updating to a stable release). When a newer release is found and you're running a signed release JAR in a writable folder, you can update in-app from the Home update banner, **Settings → System → About**, or **Changelog**: Morphe downloads the new JAR into `morphe-data/updates/`, verifies its cryptographic signature against the running JAR's signing certificate, swaps the JAR (renaming versioned `morphe-desktop-*-all.jar` files or updating symlinks and custom filenames in place), and restarts automatically (pausing at **Restart now** if a patch or batch run is active). Homebrew installs prompt `brew upgrade morphe`, and unsigned or read-only installs fall back to opening the release page.
 - **Access tokens** *(Settings → Advanced → Access tokens)* - with **GitHub** and **GitLab** tabs and **Create a token on GitHub** / **Create a token on GitLab** shortcuts that pre-select the default scope (`public_repo` on GitHub - pick `repo` if you need access to private repositories - and `read_api` on GitLab). Morphe verifies tokens against the host's user API on view and save (as well as in live Settings health checks), showing the signed-in account name when valid or highlighting the tab and warning if expired or revoked (rejected tokens are skipped until replaced or removed). Saved tokens in `config.json` (`gitHubPat` / `gitLabPat`) take precedence, falling back to `GITHUB_TOKEN` / `GH_TOKEN` and `GITLAB_TOKEN` / `GL_TOKEN`.
 
 <h4 id="gui-settings-output">Output file &amp; naming</h4>
@@ -691,6 +718,15 @@ Located under **Settings → Advanced → Signing**, this is the GUI face of the
 <p align="center">
   <img src="images/documentation/gui/keystore-setting.png" width="60%" alt="Keystore signing setting" style="vertical-align: middle"/>
 </p>
+
+<a id="gui-settings-signing-manager"></a>**Using the same key as Morphe Manager.** Desktop and Manager each generate their own key, so Android refuses to install an APK from one over an app patched by the other. Sign with one key in both to update such apps without uninstalling them:
+
+1. In Morphe Manager, open **Settings → Backup → Signing key** and tap **Export**.
+2. Move the file to your computer and keep it there. Desktop signs with the file where it is.
+3. In Morphe Desktop, open **Settings → Advanced → Signing**, click **Browse**, and select it.
+4. Click **Verify credentials**. A key Manager generated uses `Morphe` as both alias and key password, with the keystore password left empty. If you imported your own key into Manager, enter its alias and password.
+
+To use the Desktop key in Manager instead, click **Export** here, move the file to your phone, and pick it with **Import** in the same Manager dialog. Apps already installed with the key you stop using have to be uninstalled once, which erases their data.
 
 > [!WARNING]
 > If Morphe can't find the configured keystore it warns *"Keystore not found – patching will fail until you restore it, pick another, or reset."* Use **Reset** to fall back to the default, or **Browse** to a valid one.
@@ -852,6 +888,7 @@ Here is a quick lookup for all the flags under this subcommand:
 | `--keystore-entry-password`    | Password for the keystore entry                                                    |
 | `--signer`                     | Signer name in the APK signature                                                   |
 | `--unsigned`                   | Skip signing the final APK                                                         |
+| `--keep-signature`             | Keep the signature of the input APK instead of signing the patched APK             |
 | `-t`, `--temporary-files-path` | Path to store temp files                                                           |
 | `--disable-purge`              | Keep this run's scratch files (deleted after patching by default)                  |
 | `--save-original`              | Keep the input APK in `morphe-data/original-apks/`: `COPY`, `MOVE`, or `OFF`        |
@@ -1208,6 +1245,21 @@ Skip signing the patched APK entirely. The output APK will not be signed and can
 ```
 java -jar morphe-desktop-*-all.jar patch -p patches.mpp --unsigned your_app.apk
 ```
+
+#### `--keep-signature`:
+
+Required: No
+
+Default: `false`
+
+Copy the signature of the input APK to the patched APK instead of signing it with a keystore. This covers the v1 signature files and the APK Signing Block with the v2 and v3 signatures. For a split bundle, the signature of its base APK is used. Patching fails right away if the input APK is not signed. Cannot be combined with `--unsigned`, and the `--keystore` and `--signer` options have no effect.
+
+```
+java -jar morphe-desktop-*-all.jar patch -p patches.mpp --keep-signature your_app.apk
+```
+
+> [!WARNING]
+> The original signature is not valid for the patched APK. Android refuses to install it unless the device is rooted and has signature verification disabled.
 
 #### `-t`, `--temporary-files-path`:
 

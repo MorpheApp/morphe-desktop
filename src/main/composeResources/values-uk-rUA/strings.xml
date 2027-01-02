@@ -15,6 +15,9 @@
     <string name="close">Закрити</string>
     <string name="trust">Довіряти</string>
     <string name="delete">Видалити</string>
+    <string name="hide">Приховати</string>
+    <string name="hidden">Приховано</string>
+    <string name="unhide">Показати</string>
     <string name="disabled_while_patching">Вимкнено під час патчингу</string>
     <string name="drop_apk_here">Перетягніть файли APK сюди</string>
     <string name="release_to_drop">Відпустіть, щоб додати</string>
@@ -194,6 +197,9 @@
     <string name="home_dialog_uninstall_title">Видалити %1$s?</string>
     <string name="home_dialog_uninstall_message">Це видалить %1$s з підключеного пристрою. Пропатчений APK на диску та ваша історія зберігаються, якщо ви не оберете інакше нижче</string>
     <string name="home_dialog_uninstall_also_forget">Також видалити з "Ваших застосунків"</string>
+    <string name="home_dialog_hide_title">Приховати %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s буде приховано зі списку застосунків. Ви можете відновити його в будь-який час із вкладки "Приховані" або знайти за допомогою пошуку</string>
+    <string name="home_dialog_unhide_all_title">Показати всі застосунки?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Керування джерелами</string>
     <string name="home_header_multi_source_hint">Патчі з усіх увімкнених джерел об'єднуються. Керуйте ними за допомогою кнопки джерел вище</string>
@@ -227,6 +233,10 @@
     <string name="home_filter_all">Усі</string>
     <string name="home_filter_updates">Оновлення</string>
     <string name="home_filter_on_device">На пристрої</string>
+    <string name="home_filter_hidden">Приховано</string>
+    <string name="home_all_apps_hidden_title">Усі застосунки приховані</string>
+    <string name="home_all_apps_hidden_subtitle">Ви приховали всі застосунки в каталозі</string>
+    <string name="home_no_hidden_apps">Немає прихованих застосунків</string>
     <string name="home_group_by_source">За джерелом</string>
     <string name="home_group_other">Інше</string>
     <string name="home_card_recommended_version">Рекомендовано · %1$s</string>
@@ -272,6 +282,18 @@
     <string name="home_greeting_super_late_3">На цьому етапі просто не лягайте спати та патчіть</string>
     <string name="home_greeting_super_late_4">Ви та сервери не спите</string>
     <string name="home_greeting_super_late_5">Нічний та продуктивний</string>
+    <string name="home_greeting_halloween_1">Цукерки чи патчі?</string>
+    <string name="home_greeting_halloween_2">Привидів у цих APK немає, ми перевірили</string>
+    <string name="home_greeting_halloween_3">Моторошний сезон, свіжі патчі</string>
+    <string name="home_greeting_halloween_4">Щось лихе наближається й патчить</string>
+    <string name="home_greeting_winter_1">Гарних свят, свіжих патчів</string>
+    <string name="home_greeting_winter_2">Хай сніжить, хай патчиться</string>
+    <string name="home_greeting_winter_3">Новий рік, нові патчі</string>
+    <string name="home_greeting_winter_4">Патчимо крізь сніг</string>
+    <string name="home_greeting_new_year_1">З Новим роком!</string>
+    <string name="home_greeting_new_year_2">Відлік до свіжих патчів</string>
+    <string name="home_greeting_new_year_3">Новий рік, ті самі застосунки без реклами</string>
+    <string name="home_greeting_new_year_4">Геть старі версії, вітаємо нові</string>
     <string name="home_action_reinstall_to_device">Перевстановити (ADB)</string>
     <string name="home_drag_overlay_title">Перетягніть файли APK будь-куди, щоб пропатчити</string>
     <string name="home_drag_overlay_subtitle">Перетягніть 1 файл для підготовки та перевірки · Перетягніть 2+ файли, щоб відкрити пакетний патчер</string>
@@ -286,6 +308,9 @@
     <string name="home_action_update">Оновити</string>
     <string name="home_action_repatch">Перепатчити</string>
     <string name="home_action_uninstalling">Видалення…</string>
+    <string name="home_action_hide_app">Приховати застосунок</string>
+    <string name="home_action_unhide_app">Показати застосунок</string>
+    <string name="home_action_unhide_all">Показати всі</string>
     <string name="home_detail_source_apk_label">Вихідний APK</string>
     <string name="home_detail_patch_bundle_label">Пакет патчів</string>
     <string name="home_detail_no_sources_enabled">Не ввімкнено жодного джерела</string>
@@ -359,7 +384,7 @@
     <string name="patch_selection_continue_on_error_description">Продовжувати при помилці</string>
     <string name="patch_selection_no_patches_found">Патчі не знайдено</string>
     <string name="patch_selection_no_source_patches_for_app">Жодне з ваших увімкнених джерел не має патчів для цього застосунку</string>
-    <string name="patch_selection_no_search_matches">Жоден патч не відповідає вашому пошуку</string>
+    <string name="patch_selection_search_no_matches">Немає патчів, які відповідають "%1$s"</string>
     <string name="patch_selection_action_patch">Патчити (%1$d)</string>
     <string name="patch_selection_filter_selected">Вибрано</string>
     <string name="patch_selection_configure_options_description">Налаштувати параметри</string>
@@ -390,7 +415,7 @@
     <string name="patch_selection_arch_keep">залишити</string>
     <string name="patch_selection_arch_strip">видалити</string>
     <string name="patch_selection_arch_not_in_apk">не в apk</string>
-    <string name="patch_selection_no_matches_in_bundle">Немає збігів у цьому пакеті</string>
+    <string name="patch_selection_bundle_search_no_matches">У цьому пакеті немає патчів, які відповідають "%1$s"</string>
     <string name="patch_selection_error_patches_file_missing">Файл патчів відсутній, і його не вдалося завантажити: %1$s</string>
     <string name="patch_selection_error_failed_to_list_patches">Не вдалося отримати список патчів: %1$s</string>
     <string name="patch_selection_cmd_preview_tooltip">Переглянути еквівалентну команду CLI</string>
@@ -464,6 +489,32 @@
     <string name="patching_banner_native_libs_kept">Збережено</string>
     <string name="patching_banner_native_libs_stripped">Видалено</string>
     <string name="patching_error_failed_patches">Невдалі патчі: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Перетворення вашого застосунку на щось круте… 🏆</string>
+    <string name="patcher_message_2">Навчаємо старі застосунки нових трюків… 🎩</string>
+    <string name="patcher_message_3">Надаємо вашому застосунку цифрову прокачку… 🔧</string>
+    <string name="patcher_message_4">Заварюємо цифрову магію… ☕</string>
+    <string name="patcher_message_5">Рекомендується зробити перерву на каву… ☕</string>
+    <string name="patcher_message_6">Подивіться надвір, там гарно… 🌤️</string>
+    <string name="patcher_message_7">Налаштування 1 та 0… 🤖</string>
+    <string name="patcher_message_8">Розплутування цифрового спагеті… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Виправляємо помилки в непропатченому застосунку… 🪲</string>
+    <string name="patcher_message_10">Чудові патчі варті очікування… ⏳</string>
+    <string name="patcher_message_11">Полірування пікселів до блиску… 💎</string>
+    <string name="patcher_message_12">Будь ласка, залишайтеся на місці, поки капітан не вимкне знак "Триває патчинг"… 💺✈️</string>
+    <string name="patcher_message_13">Готуємо ваш пропатчений застосунок, гарячий і свіжий… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Ввічливо ведемо переговори з байткодом… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Усі системи в нормі… траєкторія патчингу стабільна… 🚀</string>
+    <string name="patcher_message_16">Видушення додаткової потужності, як сік з цифрового лимона… 🍋</string>
+    <string name="patcher_message_17">Закликаємо застосунок прийняти свою нову, кращу сутність… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Зміна стану застосунку з непропатченого на пропатчений… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Ваш застосунок має підвищену температуру, і єдиний рятунок - більше патчів… 🩺🔔</string>
+    <string name="patcher_message_20">Видалення нісенітниці. Будь ласка, зачекайте… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Патчити інше</string>
     <string name="patcher_report_title">Звіт про патчинг</string>
@@ -659,6 +710,36 @@
     <string name="sources_page_summary">Увімкнено %1$d з %2$d, %3$d патчів у %4$d застосунках</string>
     <string name="sources_page_priority_hint">Перетягуйте джерела, щоб задати пріоритет. Менші числа мають вищий пріоритет, коли два джерела містять той самий патч</string>
     <string name="sources_page_reloading">Перезавантаження джерел…</string>
+    <string name="sources_page_reorder_disabled_hint">Перемкніться на ручне сортування та очистіть фільтри, щоб перетягувати джерела за пріоритетом</string>
+    <string name="sources_sort_manual">Вручну</string>
+    <string name="sources_sort_enabled_first">Спочатку увімкнені</string>
+    <string name="sources_sort_last_updated">Останнє оновлення</string>
+    <string name="sources_sort_name_asc">Назва (від A до Z)</string>
+    <string name="sources_sort_name_desc">Назва (від Z до A)</string>
+    <string name="sources_filter_all">Усі</string>
+    <string name="sources_filter_enabled">Увімкнені</string>
+    <string name="sources_filter_disabled">Вимкнені</string>
+    <string name="sources_filter_needs_attention">Потребують уваги</string>
+    <string name="sources_search_hint">Пошук джерел або застосунків</string>
+    <string name="sources_search_no_matches">Не знайдено джерел за запитом "%1$s"</string>
+    <string name="sources_filter_empty_enabled">Немає увімкнених джерел</string>
+    <string name="sources_filter_empty_disabled">Немає вимкнених джерел</string>
+    <string name="sources_filter_empty_issues">Немає джерел, що потребують уваги</string>
+    <string name="sources_clear_filters">Показати всі джерела</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Імпорт із Manager</string>
+    <string name="sources_import_step_export">У Morphe Manager відкрийте Налаштування → Резервне копіювання → Налаштування Morphe та натисніть Експорт</string>
+    <string name="sources_import_step_save">Залиште пункт "Джерела" вибраним і збережіть файл</string>
+    <string name="sources_import_step_choose">Перемістіть файл на цей комп'ютер і виберіть його нижче</string>
+    <string name="sources_import_local_note">Локальні файли .mpp не імпортуються. Додайте їх знову за допомогою пункту "Додати джерело"</string>
+    <string name="sources_import_choose_file">Вибрати файл</string>
+    <string name="sources_import_error_invalid">Це не файл налаштувань, експортований із Morphe Manager</string>
+    <string name="sources_import_error_empty">У цьому файлі немає джерел для імпорту. Виберіть "Джерела" під час експорту з Manager</string>
+    <string name="sources_import_added_and_skipped">Додано: %1$d, пропущено: %2$d</string>
+    <string name="sources_export">Експорт для Manager</string>
+    <string name="sources_export_local_note">Локальні файли .mpp не включено</string>
+    <string name="sources_export_success">Джерела експортовано. У Manager імпортуйте файл за допомогою опції "Об'єднати з наявними"</string>
+    <string name="sources_export_failed">Не вдалося експортувати джерела</string>
     <string name="source_card_version">Версія</string>
     <string name="source_card_refresh_tooltip">Перевірити ще раз</string>
     <string name="source_card_refresh_description">Перевірити %1$s ще раз</string>
@@ -697,6 +778,7 @@
     <string name="source_card_priority">Пріоритет %1$d</string>
     <string name="source_card_enable_description">Увімкнути %1$s</string>
     <string name="versions_search_hint">Пошук версій</string>
+    <string name="versions_rail_search_no_matches">Не знайдено версій за запитом "%1$s"</string>
     <string name="versions_in_use">Використовується</string>
     <string name="versions_downloaded">Завантажено</string>
     <string name="versions_following_stable">Стежити за стабільними</string>
@@ -719,6 +801,7 @@
     <string name="versions_universal_scope">Будь-який застосунок</string>
     <string name="versions_new_app">Новий застосунок</string>
     <string name="versions_search_apps_and_patches">Пошук застосунків і патчів</string>
+    <string name="versions_search_no_matches">Не знайдено застосунків або патчів за запитом "%1$s"</string>
     <string name="versions_patch_removed">Видалено</string>
     <string name="versions_patch_off">Типово вимкнено</string>
     <string name="versions_patch_off_tip">Типово вимкнено, доки не ввімкнено вручну</string>
@@ -840,8 +923,8 @@
     <string name="home_multi_source_hint_title">Увімкнено кілька джерел патчів</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Ліцензії з відкритим кодом</string>
-    <string name="licenses_dialog_empty_failed">// не вдалося завантажити ліцензії</string>
-    <string name="licenses_dialog_empty_no_matches">// збігів немає</string>
+    <string name="licenses_dialog_empty_failed">Не вдалося завантажити ліцензії</string>
+    <string name="licenses_search_no_matches">Не знайдено бібліотек за запитом "%1$s"</string>
     <string name="licenses_dialog_footer_matched">Збіглося: %1$d / %2$d</string>
     <string name="licenses_search_placeholder">Пошук бібліотек, SPDX id, uniqueId…</string>
     <string name="licenses_row_authors_label">Автори</string>
@@ -850,7 +933,7 @@
     <string name="licenses_notice_button">Повідомлення</string>
     <string name="licenses_notice_title">Повідомлення Morphe</string>
     <string name="licenses_notice_subtitle">Обов'язкове зазначення авторства та гарантій (GPLv3 §7)</string>
-    <string name="licenses_text_not_bundled">// повний текст ліцензії не додано</string>
+    <string name="licenses_text_not_bundled">Повний текст ліцензії не додано</string>
     <string name="licenses_text_open_canonical">Відкрити канонічний текст ліцензії:</string>
     <string name="licenses_text_open_license_button">Відкрити ліцензію</string>
     <!-- Settings -->
@@ -891,7 +974,7 @@
     <string name="settings_language_display_title">Мова інтерфейсу</string>
     <string name="settings_language_display_desc">Перекладено спільнотою на Crowdin</string>
     <string name="settings_reset_appearance">Скинути зовнішній вигляд</string>
-    <string name="settings_search_no_results_for">Нічого не відповідає "%1$s"</string>
+    <string name="settings_search_no_results_for">Не знайдено налаштувань за запитом "%1$s"</string>
     <string name="settings_lock_title">Патчинг %1$s</string>
     <string name="settings_lock_title_unknown">Патчинг</string>
     <string name="settings_lock_description">Налаштування, що впливають на результат патчингу, заблоковані під час процесу. Налаштування зовнішнього вигляду залишаються доступними</string>
@@ -931,7 +1014,7 @@
     <string name="settings_after_install_subtitle">Потрібен підключений пристрій</string>
     <string name="settings_signing_subtitle">Сховище ключів для підпису пропатчених APK</string>
     <string name="settings_signing_keystore_title">Сховище ключів</string>
-    <string name="settings_signing_same_key_note">Android оновлює лише той застосунок, який підписаний тим самим ключем. Якщо встановлений застосунок використовує інший ключ, виберіть відповідне сховище ключів тут</string>
+    <string name="settings_signing_same_key_note">Android оновлює лише той застосунок, який підписаний тим самим ключем. Якщо встановлений застосунок використовує інший ключ, виберіть відповідне сховище ключів тут. Morphe Manager експортує свій ключ у Налаштування → Резервне копіювання → Ключ підпису</string>
     <string name="settings_strip_libs_subtitle">У пропатченому APK зберігаються лише вибрані архітектури</string>
     <string name="settings_developer_subtitle">Для розробників патчів</string>
     <string name="settings_about_up_to_date">Актуальна версія</string>
@@ -960,7 +1043,7 @@
     <string name="settings_notifications_desc">Показувати сповіщення, коли патчинг або встановлення завершується у фоновому режимі</string>
     <string name="settings_notifications_test">Надіслати тестове сповіщення</string>
     <string name="settings_notifications_patching_title">Патчинг завершено</string>
-    <string name="settings_notifications_patching_desc">Повідомляти про успіх або помилку патчингу</string>
+    <string name="settings_notifications_patching_desc">Сповіщати про успішне завершення або помилку одиночного чи пакетного патчингу</string>
     <string name="settings_notifications_install_title">Встановлення завершено або не вдалося</string>
     <string name="settings_notifications_install_desc">Повідомляти, коли встановлення на пристрої завершується або завершується помилкою</string>
     <string name="settings_notifications_sound_title">Відтворювати звук</string>
@@ -980,6 +1063,7 @@
     <string name="settings_cache_desc_logs">Лог-файли застосунку та дампи logcat пристрою</string>
     <string name="settings_cache_desc_app_icons">Значки з APK, пристроїв та Play Store</string>
     <string name="settings_cache_desc_avatars">Кешовані аватари контриб'юторів та спонсорів</string>
+    <string name="settings_cache_desc_translations">Кешовані переклади списків змін та описів патчів</string>
     <string name="settings_cache_desc_downloaded_apks">Оригінальні APK, завантажені допоміжними застосунками</string>
     <string name="settings_preview_title">Попередній перегляд у реальному часі</string>
     <string name="settings_preview_subtitle">Зміни застосовуються миттєво</string>
@@ -1017,13 +1101,21 @@
     <string name="notification_installed_title">%1$s встановлено</string>
     <string name="notification_installed_body">Встановлено на %1$s</string>
     <string name="notification_install_failed_title">Не вдалося встановити %1$s</string>
+    <string name="notification_batch_patch_partial_title">Пакетний патчинг завершено</string>
+    <string name="notification_batch_patch_partial_body">Пропатчено: %1$d, не вдалося: %2$d</string>
+    <string name="notification_batch_install_partial_body">Не вдалося встановити на %2$s: %1$d</string>
+    <string name="notification_mounted_title">%1$s змонтовано</string>
+    <string name="notification_mounted_body">Змонтовано на %1$s</string>
+    <string name="notification_mount_failed_title">Не вдалося змонтувати %1$s</string>
     <string name="notification_test_title">Тестове сповіщення</string>
     <string name="notification_test_body">Сповіщення з'являтимуться тут, коли патчинг або встановлення завершиться у фоновому режимі</string>
     <!-- Settings - Appearance -->
     <string name="settings_section_language">Мова</string>
     <string name="settings_language_dialog_title">Мова застосунку</string>
     <string name="settings_language_translate_title">Допоможіть перекласти Morphe</string>
-    <string name="settings_language_search_no_results">Не знайдено результатів</string>
+    <string name="settings_language_search_no_matches">Не знайдено мов за запитом "%1$s"</string>
+    <string name="settings_appearance_translation_language">Перекладати вміст на</string>
+    <string name="settings_appearance_translation_language_automatic_description">Мова застосунку або мова системи, якщо застосунок використовує англійську</string>
     <string name="settings_section_theme">Тема</string>
     <string name="settings_appearance_theme_mode">Режим теми</string>
     <string name="settings_theme_light">Світла</string>
@@ -1043,7 +1135,7 @@
     <string name="settings_accent_remove_color_description">Видалити збережений колір</string>
     <string name="settings_section_app_cards">Картки застосунку</string>
     <string name="settings_app_cards_color_all">Колір для всіх карток</string>
-    <string name="settings_app_cards_color_all_desc">Картки, які ви налаштували окремо, зберігають власний колір</string>
+    <string name="settings_app_cards_reset_overrides">Скинути перевизначення</string>
     <string name="settings_toggle_app_icons_label">Завантажити відсутні значки застосунків</string>
     <string name="settings_toggle_app_icons_desc">Отримує значки Play Store з publicmetadata.co.uk для застосунків, не знайдених локально або на підключеному пристрої, кешує їх на 30 днів. Надсилає ім'я пакета застосунку. Коли вимкнено, застосунки показують початкову літеру</string>
     <string name="settings_appearance_more_apps_card">Картка "Більше застосунків"</string>
@@ -1063,6 +1155,8 @@
     <string name="settings_background_particles">Частинки</string>
     <string name="settings_background_lava">Лава-лампа</string>
     <string name="settings_background_matrix">Matrix</string>
+    <string name="settings_background_halloween">Гелловін</string>
+    <string name="settings_background_fireworks">Феєрверки</string>
     <string name="settings_background_random">Випадково</string>
     <string name="settings_background_random_active">Зараз відтворюється %1$s</string>
     <string name="settings_background_random_interval_title">Змінити фон</string>
@@ -1074,6 +1168,9 @@
     <string name="settings_background_random_interval_desc_3days">Змінюється кожні три місцевих календарних дні</string>
     <string name="settings_toggle_parallax_label">Ефект паралакса</string>
     <string name="settings_toggle_parallax_desc">Фон зміщується разом із мишею</string>
+    <string name="settings_appearance_seasonal_themes">Сезонні теми</string>
+    <string name="settings_appearance_seasonal_themes_description">Святкові фони та привітання під час свят</string>
+    <string name="settings_appearance_seasonal_background_notice">Фон "%1$s" діє до %2$s, поки увімкнені сезонні теми</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Режим експерта</string>
     <string name="settings_toggle_expert_mode_desc">Повний контроль над вибором і налаштуванням патчів</string>
@@ -1135,12 +1232,15 @@
     <string name="settings_cache_confirm_app_icons_title">Очистити кеш значків застосунків?</string>
     <string name="settings_cache_confirm_app_icons_message">Це видалить усі значки застосунків, включно з тими, що завантажені з Play Store. Вони з'являться знову, коли застосунки показуватимуться знову</string>
     <string name="settings_cache_category_downloaded_apks">Завантажені APK</string>
+    <string name="settings_cache_category_translations">Переклади</string>
     <string name="settings_cache_confirm_downloaded_apks_title">Видалити завантажені APK?</string>
     <string name="settings_cache_confirm_downloaded_apks_message">Це видалить оригінальні APK, завантажені допоміжними застосунками. Збережені оригінали та пропатчені застосунки не будуть зачеплені</string>
+    <string name="settings_cache_confirm_translations_title">Очистити переклади?</string>
+    <string name="settings_cache_confirm_translations_message">Це видалить кешовані переклади списку змін та описів патчів. Вони будуть завантажені знову, коли будуть потрібні</string>
     <string name="settings_cache_category_cleared">%1$s очищено</string>
     <string name="settings_cache_category_clear_failed">Не вдалося очистити %1$s</string>
     <string name="settings_cache_confirm_title">Очистити кеш?</string>
-    <string name="settings_cache_confirm_message">Це видалить завантажені патчі, завантажені APK, журнали, тимчасові файли, значки застосунків та аватари. Патчі, значки та аватари завантажаться знову, коли будуть потрібні</string>
+    <string name="settings_cache_confirm_message">Це видалить завантажені патчі, завантажені APK, журнали, тимчасові файли, значки застосунків, аватари та переклади. Патчі, значки, аватари та переклади завантажаться знову, коли будуть потрібні</string>
     <string name="settings_storage_open_app_data_button">Відкрити дані застосунку</string>
     <string name="settings_storage_open_logs_button">Відкрити журнали</string>
     <string name="settings_section_about">Про Morphe</string>
@@ -1401,7 +1501,7 @@
     <string name="handoff_unmount">Розмонтувати</string>
     <string name="handoff_another_phone">Інший пристрій</string>
     <string name="handoff_fail_other_key_title">%1$s на %2$s використовує інший ключ</string>
-    <string name="handoff_fail_other_key_desc">Встановлений застосунок підписаний іншим ключем. Замініть його або підпишіть тим самим сховищем ключів</string>
+    <string name="handoff_fail_other_key_desc">Встановлений застосунок підписаний іншим ключем. Замініть його або підпишіть тим самим сховищем ключів. Якщо його пропатчив Morphe Manager, експортуйте ключ там у Налаштування → Резервне копіювання → Ключ підпису, виберіть його в налаштуваннях підпису тут і перепатчіть</string>
     <string name="handoff_fail_version_title">Невідповідність версії оригінального %1$s</string>
     <string name="handoff_fail_version_desc">Для root-монтування потрібна та сама версія, що й у цього APK. Спочатку оновіть оригінальний застосунок із Google Play</string>
     <string name="handoff_fail_no_stock_title">Оригінальний %1$s не встановлено</string>
@@ -1415,7 +1515,7 @@
     <string name="handoff_copy_error">Скопіювати помилку</string>
     <string name="handoff_signing_settings">Налаштування підпису</string>
     <string name="handoff_other_key_title">%2$s на %1$s використовує інший ключ</string>
-    <string name="handoff_other_key_desc">Android не може оновити застосунок, підписаний іншим ключем. Замініть наявний застосунок або підпишіть тим самим сховищем ключів</string>
+    <string name="handoff_other_key_desc">Android не може оновити застосунок, підписаний іншим ключем. Замініть наявний застосунок або підпишіть тим самим сховищем ключів. Якщо його пропатчив Morphe Manager, експортуйте ключ там у Налаштування → Резервне копіювання → Ключ підпису, виберіть його в налаштуваннях підпису тут і перепатчіть</string>
     <string name="handoff_replace_and_install">Замінити та встановити</string>
     <string name="handoff_wipe_title">Спочатку видаліть %1$s з %2$s</string>
     <string name="handoff_wipe_desc">Видалення назавжди стирає всі дані застосунку. Пропатчений застосунок запуститься з нуля</string>
@@ -1554,4 +1654,10 @@
     <!-- Label before the badge naming which download helper provided the APK -->
     <string name="download_helper_downloaded_by">Завантажено за допомогою</string>
     <string name="download_helper_other_version">Запитано %1$s · ця версія також підтримується</string>
+    <!-- Content translation -->
+    <string name="automatic">Автоматична</string>
+    <string name="content_translate">Перекласти</string>
+    <string name="content_show_original">Оригінальний</string>
+    <string name="content_translation_failed">Не вдалося перекласти: %1$s</string>
+    <string name="content_translation_no_network">Немає підключення до Інтернету</string>
 </resources>
