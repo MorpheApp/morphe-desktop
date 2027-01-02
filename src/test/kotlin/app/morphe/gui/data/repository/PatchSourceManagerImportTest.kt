@@ -22,7 +22,7 @@ class PatchSourceManagerImportTest {
 
     private val tmpDir: File = Files.createTempDirectory("morphe-psm-import-test").toFile()
     private val json = Json { ignoreUnknownKeys = true }
-    private val http = createHttpClient(json)
+    private val http = createHttpClient()
     private val configRepository = ConfigRepository { File(tmpDir, "config.json") }
     private val blocklistFile = File(tmpDir, "blocked-sources.json")
     private val manager = PatchSourceManager(

@@ -19,7 +19,7 @@ fun resolveVersionStatus(
     val stableList = app.supportedVersions
     val experimentalList = app.experimentalVersions
 
-    val latestStable = stableList.firstOrNull()
+    val latestStable = app.recommendedVersion
     val latestExperimental = experimentalList.firstOrNull()
 
     if (latestStable == null && latestExperimental == null) {
@@ -40,7 +40,8 @@ fun resolveVersionStatus(
         return VersionResolution(VersionStatus.RECOMMENDED, latestStable)
     }
     if (currentVersion in stableList) {
-        return VersionResolution(VersionStatus.SUPPORTED, latestStable)
+        val newer = latestStable?.takeIf { compareVersions(it, currentVersion) > 0 }
+        return VersionResolution(VersionStatus.SUPPORTED, newer)
     }
     if (currentVersion in experimentalList) {
         return VersionResolution(VersionStatus.EXPERIMENTAL, latestExperimental)

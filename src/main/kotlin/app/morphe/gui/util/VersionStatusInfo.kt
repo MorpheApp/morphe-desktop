@@ -62,9 +62,7 @@ fun resolveVersionStatusDisplay(
 
         VersionStatus.SUPPORTED -> VersionStatusDisplay(
             label = stringResource(Res.string.version_label_supported),
-            detail = suggestedVersion
-                ?.let { stringResource(Res.string.version_status_newer_stable_available, it) }
-                ?: stringResource(Res.string.version_status_newer_stable_available_fallback),
+            detail = suggestedVersion?.let { stringResource(Res.string.version_status_newer_stable_available, it) },
             colorType = StatusColorType.PRIMARY
         )
 

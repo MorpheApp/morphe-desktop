@@ -70,7 +70,7 @@ class BlocklistRepositoryTest {
                 seenUserAgent = ua
                 200 to payload
             }
-            val http = createHttpClient(json)
+            val http = createHttpClient()
             try {
                 val repo = BlocklistRepository(
                     http = http,
@@ -118,7 +118,7 @@ class BlocklistRepositoryTest {
                 else -> 200 to "{not valid json"
             }
         }
-        val http = createHttpClient(json)
+        val http = createHttpClient()
         try {
             val repo = BlocklistRepository(
                 http = http,
@@ -203,7 +203,7 @@ class BlocklistRepositoryTest {
                 }
             """.trimIndent()
         }
-        val http = createHttpClient(json)
+        val http = createHttpClient()
         val localMpp = File(tmpDir, "local.mpp").apply { writeText("stub") }
         try {
             val blocklist = BlocklistRepository(

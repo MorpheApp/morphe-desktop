@@ -11,19 +11,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import app.morphe.gui.LocalNavController
-import app.morphe.gui.SettingsScreenRoute
 import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.navigation.LocalNavigator
+import app.morphe.gui.ui.navigation.Screen
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 
-/** Top-bar action button pushing [SettingsScreenRoute] from workflow sub-screens. */
+/** Top-bar action button opening [Screen.Settings] from workflow sub-screens. */
 @Composable
 fun SettingsButton(
     modifier: Modifier = Modifier,
 ) {
-    val navController = LocalNavController.current
+    val navigator = LocalNavigator.current
 
     MorpheIconButton(
         icon = MorpheIcons.Engineering,
@@ -31,11 +31,7 @@ fun SettingsButton(
         size = MorpheIconButtonSize.TOP_BAR,
         variant = MorpheIconButtonVariant.PRIMARY,
         modifier = modifier,
-        onClick = {
-            navController.navigate(SettingsScreenRoute()) {
-                launchSingleTop = true
-            }
-        },
+        onClick = { navigator.open(Screen.Settings()) },
     )
 }
 

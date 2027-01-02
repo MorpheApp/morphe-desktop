@@ -27,6 +27,7 @@ import app.morphe.engine.patches.resolveVersionStatus
 import app.morphe.gui.data.repository.ConfigRepository
 import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.data.repository.SeenPatchesRepository
+import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.EnabledSourcesLoader
 import app.morphe.gui.util.PatchSourceNaming
 import app.morphe.patcher.patch.InstallerType
@@ -318,10 +319,11 @@ class BatchPlanResolver(
         }
 
         val scopedPatches = scopedSources.flatMap { it.patches }
-        val supportedApp = SupportedAppCatalog.extractSupportedAppsFromMetadata(scopedPatches)
+        val declaredApp = SupportedAppCatalog.extractSupportedAppsFromMetadata(scopedPatches)
             .firstOrNull { it.packageName == packageName }
             ?: SupportedAppCatalog.extractSupportedAppsFromMetadata(snapshot.unionPatches)
                 .firstOrNull { it.packageName == packageName }
+        val supportedApp = declaredApp?.forDevice(DeviceMonitor.state.value.deviceSdk)
 
         val bundles = scopedSources.map { (val sourceId, val sourceName, val version, val patchFile, val patches) ->
             BatchBundleRef(

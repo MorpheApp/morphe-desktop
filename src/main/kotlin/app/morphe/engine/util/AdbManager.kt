@@ -1469,7 +1469,9 @@ class AdbManager {
                         getDeviceArchitecture(adbPath, id)
                     } else null
 
-                    AdbDevice(id, status, deviceName, architecture)
+                    val sdk = if (status == DeviceStatus.DEVICE && adbPath != null) getDeviceSdk(adbPath, id) else null
+
+                    AdbDevice(id, status, deviceName, architecture, sdk)
                 } else null
             }
     }
@@ -1480,7 +1482,7 @@ class AdbManager {
      * profile at install, instead of running it uncompiled until it next compiles apps while idle.
      */
     private fun dexMetadataFile(adbPath: String, deviceId: String, apk: File): File? {
-        val sdk = getDeviceProperty(adbPath, deviceId, "ro.build.version.sdk")?.toIntOrNull() ?: return null
+        val sdk = getDeviceSdk(adbPath, deviceId) ?: return null
         val metadata = try {
             DexMetadata.of(apk, sdk)
         } catch (e: Exception) {
@@ -1498,6 +1500,10 @@ class AdbManager {
     /** Reads CPU ABI property from device. */
     private fun getDeviceArchitecture(adbPath: String, deviceId: String) =
         getDeviceProperty(adbPath, deviceId, "ro.product.cpu.abi")
+
+    /** Reads the Android SDK version from device. */
+    private fun getDeviceSdk(adbPath: String, deviceId: String) =
+        getDeviceProperty(adbPath, deviceId, "ro.build.version.sdk")?.toIntOrNull()
 
     /** Reads the system property [name] from the device, or null if it is not set or cannot be read. */
     private fun getDeviceProperty(adbPath: String, deviceId: String, name: String): String? {
@@ -1588,7 +1594,9 @@ data class AdbDevice(
     val id: String,
     val status: DeviceStatus,
     val model: String? = null,
-    val architecture: String? = null
+    val architecture: String? = null,
+    /** Android SDK version, or null if the device is not ready or did not report it. */
+    val sdk: Int? = null,
 ) {
     /** Device model name, or ID if model is unknown. */
     val displayName: String

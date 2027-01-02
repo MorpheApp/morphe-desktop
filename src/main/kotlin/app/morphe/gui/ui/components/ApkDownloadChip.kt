@@ -14,6 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalUriHandler
@@ -24,6 +25,9 @@ import app.morphe.gui.helpers.ApkDownloadTarget
 import app.morphe.gui.helpers.DownloadHelper
 import app.morphe.gui.helpers.DownloadHelperRepository
 import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.util.DeviceMonitor
+import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.util.LocalPatchSourceHeader
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
@@ -39,14 +43,28 @@ fun ApkDownloadChip(
     tooltip: String? = null,
     onCard: Boolean = true,
 ) {
+    val deviceSdk = DeviceMonitor.state.collectAsState().value.deviceSdk
+    val unmetMinSdk = target?.version?.let { target.app.unmetMinSdk(it, deviceSdk) }
     ApkDownloadAction(target = target, modifier = modifier) { icon, onClick ->
-        MorpheCardChip(
-            text = text,
-            icon = icon,
-            tooltip = tooltip,
-            onCard = onCard,
-            onClick = onClick,
-        )
+        if (unmetMinSdk == null) {
+            MorpheCardChip(
+                text = text,
+                icon = icon,
+                tooltip = tooltip,
+                onCard = onCard,
+                onClick = onClick,
+            )
+        } else {
+            MorpheTooltip(stringResource(Res.string.version_requires_android, FormatUtils.androidVersionName(unmetMinSdk))) {
+                MorpheCardChip(
+                    text = text,
+                    modifier = Modifier.alpha(MorpheTheme.alphas.secondaryText),
+                    icon = icon,
+                    onCard = onCard,
+                    onClick = onClick,
+                )
+            }
+        }
     }
 }
 

@@ -52,6 +52,12 @@ object SupportedAppCatalog {
                             version to codes
                         }
                         .toMap(),
+                    versionMinSdks = targets
+                        .mapNotNull { (val version, val minSdk) ->
+                            if (version == null || minSdk == null) return@mapNotNull null
+                            version to minSdk
+                        }
+                        .toMap(),
                     formFactor = formFactor,
                 )
             }
@@ -79,6 +85,7 @@ object SupportedAppCatalog {
         val packageIconColors = mutableMapOf<String, String>()
         val packageBuildCodes = mutableMapOf<String, MutableMap<String, MutableSet<Int>>>()
         val packageAbiBuildCodes = mutableMapOf<String, MutableMap<String, Map<SupportedAbi, Int>>>()
+        val packageMinSdks = mutableMapOf<String, MutableMap<String, Int>>()
         val packageFormFactors = mutableMapOf<String, FormFactor>()
 
         for (patch in patches) {
@@ -90,12 +97,15 @@ object SupportedAppCatalog {
                 val appIconColor,
                 val versionBuildCodes,
                 val versionAbiBuildCodes,
+                val versionMinSdks,
                 val formFactor,
             ) in patch.compatiblePackages) {
                 if (packageName.isNotBlank()) {
-                    // The first patch that declares them names the build of each ABI and the form factor
+                    // First patch declaring ABI build codes, minSdk, or formFactor wins.
                     val abiCodes = packageAbiBuildCodes.getOrPut(packageName) { mutableMapOf() }
                     versionAbiBuildCodes.forEach { [version, codes] -> abiCodes.putIfAbsent(version, codes) }
+                    val minSdks = packageMinSdks.getOrPut(packageName) { mutableMapOf() }
+                    versionMinSdks.forEach { [version, minSdk] -> minSdks.putIfAbsent(version, minSdk) }
                     formFactor?.let { packageFormFactors.putIfAbsent(packageName, it) }
                     packageVersionsMap.getOrPut(packageName) { mutableSetOf() }
                         .addAll(versions)
@@ -128,9 +138,7 @@ object SupportedAppCatalog {
             val experimentalList = (packageExperimentalMap[packageName] ?: emptySet())
                 .minus(versions)
                 .toList().sortedWith { a, b -> compareVersions(b, a) }
-            val recommendedVersion = SupportedApp.getRecommendedVersion(versionList)
-            val latestExperimental = experimentalList.firstOrNull()
-            val app = SupportedApp(
+            SupportedApp(
                 packageName = packageName,
                 displayName = SupportedApp.resolveDisplayName(
                     packageName = packageName,
@@ -138,18 +146,15 @@ object SupportedAppCatalog {
                 ),
                 supportedVersions = versionList,
                 experimentalVersions = experimentalList,
-                recommendedVersion = recommendedVersion,
+                recommendedVersion = SupportedApp.getRecommendedVersion(versionList),
                 appIconColor = packageIconColors[packageName],
                 versionBuildCodes = packageBuildCodes[packageName]
                     ?.mapValues { [_, codes] -> codes.toSet() }
                     .orEmpty(),
                 versionAbiBuildCodes = packageAbiBuildCodes[packageName].orEmpty(),
+                versionMinSdks = packageMinSdks[packageName].orEmpty(),
                 formFactor = packageFormFactors[packageName],
-            )
-            app.copy(
-                apkDownloadUrl = app.downloadUrl(recommendedVersion ?: "any"),
-                experimentalDownloadUrl = app.downloadUrl(latestExperimental),
-            )
+            ).forDevice(sdk = null)
         }.sortedBy { it.displayName }
     }
 

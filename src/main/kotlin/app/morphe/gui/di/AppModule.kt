@@ -46,7 +46,7 @@ val appModule = module(createdAtStart = true) {
     single { defaultHttpJson }
 
     single {
-        createHttpClient(json = get()) { message ->
+        createHttpClient { message ->
             Logger.debug("HTTP: $message")
         }
     }

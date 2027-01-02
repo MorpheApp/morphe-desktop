@@ -23,6 +23,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,6 +47,7 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.panelFill
+import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.currentLocale
 import app.morphe.morphe_desktop.generated.resources.*
 import app.morphe.patcher.patch.FormFactor
@@ -227,9 +229,10 @@ internal fun HelperDownloadCard(
                         onClick = onCancel,
                     )
                 } else {
+                    val deviceSdk = DeviceMonitor.state.collectAsState().value.deviceSdk
                     FailedActions(
                         stage = stage,
-                        otherVersion = target.compatibleVersions.firstOrNull(),
+                        otherVersion = target.compatibleVersions.firstOrNull { target.app.unmetMinSdk(it, deviceSdk) == null },
                         onClose = onClose,
                         onRetry = onRetry,
                         onTryVersion = onTryVersion,

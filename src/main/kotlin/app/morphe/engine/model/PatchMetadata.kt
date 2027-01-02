@@ -125,6 +125,8 @@ data class CompatiblePackage(
     val versionBuildCodes: Map<String, Set<Int>> = emptyMap(),
     /** The build code of each ABI per version, for the versions that declare them. */
     val versionAbiBuildCodes: Map<String, Map<SupportedAbi, Int>> = emptyMap(),
+    /** The lowest Android SDK each version runs on, for the versions that declare one. */
+    val versionMinSdks: Map<String, Int> = emptyMap(),
     /** Device form factor of the app. Null when the bundle does not say, which is a phone app. */
     val formFactor: FormFactor? = null,
 )

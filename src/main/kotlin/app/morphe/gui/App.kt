@@ -17,15 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavBackStackEntry
-import androidx.navigation.NavController
-import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
-import app.morphe.engine.PatchEngine
 import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.util.Logger
 import app.morphe.gui.batch.BatchPatchCoordinator
@@ -43,18 +34,9 @@ import app.morphe.gui.ui.components.LocalFrameWindowScope
 import app.morphe.gui.ui.components.LocalSettingsState
 import app.morphe.gui.ui.components.MorpheToastHost
 import app.morphe.gui.ui.components.MorpheToastState
-import app.morphe.gui.ui.components.SettingsPage
 import app.morphe.gui.ui.components.rememberSettingsStateHolder
-import app.morphe.gui.ui.components.settings.SettingsSectionId
-import app.morphe.gui.ui.screens.batch.BatchPatcherScreen
-import app.morphe.gui.ui.screens.home.HomeScreen
-import app.morphe.gui.ui.screens.patches.PatchSelectionScreen
-import app.morphe.gui.ui.screens.patches.PatchesScreen
-import app.morphe.gui.ui.screens.patching.PatchingScreen
+import app.morphe.gui.ui.navigation.AppNavigation
 import app.morphe.gui.ui.screens.patching.PatchingSessionTracker
-import app.morphe.gui.ui.screens.patching.PatchingStatus
-import app.morphe.gui.ui.screens.result.ResultScreen
-import app.morphe.gui.ui.theme.Animations
 import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.LocalThemeState
 import app.morphe.gui.ui.theme.MorpheTheme
@@ -69,7 +51,6 @@ import app.morphe.gui.ui.theme.backgrounds.LocalParallaxState
 import app.morphe.gui.ui.theme.backgrounds.RandomBackground
 import app.morphe.gui.ui.theme.backgrounds.RandomBackgroundInterval
 import app.morphe.gui.ui.theme.backgrounds.rememberParallaxState
-import app.morphe.gui.ui.theme.screenScrim
 import app.morphe.gui.util.AppNotifier
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.SystemMotion
@@ -78,36 +59,7 @@ import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.Serializable
 import org.koin.compose.koinInject
-
-@Serializable
-data object HomeScreenRoute
-
-@Serializable
-data class PatchesScreenRoute(
-    val showChangelogOnly: Boolean = false,
-)
-
-@Serializable
-data object PatchSelectionScreenRoute
-
-@Serializable
-data object PatchingScreenRoute
-
-@Serializable
-data class ResultScreenRoute(
-    val outputPath: String,
-    val isMount: Boolean = false,
-    val patchDuration: String? = null,
-)
-
-/** Settings, opened at [section] (a [SettingsSectionId] name) when given. */
-@Serializable
-data class SettingsScreenRoute(val section: String? = null)
-
-@Serializable
-data object BatchPatcherScreenRoute
 
 data class PatchSelectionParams(
     val apkPath: String,
@@ -123,17 +75,6 @@ data class PatchSelectionParams(
     val batchEditPackageName: String? = null,
     val initialUseMount: Boolean = false,
 )
-
-val LocalNavController = compositionLocalOf<NavHostController> {
-    error("LocalNavController not provided")
-}
-
-fun <T : Any, R : Any> NavController.navigateComplex(route: R, data: T) {
-    navigate(route)
-    getBackStackEntry(route).savedStateHandle["args"] = data
-}
-
-fun <T : Any> NavBackStackEntry.getComplexArg(): T? = savedStateHandle["args"]
 
 internal val systemDefaultLocale = Locale.getDefault()
 
@@ -506,94 +447,12 @@ fun app(
                                     patchingCompleted = { patchingCompletedState.value }
                                 )
 
-                                val navController = rememberNavController()
-
-                                CompositionLocalProvider(LocalNavController provides navController) {
-                                    NavHost(
-                                        navController = navController,
-                                        startDestination = HomeScreenRoute,
-                                        enterTransition = { Animations.screenEnter },
-                                        exitTransition = { Animations.screenExit },
-                                        popEnterTransition = { Animations.screenEnter },
-                                        popExitTransition = { Animations.screenExit }
-                                    ) {
-                                        composable<HomeScreenRoute> {
-                                            HomeScreen()
-                                        }
-                                        composable<PatchesScreenRoute> { backStackEntry ->
-                                            val route = backStackEntry.toRoute<PatchesScreenRoute>()
-                                            PatchesScreen(showChangelogOnly = route.showChangelogOnly)
-                                        }
-                                        composable<PatchSelectionScreenRoute> { backStackEntry ->
-                                            val params = backStackEntry.getComplexArg<PatchSelectionParams>()
-                                            if (params != null) {
-                                                PatchSelectionScreen(params = params)
-                                            }
-                                        }
-                                        composable<PatchingScreenRoute> { backStackEntry ->
-                                            val config = backStackEntry.getComplexArg<PatchEngine.Config>()
-                                            if (config != null) {
-                                                PatchingScreen(config = config)
-                                            }
-                                        }
-                                        composable<ResultScreenRoute> { backStackEntry ->
-                                            (val outputPath, val isMount, val patchDuration) = backStackEntry.toRoute<ResultScreenRoute>()
-                                            ResultScreen(outputPath = outputPath, isMount = isMount, patchDuration = patchDuration)
-                                        }
-                                        composable<BatchPatcherScreenRoute> {
-                                            BatchPatcherScreen()
-                                        }
-                                        composable<SettingsScreenRoute>(
-                                            enterTransition = { Animations.pushEnter },
-                                            exitTransition = { Animations.pushExit },
-                                            popEnterTransition = { Animations.pushEnter },
-                                            popExitTransition = { Animations.pushExit }
-                                        ) { backStackEntry ->
-                                            val route = backStackEntry.toRoute<SettingsScreenRoute>()
-                                            SettingsPage(
-                                                initialSection = route.section?.let { name -> SettingsSectionId.entries.firstOrNull { it.name == name } },
-                                                showBackHeader = true,
-                                                onBack = {
-                                                    val cameFromPatching = navController.previousBackStackEntry
-                                                        ?.destination
-                                                        ?.hasRoute<PatchingScreenRoute>() == true
-                                                    (val runId, val status, val completedOutput = outputPath, val isMount, val hasAutoNavigated) =
-                                                        patchingSessionTracker.state.value
-                                                    when {
-                                                        cameFromPatching &&
-                                                            status == PatchingStatus.COMPLETED &&
-                                                            !hasAutoNavigated &&
-                                                            completedOutput != null -> {
-                                                            patchingSessionTracker.markAutoNavigated(runId)
-                                                            navController.navigate(
-                                                                ResultScreenRoute(
-                                                                    outputPath = completedOutput,
-                                                                    isMount = isMount,
-                                                                )
-                                                            ) {
-                                                                popUpTo<HomeScreenRoute> { inclusive = false }
-                                                            }
-                                                        }
-                                                        cameFromPatching &&
-                                                            (status == PatchingStatus.FAILED ||
-                                                                status == PatchingStatus.CANCELLED) &&
-                                                            !hasAutoNavigated -> {
-                                                            patchingSessionTracker.markAutoNavigated(runId)
-                                                            navController.popBackStack()
-                                                        }
-                                                        else -> navController.popBackStack()
-                                                    }
-                                                },
-                                                modifier = Modifier.background(screenScrim),
-                                            )
-                                        }
-                                    }
-                                    DownloadHelperTrustPrompt()
-                                    MorpheToastHost(
-                                        state = appToastState,
-                                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 18.dp),
-                                    )
-                                }
+                                AppNavigation()
+                                DownloadHelperTrustPrompt()
+                                MorpheToastHost(
+                                    state = appToastState,
+                                    modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 18.dp),
+                                )
                             }
                         }
                     }

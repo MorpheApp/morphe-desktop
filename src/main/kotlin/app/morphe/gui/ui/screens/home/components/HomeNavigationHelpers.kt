@@ -5,13 +5,11 @@
 
 package app.morphe.gui.ui.screens.home.components
 
-import androidx.navigation.NavController
 import app.morphe.engine.apk.BundleFormats
 import app.morphe.engine.model.VersionStatus
 import app.morphe.gui.PatchSelectionParams
-import app.morphe.gui.PatchSelectionScreenRoute
-import app.morphe.gui.PatchingScreenRoute
-import app.morphe.gui.navigateComplex
+import app.morphe.gui.ui.navigation.Navigator
+import app.morphe.gui.ui.navigation.Screen
 import app.morphe.gui.ui.screens.home.ApkInfo
 import app.morphe.gui.ui.screens.home.HomeUiState
 import app.morphe.gui.ui.screens.home.HomeViewModel
@@ -25,7 +23,7 @@ import org.jetbrains.compose.resources.getString
 internal fun handleContinue(
     uiState: HomeUiState,
     viewModel: HomeViewModel,
-    navController: NavController,
+    navigator: Navigator,
     isSimple: Boolean,
     coroutineScope: CoroutineScope,
     selectedPatchSource: String? = null,
@@ -44,7 +42,7 @@ internal fun handleContinue(
         proceedToPatching(
             apkInfo = apkInfo,
             viewModel = viewModel,
-            navController = navController,
+            navigator = navigator,
             isSimple = isSimple,
             selectedPatchSource = selectedPatchSource,
             coroutineScope = coroutineScope,
@@ -55,7 +53,7 @@ internal fun handleContinue(
 internal fun proceedToPatching(
     apkInfo: ApkInfo,
     viewModel: HomeViewModel,
-    navController: NavController,
+    navigator: Navigator,
     isSimple: Boolean,
     selectedPatchSource: String? = null,
     coroutineScope: CoroutineScope,
@@ -69,36 +67,38 @@ internal fun proceedToPatching(
             val config = viewModel.createSimplePatchConfig(apkInfo, selectedPatchSource, allowIncompatible)
             if (config.enabledPatches.isEmpty()) {
                 val patchesFile = viewModel.getCachedPatchesFile() ?: return@launch
-                navController.navigateComplex(
-                    PatchSelectionScreenRoute,
-                    PatchSelectionParams(
-                        apkPath = apkInfo.filePath,
-                        apkName = apkInfo.appName,
-                        patchesFilePath = patchesFile.absolutePath,
-                        packageName = apkInfo.packageName,
-                        apkArchitectures = apkInfo.architectures,
-                        apkVersion = apkInfo.versionName,
-                        patchesFilePaths = viewModel.getAllResolvedPatchFiles().map { it.absolutePath },
-                        patchSourceNames = viewModel.getAllResolvedPatchSourceNames(),
+                navigator.open(
+                    Screen.PatchSelection(
+                        PatchSelectionParams(
+                            apkPath = apkInfo.filePath,
+                            apkName = apkInfo.appName,
+                            patchesFilePath = patchesFile.absolutePath,
+                            packageName = apkInfo.packageName,
+                            apkArchitectures = apkInfo.architectures,
+                            apkVersion = apkInfo.versionName,
+                            patchesFilePaths = viewModel.getAllResolvedPatchFiles().map { it.absolutePath },
+                            patchSourceNames = viewModel.getAllResolvedPatchSourceNames(),
+                        )
                     )
                 )
             } else {
-                navController.navigateComplex(PatchingScreenRoute, config)
+                navigator.open(Screen.Patching(config))
             }
         }
     } else {
         val patchesFile = viewModel.getCachedPatchesFile() ?: return
-        navController.navigateComplex(
-            PatchSelectionScreenRoute,
-            PatchSelectionParams(
-                apkPath = apkInfo.filePath,
-                apkName = apkInfo.appName,
-                patchesFilePath = patchesFile.absolutePath,
-                packageName = apkInfo.packageName,
-                apkArchitectures = apkInfo.architectures,
-                apkVersion = apkInfo.versionName,
-                patchesFilePaths = viewModel.getAllResolvedPatchFiles().map { it.absolutePath },
-                patchSourceNames = viewModel.getAllResolvedPatchSourceNames(),
+        navigator.open(
+            Screen.PatchSelection(
+                PatchSelectionParams(
+                    apkPath = apkInfo.filePath,
+                    apkName = apkInfo.appName,
+                    patchesFilePath = patchesFile.absolutePath,
+                    packageName = apkInfo.packageName,
+                    apkArchitectures = apkInfo.architectures,
+                    apkVersion = apkInfo.versionName,
+                    patchesFilePaths = viewModel.getAllResolvedPatchFiles().map { it.absolutePath },
+                    patchSourceNames = viewModel.getAllResolvedPatchSourceNames(),
+                )
             )
         )
     }

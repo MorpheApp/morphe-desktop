@@ -40,17 +40,16 @@ import androidx.compose.ui.unit.dp
 import app.morphe.engine.config.DeleteApkAfterInstall
 import app.morphe.engine.util.Logger
 import app.morphe.engine.util.formatFileSize
-import app.morphe.gui.HomeScreenRoute
 import app.morphe.gui.LocalAdbPreference
 import app.morphe.gui.LocalModeState
-import app.morphe.gui.LocalNavController
-import app.morphe.gui.SettingsScreenRoute
 import app.morphe.gui.ui.components.MorpheBadgeTone
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.components.MorpheToastHost
 import app.morphe.gui.ui.components.rememberMorpheToastState
 import app.morphe.gui.ui.components.settings.SettingsSectionId
 import app.morphe.gui.ui.components.staggeredEntrance
+import app.morphe.gui.ui.navigation.LocalNavigator
+import app.morphe.gui.ui.navigation.Screen
 import app.morphe.gui.ui.screens.home.components.SimpleTopBar
 import app.morphe.gui.ui.screens.patching.PatchingSessionTracker
 import app.morphe.gui.ui.screens.patching.components.PatchRunReportDialog
@@ -104,7 +103,7 @@ fun ResultScreen(
     isMount: Boolean = false,
     patchDuration: String? = null,
 ) {
-    val navController = LocalNavController.current
+    val navigator = LocalNavigator.current
     val adbPreference = LocalAdbPreference.current
     val simple = LocalModeState.current.isSimple
     val viewModel: ResultViewModel = koinViewModel { parametersOf(outputPath, isMount, patchDuration, adbPreference.enabled) }
@@ -155,10 +154,10 @@ fun ResultScreen(
         }
     }
     fun goHome() {
-        navController.popBackStack(HomeScreenRoute, inclusive = false)
+        navigator.backHome()
     }
     fun openSettings(section: SettingsSectionId) {
-        navController.navigate(SettingsScreenRoute(section.name)) { launchSingleTop = true }
+        navigator.open(Screen.Settings(section))
     }
 
     val actions = HandoffActions(

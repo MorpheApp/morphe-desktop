@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import app.morphe.engine.util.toLatinDigitsLocale
 import app.morphe.gui.LocalLanguageState
 import app.morphe.gui.data.repository.LanguageRepository
+import com.reandroid.app.AndroidApiLevel
 import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.time.Instant
@@ -115,6 +116,9 @@ object FormatUtils {
         val primaryCode = buildCodes.first()
         return "$version ($primaryCode)"
     }
+
+    /** Returns the Android version name for [sdk], falling back to the numeric API level. */
+    fun androidVersionName(sdk: Int): String = AndroidApiLevel.forApi(sdk)?.version ?: sdk.toString()
 }
 
 /** Resolves current GUI [Locale] from [LocalLanguageState]. */
