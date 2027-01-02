@@ -96,10 +96,9 @@ object PatchCache {
                 file.name.substringBefore("__").normalizeVersion().equals(cleanTarget, ignoreCase = true)
         }.maxByOrNull { it.lastModified() }?.let { return it }
 
-        // 2. Filename contains version or MANIFEST.MF Version matches
+        // 2. Version in the filename or MANIFEST.MF matches
         return files.filter { file ->
-            file.name.contains(version, ignoreCase = true) ||
-                file.name.contains(cleanTarget, ignoreCase = true) ||
+            extractVersionLabel(file).normalizeVersion().equals(cleanTarget, ignoreCase = true) ||
                 PatchBundleManifest.of(file)?.version?.normalizeVersion()?.equals(cleanTarget, ignoreCase = true) == true
         }.maxByOrNull { it.lastModified() }
     }
