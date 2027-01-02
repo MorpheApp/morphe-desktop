@@ -80,9 +80,12 @@ class OriginalApkStore(
         val previousRun = records.firstOrNull { File(it.inputApkPath).canonicalFile == input }
             // A new download has no run of its own yet, but an earlier version of the app may have one
             ?: records.firstOrNull { isDownloaded && input.name.startsWith(prefixFor(it.packageName)) }
-        // Patched APKs are saved as <base>/<app name>/<file>
+        // Patched APKs are saved as <base>/<app name>/<file>, or <base>/<file> without a folder per app
         previousRun
-            ?.let { File(it.outputApkPath).parentFile?.parentFile }
+            ?.let { run ->
+                val folder = File(run.outputApkPath).parentFile
+                if (run.outputInAppFolder) folder?.parentFile else folder
+            }
             ?.takeUnless { it.canonicalFile == downloadsDir.canonicalFile }
             ?: File(System.getProperty("user.home"))
     }
