@@ -122,7 +122,7 @@ class PeopleRepositoryTest {
 
     @Test
     fun `decodes contributors, supporters, supporters_total, and mega flag`() {
-        createHttpClient(json = json).use { http ->
+        createHttpClient().use { http ->
             val repo = PeopleRepository(http = http, json = json, cacheFileProvider = { cacheFile })
             val parsed = repo.decode(samplePayload())
             assertNotNull(parsed)
@@ -141,7 +141,7 @@ class PeopleRepositoryTest {
 
     @Test
     fun `decode returns null on malformed json`() {
-        createHttpClient(json = json).use { http ->
+        createHttpClient().use { http ->
             val repo = PeopleRepository(http = http, json = json, cacheFileProvider = { cacheFile })
             assertNull(repo.decode("{ invalid json"))
         }
@@ -152,7 +152,7 @@ class PeopleRepositoryTest {
         cacheFile.writeText(samplePayload())
         cacheFile.setLastModified(System.currentTimeMillis())
 
-        createHttpClient(json = json).use { http ->
+        createHttpClient().use { http ->
             val repo = PeopleRepository(http = http, json = json, cacheFileProvider = { cacheFile })
             assertNull(repo.people.value)
 
@@ -172,7 +172,7 @@ class PeopleRepositoryTest {
         // Age cache beyond the 1-hour refresh threshold so fetch() is attempted.
         cacheFile.setLastModified(System.currentTimeMillis() - 2 * 60 * 60 * 1000L)
 
-        createHttpClient(json = json).use { http ->
+        createHttpClient().use { http ->
             val repo = PeopleRepository(
                 http = http,
                 json = json,
@@ -197,7 +197,7 @@ class PeopleRepositoryTest {
         }
         server.start()
 
-        val http = createHttpClient(json = json)
+        val http = createHttpClient()
         try {
             val repo = PeopleRepository(
                 http = http,
@@ -217,7 +217,7 @@ class PeopleRepositoryTest {
 
     @Test
     fun `decodes contributor details, skipping additions and bad dates`() {
-        createHttpClient(json = json).use { http ->
+        createHttpClient().use { http ->
             val repo = PeopleRepository(http = http, json = json, cacheFileProvider = { cacheFile })
             val parsed = assertNotNull(repo.decode(detailsPayload()))
             val alice = parsed.contributors[0]
@@ -244,7 +244,7 @@ class PeopleRepositoryTest {
 
     @Test
     fun `people without contributor details decode with none`() {
-        createHttpClient(json = json).use { http ->
+        createHttpClient().use { http ->
             val repo = PeopleRepository(http = http, json = json, cacheFileProvider = { cacheFile })
             val parsed = assertNotNull(repo.decode(samplePayload()))
             assertTrue(parsed.contributorDetails.isEmpty())
@@ -256,7 +256,7 @@ class PeopleRepositoryTest {
     fun `refresh in English cleans summaries and fetches no translation`() = runBlocking {
         val requested = mutableListOf<String>()
         withServer(requested) { url ->
-            createHttpClient(json = json).use { http ->
+            createHttpClient().use { http ->
                 val repo = PeopleRepository(
                     http = http,
                     json = json,
@@ -280,7 +280,7 @@ class PeopleRepositoryTest {
     fun `refresh uses translated summaries where the file has them`() = runBlocking {
         val requested = mutableListOf<String>()
         withServer(requested) { url ->
-            createHttpClient(json = json).use { http ->
+            createHttpClient().use { http ->
                 val repo = PeopleRepository(
                     http = http,
                     json = json,
@@ -306,7 +306,7 @@ class PeopleRepositoryTest {
         assertEquals(listOf("/v2/people", "/v2/people-summaries/de-DE.json"), requested)
 
         // Both files are fresh in the cache now, so a new repository reads them without the network.
-        createHttpClient(json = json).use { http ->
+        createHttpClient().use { http ->
             val repo = PeopleRepository(
                 http = http,
                 json = json,
@@ -325,7 +325,7 @@ class PeopleRepositoryTest {
 
     @Test
     fun `decodes the repos of a contribution`() {
-        createHttpClient(json = json).use { http ->
+        createHttpClient().use { http ->
             val repo = PeopleRepository(http = http, json = json, cacheFileProvider = { cacheFile })
             val parsed = assertNotNull(repo.decode(detailsPayload()))
             assertEquals(

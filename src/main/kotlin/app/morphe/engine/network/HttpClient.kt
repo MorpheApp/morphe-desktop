@@ -8,12 +8,10 @@ package app.morphe.engine.network
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
-import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
 import io.ktor.client.plugins.logging.LoggingFormat
-import io.ktor.serialization.kotlinx.json.json
 import java.net.Inet4Address
 import kotlinx.serialization.json.Json
 import okhttp3.Dns
@@ -34,7 +32,6 @@ val sharedHttpClient: HttpClient by lazy { createHttpClient() }
  * HTTP/1.1 pinning (to avoid CDN stream resets), and redirect handling.
  */
 fun createHttpClient(
-    json: Json = defaultHttpJson,
     onLog: ((String) -> Unit)? = null,
 ): HttpClient = HttpClient(OkHttp) {
     engine {
@@ -47,9 +44,6 @@ fun createHttpClient(
             followRedirects(true)
             followSslRedirects(true)
         }
-    }
-    install(ContentNegotiation) {
-        json(json)
     }
     if (onLog != null) {
         install(Logging) {

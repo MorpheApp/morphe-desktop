@@ -63,7 +63,7 @@ class PatchSourceManagerBlocklistTest {
             }
         """.trimIndent()
         val [server, url] = startServer { payload }
-        val http = createHttpClient(json)
+        val http = createHttpClient()
         try {
             val configRepo = ConfigRepository { configFile }
             val blockedSource = PatchSource(

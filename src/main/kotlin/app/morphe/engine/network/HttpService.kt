@@ -56,7 +56,7 @@ class HttpService(
 
     /**
      * GET [url] and decode response body to [T], or return raw string if `T == String`.
-     * Decodes text directly so JSON served as `text/plain` works without ContentNegotiation.
+     * Decodes text directly so JSON served as `text/plain` works.
      */
     suspend inline fun <reified T> request(
         url: String,
