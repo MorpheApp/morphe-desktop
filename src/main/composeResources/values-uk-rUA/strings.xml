@@ -710,21 +710,21 @@
     <string name="sources_page_summary">Увімкнено %1$d з %2$d, %3$d патчів у %4$d застосунках</string>
     <string name="sources_page_priority_hint">Перетягуйте джерела, щоб задати пріоритет. Менші числа мають вищий пріоритет, коли два джерела містять той самий патч</string>
     <string name="sources_page_reloading">Перезавантаження джерел…</string>
-    <string name="sources_page_reorder_disabled_hint">Перемкніться на ручне сортування та очистьте фільтри, щоб перетягнути джерела у порядку пріоритетності</string>
+    <string name="sources_page_reorder_disabled_hint">Перемкніться на ручне сортування та очистіть фільтри, щоб перетягувати джерела за пріоритетом</string>
     <string name="sources_sort_manual">Вручну</string>
     <string name="sources_sort_enabled_first">Спочатку увімкнені</string>
     <string name="sources_sort_last_updated">Останнє оновлення</string>
     <string name="sources_sort_name_asc">Назва (від A до Z)</string>
     <string name="sources_sort_name_desc">Назва (від Z до A)</string>
     <string name="sources_filter_all">Усі</string>
-    <string name="sources_filter_enabled">Увімкнено</string>
-    <string name="sources_filter_disabled">Вимкнена</string>
-    <string name="sources_filter_needs_attention">Потребує уваги</string>
+    <string name="sources_filter_enabled">Увімкнені</string>
+    <string name="sources_filter_disabled">Вимкнені</string>
+    <string name="sources_filter_needs_attention">Потребують уваги</string>
     <string name="sources_search_hint">Пошук джерел або застосунків</string>
     <string name="sources_search_no_matches">Не знайдено джерел за запитом "%1$s"</string>
     <string name="sources_filter_empty_enabled">Немає увімкнених джерел</string>
     <string name="sources_filter_empty_disabled">Немає вимкнених джерел</string>
-    <string name="sources_filter_empty_issues">Жодні джерела не потребують уваги</string>
+    <string name="sources_filter_empty_issues">Немає джерел, що потребують уваги</string>
     <string name="sources_clear_filters">Показати всі джерела</string>
     <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
     <string name="sources_import">Імпорт із Manager</string>
