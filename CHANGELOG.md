@@ -1,3 +1,42 @@
+# [2.10.0](https://github.com/MorpheApp/morphe-desktop/compare/v2.9.0...v2.10.0) (2027-01-02)
+
+
+### Bug Fixes
+
+* Adapt Settings live preview to the 2-column Home layout ([d6ea6b6](https://github.com/MorpheApp/morphe-desktop/commit/d6ea6b62b7dba95eda45718537021d375b1d7c68))
+* Don't use another cached patches version when offline ([#524](https://github.com/MorpheApp/morphe-desktop/issues/524)) ([08c682e](https://github.com/MorpheApp/morphe-desktop/commit/08c682e1ad9766badb39919aff2156738ff27ae0))
+* Explain how to use the signing key from Manager ([f046f59](https://github.com/MorpheApp/morphe-desktop/commit/f046f59974ac9774908ed9b4a92aaa613a6a5211))
+* Keep Dev update channel after updating to a stable release ([3086e81](https://github.com/MorpheApp/morphe-desktop/commit/3086e811c59bf9053104bac49723fb2c729dea57))
+* Keep idle home inspector centered with updates or ADB device ([c22286b](https://github.com/MorpheApp/morphe-desktop/commit/c22286b97e322365c3dcb3e89ceb15bb540dee33))
+* Keep text option values as typed on the command line ([#522](https://github.com/MorpheApp/morphe-desktop/issues/522)) ([f1264ee](https://github.com/MorpheApp/morphe-desktop/commit/f1264ee0787f6c3ad8a698e07a04c77c89f29ec6))
+* Keep the output folder when repatching without a folder per app ([#523](https://github.com/MorpheApp/morphe-desktop/issues/523)) ([8b1f5a7](https://github.com/MorpheApp/morphe-desktop/commit/8b1f5a7f259023ddd309c4f0fc4696e62952b3ff))
+* Log which patches still include a disabled one ([7d5ad29](https://github.com/MorpheApp/morphe-desktop/commit/7d5ad2939d0e616055952af12e107a17d4c0ae48))
+* Prevent ADB commands from hanging forever ([#514](https://github.com/MorpheApp/morphe-desktop/issues/514)) ([655d324](https://github.com/MorpheApp/morphe-desktop/commit/655d3242569fd6fd657635f2b2e44dc2a8801b79))
+* Prevent lost saves of seen patches ([749e4da](https://github.com/MorpheApp/morphe-desktop/commit/749e4da2ca6a4adbfd26f3ce4b3c2bedacef148b))
+* Prevent number fields from misreading typed values ([#521](https://github.com/MorpheApp/morphe-desktop/issues/521)) ([94b7de1](https://github.com/MorpheApp/morphe-desktop/commit/94b7de16eba9913932d59ffe725ebedf1ea5d23a))
+* Refresh only the chosen source and keep errors on failed ones ([160581f](https://github.com/MorpheApp/morphe-desktop/commit/160581f7aaa3d1a26b78edc9982013fa50dfbfe0))
+* Show apps right away instead of waiting for slow sources ([1133fa0](https://github.com/MorpheApp/morphe-desktop/commit/1133fa07d4e79342f5128eef0d6547c54a993cd6))
+* Smooth out language picker closing transition ([232734a](https://github.com/MorpheApp/morphe-desktop/commit/232734a511db4a57df8a573ea61e50584b51e94a))
+* Stop long translations from breaking or squeezing UI text ([eccbaa5](https://github.com/MorpheApp/morphe-desktop/commit/eccbaa54c64cd064c9b48d4115294f2106e64a2c))
+
+
+### Features
+
+* Add inline card color preview and adaptive text contrast ([855524a](https://github.com/MorpheApp/morphe-desktop/commit/855524acf2037052a28a4a205baeea63dd1c5fdb))
+* Add notifications for batch patching, batch installs, and mounts ([27ad973](https://github.com/MorpheApp/morphe-desktop/commit/27ad973d19a278174e85b2f639d1e453b72f2c3f))
+* Add on-demand translation for changelogs and patch descriptions ([20fc142](https://github.com/MorpheApp/morphe-desktop/commit/20fc14268d3564d09198fb58eabc194045115579))
+* Add rotating messages to Simple patching screen ([05c6e47](https://github.com/MorpheApp/morphe-desktop/commit/05c6e476f325b7946e6df73c2d101b1b4c7234f6))
+* Add seasonal themes with holiday backgrounds and greetings ([7cdb1d6](https://github.com/MorpheApp/morphe-desktop/commit/7cdb1d63a162694ec89bf95864ba0078a1f0e1e0))
+* Add selection badge and active language subtitle to language picker ([b91f70f](https://github.com/MorpheApp/morphe-desktop/commit/b91f70f513310e48c3b5dfee4b77334228e9aed1))
+* Add sort, filter, and search to the patch sources page ([a737669](https://github.com/MorpheApp/morphe-desktop/commit/a737669f70c6c8b8b70acc152699693fda0052f8))
+* Allow hiding apps from the home catalog ([06b2fe1](https://github.com/MorpheApp/morphe-desktop/commit/06b2fe1621213afdb91cee35a3a78e71bded9b5b))
+* Animate banner counters and smooth out banner transitions ([67cb9a2](https://github.com/MorpheApp/morphe-desktop/commit/67cb9a219e3552ddc3d5b8d73b5a4509b1bef167))
+* **cli:** Add `--keep-signature` option ([#509](https://github.com/MorpheApp/morphe-desktop/issues/509)) ([3f4f6f1](https://github.com/MorpheApp/morphe-desktop/commit/3f4f6f149b7ff2f72e0d6d2ea53587e8730469bf))
+* Import and export patch sources to and from Manager ([33d3237](https://github.com/MorpheApp/morphe-desktop/commit/33d3237484cc97196842512d04168f4556dd26ba))
+* Remember window size and maximized state between launches ([3dc936e](https://github.com/MorpheApp/morphe-desktop/commit/3dc936e12f2960dae7f44c1c2ea9a8b11da7d9af))
+* Resume interrupted downloads instead of starting over ([5d12143](https://github.com/MorpheApp/morphe-desktop/commit/5d12143fbdd01bea530148a9020c4853b9be1263))
+* Show up to 100 releases for GitHub and GitLab sources ([7929bd8](https://github.com/MorpheApp/morphe-desktop/commit/7929bd8bcb8b4a203e1caf72be7f0b323c4a3802))
+
 # [2.10.0-dev.6](https://github.com/MorpheApp/morphe-desktop/compare/v2.10.0-dev.5...v2.10.0-dev.6) (2027-01-01)
 
 
