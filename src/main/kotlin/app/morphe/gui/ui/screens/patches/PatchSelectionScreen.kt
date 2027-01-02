@@ -32,16 +32,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.model.PatchMetadata
-import app.morphe.gui.LocalNavController
 import app.morphe.gui.PatchSelectionParams
-import app.morphe.gui.PatchingScreenRoute
 import app.morphe.gui.batch.BatchPatchCoordinator
-import app.morphe.gui.navigateComplex
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.components.MorpheSearchEmptyState
 import app.morphe.gui.ui.components.ScreenErrorDialog
 import app.morphe.gui.ui.components.rememberTranslatedMatcher
 import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.navigation.LocalNavigator
+import app.morphe.gui.ui.navigation.Screen
 import app.morphe.gui.ui.screens.patches.components.selection.*
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.screenScrim
@@ -57,10 +56,12 @@ import org.koin.core.parameter.parametersOf
 @Composable
 fun PatchSelectionScreen(
     params: PatchSelectionParams,
+    onBack: () -> Unit,
     viewModel: PatchSelectionViewModel = koinViewModel { parametersOf(params) }
 ) {
     PatchSelectionScreenContent(
         viewModel = viewModel,
+        onBack = onBack,
         batchEditPackageName = params.batchEditPackageName,
     )
 }
@@ -69,10 +70,11 @@ fun PatchSelectionScreen(
 @Composable
 fun PatchSelectionScreenContent(
     viewModel: PatchSelectionViewModel,
+    onBack: () -> Unit,
     batchEditPackageName: String? = null,
 ) {
     val primaryColor = MorpheTheme.colors.primary
-    val navController = LocalNavController.current
+    val navigator = LocalNavigator.current
     val engineConfigRepository: EngineConfigRepository = koinInject()
     val batchCoordinator: BatchPatchCoordinator = koinInject()
     val uiState by viewModel.uiState.collectAsState()
@@ -112,7 +114,7 @@ fun PatchSelectionScreenContent(
             onToggleContinueOnError = { continueOnError = !continueOnError },
             showRunInfo = showRunInfo,
             onShowRunInfo = { showRunInfo = true },
-            onBackClick = { navController.popBackStack() },
+            onBackClick = onBack,
         )
 
         if (!uiState.isLoading && uiState.bundles.isNotEmpty()) {
@@ -505,13 +507,13 @@ fun PatchSelectionScreenContent(
                     onPatchClick = {
                         if (batchEditPackageName != null) {
                             batchCoordinator.updateSelection(batchEditPackageName, viewModel.captureBatchEditSnapshot())
-                            navController.popBackStack()
+                            onBack()
                         } else if (!preparingPatch) {
                             preparingPatch = true
                             coroutineScope.launch {
                                 try {
                                     val config = viewModel.createPatchConfig(continueOnError)
-                                    navController.navigateComplex(PatchingScreenRoute, config)
+                                    navigator.open(Screen.Patching(config))
                                 } finally {
                                     preparingPatch = false
                                 }

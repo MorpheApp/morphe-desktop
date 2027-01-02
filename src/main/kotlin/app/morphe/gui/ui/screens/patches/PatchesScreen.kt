@@ -16,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
-import app.morphe.gui.LocalNavController
 import app.morphe.gui.ui.components.MorpheBanners
 import app.morphe.gui.ui.components.MorpheButton
 import app.morphe.gui.ui.components.MorpheButtonSize
@@ -42,19 +41,20 @@ private val EmptyGap = 12.dp
 
 @Composable
 fun PatchesScreen(
+    onBack: () -> Unit,
     showChangelogOnly: Boolean = false,
     viewModel: PatchesViewModel = koinViewModel()
 ) {
-    PatchesScreenContent(viewModel = viewModel, showChangelogOnly = showChangelogOnly)
+    PatchesScreenContent(viewModel = viewModel, onBack = onBack, showChangelogOnly = showChangelogOnly)
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun PatchesScreenContent(
     viewModel: PatchesViewModel,
+    onBack: () -> Unit,
     showChangelogOnly: Boolean = false,
 ) {
-    val navController = LocalNavController.current
     val uriHandler = LocalUriHandler.current
     val patchSourceHeader = remember(viewModel) { { _: String -> viewModel.downloadHeaders() } }
     val uiState by viewModel.uiState.collectAsState()
@@ -77,7 +77,7 @@ fun PatchesScreenContent(
             isLocalSource = uiState.isLocalSource,
             isLoading = uiState.isLoading,
             showRefresh = showChangelogOnly,
-            onBackClick = { navController.popBackStack() },
+            onBackClick = onBack,
             onRefreshClick = { viewModel.loadReleases() },
             leading = uiState.source?.let { source ->
                 { SourceLogo(source, MorpheIconButtonSize.TOP_BAR.size) }

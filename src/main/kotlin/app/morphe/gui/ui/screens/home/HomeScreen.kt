@@ -15,7 +15,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.navigation.compose.currentBackStackEntryAsState
 import app.morphe.engine.model.PatchedAppRecord
 import app.morphe.engine.model.VersionResolution
 import app.morphe.engine.model.VersionStatus
@@ -23,15 +22,10 @@ import app.morphe.engine.patches.SupportedAppCatalog
 import app.morphe.engine.patches.resolveVersionStatus
 import app.morphe.engine.util.AdbException
 import app.morphe.engine.util.Logger
-import app.morphe.gui.BatchPatcherScreenRoute
 import app.morphe.gui.LocalExitApplication
 import app.morphe.gui.LocalIsPatching
 import app.morphe.gui.LocalModeState
-import app.morphe.gui.LocalNavController
 import app.morphe.gui.PatchSelectionParams
-import app.morphe.gui.PatchSelectionScreenRoute
-import app.morphe.gui.PatchesScreenRoute
-import app.morphe.gui.PatchingScreenRoute
 import app.morphe.gui.batch.BatchPatchCoordinator
 import app.morphe.gui.batch.BatchTarget
 import app.morphe.gui.data.model.PatchSource
@@ -40,13 +34,14 @@ import app.morphe.gui.data.repository.AppUpdateManager
 import app.morphe.gui.data.repository.AppUpdateState
 import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.data.repository.writeManagerSources
-import app.morphe.gui.navigateComplex
 import app.morphe.gui.ui.components.LocalSettingsState
 import app.morphe.gui.ui.components.MorpheErrorBar
 import app.morphe.gui.ui.components.MorpheToastState
 import app.morphe.gui.ui.components.PatchSourceDialog
 import app.morphe.gui.ui.components.SettingsPage
 import app.morphe.gui.ui.components.SourcesPage
+import app.morphe.gui.ui.navigation.LocalNavigator
+import app.morphe.gui.ui.navigation.Screen
 import app.morphe.gui.ui.screens.home.components.ForgetConfirmDialog
 import app.morphe.gui.ui.screens.home.components.FullScreenDropZone
 import app.morphe.gui.ui.screens.home.components.FullWindowDropOverlay
@@ -108,7 +103,7 @@ fun HomeScreen(
 fun HomeScreenContent(
     viewModel: HomeViewModel
 ) {
-    val navController = LocalNavController.current
+    val navigator = LocalNavigator.current
     val modeState = LocalModeState.current
     val isSimple = modeState.isSimple
     val uiState by viewModel.uiState.collectAsState()
@@ -133,9 +128,7 @@ fun HomeScreenContent(
 
     LaunchedEffect(viewModel) {
         viewModel.navigateToBatch.collect {
-            navController.navigate(BatchPatcherScreenRoute) {
-                launchSingleTop = true
-            }
+            navigator.open(Screen.BatchPatcher)
         }
     }
 
@@ -177,18 +170,19 @@ fun HomeScreenContent(
         sourceNames: List<String>,
     ) {
         if (patchFilePaths.isEmpty()) return
-        navController.navigateComplex(
-            PatchSelectionScreenRoute,
-            PatchSelectionParams(
-                apkPath = apkPath,
-                apkName = record.displayName,
-                patchesFilePath = patchFilePaths.first(),
-                packageName = record.packageName,
-                patchesFilePaths = patchFilePaths,
-                patchSourceNames = sourceNames,
-                initialSelectionByBundle = record.patchSelectionByBundle,
-                initialPatchOptions = record.patchOptionValues,
-                apkVersion = record.apkVersion,
+        navigator.open(
+            Screen.PatchSelection(
+                PatchSelectionParams(
+                    apkPath = apkPath,
+                    apkName = record.displayName,
+                    patchesFilePath = patchFilePaths.first(),
+                    packageName = record.packageName,
+                    patchesFilePaths = patchFilePaths,
+                    patchSourceNames = sourceNames,
+                    initialSelectionByBundle = record.patchSelectionByBundle,
+                    initialPatchOptions = record.patchOptionValues,
+                    apkVersion = record.apkVersion,
+                )
             )
         )
     }
@@ -341,7 +335,7 @@ fun HomeScreenContent(
                                 val config = viewModel.createSimpleRepatchConfig(record, apkPath, files.map { File(it) }, chosenSource)
                                 // Fall back to manual patch selection if the source has no default patches to apply.
                                 if (config.enabledPatches.isEmpty()) launchPatch(record, apkPath, files, names)
-                                else navController.navigateComplex(PatchingScreenRoute, config)
+                                else navigator.open(Screen.Patching(config))
                             } else {
                                 launchPatch(record, apkPath, files, names)
                             }
@@ -494,8 +488,8 @@ fun HomeScreenContent(
         )
     }
 
-    val currentEntry by navController.currentBackStackEntryAsState()
-    LaunchedEffect(currentEntry) {
+    // Re-runs whenever HomeScreen re-enters composition after returning from another screen.
+    LaunchedEffect(Unit) {
         viewModel.refreshPatchesIfNeeded()
         viewModel.clearSelectionIfMissing()
     }
@@ -573,7 +567,7 @@ fun HomeScreenContent(
                         proceedToPatching(
                             apkInfo = activeApkInfo,
                             viewModel = viewModel,
-                            navController = navController,
+                            navigator = navigator,
                             isSimple = isSimple,
                             selectedPatchSource = effectiveSimplePatchSource,
                             coroutineScope = coroutineScope,
@@ -604,7 +598,7 @@ fun HomeScreenContent(
                     handleContinue(
                         uiState = if (activeApkInfo != null) uiState.copy(apkInfo = activeApkInfo) else uiState,
                         viewModel = viewModel,
-                        navController = navController,
+                        navigator = navigator,
                         isSimple = isSimple,
                         selectedPatchSource = effectiveSimplePatchSource,
                         coroutineScope = coroutineScope,
@@ -640,27 +634,24 @@ fun HomeScreenContent(
                         onSelectPage = openPage,
                     )
 
-                    // Until the back stack state arrives, key on the entry already showing, so the
-                    // body is not built a second time on startup.
-                    key(currentEntry ?: navController.currentBackStackEntry) {
-                        // The first showing appears at once; coming back to this screen fades it in.
-                        var contentVisible by remember { mutableStateOf(!homeBodyShown) }
-                        LaunchedEffect(Unit) {
-                            contentVisible = true
-                            homeBodyShown = true
-                            startBackgroundMotion()
-                        }
+                    // Show immediately on first launch; fade in when returning to HomeScreen.
+                    var contentVisible by remember { mutableStateOf(!homeBodyShown) }
+                    LaunchedEffect(Unit) {
+                        contentVisible = true
+                        homeBodyShown = true
+                        startBackgroundMotion()
+                    }
 
-                        AnimatedVisibility(
-                            visible = contentVisible,
-                            enter = fadeIn(tween(Defaults.SCREEN_ENTER_DURATION)) +
-                                scaleIn(
-                                    initialScale = Defaults.DIALOG_SCALE,
-                                    animationSpec = tween(Defaults.SCREEN_ENTER_DURATION, easing = FastOutSlowInEasing)
-                                ),
-                            modifier = Modifier.weight(1f).fillMaxWidth()
-                        ) {
-                            Column(modifier = Modifier.fillMaxSize()) {
+                    AnimatedVisibility(
+                        visible = contentVisible,
+                        enter = fadeIn(tween(Defaults.SCREEN_ENTER_DURATION)) +
+                            scaleIn(
+                                initialScale = Defaults.DIALOG_SCALE,
+                                animationSpec = tween(Defaults.SCREEN_ENTER_DURATION, easing = FastOutSlowInEasing)
+                            ),
+                        modifier = Modifier.weight(1f).fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.fillMaxSize()) {
                         HomeBanners(
                             uiState = uiState,
                             appUpdateState = appUpdateState,
@@ -711,7 +702,7 @@ fun HomeScreenContent(
                                     val openSourceScreen: (String, Boolean) -> Unit = { sourceId, changelogOnly ->
                                         coroutineScope.launch {
                                             patchSourceManager.switchSource(sourceId)
-                                            navController.navigate(PatchesScreenRoute(showChangelogOnly = changelogOnly))
+                                            navigator.open(Screen.Patches(showChangelogOnly = changelogOnly))
                                         }
                                     }
                                     SourcesPage(
@@ -827,10 +818,9 @@ fun HomeScreenContent(
                                 }
                             }
                         }
+                        }
                     }
                 }
-            }
-        }
 
                 FullWindowDropOverlay(
                     visible = uiState.isDragHovering && uiState.selectedPage == HomePage.APPS && !uiState.isAnalyzing,

@@ -56,13 +56,10 @@ import androidx.compose.ui.unit.dp
 import app.morphe.engine.apk.BundleFormats
 import app.morphe.engine.util.AdbDevice
 import app.morphe.engine.util.DownloadUrlResolver.openUrlAndFollowRedirects
-import app.morphe.gui.BatchPatcherScreenRoute
 import app.morphe.gui.LocalAdbPreference
 import app.morphe.gui.LocalModeState
-import app.morphe.gui.LocalNavController
 import app.morphe.gui.LocalPatchingCompleted
 import app.morphe.gui.PatchSelectionParams
-import app.morphe.gui.PatchSelectionScreenRoute
 import app.morphe.gui.batch.BatchInstallPolicy
 import app.morphe.gui.batch.BatchPatchCoordinator
 import app.morphe.gui.batch.BatchPatchItem
@@ -70,7 +67,6 @@ import app.morphe.gui.batch.BatchPhase
 import app.morphe.gui.batch.BatchPlanningProgress
 import app.morphe.gui.batch.BatchPlanningStage
 import app.morphe.gui.batch.BatchRunState
-import app.morphe.gui.navigateComplex
 import app.morphe.gui.ui.components.MorpheBanner
 import app.morphe.gui.ui.components.MorpheBannerProgressRing
 import app.morphe.gui.ui.components.MorpheBannerRingIcon
@@ -86,6 +82,8 @@ import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.components.settings.SettingsGroup
 import app.morphe.gui.ui.components.settings.SettingsSegmentCard
 import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.navigation.LocalNavigator
+import app.morphe.gui.ui.navigation.Screen
 import app.morphe.gui.ui.screens.batch.components.BatchBottomBar
 import app.morphe.gui.ui.screens.batch.components.BatchHeader
 import app.morphe.gui.ui.screens.batch.components.BatchItemCard
@@ -118,7 +116,7 @@ import org.koin.compose.koinInject
 @Composable
 fun BatchPatcherScreen() {
     val coordinator: BatchPatchCoordinator = koinInject()
-    val navController = LocalNavController.current
+    val navigator = LocalNavigator.current
     val modeState = LocalModeState.current
     val adbPreference = LocalAdbPreference.current
     val patchingCompletedState = LocalPatchingCompleted.current
@@ -153,14 +151,14 @@ fun BatchPatcherScreen() {
     fun leaveScreen() {
         if (isLeaving) return
         isLeaving = true
-        navController.popBackStack(BatchPatcherScreenRoute, inclusive = true)
+        navigator.close(Screen.BatchPatcher)
     }
 
     fun clearAndLeave() {
         if (isLeaving) return
         isLeaving = true
         coordinator.clear()
-        navController.popBackStack(BatchPatcherScreenRoute, inclusive = true)
+        navigator.close(Screen.BatchPatcher)
     }
 
     LaunchedEffect(coordinator) {
@@ -231,22 +229,23 @@ fun BatchPatcherScreen() {
     fun openEditPatches(item: BatchPatchItem) {
         val source = item.source ?: return
         val firstBundle = item.bundles.firstOrNull() ?: return
-        navController.navigateComplex(
-            PatchSelectionScreenRoute,
-            PatchSelectionParams(
-                apkPath = source.file.absolutePath,
-                apkName = item.appName,
-                patchesFilePath = firstBundle.patchFile.absolutePath,
-                packageName = item.packageName,
-                apkArchitectures = source.architectures,
-                patchesFilePaths = item.bundles.map { it.patchFile.absolutePath },
-                patchSourceNames = item.bundles.map { it.sourceName },
-                initialSelectionByBundle = item.selectedByBundle,
-                initialPatchOptions = item.patchOptionValues,
-                apkVersion = source.version,
-                batchEditPackageName = item.packageName,
-                initialUseMount = item.useMount,
-            ),
+        navigator.open(
+            Screen.PatchSelection(
+                PatchSelectionParams(
+                    apkPath = source.file.absolutePath,
+                    apkName = item.appName,
+                    patchesFilePath = firstBundle.patchFile.absolutePath,
+                    packageName = item.packageName,
+                    apkArchitectures = source.architectures,
+                    patchesFilePaths = item.bundles.map { it.patchFile.absolutePath },
+                    patchSourceNames = item.bundles.map { it.sourceName },
+                    initialSelectionByBundle = item.selectedByBundle,
+                    initialPatchOptions = item.patchOptionValues,
+                    apkVersion = source.version,
+                    batchEditPackageName = item.packageName,
+                    initialUseMount = item.useMount,
+                )
+            )
         )
     }
 

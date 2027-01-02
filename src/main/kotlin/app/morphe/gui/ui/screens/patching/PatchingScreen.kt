@@ -18,15 +18,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavDestination.Companion.hasRoute
 import app.morphe.engine.PatchEngine
-import app.morphe.gui.HomeScreenRoute
 import app.morphe.gui.LocalModeState
-import app.morphe.gui.LocalNavController
 import app.morphe.gui.LocalPatchingCompleted
-import app.morphe.gui.PatchSelectionScreenRoute
-import app.morphe.gui.ResultScreenRoute
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
+import app.morphe.gui.ui.navigation.LocalNavigator
+import app.morphe.gui.ui.navigation.Screen
 import app.morphe.gui.ui.screens.home.components.SimpleTopBar
 import app.morphe.gui.ui.screens.patching.components.*
 import app.morphe.gui.ui.theme.Animations
@@ -43,14 +40,15 @@ import org.koin.core.parameter.parametersOf
 @Composable
 fun PatchingScreen(
     config: PatchEngine.Config,
+    onBack: () -> Unit,
     viewModel: PatchingViewModel = koinViewModel { parametersOf(config) }
 ) {
-    PatchingScreenContent(viewModel = viewModel)
+    PatchingScreenContent(viewModel = viewModel, onBack = onBack)
 }
 
 @Composable
-fun PatchingScreenContent(viewModel: PatchingViewModel) {
-    val navController = LocalNavController.current
+fun PatchingScreenContent(viewModel: PatchingViewModel, onBack: () -> Unit) {
+    val navigator = LocalNavigator.current
     val uiState by viewModel.uiState.collectAsState()
     val borderColor = MaterialTheme.colorScheme.outlineVariant
     val patchingCompletedState = LocalPatchingCompleted.current
@@ -87,15 +85,13 @@ fun PatchingScreenContent(viewModel: PatchingViewModel) {
         if (uiState.status == PatchingStatus.COMPLETED && uiState.outputPath != null && !uiState.hasAutoNavigated) {
             delay(1500.milliseconds)
             viewModel.markAutoNavigated()
-            navController.navigate(
-                ResultScreenRoute(
+            navigator.openFromHome(
+                Screen.Result(
                     outputPath = uiState.outputPath!!,
                     isMount = viewModel.getConfig().mount,
                     patchDuration = uiState.elapsedSec,
                 )
-            ) {
-                popUpTo<HomeScreenRoute> { inclusive = false }
-            }
+            )
         } else if ((uiState.status == PatchingStatus.FAILED || uiState.status == PatchingStatus.CANCELLED) && !uiState.hasAutoNavigated) {
             delay(1500.milliseconds)
             viewModel.markAutoNavigated()
@@ -105,8 +101,9 @@ fun PatchingScreenContent(viewModel: PatchingViewModel) {
     val isSimple = LocalModeState.current.isSimple
     val isFailed = uiState.hasAutoNavigated &&
         (uiState.status == PatchingStatus.FAILED || uiState.status == PatchingStatus.CANCELLED)
-    val canChangePatches = !isSimple &&
-        navController.previousBackStackEntry?.destination?.hasRoute<PatchSelectionScreenRoute>() == true
+    // Latch on entry so exit transitions don't flip this after underlying screens are popped.
+    val openedFromSelection = remember { navigator.screens.any { it is Screen.PatchSelection } }
+    val canChangePatches = !isSimple && openedFromSelection
 
     AnimatedContent(
         targetState = isFailed,
@@ -117,12 +114,8 @@ fun PatchingScreenContent(viewModel: PatchingViewModel) {
             PatchingFailureScreen(
                 uiState = uiState,
                 config = viewModel.getConfig(),
-                onBackToHome = { navController.popBackStack(HomeScreenRoute, inclusive = false) },
-                onChangePatches = if (canChangePatches) {
-                    { navController.popBackStack() }
-                } else {
-                    null
-                },
+                onBackToHome = navigator::backHome,
+                onChangePatches = onBack.takeIf { canChangePatches },
             )
             return@AnimatedContent
         }
@@ -157,7 +150,7 @@ fun PatchingScreenContent(viewModel: PatchingViewModel) {
         ) {
             PatchingHeader(
                 uiState = uiState,
-                onBackClick = { navController.popBackStack() },
+                onBackClick = onBack,
                 onCancelClick = { viewModel.cancelPatching() }
             )
 
