@@ -191,7 +191,7 @@ Each card displays the app icon, name, form factor badge, a compact status line 
 </p>
 
 > [!TIP]
-> Click any app card to open its **Inspector**, where each link under **Download compatible APK** opens that app's download page on [APKMirror](https://www.apkmirror.com/) or other related sites. Grab the **Recommended** version: matching versions ensures all default patches apply cleanly. With a trusted [download helper](#gui-download-helpers), the links can fetch the APK and load it for you instead.
+> Click any app card to open its **Inspector**, where each link under **Download compatible APK** opens that app's download page on [APKMirror](https://www.apkmirror.com/) or other related sites. Grab the **Recommended** version: matching versions ensures all default patches apply cleanly. With a device connected, that is the newest version its Android version can install, and versions that need a newer Android are dimmed. With a trusted [download helper](#gui-download-helpers), the links can fetch the APK and load it for you instead.
 
 > [!NOTE]
 > If your APK's version doesn't match what the patches expect, the button changes to **Continue anyway** (in Expert mode). Proceeding is the GUI's equivalent of the CLI's `--force`. Incompatible patches are skipped, and the ones that do apply may or may not work.

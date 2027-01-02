@@ -552,7 +552,7 @@ class BatchPatchCoordinator(
         val app = item.supportedApp ?: return
         if (item.isFetching) return
         // An app without a stable version gets the newest experimental one, as the patches support no other
-        val version = item.newerVersion ?: app.recommendedVersion ?: app.experimentalVersions.firstOrNull()
+        val version = item.newerVersion ?: app.recommendedVersion ?: app.latestExperimentalVersion
         val target = ApkDownloadTarget(app, version)
         updateItemById(packageName) { it.copy(helperFetch = ApkDownloadStage.Waiting) }
         val job = scope.launch(start = CoroutineStart.LAZY) {

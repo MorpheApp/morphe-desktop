@@ -7,6 +7,7 @@ package app.morphe.engine.patches
 
 import app.morphe.engine.model.CompatiblePackage
 import app.morphe.engine.model.PatchMetadata
+import app.morphe.engine.model.VersionResolution
 import app.morphe.engine.model.VersionStatus
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
@@ -18,7 +19,11 @@ import kotlin.test.assertNull
 
 class SupportedAppCatalogTest {
 
-    private fun appWith(versions: List<String>, experimental: List<String> = emptyList()) =
+    private fun appWith(
+        versions: List<String>,
+        experimental: List<String> = emptyList(),
+        minSdks: Map<String, Int> = emptyMap(),
+    ) =
         SupportedAppCatalog.extractSupportedAppsFromMetadata(
             listOf(
                 PatchMetadata(
@@ -28,11 +33,18 @@ class SupportedAppCatalogTest {
                             name = "com.example.app",
                             versions = versions,
                             experimentalVersions = experimental,
+                            versionMinSdks = minSdks,
                         )
                     ),
                 )
             )
         ).single()
+
+    private val appWithMinSdks = appWith(
+        versions = listOf("3.0", "2.0", "1.0"),
+        experimental = listOf("4.0"),
+        minSdks = mapOf("4.0" to 29, "3.0" to 29, "2.0" to 28),
+    )
 
     @Test
     fun `supported versions are listed newest first`() {
@@ -54,6 +66,34 @@ class SupportedAppCatalogTest {
         val app = appWith(listOf("9.40.51", "10.1.0"))
 
         assertEquals(VersionStatus.RECOMMENDED, resolveVersionStatus("10.1.0", app).status)
+    }
+
+    @Test
+    fun `the newest version the device can install is recommended`() {
+        fun recommendedOn(sdk: Int?) = appWithMinSdks.forDevice(sdk).recommendedVersion
+
+        assertEquals("3.0", recommendedOn(null))
+        assertEquals("3.0", recommendedOn(29))
+        assertEquals("2.0", recommendedOn(28))
+        assertEquals("1.0", recommendedOn(26))
+        assertEquals("3.0", appWithMinSdks.forDevice(28).forDevice(null).recommendedVersion)
+    }
+
+    @Test
+    fun `the newest version is kept when the device can install none`() {
+        val app = appWithMinSdks.forDevice(28)
+
+        assertEquals("4.0", app.latestExperimentalVersion)
+        assertEquals(29, app.unmetMinSdk("4.0", 28))
+    }
+
+    @Test
+    fun `no older version is suggested over one the device is too old for`() {
+        val app = appWithMinSdks.forDevice(28)
+
+        assertEquals(VersionResolution(VersionStatus.RECOMMENDED, "2.0"), resolveVersionStatus("2.0", app))
+        assertEquals(VersionResolution(VersionStatus.SUPPORTED, "2.0"), resolveVersionStatus("1.0", app))
+        assertEquals(VersionResolution(VersionStatus.SUPPORTED, null), resolveVersionStatus("3.0", app))
     }
 
     @Test

@@ -60,6 +60,7 @@ import app.morphe.gui.ui.screens.home.components.openFilesPicker
 import app.morphe.gui.ui.screens.home.components.proceedToPatching
 import app.morphe.gui.ui.theme.Defaults
 import app.morphe.gui.ui.theme.backgrounds.startBackgroundMotion
+import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.LocalPatchSourceHeader
 import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.gui.util.PatchException
@@ -526,7 +527,8 @@ fun HomeScreenContent(
                 }
                 ?: patchSourcesForSelectedApk.firstOrNull()
 
-            val effectiveApkInfo = remember(uiState.apkInfo, effectiveSimplePatchSource, resolvedSnapshot, isSimple) {
+            val deviceSdk = DeviceMonitor.state.collectAsState().value.deviceSdk
+            val effectiveApkInfo = remember(uiState.apkInfo, effectiveSimplePatchSource, resolvedSnapshot, isSimple, deviceSdk) {
                 val apk = uiState.apkInfo ?: return@remember null
                 if (!isSimple) return@remember apk
                 val sourceName = effectiveSimplePatchSource ?: return@remember apk
@@ -539,6 +541,7 @@ fun HomeScreenContent(
                 }
                 val app = SupportedAppCatalog.extractSupportedAppsFromMetadata(relevantPatches)
                     .firstOrNull { it.packageName == apk.packageName }
+                    ?.forDevice(deviceSdk)
                 (val status, val suggestedVersion, val requiredBuildCodes) = if (app != null) {
                     resolveVersionStatus(apk.versionName, app, apk.versionCode)
                 } else {

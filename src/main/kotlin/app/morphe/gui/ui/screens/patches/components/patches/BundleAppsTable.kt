@@ -49,6 +49,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -95,6 +96,7 @@ import app.morphe.gui.ui.screens.patches.BundleContents
 import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineBorder
+import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.util.LocalPatchSourceHeader
 import app.morphe.gui.util.rememberAppIcon
@@ -797,9 +799,11 @@ private fun AppRow(
             }
         }
 
+        val deviceSdk = DeviceMonitor.state.collectAsState().value.deviceSdk
+        val recommendedVersion = remember(app, deviceSdk) { app?.forDevice(deviceSdk)?.recommendedVersion }
         Text(
-            text = app?.recommendedVersion ?: if (app != null) stringResource(Res.string.home_app_row_any) else "",
-            style = if (app?.recommendedVersion != null) codeSmall else bodySmall,
+            text = recommendedVersion ?: if (app != null) stringResource(Res.string.home_app_row_any) else "",
+            style = if (recommendedVersion != null) codeSmall else bodySmall,
             color = scheme.onSurface,
             modifier = Modifier.width(RecommendedColumnWidth),
         )

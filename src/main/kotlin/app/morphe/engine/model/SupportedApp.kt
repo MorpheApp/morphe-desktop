@@ -16,13 +16,17 @@ data class SupportedApp(
     val displayName: String,
     val supportedVersions: List<String>,
     val experimentalVersions: List<String> = emptyList(),
+    /** Newest stable version, or newest compatible with the selected device after [forDevice]. */
     val recommendedVersion: String?,
+    /** Newest experimental version, narrowed by [forDevice] like [recommendedVersion]. */
+    val latestExperimentalVersion: String? = experimentalVersions.firstOrNull(),
     val apkDownloadUrl: String? = null,
     val experimentalDownloadUrl: String? = null,
     val appIconColor: String? = null,
     val versionBuildCodes: Map<String, Set<Int>> = emptyMap(),
     /** The build code of each ABI per version, for the versions that declare them. */
     val versionAbiBuildCodes: Map<String, Map<SupportedAbi, Int>> = emptyMap(),
+    val versionMinSdks: Map<String, Int> = emptyMap(),
     /** Device form factor of the app. Null when the patches do not say, which is a phone app. */
     val formFactor: FormFactor? = null,
 ) {
@@ -55,6 +59,28 @@ data class SupportedApp(
         return versionAbiBuildCodes[version.removePrefix("v")]
             ?: versionAbiBuildCodes[version]
             ?: emptyMap()
+    }
+
+    /** Returns the required minSdk for [version] if [sdk] is lower, or null if compatible/unknown. */
+    fun unmetMinSdk(version: String, sdk: Int?): Int? =
+        versionMinSdks[version]?.takeIf { sdk != null && sdk < it }
+
+    /**
+     * Returns a copy whose recommended/experimental versions target [sdk] (falling back to overall
+     * newest if none fit or [sdk] is null), keeping full version lists intact.
+     */
+    fun forDevice(sdk: Int?): SupportedApp {
+        fun newestFor(versions: List<String>) =
+            versions.firstOrNull { unmetMinSdk(it, sdk) == null } ?: versions.firstOrNull()
+
+        val recommended = newestFor(supportedVersions)
+        val experimental = newestFor(experimentalVersions)
+        return copy(
+            recommendedVersion = recommended,
+            latestExperimentalVersion = experimental,
+            apkDownloadUrl = downloadUrl(recommended ?: "any"),
+            experimentalDownloadUrl = downloadUrl(experimental),
+        )
     }
 
     companion object {

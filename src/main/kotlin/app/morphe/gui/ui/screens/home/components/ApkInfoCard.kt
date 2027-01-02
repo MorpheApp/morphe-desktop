@@ -37,6 +37,7 @@ import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.panelFill
 import app.morphe.gui.util.AppIconSource
 import app.morphe.gui.util.DeviceMonitor
+import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.util.StatusColorType
 import app.morphe.gui.util.currentLocale
 import app.morphe.gui.util.rememberAppIcon
@@ -63,7 +64,9 @@ fun ApkInfoCard(
     val isWarningOrError = apkInfo.versionStatus == VersionStatus.EXPERIMENTAL ||
                          apkInfo.versionStatus == VersionStatus.BUILD_UNSUPPORTED ||
                          apkInfo.versionStatus == VersionStatus.UNSUPPORTED
-    val isWarningState = apkInfo.isUnsupportedApp || apkInfo.hasLimitedInfo || isWarningOrError
+    val deviceSdk = DeviceMonitor.state.collectAsState().value.deviceSdk
+    val unmetMinSdk = apkInfo.minSdk?.takeIf { deviceSdk != null && deviceSdk < it }
+    val isWarningState = apkInfo.isUnsupportedApp || apkInfo.hasLimitedInfo || isWarningOrError || unmetMinSdk != null
                           
     val accentColor = when {
         isWarningState -> if (statusColorType == StatusColorType.PRIMARY) warning else statusColorType.toColor()
@@ -362,9 +365,12 @@ fun ApkInfoCard(
                 requiredBuildCodes = apkInfo.requiredBuildCodes,
             )
             if (statusDisplay != null) {
+                val requiresAndroid = unmetMinSdk?.let {
+                    stringResource(Res.string.version_requires_android, FormatUtils.androidVersionName(it))
+                }
                 StatusBar(
                     label = statusDisplay.label,
-                    detail = statusDisplay.detail,
+                    detail = listOfNotNull(requiresAndroid, statusDisplay.detail).joinToString(" · ").ifEmpty { null },
                     color = accentColor
                 )
             }

@@ -154,7 +154,8 @@
     <string name="version_status_checksum_failed">Checksum verification failed</string>
     <string name="version_status_checksum_matches">Checksum matches APKMirror</string>
     <string name="version_status_newer_stable_available">Newer stable v%1$s available</string>
-    <string name="version_status_newer_stable_available_fallback">A newer stable version is available</string>
+    <string name="version_requires_android">Requires Android %1$s+</string>
+    <string name="version_newest_for_android">Newest version for Android %1$s</string>
     <string name="version_status_experimental_detail">Supported, but may not work properly</string>
     <string name="version_status_unsupported_detail">Not officially supported, patches will most likely fail</string>
     <string name="version_status_unsupported">Unsupported version</string>

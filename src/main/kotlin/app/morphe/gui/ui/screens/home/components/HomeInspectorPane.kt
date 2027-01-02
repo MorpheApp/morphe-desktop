@@ -651,18 +651,30 @@ private fun AppDetailInspector(
 
                         val stableLabel = app.recommendedVersion?.let { formatVersionTag(it) }
                             ?: stringResource(Res.string.home_app_row_any)
+                        val stableTitle = if (app.recommendedVersion == app.supportedVersions.firstOrNull()) {
+                            Res.string.version_label_latest_stable
+                        } else {
+                            Res.string.version_label_recommended
+                        }
                         DownloadLinkRow(
-                            title = "${stringResource(Res.string.version_label_latest_stable)} · $stableLabel",
-                            subtitle = stringResource(Res.string.home_inspector_stable_hint),
+                            title = "${stringResource(stableTitle)} · $stableLabel",
+                            subtitle = deviceVersionHint(app, app.recommendedVersion, app.supportedVersions, readyDevice?.sdk)
+                                ?: stringResource(Res.string.home_inspector_stable_hint),
                             accent = MorpheTheme.colors.primary,
                             target = app.apkDownloadUrl?.let { ApkDownloadTarget(app, app.recommendedVersion) },
                         )
 
-                        val latestExp = app.experimentalVersions.firstOrNull()
+                        val latestExp = app.latestExperimentalVersion
                         if (!isSimple && latestExp != null) {
+                            val experimentalTitle = if (latestExp == app.experimentalVersions.firstOrNull()) {
+                                Res.string.home_app_row_latest_experimental
+                            } else {
+                                Res.string.version_label_experimental
+                            }
                             DownloadLinkRow(
-                                title = "${stringResource(Res.string.home_app_row_latest_experimental)} · ${formatVersionTag(latestExp)}",
-                                subtitle = stringResource(Res.string.home_inspector_experimental_hint),
+                                title = "${stringResource(experimentalTitle)} · ${formatVersionTag(latestExp)}",
+                                subtitle = deviceVersionHint(app, latestExp, app.experimentalVersions, readyDevice?.sdk)
+                                    ?: stringResource(Res.string.home_inspector_experimental_hint),
                                 accent = MorpheTheme.colors.warning,
                                 target = app.experimentalDownloadUrl?.let { ApkDownloadTarget(app, latestExp) },
                             )
@@ -958,6 +970,19 @@ private fun HelperDownloadInspector(
             adapter = rememberScrollbarAdapter(scrollState),
             style = MorpheScrollbarStyle(),
         )
+    }
+}
+
+@Composable
+private fun deviceVersionHint(app: SupportedApp, version: String?, versions: List<String>, sdk: Int?): String? {
+    if (version == null || sdk == null) return null
+    val unmetMinSdk = app.unmetMinSdk(version, sdk)
+    return when {
+        unmetMinSdk != null ->
+            stringResource(Res.string.version_requires_android, FormatUtils.androidVersionName(unmetMinSdk))
+        version != versions.firstOrNull() ->
+            stringResource(Res.string.version_newest_for_android, FormatUtils.androidVersionName(sdk))
+        else -> null
     }
 }
 

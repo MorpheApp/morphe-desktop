@@ -84,6 +84,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
@@ -642,7 +643,8 @@ class HomeViewModel(
                             _uiState.update { state ->
                                 state.copy(
                                     sourceUpdateBanner = SourceUpdateBannerState(
-                                        visible = true,
+                                        // Keep dismissed if the user closed the banner.
+                                        visible = state.sourceUpdateBanner.visible,
                                         status = SourceUpdateStatus.Updating,
                                         completed = completed,
                                         total = total,
@@ -879,7 +881,7 @@ class HomeViewModel(
                     SupportedAppCatalog.extractSupportedAppsFromMetadata(result.unionPatches)
                 }
                 latestResolvedApps = apps
-                _uiState.value = _uiState.value.copy(updateInfoByPackage = buildUpdateInfoMap(apps))
+                _uiState.update { it.copy(updateInfoByPackage = buildUpdateInfoMap(apps)) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -915,7 +917,8 @@ class HomeViewModel(
                     hasRelevantChanges = cleanName in changedSources || sourceName in changedSources,
                 )
             }
-        val app = apps.find { it.packageName == record.packageName }
+        val deviceSdk = DeviceMonitor.state.value.deviceSdk
+        val app = apps.find { it.packageName == record.packageName }?.forDevice(deviceSdk)
         val used = record.apkVersion
         val [suggested, channel] = suggestedAppVersion(app, used)
         val latestStable = app?.recommendedVersion
@@ -928,7 +931,7 @@ class HomeViewModel(
             appUsedVersion = used,
             appChannel = channel,
             appSuggestedVersion = suggested,
-            appOutdated = isNewerVersion(suggested, used),
+            appOutdated = isNewerVersion(suggested, used) && suggested?.let { app?.unmetMinSdk(it, deviceSdk) } == null,
             appUsedSupported = usedSupported,
             latestStableVersion = latestStable,
             stableUpdateAvailable = isNewerVersion(latestStable, used),
@@ -942,9 +945,11 @@ class HomeViewModel(
     ): Pair<String?, RecallUpdateInfo.AppChannel> {
         if (app == null) return null to RecallUpdateInfo.AppChannel.UNKNOWN
         val latestStable = app.recommendedVersion
-        val latestExperimental = app.experimentalVersions.firstOrNull()
+        val latestExperimental = app.latestExperimentalVersion
+        // Compare against overall newest stable, since recommendedVersion may be capped for the device SDK.
+        val newestStable = app.supportedVersions.firstOrNull()
         val onExperimental = app.experimentalVersions.any { it.equals(used, ignoreCase = true) } ||
-            (latestStable != null && isNewerVersion(used, latestStable))
+            (newestStable != null && isNewerVersion(used, newestStable))
         return if (onExperimental) {
             (latestExperimental ?: latestStable) to RecallUpdateInfo.AppChannel.EXPERIMENTAL
         } else {
@@ -988,11 +993,13 @@ class HomeViewModel(
 
     private suspend fun showPatchedState(readChangelogs: Boolean) {
         val states = withContext(Dispatchers.IO) { computePatchedStates(_uiState.value.supportedApps, readChangelogs) }
-        _uiState.value = _uiState.value.copy(
-            patchedStates = states,
-            patchedRecords = sortedPatchedRecords(),
-            updateInfoByPackage = buildUpdateInfoMap(latestResolvedApps ?: _uiState.value.supportedApps),
-        )
+        _uiState.update {
+            it.copy(
+                patchedStates = states,
+                patchedRecords = sortedPatchedRecords(),
+                updateInfoByPackage = buildUpdateInfoMap(latestResolvedApps ?: it.supportedApps),
+            )
+        }
     }
 
     /** Returns patched records sorted with the most recent first. */
@@ -1814,6 +1821,24 @@ class HomeViewModel(
                 .map { it.selectedDevice?.id to (it.selectedDevice?.isReady == true) }
                 .distinctUntilChanged()
                 .collect { refreshDeviceInfo() }
+        }
+
+        // Recompute device-compatible recommended versions whenever apps or selected device SDK change.
+        viewModelScope.launch {
+            combine(
+                _uiState.map { it.supportedApps }.distinctUntilChanged(),
+                DeviceMonitor.state.map { it.deviceSdk }.distinctUntilChanged(),
+            ) { _, sdk -> sdk }.collect { sdk ->
+                val before = _uiState.value.supportedApps
+                _uiState.update { state ->
+                    val apps = state.supportedApps.map { it.forDevice(sdk) }
+                    state.copy(
+                        supportedApps = apps,
+                        updateInfoByPackage = buildUpdateInfoMap(latestResolvedApps ?: apps),
+                    )
+                }
+                if (_uiState.value.supportedApps != before) reanalyzeSelectedApk()
+            }
         }
 
         loadPatchesAndSupportedApps()

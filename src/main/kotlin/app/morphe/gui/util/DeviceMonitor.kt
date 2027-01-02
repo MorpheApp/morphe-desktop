@@ -18,7 +18,9 @@ data class DeviceMonitorState(
     val devices: List<AdbDevice> = emptyList(),
     val selectedDevice: AdbDevice? = null,
     val isAdbAvailable: Boolean? = null
-)
+) {
+    val deviceSdk: Int? get() = selectedDevice?.takeIf { it.isReady }?.sdk
+}
 
 object DeviceMonitor {
     private val _state = MutableStateFlow(DeviceMonitorState())
